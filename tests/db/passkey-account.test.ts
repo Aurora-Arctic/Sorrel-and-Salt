@@ -3,6 +3,7 @@ import postgres from 'postgres';
 import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader, signIn as signInThrough } from '../support/oauth';
 import { importAuth } from '../support/auth-module';
+import { isSignedIn } from '../support/password';
 import { softKey } from '../support/passkey-authenticator';
 import { enrol } from '../support/passkey';
 import type { AuthInstance } from '../support/types';
@@ -222,5 +223,23 @@ describe('the last way in', () => {
 
     expect((await remove(owner.session, owner.passkeyId)).ok).toBe(false);
     expect(await passkeysOf(owner.id)).toHaveLength(1);
+  });
+});
+
+describe('removing a passkey', () => {
+  it('ends every other session of the account and keeps the one that removed it', async () => {
+    const owner = await accountWithPasskey(OWNER);
+    const other = await account(OWNER);
+    // The preconditions: two distinct sessions of the one account, both live before the removal.
+    expect(other.id).toBe(owner.id);
+    expect(other.session).not.toBe(owner.session);
+    expect(await isSignedIn(auth, owner.session)).toBe(true);
+    expect(await isSignedIn(auth, other.session)).toBe(true);
+
+    expect((await remove(owner.session, owner.passkeyId)).status).toBe(200);
+    expect(await passkeysOf(owner.id)).toEqual([]);
+
+    expect(await isSignedIn(auth, other.session)).toBe(false);
+    expect(await isSignedIn(auth, owner.session)).toBe(true);
   });
 });
