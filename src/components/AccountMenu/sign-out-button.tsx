@@ -6,6 +6,7 @@ import { settled } from '../../lib/auth-call';
 import { GENERIC_FAILURE } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
+import { clearAllMirrors } from '../../lib/autosave';
 import { reportLeaving } from '../../lib/navigation';
 import { signOutDestination } from '../../lib/public-routes';
 
@@ -21,6 +22,7 @@ const SignOutButton = (): ReactElement => {
       // A refusal answers error; a dropped connection throws. Either says so.
       const { error } = await settled(signOut());
       if (error) return GENERIC_FAILURE;
+      clearAllMirrors();
       reportLeaving();
       const { pathname, search } = window.location;
       const destination = signOutDestination(pathname);
