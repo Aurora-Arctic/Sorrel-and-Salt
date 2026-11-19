@@ -10,7 +10,9 @@ The decision record behind delivery and verification is
 way a mail reaches a transport, called by a mail job's step or, for one
 try in the request, by `send` in `src/lib/mail.ts`. `MAIL_TRANSPORT` picks Resend in production, the Mailtrap Sandbox
 in previews and Mailpit in compose and CI; unset, the message is logged and not
-sent. `send` never throws. A recipient under
+sent (with `NODE_ENV` production, only the recipient count and subject are
+logged, and a provider's error answer is logged by status and error name, never
+its body). `send` never throws. A recipient under
 `.invalid` is refused before any transport is chosen: RFC 2606 reserves the
 domain, and it is where the placeholder for a provider that shared no address
 lives (MB.54; [`auth/admin-bootstrap.md`](auth/admin-bootstrap.md), "The email

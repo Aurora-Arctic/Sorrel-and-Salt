@@ -102,8 +102,8 @@ export async function deliver(message: Message): Promise<boolean> {
   const vercelEnv = process.env.VERCEL_ENV || undefined;
   const required = vercelEnv && REQUIRED_TRANSPORT[vercelEnv];
 
-  // The body is never logged here: it carries the link a verification or an
-  // invitation is proved by.
+  // In production the body and the address are never logged: the body carries
+  // the link a verification or an invitation is proved by.
   if (required && transport !== required) {
     console.error(
       `mail: refused MAIL_TRANSPORT=${transport ?? '(unset)'} at VERCEL_ENV=${vercelEnv}, which sends only through ${required}; "${message.subject}" not sent`,
@@ -111,7 +111,11 @@ export async function deliver(message: Message): Promise<boolean> {
     return false;
   }
   if (!transport) {
-    console.info('mail: MAIL_TRANSPORT is unset; logged, not sent:', message);
+    if (process.env.NODE_ENV === 'production') {
+      console.info(`mail: MAIL_TRANSPORT is unset; 1 recipient, "${message.subject}" not sent`);
+    } else {
+      console.info('mail: MAIL_TRANSPORT is unset; logged, not sent:', message);
+    }
     return true;
   }
 
@@ -134,12 +138,13 @@ export async function deliver(message: Message): Promise<boolean> {
   }
   if (!response.ok) {
     const body = await response.text();
+    const code = errorName(body);
     console.error(
-      `mail: ${transport} answered ${response.status}; "${message.subject}" not sent: ${body}`,
+      `mail: ${transport} answered ${response.status}${code ? ` (${code})` : ''}; "${message.subject}" not sent`,
     );
     throw new MailNotSent(`${transport} answered ${response.status}`, {
       status: response.status,
-      code: errorName(body),
+      code,
     });
   }
   return true;
