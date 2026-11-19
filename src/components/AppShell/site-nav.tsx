@@ -15,9 +15,14 @@ const SiteNav = ({ links }: SiteNavProps): ReactElement => {
   return (
     <nav aria-label="Site" className="app-shell__nav">
       <ul>
-        {links.map(({ label, href, base }) => (
+        {links.map(({ label, href, base, alsoAt = [] }) => (
           <li key={label}>
-            <PendingLink href={href} aria-current={isAtPath(pathname, base) ? 'page' : undefined}>
+            <PendingLink
+              href={href}
+              aria-current={
+                [base, ...alsoAt].some((at) => isAtPath(pathname, at)) ? 'page' : undefined
+              }
+            >
               {label}
             </PendingLink>
           </li>
