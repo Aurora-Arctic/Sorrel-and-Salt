@@ -131,6 +131,7 @@ const columnsFor = (filter: Filter): readonly StackColumn<CompendiumListEntry>[]
   },
   {
     heading: 'Sourcing Score',
+    headingClassName: 'compendium-list__score',
     sort: scoreSort(filter),
     cell: (entry) => entry.sourcingScore,
   },

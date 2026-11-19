@@ -447,6 +447,8 @@ $sloe: var(--sloe);
 $woad: var(--woad);
 $shadow-elevated: var(--shadow-elevated);
 $shadow-floating: var(--shadow-floating);
+// Cast sideways from a pinned column onto what scrolls under it.
+$shadow-edge: var(--shadow-edge);
 $shadow-lifted: var(--shadow-lifted);
 // A halo of the page colour behind small text over a backdrop ornament: two blurs, the tight one for density, the wide one for a soft edge.
 $text-halo:

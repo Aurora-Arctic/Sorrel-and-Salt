@@ -64,6 +64,11 @@
 $categories-floor: 16.75rem;
 $categories-wide: 75rem;
 
+// The heading wraps to two lines, so the column is narrower than its words and the heading stays clear of the pinned Edit column.
+.data-table.data-table--nowrap > thead > tr > .compendium-list__score {
+  white-space: normal;
+}
+
 .compendium-list__categories {
   .category-chips {
     flex-wrap: nowrap;

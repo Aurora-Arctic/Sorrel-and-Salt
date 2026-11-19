@@ -42,7 +42,7 @@ At a frame of 75rem or more the column is at least 16.75rem of content (plus the
 
 ## The pinned Edit column
 
-- **The Edit column stays at the table's right edge** while the others scroll beneath it, in the neutral `sticky-action-column` mixin ([`styling.md`](../styling.md)). The +N panel is `layer('floating')`, above `$sticky-column-layer`, so it passes over the pinned pencils. The pencil's tip opens inside the cell's stacking context, to its left, so no later pinned cell reaches it.
+- **The Edit column stays at the table's right edge** while the others scroll beneath it, in the neutral `sticky-action-column` mixin ([`styling.md`](../styling.md)), which casts a soft shade (`$shadow-edge`) onto the columns sliding under it, so a heading it covers reads as scrolled. The Sourcing Score heading wraps to two lines to give that column less width. The +N panel is `layer('floating')`, above `$sticky-column-layer`, so it passes over the pinned pencils. The pencil's tip opens inside the cell's stacking context, to its left, so no later pinned cell reaches it.
 - **A row stays on one line while the table is a table.** `data-table--nowrap` alone does not hold the two flex rows, so `.compendium-list__forms` and the Categories cell's chip row are set to `flex-wrap: nowrap` too (the chip rule is scoped to the Categories cell, so cards elsewhere still wrap).
 
 ## The Reviewed filter and the shown switch
