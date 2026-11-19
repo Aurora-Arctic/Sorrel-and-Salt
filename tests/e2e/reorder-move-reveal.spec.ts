@@ -30,7 +30,10 @@ function sortableRow(within: Locator, role: 'row' | 'listitem', item: string): S
   const grip = within.getByRole('button', { name: `Move ${item}`, exact: true });
   return {
     // The innermost item holding the grip, as a step or a guide may sit inside another list's item.
-    row: within.getByRole(role).filter({ has: grip }).last(),
+    row: within
+      .getByRole(role)
+      .filter({ has: within.page().getByRole('button', { name: `Move ${item}`, exact: true }) })
+      .last(),
     grip,
     up: within.getByRole('button', { name: `Move Up ${item}`, exact: true }),
     down: within.getByRole('button', { name: `Move Down ${item}`, exact: true }),
