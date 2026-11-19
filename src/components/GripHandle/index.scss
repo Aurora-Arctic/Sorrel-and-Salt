@@ -2,7 +2,7 @@
 @use '../../scss/mixins' as *;
 
 // The grip and its stepper: Move Up over Move Down in a small box laid over what follows the grip (a row's position
-// number), shown while the pointer is over the row or the focus is inside it (claude-docs/components/grip-handle.md).
+// number), shown while the focus is inside the handle (claude-docs/components/grip-handle.md).
 .grip-handle {
   position: relative;
   display: inline-flex;
@@ -28,17 +28,9 @@
   opacity: 0;
   pointer-events: none;
 
-  .sortable-row:focus-within & {
+  .grip-handle:focus-within & {
     opacity: 1;
     pointer-events: auto;
-  }
-
-  // A touch screen keeps :hover on the last thing tapped, which would leave a row's buttons showing after the focus left it.
-  @media (hover: hover) {
-    .sortable-row:hover & {
-      opacity: 1;
-      pointer-events: auto;
-    }
   }
 
   @include forced-colors {

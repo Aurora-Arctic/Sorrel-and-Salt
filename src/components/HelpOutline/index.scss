@@ -342,7 +342,10 @@
 // A card has no number beside its grip to lay the stepper over, so its buttons sit side by side after the grip.
 @include container-to(data-table, #{$table-stack-width}) {
   .help-outline__grip-cell .grip-handle__stepper {
-    @include grip-stepper-inline;
+    position: static;
+    flex-direction: row;
+    margin-inline-start: space(3);
+    transform: none;
   }
 }
 

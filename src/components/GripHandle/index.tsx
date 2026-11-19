@@ -10,11 +10,7 @@ import './index.scss';
 
 // The controls a sortable item is moved by: the grip, for pointer and keyboard drag from dnd-kit's listeners and the sort
 // list's keys from src/lib/sortable, and after it Move Up and Move Down, single presses for a person who cannot drag,
-// always in the Tab order and shown while the pointer is over the row or the focus is inside it
-// (claude-docs/components/grip-handle.md).
-
-/** The class a sortable row carries, so its Move buttons show while the pointer is over it or the focus is inside it. */
-export const SORTABLE_ROW = 'sortable-row';
+// always in the Tab order and shown while the focus is inside the handle (claude-docs/components/grip-handle.md).
 
 export default function GripHandle({
   sortable,
@@ -47,7 +43,11 @@ export default function GripHandle({
       data-reorder-move
       aria-label={`${label} ${name}`}
       aria-disabled={unavailable(by) || undefined}
-      onClick={() => press(by)}
+      // Safari does not focus a button it taps, and without the focus the stepper hides between two presses.
+      onClick={(event) => {
+        event.currentTarget.focus();
+        press(by);
+      }}
     >
       <ChevronIcon className={by < 0 ? 'grip-handle__up' : 'grip-handle__down'} />
     </button>

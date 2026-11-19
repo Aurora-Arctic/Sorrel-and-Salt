@@ -13,7 +13,6 @@ import TableFrame from '../TableFrame';
 import { MoveFailedNotice, useOptimisticOrder } from './use-optimistic-order';
 import { SortableColumn } from '@/lib/sortable/column';
 import { useHelpSortableRow } from './sortable';
-import { SORTABLE_ROW } from '../GripHandle';
 import type { HelpOrderColumn, HelpOrderList, HelpOrderRow } from './types';
 import { cx } from '@/lib/class-names';
 
@@ -63,7 +62,7 @@ const OrderRow = ({
     <tr
       ref={setNodeRef}
       style={style}
-      className={cx('help-outline__order-row', SORTABLE_ROW, dragging && 'is-dragging')}
+      className={cx('help-outline__order-row', dragging && 'is-dragging')}
       {...tableRole('row')}
     >
       <td className="help-outline__grip-cell" {...stackCell('')}>

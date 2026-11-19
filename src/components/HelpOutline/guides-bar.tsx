@@ -10,7 +10,6 @@ import { byAudience, HELP_AUDIENCE_LABELS } from '../../lib/help-audience';
 import { PendingLink, usePendingNavigation } from '../../lib/navigation';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import { ReorderMode, ReorderToggle } from '../ReorderMode';
-import { SORTABLE_ROW } from '../GripHandle';
 import { cx } from '@/lib/class-names';
 import Spinner from '../Spinner';
 import HiddenEye from './eye';
@@ -58,7 +57,7 @@ const ReorderRow = ({
     <li
       ref={setNodeRef}
       style={style}
-      className={cx('help-outline__reorder-row', SORTABLE_ROW, dragging && 'is-dragging')}
+      className={cx('help-outline__reorder-row', dragging && 'is-dragging')}
     >
       {grip}
       <span className="help-outline__place" aria-busy={busy || undefined}>

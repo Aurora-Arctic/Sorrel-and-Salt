@@ -4,7 +4,7 @@ import { type ReactElement, useId, useRef } from 'react';
 import { chipColors } from '../../lib/chip-colors';
 import { LinkIcon } from './icons';
 import { useEntrySummary } from './summary';
-import GripHandle, { SORTABLE_ROW } from '../GripHandle';
+import GripHandle from '../GripHandle';
 import IconTip from '../IconTip';
 import TipAnchor, { type TipControls } from '../InfoTip/tip-anchor';
 import type { ComboboxEntryProps } from './types';
@@ -80,7 +80,6 @@ export function ComboboxEntry({
       ref={sortable?.setNodeRef}
       className={cx(
         'combobox__entry',
-        sortable && SORTABLE_ROW,
         colors && 'is-coloured',
         outlined && !colors && 'is-outlined',
         errorId && 'is-invalid',

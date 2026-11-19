@@ -655,10 +655,9 @@ $room: min(100%, max(6rem, var(--combobox-room, 0px)));
   min-width: 0;
 }
 
-// A sortable entry's handle: its grip and its text as one unboxed button the chip moves by, shrinking with the chip; `touch-action` is dnd-kit's ask so a touch drag moves the chip.
 // The chip's stepper floats under the chip from its leading edge, side by side, so showing it never widens the chip
-// or wraps the line. It hangs from the chip itself rather than the handle, with no gap, so the pointer keeps the chip's
-// hover on its way down; the control's text line under the last row of chips leaves it room inside the field.
+// or wraps the line. It hangs from the chip's bottom edge rather than the handle's. Out of the flow, it may cover the
+// line of chips or the text below, or hang outside the field when the chips and the text share one line.
 .combobox__entry .grip-handle {
   position: static;
 }
@@ -675,12 +674,7 @@ $room: min(100%, max(6rem, var(--combobox-room, 0px)));
   z-index: 1;
 }
 
-@media (hover: hover) {
-  .combobox__entry:hover {
-    z-index: 1;
-  }
-}
-
+// A sortable entry's handle: its grip and its text as one unboxed button the chip moves by, shrinking with the chip; `touch-action` is dnd-kit's ask so a touch drag moves the chip.
 .combobox__entry-handle {
   @include button-reset(grab);
 
