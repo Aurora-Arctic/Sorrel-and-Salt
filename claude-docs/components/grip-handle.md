@@ -24,7 +24,7 @@ It draws two things:
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A row with a position number (steps, wide tables) | Move Up over Move Down, laid over the number. It is positioned 8px after the grip, because the grip's hit area reaches 8px past its drawing and the box must not cover it. It has a hairline border, the control radius, the card surface, and the floating shadow. |
 | A help table's card at phone width                | Side by side, in the line after the grip (`grip-stepper-inline` in `src/scss/_mixins.scss`), under `container-to(data-table, $table-stack-width)`.                                                                                                                  |
-| A combobox chip                                   | Side by side, inside the chip, between its text and ×, so the order is grip, Move Up, Move Down, ×. At rest it takes no room (`max-inline-size: 0`), so the chip is as wide as its text; shown, it widens the chip.                                                 |
+| A combobox chip                                   | Side by side, floating just under the chip from its leading edge, drawn over the next line of chips. It is out of the flow (`position: absolute`), so showing it never widens the chip or wraps the line. The page order is still grip, Move Up, Move Down, ×.      |
 
 ## Guard
 
