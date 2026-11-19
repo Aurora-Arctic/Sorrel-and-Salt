@@ -56,7 +56,7 @@ import { emailPagePath, returnPathOf } from './account-email';
 import { LAST_USED_PROVIDER_COOKIE, SIGN_IN_TO_VERIFY_PATH } from './sign-in';
 import { signedInLanding } from './landing';
 import { e2eTrustedOrigins, plainSessionCookie } from './e2e-session-cookie';
-import { impersonation, impersonationEnabled } from './impersonation';
+import { impersonation, impersonationEnabled, impersonationTargetRefused } from './impersonation';
 import { breachedPasswordCheck } from './breached-password';
 import { HELD_PASSWORD_FIELDS } from './held-password-paths';
 import { isFreshSession } from './session-fresh';
@@ -178,6 +178,14 @@ const actingUser = defineRequestState<string | undefined>(() => undefined);
 const addressSwapped = defineRequestState<boolean>(() => false);
 
 // Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
+async function refuseUnfitTarget(ctx: HookContext) {
+  const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
+  if (typeof userId !== 'string') return;
+  const target = await ctx.context.internalAdapter.findUserById(userId);
+  if (target && impersonationTargetRefused(target as { id: string; deletedAt?: Date | null }))
+    throw new APIError('FORBIDDEN', { message: 'This user cannot be impersonated' });
+}
+
 const twoFactorTurnedOn = defineRequestState<boolean>(() => false);
 
 // Refusals are logged by user id, never address: a sign-in page must not
@@ -748,6 +756,8 @@ export const auth = betterAuth({
       // Declared so the update hook below can set it at the swap; the account notice job clears it.
       formerEmail: { type: 'string', required: false, input: false, returned: false },
       // NOT NULL with no database default, so every insert must supply these.
+      // Declared so the impersonation check can read it; Better Auth's own lookup ignores deletion.
+      deletedAt: { type: 'date', required: false, input: false, returned: false },
       createdBy: { type: 'string', input: false, returned: false },
       updatedBy: { type: 'string', input: false, returned: false },
     },
@@ -762,6 +772,7 @@ export const auth = betterAuth({
       if (PASSKEY_VERIFY_PATHS.has(ctx.path)) return pinPasskeyOrigin(ctx);
       if (ctx.path === '/passkey/delete-passkey') return keepAWayIn(ctx);
       if (ctx.path === '/sign-up/email') return answerHeldSignUp(ctx);
+      if (ctx.path === '/admin/impersonate-user') return refuseUnfitTarget(ctx);
     }),
     after: createAuthMiddleware(async (ctx) => {
       // A new account answers with the same body a held address does; only its session cookie differs.
