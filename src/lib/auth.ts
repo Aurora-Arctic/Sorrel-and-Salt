@@ -26,7 +26,13 @@ import { db } from '../db/connection';
 import { workspaceMembers } from '../modules/coven/schema/workspaces';
 import { users } from '../modules/identity/schema/users';
 import { defaultPasskeyName } from './passkey-name';
-import { findDemoWorkspace, removePasskeyKeepingAWayIn } from '../db/repository';
+import {
+  LOCKOUT_IDENTIFIER_PREFIX,
+  RESET_TOKEN_SECONDS,
+  findDemoWorkspace,
+  hashLockoutIdentifier,
+  removePasskeyKeepingAWayIn,
+} from '../db/repository';
 import {
   sessions,
   accounts,
@@ -335,9 +341,6 @@ async function mailExistingHolder({ user }: { user: { id: string } }) {
   });
 }
 
-/** How long a reset link lasts. Short, because Better Auth stores the reset token unhashed in `verifications`. */
-const RESET_TOKEN_SECONDS = 15 * 60;
-
 function endpointOrigin(): string {
   return new URL(getCurrentAuthEndpointContext().context.baseURL).origin;
 }
@@ -427,13 +430,7 @@ async function countFailure(ctx: HookContext, userId: string) {
 async function mailLockNotice(ctx: HookContext, userId: string, length: number) {
   const user = await ctx.context.internalAdapter.findUserById(userId);
   if (!user?.emailVerified || isPlaceholderEmail(user.email)) return;
-  const token = randomBytes(18).toString('base64url');
-  await ctx.context.internalAdapter.createVerificationValue({
-    value: user.id,
-    identifier: `reset-password:${token}`,
-    expiresAt: new Date(Date.now() + RESET_TOKEN_SECONDS * 1000),
-  });
-  // The job reads this token back when it sends, so the run carries the account id alone.
+  // The job mints the link's token when it sends, so the run carries the account id alone.
   await scheduleSecretLinkMail({
     kind: 'lockout',
     userId: user.id,
@@ -586,6 +583,13 @@ export const auth = betterAuth({
     usePlural: true,
     schema: { users, sessions, accounts, verifications, rateLimits, passkeys, twoFactors },
   }),
+  // Only the lockout mail's reset rows are stored as hashes; every other identifier stays as Better Auth writes it.
+  verification: {
+    storeIdentifier: {
+      default: 'plain',
+      overrides: { [LOCKOUT_IDENTIFIER_PREFIX]: { hash: hashLockoutIdentifier } },
+    },
+  },
   // Better Auth's default, stated so a bump cannot move it; counted in the database, as each instance would otherwise
   // count alone (claude-docs/auth/rate-limiting.md, "Rate limiting").
   rateLimit: {
