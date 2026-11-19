@@ -42,7 +42,12 @@ export class StaleWriteError extends GraphQLClientError {
   }
 }
 
+const FIX_FIELDS = 'Some fields need fixing before this can be saved.';
+
 /** The error a save throws for a form the browser's own check refused: a refusal, so the autosave hook does not retry it. */
 export function fieldsRefused(): GraphQLClientError {
-  throw new Error('Not implemented');
+  return new GraphQLClientError({
+    status: 400,
+    errors: [{ message: FIX_FIELDS, extensions: { code: 'VALIDATION' } }],
+  });
 }

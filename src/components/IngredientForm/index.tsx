@@ -25,7 +25,7 @@ import {
   readMirror,
   useAutosave,
 } from '../../lib/autosave';
-import { GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
+import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
 import { useViewerId } from '../../lib/viewer-id';
 import SaveStatus, { RecoveryNotice } from '../SaveStatus';
 import { useSaveOnClose } from '../SpellBuilder/save-on-close';
@@ -211,14 +211,6 @@ const isPanelState = (name: string): boolean => /(^|\.)referencePanelOpen$/.test
 
 /** The error path of the refusal when a write would end another entry's redirect. */
 const END_REDIRECT = 'endRedirect';
-
-const FIX_FIELDS = 'Some fields need fixing before this can be saved.';
-
-const fieldsRefused = (): GraphQLClientError =>
-  new GraphQLClientError({
-    status: 400,
-    errors: [{ message: FIX_FIELDS, extensions: { code: 'VALIDATION' } }],
-  });
 
 interface AutosaveValue {
   fields: IngredientFormValues;
