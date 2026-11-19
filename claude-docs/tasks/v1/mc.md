@@ -791,7 +791,7 @@ _Acceptance criteria:_
 
 - The three writers in `write.ts` AND `readableSpells(membership)` for spells.
 - A test calls the writer directly with a spell the caller cannot read and sees it refused, with the service's read removed.
-- `UpdateSpellInputSchema` is recorded as refusing, or is made to refuse, a null revision.
+- `UpdateSpellInputSchema` accepts a null revision on purpose: the autosave design uses it for a save that read no revision (`claude-docs/autosave.md`, "The server's half"), and `tests/modules/grimoire/validation/spell.test.ts` pins it. The writer's readable-spell check, not the revision, is what keeps a null revision from reaching another member's private spell.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.48 — Refuse Seed Drops On Non-Local Databases** · 1h
