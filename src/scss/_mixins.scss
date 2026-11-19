@@ -1172,6 +1172,14 @@ $heading-line-heights: (
   }
 }
 
+// A grip's stepper (GripHandle) with its buttons side by side, in the line after the grip, for a list whose rows have no number to lay it over.
+@mixin grip-stepper-inline {
+  position: static;
+  flex-direction: row;
+  margin-inline-start: space(3);
+  transform: none;
+}
+
 // Every Edit control wears it: the accent green, set apart from a ×.
 @mixin icon-button-edit {
   color: $accent;

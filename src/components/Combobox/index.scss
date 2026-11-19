@@ -19,15 +19,6 @@ $room: min(100%, max(6rem, var(--combobox-room, 0px)));
   min-width: 0;
 }
 
-// An ordered list's Reorder toggle, at the end of the line over the control, under the field's label. Its tip's wrapper
-// is the box's one direct icon-tip child.
-.combobox > .icon-tip:has(> .combobox__reorder) {
-  display: block;
-  width: fit-content;
-  margin-inline-start: auto;
-  margin-block-end: space(1);
-}
-
 // `.input`'s edge, fill and states, as a flex row that wraps: the entries, the text, then the indicators; compounded with `.input` so a lone class does not lose to `body .input`
 // (claude-docs/components/combobox.md, "Control").
 .input.combobox__control {
@@ -665,10 +656,33 @@ $room: min(100%, max(6rem, var(--combobox-room, 0px)));
 }
 
 // A sortable entry's handle: its grip and its text as one unboxed button the chip moves by, shrinking with the chip; `touch-action` is dnd-kit's ask so a touch drag moves the chip.
-// The chip's handle is the whole text button, with no touch target reaching past it, so the first move button needs no
-// gap to keep clear of one (GripHandle's own gap would cost the text 12px on a phone).
-.combobox__entry .combobox__entry-handle + .grip-handle__move {
+// The chip's stepper sits in its line, between the text and ×, and takes no room until it shows, so a chip at rest is
+// as wide as its text. The handle is the whole text button, with no hit area reaching past it to keep clear of.
+.combobox__entry .grip-handle__stepper {
+  @include grip-stepper-inline;
+
+  max-inline-size: 0;
   margin-inline-start: 0;
+  overflow: hidden;
+  border-width: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+@mixin chip-stepper-shown {
+  max-inline-size: none;
+  margin-inline-start: space(1);
+}
+
+.combobox__entry:focus-within .grip-handle__stepper {
+  @include chip-stepper-shown;
+}
+
+// Not on a touch screen, which keeps :hover on the last chip tapped (GripHandle).
+@media (hover: hover) {
+  .combobox__entry:hover .grip-handle__stepper {
+    @include chip-stepper-shown;
+  }
 }
 
 .combobox__entry-handle {

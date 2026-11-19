@@ -9,7 +9,7 @@ import { EditIcon } from '../../IngredientForm/icons';
 import { formatQuantity } from '@/lib/formats';
 import { QUANTITY_HINT } from '@/lib/quantity-rule';
 import { SelectField, TextField } from '../../Field';
-import GripHandle from '../../GripHandle';
+import GripHandle, { SORTABLE_ROW } from '../../GripHandle';
 import SafetyNote, { SafetyMark } from '../../SafetyNote';
 import StepRow from '../../StepRow';
 import OneOffBadge from '../../StepRow/one-off-badge';
@@ -103,6 +103,7 @@ export function BuilderStepRow({
       }}
       className={cx(
         'spell-step',
+        SORTABLE_ROW,
         'step-row--card',
         instruction && 'step-row--instruction',
         sortable.isDragging && 'is-dragging',

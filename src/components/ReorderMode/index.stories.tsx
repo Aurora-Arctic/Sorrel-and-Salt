@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { type ReactElement, useState } from 'react';
-import { ReorderMode, ReorderToggle, useReorderMode } from '.';
+import type { Route } from 'next';
+import HelpGuidesBar from '../HelpOutline/guides-bar';
+import type { HelpOutlineGuide, HelpOutlineOrderGuide } from '../HelpOutline/types';
+
+// The one list with a Reorder Mode is the Guides bar, so the mode is shown in it rather than round a stand-in list.
 
 const meta = {
   title: 'Controls / Reorder Mode',
@@ -8,28 +11,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function State(): ReactElement {
-  const { reordering } = useReorderMode();
-  return <p>{reordering ? 'Move Up and Move Down show.' : 'Each grip shows alone.'}</p>;
-}
+const order: HelpOutlineOrderGuide[] = [
+  { id: 'g1', title: 'Testwort Basics', audience: 'public', shown: true },
+  { id: 'g2', title: 'Testwort Stock', audience: 'public', shown: true },
+  { id: 'g3', title: 'Testwort Drafts', audience: 'public', shown: false },
+  { id: 'g4', title: 'Testwort Review', audience: 'staff', shown: true },
+];
 
-export const Off: Story = {
-  render: () => (
-    <ReorderMode name="Steps">
-      <ReorderToggle />
-      <State />
-    </ReorderMode>
-  ),
+const guides: HelpOutlineGuide[] = order.map((guide, index) => ({
+  ...guide,
+  kind: 'guide',
+  position: index,
+  editHref: `/keepers/help/${guide.id}` as Route,
+  href: `/keepers/help/${guide.id}` as Route,
+  subPages: 0,
+  current: index === 0,
+}));
+
+export const Guides: Story = {
+  render: () => <HelpGuidesBar guides={guides} order={order} others={[]} />,
 };
-
-function Held(): ReactElement {
-  const [on, setOn] = useState(true);
-  return (
-    <ReorderMode name="Guides" on={on} onChange={setOn}>
-      <ReorderToggle />
-      <State />
-    </ReorderMode>
-  );
-}
-
-export const On: Story = { render: () => <Held /> };

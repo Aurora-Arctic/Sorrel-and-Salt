@@ -339,21 +339,10 @@
   block-size: 1lh;
 }
 
-// The order table's Reorder toggle: in the grip column's heading on a wide table, on its own line over the cards,
-// whose headings are hidden. display: none, not hidden from sight alone, so only one copy is ever named.
-.help-outline__reorder-line {
-  margin-block-end: space(2);
-}
-
-@include container-from(data-table, #{$table-stack-width}) {
-  .help-outline__reorder-line {
-    display: none;
-  }
-}
-
+// A card has no number beside its grip to lay the stepper over, so its buttons sit side by side after the grip.
 @include container-to(data-table, #{$table-stack-width}) {
-  .help-outline__grip-cell .reorder-toggle {
-    display: none;
+  .help-outline__grip-cell .grip-handle__stepper {
+    @include grip-stepper-inline;
   }
 }
 
