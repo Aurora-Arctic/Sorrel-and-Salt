@@ -165,12 +165,10 @@ export function SpellSteps({
   return (
     <section className="spell-steps" ref={root} aria-labelledby={headingId}>
       <div className="spell-steps__head">
-        <div className="spell-steps__title">
-          {/* h4: the jar sits in the builder's Jar section, whose heading is an h3. */}
-          <h4 className="spell-steps__heading" id={headingId}>
-            What Goes In
-          </h4>
-        </div>
+        {/* h4: the jar sits in the builder's Jar section, whose heading is an h3. */}
+        <h4 className="spell-steps__heading" id={headingId}>
+          What Goes In
+        </h4>
         {steps.length > 0 && <p className="spell-steps__summary">{counts}</p>}
       </div>
       {/* One grid holds the list, then the add row: the box and Add Instruction, beneath the

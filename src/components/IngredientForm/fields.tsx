@@ -297,7 +297,6 @@ export function ListField({
         <Combobox
           id={boxId}
           label={entry}
-
           value={text}
           onChange={(typed) => {
             clearRefusal();

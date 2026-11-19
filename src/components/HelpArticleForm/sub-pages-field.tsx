@@ -97,7 +97,6 @@ export function HelpSubPagesField({
       <Combobox
         id={`${id}-box`}
         label="Add Sub Page"
-
         value={text}
         onChange={setText}
         onPick={(picked) => {
