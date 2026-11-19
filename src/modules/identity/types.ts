@@ -1,4 +1,4 @@
-import type { OriginNotifier } from '../../lib/types';
+import type { OriginNotifier, Page, PagePosition } from '../../lib/types';
 import type { userAccessPauses } from './schema/user-access-pauses';
 import type { userPrivilegeChanges } from './schema/user-privilege-changes';
 import type { users } from './schema/users';
@@ -161,3 +161,87 @@ export type AccountNotice =
   | { kind: 'account-exists'; userId: string; origin: string }
   | { kind: 'password-changed'; userId: string; origin: string; how: 'reset' | 'change' | 'set' }
   | { kind: 'change-completed'; userId: string; origin: string };
+
+/** What the keeper Users page asks for, as its address reads. */
+export interface KeeperUsersQuery {
+  /** The name-or-email filter, blank for none. */
+  query: string;
+  awaitingApproval: boolean;
+  role?: UserRow['role'];
+  timedOut: boolean;
+  paused: boolean;
+  /** An encoded cursor from the address; one this list will not cast gives the first page. */
+  after?: string;
+  before?: string;
+  /** `?user=` as written, which the service checks names a listed live user. */
+  user?: string;
+}
+
+/** One row of the keeper Users list, with each fact the row shows read for it. */
+export type KeeperUserRow = Pick<
+  UserRow,
+  | 'id'
+  | 'name'
+  | 'email'
+  | 'role'
+  | 'canCreateWorkspace'
+  | 'createdAt'
+  | 'emailVerified'
+  | 'agreedTermsVersion'
+  | 'agreedDisclaimerVersion'
+  | 'agreedEthicsVersion'
+> & {
+  providers: readonly string[];
+  hasPasskey: boolean;
+  primaryAdmin: boolean;
+  /** Absent when no support time-out stands; `until` null for one with no end. */
+  supportTimeout?: { until: Date | null };
+  /** Absent when no site access pause stands; `until` null for one with no end. */
+  accessPause?: { until: Date | null };
+};
+
+export interface KeeperNamedPerson {
+  id: string;
+  name: string;
+}
+
+/** A support time-out or a site access pause on the opened user, with who set and lifted it named. */
+export interface KeeperSanctionEntry {
+  id: string;
+  until: Date | null;
+  note: string | null;
+  createdAt: Date;
+  liftedAt: Date | null;
+  /** Null if no live account holds the id. */
+  setBy: KeeperNamedPerson | null;
+  liftedBy: KeeperNamedPerson | null;
+}
+
+/** A coven the opened user holds a seat in, by name and role only. */
+export interface KeeperUserCoven {
+  workspaceId: string;
+  name: string;
+  slug: string;
+  role: 'owner' | 'member' | 'viewer';
+  joinedAt: Date;
+}
+
+/** The user `?user=` names, as the user modal shows them. */
+export interface KeeperOpenedUser {
+  user: Omit<KeeperUserRow, 'supportTimeout' | 'accessPause'>;
+  memberships: readonly KeeperUserCoven[];
+  timeouts: (KeeperSanctionEntry & { note: string })[];
+  /** Undefined for the primary keeper and the asking keeper's own account, whose access no one pauses. */
+  pauses: KeeperSanctionEntry[] | undefined;
+}
+
+/** Everything the keeper Users page draws, read for one keeper. */
+export interface KeeperUsersPage {
+  users: KeeperUserRow[];
+  pageInfo: Page<unknown>['pageInfo'];
+  position: PagePosition;
+  totalCount: number;
+  canImpersonate: boolean;
+  /** Undefined when no `?user=` was asked, or it names no listed live user. */
+  opened: KeeperOpenedUser | undefined;
+}

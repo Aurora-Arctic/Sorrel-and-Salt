@@ -41,3 +41,8 @@ export class StaleWriteError extends GraphQLClientError {
     this.currentRevision = currentRevision;
   }
 }
+
+/** The error a save throws for a form the browser's own check refused: a refusal, so the autosave hook does not retry it. */
+export function fieldsRefused(): GraphQLClientError {
+  throw new Error('Not implemented');
+}

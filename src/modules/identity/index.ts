@@ -10,6 +10,7 @@ export * from './services/editor-names';
 export * from './services/email';
 export * from './services/invitation-acceptance';
 export * from './services/invitation-cards';
+export * from './services/keeper-users-page';
 export * from './services/name';
 export * from './services/password';
 export * from './services/privilege-changes';
@@ -56,6 +57,11 @@ export type {
   InvitationRefusal,
   InvitationSender,
   InvitationStanding,
+  KeeperOpenedUser,
+  KeeperUserCoven,
+  KeeperUserRow,
+  KeeperUsersPage,
+  KeeperUsersQuery,
   PasswordSetter,
   PrimaryAdminOutcome,
   PrivilegeChangeFilter,

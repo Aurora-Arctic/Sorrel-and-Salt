@@ -20,6 +20,7 @@ import {
   countPrivilegeChanges,
   countUsers,
   createAdminInvitation,
+  getKeeperUsersPage,
   grantWorkspaceCreation,
   listPendingAdminInvitations,
   listPrivilegeChanges,
@@ -107,6 +108,16 @@ type Call = (session: Session) => Promise<unknown>;
 const PEOPLE_PAGE: [string, Call][] = [
   ['listUsers', (session) => listUsers(session, {}, PAGE)],
   ['countUsers', (session) => countUsers(session, {}, undefined)],
+  [
+    'getKeeperUsersPage',
+    (session) =>
+      getKeeperUsersPage(session, {
+        query: '',
+        awaitingApproval: false,
+        timedOut: false,
+        paused: false,
+      }),
+  ],
   ['setUserRole', (session) => setUserRole(session, PLAIN, 'curator')],
   ['grantWorkspaceCreation', (session) => grantWorkspaceCreation(session, PLAIN)],
   ['revokeWorkspaceCreation', (session) => revokeWorkspaceCreation(session, A.id)],
