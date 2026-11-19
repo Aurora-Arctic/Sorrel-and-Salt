@@ -26,6 +26,7 @@ import { db } from '../db/connection';
 import { workspaceMembers } from '../modules/coven/schema/workspaces';
 import { users } from '../modules/identity/schema/users';
 import { defaultPasskeyName } from './passkey-name';
+import { revokeOtherSessions } from './other-sessions';
 import {
   LOCKOUT_IDENTIFIER_PREFIX,
   RESET_TOKEN_SECONDS,
@@ -176,6 +177,9 @@ const actingUser = defineRequestState<string | undefined>(() => undefined);
 // Set by the update hook when it writes a change link's swap, so the hooks that follow know the swap verified the row.
 const addressSwapped = defineRequestState<boolean>(() => false);
 
+// Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
+const twoFactorTurnedOn = defineRequestState<boolean>(() => false);
+
 // Refusals are logged by user id, never address: a sign-in page must not
 // reveal that an address is special.
 const UNQUALIFIED = new Set<PrimaryAdminOutcome>([
@@ -285,6 +289,7 @@ async function keepAWayIn(ctx: HookContext) {
       message: 'This passkey is the only way to sign in to this account, so it cannot be removed',
     });
   }
+  await revokeOtherSessions(ctx);
   return ctx.json({ status: true });
 }
 
@@ -878,6 +883,10 @@ export const auth = betterAuth({
           await claimForVerifiedAccount(user, ctx);
           if ((await hasRequestState()) && (await addressSwapped.get())) {
             await finishVerifiedAddress(user, ctx?.request);
+            if (ctx) await revokeOtherSessions(ctx);
+          }
+          if (ctx && (await hasRequestState()) && (await twoFactorTurnedOn.get())) {
+            await revokeOtherSessions(ctx);
           }
         },
         // The same self-stamp as the create hook, outside `withAudit` for the
@@ -905,6 +914,7 @@ export const auth = betterAuth({
             data.verificationSentAt = null;
             await addressSwapped.set(true);
           }
+          if (patch.twoFactorEnabled === true) await twoFactorTurnedOn.set(true);
           // And the address being left is held for its notice, which reads it from the row.
           const leaving =
             typeof patch.email === 'string' && actor

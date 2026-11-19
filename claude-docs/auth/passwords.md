@@ -232,6 +232,9 @@ the forms are
   password to `/change-password`. A `before` hook sets `revokeOtherSessions: true`
   whatever the request says, so every other session is signed out and the one that
   made the change is kept.
+- **Other changes that end sessions.** An email change's swap, a passkey's removal
+  and two-factor turning on each sign out every other session and keep the one
+  that made the change, through `revokeOtherSessions` in `src/lib/other-sessions.ts`.
 - **The rules.** `/reset-password` and `/change-password` are hashed through
   `ctx.password.hash`, so the length rules and the breached-password check, failing
   closed, hold for both as they do at sign-up. No rule makes anyone change a
