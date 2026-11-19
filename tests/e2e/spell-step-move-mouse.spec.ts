@@ -35,6 +35,7 @@ for (const width of [DESKTOP_WIDTH, PHONE_WIDTH]) {
     await expect(down).not.toHaveAttribute('aria-disabled', 'true');
 
     // No `force`: the click lands where the pointer is, so a control drawn over the button takes it instead.
+    await page.getByRole('button', { name: 'Move Testwort', exact: true }).click();
     await down.click({ timeout: 5000 });
     await expect(steps.first()).toContainText('Testroot');
     await expect(steps.nth(1)).toContainText('Testwort');
