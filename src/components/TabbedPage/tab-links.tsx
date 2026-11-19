@@ -60,6 +60,26 @@ const TabLinks = ({ tabs, open: openTab }: TabLinksProps): ReactElement => {
     observer.observe(link);
     return () => observer.disconnect();
   }, [marked]);
+  // A fade at each edge where tabs are hidden (claude-docs/components/tabbed-page.md, "The fade cue"): the row's own attributes, read by its mask.
+  useLayoutEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    const cue = () => {
+      const hidden = row.scrollWidth - row.clientWidth;
+      const at = Math.abs(row.scrollLeft);
+      row.toggleAttribute('data-clip-start', hidden > 1 && at > 1);
+      row.toggleAttribute('data-clip-end', hidden > 1 && at < hidden - 1);
+    };
+    cue();
+    row.addEventListener('scroll', cue, { passive: true });
+    if (typeof ResizeObserver === 'undefined') return () => row.removeEventListener('scroll', cue);
+    const observer = new ResizeObserver(cue);
+    observer.observe(row);
+    return () => {
+      row.removeEventListener('scroll', cue);
+      observer.disconnect();
+    };
+  }, [tabs]);
   return (
     <ul ref={track} className="tabbed-page__row" aria-busy={pending || undefined}>
       <li ref={pill} className="tabbed-page__pill" aria-hidden="true" />

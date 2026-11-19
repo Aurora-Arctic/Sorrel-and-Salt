@@ -474,7 +474,6 @@ const HelpArticleForm = ({
             <HelpShownSwitch
               title={title || 'New Row'}
               shown={shown}
-              label="Shown"
               onChange={(next) => setValue('shown', next, { shouldDirty: true })}
             />
           </div>

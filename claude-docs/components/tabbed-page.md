@@ -52,6 +52,10 @@ The pill is one element beneath the links, placed by `tab-links.tsx` under the o
 - **Motion.** The skeleton fades in over 150ms as the press takes the old content away, and the new content fades in over 200ms (`data-arrived` on the content area, set only after a tab switch, so a direct request's content shows at once). The skeleton is shown at once, not held back: the press has already removed the old content, so a held-back skeleton would leave the panel blank. Under `prefers-reduced-motion: reduce` the shimmer becomes the loading standard's one slow opacity pulse, never still shapes ([`../loading.md`](../loading.md)).
 - **What a screen reader hears.** The shapes are `aria-hidden`; the one status is a visually hidden `<output>` saying the tab is loading.
 
+### The fade cue
+
+- **A fade shows where tabs are hidden.** `tab-links.tsx` sets `data-clip-start` and `data-clip-end` on the row while tabs lie past that edge, from its scroll and its size, and `index.scss` masks that edge to transparent. A row that fits, or is at an end, shows no fade there.
+
 ## The header at narrow widths
 
 Widths are the header's own (a container query on `page-header`). All thresholds are tokens: `$narrow-column` (28rem), `$tabbed-plus-width` (680px), `$tabbed-reflow-width` (536px), `$tabbed-reflow-width-labelled` (700px), `$tabbed-action-below-width` (400px), `$add-below-width` (350px).
