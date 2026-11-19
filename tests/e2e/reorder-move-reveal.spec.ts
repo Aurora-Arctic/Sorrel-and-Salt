@@ -11,8 +11,9 @@ import { seedCoven } from './stories/coven-ingredients';
 import { hydrated } from './waits';
 
 // Every sortable list draws its grips with no Reorder toggle, and a row's Move Up and Move Down show only while the
-// pointer is over the row or the focus is inside it; the Guides list keeps its Reorder Mode, and inside it rows behave
-// the same (claude-docs/components/grip-handle.md). Only a real layout shows what is on screen and what a press lands on.
+// focus is inside the row, never for a pointer over it; the Guides list keeps its Reorder Mode, and inside it rows
+// behave the same (claude-docs/components/grip-handle.md). Only a real layout shows what is on screen and what a press
+// lands on.
 
 test.beforeAll(async () => {
   await recreateE2eDatabase();
@@ -47,9 +48,9 @@ async function expectTargetAtLeast24(control: Locator): Promise<void> {
 }
 
 /**
- * The reveal on one row, against a second row that must stay hidden: at rest, on hover, and on focus, then the Tab
- * order from the grip, each target's size, and the axe scan with the buttons shown. The caller leaves the focus
- * outside both rows.
+ * The reveal on one row, against a second row that must stay hidden: at rest, under a pointer, and after a click on
+ * the grip, then the Tab order from the grip, each target's size, the axe scan with the buttons shown, and the hide
+ * once the focus leaves. The caller leaves the focus outside both rows.
  */
 async function proveReveal(page: Page, target: SortableRow, other: SortableRow): Promise<void> {
   // Precondition: both rows are drawn with their grips.
@@ -64,14 +65,20 @@ async function proveReveal(page: Page, target: SortableRow, other: SortableRow):
     await expect.poll(() => isSeen(button)).toBe(false);
   }
 
+  // A pointer over the row shows nothing: the buttons stay off screen and a press there does not reach them.
   await target.row.hover();
+  await expect.poll(() => target.row.evaluate((row) => row.matches(':hover'))).toBe(true);
+  for (const button of [target.up, target.down]) {
+    expect(await isSeen(button)).toBe(false);
+    expect(await hitTarget(button)).toEqual({ width: 0, height: 0 });
+  }
+
+  // A click on the grip shows them, and they stay once the pointer has left, as the focus holds them.
+  await target.grip.click();
+  await page.mouse.move(0, 0);
+  await expect(target.grip).toBeFocused();
   await expect.poll(() => isSeen(target.up)).toBe(true);
   await expect.poll(() => isSeen(target.down)).toBe(true);
-  await expect.poll(() => isSeen(other.up)).toBe(false);
-
-  await page.mouse.move(0, 0);
-  await target.grip.focus();
-  await expect.poll(() => isSeen(target.up)).toBe(true);
   await expect.poll(() => isSeen(other.up)).toBe(false);
 
   await page.keyboard.press('Tab');
@@ -83,6 +90,11 @@ async function proveReveal(page: Page, target: SortableRow, other: SortableRow):
   await expectTargetAtLeast24(target.down);
 
   await assertNoAccessibilityViolations(page);
+
+  // Focus leaving the row hides them again.
+  await blur(page);
+  await expect.poll(() => isSeen(target.up)).toBe(false);
+  await expect.poll(() => isSeen(target.down)).toBe(false);
 }
 
 /** Move Down on the first of two rows moves it one place, keeps the focus and the buttons, and each end is unavailable. */
@@ -119,21 +131,26 @@ const gripOrder = (within: Locator) =>
 const blur = (page: Page) =>
   page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
 
-/** A new spell with two one-off steps, Testwort then Testroot. */
-async function openSpellWithTwoSteps(page: Page, name: string, domain: string): Promise<Locator> {
+/** A new spell with one-off steps, in order: Testwort then Testroot unless `names` says otherwise. */
+async function openSpellWithSteps(
+  page: Page,
+  name: string,
+  domain: string,
+  names: string[] = ['Testwort', 'Testroot'],
+): Promise<Locator> {
   const coven = await seedCoven(page, name, domain, { A: 'owner', B: 'member' });
   await signInAgainAs(page, coven.users.B);
   await page.goto(`/coven/${coven.slug}/grimoire`);
   await page.getByRole('link', { name: 'New Spell' }).click();
   await page.getByRole('dialog', { name: 'New Spell' }).waitFor();
-  for (const step of ['Testwort', 'Testroot']) {
+  for (const step of names) {
     await page.getByRole('combobox', { name: 'Add to Jar' }).fill(step);
     await page.getByRole('option', { name: `Add "${step}" as a one-off ingredient` }).click();
     // A new step opens; closed, it leaves the next pick's list uncovered at a phone.
     await page.getByRole('button', { name: `Close ${step}`, exact: true }).click();
   }
   const steps = page.getByRole('list', { name: 'Steps' });
-  await expect(steps.getByRole('button', { name: GRIP_NAME })).toHaveCount(2);
+  await expect(steps.getByRole('button', { name: GRIP_NAME })).toHaveCount(names.length);
   return steps;
 }
 
@@ -176,10 +193,10 @@ async function openSubPageTable(page: Page, guide: string): Promise<Locator> {
 }
 
 test.describe('at a desktop width', () => {
-  test('spell steps: no Reorder Steps toggle, and each step reveals its Move buttons on hover and focus', async ({
+  test('spell steps: no Reorder Steps toggle, and each step reveals its Move buttons on focus, never on hover', async ({
     page,
   }) => {
-    const steps = await openSpellWithTwoSteps(page, 'Fixture Coven Reveal', 'reveal-steps.test');
+    const steps = await openSpellWithSteps(page, 'Fixture Coven Reveal', 'reveal-steps.test');
     const testwort = sortableRow(steps, 'listitem', 'Testwort');
     const testroot = sortableRow(steps, 'listitem', 'Testroot');
 
@@ -187,10 +204,18 @@ test.describe('at a desktop width', () => {
     await expect.soft(page.getByRole('button', { name: 'Reorder Steps' })).toHaveCount(0);
     await blur(page);
     await proveReveal(page, testroot, testwort);
+
+    // Focus on another control in the same row is not focus on its grip, so the arrows stay hidden.
+    const edit = testroot.row.getByRole('button', { name: 'Edit Testroot', exact: true });
+    await edit.focus();
+    await expect(edit).toBeFocused();
+    for (const button of [testroot.up, testroot.down]) expect(await isSeen(button)).toBe(false);
+    await blur(page);
+
     await proveMoveDown(page, testwort, testroot, () => gripOrder(steps), ['Testwort', 'Testroot']);
   });
 
-  test('a guide’s sub page table: no Reorder toggle, and each row reveals its Move buttons on hover and focus', async ({
+  test('a guide’s sub page table: no Reorder toggle, and each row reveals its Move buttons on focus, never on hover', async ({
     page,
   }) => {
     const [first, second] = ['Testwort Reveal Bark', 'Testwort Reveal Pith'];
@@ -216,7 +241,7 @@ test.describe('at a desktop width', () => {
     );
   });
 
-  test('the FAQ table: no Reorder toggle, and each row reveals its Move buttons on hover and focus', async ({
+  test('the FAQ table: no Reorder toggle, and each row reveals its Move buttons on focus, never on hover', async ({
     page,
   }) => {
     const [first, second] = ['Why Testwort Reveal?', 'Why Testroot Reveal?'];
@@ -242,7 +267,7 @@ test.describe('at a desktop width', () => {
     await proveReveal(page, sortableRow(table, 'row', second), sortableRow(table, 'row', first));
   });
 
-  test('an ordered combobox’s chips: no Reorder toggle, and each chip reveals its Move buttons on hover and focus', async ({
+  test('an ordered combobox’s chips: no Reorder toggle, and each chip reveals its Move buttons on focus, never on hover', async ({
     page,
   }) => {
     const [first, second] = ['Testwort Chip Bark', 'Testwort Chip Pith'];
@@ -260,7 +285,7 @@ test.describe('at a desktop width', () => {
     await proveMoveDown(page, bark, pith, () => gripOrder(field), [first, second]);
   });
 
-  test('the Guides list in Reorder Mode: each guide reveals its Move buttons on hover and focus', async ({
+  test('the Guides list in Reorder Mode: each guide reveals its Move buttons on focus, never on hover', async ({
     page,
   }) => {
     const { userId } = await signInAs(page, 'e@reveal-guides.test', ['discord'], 'admin');
@@ -324,7 +349,7 @@ test.describe('on a touch phone', () => {
   test.use(PHONE_TOUCH);
 
   test('tapping a step’s grip shows that step’s Move buttons and no other’s', async ({ page }) => {
-    const steps = await openSpellWithTwoSteps(page, 'Fixture Coven Tap', 'reveal-tap.test');
+    const steps = await openSpellWithSteps(page, 'Fixture Coven Tap', 'reveal-tap.test');
     const testwort = sortableRow(steps, 'listitem', 'Testwort');
     const testroot = sortableRow(steps, 'listitem', 'Testroot');
     await blur(page);
@@ -336,6 +361,29 @@ test.describe('on a touch phone', () => {
     await expect.poll(() => isSeen(testroot.up)).toBe(true);
     await expect.poll(() => isSeen(testroot.down)).toBe(true);
     await expect.poll(() => isSeen(testwort.up)).toBe(false);
+  });
+
+  test('tapping Move Down twice moves a step two places, its Move buttons shown between the taps', async ({
+    page,
+  }) => {
+    const names = ['Testwort', 'Testroot', 'Testbark'];
+    const steps = await openSpellWithSteps(
+      page,
+      'Fixture Coven Tap Twice',
+      'reveal-tap-twice.test',
+      names,
+    );
+    const testwort = sortableRow(steps, 'listitem', 'Testwort');
+    await blur(page);
+    await expect.poll(() => gripOrder(steps)).toEqual(names);
+
+    await testwort.grip.tap();
+    await expect.poll(() => isSeen(testwort.down)).toBe(true);
+    await testwort.down.tap();
+    await expect.poll(() => gripOrder(steps)).toEqual(['Testroot', 'Testwort', 'Testbark']);
+    expect(await isSeen(testwort.down)).toBe(true);
+    await testwort.down.tap();
+    await expect.poll(() => gripOrder(steps)).toEqual(['Testroot', 'Testbark', 'Testwort']);
   });
 
   test('tapping a sub page card’s grip shows that card’s Move buttons and no other’s', async ({
