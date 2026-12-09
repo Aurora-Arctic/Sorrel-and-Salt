@@ -1,6 +1,7 @@
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   LIST_ITEM_MAX_LENGTH,
+  SEARCH_TEXT_MAX_LENGTH,
   TEXT_LIST_LIMIT,
   TEXT_MAX_LENGTH,
   TITLE_MAX_LENGTH,
@@ -13,7 +14,13 @@ import {
 import { CupboardEntryInput } from '@/modules/ingredients/validation/cupboard-entry';
 import { ReferenceInput } from '@/modules/ingredients/validation/reference';
 import { StockInput } from '@/modules/ingredients/validation/stock';
-import { distinctTexts, expectCap, rowIds, textOf } from '../../../support/input-caps';
+import {
+  distinctTexts,
+  expectCap,
+  rowIds,
+  searchTextOf,
+  textOf,
+} from '../../../support/input-caps';
 
 describe('a cupboard entry', () => {
   it.each([
@@ -104,5 +111,17 @@ describe.each([
 
   it.each(['categoryIds', 'deityIds'])('caps how many %s it takes', (field) => {
     expectCap(schema, (count) => ({ [field]: rowIds(count) }), FILTER_LIST_LIMIT, [field]);
+  });
+
+  it('caps its search text', () => {
+    expectCap(schema, (length) => ({ query: textOf(length) }), SEARCH_TEXT_MAX_LENGTH, ['query']);
+  });
+
+  it('counts quoted phrases and exclusions toward the search text cap', () => {
+    // Precondition: the text holds a quoted phrase and an exclusion.
+    expect(searchTextOf(SEARCH_TEXT_MAX_LENGTH + 1)).toMatch(/"[^"]+" -\p{L}/u);
+    expectCap(schema, (length) => ({ query: searchTextOf(length) }), SEARCH_TEXT_MAX_LENGTH, [
+      'query',
+    ]);
   });
 });

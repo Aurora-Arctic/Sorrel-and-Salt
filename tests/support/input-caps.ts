@@ -2,9 +2,20 @@ import { randomUUID } from 'node:crypto';
 import { expect } from 'vitest';
 import type { ZodType } from 'zod';
 import { ValidationError } from '@/lib/errors';
+import { limitMessage } from '@/lib/formats';
+import type { Answer } from './graphql/types';
 
 /** Text of exactly `length` characters that every format leaves as it is. */
 export const textOf = (length: number) => 'a'.repeat(length);
+
+const PHRASES = '"testwort hearth" -bramble ';
+
+/**
+ * A search text of exactly `length` characters made of quoted phrases and `-` exclusions, ending on a letter so no trim
+ * shortens it.
+ */
+export const searchTextOf = (length: number) =>
+  `${PHRASES.repeat(Math.ceil(length / PHRASES.length)).slice(0, length - 1)}x`;
 
 /** `count` different short texts, so a list refusing repeats does not refuse them first. */
 export const distinctTexts = (count: number) =>
@@ -31,6 +42,20 @@ export async function expectRefusedAt(promise: Promise<unknown>, path: readonly 
   const refusal = await refusalOf(promise);
   expect(refusal, 'refused as invalid input').toBeInstanceOf(ValidationError);
   expect((refusal as ValidationError).issues.map((issue) => issue.path)).toContainEqual(path);
+}
+
+/** A GraphQL answer refused as invalid input at `path`, with the limit's own message. */
+export function expectAnswerRefusedAt(
+  answer: Answer<unknown>,
+  path: readonly (string | number)[],
+  limit: number,
+) {
+  const [error] = answer.errors ?? [];
+  expect(error?.extensions?.code, 'refused as invalid input').toBe('VALIDATION');
+  expect(error?.extensions?.fieldErrors).toContainEqual({
+    path: [...path],
+    message: limitMessage(limit),
+  });
 }
 
 /**

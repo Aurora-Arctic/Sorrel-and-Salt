@@ -10,3 +10,5 @@ export const LIST_ITEM_MAX_LENGTH = 100;
 export const TEXT_LIST_LIMIT = 50;
 /** The cap on the categories assigned to one ingredient, form, or spell. */
 export const CATEGORY_ID_LIMIT = 60;
+/** The cap on a search text, its quoted phrases and `-` exclusions included. */
+export const SEARCH_TEXT_MAX_LENGTH = 200;
