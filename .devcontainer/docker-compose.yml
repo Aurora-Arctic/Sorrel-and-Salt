@@ -40,6 +40,12 @@ services:
       # Where `npx skills add --global` keeps a skill's files; ~/.claude/skills
       # holds only a link to each, which a rebuild would leave pointing nowhere.
       - ./agents-home:/home/node/.agents:cached
+      # OpenCode's sessions and logins (data), global config and downloaded
+      # plugins (cache), in git-ignored Docker/opencode-home, kept the same
+      # way. Its state dir (prompt history) is left to reset on a rebuild.
+      - ./opencode-home/data:/home/node/.local/share/opencode:cached
+      - ./opencode-home/config:/home/node/.config/opencode:cached
+      - ./opencode-home/cache:/home/node/.cache/opencode:cached
       # Git over SSH with no editor attached. VS Code forwards the host's SSH
       # agent and copies ~/.gitconfig itself; the Dev Containers CLI does
       # neither, so these mounts do it (claude-docs/docker.md, "Without VS Code").
@@ -120,6 +126,12 @@ services:
       # As `app`, so `npm run dev` and `npm run e2e` here mail into Mailpit.
       MAIL_TRANSPORT: mailpit
       MAILPIT_URL: http://mailpit:8025
+      # The PC's llama-server, read by opencode.json's `llama` provider;
+      # `:-` keeps unset quiet.
+      LLAMA_BASE_URL: ${LLAMA_BASE_URL:-}
+      LLAMA_API_KEY: ${LLAMA_API_KEY:-}
+      # Plannotator's OpenCode plugin offers the Inbox as a tool.
+      PLANNOTATOR_INBOX_TOOL: '1'
     depends_on:
       postgres:
         condition: service_healthy
