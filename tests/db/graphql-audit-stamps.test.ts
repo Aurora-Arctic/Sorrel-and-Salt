@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
-import { F, asUser } from '../support/as-user';
+import { B, E, F, asUser } from '../support/as-user';
 import { run } from '../support/graphql/run';
 import { useTestDatabase } from '../support/db/database';
 
 // Who created and last edited a compendium entry are staff accounts; a signed-out reader of the public compendium is not told
-// which (src/graphql/schema/audit.ts). A curator, who works with those accounts, still is.
+// which (src/graphql/schema/audit.ts). Only a curator or a keeper reads them; every other reader, signed in or not, gets null.
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -68,6 +68,32 @@ describe('the audit stamps of a compendium entry', () => {
 
   it('reads the accounts on each entry and form for a curator', async () => {
     const stamps = stampsOf(await entriesAs(asUser(F)));
+
+    expect(stamps.length).toBeGreaterThan(1);
+    for (const row of stamps) {
+      expect(row, row.id).toEqual({ id: row.id, ...stored.get(row.id)! });
+    }
+  });
+
+  it('reads null for a signed-in reader who is neither a curator nor a keeper', async () => {
+    const session = asUser(B);
+    // The preconditions: B holds a session, is not unverified, and has no site role.
+    expect(session.userId).toBe(B.id);
+    expect(session.emailUnverified).toBeFalsy();
+    expect(session.role).toBe('user');
+    expect(session.role).not.toBe('curator');
+    expect(session.role).not.toBe('admin');
+
+    const stamps = stampsOf(await entriesAs(session));
+    expect(stamps.length).toBeGreaterThan(1);
+    for (const row of stamps) {
+      expect(stored.get(row.id)).toMatchObject({ createdBy: expect.any(String) });
+      expect(row, row.id).toEqual({ id: row.id, createdBy: null, updatedBy: null });
+    }
+  });
+
+  it('reads the accounts on each entry and form for a keeper', async () => {
+    const stamps = stampsOf(await entriesAs(asUser(E)));
 
     expect(stamps.length).toBeGreaterThan(1);
     for (const row of stamps) {
