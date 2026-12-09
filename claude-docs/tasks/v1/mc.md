@@ -971,6 +971,21 @@ _Acceptance criteria:_
 - A browser test shows a script without the nonce is blocked on a signed-in page.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
+**MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
+
+_Story:_ As an account holder, I want the token from an ordinary password reset stored as a hash, so that a database read does not hand out a working reset link.
+
+Minted from the follow-up MC.58 leaves. Finding: SEC-4; it is in `claude-docs/audits/security.md`. MC.58 hashes only the lockout mail's reset token, through Better Auth's `verification.storeIdentifier` override in `src/lib/auth.ts`. The token from an ordinary reset is still stored as plain text for its 15 minutes: `findNewestResetToken` in `src/db/repository/users.ts` reads it plain so the reset mail's step can send it, and the reset tests read it plain as well. Hashing it means the mail step can no longer read the token back from the table, so the task also settles where the mailed token is minted.
+
+_Acceptance criteria:_
+
+- An ordinary reset token is stored only as its hash.
+- A reset token is looked up by its hash.
+- The mailed reset token still works, and works once.
+- A test fails with the hashing removed.
+- The tests that read the plain token (`tests/db/password-reset.test.ts`, `tests/db/password-reset-background.test.ts`, `tests/db/secret-link-start.test.ts`, `tests/db/password-lockout.test.ts`, `tests/workflows/secret-link-mail.test.ts`) are corrected to the hashed store.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
 **MC.63 — Types Live Only In Type-Only Files, Guarded** · 8h
 
 _Story:_ As a developer, I want every type and interface to live in a type-only file, and a lint rule that fails a new one in a code file, so that a code file reads as behaviour and the rule cannot be broken again unnoticed.
