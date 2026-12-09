@@ -1316,6 +1316,16 @@ export interface GrimoireQuery {
    * the form a step names holds a value, trimmed and ignoring capitals, a removed ingredient included.
    */
   correspondences?: readonly string[];
+  /**
+   * One list per correspondence picker. Picks within one list are alternatives; every list given must hold. A spell holds a value
+   * when one of its steps' ingredients, or the form a step names, has it, trimmed and ignoring capitals, a removed ingredient included.
+   * `deities` holds a compendium deity's slug, or `typed:<name>` for a deity typed by hand or linked to a removed deity.
+   */
+  celestialBodies?: readonly string[];
+  zodiacSigns?: readonly string[];
+  deities?: readonly string[];
+  elements?: readonly string[];
+  colors?: readonly string[];
 }
 
 export interface GrimoireFacetCounts {
@@ -1325,7 +1335,19 @@ export interface GrimoireFacetCounts {
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
   /** Each value as `<kind>:<value>`, counting the readable spells that hold it. */
-  correspondences: CorrespondenceCount[];
+  correspondences?: CorrespondenceCount[];
+  /** One per picker, each counting under every filter but its own picks. */
+  celestialBodies?: FacetCount[];
+  zodiacSigns?: FacetCount[];
+  deities?: DeityFacetCount[];
+  elements?: FacetCount[];
+  colors?: FacetCount[];
+}
+
+/** A deity's count: a compendium deity by its slug with its name and tradition, a typed one as `typed:<name>` with no tradition. */
+export interface DeityFacetCount extends FacetCount {
+  name: string;
+  tradition?: string;
 }
 
 /** A correspondence count; `label` is how a value its pick cannot spell reads, a linked deity as "Hecate (Greek)". */

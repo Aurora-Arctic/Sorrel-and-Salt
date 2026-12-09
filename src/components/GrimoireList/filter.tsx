@@ -179,7 +179,7 @@ const PanelCategories = ({
             placeholder="Add a Value"
             removeNoun="Correspondence"
             loading={pending}
-            choices={facets.correspondences}
+            choices={facets.correspondences ?? []}
             values={held.correspondences}
             onChange={(correspondences) => onHeld({ ...held, correspondences })}
           />
@@ -286,7 +286,7 @@ const GrimoireFilter = ({
           makers: Object.fromEntries(facets.makers.map(({ value, label }) => [value, label])),
           correspondences: Object.fromEntries([
             ...searched.correspondences.map((pick) => [pick, correspondencePickLabel(pick)]),
-            ...facets.correspondences.map(({ value, label }) => [value, label]),
+            ...(facets.correspondences ?? []).map(({ value, label }) => [value, label]),
           ]),
         },
         total,

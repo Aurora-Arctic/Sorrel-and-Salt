@@ -48,4 +48,41 @@ export const GRIMOIRE_PARAMS = defineSearchParams({
     write: (value) => value,
     toVariable: (value) => (value.length > 0 ? value : undefined),
   }),
+
+  // Shells for the five correspondence pickers, which the tests describe and the implementation fills.
+  celestialBodies: searchParam<string[]>({
+    name: 'celestialBodies',
+    variable: 'celestialBodies',
+    read: () => [],
+    write: () => undefined,
+    toVariable: () => undefined,
+  }),
+  zodiac: searchParam<string[]>({
+    name: 'zodiac',
+    variable: 'zodiacSigns',
+    read: () => [],
+    write: () => undefined,
+    toVariable: () => undefined,
+  }),
+  deities: searchParam<string[]>({
+    name: 'deities',
+    variable: 'deities',
+    read: () => [],
+    write: () => undefined,
+    toVariable: () => undefined,
+  }),
+  elements: searchParam<string[]>({
+    name: 'elements',
+    variable: 'elements',
+    read: () => [],
+    write: () => undefined,
+    toVariable: () => undefined,
+  }),
+  colors: searchParam<string[]>({
+    name: 'colors',
+    variable: 'colors',
+    read: () => [],
+    write: () => undefined,
+    toVariable: () => undefined,
+  }),
 });

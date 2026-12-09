@@ -166,11 +166,15 @@ describe('countGrimoireFacets', () => {
       daysOfWeek: [{ value: 'Friday', count: 1 }],
       visibilities: [{ value: 'workspace', count: 1 }],
       makers: [{ value: B.id, count: 1 }],
-      correspondences: [],
+      celestialBodies: [],
+      zodiacSigns: [],
+      deities: [],
+      elements: [],
+      colors: [],
     });
   });
 
-  it('counts and lists by a correspondence only the spells the reader may read', async () => {
+  it('counts and lists by a correspondence picker only the spells the reader may read', async () => {
     const herb = (name: string, elements: ('fire' | 'water')[]) =>
       insertIngredient(
         sql,
@@ -183,17 +187,17 @@ describe('countGrimoireFacets', () => {
     const hidden = await seed(B, 'private', {
       steps: [{ ingredientId: await herb('Testtide', ['water']) }],
     });
-    const water = { ...NEWEST, correspondences: ['element:water'] };
+    const water = { ...NEWEST, elements: ['water'] };
     // Why A's lack of the private value is the rule's: B, its author, is counted and listed it.
     await expect(countGrimoireFacets(asUser(B), WORKSPACE_W_ID, NEWEST)).resolves.toMatchObject({
-      correspondences: expect.arrayContaining([{ value: 'element:water', count: 1 }]),
+      elements: expect.arrayContaining([{ value: 'water', count: 1 }]),
     });
     expect(
       ids((await listGrimoire(asUser(B), WORKSPACE_W_ID, PAGE, water)).map((e) => e.node)),
     ).toEqual([hidden]);
 
     await expect(countGrimoireFacets(asUser(A), WORKSPACE_W_ID, NEWEST)).resolves.toMatchObject({
-      correspondences: [{ value: 'element:fire', count: 1 }],
+      elements: [{ value: 'fire', count: 1 }],
     });
     expect(
       ids((await listGrimoire(asUser(A), WORKSPACE_W_ID, PAGE, water)).map((e) => e.node)),
@@ -203,7 +207,7 @@ describe('countGrimoireFacets', () => {
         (
           await listGrimoire(asUser(A), WORKSPACE_W_ID, PAGE, {
             ...NEWEST,
-            correspondences: ['element:fire'],
+            elements: ['fire'],
           })
         ).map((e) => e.node),
       ),

@@ -107,7 +107,7 @@ function facetsOf(
     // A pick no spell holds under the other filters stays offered at 0, so its chip stays.
     correspondences: correspondenceChoices(
       filter.correspondences,
-      counts.correspondences,
+      counts.correspondences ?? [],
       deityNames,
     ),
     makers: counts.makers,
@@ -143,7 +143,7 @@ export async function grimoireTab({
   const facets = facetsOf(
     filter,
     facetCounts,
-    await unheldDeityNames(filter.correspondences, facetCounts.correspondences),
+    await unheldDeityNames(filter.correspondences, facetCounts.correspondences ?? []),
   );
 
   const role = membership.role;

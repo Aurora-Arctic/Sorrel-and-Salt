@@ -23,15 +23,14 @@ const List = (props: GrimoireListProps): ReactElement => <GrimoireList {...props
 const PATH = '/coven/fixture-coven/grimoire' as Route;
 const GROUP = { id: 'g1', name: 'Fixture Group', colorDark: '#a0c4ff', colorLight: '#1d3557' };
 
-const OPEN = {
-  moonPhases: [],
-  daysOfWeek: [],
-  visibility: '' as const,
-  makers: [],
-  correspondences: [],
-};
-// Built apart from any filter literal, so its key passes the type check before the table names it.
-const TWO_CORRESPONDENCES = { ...OPEN, correspondences: ['element:fire', 'deity:Testmars'] };
+// Every facet as an empty address reads it, bar the search and categories each filter below states.
+const NO_FILTER = GRIMOIRE_PARAMS.read({});
+const OPEN = Object.fromEntries(
+  Object.entries(NO_FILTER).filter(
+    ([key]) => !['query', 'categories', 'categoryMode'].includes(key),
+  ),
+) as Omit<typeof NO_FILTER, 'query' | 'categories' | 'categoryMode'>;
+const TWO_PICKS = { ...OPEN, elements: ['fire'], deities: ['typed:Testmars'] };
 
 const props = (over: Partial<GrimoireListProps> = {}): GrimoireListProps => ({
   path: PATH,
@@ -78,11 +77,19 @@ const props = (over: Partial<GrimoireListProps> = {}): GrimoireListProps => ({
       { value: 'workspace', label: 'Shared', count: 1 },
     ],
     makers: [{ value: 'u1', label: 'Fixture Member', count: 2 }],
-    correspondences: [
-      { value: 'element:fire', label: 'Element: Fire', count: 2 },
-      { value: 'deity:Testmars', label: 'Deity: Testmars', count: 1 },
-      { value: 'celestialBody:Testmars', label: 'Celestial Body: Testmars', count: 1 },
-      { value: 'color:Testgreen', label: 'Colour: Testgreen', count: 0 },
+    celestialBodies: [{ value: 'Testmars', label: 'Testmars', count: 1 }],
+    zodiac: [{ value: 'Testaries', label: 'Testaries', count: 1 }],
+    deities: [
+      { value: 'testhecate-testgreek', label: 'Testhecate', count: 2, group: 'Testgreek' },
+      { value: 'typed:Testmars', label: 'Testmars', count: 1 },
+    ],
+    elements: [
+      { value: 'fire', label: 'Fire', count: 2 },
+      { value: 'water', label: 'Water', count: 0 },
+    ],
+    colors: [
+      { value: 'Testgreen', label: 'Testgreen', count: 0 },
+      { value: 'Testred', label: 'Testred', count: 1 },
     ],
   },
   position: { page: 1, pages: 1 },
@@ -552,66 +559,113 @@ describe('GrimoireList', () => {
       expect(screen.getByRole('status', { name: 'No Matches' })).toBeInTheDocument();
     });
 
-    it('applies two correspondences picked in the one Correspondences box to the address', async () => {
+    it('applies picks from two correspondence pickers to their own address parameters', async () => {
       renderWithQuery(
         <Navigating push={router.push}>
           <List {...props()} />
         </Navigating>,
       );
       open();
-      await pick('Correspondences', /^Element: Fire/);
-      await pick('Correspondences', /^Deity: Testmars/);
+      await pick('Elements', /^Fire\D*2/);
+      await pick('Deities', /^Testmars\D*1/);
+      await pick('Deities', /^Testhecate\D*2/);
       const params = await apply();
-      expect(params.getAll('correspondence')).toEqual(['element:fire', 'deity:Testmars']);
+      expect(params.getAll('elements')).toEqual(['fire']);
+      expect(params.getAll('deities')).toEqual(['typed:Testmars', 'testhecate-testgreek']);
+      expect(params.has('correspondence')).toBe(false);
     });
 
-    it('offers each correspondence by its row and with its count, and leaves out one on no spell', () => {
+    it('offers five correspondence pickers, each listing its own values by name with their counts, and leaves out one on no spell', () => {
       renderWithQuery(
         <Navigating push={router.push}>
           <List {...props()} />
         </Navigating>,
       );
       open();
-      expect(screen.getAllByRole('combobox', { name: 'Correspondences' })).toHaveLength(1);
-      show('Correspondences');
-      expect(screen.getByRole('option', { name: /^Element: Fire\D*2/ })).toBeInTheDocument();
-      expect(screen.getByRole('option', { name: /^Deity: Testmars\D*1/ })).toBeInTheDocument();
-      expect(
-        screen.getByRole('option', { name: /^Celestial Body: Testmars\D*1/ }),
-      ).toBeInTheDocument();
-      expect(screen.queryByRole('option', { name: /^Colour: Testgreen/ })).not.toBeInTheDocument();
+      for (const label of ['Celestial Bodies', 'Zodiac', 'Deities', 'Elements', 'Colours']) {
+        expect(screen.getAllByRole('combobox', { name: label })).toHaveLength(1);
+      }
+      expect(screen.queryByRole('combobox', { name: 'Correspondences' })).not.toBeInTheDocument();
+
+      show('Celestial Bodies');
+      expect(screen.getByRole('option', { name: /^Testmars\D*1/ })).toBeInTheDocument();
+      show('Zodiac');
+      expect(screen.getByRole('option', { name: /^Testaries\D*1/ })).toBeInTheDocument();
+      show('Elements');
+      expect(screen.getByRole('option', { name: /^Fire\D*2/ })).toBeInTheDocument();
+      expect(screen.queryByRole('option', { name: /^Water/ })).not.toBeInTheDocument();
+      show('Colours');
+      expect(screen.getByRole('option', { name: /^Testred\D*1/ })).toBeInTheDocument();
+      expect(screen.queryByRole('option', { name: /^Testgreen/ })).not.toBeInTheDocument();
     });
 
-    it('offers the Correspondences box on the Drafts tab too', () => {
+    it('lists a compendium deity under its tradition and a typed deity under no heading', () => {
+      renderWithQuery(
+        <Navigating push={router.push}>
+          <List {...props()} />
+        </Navigating>,
+      );
+      open();
+      show('Deities');
+      expect(
+        within(screen.getByRole('group', { name: 'Testgreek' })).getByRole('option', {
+          name: /^Testhecate\D*2/,
+        }),
+      ).toBeInTheDocument();
+      const typed = screen.getByRole('option', { name: /^Testmars\D*1/ });
+      expect(typed.closest('[role="group"]')).toBeNull();
+    });
+
+    it('shows a picked deity as a chip named by the deity alone', () => {
+      renderWithQuery(
+        <Navigating push={router.push}>
+          <List
+            {...props({
+              filter: {
+                query: '',
+                categories: [],
+                categoryMode: 'all',
+                ...OPEN,
+                deities: ['testhecate-testgreek'],
+              },
+            })}
+          />
+        </Navigating>,
+      );
+      open();
+      expect(screen.getByRole('button', { name: 'Remove Deity: Testhecate' })).toBeInTheDocument();
+    });
+
+    it('offers the correspondence pickers on the Drafts tab too', () => {
       renderWithQuery(
         <Navigating push={router.push}>
           <List {...props({ status: 'draft' })} />
         </Navigating>,
       );
       open();
-      show('Correspondences');
-      expect(screen.getByRole('option', { name: /^Element: Fire\D*2/ })).toBeInTheDocument();
+      show('Elements');
+      expect(screen.getByRole('option', { name: /^Fire\D*2/ })).toBeInTheDocument();
     });
 
-    it('counts each correspondence pick in the Filters button', () => {
+    it('counts each correspondence pick, across pickers, in the Filters button', () => {
       renderWithQuery(
         <List
           {...props({
-            filter: { query: '', categories: [], categoryMode: 'all', ...TWO_CORRESPONDENCES },
+            filter: { query: '', categories: [], categoryMode: 'all', ...TWO_PICKS },
           })}
         />,
       );
       expect(screen.getByRole('button', { name: /^Filters\D*2/ })).toBeInTheDocument();
     });
 
-    it('says nothing matched, not that there are none, when only a correspondence is in force', () => {
+    it('says nothing matched, not that there are none, when only correspondence picks are in force', () => {
       renderWithQuery(
         <List
           {...props({
             spells: [],
             total: 0,
             position: undefined,
-            filter: { query: '', categories: [], categoryMode: 'all', ...TWO_CORRESPONDENCES },
+            filter: { query: '', categories: [], categoryMode: 'all', ...TWO_PICKS },
           })}
         />,
       );

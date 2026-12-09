@@ -17,6 +17,8 @@ interface GrimoireFacetChoice {
   value: string;
   label: string;
   count: number;
+  /** The heading the option is listed under: a compendium deity's tradition. */
+  group?: string;
 }
 
 export interface GrimoireFacets {
@@ -24,7 +26,12 @@ export interface GrimoireFacets {
   daysOfWeek: readonly GrimoireFacetChoice[];
   visibilities: readonly GrimoireFacetChoice[];
   makers: readonly GrimoireFacetChoice[];
-  correspondences: readonly GrimoireFacetChoice[];
+  correspondences?: readonly GrimoireFacetChoice[];
+  celestialBodies?: readonly GrimoireFacetChoice[];
+  zodiac?: readonly GrimoireFacetChoice[];
+  deities?: readonly GrimoireFacetChoice[];
+  elements?: readonly GrimoireFacetChoice[];
+  colors?: readonly GrimoireFacetChoice[];
 }
 
 export interface GrimoireListProps {
