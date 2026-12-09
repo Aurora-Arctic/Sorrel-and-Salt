@@ -439,7 +439,7 @@ test(
     await test.step('Cats Claw names the near matches, each by its formal name, and opens the one it links', async () => {
       await name.fill('Cats Claw');
       // Five plants and a cat share the label; the warning names the closest
-      // three (DUPLICATE_ROWS, src/components/IngredientForm/duplicates.tsx),
+      // three (DUPLICATE_ROWS, src/components/IngredientForm/use-duplicate-warning.ts),
       // and only the formal name tells them apart.
       await expect(matches).toHaveCount(3);
       const shown = await matches.allTextContents();
