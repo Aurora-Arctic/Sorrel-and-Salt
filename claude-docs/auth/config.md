@@ -221,16 +221,25 @@ so it would leak staging's URL into every hotfix preview's OAuth `redirect_uri`.
   origin (no path, query, fragment or credentials; a single trailing `/` is
   dropped). Only `next dev` reads it, so a production build, the e2e servers
   included, ignores even a malformed value. While it is set:
-  - `baseURL()` returns that origin, so OAuth callbacks return to it.
-  - The trusted origins list it and `http://localhost:<PORT>`, because Better
-    Auth trusts only its own base URL and `localhost` would otherwise stop
-    working.
+  - `baseURL()` picks the address per request. A request whose `Host` is the
+    extra origin's host, on any port, gets that host over the extra origin's
+    protocol (https for a Tailscale address). Any other host gets
+    `http://localhost:<PORT>`. So Discord sign-in returns to the address it
+    started at: `http://localhost:<port>` or `https://<tailnet host>:<port>`,
+    for whichever port the server runs on. Forwarded headers
+    (`x-forwarded-host`, `x-forwarded-proto`) are ignored.
+  - The trusted origins list the extra origin as written; localhost on `PORT`
+    and the extra host on any port are trusted through the base URL itself.
   - `allowedDevOrigins` in `next.config.ts` gains its host.
   - A malformed value stops the config loading, with an error naming the
     variable.
 
-  Discord sign-in at that origin also needs its callback address,
-  `<origin>/api/auth/callback/discord`, added in Discord's developer portal.
+  Discord's developer portal needs one callback address per address and port
+  the developer uses. For ports 8000 and 8001:
+  - `http://localhost:8000/api/auth/callback/discord`
+  - `http://localhost:8001/api/auth/callback/discord`
+  - `https://<tailnet host>:8000/api/auth/callback/discord`
+  - `https://<tailnet host>:8001/api/auth/callback/discord`
 
 - **The e2e servers** are production builds that answer the browser at
   `localhost`, the one plain-http host that lets it use a passkey, so they take
