@@ -1,6 +1,7 @@
 'use client';
 
 import { hasText } from '@/lib/text';
+import { cutSearch } from '@/lib/search-cut';
 import { usePendingNavigation } from '../../lib/navigation';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { type ReactElement, useDeferredValue, useId, useMemo, useRef, useState } from 'react';
@@ -140,7 +141,8 @@ const IngredientSearchBox = ({
   // Nothing is asked until the box has been focused, so opening the page sends nothing.
   const [active, setActive] = useState(false);
 
-  const query = useDebouncedValue(text.trim());
+  const typed = cutSearch(text.trim()).text;
+  const query = useDebouncedValue(typed);
   const searchesNow = searchable(query);
   // Text under the floor is never asked about, so the dropdown says to keep typing at once.
   const belowFloor = hasText(text) && !searchable(text.trim());
@@ -259,7 +261,7 @@ const IngredientSearchBox = ({
         onCommit={(value) => apply(searchHref(value.trim()))}
         suggestions={{
           options: shownOptions,
-          pending: !belowFloor && (text.trim() !== query || isFetching || shownOptions !== options),
+          pending: !belowFloor && (typed !== query || isFetching || shownOptions !== options),
         }}
         empty={belowFloor ? 'Keep typing to search' : searchesNow ? undefined : false}
         // The last row of the listbox, reached by the arrows like a result, in italics so it reads

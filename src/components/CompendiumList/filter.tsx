@@ -1,6 +1,7 @@
 'use client';
 
 import { covenPath } from '@/lib/coven-path';
+import { cutSearch } from '@/lib/search-cut';
 
 import { type ReactElement, useMemo } from 'react';
 import { useFilterDraft } from '../FilterForm/use-filter-draft';
@@ -163,7 +164,7 @@ const PanelFacets = ({
   const shown = panelOf(filter, coven, audience === 'admin');
   const changed = JSON.stringify(panel) !== JSON.stringify(shown);
   const live = useLiveFacets({
-    held: heldFilter(filter, panel, text.trim()),
+    held: heldFilter(filter, panel, cutSearch(text.trim()).text),
     enabled: changed,
     categories,
     vocabulary,
