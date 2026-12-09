@@ -47,22 +47,7 @@ export function isoDayInUtc(at: Date): string {
   return at.toISOString().slice(0, 10);
 }
 
-/** Built from parts so it never depends on a locale's separators. */
-export function minuteInZone(at: Date, timeZone?: string): string {
-  const part = partsOf(at, {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: 'numeric',
-    minute: '2-digit',
-    hourCycle: 'h12',
-    timeZone,
-  });
-  const period = part('dayPeriod').toLowerCase();
-  return `${part('year')}-${part('month')}-${part('day')} ${part('hour')}:${part('minute')}${TIME_PERIOD_SPACE}${period}`;
-}
-
-/** No zone suffix; the long form beside `minuteInZone`. */
+/** An instant to the minute as `28 August 2026, 12:00 am` in a time zone (the viewer's own when none is given), with no zone suffix. */
 export function longMinuteInZone(at: Date, timeZone?: string): string {
   const part = partsOf(at, {
     day: 'numeric',
@@ -84,10 +69,6 @@ export function expiryOfDay(day: string): Date {
 /** The chosen day's midnight UTC, read back from a stored expiry: format it in UTC to print the day. */
 export function printedDateOf(expiresAt: Date): Date {
   return new Date(expiresAt.getTime() - 36 * 60 * 60 * 1000);
-}
-
-export function printedDayOf(expiresAt: Date): string {
-  return isoDayInUtc(printedDateOf(expiresAt));
 }
 
 /** An instant's day in a time zone as `30 Oct 2026` (the viewer's own when none is given): for a list's date column. */
@@ -138,11 +119,6 @@ export function utcClockTime(at: Date): string {
 /** The time of day in the viewer's zone as `2:02 pm`: for a moment from this sitting, where a date would be noise; browser only. */
 export function clockTime(at: Date): string {
   return clockOf(partsOf(at, CLOCK_OPTIONS));
-}
-
-/** An instant to the minute in UTC as `2026-10-30 14:05 UTC`: how a time-out's end is named, so the same words read the same everywhere. */
-export function utcMinute(at: Date): string {
-  return `${at.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 }
 
 /** Whether `text` is written `YYYY-MM-DD`. The shape only: the range of the month and day is its caller's to check. */

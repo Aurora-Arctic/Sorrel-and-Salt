@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 import { beginSeedTransaction, insertStamped } from './idempotent';
-import { isCalendarDay } from '../../lib/utc';
+import { isCalendarDay, isRealCalendarDay } from '../../lib/utc';
 import { documents } from '../../modules/documents/schema/documents';
 import { documentVersions } from '../../modules/documents/schema/document-versions';
 import type { SeedDatabase, SeedDocument, SeedTransaction } from './types';
@@ -46,7 +46,7 @@ function parseDocumentFile(name: string, text: string): SeedDocument {
   }
   const { key, title, lede, published } = parsed.data;
   const publishedOn = new Date(`${published}T00:00:00Z`);
-  if (Number.isNaN(publishedOn.getTime()) || publishedOn.toISOString().slice(0, 10) !== published) {
+  if (!isRealCalendarDay(published)) {
     throw new Error(`${name}: published: ${published} is not a calendar day`);
   }
   const body = match[2].trim();
