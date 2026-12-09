@@ -14,7 +14,7 @@
 
 **M17.12 follows M17.24 and comes before the other audits**, minted on 2026-11-03 on the owner's call: it gives each PR one Vitest comment and one Playwright comment, each updated in place as results arrive, in place of four comments that each appear only when their job ends. It is developer tooling and a prerequisite for nothing.
 
-**M17.19 and M17.20 follow M17.12, M17.19 after M17.10 and M17.20 after M17.6**, minted on 2026-11-07 on the owner's call: two housekeeping tasks with no behaviour change. M17.19 keeps one Drizzle snapshot in `src/db/migrations/meta/` in place of one per migration, and M17.20 adds the stories eleven components lack. Neither is a prerequisite for anything.
+**M17.19 and M17.20 follow M17.12, M17.19 after M17.10 and M17.20 after M17.6**, minted on 2026-11-07 on the owner's call: two housekeeping tasks with no behaviour change. M17.19 keeps one Drizzle snapshot in `src/db/migrations/meta/` in place of one per migration, and M17.20 adds the stories twenty-nine components lack, with a guard that fails a component folder with none. Neither is a prerequisite for anything.
 
 **M17.24 follows M17.30 and comes before the other audits**, minted on the owner's call of 2026-11-08: an audit of the format checks of every form input that keepers, curators, stewards and practitioners use, re-scoped on the owner's call of 2026-11-09 to fix the approved findings in the same PR. It is a prerequisite for nothing.
 
