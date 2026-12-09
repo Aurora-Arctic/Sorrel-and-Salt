@@ -54,3 +54,49 @@ describe('downloads at image build and container create', () => {
     expect(calls.filter(({ text }) => !SHA256.test(text))).toEqual([]);
   });
 });
+
+describe('Tailscale in the devcontainer stage', () => {
+  const STAGE_START = /^FROM\s+\S+\s+AS\s+devcontainer\s*$/i;
+  const INSTALL = /^\s*(?:install|cp|mv|tar)\s/;
+  // A binary named as the last segment of a path or word, so `/tmp/tailscale/x` is not `tailscale`.
+  const binary = (name: string) => new RegExp(`(?:^|[\\s/"'])${name}(?=["']?(?:\\s|$))`, 'm');
+
+  function devcontainerStage() {
+    const lines = linesOf(['Docker/Dockerfile.node']);
+    const start = lines.findIndex(({ text }) => STAGE_START.test(text));
+    const after = lines.findIndex(({ text }, index) => index > start && /^FROM\s/i.test(text));
+    return {
+      start,
+      lines: start === -1 ? [] : lines.slice(start, after === -1 ? undefined : after),
+    };
+  }
+
+  it('fetches Tailscale for each architecture, each with its own SHA-256', () => {
+    const { start, lines } = devcontainerStage();
+    const fetches = lines.filter(({ text }) => FETCH_CALL.test(text));
+
+    // Precondition: the stage was found, with its existing pinned fetches (OpenCode, one per architecture).
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(fetches.filter(({ text }) => /opencode/i.test(text))).toHaveLength(2);
+
+    const hashes = fetches
+      .filter(({ text }) => /tailscale/i.test(text))
+      .map(({ text }) => SHA256.exec(text)?.[0]);
+    expect(hashes).toHaveLength(2);
+    expect(hashes.every((hash) => hash !== undefined)).toBe(true);
+    expect(new Set(hashes).size).toBe(2);
+  });
+
+  it('installs both tailscale and tailscaled', () => {
+    const installs = devcontainerStage()
+      .lines.filter(({ text }) => INSTALL.test(text))
+      .map(({ text }) => text)
+      .join('\n');
+
+    // Precondition: the stage's install lines were read (OpenCode's is one).
+    expect(installs).toMatch(binary('opencode2'));
+
+    expect(installs).toMatch(binary('tailscale'));
+    expect(installs).toMatch(binary('tailscaled'));
+  });
+});

@@ -26,6 +26,8 @@
 
 **M17.45 follows M17.38 → M17.43 and comes before M11.14**, minted on the owner's call of 2026-11-19: one `make` command that starts the dev container and the rest of the stack with VS Code closed, through the Dev Containers CLI, so the Plannotator Inbox and its agents run without VS Code's server. It builds on the dev container M17.38 set up, is developer tooling, and is a prerequisite for nothing.
 
+**M17.46 → M17.49 follow M17.45 and come before M11.14**, minted on the owner's call of 2026-12-09: four tasks that add OpenCode, a second coding agent that runs a local model, beside Claude Code and replacing nothing. M17.46 updates Plannotator in the dev image first, so the OpenCode plugin matches the CLI. M17.47 adds OpenCode to the image. M17.48 configures it for the local models, the repo's rules and a Claude review agent. M17.49 reaches the Plannotator Inbox from the owner's phone. It is developer tooling and a prerequisite for nothing. The trials that need the PC's model server running are ND.5 → ND.10 on **N · Z. Deferred**, each waiting on its trigger.
+
 **M17.50 follows M17.45 and comes before M11.14**, minted on the owner's call of 2026-12-09. It keeps the Postgres image CI and the devcontainer run on the major version Neon runs, and stops Dependabot proposing a new major, because Neon cannot change a project's major version in place. It is a prerequisite for nothing.
 
 **M17.51 follows M17.50 and comes before M11.14**, minted on the owner's call of 2026-12-09. It lets the dev server work, signed in, at a Tailscale address set in a dev-only variable, so a branch can be reviewed from another device. It is developer tooling, and a prerequisite for nothing.

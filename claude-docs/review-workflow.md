@@ -221,6 +221,10 @@ There is no merge queue today.
 
 **Done when.** The pull requests are merged into `staging`, and the task shows `Done` on the board.
 
+## Reviewing with OpenCode
+
+`opencode2 --agent review` (`.opencode/agents/review.md`) is a read-only reviewer on Claude: it may run `git status` and `git diff` and read files, and its edits and every other shell command are refused. It is a helper and reports to you; it does not replace reading the diff. Setup: [`docker.md`](docker.md), "OpenCode".
+
 ## How an agent uses the tools
 
 What an agent does without being asked, in any task, not only in a review:

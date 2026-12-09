@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llama/qwen3.8",
+  "enabled_providers": ["llama", "claude-agent"],
+  "instructions": ["CLAUDE.md", ".opencode/rule-index.md"],
+  "plugins": ["@plannotator/opencode@0.29.26"],
+  "providers": {
+    "llama": {
+      "name": "Llama",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": { "baseURL": "{env:LLAMA_BASE_URL}", "apiKey": "{env:LLAMA_API_KEY}" },
+      "models": {
+        "qwen3.8": { "name": "qwen3.8", "limit": { "context": 65536, "output": 16384 } }
+      }
+    }
+  },
+  "mcp": {
+    "graphify": { "type": "remote", "url": "http://graphify:8080/mcp", "oauth": false },
+    "next-devtools": { "type": "local", "command": ["npx", "-y", "next-devtools-mcp@latest"] }
+  }
+}
