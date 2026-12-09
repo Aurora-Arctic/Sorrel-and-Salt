@@ -7,6 +7,7 @@ import { importAuth } from '../support/auth-module';
 import { get, post, pwnedRange } from '../support/password';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
+import { deleteVerificationsOf } from '../support/db/verification-rows';
 import { hashToken } from '@/db/repository';
 
 // Password lockout (@story-72) through Better Auth's real `/sign-in/email`: the per-account lock in DESIGN.md §8, "Passwords", and
@@ -62,7 +63,7 @@ beforeEach(async () => {
     where provider_id = 'credential' and password is distinct from ${ownerHash}
       and user_id = (select id from users where email = ${OWNER})
   `;
-  await sql`delete from verifications where identifier like 'reset-password:%'`;
+  await deleteVerificationsOf(sql, DOMAIN);
   send.mockReset();
 });
 
