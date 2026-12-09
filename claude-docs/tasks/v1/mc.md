@@ -959,3 +959,25 @@ _Acceptance criteria:_
 - A public page keeps today's policy, and the build still lists it as static.
 - A browser test shows a script without the nonce is blocked on a signed-in page.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.62 — The Plannotator Wrapper Takes The Container's Claude Token** · 1h
+
+_Story:_ As the owner reviewing code from a Claude Code session, I want the Plannotator review page to write its guided review with the container's long-lived Claude token, so that the review does not fail with "Failed to authenticate: this login reached its time limit".
+
+Found on 2026-12-09. The review page writes a guided review by running `claude -p`. When a Claude Code session starts `plannotator review`, that `claude -p` fails at once: Claude Code strips `CLAUDE_CODE_OAUTH_TOKEN` from every command it starts, so the review server lacks the token and `claude` falls back to the stored browser login in `~/.claude`, which expires. The container itself has the token: `Docker/.env` supplies it (`make docker-update-token`), `.devcontainer/docker-compose.yml` passes it in, and PID 1's environment holds it.
+
+_Steps to reproduce:_
+
+1. From a Claude Code session in the devcontainer, run `plannotator review`.
+2. Open the review page and ask for a guided review.
+
+Actual: the `claude -p` it runs fails at once with the time-limit authentication error. Expected: the guided review is written.
+
+_Acceptance criteria:_
+
+- The `plannotator` wrapper in `Docker/Dockerfile.node` sets `CLAUDE_CODE_OAUTH_TOKEN` from PID 1's environment (`/proc/1/environ`) when its own copy is empty or unset, then runs Plannotator as before.
+- A value the caller already set is kept.
+- The wrapper never prints the token, and prints nothing and exports nothing when `/proc/1/environ` is unreadable or has no such line.
+- The wrapper uses only POSIX `sh` and busybox tools.
+- `claude-docs/docker.md` says the wrapper takes the token from the container when a caller stripped it.
+- `npm run format:check` and `npm run lint` pass on the files touched.
