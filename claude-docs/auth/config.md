@@ -216,6 +216,22 @@ so it would leak staging's URL into every hotfix preview's OAuth `redirect_uri`.
   address, not the client's `Host` header, so Better Auth's default would make
   every local `redirect_uri` `0.0.0.0:8000`, not the `http://localhost:8000/...`
   registered with the providers (`redirect_uri_mismatch`).
+- **`DEV_EXTRA_ORIGIN`** lets a developer review `next dev` from another device,
+  such as through a Tailscale address. Set it to one plain `http` or `https`
+  origin (no path, query, fragment or credentials; a single trailing `/` is
+  dropped). Only `next dev` reads it, so a production build, the e2e servers
+  included, ignores even a malformed value. While it is set:
+  - `baseURL()` returns that origin, so OAuth callbacks return to it.
+  - The trusted origins list it and `http://localhost:<PORT>`, because Better
+    Auth trusts only its own base URL and `localhost` would otherwise stop
+    working.
+  - `allowedDevOrigins` in `next.config.ts` gains its host.
+  - A malformed value stops the config loading, with an error naming the
+    variable.
+
+  Discord sign-in at that origin also needs its callback address,
+  `<origin>/api/auth/callback/discord`, added in Discord's developer portal.
+
 - **The e2e servers** are production builds that answer the browser at
   `localhost`, the one plain-http host that lets it use a passkey, so they take
   the fixed host too, under the `plainSessionCookie()` gate that keeps every

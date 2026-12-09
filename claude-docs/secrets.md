@@ -157,6 +157,7 @@ Two rules shape the file:
 | `MICROSOFT_TENANT_ID`                              | The Microsoft tenant; unset means `common`                                      | blank                                 |
 | `ENABLE_IMPERSONATION`                             | `true` lets a keeper act as another user, never on production                   | blank                                 |
 | `E2E_PLAIN_SESSION_COOKIE`                         | Set by the e2e servers for a plain-http session cookie                          | blank                                 |
+| `DEV_EXTRA_ORIGIN`                                 | One extra origin `next dev` answers at, for review from another device          | blank                                 |
 | `DEBUG_SQL`                                        | `1` prints every statement                                                      | blank                                 |
 | `SEED_SCENARIO`                                    | `minimal`, `standard` or `demo` for `npm run db:seed`                           | `minimal`                             |
 | `WORKSHOP_API_PREFIX`                              | The API path prefix the workshop's build sets                                   | blank                                 |
