@@ -1,9 +1,4 @@
 import { covenPath } from '@/lib/coven-path';
-import {
-  correspondencePickKey,
-  correspondencePickLabel,
-  parseCorrespondencePick,
-} from '@/lib/correspondence-picks';
 import type { Route } from 'next';
 import { lookHrefOf } from '@/components/GrimoireList/recipe-href';
 import type { ReactElement } from 'react';
@@ -40,61 +35,65 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 // each page whole. Dialogs: claude-docs/design-decisions/grimoire.md, "The spell builder is a modal".
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
-/**
- * Each correspondence by its row ("Element: Fire"; a linked deity's row carries its own "Deity: Hecate (Greek)").
- * A pick the counts lack is offered at 0, compared trimmed and ignoring capitals, labelled from the pick alone.
- */
-function correspondenceChoices(
-  picked: readonly string[],
-  found: readonly { value: string; count: number; label?: string }[],
-  deityNames: ReadonlyMap<string, string>,
-) {
-  const held = new Set(found.map(({ value }) => correspondencePickKey(value)));
-  return [
-    ...found.map(({ value, count, label }) => ({
-      value,
-      label: label ? `Deity: ${label}` : correspondencePickLabel(value),
-      count,
-    })),
-    ...picked
-      .filter((value) => !held.has(correspondencePickKey(value)))
-      .map((value) => ({ value, label: correspondencePickLabel(value, deityNames), count: 0 })),
-  ];
-}
+const TYPED = 'typed:';
 
-/** The compendium's name for each picked linked deity no spell holds, read (cached) only when there is one. */
+/** A deity slug read as words, for a compendium deity the compendium no longer holds: "testhecate-testgreek" is "Testhecate Testgreek". */
+const slugWords = (slug: string) =>
+  slug
+    .split('-')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+
+/** The compendium's name for each picked compendium deity no spell holds, read (cached) only when there is one. */
 async function unheldDeityNames(
   picked: readonly string[],
-  found: readonly { value: string }[],
+  found: readonly { value: string }[] = [],
 ): Promise<ReadonlyMap<string, string>> {
-  const held = new Set(found.map(({ value }) => correspondencePickKey(value)));
-  const wanted = picked.some(
-    (pick) =>
-      parseCorrespondencePick(pick)?.kind === 'deityLink' && !held.has(correspondencePickKey(pick)),
-  );
+  const held = new Set(found.map(({ value }) => value.toLowerCase()));
+  const wanted = picked.some((pick) => !pick.startsWith(TYPED) && !held.has(pick.toLowerCase()));
   if (!wanted) return new Map();
   const deities = await readDeities();
-  return new Map(deities.map(({ slug, name, tradition }) => [slug, `${name} (${tradition})`]));
+  return new Map(deities.map(({ slug, name }) => [slug, name]));
 }
 
 /**
- * The five facets' choices from their counts. A picked moon phase or day no spell holds is still
- * offered at 0 and keeps its chip; Visibility is the fixed pair, always shown.
+ * The facets' choices from their counts. A pick no spell holds under the other filters is still
+ * offered at 0 and keeps its chip, compared ignoring capitals; Visibility is the fixed pair, always shown.
  */
 function facetsOf(
   filter: GrimoireListFilter,
   counts: Awaited<ReturnType<typeof readGrimoireFacetCounts>>,
   deityNames: ReadonlyMap<string, string>,
 ): GrimoireFacets {
-  const texts = (picked: readonly string[], found: readonly { value: string; count: number }[]) => {
+  const choices = (
+    picked: readonly string[],
+    found: readonly { value: string; count: number }[] = [],
+    label: (value: string) => string = (value) => value,
+  ) => {
     const held = new Set(found.map(({ value }) => value.toLowerCase()));
     return [
-      ...found.map(({ value, count }) => ({ value, label: value, count })),
+      ...found.map(({ value, count }) => ({ value, label: label(value), count })),
       ...picked
         .filter((value) => !held.has(value.toLowerCase()))
-        .map((value) => ({ value, label: value, count: 0 })),
+        .map((value) => ({ value, label: label(value), count: 0 })),
     ];
   };
+  const texts = (picked: readonly string[], found?: readonly { value: string; count: number }[]) =>
+    choices(picked, found);
+  const capitalised = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+  const deityLabel = (pick: string) =>
+    pick.startsWith(TYPED) ? pick.slice(TYPED.length) : (deityNames.get(pick) ?? slugWords(pick));
+  const deityRows = counts.deities ?? [];
+  const deities = [
+    ...deityRows.map(({ value, name, tradition, count }) => ({
+      value,
+      label: name,
+      count,
+      ...(tradition && { group: tradition }),
+    })),
+    ...choices(filter.deities, deityRows, deityLabel).filter(({ count }) => count === 0),
+  ];
   const visible = new Map(counts.visibilities.map(({ value, count }) => [value, count]));
   return {
     moonPhases: texts(filter.moonPhases, counts.moonPhases),
@@ -104,13 +103,12 @@ function facetsOf(
       label: VISIBILITY_LABELS[value],
       count: visible.get(value) ?? 0,
     })),
-    // A pick no spell holds under the other filters stays offered at 0, so its chip stays.
-    correspondences: correspondenceChoices(
-      filter.correspondences,
-      counts.correspondences ?? [],
-      deityNames,
-    ),
     makers: counts.makers,
+    celestialBodies: texts(filter.celestialBodies, counts.celestialBodies),
+    zodiac: texts(filter.zodiac, counts.zodiacSigns),
+    deities,
+    elements: choices(filter.elements, counts.elements, capitalised),
+    colors: texts(filter.colors, counts.colors),
   };
 }
 
@@ -143,7 +141,7 @@ export async function grimoireTab({
   const facets = facetsOf(
     filter,
     facetCounts,
-    await unheldDeityNames(filter.correspondences, facetCounts.correspondences ?? []),
+    await unheldDeityNames(filter.deities, facetCounts.deities),
   );
 
   const role = membership.role;

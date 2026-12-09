@@ -149,7 +149,11 @@ export const readGrimoireFacetCounts = cache(
       moonPhases: counts.moonPhases,
       daysOfWeek: counts.daysOfWeek,
       visibilities: counts.visibilities,
-      correspondences: counts.correspondences,
+      celestialBodies: counts.celestialBodies,
+      zodiacSigns: counts.zodiacSigns,
+      deities: counts.deities,
+      elements: counts.elements,
+      colors: counts.colors,
       makers: makers.map((value, i) => ({
         value,
         label: names[i] ?? FORMER_MEMBER,

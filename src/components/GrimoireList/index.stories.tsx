@@ -49,10 +49,14 @@ const FACETS: GrimoireFacets = {
     { value: 'user-a', label: 'Testa Owner', count: 4 },
     { value: 'user-b', label: 'Mocka Member', count: 2 },
   ],
-  correspondences: [
-    { value: 'element:fire', label: 'Element: Fire', count: 2 },
-    { value: 'deity:Testmars', label: 'Deity: Testmars', count: 1 },
+  celestialBodies: [{ value: 'Testmars', label: 'Testmars', count: 1 }],
+  zodiac: [{ value: 'Testaries', label: 'Testaries', count: 1 }],
+  deities: [
+    { value: 'testhecate-testgreek', label: 'Testhecate', group: 'Testgreek', count: 2 },
+    { value: 'typed:Testmars', label: 'Testmars', count: 1 },
   ],
+  elements: [{ value: 'fire', label: 'Fire', count: 2 }],
+  colors: [{ value: 'Testred', label: 'Testred', count: 1 }],
 };
 
 const spell = (

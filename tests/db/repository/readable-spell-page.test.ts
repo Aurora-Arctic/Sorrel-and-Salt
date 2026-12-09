@@ -634,7 +634,7 @@ describe('the grimoire facets', () => {
   });
 });
 
-// A pick is `<kind>:<value>`, the kind one of element, celestialBody, zodiacSign, color and deity, so a planet and a deity of one name stay apart.
+// Each picker has its own list of picks: ANDed across pickers, ORed within one. A compendium deity is its slug and a typed deity is `typed:<name>`.
 describe('the grimoire correspondence pickers', () => {
   // A facets test above removes B's seat, and the database lives for the whole file.
   beforeEach(async () => {

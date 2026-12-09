@@ -1,7 +1,7 @@
 import { COMPENDIUM_PARAMS } from '../CompendiumList/params';
 import { isRowId } from '../../lib/validation';
 import { list } from '../../lib/search-params';
-import { readCorrespondencePicks } from '../../lib/correspondence-picks';
+import type { SearchParam } from '../../lib/types';
 import {
   defineSearchParams,
   choiceParam,
@@ -11,9 +11,28 @@ import {
 
 // The grimoire's search parameters: the compendium's text and category filter with the match mode (claude-docs/components/ingredient-search.md,
 // "The parameter table"), no status, plus Moon Phases and Days of the Week (free text), Visibility (a fixed
-// pair), Coven Members (makers' ids, each checked, repeats dropped) and Correspondences (`<kind>:<value>` picks, an
-// unknown kind, a blank value and a repeat dropped).
-const { query, categories, categoryMode } = COMPENDIUM_PARAMS.entries;
+// pair), Coven Members (makers' ids, each checked, repeats dropped) and five correspondence pickers: Celestial
+// Bodies, Zodiac and Elements share the compendium's entries, Deities reads a slug or `typed:` and a name, and
+// Colours is free text.
+const { query, categories, categoryMode, celestialBodies, zodiac, elements } =
+  COMPENDIUM_PARAMS.entries;
+
+const TYPED = 'typed:';
+
+/** A deity pick: a compendium deity's slug, or `typed:` and the name a spell holds. Anything else, and a repeat, is dropped. */
+function readDeityPicks(raw: Parameters<typeof list>[0]): string[] {
+  const seen = new Set<string>();
+  return list(raw).flatMap((pick) => {
+    const isTyped = pick.startsWith(TYPED);
+    const name = isTyped ? pick.slice(TYPED.length).trim() : pick;
+    if (!name || name.includes(':')) return [];
+    const value = isTyped ? TYPED + name : name;
+    const folded = value.toLocaleLowerCase();
+    if (seen.has(folded)) return [];
+    seen.add(folded);
+    return [value];
+  });
+}
 
 export const VISIBILITIES = ['private', 'workspace'] as const;
 
@@ -41,48 +60,19 @@ export const GRIMOIRE_PARAMS = defineSearchParams({
     write: (value) => value,
     toVariable: (value) => (value.length > 0 ? value : undefined),
   }),
-  correspondences: searchParam<string[]>({
-    name: 'correspondence',
-    variable: 'correspondences',
-    read: (raw) => readCorrespondencePicks(list(raw)),
-    write: (value) => value,
-    toVariable: (value) => (value.length > 0 ? value : undefined),
-  }),
-
-  // Shells for the five correspondence pickers, which the tests describe and the implementation fills.
-  celestialBodies: searchParam<string[]>({
-    name: 'celestialBodies',
-    variable: 'celestialBodies',
-    read: () => [],
-    write: () => undefined,
-    toVariable: () => undefined,
-  }),
-  zodiac: searchParam<string[]>({
-    name: 'zodiac',
-    variable: 'zodiacSigns',
-    read: () => [],
-    write: () => undefined,
-    toVariable: () => undefined,
-  }),
+  celestialBodies,
+  zodiac,
   deities: searchParam<string[]>({
     name: 'deities',
     variable: 'deities',
-    read: () => [],
-    write: () => undefined,
-    toVariable: () => undefined,
+    read: readDeityPicks,
+    write: (value) => value,
+    toVariable: (value) => (value.length > 0 ? value : undefined),
   }),
-  elements: searchParam<string[]>({
-    name: 'elements',
-    variable: 'elements',
-    read: () => [],
-    write: () => undefined,
-    toVariable: () => undefined,
-  }),
-  colors: searchParam<string[]>({
-    name: 'colors',
-    variable: 'colors',
-    read: () => [],
-    write: () => undefined,
-    toVariable: () => undefined,
-  }),
+  // Typed as plain text so a filter built in a test or story needs no cast; the read still drops a value outside the set and a repeat.
+  elements: {
+    ...(elements as SearchParam<string[]>),
+    read: (raw) => [...new Set(elements.read(raw))],
+  },
+  colors: textListParam('colors', 'colors'),
 });

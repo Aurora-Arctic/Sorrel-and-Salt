@@ -160,7 +160,7 @@ beforeEach(() => {
 // Opens a picker's list of options in the Filters panel.
 const showBox = (name: string) => {
   const box = screen.getByRole('combobox', { name });
-  box.focus();
+  act(() => box.focus());
   fireEvent.keyDown(box, { key: 'ArrowDown' });
 };
 

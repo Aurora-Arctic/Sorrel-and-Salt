@@ -12,13 +12,17 @@ import {
   categoryFacetJoins,
   withoutChosenIfAny,
 } from './category-arms';
-import { correspondenceArm, correspondencePairs } from './spell-correspondences';
+import {
+  CORRESPONDENCE_PICKERS,
+  correspondenceArms,
+  correspondencePairs,
+} from './spell-correspondences';
 import { newestFirst, scopedTo } from './predicates';
 import { selectFrom } from './select';
 import { readableSpells, visibilityIn, visibilityText } from './spells';
 import type {
   AggregateJoin,
-  CorrespondenceCount,
+  DeityFacetCount,
   FacetCount,
   GrimoireFacetCounts,
   GrimoireQuery,
@@ -129,7 +133,7 @@ function whereOf(membership: Membership, query: GrimoireQuery): SQL | undefined 
     ...categoryArms(query),
     ...textArm(spells.moonPhase, query.moonPhases),
     ...textArm(spells.dayOfWeek, query.daysOfWeek),
-    ...correspondenceArm(membership, query.correspondences),
+    ...correspondenceArms(membership, query),
     query.visibilities?.length ? visibilityIn(query.visibilities) : undefined,
     query.makerIds?.length ? inArray(spells.createdBy, [...query.makerIds]) : undefined,
   );
@@ -209,58 +213,88 @@ export async function findGrimoireFacetCounts(
   membership: Membership,
   query: GrimoireQuery,
 ): Promise<GrimoireFacetCounts> {
-  const read = (
+  const read = <TRow extends FacetCount = FacetCount>(
     drop: keyof GrimoireQuery,
     value: SQL<string>,
     groupBy: SQL,
     present?: SQL,
     joins?: AggregateJoin[],
-    caption?: SQL<string | null>,
-  ): Promise<CorrespondenceCount[]> => {
+    more?: Record<'name' | 'tradition', SQL<string | null>>,
+  ): Promise<TRow[]> => {
     const rest: GrimoireQuery = { ...query, [drop]: undefined };
     const match = searchMatch(membership, rest.query);
     return selectFrom(spells, and(readableSpells(membership), whereOf(membership, rest), present), {
-      aggregate: {
-        value,
-        count: sql<number>`count(distinct ${spells.id})::int`,
-        label: caption ?? sql<string | null>`null`,
-      },
+      aggregate: { value, count: sql<number>`count(distinct ${spells.id})::int`, ...more },
       over: { join: match?.join, wordMatch: match !== undefined },
       joins,
       groupBy: [groupBy],
-    }).then((rows) => rows.map(({ label, ...row }) => (label === null ? row : { ...row, label })));
+    }) as Promise<TRow[]>;
   };
+  // A picker counts the pairs of its own kind, each value once however many spells' steps hold it.
+  const picker = (key: (typeof CORRESPONDENCE_PICKERS)[number][0], kind: string) =>
+    read(key, sql<string>`mode() within group (order by corr.label)`, sql`corr.folded`, undefined, [
+      {
+        type: 'inner',
+        source: sql`(${correspondencePairs(membership, sql`vals.kind = ${kind}`)}) as corr`,
+        on: sql`corr.spell_id = ${spells.id}`,
+      },
+    ]);
+  const deityPicker = () =>
+    read<DeityFacetCount>(
+      'deities',
+      sql<string>`mode() within group (order by corr.label)`,
+      sql`corr.folded`,
+      undefined,
+      [
+        {
+          type: 'inner',
+          source: sql`(${correspondencePairs(membership, sql`vals.kind = 'deity'`)}) as corr`,
+          on: sql`corr.spell_id = ${spells.id}`,
+        },
+      ],
+      {
+        name: sql<string | null>`mode() within group (order by corr.name)`,
+        tradition: sql<string | null>`max(corr.tradition)`,
+      },
+    ).then((rows) =>
+      rows.map(({ tradition, ...row }) => (tradition === null ? row : { ...row, tradition })),
+    );
   const text = (column: TextColumn) =>
     [
       sql<string>`mode() within group (order by btrim(${column}))`,
       folded(column),
       and(isNotNull(column), sql`btrim(${column}) <> ''`),
     ] as const;
-  const [moonPhases, daysOfWeek, visibilities, makers, correspondences] = await Promise.all([
+  const [
+    moonPhases,
+    daysOfWeek,
+    visibilities,
+    makers,
+    celestialBodies,
+    zodiacSigns,
+    deities,
+    elements,
+    colors,
+  ] = await Promise.all([
     read('moonPhases', ...text(spells.moonPhase)),
     read('daysOfWeek', ...text(spells.dayOfWeek)),
     read('visibilities', visibilityText, visibilityText),
     read('makerIds', sql<string>`${spells.createdBy}::text`, sql`${spells.createdBy}`),
-    read(
-      'correspondences',
-      sql<string>`corr.kind || ':' || mode() within group (order by corr.label)`,
-      sql`corr.kind, corr.folded`,
-      undefined,
-      [
-        {
-          type: 'inner',
-          source: sql`(${correspondencePairs(membership)}) as corr`,
-          on: sql`corr.spell_id = ${spells.id}`,
-        },
-      ],
-      sql<string | null>`max(corr.caption)`,
-    ),
+    picker('celestialBodies', 'celestialBody'),
+    picker('zodiacSigns', 'zodiacSign'),
+    deityPicker(),
+    picker('elements', 'element'),
+    picker('colors', 'color'),
   ]);
   return {
     moonPhases,
     daysOfWeek,
     visibilities: visibilities as GrimoireFacetCounts['visibilities'],
     makers,
-    correspondences,
+    celestialBodies,
+    zodiacSigns,
+    deities,
+    elements,
+    colors,
   };
 }

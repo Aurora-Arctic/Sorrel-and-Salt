@@ -373,7 +373,7 @@ describe('GrimoireList', () => {
     };
     const show = (field: string) => {
       const box = screen.getByRole('combobox', { name: field });
-      box.focus();
+      act(() => box.focus());
       fireEvent.keyDown(box, { key: 'ArrowDown' });
     };
     const pick = async (field: string, option: RegExp) => {

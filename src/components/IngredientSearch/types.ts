@@ -72,12 +72,12 @@ export type SearchSentenceFacet =
   | 'daysOfWeek'
   | 'visibilities'
   | 'makers'
-  | 'correspondences'
   | 'forms'
   | 'deities'
   | 'zodiac'
   | 'celestialBodies'
   | 'elements'
+  | 'colors'
   | 'toxic'
   | 'source'
   | 'inStock'
@@ -98,7 +98,7 @@ export interface SearchSentenceFilter {
   daysOfWeek?: readonly string[];
   visibility?: string;
   makers?: readonly string[];
-  correspondences?: readonly string[];
+  colors?: readonly string[];
   forms?: readonly string[];
   deities?: readonly string[];
   zodiac?: readonly string[];
@@ -120,7 +120,6 @@ export type SearchSentenceLabelFacet =
   | 'categories'
   | 'visibilities'
   | 'makers'
-  | 'correspondences'
   | 'forms'
   | 'deities'
   | 'zodiac'
