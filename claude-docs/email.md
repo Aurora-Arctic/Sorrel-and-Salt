@@ -43,8 +43,8 @@ The mail jobs:
   sign-up and resend verification link, the password reset link, the lockout
   mail, the change-of-address link, and the admin and coven invitations. A
   verification or change link is signed afresh in the step with the secret
-  Better Auth verifies with (`verificationSigningSecret`); a reset link carries
-  the newest unexpired reset token Better Auth stored for the account; an
+  Better Auth verifies with (`verificationSigningSecret`); a reset or lockout link
+  carries a token minted in the step and stored only as a hash; an
   invitation is given a fresh token by `rotateInvitationToken` on every
   attempt, so only the newest mailed link works
   ([`auth.md`, "The invitation mail mints its token in the job step"](design-decisions/auth.md#the-invitation-mail-mints-its-token-in-the-job-step)).
