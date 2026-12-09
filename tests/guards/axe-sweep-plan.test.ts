@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import * as scanList from '../e2e/axe-scans';
-import { MODAL_SCANS, ROUTE_SCANS, type Persona } from '../e2e/axe-scans';
+import { MODAL_SCANS, ROUTE_SCANS } from '../e2e/axe-scans';
 import { fromRoot } from '../support/paths';
+import type { Persona } from '../e2e/types';
 
 // The accessibility sweep's tests, as tests/e2e/axe-scans.ts plans them: one test per route group or modal group
 // and per person, so `fullyParallel` can spread the sweep across workers and shards instead of one test holding
