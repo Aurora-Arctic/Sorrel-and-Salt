@@ -177,8 +177,10 @@ const actingUser = defineRequestState<string | undefined>(() => undefined);
 // Set by the update hook when it writes a change link's swap, so the hooks that follow know the swap verified the row.
 const addressSwapped = defineRequestState<boolean>(() => false);
 
-// Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
 async function refuseUnfitTarget(ctx: HookContext) {
+  // Only a keeper is told: this hook runs before the plugin's own check, and anyone else's 403 would mark the id as deleted.
+  const session = await sessionOf(ctx);
+  if (session?.user.role !== 'admin') return;
   const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
   if (typeof userId !== 'string') return;
   const target = await ctx.context.internalAdapter.findUserById(userId);
@@ -186,6 +188,7 @@ async function refuseUnfitTarget(ctx: HookContext) {
     throw new APIError('FORBIDDEN', { message: 'This user cannot be impersonated' });
 }
 
+// Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
 const twoFactorTurnedOn = defineRequestState<boolean>(() => false);
 
 // Refusals are logged by user id, never address: a sign-in page must not
