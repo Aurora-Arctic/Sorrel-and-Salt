@@ -6,6 +6,7 @@ import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from './utc';
 import { QUANTITY_FORMAT_MESSAGE, amountProblem } from './quantity-rule';
 import {
   LIST_ITEM_MAX_LENGTH,
+  SEARCH_TEXT_MAX_LENGTH,
   TEXT_LIST_LIMIT,
   TEXT_MAX_LENGTH,
   TITLE_MAX_LENGTH,
@@ -63,6 +64,14 @@ export const trimmedText = (limit: number = TEXT_MAX_LENGTH) =>
     .string()
     .trim()
     .max(limit, { error: limitMessage(limit) });
+
+/**
+ * Refuses a search text over `SEARCH_TEXT_MAX_LENGTH`, its quoted phrases and exclusions counted; null and missing pass. `key` names the
+ * argument in the refusal, as the field errors carry it.
+ */
+export function assertSearchText(text: string | null | undefined, key: string = 'query'): void {
+  parseInput(z.object({ [key]: trimmedText(SEARCH_TEXT_MAX_LENGTH).nullish() }), { [key]: text });
+}
 
 /** A list of `item` with at most `limit` entries, refused in the words the form shows (`countMessage`); `notAList` words the refusal of a value that is no list. */
 export const cappedList = <Item extends ZodType>(item: Item, limit: number, notAList?: string) =>

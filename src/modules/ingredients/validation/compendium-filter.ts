@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MIN_QUERY_LENGTH } from './query-length';
+import { SEARCH_TEXT_MAX_LENGTH } from '../../../lib/text-limits';
 import { RowId, cappedList, optionalText } from '../../../lib/validation';
 import { FILTER_LIST_LIMIT } from './limits';
 import {
@@ -19,7 +20,9 @@ import {
  * Optional text as a filter takes it: blank, null or missing is no filter, so
  * undefined, where a column's optional text keeps null for the absence it stores.
  */
-const filterText = optionalText().transform((value) => value ?? undefined);
+const filterText = optionalText(undefined, SEARCH_TEXT_MAX_LENGTH).transform(
+  (value) => value ?? undefined,
+);
 
 /** A list of text values as a filter takes it: each trimmed, blanks dropped, and an empty, null or missing list is no filter. Any one value matches. */
 const filterTexts = cappedList(z.string(), FILTER_LIST_LIMIT)

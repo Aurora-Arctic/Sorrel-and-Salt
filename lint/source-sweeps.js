@@ -754,7 +754,8 @@ export const rules = {
             callee.type !== 'MemberExpression' ||
             callee.computed ||
             callee.property.name !== 'array' ||
-            !rootedAtZ(callee.object)
+            // A bare `.array()` on a schema constant is a zod array too: only a zod method takes none.
+            !(rootedAtZ(callee.object) || node.arguments.length === 0)
           )
             return;
           if (!hasMax(node)) arrays.push(node);

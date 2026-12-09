@@ -8,7 +8,7 @@ import { BOOTSTRAP_USER_ID } from '../../../db/bootstrap';
 import { Forbidden } from '../../../lib/errors';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
-import { RowId, parseInput } from '../../../lib/validation';
+import { RowId, assertSearchText, parseInput } from '../../../lib/validation';
 import { inIdOrder } from '../../../lib/in-id-order';
 import { users } from '../schema/users';
 import { isSiteAdmin, refuseBatch } from './admin-changes';
@@ -50,6 +50,7 @@ export async function countPrivilegeChanges(
 }
 
 function parsedFilter({ userId, privilege, query }: PrivilegeChangeFilter): PrivilegeChangeFilter {
+  assertSearchText(query);
   return {
     userId: userId === undefined ? undefined : parseInput(RowId, userId),
     privilege,
