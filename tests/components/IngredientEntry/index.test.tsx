@@ -9,6 +9,8 @@ import type { IngredientEntryProps } from '@/components/IngredientEntry/types';
 import type { IngredientFormProps } from '@/components/IngredientForm/types';
 import { EMPTY_VALUES } from '@/components/IngredientForm/values';
 import { Navigating } from '../../support/navigating';
+import { statusRegion } from '../../support/click-feedback';
+import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import type {
   IngredientRow,
   CategoryDetail,
@@ -1234,9 +1236,11 @@ describe('IngredientEntry edit', () => {
 
   it('opens the dialog on a press of Edit, over a status, while the page with the form is on its way', async () => {
     render(
-      <Navigating push={router.push}>
-        <IngredientEntry detail={detail()} hrefOf={hrefOf} edit={edit()} />
-      </Navigating>,
+      <StatusRegionProvider>
+        <Navigating push={router.push}>
+          <IngredientEntry detail={detail()} hrefOf={hrefOf} edit={edit()} />
+        </Navigating>
+      </StatusRegionProvider>,
     );
     expect(dialog()).not.toBeInTheDocument();
 
@@ -1245,7 +1249,7 @@ describe('IngredientEntry edit', () => {
     });
 
     expect(router.push).toHaveBeenCalledWith(`${PUBLIC}?edit`, { scroll: false });
-    expect(within(dialog()!).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(dialog()!)).toHaveTextContent('Loading');
     expect(screen.queryByRole('form', { name: 'Fixture Form' })).not.toBeInTheDocument();
   });
 
