@@ -1,10 +1,4 @@
-/** The one address of a help row, read from its kind, audience and parent's slug (claude-docs/design/help.md, "Addresses"). */
-export interface HelpAddressed {
-  kind: string;
-  audience: string;
-  slug: string;
-  parentSlug: string | null;
-}
+import type { HelpAddressed } from './types';
 
 export const STAFF_HELP = '/help/staff';
 

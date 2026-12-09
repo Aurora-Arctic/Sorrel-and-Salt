@@ -6,12 +6,11 @@ import { amountOf } from '@/lib/quantity';
 import type { Session } from '@/lib/session';
 import type { SpellStepView } from '@/modules/grimoire';
 import { stockOf } from '@/modules/ingredients';
+import type { StockRows } from './types';
 
 // The stock verdict Quick Look marks on each ingredient step: `supplyOf` against the coven's jar of
 // the step's form, drawn in the row as the modal has no side column. One `stockOf` call through the
 // ingredients module, never GraphQL (rule 1); per request (rule 6).
-
-type StockRows = Awaited<ReturnType<typeof stockOf>>[number];
 
 export const jarRowsOf = (stock: StockRows | undefined) =>
   (stock instanceof Error || !stock ? [] : stock).map((jar) => ({

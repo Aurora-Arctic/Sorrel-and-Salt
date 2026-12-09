@@ -1,47 +1,6 @@
+import type { KeptCitation, SeedCompendiumReport } from './types';
 // What one compendium seed run did, entry by entry; `scripts/db-seed.ts` prints it and exits 1 when anything
 // was refused.
-
-/** One entry the run met, by its file's path, with the fields the file and the row disagree on. */
-interface EntryOutcome {
-  /** The entry file's path under the compendium root. */
-  where: string;
-  /** The top-level fields that differ between the file and the row, `description` or `categories`; empty when none. */
-  differs: string[];
-}
-
-/** An entry the run refused to update, with the reason in the words the run prints. */
-interface RefusedEntry extends EntryOutcome {
-  reason: string;
-}
-
-/** A citation or source a person edited whose provenance the file restates differently: kept as the person left it, reported, never refused. */
-export interface KeptCitation {
-  /** The entry file citing it; `null` for a source's own mark, which no one entry owns. */
-  where: string | null;
-  /** The work's handle in the works list; a vocabulary source's citation. */
-  source: string;
-  /** `nameBasis`, `supports` or `scholarly`: what the file says differently. */
-  differs: string[];
-}
-
-export interface SeedCompendiumReport {
-  /** Entries absent before the run and inserted whole. */
-  inserted: number;
-  /** Of those inserted, how many landed hidden for want of a category. */
-  hidden: number;
-  /** Entries whose stored hash equals the file's and whose row matches it: nothing to do. */
-  skipped: number;
-  /** Entries whose marked update was applied. */
-  updated: string[];
-  /** Entries whose file and row disagree but whose file is not marked for update, or whose mark is stale, with what differs. */
-  pending: EntryOutcome[];
-  /** Entries a curator soft-deleted, which the seed never revives. */
-  retired: string[];
-  /** Rows with no stored hash that took the conversion manifest's hash as their baseline. */
-  adopted: EntryOutcome[];
-  refused: RefusedEntry[];
-  kept: KeptCitation[];
-}
 
 export function emptyReport(): SeedCompendiumReport {
   return {
@@ -101,3 +60,4 @@ export function keptLines(kept: readonly KeptCitation[]): string[] {
     `  differs: ${differs.join(', ')}`,
   ]);
 }
+export type { KeptCitation, SeedCompendiumReport } from './types';

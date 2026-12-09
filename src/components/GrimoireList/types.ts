@@ -1,6 +1,6 @@
 import type { Route } from 'next';
 import type { SpellStatus } from '@/modules/grimoire';
-import type { SearchCursor, SearchFilter } from '../../lib/search-param-table';
+import type { SearchCursor, SearchFilter } from '../../lib/types';
 import type { PagePosition } from '../../lib/types';
 import type { CompendiumCategoryChoice } from '../CompendiumList/types';
 import type { SpellCardProps } from '../SpellCard/types';

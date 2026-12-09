@@ -1,16 +1,5 @@
 import type { Font } from '@pdf-lib/fontkit';
-
-export interface TextStyle {
-  font: Font;
-  size: number;
-  letterSpacing?: number;
-}
-
-/** So the PDF can put the difference in a TJ array. */
-export interface GlyphAdvance {
-  advance: number;
-  kerned: number;
-}
+import type { TextStyle, GlyphAdvance } from './types';
 
 // The browser's shaping (ligatures, kerning) is fontkit's default features, which pdf-lib also uses to pick the glyphs it embeds.
 export function glyphAdvances(font: Font, text: string): GlyphAdvance[] {
@@ -101,3 +90,4 @@ export function inkExtent(
     below: -Math.min(...boxes.map((box) => box.minY)) * scale,
   };
 }
+export type { TextStyle, GlyphAdvance } from './types';

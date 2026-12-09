@@ -1,4 +1,4 @@
-import type { HelpTermSource } from '../../lib/help-marks';
+import type { HelpTermSource } from '../../lib/types';
 import type { HelpWidgets } from '../DocumentPage/markdown';
 
 export interface HelpSubpageLink {

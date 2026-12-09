@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import type { FieldMask } from '../../lib/formats';
+import type { FieldMask } from '../../lib/types';
 
 // Formatting while the person types (claude-docs/components/field.md, "Masks").
 

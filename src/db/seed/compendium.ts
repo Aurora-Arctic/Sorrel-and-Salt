@@ -3,8 +3,10 @@ import { beginSeedTransaction, insertStamped, requireFrom } from './idempotent';
 import { insertMissingReferences, restateWorks } from './reference-rows';
 import { identityOf } from './coven-content';
 import { checkCompendiumFiles } from './compendium/guard';
-import { loadCompendium, readConversionManifest, type LoadedCompendium } from './compendium/load';
-import { emptyReport, type SeedCompendiumReport } from './compendium/report';
+import { loadCompendium, readConversionManifest } from './compendium/load';
+import type { LoadedCompendium } from './compendium/types';
+import { emptyReport } from './compendium/report';
+import type { SeedCompendiumReport } from './compendium/types';
 import {
   categoryRows,
   citing,
@@ -18,8 +20,8 @@ import {
   substituteRows,
   substituteTargets,
   variantColumns,
-  type Citing,
 } from './compendium/rows';
+import type { Citing } from './compendium/types';
 import {
   adoptHash,
   applyUpdate,
@@ -28,8 +30,8 @@ import {
   readReferenceTexts,
   readStates,
   writeLinkAttributes,
-  type SeedItem,
 } from './compendium/update';
+import type { SeedItem } from './compendium/update-types';
 import { WORKS } from './compendium/works';
 import { ingredientSlug } from '../../lib/slugify';
 import { fold } from '../../lib/text';
@@ -46,23 +48,11 @@ import type {
   SeedDatabase,
   SeedTransaction,
 } from './types';
+import type { SeedCompendiumOptions } from './types';
 
 // The production compendium, seeded as reference data after the curated vocabularies and the sources. An absent entry is
 // inserted whole with its content hash; a present one is left alone unless its file is marked for update, bar its citations' provenance (claude-docs/db/
 // compendium-seed/README.md, "Write-once, and how a correction lands"). Rows are ./compendium/rows.ts's, decisions ./compendium/update.ts's.
-
-export interface SeedCompendiumOptions {
-  /**
-   * The conversion manifest, identity to hash (load.ts). `seedCompendium`
-   * reads `compendium/.converted-hashes.json` when it is not given one;
-   * `seedCompendiumContent` adopts nothing unless given one.
-   */
-  manifest?: Record<string, string> | null;
-  /** Decide and report, then roll the transaction back. */
-  dryRun?: boolean;
-  /** Updates every marked entry the guard would refuse (curator reviewed, edited on the site, a child edited, no baseline) as if it said `overwriteEditor: true`. */
-  force?: boolean;
-}
 
 /** Throws, listing every issue, when the files fail the guard (with what the loader could not read); writes nothing. */
 export function assertCompendiumValid(input: LoadedCompendium): void {
@@ -346,3 +336,4 @@ async function presentRows(
     );
   };
 }
+export type { SeedCompendiumOptions } from './types';

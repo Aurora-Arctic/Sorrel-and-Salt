@@ -2,7 +2,8 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { getSession, signIn, signUp } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { reportLeaving, PendingLink } from '../../lib/navigation';
 import { TOO_MANY_ATTEMPTS, WRONG_CREDENTIALS, rateLimited } from '../../lib/auth-messages';
 import { newPasswordRefusal } from '../../lib/password-refusals';

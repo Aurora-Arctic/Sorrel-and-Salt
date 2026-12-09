@@ -1,6 +1,6 @@
 export type EntryKind = 'own' | 'cupboard' | 'compendium';
 
-import type { EntryRecency } from '@/lib/entry-recency';
+import type { EntryRecency } from '@/lib/types';
 import type { SafetyVariant } from '../SafetyNote/types';
 
 export type { EntryRecency };

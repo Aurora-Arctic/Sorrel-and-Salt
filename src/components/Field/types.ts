@@ -1,5 +1,5 @@
 import type { AutoFill, HTMLInputTypeAttribute, ReactNode, RefObject } from 'react';
-import type { FieldMask } from '../../lib/formats';
+import type { FieldMask } from '../../lib/types';
 import type { FieldPath, FieldValues } from 'react-hook-form';
 import type { ComboboxOption, ComboboxQualifier, Suggestions } from '../Combobox/types';
 

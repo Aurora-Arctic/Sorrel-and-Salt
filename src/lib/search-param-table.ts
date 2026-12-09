@@ -2,23 +2,15 @@ import { listHref } from './list-href';
 import { list, oneOf, single, someOf, trimmed } from './search-params';
 import type { ListHrefParams } from './types';
 import type { Route } from 'next';
-
-export type SearchLookups = Readonly<Record<string, ReadonlyMap<string, string>>>;
-
-type Raw = string | readonly string[] | undefined;
-type Written = string | readonly string[] | boolean | undefined;
-
-/** Methods rather than properties, so an entry typed for its own value is accepted where the table takes any. */
-export interface SearchParam<Value> {
-  name: string;
-  variable: string;
-  /** The value from what the address held; a hand-edited one reads as no filter. */
-  read(raw: Raw): Value;
-  /** The value as `listHref` writes it; a blank one is left out of the address. */
-  write(value: Value): Written;
-  /** `lookups` are what the page read to translate with, such as a slug's id; an entry that needs none ignores them. */
-  toVariable(value: Value, lookups?: SearchLookups): unknown;
-}
+import type {
+  SearchLookups,
+  Raw,
+  Written,
+  SearchParam,
+  Entries,
+  SearchFilter,
+  SearchCursor,
+} from './types';
 
 export function searchParam<Value>(entry: SearchParam<Value>): SearchParam<Value> {
   return entry;
@@ -102,17 +94,6 @@ export const slugListParam = (
   },
 });
 
-type Entries = Record<string, SearchParam<unknown>>;
-
-export type SearchFilter<E extends Entries> = {
-  [K in keyof E]: E[K] extends SearchParam<infer Value> ? Value : never;
-};
-
-export interface SearchCursor {
-  after?: string | undefined;
-  before?: string | undefined;
-}
-
 export function defineSearchParams<E extends Entries>(entries: E) {
   const keys = Object.keys(entries) as (keyof E & string)[];
   const entry = (key: keyof E & string) => entries[key] as SearchParam<unknown>;
@@ -153,3 +134,4 @@ export function defineSearchParams<E extends Entries>(entries: E) {
     },
   };
 }
+export type { SearchLookups, SearchParam, SearchFilter, SearchCursor } from './types';

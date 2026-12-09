@@ -5,7 +5,8 @@ import { z } from 'zod';
 import { parseEntryFile } from './parse-entry';
 import { withoutBlanks } from './file-schema';
 import { NOMENCLATURE_KINDS } from '../../../modules/ingredients/schema/ingredient-enums';
-import type { SeedCompendiumFile, SeedCompendiumShard, SeedWork } from '../types';
+import type { SeedCompendiumFile, SeedWork } from '../types';
+import type { LoadedCompendium } from './types';
 
 // The compendium's files read as one shard: entry files under `ingredients/<nomenclature>/`, per-entry sources under `sources/`, and `unaudited.txt`.
 // Synchronous, as the seed and the guard both want the whole corpus first. Reports only what stops it reading (a stray file, an unknown folder, a non-citation source); parse-entry.ts and guard.ts judge content.
@@ -17,18 +18,6 @@ const TEMPLATE_FILE = 'base.md';
 
 /** The file naming the entry files whose citations still carry `nameBasis: unaudited`, one path per line. */
 export const UNAUDITED_LIST = 'unaudited.txt';
-
-export interface LoadedCompendium {
-  root: string;
-  files: SeedCompendiumFile[];
-  /** The per-entry sources, by handle, from `sources/<handle>.yaml`. The shared works are `WORKS`. */
-  sources: Record<string, SeedWork>;
-  /** One synthetic shard named `compendium`, so `checkCompendium` and the seed take the files as they took the literals. */
-  shards: SeedCompendiumShard[];
-  unaudited: string[];
-  /** What could not be read: a file's parse issues, a stray file, a folder for no naming system. */
-  issues: string[];
-}
 
 /** A source file's fields: `CitationFields`, every key named, nothing else, and the work's `scholarly` mark. */
 const citationFieldsSchema = z.strictObject({
@@ -178,3 +167,4 @@ export function readConversionManifest(
   if (!existsSync(path)) return null;
   return manifestSchema.parse(JSON.parse(readFileSync(path, 'utf8')));
 }
+export type { LoadedCompendium } from './types';

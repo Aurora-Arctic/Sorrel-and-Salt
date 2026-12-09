@@ -2,7 +2,8 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { twoFactor } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { codeDigits } from '../../lib/formats';
 import { reportLeaving } from '../../lib/navigation';
 import { WRONG_CODE } from '../../lib/auth-messages';

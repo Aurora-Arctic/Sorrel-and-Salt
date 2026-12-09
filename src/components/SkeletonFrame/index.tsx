@@ -4,7 +4,7 @@ import { HelpFrontSkeleton } from '../HelpFront/skeleton';
 import PageColumn from '../PageColumn';
 import Skeleton from '../Skeleton';
 import { isHelpFront } from '../../lib/help-paths';
-import type { SkeletonHost } from '../../lib/navigation/skeleton-for';
+import type { SkeletonHost } from '../../lib/navigation/types';
 
 /** The context row a page draws above itself, its lead a bar the size of the switcher. */
 export const SkeletonContextRow = (): ReactElement => (

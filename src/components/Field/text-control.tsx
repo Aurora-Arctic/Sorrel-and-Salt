@@ -9,7 +9,8 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react';
-import { type FieldFormat, tidy, trimEnds } from '../../lib/formats';
+import { tidy, trimEnds } from '../../lib/formats';
+import type { FieldFormat } from '../../lib/types';
 import Spinner from '../Spinner';
 import type { TextControlProps } from './types';
 

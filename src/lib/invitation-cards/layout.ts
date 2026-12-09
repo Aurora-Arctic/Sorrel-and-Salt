@@ -1,15 +1,16 @@
-import type { Font } from '@pdf-lib/fontkit';
-import { BACK_LEDE, BACK_NOTE, type FrontCopy, SITE_ADDRESS, WORDMARK } from './copy';
+import { BACK_LEDE, BACK_NOTE, SITE_ADDRESS, WORDMARK } from './copy';
+import type { FrontCopy } from './types';
 import {
   baselineOffset,
   inkedWidth,
   inkExtent,
   normalLineHeight,
   textWidth,
-  type TextStyle,
   wrap,
   wrapBalanced,
 } from './text';
+import type { TextStyle } from './types';
+import type { FontKey, CardFonts, TextItem, PictureItem, QrItem, Block } from './types';
 
 // Every length here is a pixel of the card artboard, drawn at twice 96 px per inch:
 // 720 × 432 px is the 3.75 × 2.25 in bleed box, and the 3.5 × 2 in trim sits 24 px in.
@@ -22,33 +23,6 @@ export const MUTED = '#c0baac';
 export const SOOT = '#14120e';
 export const LABEL = '#555555';
 export const SORREL_BRIGHT = '#88b669';
-
-export type FontKey = 'cormorant600' | 'lexend300' | 'lexend400' | 'lexend500';
-export type CardFonts = Record<FontKey, Font>;
-
-export interface TextItem {
-  font: FontKey;
-  size: number;
-  letterSpacing: number;
-  colour: string;
-  x: number;
-  baseline: number;
-  text: string;
-}
-
-export interface PictureItem {
-  picture: 'salt' | 'sorrel';
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-export interface QrItem {
-  x: number;
-  y: number;
-  size: number;
-}
 
 export const COLUMN = { left: 48, top: 48, width: 290, height: 336 } as const;
 const BODY_WIDTH = 280;
@@ -107,16 +81,6 @@ export function headlineStyle(fonts: CardFonts): TextStyle {
 
 export function headlineLines(fonts: CardFonts, headline: string): string[] {
   return wrapBalanced(headlineStyle(fonts), headline, COLUMN.width);
-}
-
-interface Block {
-  font: FontKey;
-  size: number;
-  /** The line box height; `undefined` is CSS `line-height: normal`. */
-  lineHeight?: number;
-  letterSpacing?: number;
-  colour: string;
-  lines: string[];
 }
 
 function blockLineHeight(fonts: CardFonts, block: Block): number {
@@ -359,3 +323,4 @@ export function marginText(
     text: `Batch ${batch}, sheet ${sheet} of ${sheets}, ${face === 'front' ? 'fronts' : 'backs'}`,
   };
 }
+export type { FontKey, CardFonts, TextItem, PictureItem, QrItem } from './types';

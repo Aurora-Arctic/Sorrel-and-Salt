@@ -8,7 +8,7 @@ import type {
 } from '@/modules/ingredients/schema/ingredient-enums';
 import type { CardCategory } from '../CategoryChips/types';
 import type { PickerCategory } from '../CategoryPicker/types';
-import type { SearchCursor, SearchFilter } from '../../lib/search-param-table';
+import type { SearchCursor, SearchFilter } from '../../lib/types';
 import type { COVEN_PARAMS } from '../IngredientSearch/coven-params';
 import type { COMPENDIUM_PARAMS, REVIEW_SETTINGS } from './params';
 import type { UpdatedStamp } from '../DataTable/types';

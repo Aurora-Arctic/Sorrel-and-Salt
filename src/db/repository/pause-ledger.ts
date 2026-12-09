@@ -1,11 +1,9 @@
 import { and, isNull, sql, type SQL } from 'drizzle-orm';
-import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core';
+import type { PgTable } from 'drizzle-orm/pg-core';
 import type { AuditSession } from '../types';
 import { noEndOrAhead } from './predicates';
 import type { WriterContext } from './types';
-
-/** The two columns every pause table (access, coven member, support time-out) shares. */
-type PauseTable = PgTable & { liftedAt: AnyPgColumn; until: AnyPgColumn };
+import type { PauseTable } from './types';
 
 /** The pause stands: not lifted, and its `until` still ahead or absent, so a pause that ran out reads as none with no write. */
 export function standingPause(table: PauseTable): SQL {

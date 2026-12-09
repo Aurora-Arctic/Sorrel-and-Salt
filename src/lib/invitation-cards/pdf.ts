@@ -24,11 +24,12 @@ import {
   FRONT_PICTURE,
   frontCode,
   frontText,
-  type QrItem,
 } from './layout';
+import type { QrItem } from './types';
 import { CARDS_PER_SHEET, sheetCount } from './limits';
 import { qrShapes } from '../qr';
-import { codeShadows, type CodeShadows } from './shadow';
+import { codeShadows } from './shadow';
+import type { CodeShadows } from './types';
 import type { RoundedSquare } from '../qr/types';
 import type { CardAssets, CardSheetsInput } from './types';
 

@@ -1,15 +1,12 @@
 import UPNG from '@pdf-lib/upng';
 import { CHALK, LABEL, MUTED, SOOT, SORREL_BRIGHT } from './layout';
-
-export type Cmyk = readonly [number, number, number, number];
+import type { Cmyk, Rgb } from './types';
 
 // The owner's chosen print tile, 100-A4: black replacement 100%, column A (none of soot's colour kept), row 4 (contrast 4, lift +36).
 const BLACK_REPLACEMENT = 1;
 const COLOUR_KEPT = 0;
 const CONTRAST = 4;
 const LIFT = 36;
-
-type Rgb = readonly [number, number, number];
 
 const hexRgb = (hex: string): Rgb => {
   const n = Number.parseInt(hex.slice(1), 16);
