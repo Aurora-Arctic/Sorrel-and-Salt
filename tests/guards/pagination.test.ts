@@ -113,8 +113,9 @@ describe('a page reads a search through readNumberedPage', () => {
 
 // A page that sizes a read itself lists that many rows with no pager, and a row past the size never shows.
 describe('a page hands a service read no fixed size', () => {
-  // A page request sized by a number or a `*_LIMIT` constant, rather than by the numbered-page helpers.
-  const FIXED_LIMIT = /\b(?:limit\s*:\s*(?:\d+|[A-Z][A-Z0-9_]*_LIMIT\b)|first\s*:\s*\d+)/g;
+  // A page request sized by a number, a `*_LIMIT` constant or the largest page, rather than by the numbered-page helpers.
+  const FIXED_LIMIT =
+    /\b(?:limit\s*:\s*(?:\d+|[A-Z][A-Z0-9_]*_LIMIT\b)|first\s*:\s*(?:\d+|MAX_PAGE_SIZE\b))/g;
   const MODULE_READ = /from\s*'@\/modules\/[\w-]+'/;
 
   // Each reads a short list that the page draws whole, and has no pager by design.
@@ -127,6 +128,10 @@ describe('a page hands a service read no fixed size', () => {
       'The help front page draws every guide and FAQ answer at once; the help centre holds a few dozen pages.',
     'src/app/(shell)/help/staff/page.tsx':
       'The staff help index draws every staff guide and FAQ answer at once; there are a few dozen.',
+    'src/app/(shell)/keepers/support/reads.ts':
+      'The assignee picker reads every keeper and curator at once, up to 200 of each, until it searches as a keeper types.',
+    'src/app/(shell)/curator/group-readers.ts':
+      'A vocabulary page draws every group of its kind at once; groups are few, and one page of the largest size holds them.',
   };
 
   const fixedLimitsIn = (file: string): string[] => {
@@ -151,6 +156,7 @@ describe('a page hands a service read no fixed size', () => {
     expect('read({ limit: HELP_PAGE_LIMIT, inverted: false })').toMatch(FIXED_LIMIT);
     expect('read({ limit: 200, inverted: false })').toMatch(FIXED_LIMIT);
     expect('resolvePage({ first: 50 }, read)').toMatch(FIXED_LIMIT);
+    expect('resolvePage({ first: MAX_PAGE_SIZE }, read)').toMatch(FIXED_LIMIT);
 
     const caught = files.filter((file) => !(file in EXEMPT)).flatMap(fixedLimitsIn);
 

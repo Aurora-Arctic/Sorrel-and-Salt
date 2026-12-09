@@ -16,7 +16,7 @@ The long form of `CLAUDE.md`'s architecture rules 8 and 9, and the GraphQL layer
 
 ## Rule 8 — every list paginates through the M3.6 cursor helper
 
-Default 25, hard server maximum 100, returned silently when a client asks for more; cursors encode sort key + id and never an offset; and the complexity limit prices a connection at that effective page size. `tests/guards/pagination.test.ts` fails a bare list on `Query` (claude-docs/graphql/pagination.md, "Pagination").
+Default 25, hard server maximum 100, returned silently when a client asks for more; cursors encode sort key + id and never an offset; and the complexity limit prices a connection at that effective page size. `tests/guards/pagination.test.ts` fails a bare list on `Query`, and a page that hands a service read a fixed size, bar the exemptions it names (claude-docs/graphql/pagination.md, "Pagination").
 
 ## Rule 9 — DataLoader is not optional
 
