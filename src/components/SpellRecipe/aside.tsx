@@ -5,7 +5,8 @@ import { CorrespondenceBlock } from '../IngredientEntry/blocks';
 import { QuickLookLink } from '../IconTip';
 import { DETAILS_PLACE, detailsHeading } from '../IngredientEntry/details';
 import { ComparisonPanel } from '../SpellBuilder/comparison-panel';
-import { InCovenInventory, type LineDoors } from '../SpellBuilder/inventory';
+import { InCovenInventory } from '../SpellBuilder/inventory';
+import type { LineDoors } from '../SpellBuilder/types';
 import type { SpellStepValue } from '../SpellBuilder/steps/types';
 import {
   CATEGORY_MATCH_ID,

@@ -1,3 +1,4 @@
+import type { HistoryState } from './types';
 // The scroll position Back returns to, kept by the app: the skeleton takes the window to the top before the router writes
 // the new history entry, so the browser's own saved position for the page left would be 0
 // (claude-docs/components/skeleton.md, "Back after a skeleton").
@@ -7,8 +8,6 @@ const KEY = 'skeletonScrollY';
 
 /** How many frames a Back waits for the router to draw its page before giving the position up. */
 const WAIT_FRAMES = 600;
-
-type HistoryState = Record<string, unknown>;
 
 const current = (): HistoryState => (window.history.state ?? {}) as HistoryState;
 

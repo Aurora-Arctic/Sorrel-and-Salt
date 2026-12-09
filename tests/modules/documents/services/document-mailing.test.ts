@@ -28,6 +28,7 @@ import {
   insertDocumentVersion,
 } from '../../../support/db/insert-document';
 import { ORIGIN } from '../../../support/constants';
+import type { MailingSeed } from './types';
 
 const { startJob, jobTokenActive } = vi.hoisted(() => ({
   startJob: vi.fn(async (..._args: unknown[]) => 'run-id'),
@@ -87,13 +88,6 @@ async function accounts(
   });
   const inserted = await sql`insert into users ${sql(rows)} returning id`;
   return inserted.map((row) => row.id as string);
-}
-
-interface MailingSeed {
-  status?: 'sending' | 'sent' | 'replaced' | 'paused';
-  sent?: number;
-  sentAt?: 'today' | 'yesterday';
-  startedSecondsAgo?: number;
 }
 
 async function mailing(

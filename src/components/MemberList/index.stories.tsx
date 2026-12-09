@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import MemberList from '.';
 import ListFrame, { ListBody } from '../ListFrame';
 import Notice from '../Notice';
 import type { MemberListEntry } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Member List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const MEMBERS: readonly MemberListEntry[] = [
   {

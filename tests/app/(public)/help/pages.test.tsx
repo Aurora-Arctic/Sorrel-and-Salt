@@ -7,6 +7,7 @@ import type { Session } from '@/lib/session';
 import type { Cursor, PageRequest } from '@/lib/types';
 import { hrefs } from '../../../support/links';
 import { getSession, sessionIsVerified } from '../../../support/request-session';
+import type { Kind, Audience, Mod } from './types';
 
 // The public help pages read the public finders, which take no session, filter `audience = 'public'` in SQL and are
 // cached (tests/modules/help/services/help-reads.test.ts). Search reads the session, since its results follow the
@@ -48,9 +49,6 @@ vi.mock('@/modules/help', () => ({
   searchHelp,
   countHelpSearch,
 }));
-
-type Kind = 'faq' | 'article' | 'guide' | 'term';
-type Audience = 'public' | 'staff' | 'keeper';
 
 let next = 0;
 function row(
@@ -99,11 +97,6 @@ const KEEPER: Session = {
   userId: '7a2d3e5f-0c9b-4d4e-9f80-1b2c3d4e5f60',
   role: 'admin',
 } as Session;
-
-type Mod = { default: (props?: unknown) => Promise<unknown> } & {
-  metadata?: Metadata;
-  generateMetadata?: (props: unknown) => Promise<Metadata>;
-};
 
 async function metadataOf(mod: Mod, props?: unknown): Promise<Metadata> {
   if (mod.generateMetadata) return mod.generateMetadata(props);

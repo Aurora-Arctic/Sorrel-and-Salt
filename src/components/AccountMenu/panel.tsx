@@ -11,7 +11,7 @@ import { SUPPORT_LIST_PATH } from '../../lib/support-path';
 import { supportHref } from '../SupportRequests/href';
 import SignOutButton from './sign-out-button';
 import { accountCounts, countText, supportTip } from './counts';
-import type { AccountMenuProps } from './types';
+import type { AccountMenuPanelProps } from './types';
 
 // The rows of the account menu's panel (claude-docs/components/account-menu.md).
 
@@ -39,13 +39,6 @@ function MenuCount({
       <span className="visually-hidden">, {countText(count, what)}</span>
     </>
   );
-}
-
-export interface AccountMenuPanelProps extends Pick<AccountMenuProps, 'verified' | 'links'> {
-  pendingInvitations: number;
-  assignedSupport: number;
-  waitingSupport: number;
-  close: () => void;
 }
 
 export default function AccountMenuPanel({

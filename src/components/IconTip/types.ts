@@ -1,3 +1,5 @@
+import type { RefObject } from 'react';
+
 import type { Route } from 'next';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import type { PreloadHandlers } from '../../lib/types';
@@ -50,4 +52,11 @@ export interface IconButtonProps {
   /** Added to `icon-tip__edit`. */
   className?: string;
   pressed?: boolean;
+}
+
+export interface AskingMenuOptions {
+  /** The More's ref, when the caller shares it with other code (click feedback). */
+  trigger?: RefObject<HTMLButtonElement | null>;
+  /** Called as a question is asked, to clear what the last one left. */
+  onAsk?: () => void;
 }

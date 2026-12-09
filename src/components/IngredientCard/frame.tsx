@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-
-export type IngredientCardKind = 'cupboard' | 'compendium';
+import type { IngredientCardKind } from './types';
 
 // The ingredient card's data-free frame: the cabinet slot, the drawer behind the face and the face
 // itself. The card and its skeleton both draw it, so the skeleton stands where the card does.

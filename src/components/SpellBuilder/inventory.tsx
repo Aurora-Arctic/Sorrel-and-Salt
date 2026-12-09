@@ -1,25 +1,22 @@
 'use client';
 
 import EmptyState from '../EmptyState';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import JarLine from '../JarLine';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
-import type { StockDialogProps } from '../StockDialog/types';
+
 import { stockState } from '../StockBadge/stock-state';
 import { amountText } from '../StockBadge/stock-words';
 import { needOf, supplyOf } from './steps/supply';
 import type { SpellStepValue } from './steps/types';
-import { verdictOf, type VerdictKind, VerdictMark } from './verdict-mark';
+import { verdictOf, VerdictMark } from './verdict-mark';
+import type { VerdictKind } from './types';
 import { isInstruction, stepNameOf } from './steps/values';
 import { INVENTORY_TITLE } from '../SpellRecipe/sections';
+import type { LineDoors } from './types';
 
 // In the Cupboard: one line per form, at its first step's place, setting `needOf` against the jar's `supplyOf`, with a `VerdictMark` and `doorsOf` doors; used by the recipe page alone
 // (claude-docs/components/spell-recipe.md, "The side column" and "The inventory panel").
-
-export interface LineDoors {
-  look?: ReactNode;
-  edit?: StockDialogProps;
-}
 
 function holdWords(
   step: SpellStepValue,

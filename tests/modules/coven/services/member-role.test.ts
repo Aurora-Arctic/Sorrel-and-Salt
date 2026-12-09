@@ -6,10 +6,9 @@ import { LastOwner, updateMemberRole } from '@/modules/coven';
 import { A, B, C, D, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
+import type { Role } from './member-role.types';
 
 useRawClient();
-
-type Role = 'owner' | 'member' | 'viewer';
 
 const roleOf = async (workspaceId: string, userId: string) => {
   const [row] = await sql`

@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { StatesGrid } from '../../../.storybook/states-grid';
 import EmptyState from '.';
+import type { Story } from '../types';
 
 // Render-only; behaviour is asserted in tests/components/EmptyState. `page` is a whole list that is
 // empty; `compact` is a table or a card section.
@@ -8,7 +9,6 @@ const meta = {
   title: 'Feedback / Empty State',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const clearFilters = (
   <a className="btn btn--quiet" href="?">

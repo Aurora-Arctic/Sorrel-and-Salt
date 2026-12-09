@@ -1,13 +1,9 @@
 import type { Font } from '@pdf-lib/fontkit';
 import { qrShapes } from '../qr';
 import type { RoundedSquare } from '../qr/types';
-import {
-  type CardFonts,
-  type QrItem,
-  SHADOW_OPACITY,
-  SHADOW_RADIUS,
-  type TextItem,
-} from './layout';
+import { SHADOW_OPACITY, SHADOW_RADIUS } from './layout';
+import type { CardFonts, QrItem, TextItem } from './types';
+import type { PathCommands, Polygon, Shape, CodeShadows, Grid } from './types';
 
 // The mask's pixels per artboard px, 240 to the inch, finer than the salt picture's 234.
 const MASK_SCALE = 1.25;
@@ -16,26 +12,6 @@ const SUBROWS = 4;
 const CURVE_STEPS = 8;
 const DOT_SIDES = 16;
 const CORNER_STEPS = 6;
-
-// fontkit draws each outline from these commands, in font units with y up; its typings leave them out.
-interface PathCommands {
-  commands: { command: string; args: number[] }[];
-}
-
-type Polygon = number[];
-/** One shape's outlines, filled together under the nonzero rule, so a ring's reversed inner outline is its hole. */
-type Shape = Polygon[];
-
-export interface CodeShadows {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  columns: number;
-  rows: number;
-  coverage(link: string): Float32Array;
-  mask(link: string): Uint8Array;
-}
 
 // The words are the same on every card, so they are traced once and each card's code is added.
 export function codeShadows(fonts: CardFonts, column: TextItem[], code: QrItem): CodeShadows {
@@ -180,13 +156,6 @@ function reversed(polygon: Polygon): Polygon {
   const out: Polygon = [];
   for (let i = polygon.length - 2; i >= 0; i -= 2) out.push(polygon[i], polygon[i + 1]);
   return out;
-}
-
-interface Grid {
-  left: number;
-  top: number;
-  columns: number;
-  rows: number;
 }
 
 function fillShape(coverage: Float32Array, grid: Grid, shape: Shape) {

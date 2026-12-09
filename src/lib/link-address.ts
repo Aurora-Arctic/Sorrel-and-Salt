@@ -1,5 +1,6 @@
 import { normaliseEmail, validateEmailAddress } from './email-address';
-import { hasScheme, withScheme, type FieldFormat } from './formats';
+import { hasScheme, withScheme } from './formats';
+import type { FieldFormat } from './types';
 
 // The one rule for which addresses a link in a document may hold, shared by the editor's link dialog
 // and its link plugin and by the page that renders the saved Markdown, so what the editor accepts is

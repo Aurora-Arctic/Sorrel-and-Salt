@@ -3,31 +3,7 @@ import { createRequire } from 'node:module';
 import { expect } from 'vitest';
 
 import { fromRoot } from './paths';
-
-// .github/scripts/lib/pr-comment.cjs as the pr-comment action loads it, and a fake GitHub that keeps one pull
-// request's comments, so a test proves a comment by the bodies it leaves.
-
-export type Comment = {
-  id: number;
-  node_id: string;
-  body: string;
-  minimized: boolean;
-  issue: number;
-};
-
-export type Lib = {
-  inputsFromEnv: (env: Record<string, string>) => unknown;
-  postComment: (options: {
-    github: unknown;
-    context: unknown;
-    core: unknown;
-    inputs: unknown;
-    readFile?: (file: string) => string;
-    sleep?: (ms: number) => Promise<void>;
-    random?: () => number;
-    maxAttempts?: number;
-  }) => Promise<string>;
-};
+import type { Comment, Lib, Row, Section } from './types';
 
 export const lib = createRequire(import.meta.url)(
   fromRoot('.github/scripts/lib/pr-comment.cjs'),
@@ -94,20 +70,6 @@ export const core = { info: () => {}, warning: () => {} };
 
 const STATUS_WORDS = ['Passed', 'Failed', 'Running', 'Skipped', 'Warning'] as const;
 
-/** One row of a sectioned comment's table: a section's, or a shard's sub-row (`↳`) beneath it. */
-export type Row = {
-  label: string;
-  /**
-   * The shard's index when the row is a numbered sub-row ("↳ Shard 2 of 3"), `'sweep'` for the gate's
-   * accessibility sweep sub-row ("↳ Accessibility Sweep"), else null.
-   */
-  shard: number | 'sweep' | null;
-  /** The count a numbered sub-row's label gives ("of 3"), else null. */
-  of: number | null;
-  status: string;
-  result: string;
-};
-
 const SWEEP_LABEL = '↳ Accessibility Sweep';
 
 /** A sectioned comment's table rows, top to bottom. */
@@ -164,8 +126,6 @@ export function shardsOf(
   if (!state) throw new Error('The comment carries no ci-state');
   return (JSON.parse(state[1]) as { shards?: ReturnType<typeof shardsOf> }).shards ?? {};
 }
-
-export type Section = { status: string; summary: string; block: string };
 
 /** A sectioned comment's sections, by key, as its hidden state and its blocks hold them. */
 export function sectionsOf(body: string): Record<string, Section> {

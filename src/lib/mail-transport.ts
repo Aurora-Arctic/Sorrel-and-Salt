@@ -1,4 +1,5 @@
 import type { Message, Outgoing } from './types';
+import type { MailNotSentDetails } from './types';
 // HTTP to every target, as SMTP from a Vercel function is unreliable. `deliver` throws a transport failure so the job step that calls it is retried (claude-docs/email.md, "Sending").
 
 // The log is how a refused or failed send is seen.
@@ -53,11 +54,6 @@ function outgoing(transport: string, message: Message): Outgoing | string {
     default:
       return `unrecognised MAIL_TRANSPORT=${transport}`;
   }
-}
-
-export interface MailNotSentDetails {
-  status?: number | null;
-  code?: string | null;
 }
 
 /** `status` and `code` are null when the transport could not be reached, or its answer named no error. */

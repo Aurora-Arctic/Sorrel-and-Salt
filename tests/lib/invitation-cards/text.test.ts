@@ -4,7 +4,8 @@ import * as fontkit from '@pdf-lib/fontkit';
 import { describe, expect, it } from 'vitest';
 import { BACK_LEDE, FRONT_COPY } from '@/lib/invitation-cards/copy';
 import { HEADLINE_SIZE } from '@/lib/invitation-cards/layout';
-import { textWidth, type TextStyle, wrap, wrapBalanced } from '@/lib/invitation-cards/text';
+import { textWidth, wrap, wrapBalanced } from '@/lib/invitation-cards/text';
+import type { TextStyle } from '@/lib/invitation-cards/types';
 
 const FONTS = path.join(process.cwd(), 'public/invitation-cards/fonts');
 const font = (file: string) => fontkit.create(readFileSync(path.join(FONTS, file)));

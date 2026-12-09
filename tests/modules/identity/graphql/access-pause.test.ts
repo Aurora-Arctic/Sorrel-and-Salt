@@ -3,6 +3,7 @@ import { accessPauseMail } from '@/modules/identity/jobs/access-pause-mail';
 import { C, E, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { run } from '../../../support/graphql/run';
+import type { Arg, Paused } from './types';
 
 useRawClient();
 
@@ -32,11 +33,6 @@ const WITHOUT_MESSAGE = /* GraphQL */ `
   }
 `;
 
-type Arg = {
-  name: string;
-  type: { kind: string; name: string | null; ofType: { name: string } | null };
-};
-
 const ARGUMENTS = /* GraphQL */ `
   {
     __type(name: "Mutation") {
@@ -56,8 +52,6 @@ const ARGUMENTS = /* GraphQL */ `
     }
   }
 `;
-
-type Paused = { pauseUserAccess: { id: string } | null };
 
 beforeEach(async () => {
   startJob.mockClear();

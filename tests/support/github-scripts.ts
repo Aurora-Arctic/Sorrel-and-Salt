@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fromRoot } from './paths';
+import type { TimedTest } from './types';
 
 // The scripts under .github/scripts/ run as their own process against fixture files, and what each
 // hands GitHub Actions is read back out of GITHUB_OUTPUT.
@@ -81,10 +82,6 @@ export function countNote(note: string) {
   return match ? { count: Number(match[1].replace(/,/g, '')), noun: match[2] } : null;
 }
 
-// One merged report, as `playwright merge-reports` writes it from every shard's blob: each file once,
-// each test with its results and their durations in milliseconds. A test with `failed` failed with that
-// message; `tags` are written as the report writes them, without their `@`.
-export type TimedTest = { title: string; ms: number; failed?: string; tags?: string[] };
 export const mergedPlaywrightReport = (
   files: { file: string; tests: TimedTest[] }[],
   duration: number,

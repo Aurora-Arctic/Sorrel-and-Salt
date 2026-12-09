@@ -1,3 +1,6 @@
+import type { StoryObj } from '@storybook/nextjs-vite';
+import type { ReactNode } from 'react';
+
 import type { WorkspaceRole } from '@/modules/coven';
 
 export interface Successor {
@@ -23,3 +26,7 @@ export interface OwnerExitProps extends Pick<LeaveWorkspaceButtonProps, 'workspa
 }
 
 export type WayOut = 'hand' | 'delete';
+
+export type ChosenStory = StoryObj<{ state?: ReactNode }>;
+
+export type Report = (message: string | undefined) => void;

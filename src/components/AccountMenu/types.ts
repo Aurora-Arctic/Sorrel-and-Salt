@@ -26,3 +26,10 @@ export interface AccountMenuLead {
   icon: ReactNode;
   onSelect: () => void;
 }
+
+export interface AccountMenuPanelProps extends Pick<AccountMenuProps, 'verified' | 'links'> {
+  pendingInvitations: number;
+  assignedSupport: number;
+  waitingSupport: number;
+  close: () => void;
+}

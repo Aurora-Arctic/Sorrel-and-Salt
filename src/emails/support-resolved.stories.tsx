@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import EmailPreview, { WORKSHOP_ORIGIN } from '../../.storybook/EmailPreview';
 import { supportResolvedMessage } from './support-resolved';
+import type { Story } from './types';
 
 const meta = {
   title: 'Emails / Support Resolved',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const message = () =>
   supportResolvedMessage({

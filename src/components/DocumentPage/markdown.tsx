@@ -7,7 +7,8 @@ import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { MARK, shownText, type HelpTerms } from '../../lib/help-marks';
+import { MARK, shownText } from '../../lib/help-marks';
+import type { HelpTerms } from '../../lib/types';
 import { widgetOf, type HelpWidgetName } from '../../lib/help-widgets';
 import { OPENABLE_ADDRESS } from '../../lib/link-address';
 import { SITE_ORIGIN } from '../../lib/site';
@@ -19,6 +20,7 @@ import HelpTerm from '../HelpTerm';
 import TableFrame from '../TableFrame';
 import type { PageNavEntry } from '../PageNav/types';
 import type { DocumentPlaceholders } from './types';
+import type { HelpWidgets } from './types';
 
 // Raw HTML in a body becomes text, never an element (there is no rehype-raw); a link is kept
 // only for an address the site opens.
@@ -78,9 +80,6 @@ function markPlaceholders(
     return { type: 'element', tagName: PLACEHOLDER_TAG, properties: { name }, children: [] };
   });
 }
-
-/** The widgets a help page hands the renderer, by the name a body's `::widget[name]` tag gives. */
-export type HelpWidgets = Partial<Record<HelpWidgetName, ReactNode>>;
 
 /** The tag a widget paragraph becomes, so the React step can swap it for the widget the page handed over. */
 const WIDGET_TAG = 'help-widget';

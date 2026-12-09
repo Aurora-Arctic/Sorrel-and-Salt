@@ -6,7 +6,8 @@ import { documentMailingNotifier } from '../lib/document-mailing-mail';
 import { supportNotifier } from '../lib/support-mail';
 import { sessionStateFromHeaders } from '../lib/request-session';
 import { createLoaders } from './loaders';
-import { isSupportOperation, type OperationParams } from './paused-operations';
+import { isSupportOperation } from './paused-operations';
+import type { OperationParams } from './types';
 import type { Context } from './types';
 
 export async function createContext({

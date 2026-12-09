@@ -22,6 +22,7 @@ import { useTestDatabase } from '../../support/db/database';
 import { insertSpell } from '../../support/db/insert-spell';
 import { makeSpell } from '../../support/fixtures';
 import type { Cursor, PageRequest } from '@/lib/types';
+import type { User } from './types';
 
 // The cursor-page reader for spells and the tables hung off a spell, `findPageInReadableSpells`. It ANDs `readableSpells` itself, so a page holds only what the direct-id read would return:
 // the coven's shared spells and this reader's own private ones (DESIGN.md §5, CLAUDE.md rule 7). Every refusal first proves the row is there and its author pages it.
@@ -34,8 +35,6 @@ useTestDatabase((client) => {
 beforeEach(async () => {
   await sql`truncate spells cascade`;
 });
-
-type User = typeof A;
 
 const byTitle: SortPart = {
   expression: sqlExpression`coalesce(${spells.title}, '')`,

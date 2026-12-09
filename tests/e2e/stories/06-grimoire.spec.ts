@@ -19,10 +19,10 @@ import {
   seedCoven,
   withSql,
   grimoireList,
-  type Coven,
 } from './coven-ingredients';
 import { categoryChip, pickCategoryIn } from './ingredient-dialogs';
 import { makeVariant } from '../../support/fixtures/ingredient';
+import type { Coven } from './types';
 
 // `test.fixme` annotations name their task; stories 76 to 80 are not in DESIGN.md §10, so the reporter prints "Not a v1 story".
 

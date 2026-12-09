@@ -14,11 +14,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MCR from 'monocart-coverage-reports';
 import {
-  type Context,
-  type Job,
-  type Step,
-  type UsesHandler,
-  type Workflow,
   RECORDING_STUB,
   actionEnv,
   callWith,
@@ -43,12 +38,7 @@ import {
   uploadsOf,
   workflowResult,
 } from '../../support/github-workflow';
-import {
-  type TimedTest,
-  countNote,
-  mergedPlaywrightReport,
-  resultFacts,
-} from '../../support/github-scripts';
+import { countNote, mergedPlaywrightReport, resultFacts } from '../../support/github-scripts';
 import { fromRoot } from '../../support/paths';
 import {
   context as commentContext,
@@ -59,6 +49,18 @@ import {
   rowsOf,
   sectionsOf,
 } from '../../support/pr-comment';
+import type { Context, Job, Step, UsesHandler, Workflow, TimedTest } from '../../support/types';
+import type {
+  Need,
+  SuiteCall,
+  Matcher,
+  Artifact,
+  Suite,
+  ShardReport,
+  Shards,
+  Join,
+  ShardRun,
+} from './types';
 
 // The CI test jobs split into shards (claude-docs/ci/runner-budget.md): each shard's jobs and steps
 // evaluated as GitHub Actions evaluates them, and their `run:` scripts executed with stub commands, so
@@ -89,8 +91,6 @@ const github = {
   sha: 'abc1234',
 };
 const base = { github, runner: { os: 'Linux' }, secrets: { GITHUB_TOKEN: 'testwort-token' } };
-
-type Need = { result: string; outputs?: Record<string, string> };
 
 /** pr-gate's jobs before the suites, every filter on unless `filters` says otherwise. */
 function gateNeeds(
@@ -153,9 +153,6 @@ const BLOB = /blob-report/;
 
 /** The accessibility sweep, the gate spec that runs in a job of its own. */
 const SWEEP = 'tests/e2e/axe.spec.ts';
-
-/** One shard job's call of its suite: the npm script, the arguments it hands Playwright, and its environment. */
-type SuiteCall = { script: string; args: string[]; env: Record<string, string> };
 
 // npm, recording each call's arguments and environment as one JSON line in $STUB_CALLS.
 const RECORDING_NPM = `#!${process.execPath}
@@ -229,8 +226,6 @@ const VALUE_FLAGS = new Set([
 ]);
 
 const DEFAULT_TEST_MATCH = /\.(spec|test)\.[cm]?[jt]sx?$/;
-
-type Matcher = RegExp | string | (RegExp | string)[] | undefined;
 
 /** Whether a config's testMatch or testIgnore matches a file, as Playwright reads a RegExp or a glob. */
 function matcherHolds(matcher: Matcher, absolute: string, relative: string): boolean {
@@ -572,8 +567,6 @@ done
 mkdir -p "$(dirname "$blob")"
 printf '{"part":"%s"}' "$blob" > "$blob"
 `;
-
-type Artifact = { name: string; files: Record<string, string> };
 
 /** Runs each part's Vitest step, as each matrix job would, and returns the blobs each uploads. */
 function runParts(workflow: Workflow): { artifacts: Artifact[]; parts: string[] } {
@@ -935,20 +928,6 @@ describe('what a workflow reads from the workflows it calls', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// The Playwright shards, joined in playwright-coverage.yml, as pr-gate calls it after both suites: each
-// suite's blobs merged with its own config, its comment section written, and the job failed when the gate
-// suite failed and never for the stories.
-
-type Suite = 'playwright' | 'stories';
-type Story = { id: string; title: string; status: 'passed' | 'failed'; section: string };
-/** One shard's blob: its share of the report, and for the stories its share of the checklist. */
-type ShardReport = {
-  files: { file: string; tests: TimedTest[] }[];
-  duration: number;
-  stories?: Story[];
-};
-
 const FAILURE = 'expected Testwort to boil';
 
 /** Shard `n` of the gate suite: one spec file of its own, its one test failing when `failed`. */
@@ -992,8 +971,6 @@ const storyShard = (n: number, failed = false): ShardReport => ({
   ],
 });
 
-/** What each shard (by its 0-based index) left as its blob; `null` when it left none. */
-type Shards = (index: number) => ShardReport | null;
 const passing: Record<Suite, Shards> = {
   playwright: (index) => gateShard(index + 1),
   stories: (index) => storyShard(index + 1),
@@ -1109,21 +1086,6 @@ function shardArtifacts(
           return [];
         });
     });
-}
-
-interface Join {
-  /** pr-gate's path filters, each on unless given. */
-  filters?: Record<string, string>;
-  /** The result of pr-gate's `playwright` and `stories` jobs, success unless given. */
-  results?: Partial<Record<Suite, string>>;
-  shards?: Partial<Record<Suite, Shards>>;
-  /** playwright.yml as the run has it, the repository's unless given. */
-  playwright?: Workflow;
-  /** Outputs of a suite's called workflow set over what it gives. */
-  outputs?: Partial<Record<Suite, Record<string, string>>>;
-  /** Coverage downloads that fail, by their artifact pattern. */
-  lostDownloads?: string[];
-  env?: Record<string, string>;
 }
 
 /**
@@ -1790,9 +1752,6 @@ describe("each suite's row in the Playwright comment, as the end job writes it",
     });
   });
 });
-
-/** What one shard's run leaves: its Playwright JSON report, for a story shard its checklist, and whether it failed. */
-type ShardRun = { report: unknown; checklist?: unknown; failed?: boolean };
 
 // `npm run e2e` or `npm run test:stories` in the matrix job $STUB_JOB (1-based), as Playwright behaves: the JSON
 // reporter writes that job's report to PLAYWRIGHT_JSON_OUTPUT_NAME, and the story checklist reporter its checklist to

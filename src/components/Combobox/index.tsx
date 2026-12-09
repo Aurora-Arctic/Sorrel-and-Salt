@@ -27,7 +27,8 @@ import {
 import { EmptyMessage, noMatch, Popup } from './popup';
 import { useListPosition } from './position';
 import { chipsRoom } from './room';
-import TipAnchor, { type TipControls } from '../InfoTip/tip-anchor';
+import TipAnchor from '../InfoTip/tip-anchor';
+import type { TipControls } from '../InfoTip/types';
 import type {
   Bucket,
   ComboboxOption,

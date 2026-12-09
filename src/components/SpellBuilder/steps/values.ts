@@ -6,18 +6,12 @@ import { stepLabelOf } from '@/modules/grimoire/validation/step-label';
 import { UNMEASURABLE_UNIT, measurable } from '@/modules/grimoire/validation/step-unit';
 import type { SpellStepSend, SpellStepValue, StepCategory, StepJar } from './types';
 import type { SafetyMarkProps } from '../../SafetyNote/types';
+import type { JarRow } from './types';
 
 const categoriesOf = (step: SpellBuilderStep): StepCategory[] => [
   ...(step.ingredient?.categories ?? []),
   ...(step.variant?.categories ?? []),
 ];
-
-type JarRow = {
-  unit: string | null;
-  quantityOnHand: number | null;
-  lowStockThreshold: number | null;
-  variant: { id: string };
-};
 
 export const jarOf = (stock: readonly JarRow[], variantId: string): StepJar | null => {
   const jar = stock.find((row) => row.variant.id === variantId);

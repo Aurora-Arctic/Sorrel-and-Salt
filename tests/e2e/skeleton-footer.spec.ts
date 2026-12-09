@@ -3,6 +3,7 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
 import { holdServerAnswers } from './hold-server-answers';
+import type { Press } from './types';
 
 test.beforeAll(async () => {
   await recreateE2eDatabase();
@@ -21,8 +22,6 @@ const edges = (page: Page) =>
       footerTop: footer.getBoundingClientRect().top + window.scrollY,
     };
   });
-
-type Press = { nav?: string; link: string };
 
 // From the Keepers index, which is shorter than each skeleton below: the documents editor (a keeper section), the
 // compendium curation page by way of the Curator index (a keeper section), and the public compendium (the site's main).

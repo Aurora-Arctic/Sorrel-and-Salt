@@ -17,6 +17,7 @@ import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
 import { press, type } from '../../support/interact';
 import { ENTRY_ID, WORKSPACE_ID, offerNothing } from '../../support/msw/ingredient-lookups';
+import type { Sent } from './types';
 
 const HEDGE_ID = '5a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c01';
 const BANE_ID = '5a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c02';
@@ -30,12 +31,6 @@ const TESTWORT: IngredientFormValues = {
     { value: 'Fixture Bane', id: BANE_ID },
   ],
 };
-
-interface Sent {
-  order: string[];
-  promotes: PromoteFolkNameMutationVariables[];
-  saves: UpdateCompendiumIngredientMutationVariables[];
-}
 
 function acceptPromote(oldName = 'Testwort'): Sent {
   const sent: Sent = { order: [], promotes: [], saves: [] };

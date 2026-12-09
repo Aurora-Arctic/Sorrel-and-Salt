@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { SupportAbout } from '@/modules/support';
 
 export type { SupportAbout };
@@ -15,4 +17,17 @@ export interface SupportFormProps {
 
 export interface ErrorDetailsProps {
   detail: string;
+}
+
+export interface SupportMessageFieldsProps {
+  subject: string;
+  message: string;
+  onSubject: (next: string) => void;
+  onMessage: (next: string) => void;
+  /** The problem to show beside each box. */
+  subjectError?: string;
+  messageError?: string;
+  disabled: boolean;
+  /** Between the subject and the message. */
+  between?: ReactNode;
 }

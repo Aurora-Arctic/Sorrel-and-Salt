@@ -44,6 +44,7 @@ import {
 import type { IngredientDetail, IngredientKey } from '@/modules/ingredients';
 import type { CovenMembership } from '@/modules/coven';
 import type { FormGroupIcon } from '@/modules/vocabulary/schema/form-group-icons';
+import type { CompendiumFilter } from './types';
 
 // Sessionless service reads held in the data cache under the `compendium` tag, wrapped in React's `cache`
 // for one read per request.
@@ -98,8 +99,6 @@ async function readCards(
     (filter, start) => countCompendium(filter, start),
   );
 }
-
-type CompendiumFilter = Parameters<typeof listCompendium>[0];
 
 // The numbered page of one filter, with its forms. The filter is written by the page from its parameter
 // table, and checked again by the service.

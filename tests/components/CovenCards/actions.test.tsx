@@ -2,7 +2,7 @@ import type { Route } from 'next';
 import { act, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
-import type { CovenCardActionsEntry } from '@/components/CovenCards/actions';
+import type { CovenCardActionsEntry } from '@/components/CovenCards/types';
 import {
   beginPress,
   focusOn,

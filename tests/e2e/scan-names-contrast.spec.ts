@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import sharp from 'sharp';
 import { test, expect } from './fixtures';
+import type { Rgba } from './types';
 import { assertNoAccessibilityViolations, switchColourScheme } from './axe';
 import { MODAL_OPENERS, seedWorld, signIn, visit } from './axe-sweep';
 import { DESKTOP_WIDTH, PHONE_WIDTH } from './breakpoints';
@@ -81,8 +82,6 @@ test('the curator compendium table keeps its header text at phone width', async 
     await assertNoAccessibilityViolations(page, { onlyRules: ['empty-table-header'] });
   }
 });
-
-type Rgba = [number, number, number, number];
 
 const hex = (rgb: number[]) =>
   `#${rgb

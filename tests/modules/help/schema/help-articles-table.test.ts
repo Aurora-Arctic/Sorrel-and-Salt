@@ -3,8 +3,9 @@ import postgres from 'postgres';
 import { failureOf, useTestDatabase } from '../../../support/db/database';
 import { AUDIT_COLUMNS } from '../../../support/db/table-metadata';
 import { helpArticleRow, insertHelpArticle } from '../../../support/db/insert-help-article';
-import type { HelpArticleSeed } from '../../../support/db/insert-help-article';
+
 import { A } from '../../../support/as-user';
+import type { HelpArticleSeed } from '../../../support/db/types';
 
 // The migrated table, read through the raw client alone, so a failure here names the database
 // rather than the schema file. The schema file's declaration is help-articles-schema.test.ts's.

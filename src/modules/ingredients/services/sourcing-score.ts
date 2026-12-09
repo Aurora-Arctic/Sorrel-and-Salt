@@ -13,8 +13,7 @@ import {
 import { hasText, plural } from '../../../lib/text';
 import { NAMELESS_KIND, UNSETTLED_KIND, type ReferenceKind } from '../schema/ingredient-enums';
 import type { CitedReference, SourcingFact, SourcingInput, SourcingScore } from '../types';
-
-type ReferenceRow = CitedReference['reference'];
+import type { ReferenceRow } from '../sourcing-score-types';
 
 const KIND_LABELS: Record<ReferenceKind, string> = {
   book: 'Book',

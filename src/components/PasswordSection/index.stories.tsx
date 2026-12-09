@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import PasswordSection from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Account / Password Section',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const Section = ({ hasPassword }: { hasPassword: boolean }) => (
   <ShellFrame area="none" open="/account">

@@ -38,6 +38,7 @@ import type {
   SortPart,
   WriterContext,
 } from './types';
+import type { MailingAccount } from './types';
 
 const publishedOf = (documentId: string) =>
   and(
@@ -214,8 +215,6 @@ export function findUnsentDocumentMailingRecipientPage(
     ),
   );
 }
-
-export type MailingAccount = Pick<typeof users.$inferSelect, 'id' | 'email' | 'name'>;
 
 // The accounts a mailing reaches: live, with a verified address a mailbox can hold (RFC 2606 reserves `.invalid`).
 const mailable = and(

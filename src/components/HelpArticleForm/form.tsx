@@ -37,6 +37,7 @@ import type {
   HelpGuideChoice,
   HelpSubPageChoice,
 } from './types';
+import type { RenameEffects } from './types';
 
 // The keeper's full-page form for a help row: the text in a column on the left, and the row's facts (kind, shown, parent, sub
 // pages, audience, position) in a card beside it that stays in view as the body scrolls. The card comes before the Save row in
@@ -106,13 +107,6 @@ const isPage = (kind: HelpFormKind): boolean => kind === 'article' || kind === '
 
 // The server's own title and body rules, so the form refuses with the same words and the same tidying.
 const Schema = HelpArticleInput.pick({ title: true, body: true }).loose();
-
-interface RenameEffects {
-  oldPath: string;
-  newPath: string;
-  articles: readonly { id: string; title: string }[];
-  quickLinks: readonly string[];
-}
 
 const HelpArticleForm = ({
   article,

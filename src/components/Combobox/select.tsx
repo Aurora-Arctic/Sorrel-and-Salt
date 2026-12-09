@@ -9,16 +9,10 @@ import { OptionGroup, OptionLabel, preventDownshiftDefault } from './parts';
 import { useListPosition } from './position';
 import type { ComboboxChoice, ComboboxSelectProps } from './types';
 import { cx } from '@/lib/class-names';
+import type { Run } from './types';
 
 // The combobox's closed-set sibling, on Downshift's `useSelect`, for a field nothing is typed into
 // (claude-docs/components/combobox.md, "The select-only box").
-
-interface Run {
-  group: string | undefined;
-  /** The run's first index, which keys it. */
-  at: number;
-  rows: { choice: ComboboxChoice; index: number }[];
-}
 
 /** Consecutive choices of one `group`, each run drawn under its group's heading; a choice with none stands alone. */
 function runsOf(choices: readonly ComboboxChoice[]): Run[] {

@@ -37,3 +37,20 @@ export type LeaveGuardOptions = {
   /** `false` leaves in-app navigation unheld, guarding only the tab close and reload. Defaults to true. */
   holdNavigation?: boolean;
 };
+
+/** The page an address opens: the pattern as the folders under `src/app` name it, and its dynamic segments' values. */
+export type RouteMatch = { pattern: string; params: Record<string, string> };
+
+export type Phase = 'hidden' | 'shown' | 'leaving';
+
+/** The navigation on its way: who started it, and the address it is headed for. */
+export type ActiveNavigation = { owner: symbol; href: string | undefined };
+
+/** `owner` is the caller's own identity, for its `pending`. */
+export type NavigationActions = {
+  navigate: (owner: symbol, href: string, options?: NavigateOptions) => void;
+  refresh: (owner: symbol) => void;
+};
+
+/** Which body draws a page's skeleton: the shell's `main`, a coven's body, an admin area's body or the public help pages' body. */
+export type SkeletonHost = 'main' | 'coven' | 'admin' | 'help';

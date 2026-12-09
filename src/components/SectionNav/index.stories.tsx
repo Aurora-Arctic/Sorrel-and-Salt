@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactElement, type ReactNode } from 'react';
 import { usePressOnMount } from '../../../.storybook/press';
 import { WorkshopPathname } from '../../../.storybook/navigation';
 import AdminNav from '../AdminNav';
 import CovenNav from '../CovenNav';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Navigation / Section Nav',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Row = ({ path, children }: { path: string; children: ReactNode }): ReactElement => (
   <WorkshopPathname.Provider value={path}>

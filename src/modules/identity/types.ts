@@ -256,3 +256,21 @@ export interface SanctionRow {
   createdBy: string | null;
   liftedBy: string | null;
 }
+
+export interface CardBatch {
+  batchId: string;
+  mintedAt: Date;
+  expiresAt: Date;
+  note: string | null;
+  beta: boolean;
+}
+
+export type OwnedCovenLookup = (
+  userIds: string[],
+) => Promise<ReadonlyMap<string, readonly string[]>>;
+
+export interface NewLock {
+  length: number;
+  /** Whether it opens a series: no earlier lock ended within the quiet period. Only the first of a series is mailed. */
+  firstOfSeries: boolean;
+}

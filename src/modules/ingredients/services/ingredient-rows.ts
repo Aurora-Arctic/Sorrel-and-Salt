@@ -46,6 +46,7 @@ import type {
 } from '../types';
 import type { LocalIngredientInput } from '../validation/ingredient';
 import type { ReferenceLinkEntry, SubstituteEntry } from '../validation/types';
+import type { IngredientRecord, NameFields } from '../types';
 
 // `memberships` is none for a compendium entry (claude-docs/db/ingredient-children.md, "Ingredient row writes").
 
@@ -84,8 +85,6 @@ export function splitChildren<P extends LocalIngredientInput>(parsed: P) {
     picked: { deities: deities ?? [], variants } satisfies PickedLists,
   };
 }
-
-type IngredientRecord = typeof ingredients.$inferSelect;
 
 /**
  * Writes an ingredient's child rows beside it, in its `withAudit` (claude-docs/db/ingredient-children.md,
@@ -836,8 +835,6 @@ export async function swapFolkName(
   if (others.some((name) => name.toLowerCase() === folded)) return;
   await write.insert(ingredientFolkNames, { ingredientId, name: previousName });
 }
-
-type NameFields = Pick<IngredientFields, 'name' | 'canonicalName'>;
 
 /** Other errors pass unchanged (claude-docs/db/ingredient-children.md, "Ingredient row writes"). */
 export async function refuseCollision(
