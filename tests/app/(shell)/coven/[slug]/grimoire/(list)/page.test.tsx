@@ -34,7 +34,11 @@ const CATEGORY = {
   description: null,
   group: GROUP,
 };
-vi.mock('@/app/compendium-reads', () => ({ readCategories: async () => [CATEGORY] }));
+const readDeities = vi.fn();
+vi.mock('@/app/compendium-reads', () => ({
+  readCategories: async () => [CATEGORY],
+  readDeities: () => readDeities(),
+}));
 
 const MAKER = '00000000-0000-4000-8000-0000000000aa';
 const listGrimoire = vi.fn();
@@ -117,6 +121,7 @@ async function renderTab(Page: typeof SpellsPage, search: Record<string, string 
 
 beforeEach(() => {
   vi.clearAllMocks();
+  readDeities.mockResolvedValue([]);
   offerCategories([]);
   mockGraphQLQuery('SpellBuilderSteps', ({ id }: { id: string }) => ({ spell: { id, steps: [] } }));
   address.path = '/coven/fixture-coven/grimoire';
@@ -298,6 +303,31 @@ describe('the Grimoire tabs', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('option', { name: /^Deity: Testhecate(?! \()\D*1/ }),
+    ).toBeInTheDocument();
+  });
+
+  // A pick shows as its chip, never as an option, so the chip is where its label is read.
+  it('names a picked linked deity no listed spell holds from the compendium, in its chip', async () => {
+    readDeities.mockResolvedValue([
+      { id: 'd1', slug: 'testhecate-testgreek', name: 'Testhecate', tradition: 'Testgreek' },
+      { id: 'd2', slug: 'testhecate-testroman', name: 'Testhecate', tradition: 'Testroman' },
+    ]);
+    await renderTab(SpellsPage, { correspondence: 'deityLink:testhecate-testgreek' });
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    expect(
+      screen.getByRole('button', { name: 'Remove Correspondence: Deity: Testhecate (Testgreek)' }),
+    ).toBeInTheDocument();
+  });
+
+  it('falls back to the slug’s words for a picked linked deity the compendium no longer holds', async () => {
+    // A removed deity is absent from the live list, as an unknown slug is.
+    readDeities.mockResolvedValue([
+      { id: 'd2', slug: 'testhecate-testroman', name: 'Testhecate', tradition: 'Testroman' },
+    ]);
+    await renderTab(SpellsPage, { correspondence: 'deityLink:testhecate-testgreek' });
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    expect(
+      screen.getByRole('button', { name: 'Remove Correspondence: Deity: Testhecate Testgreek' }),
     ).toBeInTheDocument();
   });
 
