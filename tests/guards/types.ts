@@ -102,3 +102,20 @@ export interface Project {
 }
 
 export type Host = 'main' | 'coven' | 'admin' | 'help';
+
+// One section of `.opencode/rule-index.md`: the rule file its heading links to, and the globs listed under it.
+export interface RuleIndexSection {
+  rule: string;
+  globs: string[];
+}
+
+export interface RuleIndex {
+  preamble: string;
+  sections: RuleIndexSection[];
+}
+
+export type RuleIndexMismatch =
+  | { kind: 'missing'; rule: string }
+  | { kind: 'unknown'; rule: string }
+  | { kind: 'globs'; rule: string; expected: string[]; indexed: string[] }
+  | { kind: 'no-instruction' };
