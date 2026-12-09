@@ -1,3 +1,3 @@
-import type { rolePermits } from '@/modules/coven';
+import type { WorkspacePermission } from '@/modules/coven';
 
-export type Statement = Parameters<typeof rolePermits>[1];
+export type Statement = WorkspacePermission;
