@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { isoDayInUtc, localIsoDay, longDayInZone, shortDayOfYearInZone } from '@/lib/utc';
+import { isoDayInUtc, localIsoDay, longDayInZone, shortDayNoYearInZone } from '@/lib/utc';
 
 // The viewer's own zone is the machine's. Node reads TZ afresh when it changes, but only in a process of its own, not in a
 // worker thread, so this file runs in the `dom` project's forks (DOM_TS in vitest.config.mts). It sets a zone whose day
@@ -27,8 +27,8 @@ describe('the viewer’s own zone', () => {
     expect(localIsoDay(LATE_UTC)).toBe('2026-11-18');
   });
 
-  it('gives longDayInZone and shortDayOfYearInZone the local day when no zone is given', () => {
+  it('gives longDayInZone and shortDayNoYearInZone the local day when no zone is given', () => {
     expect(longDayInZone(LATE_UTC)).toBe('18 November 2026');
-    expect(shortDayOfYearInZone(LATE_UTC)).toBe('18 Nov');
+    expect(shortDayNoYearInZone(LATE_UTC)).toBe('18 Nov');
   });
 });

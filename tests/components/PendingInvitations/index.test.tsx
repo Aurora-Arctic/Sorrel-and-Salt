@@ -81,10 +81,9 @@ describe('PendingInvitations', () => {
     show();
 
     const row = screen.getByRole('row', { name: /fern@fixture\.test/ });
-    expect(within(row).getByText(/^\d{1,2} \w+ \d{4}, \d{1,2}:\d{2} (am|pm)$/)).toHaveAttribute(
-      'datetime',
-      INVITATIONS[0].expiresAt.toISOString(),
-    );
+    expect(
+      within(row).getByText(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/),
+    ).toHaveAttribute('datetime', INVITATIONS[0].expiresAt.toISOString());
   });
 
   it('sends the declined invitation’s id in this coven, reads the page again and says so', async () => {

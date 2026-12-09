@@ -42,13 +42,13 @@ describe('PrivilegeLedger', () => {
     render(<PrivilegeLedger changes={[GRANT, REVOKE]} filter={{}} />);
 
     const [first, second] = rows();
-    expect(first).toHaveTextContent(/\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)/);
+    expect(first).toHaveTextContent(/\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)/);
     expect(within(first).getByRole('cell', { name: 'Ada Fixturewort' })).toBeInTheDocument();
     expect(within(first).getByRole('cell', { name: 'Bram Testwort' })).toBeInTheDocument();
     expect(
       within(first).getByRole('cell', { name: 'Covering the spring audit' }),
     ).toBeInTheDocument();
-    expect(second).toHaveTextContent('2026-03-03');
+    expect(second).toHaveTextContent('3 Mar 2026');
     expect(within(second).getByRole('cell', { name: 'Seed System User' })).toBeInTheDocument();
   });
 
@@ -71,7 +71,7 @@ describe('PrivilegeLedger', () => {
     render(<PrivilegeLedger changes={[GRANT]} filter={{}} />);
 
     expect(
-      within(rows()[0]).getByText(/^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)$/),
+      within(rows()[0]).getByText(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/),
     ).toHaveAttribute('datetime', '2026-03-04T05:06:07.000Z');
   });
 

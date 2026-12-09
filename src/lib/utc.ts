@@ -143,7 +143,15 @@ export function longDayInZone(_at: Date, _timeZone?: string): string {
   throw new Error('Not implemented');
 }
 
-export function shortDayOfYearInZone(_at: Date, _timeZone?: string): string {
+export function shortDayNoYearInZone(_at: Date, _timeZone?: string): string {
+  throw new Error('Not implemented');
+}
+
+export function shortMinuteWithYearInZone(_at: Date, _timeZone?: string): string {
+  throw new Error('Not implemented');
+}
+
+export function utcClockTime(_at: Date): string {
   throw new Error('Not implemented');
 }
 

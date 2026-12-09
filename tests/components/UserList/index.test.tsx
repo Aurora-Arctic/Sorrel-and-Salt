@@ -168,8 +168,8 @@ describe('UserList', () => {
 
     const [, ada, bo] = screen.getAllByRole('row');
     for (const [row, user, date] of [
-      [ada, ADA, '2026-03-04'],
-      [bo, BO, '2026-05-06'],
+      [ada, ADA, '4 Mar 2026'],
+      [bo, BO, '6 May 2026'],
     ] as const) {
       expect(row).toHaveTextContent(user.name);
       expect(row).toHaveTextContent(user.email);

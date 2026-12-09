@@ -59,10 +59,10 @@ describe('MemberDetail', () => {
     renderDetail();
 
     expect(fact('Role')).toHaveTextContent('Practitioner');
-    expect(fact('Joined')).toHaveTextContent('2026-03-04');
+    expect(fact('Joined')).toHaveTextContent('4 March 2026');
     expect(fact('Invited By')).toHaveTextContent('Ash Warden');
     expect(fact('Updated')).toHaveTextContent('Ivy Keeper');
-    expect(fact('Updated')).toHaveTextContent('2026-04-05');
+    expect(fact('Updated')).toHaveTextContent('5 April 2026');
   });
 
   it('gives an owner Change Role, the Coven Access section and Remove on a member', () => {

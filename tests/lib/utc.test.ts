@@ -10,17 +10,18 @@ import {
   longDayInZone,
   longMinuteInZone,
   untilPhrase,
-  minuteInZone,
-  printedDayOf,
+  printedDateOf,
   relativePhrase,
-  shortDayOfYearInZone,
+  shortDayNoYearInZone,
   shortMinuteInZone,
+  shortMinuteWithYearInZone,
+  utcClockTime,
 } from '@/lib/utc';
 
 describe('inUtc', () => {
-  it('writes the day, the month in full, the year and a 24-hour time, in UTC', () => {
-    expect(inUtc(new Date('2026-08-28T00:00:00.000Z'))).toBe('28 August 2026, 00:00 UTC');
-    expect(inUtc(new Date('2026-03-01T23:59:59.999Z'))).toBe('1 March 2026, 23:59 UTC');
+  it('writes the day, the month in full, the year and a 12-hour time, in UTC', () => {
+    expect(inUtc(new Date('2026-08-28T00:00:00.000Z'))).toBe('28 August 2026, 12:00\u00a0am UTC');
+    expect(inUtc(new Date('2026-03-01T23:59:59.999Z'))).toBe('1 March 2026, 11:59\u00a0pm UTC');
   });
 });
 
@@ -55,20 +56,26 @@ describe('shortMinuteInZone', () => {
   });
 });
 
-describe('minuteInZone', () => {
+describe('shortMinuteWithYearInZone', () => {
   const at = new Date('2026-10-30T23:05:00.000Z');
-  it('writes YYYY-MM-DD h:mm am/pm in the zone given, moving the day across midnight', () => {
-    expect(minuteInZone(at, 'UTC')).toBe('2026-10-30 11:05\u00a0pm');
-    expect(minuteInZone(at, 'Asia/Tokyo')).toBe('2026-10-31 8:05\u00a0am');
-    expect(minuteInZone(at, 'America/Los_Angeles')).toBe('2026-10-30 4:05\u00a0pm');
+  it('writes day, short month, year, then h:mm am/pm in the zone given, moving the day across midnight', () => {
+    expect(shortMinuteWithYearInZone(at, 'UTC')).toBe('30 Oct 2026, 11:05\u00a0pm');
+    expect(shortMinuteWithYearInZone(at, 'Asia/Tokyo')).toBe('31 Oct 2026, 8:05\u00a0am');
   });
   it('writes midnight as 12:00 am and noon as 12:00 pm', () => {
-    expect(minuteInZone(new Date('2026-10-30T00:00:00.000Z'), 'UTC')).toBe(
-      '2026-10-30 12:00\u00a0am',
+    expect(shortMinuteWithYearInZone(new Date('2026-10-30T00:00:00.000Z'), 'UTC')).toBe(
+      '30 Oct 2026, 12:00\u00a0am',
     );
-    expect(minuteInZone(new Date('2026-10-30T12:00:00.000Z'), 'UTC')).toBe(
-      '2026-10-30 12:00\u00a0pm',
+    expect(shortMinuteWithYearInZone(new Date('2026-10-30T12:00:00.000Z'), 'UTC')).toBe(
+      '30 Oct 2026, 12:00\u00a0pm',
     );
+  });
+});
+
+describe('utcClockTime', () => {
+  it('writes the UTC time of day on a 12-hour clock, named as UTC', () => {
+    expect(utcClockTime(new Date('2026-10-30T14:05:00.000Z'))).toBe('2:05\u00a0pm UTC');
+    expect(utcClockTime(new Date('2026-10-30T00:00:00.000Z'))).toBe('12:00\u00a0am UTC');
   });
 });
 
@@ -80,10 +87,10 @@ describe('expiryOfDay', () => {
   });
 });
 
-describe('printedDayOf', () => {
+describe('printedDateOf', () => {
   it('reads back the day the expiry was chosen as, and round-trips', () => {
-    expect(printedDayOf(new Date('2027-01-30T12:00:00.000Z'))).toBe('2027-01-29');
-    expect(printedDayOf(expiryOfDay('2028-03-01'))).toBe('2028-03-01');
+    expect(isoDayInUtc(printedDateOf(new Date('2027-01-30T12:00:00.000Z')))).toBe('2027-01-29');
+    expect(isoDayInUtc(printedDateOf(expiryOfDay('2028-03-01')))).toBe('2028-03-01');
   });
 });
 
@@ -155,10 +162,10 @@ describe('longDayInZone', () => {
   });
 });
 
-describe('shortDayOfYearInZone', () => {
+describe('shortDayNoYearInZone', () => {
   it('writes the day and the short month, with no year, in the zone given', () => {
-    expect(shortDayOfYearInZone(LATE_UTC, 'UTC')).toBe('17 Nov');
-    expect(shortDayOfYearInZone(LATE_UTC, 'Pacific/Auckland')).toBe('18 Nov');
+    expect(shortDayNoYearInZone(LATE_UTC, 'UTC')).toBe('17 Nov');
+    expect(shortDayNoYearInZone(LATE_UTC, 'Pacific/Auckland')).toBe('18 Nov');
   });
 });
 

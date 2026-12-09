@@ -123,7 +123,7 @@ describe('UserDetail', () => {
 
     expect(screen.getAllByRole('term')).toHaveLength(6);
     expect(screen.getAllByRole('definition')).toHaveLength(6);
-    const signedUp = within(factOf('Signed Up')).getByText('2026-02-03');
+    const signedUp = within(factOf('Signed Up')).getByText('3 February 2026');
     expect(signedUp).toHaveAttribute('datetime', BO.createdAt.toISOString());
   });
 
@@ -278,7 +278,7 @@ describe('UserDetail', () => {
     expect(within(items[0]!).getByText('Steward')).toBeInTheDocument();
     expect(within(items[1]!).getByText('Practitioner')).toBeInTheDocument();
     expect(within(items[3]!).getByText('Observer')).toBeInTheDocument();
-    expect(within(items[0]!).getByText('2026-03-04')).toHaveAttribute(
+    expect(within(items[0]!).getByText('4 March 2026')).toHaveAttribute(
       'datetime',
       COVENS[0]!.joinedAt.toISOString(),
     );
