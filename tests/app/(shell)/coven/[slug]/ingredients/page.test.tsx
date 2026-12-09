@@ -6,6 +6,7 @@ import { CARD_PAGE_SIZE } from '@/lib/pagination';
 import { entryDetail } from '../../../../../support/entry-detail';
 import { router } from '../../../../../support/next-navigation';
 import { renderWithQuery } from '../../../../../support/render-with-query';
+import { waitOutLoading } from '../../../../../support/click-feedback';
 import {
   getSession,
   requireCovenMembership,
@@ -98,6 +99,7 @@ const entryValues = vi.fn();
 vi.mock('@/app/entry-values', () => ({ entryValues }));
 
 const { default: Page } = await import('@/app/(shell)/coven/[slug]/ingredients/page');
+const { StatusRegionProvider } = await import('@/components/ClickFeedback/status-region');
 
 const row = (id: string, name: string, workspaceId: string | null) => ({
   id,
@@ -130,15 +132,10 @@ async function renderPage(search: Record<string, string> = {}) {
     params: Promise.resolve({ slug: COVEN.slug }),
     searchParams: Promise.resolve(search),
   });
-  renderWithQuery(page);
-  // An opened entry's details load on first open: wait for them to replace the dialog's loading status.
-  if (search.entry) {
-    await waitFor(() =>
-      expect(
-        screen.queryAllByRole('status').filter((status) => status.textContent === 'Loading'),
-      ).toHaveLength(0),
-    );
-  }
+  // Under the region the root layout draws, which an open dialog holds.
+  renderWithQuery(<StatusRegionProvider>{page}</StatusRegionProvider>);
+  // An opened entry's details load on first open: wait for them to replace the dialog's loading body.
+  if (search.entry) await waitOutLoading();
 }
 
 beforeEach(() => {
