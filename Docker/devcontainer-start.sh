@@ -34,7 +34,7 @@
     sleep 1
   done
   if [ -n "${TS_AUTHKEY:-}" ] && ! tailscale status --json 2>/dev/null | grep -q '"BackendState"[[:space:]]*:[[:space:]]*"Running"'; then
-    sudo -n tailscale up --operator=node --auth-key="$TS_AUTHKEY" --hostname=sorrel-devcontainer || true
+    sudo -n tailscale up --operator=node --auth-key="$TS_AUTHKEY" --hostname=inbox || true
   else
     sudo -n tailscale set --operator=node || true
   fi
