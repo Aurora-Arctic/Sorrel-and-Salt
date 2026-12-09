@@ -5,18 +5,19 @@ import { signInAs } from './session';
 import { hydrated } from './waits';
 import { nonceOf } from '../support/content-security-policy';
 
-// Against the built server: the headers arrive, and the policy blocks nothing the pages need. Chromium
-// logs a refused load to the console and fires `securitypolicyviolation`; both are collected.
+// Against the built server: the headers arrive, and the policy blocks nothing the pages need.
 
 test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
 
+/**
+ * Collects each refused load once, from the standard `securitypolicyviolation` event, not the console: Chromium
+ * also logs the refusal there, so counting both counts one block twice. The listener is an init script, so it is in
+ * place before the page's own scripts run and a refusal during the load is caught.
+ */
 async function collectViolations(page: Page): Promise<string[]> {
   const violations: string[] = [];
-  page.on('console', (message) => {
-    if (/content security policy/i.test(message.text())) violations.push(message.text());
-  });
   await page.exposeFunction('reportViolation', (text: string) => violations.push(text));
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', (event) => {
