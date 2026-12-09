@@ -20,6 +20,7 @@ import { DEBOUNCE_MS } from '@/lib/debounce';
 import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import { waitFor } from '../../support/ingredient-form';
 import { textOf } from '../../support/input-caps';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { renderWithQuery } from '../../support/render-with-query';
 import { press, type, expectBefore } from '../../support/interact';
 import {
@@ -159,13 +160,14 @@ describe('FormField', () => {
     renderField();
     const calls = offerForms([WAX_ANIMAL]);
     const kept = textOf(SEARCH_TEXT_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(() => box('Form'));
 
     await lookUp('Form', calls, `${kept}${'b'.repeat(50)}`);
 
     expect(calls[1]).toEqual({ workspaceId: WORKSPACE_ID, query: kept, first: 10 });
     expect(box('Form')).toHaveValue(`${kept}${'b'.repeat(50)}`);
     expect(await screen.findByRole('option', { name: /^Wax \(Animal\)/ })).toBeInTheDocument();
-    expect(box('Form')).not.toHaveAccessibleDescription();
+    describedAsBefore();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 

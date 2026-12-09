@@ -14,6 +14,7 @@ import { ADDED_HOLD_MS } from '@/components/AddIcon';
 import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { duplicateHref } from '../../support/ingredient-form';
 import { textOf } from '../../support/input-caps';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { renderWithQuery } from '../../support/render-with-query';
 import { Navigating } from '../../support/navigating';
 import { press, typeIn, expectBefore } from '../../support/interact';
@@ -162,6 +163,7 @@ describe('NameField, with useDuplicateWarning', () => {
     renderName();
     const calls = offerDuplicates([]);
     const kept = textOf(TITLE_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(name);
 
     typeName(`${kept}${'b'.repeat(50)}`);
     settle();
@@ -169,7 +171,7 @@ describe('NameField, with useDuplicateWarning', () => {
 
     expect(calls.map((variables) => variables.name)).toEqual([kept]);
     expect(name()).toHaveValue(`${kept}${'b'.repeat(50)}`);
-    expect(name()).not.toHaveAccessibleDescription();
+    describedAsBefore();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 

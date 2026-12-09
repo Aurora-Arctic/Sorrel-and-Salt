@@ -9,6 +9,7 @@ import type { IngredientSearchMatch, SearchSource } from '@/components/Ingredien
 import { RouteModalContext } from '@/components/Modal/route-modal-provider';
 import { DEBOUNCE_MS } from '@/lib/debounce';
 import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { filterForm } from '../../support/filter-form';
 import { waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -397,6 +398,7 @@ describe('IngredientSearch', () => {
     offer([match(1)]);
     renderSearch();
     const kept = 'a'.repeat(SEARCH_TEXT_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(box);
 
     typeName(`${kept}${'b'.repeat(50)}`);
     await settle();
@@ -404,7 +406,7 @@ describe('IngredientSearch', () => {
     expect(box()).toHaveValue(`${kept}${'b'.repeat(50)}`);
     expect(asked.map((variables) => variables.query)).toEqual(asked.map(() => kept));
     expect(await screen.findByRole('option', { name: /Testwort 1/ })).toBeInTheDocument();
-    expect(box()).not.toHaveAccessibleDescription();
+    describedAsBefore();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
