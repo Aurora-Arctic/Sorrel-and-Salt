@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { expect } from 'vitest';
 import { expectBefore } from './interact';
 
@@ -28,9 +28,28 @@ export async function expectRefusalUnder(control: HTMLElement, name: string): Pr
   return said;
 }
 
+const regionIn = (container: HTMLElement): HTMLElement | undefined =>
+  within(container)
+    .queryAllByRole('status')
+    .find((element) => element.tagName === 'OUTPUT');
+
 export function announced(): string {
-  const region = screen.getAllByRole('status').find((element) => element.tagName === 'OUTPUT');
-  return region?.textContent?.trim() ?? '';
+  return regionIn(document.body)?.textContent?.trim() ?? '';
+}
+
+/** The page's one status region, the `<output>` `StatusRegionProvider` draws, inside `container`: an open modal dialog holds it. */
+export function statusRegion(container: HTMLElement = document.body): HTMLElement {
+  const region = regionIn(container);
+  if (!region) throw new Error('No page status region here: render under StatusRegionProvider.');
+  return region;
+}
+
+/**
+ * Waits until the page's region stops saying "Loading": a modal's loading body has given way to what it waited for.
+ * The region must be drawn, or the wait would pass at once with nothing loaded.
+ */
+export async function waitOutLoading(): Promise<void> {
+  await waitFor(() => expect(statusRegion()).not.toHaveTextContent('Loading'), { timeout: 3000 });
 }
 
 /** The status regions on the page now, so a check made later can ask what one already there says. */
