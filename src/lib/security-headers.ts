@@ -32,7 +32,7 @@ const PERMISSIONS_POLICY = ['camera', 'microphone', 'geolocation', 'payment', 'u
   .map((feature) => `${feature}=()`)
   .join(', ');
 
-export function contentSecurityPolicy(development: boolean): string {
+export function contentSecurityPolicy(development: boolean, _nonce?: string): string {
   return [
     "default-src 'self'",
     // 'unsafe-inline': Next streams its hydration data in inline scripts, and the root layout's pre-paint

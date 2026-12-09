@@ -717,7 +717,92 @@ describe('the workshop', () => {
 
       expect(sessionFromHeaders).not.toHaveBeenCalled();
       expect(response.headers.get('x-middleware-next')).toBe('1');
-      expect(response.headers.get('content-security-policy')).toBeNull();
+      // The page policy, not the workshop's.
+      const policy = response.headers.get('content-security-policy') ?? '';
+      expect(policy).toContain('script-src');
+      expect(policy).not.toContain('/workshop/');
     },
   );
+
+  // The page policy and its nonce are not the workshop's: Storybook's scripts carry no nonce.
+  it.each(['/workshop/index.html', '/workshop/iframe.html'])(
+    "sends a keeper at %s the workshop's policy alone",
+    async (path) => {
+      actAs('admin');
+      const policy = (await proxy(signedIn(path))).headers.get('content-security-policy');
+
+      expect(policy).toContain('/workshop/');
+      expect(policy).not.toContain('script-src');
+      expect(policy).not.toContain("'nonce-");
+    },
+  );
+});
+
+// A nonce, a random value made per request, marks the inline scripts a page may run (claude-docs/security-headers.md).
+describe('the page policy', () => {
+  const signedIn = (path: string) => request(path, `${SESSION_COOKIE}=t.s`);
+
+  /** The sources the policy's `script-src` names. */
+  function scriptSources(policy: string | null): string[] {
+    const directive = (policy ?? '')
+      .split(';')
+      .map((part) => part.trim().split(/\s+/))
+      .find(([name]) => name === 'script-src');
+    return directive ? directive.slice(1) : [];
+  }
+
+  function nonceOf(policy: string | null): string | undefined {
+    return scriptSources(policy)
+      .find((source) => source.startsWith("'nonce-"))
+      ?.slice("'nonce-".length, -1);
+  }
+
+  it.each([
+    { path: '/', cookie: undefined },
+    { path: '/compendium', cookie: undefined },
+    { path: '/testwort-no-such-page', cookie: undefined },
+    { path: '/account', cookie: `${SESSION_COOKIE}=t.s` },
+    { path: '/coven/some-coven', cookie: `${SESSION_COOKIE}=t.s` },
+  ])(
+    'sends $path a script policy with a nonce and no inline allowance',
+    async ({ path, cookie }) => {
+      const response = await proxy(request(path, cookie));
+
+      // Precondition: the request reaches the page rather than a redirect.
+      expect(response.headers.get('x-middleware-next')).toBe('1');
+      const policy = response.headers.get('content-security-policy');
+      expect(nonceOf(policy) ?? '').toMatch(/^[A-Za-z0-9+/=_-]{16,}$/);
+      expect(scriptSources(policy)).not.toContain("'unsafe-inline'");
+    },
+  );
+
+  it('gives two requests for the same page different nonces', async () => {
+    const first = nonceOf((await proxy(request('/'))).headers.get('content-security-policy'));
+    const second = nonceOf((await proxy(request('/'))).headers.get('content-security-policy'));
+
+    expect(first).toBeDefined();
+    expect(second).toBeDefined();
+    expect(first).not.toBe(second);
+  });
+
+  // Next reads the nonce from the request's policy and stamps its own scripts with it.
+  it.each(['/', '/account'])('hands %s the same policy it sends the browser', async (path) => {
+    const response = await proxy(signedIn(path));
+    const policy = response.headers.get('content-security-policy');
+
+    expect(nonceOf(policy)).toBeDefined();
+    expect(forwarded(response, 'content-security-policy')).toBe(policy);
+  });
+
+  // A client-supplied policy must not choose the nonce.
+  it('makes its own nonce, not one the request carried', async () => {
+    const response = await proxy(
+      request('/', undefined, {
+        'content-security-policy': "script-src 'nonce-VGVzdHdvcnQ='",
+      }),
+    );
+
+    expect(nonceOf(response.headers.get('content-security-policy'))).toBeDefined();
+    expect(nonceOf(response.headers.get('content-security-policy'))).not.toBe('VGVzdHdvcnQ=');
+  });
 });
