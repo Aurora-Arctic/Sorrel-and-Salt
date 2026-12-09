@@ -3,6 +3,7 @@ import type postgres from 'postgres';
 import { RateLimited } from '@/lib/errors';
 import { assertUnderClientLimit, type ClientLimitName } from '@/modules/support';
 import { useTestDatabase } from '../../../support/db/database';
+import { failureOf } from '../../../support/failure-of';
 
 // The per-client limits on the GraphQL route, the compendium page and the help search page, counted per client
 // address in `support_send_counts` (claude-docs/auth/rate-limiting.md).
@@ -26,16 +27,6 @@ const LIMITS: [ClientLimitName, number, number][] = [
   ['compendium', 30, 10],
   ['help-search', 30, 10],
 ];
-
-/** The refusal `count`'s call throws, or undefined when it passes. */
-async function failureOf(call: Promise<void>): Promise<unknown> {
-  try {
-    await call;
-    return undefined;
-  } catch (error) {
-    return error;
-  }
-}
 
 async function fill(name: ClientLimitName, limit: number, clientIp = IP, now = START) {
   for (let request = 0; request < limit; request += 1) {

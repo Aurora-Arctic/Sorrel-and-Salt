@@ -21,6 +21,7 @@ import { useTestDatabase } from '../../../support/db/database';
 import { asManualFix } from '../../../support/db/privileges';
 import type { InvitationStateRow } from './types';
 import { ORIGIN } from '../../../support/constants';
+import { failureOf } from '../../../support/failure-of';
 import { send } from '../../../support/mail';
 
 // A keeper invites an address to become a keeper. The token is `crypto.randomBytes` output that only the mail carries; the row holds its hash.
@@ -620,15 +621,6 @@ describe('the keeper invitation limit', () => {
   async function inviteMany(keeper: Parameters<typeof asUser>[0], count: number, from = 0) {
     for (let n = from; n < from + count; n += 1) {
       await createAdminInvitation(asUser(keeper), addressFor(n), 'admin', undefined, sender());
-    }
-  }
-
-  async function failureOf(call: Promise<unknown>): Promise<unknown> {
-    try {
-      await call;
-      return undefined;
-    } catch (error) {
-      return error;
     }
   }
 
