@@ -1,13 +1,12 @@
 import type { ReactElement } from 'react';
-import { WORKSPACE_STATEMENTS, rolePermits } from '@/modules/coven';
+import { rolePermits } from '@/modules/coven';
 import { WORKSPACE_ROLE_LABELS } from '../MemberList/roles';
 import { Mark } from '../UserList/marks';
 import TableFrame from '../TableFrame';
+import type { Statements } from './types';
 
 // Who may do what in a coven, each cell asked of the access check itself (claude-docs/components/help-pages.md,
 // "Widgets"). The labels are keyed by the statements, so a statement added to the check fails to compile here.
-
-type Statements = typeof WORKSPACE_STATEMENTS;
 
 export const STATEMENT_LABELS: {
   readonly [R in keyof Statements]: Readonly<Record<Statements[R][number], string>>;

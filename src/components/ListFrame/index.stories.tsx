@@ -1,16 +1,16 @@
 import { ListBodySkeleton, ListSkeleton } from './skeleton';
 import EmptyState from '../EmptyState';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import Pager from '../Pager';
 import TableFrame from '../TableFrame';
 import ListFrame, { ListBody, ListNavigationContext } from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Layout / List Frame',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ROWS = ['Testwort', 'Fixture Salt', 'Mockroot'];
 

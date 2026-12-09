@@ -6,14 +6,10 @@ import { findOneIngredient } from './ingredients';
 import { inCompendium, notSoftDeleted } from './predicates';
 import { existsByKey, existsIn, selectFrom, selectOne } from './select';
 import type { CompendiumSlugEntry, IngredientRow, SlugRedirect } from './types';
+import type { SlugReach } from './types';
 
 // A compendium entry's slugs and retired slugs (claude-docs/db/ingredient-slugs.md, "Ingredient slugs"); `at`
 // is the caller's clock, not the database's.
-
-/** What a slug read does with a hidden entry: left out unless the caller curates or is checking the address is free. */
-export interface SlugReach {
-  includeHidden?: boolean;
-}
 
 /** The compendium arm that leaves a hidden entry out, unless `includeHidden`. */
 function shownOnly(reach: SlugReach | undefined): SQL | undefined {

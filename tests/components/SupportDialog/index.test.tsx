@@ -6,6 +6,7 @@ import { graphqlLink, mockGraphQLQuery } from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import type { Answer } from './types';
 
 const search = vi.fn<() => string>();
 vi.mock('next/navigation', async () => ({
@@ -16,8 +17,6 @@ vi.mock('next/navigation', async () => ({
 }));
 
 const { default: SupportDialog } = await import('@/components/SupportDialog');
-
-type Answer = SupportDialogStateQuery['supportDialogState'];
 
 function answer(state: Answer): void {
   mockGraphQLQuery<SupportDialogStateQuery>('SupportDialogState', () => ({

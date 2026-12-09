@@ -1,3 +1,7 @@
+import type { LoadedCompendium } from './compendium/types';
+
+import type { helpArticles } from '../../modules/help/schema/help-articles';
+
 import type { Unit } from '../../modules/ingredients/schema/units';
 import type {
   CitedEntryField,
@@ -524,4 +528,137 @@ export interface SeedHelpArticle {
   position: number | null;
   /** The `seedKey` of the article this is a sub page of, or null. */
   parent: string | null;
+}
+
+export interface SeedCompendiumOptions {
+  /**
+   * The conversion manifest, identity to hash (load.ts). `seedCompendium`
+   * reads `compendium/.converted-hashes.json` when it is not given one;
+   * `seedCompendiumContent` adopts nothing unless given one.
+   */
+  manifest?: Record<string, string> | null;
+  /** Decide and report, then roll the transaction back. */
+  dryRun?: boolean;
+  /** Updates every marked entry the guard would refuse (curator reviewed, edited on the site, a child edited, no baseline) as if it said `overwriteEditor: true`. */
+  force?: boolean;
+}
+
+export interface DemoCovenContent {
+  cupboard: SeedCupboardEntry[];
+  ownEntries: SeedWorkspaceIngredient[];
+  stock: SeedStock[];
+  spells: SeedSpell[];
+  workings: SeedWorking[];
+}
+
+/** One thing the run left out, and why: `what` is a formal name for an entry, or `spell "Title"`. */
+export interface SkippedContent {
+  what: string;
+  reason: string;
+}
+
+export interface DemoCovenContentReport {
+  skipped: SkippedContent[];
+}
+
+export interface SeedDocumentsOptions extends SeedRunOptions {
+  /** The documents to seed, where the default is every file under `documents/`. */
+  documents?: SeedDocument[];
+}
+
+export interface SeedHelpOptions extends SeedRunOptions {
+  /** The entries to seed, where the default is the shipped list. */
+  articles?: SeedHelpArticle[];
+}
+
+export type HelpRow = typeof helpArticles.$inferSelect;
+
+export type CardState = 'live' | 'revoked' | 'expired';
+
+export interface SeedCardBatch {
+  /** Fixed, so a second run finds the batch; a batch has no table of its own. */
+  id: string;
+  state: CardState;
+  sheets: number;
+  /** Days from the first run: negative is in the past. */
+  expiresInDays: number;
+}
+
+export interface SeedCardSignUp {
+  batchId: string;
+  position: number;
+  userId: string;
+  /** Days before the first run. */
+  daysAgo: number;
+}
+
+export interface SeedCardRefusal {
+  batchId: string;
+  position: number;
+  userId: string;
+  reason: 'revoked' | 'expired' | 'accepted';
+  attempts: number;
+  /** Days before the first run; fractions give an hour of the day. */
+  daysAgo: number;
+}
+
+export interface SeedReferenceDataOptions extends Pick<
+  SeedCompendiumOptions,
+  'manifest' | 'dryRun' | 'force'
+> {
+  /** The compendium files, by default those under `compendium/`. */
+  compendium?: LoadedCompendium;
+}
+
+export interface SeedRequest {
+  id: string;
+  /** The System account for a request already anonymised, which keeps no sender. */
+  sender: string;
+  about: 'accessibility' | 'bug' | 'account' | 'compendium' | 'privacy' | 'feedback' | 'question';
+  subject: string;
+  message: string;
+  path: string;
+  errorCode?: number;
+  /** The error page's digest. */
+  errorReference?: string;
+  /** The error's name and message, as the bug form sent it. */
+  errorDetail?: string;
+  assignedTo?: string;
+  /** Shared with the curators. */
+  curatorVisible?: boolean;
+  issueNumber?: number;
+  /** Who resolved it, and how many days before the first run. */
+  resolved?: { by: string; daysAgo: number };
+  /** Days before the first run: negative is in the past. */
+  daysAgo: number;
+  /** Waiting on the sender: the latest public reply is staff's and asks them something. */
+  waiting?: boolean;
+  /** Closed, by staff (`by`) or by the idle job (no `by`), and how many days before the first run. */
+  closed?: { by?: string; daysAgo: number };
+  /** The closed request this one follows up. */
+  linkedFrom?: string;
+  /** Days before the first run that staff last replied or closed, when the lifecycle sets it. */
+  staffActivityDaysAgo?: number;
+}
+
+export interface SeedReply {
+  id: string;
+  requestId: string;
+  by: string;
+  body: string;
+  /** Days before the first run. */
+  daysAgo: number;
+  /** Last written by the System account, as an anonymised request's replies are. */
+  anonymised?: boolean;
+}
+
+export interface SeedTimeout {
+  id: string;
+  userId: string;
+  /** Days from the first run: negative is in the past, null for a time-out with no end date. */
+  untilInDays: number | null;
+  /** Days before the first run. */
+  daysAgo: number;
+  liftedDaysAgo?: number;
+  note: string;
 }

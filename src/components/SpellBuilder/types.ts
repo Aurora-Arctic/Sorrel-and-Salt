@@ -1,3 +1,8 @@
+import type { StockDialogProps } from '../StockDialog/types';
+
+import type { StepCategory } from './steps/types';
+import type { GroupColors } from '../../lib/types';
+
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import type { SpellBuilderStepsQuery } from '../../gql/graphql';
@@ -110,3 +115,26 @@ export interface SpellVisibilityFieldProps {
   created: boolean;
   flush: () => Promise<void>;
 }
+
+export type SpellSaveTarget =
+  { kind: 'new' } | { kind: 'spell'; id: string; revision: number | null };
+
+export interface ComparisonPanelProps {
+  intended: readonly StepCategory[];
+  steps: readonly SpellStepValue[];
+  /** Each category's group colours by id, so a chip is drawn as the site draws one; a category not in it is left out. */
+  groups: ReadonlyMap<string, GroupColors>;
+  heading?: 'h2' | 'h4';
+  id?: string;
+}
+
+export type SectionField = keyof SpellBuilderValues;
+
+export interface LineDoors {
+  look?: ReactNode;
+  edit?: StockDialogProps;
+}
+
+export type QuickLookCoven = { workspaceId: string; covenSlug: string };
+
+export type VerdictKind = 'out' | 'short' | 'units-differ' | 'low';

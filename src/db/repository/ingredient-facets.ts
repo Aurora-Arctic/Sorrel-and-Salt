@@ -37,6 +37,7 @@ import type {
   ReviewFacetValue,
   WorkspaceIngredientFacets,
 } from './types';
+import type { FacetRead, Counted, Orders } from './types';
 
 // How many entries each value of each filter kind would list, under the list's own filter minus that kind's own choice and
 // its own arms, so a facet cannot match differently from its list. One grouped read per kind, run side by side, plus the
@@ -162,11 +163,6 @@ async function readFacets(
     elements,
     toxic,
   };
-}
-
-interface FacetRead {
-  scope: SQL | undefined;
-  membership?: Membership;
 }
 
 /**
@@ -425,21 +421,6 @@ function countWhere(arm: SQL | undefined): SQL<number> {
 function unmatched(chosen: readonly string[] | undefined, counted: FacetCount[]): string[] {
   const found = new Set(counted.map(({ value }) => value.toLowerCase()));
   return (chosen ?? []).filter((id) => !found.has(id.toLowerCase()));
-}
-
-/** A grouped kind's counted values, in SQL order, and the chosen ones counting nothing. */
-interface Counted {
-  counted: FacetCount[];
-  zeros: string[];
-}
-
-/**
- * Every live id of a grouped kind in listing order, as `rankOf` reads it; empty
- * where nothing is chosen, since only a chosen value can count zero.
- */
-interface Orders {
-  deities: string[];
-  categories: string[];
 }
 
 /**

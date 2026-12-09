@@ -1,6 +1,7 @@
 import { type ZodType, z } from 'zod';
 import { ValidationError } from './errors';
-import { type FieldFormat, limitMessage, parseQuantity, tidy, trimEnds } from './formats';
+import { limitMessage, parseQuantity, tidy, trimEnds } from './formats';
+import type { FieldFormat } from './types';
 import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from './utc';
 import { QUANTITY_FORMAT_MESSAGE, amountProblem } from './quantity-rule';
 import type { ValidationIssue } from './types';

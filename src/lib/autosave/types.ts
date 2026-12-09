@@ -54,3 +54,16 @@ export type Autosave = AutosaveView & {
 };
 
 export type MirrorEntry<TValue> = { value: TValue; at: Date };
+
+export type Latest<TValue> = {
+  value: TValue;
+  save: (value: TValue, context: SaveContext) => Promise<SaveResult>;
+  enabled: boolean;
+  mirror: string | undefined;
+  delay: number;
+  maxWait: number;
+};
+
+export type Waiter = { resolve: () => void; reject: (error: Error) => void };
+
+export type Timer = ReturnType<typeof setTimeout> | undefined;

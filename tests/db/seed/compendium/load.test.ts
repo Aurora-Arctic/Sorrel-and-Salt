@@ -3,14 +3,8 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadCompendium } from '@/db/seed/compendium/load';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
-import {
-  FILE_SOURCES,
-  fileOf,
-  fixtureFolder,
-  SAMPLEWORT,
-  TESTWORT,
-  type FixtureFolder,
-} from './files-fixture';
+import { FILE_SOURCES, fileOf, fixtureFolder, SAMPLEWORT, TESTWORT } from './files-fixture';
+import type { FixtureFolder } from './types';
 
 // The loader reads a folder of entry files as the one shard the seed and the guard take.
 // The folder is the invented fixture in a temporary directory; each case adds one thing that does not belong and expects the one issue naming it.

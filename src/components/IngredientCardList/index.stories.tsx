@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import IngredientCard from '../IngredientCard';
 import { categoryRefs } from '../IngredientCard/category-refs';
@@ -7,6 +7,7 @@ import { CATEGORY_VOCABULARY, ENTRIES, jarLinesOf } from './story-fixtures';
 import IngredientCardList from '.';
 import { route } from '../../../.storybook/route';
 import { compendiumEntryPath } from '@/lib/compendium-path';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Ingredient Card List',
@@ -19,7 +20,6 @@ const meta = {
   ],
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const CompendiumCards = () => (
   <IngredientCardList label="Compendium">

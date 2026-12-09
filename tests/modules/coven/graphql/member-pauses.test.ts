@@ -4,6 +4,7 @@ import { A, B, C, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { makeWorkspace, workspaceColumns } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { History, Paused } from './types';
 
 useRawClient();
 
@@ -36,20 +37,6 @@ const HISTORY = /* GraphQL */ `
     }
   }
 `;
-
-type History = {
-  workspace: {
-    memberPauses: {
-      edges: {
-        node: {
-          note: string | null;
-          setBy: { id: string; name: string | null };
-          liftedBy: { id: string; name: string | null } | null;
-        };
-      }[];
-    };
-  } | null;
-};
 
 async function covenWithHistory(name: string): Promise<string> {
   const [row] = await sql`
@@ -116,8 +103,6 @@ const PAUSE = /* GraphQL */ `
     }
   }
 `;
-
-type Paused = { pauseMemberAccess: { id: string } | null };
 
 describe('Mutation.pauseMemberAccess', () => {
   beforeEach(() => {

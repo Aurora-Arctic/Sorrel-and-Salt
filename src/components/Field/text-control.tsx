@@ -1,17 +1,17 @@
 import {
   type ChangeEvent,
-  type InputHTMLAttributes,
   type ReactElement,
   type ReactNode,
   type Ref,
-  type TextareaHTMLAttributes,
   useCallback,
   useLayoutEffect,
   useRef,
 } from 'react';
-import { type FieldFormat, tidy, trimEnds } from '../../lib/formats';
+import { tidy, trimEnds } from '../../lib/formats';
+import type { FieldFormat } from '../../lib/types';
 import Spinner from '../Spinner';
 import type { TextControlProps } from './types';
+import type { ControlAttributes } from './types';
 
 // What the react-hook-form TextField and the plain-state PlainTextField share, so the two cannot drift
 // (claude-docs/components/field.md, "Text fields").
@@ -61,10 +61,6 @@ export function browserAttributes({
     step: type === 'number' ? ('any' as const) : undefined,
   };
 }
-
-/** What both text fields hand the control: the props they build from the form or from state. */
-type ControlAttributes = InputHTMLAttributes<HTMLInputElement> &
-  TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 /** The ids a text field is described by, joined, with its limit's count among them. */
 export const describedByWithCount = (

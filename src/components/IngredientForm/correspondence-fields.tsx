@@ -1,22 +1,10 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { ListField, MultiSelectField } from './fields';
 import { LookupListField, useCelestialBodySuggestions, useZodiacSuggestions } from './suggestions';
 import { ELEMENT_OPTIONS } from './options';
-import type { ListFieldName, MultiSelectFieldName, VariantPath } from './types';
+import type { ListFieldName, MultiSelectFieldName } from './types';
 import { FIELD_NOUNS } from './values';
-
-type CorrespondenceField = 'elements' | 'celestialBodies' | 'zodiacSigns' | 'colors';
-
-type CorrespondenceFieldsProps = {
-  workspaceId: string | null;
-  /** The path the four fields sit under in the form, such as a variant's `variants.0`. */
-  prefix?: VariantPath;
-  /** Suggest only from the compendium's curated values, as a compendium entry does. */
-  pickOnly?: boolean;
-  hints?: Partial<Record<CorrespondenceField, string>>;
-  /** What sits beside each field's label; the lists hand it a function to announce with. */
-  action?: (field: CorrespondenceField, announce?: (message: string) => void) => ReactNode;
-};
+import type { CorrespondenceField, CorrespondenceFieldsProps } from './types';
 
 /**
  * An ingredient's correspondences: its elements, celestial bodies, zodiac signs and colours, in the

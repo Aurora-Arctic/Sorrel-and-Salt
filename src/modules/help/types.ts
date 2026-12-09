@@ -1,3 +1,5 @@
+import type { HelpArticleRow } from '@/db/repository';
+
 export type HelpArticleKind = 'faq' | 'article' | 'guide' | 'term';
 export type HelpAudience = 'public' | 'staff' | 'keeper';
 
@@ -84,4 +86,14 @@ export interface HelpArticleLink {
   path: string;
   title: string;
   summary: string | null;
+}
+
+export interface Merged {
+  kind: HelpArticleRow['kind'];
+  audience: HelpAudience;
+  slug: string;
+  position: number | null;
+  parentId: string | null;
+  /** The children the save sets, in order; undefined leaves them as they are. */
+  childIds: readonly string[] | undefined;
 }

@@ -8,6 +8,7 @@ import { insertCupboardEntry } from '../../../support/db/insert-cupboard-entry';
 import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { makeIngredient } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { Matches } from './types';
 
 // `compendiumMatches(name, workspaceId)` and `Ingredient.inCupboard`: the Add flow's exact-name question.
 // Exact on the name or the formal name, case aside, and never a near spelling; `inCupboard` reads this coven's cupboard row alone; a caller outside the coven is refused by its id.
@@ -42,10 +43,6 @@ const QUERY = `query ($name: String!, $workspaceId: ID!) {
     edges { node { id name inCupboard(workspaceId: $workspaceId) } }
   }
 }`;
-
-interface Matches {
-  compendiumMatches: { edges: { node: { id: string; name: string; inCupboard: boolean } }[] };
-}
 
 const ask = (session: Session, name: string, workspaceId = WORKSPACE_W_ID) =>
   run<Matches>(session, QUERY, { name, workspaceId });

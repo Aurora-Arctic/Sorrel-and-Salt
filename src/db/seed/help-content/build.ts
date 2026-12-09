@@ -1,7 +1,6 @@
 import { slugify } from '../../../lib/slugify';
 import type { SeedHelpArticle } from '../types';
-
-type Audience = SeedHelpArticle['audience'];
+import type { Audience } from './types';
 
 /** An FAQ question, public, at its place in the list. */
 export function faq(position: number, title: string, body: string): SeedHelpArticle {

@@ -1,3 +1,5 @@
+import type { listWorkspaceIngredients } from '@/modules/ingredients';
+
 import type { CardCategory } from '@/components/IngredientCard/types';
 import type { SafetyVariant } from '@/components/SafetyNote/types';
 import type { Page, PagePosition } from '@/lib/types';
@@ -29,3 +31,5 @@ export interface CovenIngredientsParams {
 export interface AddIngredientActionProps {
   covenSlug: string;
 }
+
+export type Filter = Parameters<typeof listWorkspaceIngredients>[2];

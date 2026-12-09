@@ -63,6 +63,7 @@ import {
 } from '@/modules/coven';
 import { curatedNames } from '@/modules/vocabulary';
 import { plural } from '../../../lib/text';
+import type { SelfLink } from '../types';
 
 // (claude-docs/db/workspace-compendium-entries.md, "Reading it").
 
@@ -320,11 +321,6 @@ export const MAKE_IT_OURS_PERMISSION = {
   ingredient: ['create', 'delete'],
   inventory: ['update'],
 } as const;
-
-interface SelfLink {
-  variantId: string | null;
-  substituteVariantId: string | null;
-}
 
 /** The entry as a coven write's input, read as the entry page reads it (claude-docs/db/workspace-compendium-entries.md, "Reading it"). */
 async function ownValuesOf(

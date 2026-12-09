@@ -12,8 +12,8 @@ import { failureOf, useTestDatabase } from '../../../support/db/database';
 import { makeWorkspace, workspaceColumns } from '../../../support/fixtures';
 import { ORIGIN } from '../../../support/constants';
 import { send } from '../../../support/mail';
+import type { Mail } from './types';
 
-type Mail = { to: string; subject: string; text: string; html: string };
 const { sent, startJob } = vi.hoisted(() => {
   const sent = [] as { to: string; subject: string; text: string; html: string }[];
   return {

@@ -32,9 +32,8 @@ import {
   pictures,
   cell,
   overlaps,
-  type Box,
-  type Vector,
 } from '../../support/card-sheet-pdf';
+import type { Box, Vector } from '../../support/types';
 
 const EXPIRES = new Date('2027-04-01T12:00:00Z');
 const links = (n: number) =>

@@ -14,6 +14,7 @@ import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../s
 import { answer } from '../../support/discard-guard';
 import { byLabel, choose, press, type } from '../../support/interact';
 import { Navigating } from '../../support/navigating';
+import type { CreateVariables, UpdateVariables, ShownVariables } from './types';
 
 // The keeper's full-page form for a help row: the text beside a Details card holding the row's kind, shown, parent, sub
 // pages, audience and position (claude-docs/components/help-article-form.md).
@@ -55,19 +56,6 @@ vi.mock('@/components/RichTextEditor', () => ({
 
 // The form itself, not the lazy entry that loads it.
 const { default: HelpArticleForm } = await import('@/components/HelpArticleForm/form');
-
-type Input = Record<string, unknown>;
-interface CreateVariables {
-  input: Input;
-}
-interface UpdateVariables {
-  id: string;
-  input: Input;
-}
-interface ShownVariables {
-  id: string;
-  shown: boolean;
-}
 
 const RETURN = '/keepers/help' as Route;
 

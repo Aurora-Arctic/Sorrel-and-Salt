@@ -3,8 +3,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
 import { TextField } from '@/components/Field';
 import type { TextFieldProps } from '@/components/Field/types';
-
-type Values = { name: string };
+import type { Values } from './text-field.types';
 
 function Form(props: Partial<TextFieldProps<Values>> & { onValues?: (v: Values) => void }) {
   const { onValues, ...field } = props;

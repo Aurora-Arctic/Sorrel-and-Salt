@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { planDeductions, type PlanJar, type PlanStep } from '@/modules/grimoire/plan-deductions';
+import { planDeductions } from '@/modules/grimoire/plan-deductions';
+import type { PlanJar, PlanStep } from '@/modules/grimoire/plan-deductions-types';
 
 // Spying on the converter, not replacing it: the plan stays the real one, and the spy shows a count unit is compared by equality and never handed to it.
 const convert = vi.hoisted(() => ({ calls: 0 }));

@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import CovenHome from '.';
 import type { CovenHomeAccess } from './types';
 import { covenPath } from '@/lib/coven-path';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Coven Home',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 // What each role may do on the page, as the coven page reads it from the access statements.
 const STEWARD = {

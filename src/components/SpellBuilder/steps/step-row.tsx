@@ -14,24 +14,16 @@ import SafetyNote, { SafetyMark } from '../../SafetyNote';
 import StepRow from '../../StepRow';
 import OneOffBadge from '../../StepRow/one-off-badge';
 import { UNIT_OPTIONS } from '../../StockFields';
-import type { SpellStepValue, SpellStepsValues } from './types';
-import { type QuickLookCoven, StepQuickLook } from '../step-quick-look';
+import type { SpellStepsValues } from './types';
+import { StepQuickLook } from '../step-quick-look';
+
 import { isInstruction, safetyOf, stepNameOf } from './values';
 import { cx } from '@/lib/class-names';
+import type { BuilderStepRowProps } from './types';
 
 // One step of the jar: its drag handle, then StepRow's drawing with the controls around it. Closed
 // it reads amount and instruction on one muted line; open it shows amount, unit, instruction and,
 // for a one-off, form (claude-docs/components/spell-builder.md, "Steps").
-
-export interface BuilderStepRowProps {
-  id: string;
-  index: number;
-  step: SpellStepValue;
-  open: boolean;
-  onToggle: () => void;
-  onRemove: () => void;
-  look?: QuickLookCoven;
-}
 
 export function BuilderStepRow({
   id,

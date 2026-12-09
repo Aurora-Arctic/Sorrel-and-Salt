@@ -5,6 +5,7 @@ import { useTestDatabase } from '../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../support/db/insert-document';
 import { fromRoot } from '../../support/paths';
 import { A, B, C, D, E } from '../../support/as-user';
+import type { Agreed } from './types';
 
 // A migration test, retired once `0134` is in production's journal. `0134` adds the disclaimer and code of ethics versions an
 // account agreed to, and fills them for an account that agreed to the terms in force: each is the document's newest live published
@@ -23,12 +24,6 @@ useTestDatabase((client) => {
 });
 
 const AGREED_AT = '2026-06-01 00:00:00';
-
-interface Agreed {
-  agreed_terms_version: number | null;
-  agreed_disclaimer_version: number | null;
-  agreed_ethics_version: number | null;
-}
 
 async function agreedOf(id: string): Promise<Agreed> {
   const [row] = await sql<Agreed[]>`

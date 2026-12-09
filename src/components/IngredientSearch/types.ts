@@ -146,3 +146,16 @@ export interface SearchSentence {
   /** Whether any value is named, so the component can draw Clear All. */
   hasFilter: boolean;
 }
+
+export interface ShellProps {
+  rows: IngredientSearchMatch[];
+  hasNextPage: boolean;
+  coven: boolean;
+  shape: 'table' | 'cards';
+  query: string;
+  filterFields: boolean;
+  pickHeading: boolean;
+  previous: boolean;
+}
+
+export type Part = SearchSentenceFragment;

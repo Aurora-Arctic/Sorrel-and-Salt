@@ -24,3 +24,7 @@ export interface StockFieldsProps {
   form?: string;
   disabled?: boolean;
 }
+
+export interface Jars {
+  jars: StockFormValues[];
+}

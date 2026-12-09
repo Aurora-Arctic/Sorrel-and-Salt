@@ -2,6 +2,7 @@ import { useId, type ReactElement } from 'react';
 import InfoTip from '../InfoTip';
 import { Icon } from '../IconTip/icons';
 import type { SourcingScoreProps } from './types';
+import type { Kind } from './types';
 
 // See claude-docs/components/sourcing-score.md.
 
@@ -9,8 +10,6 @@ const MAXIMUM = 100;
 
 const signed = (points: number): string =>
   points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0';
-
-type Kind = 'gain' | 'cost' | 'none';
 
 const kindOf = (points: number): Kind => (points > 0 ? 'gain' : points < 0 ? 'cost' : 'none');
 

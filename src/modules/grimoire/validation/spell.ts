@@ -4,6 +4,7 @@ import { isRowId, optionalText } from '../../../lib/validation';
 import type { SpellStatus } from '../types';
 import { SpellStepInput } from './spell-step';
 import { STATUSES, VISIBILITIES, VISIBILITY_MESSAGE } from './visibility';
+import type { StepIdentity } from './types';
 
 // A spell as the builder and the mutation both read it. Pure: it imports no
 // server-only module, so the form runs the same schema the service does
@@ -43,13 +44,6 @@ function categoryRule(spell: { categoryIds?: string[] }, context: z.RefinementCt
     }
   });
 }
-
-type StepIdentity = {
-  id?: string | null;
-  variantId?: string | null;
-  ingredientId?: string | null;
-  name?: string | null;
-};
 
 // Mirrors the unique index over a jar's live custom names, case aside (spell_steps_spell_id_custom_name_unique), and refuses a
 // step named twice so it does not reach the user as a database error. A linked form may repeat.

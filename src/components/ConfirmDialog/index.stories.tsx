@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactNode } from 'react';
 import ConfirmDialog from '.';
+import type { StateStory as Story } from '../types';
 
 // Render-only; behaviour is asserted in tests/components/ConfirmDialog. A dialog is modal, so the
 // state dropdown shows one at a time.
@@ -8,7 +9,6 @@ const meta = {
   title: 'Surfaces / Confirm Dialog',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const question = (
   <>

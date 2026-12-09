@@ -59,3 +59,5 @@ export type SupportRequestView = Pick<
 > & {
   replies: Pick<SupportReplyRow, 'id' | 'authorRole' | 'body' | 'createdAt'>[];
 };
+
+export type ViewedReply = SupportRequestView['replies'][number];

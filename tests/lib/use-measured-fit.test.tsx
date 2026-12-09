@@ -1,11 +1,10 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useMeasuredFit } from '@/lib/use-measured-fit';
+import type { Natural } from './types';
 
 // happy-dom lays nothing out, so the measured widths are stood in for by a plain record the test changes, and the
 // ResizeObserver by one the test fires.
-
-type Natural = { widths: number[] };
 
 let observers: { callback: () => void; watched: Element[] }[] = [];
 

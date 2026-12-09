@@ -3,9 +3,10 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
 import { insertSpell, seedCoven, withSql } from './stories/coven-ingredients';
-import type { Coven } from './stories/coven-ingredients';
+
 import { holdServerAnswers } from './hold-server-answers';
 import { PHONE_WIDTH, DESKTOP_WIDTH } from './breakpoints';
+import type { Coven } from './stories/types';
 
 // The wait on the Grimoire draws the Grimoire's own cards, not the Ingredients list's: each placeholder card is as tall as a
 // real spell card and the grid has as many columns, at desktop and phone width, and at Compact. The wait on a spell page

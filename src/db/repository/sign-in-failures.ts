@@ -3,8 +3,7 @@ import { signInFailures } from '../../modules/identity/schema/auth';
 // The database client; why only the repository may import it: see `select.ts`.
 // oxlint-disable-next-line no-restricted-imports
 import { db } from '../connection';
-
-export type SignInFailureRow = typeof signInFailures.$inferSelect;
+import type { SignInFailureRow } from './types';
 
 // Not `find…`: the soft-delete guard holds every `find` export to a tombstone filter, and this table has no tombstone.
 /** The account's failed-sign-in row, or null while it has none. */

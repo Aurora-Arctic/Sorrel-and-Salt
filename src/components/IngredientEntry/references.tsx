@@ -6,31 +6,11 @@ import { citationText, byCitation, renderCitation } from '../../lib/citation';
 import { renderShortCitation } from '../../lib/short-citation';
 import type { CitationPart } from '../../lib/types';
 import type { CitedReference, IngredientDetail } from '@/modules/ingredients';
-
-type ReferenceRow = CitedReference['reference'];
+import type { ReferenceRow, Note, Entry, ReferenceNotes } from './types';
 
 // The entry's sources in Chicago's notes-and-bibliography form: note numbers at the end of each
 // section they support, the notes and the full bibliography in the References section at the foot
 // (claude-docs/components/ingredient-entry.md, "Structure").
-
-interface Note {
-  number: number;
-  section: string;
-  sectionLabel: string;
-  reference: ReferenceRow;
-  locator: string | null;
-}
-
-interface Entry {
-  reference: ReferenceRow;
-  notes: number[];
-}
-
-export interface ReferenceNotes {
-  notes: Note[];
-  bibliography: Entry[];
-  numbersOf: (section: string) => number[];
-}
 
 export const DETAILS = 'details';
 

@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { buildSearchSentence } from '../IngredientSearch/sentence';
 import SearchSentence from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Search Sentence',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const FULL = (query: string) =>
   buildSearchSentence({

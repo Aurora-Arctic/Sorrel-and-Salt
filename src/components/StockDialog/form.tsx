@@ -32,6 +32,7 @@ import {
   variantLabel,
 } from './batch';
 import type { StockDialogFormProps, StockDialogValues, StockForm, StockRow } from './types';
+import type { PickProps, JarProps } from './types';
 
 // The dialog's form, loaded apart from its openers (claude-docs/components/stock-dialog.md, "The button and the dialog").
 
@@ -42,15 +43,6 @@ const SaveStockDocument = graphql(`
     }
   }
 `);
-
-interface PickProps {
-  row: StockRow;
-  label: string;
-  chosen: boolean;
-  edited: boolean;
-  flagged: boolean;
-  onChoose: () => void;
-}
 
 /** One form in the list: a button choosing it (`aria-current`, not a toggle), with the card's badge beside it, not inside, as the badge is a button of its own. */
 function Pick({ row, label, chosen, edited, flagged, onChoose }: PickProps): ReactElement {
@@ -99,14 +91,6 @@ function Pick({ row, label, chosen, edited, flagged, onChoose }: PickProps): Rea
       )}
     </li>
   );
-}
-
-interface JarProps {
-  index: number;
-  label: string;
-  added: boolean;
-  onRemove: () => void;
-  onUndo: () => void;
 }
 
 function Jar({ index, label, added, onRemove, onUndo }: JarProps): ReactElement {

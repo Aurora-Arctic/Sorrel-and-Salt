@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { fromRoot } from '../support/paths';
-
-// Every lookup that finds no Project of its own falls back to the one Project marked `default`, whatever its
-// place in the list, the configured list's or a list passed in.
-
-type Project = { slug: string; prefix: string; milestonePrefix: string; default?: boolean };
-type Wave = { letter: string | undefined; number: number };
-type Lookup<T> = (key: T, projects?: Project[]) => Project | null;
+import type { Project, Wave, Lookup } from './types';
 
 // The scripts are plain JavaScript with no declarations; a path read at run time keeps them untyped here.
 const load = (path: string) => import(fromRoot(path));

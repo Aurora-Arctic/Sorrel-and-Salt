@@ -316,10 +316,20 @@ file, `import type` included, carries that file's own imports along:
   `import type { … } from './types.ts'`. Node's own type stripping runs those
   scripts, and it needs the extension and erases only a type-only import.
 
-This is a convention, held by review over `src/`, `scripts/` and `tests/`:
-MB.224 retired the guard MB.109 added, since where a type is declared is no
-behaviour a user depends on, and `tsc` and lint catch a type that went
-missing in a move.
+The lint rule `sorrel/types-in-type-only-files`
+(`lint/sorrel-lint.js`) enforces this over `src/`, `scripts/` and `tests/`,
+and fails a `type` or `interface` in a code file. Its exceptions are the
+kinds above, written into the rule with no allowlist of files:
+
+- a type derived from a value declared at the top level of the same file,
+  including a value bound by destructuring, but not one that is only imported;
+- a type that mentions a `unique symbol` brand declared in the same file;
+- `Executor` and `Transaction` under `src/db/repository/`;
+- anything nested in a function, a `describe` or a `declare global` or
+  `declare module` block;
+- a declaration file (`.d.ts`, `.d.mts`, `.d.cts`), which holds only declarations;
+- the files `codegen.ts` generates under `src/gql/`. The rule writes that
+  path, so a change to codegen's output folder changes both by hand.
 
 ## Tests
 
