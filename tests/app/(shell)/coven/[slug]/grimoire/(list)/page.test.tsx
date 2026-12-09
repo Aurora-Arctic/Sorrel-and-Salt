@@ -140,6 +140,13 @@ beforeEach(() => {
     daysOfWeek: [],
     visibilities: [{ value: 'private', count: 1 }],
     makers: [{ value: MAKER, count: 3 }],
+    correspondences: [
+      { value: 'element:fire', count: 2 },
+      { value: 'celestialBody:Testmars', count: 1 },
+      { value: 'zodiacSign:Testaries', count: 1 },
+      { value: 'color:Testred', count: 1 },
+      { value: 'deity:Testmars', count: 1 },
+    ],
   });
   assignedCategoriesOf.mockResolvedValue([[{ id: 'c1', name: 'Testwarding' }], []]);
   displayNamesOf.mockImplementation(async (_s: unknown, ids: string[]) =>
@@ -237,6 +244,34 @@ describe('the Grimoire tabs', () => {
     expect(countGrimoireFacets).toHaveBeenCalledWith(session, COVEN.id, facets);
   });
 
+  it('reads the correspondence picks from the address into the query and the counts, on the Drafts tab too', async () => {
+    await renderTab(DraftsPage, { correspondence: ['element:fire', 'deity:Testmars'] });
+    const picked = {
+      order: 'UPDATED_DESC',
+      status: 'draft',
+      correspondences: ['element:fire', 'deity:Testmars'],
+    };
+    expect(listGrimoire.mock.calls[0]![3]).toEqual(picked);
+    expect(countGrimoireFacets).toHaveBeenCalledWith(session, COVEN.id, picked);
+  });
+
+  it('labels each correspondence by its row, so a planet and a deity of one name stay apart', async () => {
+    await renderTab(SpellsPage);
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    const box = screen.getByRole('combobox', { name: 'Correspondences' });
+    box.focus();
+    fireEvent.keyDown(box, { key: 'ArrowDown' });
+    for (const name of [
+      /^Element: Fire\D*2/,
+      /^Celestial Body: Testmars\D*1/,
+      /^Zodiac Sign: Testaries\D*1/,
+      /^Colour: Testred\D*1/,
+      /^Deity: Testmars\D*1/,
+    ]) {
+      expect(screen.getByRole('option', { name })).toBeInTheDocument();
+    }
+  });
+
   it('keeps both visibilities in the chip whether or not a spell holds each, resting on Any when one holds none', async () => {
     await renderTab(SpellsPage);
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
@@ -304,6 +339,7 @@ describe('the Grimoire tabs', () => {
         { value: MAKER, count: 3 },
         { value: STRANGER, count: 52 },
       ],
+      correspondences: [],
     });
     const { readGrimoireFacetCounts } =
       await import('@/app/(shell)/coven/[slug]/grimoire/(list)/reads');

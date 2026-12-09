@@ -1308,6 +1308,8 @@ export interface GrimoireQuery {
    * readable spell here lists nothing.
    */
   makerIds?: readonly string[];
+  /** Shell for M17.44: `<kind>:<value>` picks; not yet read. */
+  correspondences?: readonly string[];
 }
 
 export interface GrimoireFacetCounts {
@@ -1316,6 +1318,8 @@ export interface GrimoireFacetCounts {
   daysOfWeek: FacetCount[];
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
+  /** Shell for M17.44: not yet counted. */
+  correspondences?: FacetCount[];
 }
 
 export interface UserFilter {

@@ -24,6 +24,8 @@ export interface GrimoireFacets {
   daysOfWeek: readonly GrimoireFacetChoice[];
   visibilities: readonly GrimoireFacetChoice[];
   makers: readonly GrimoireFacetChoice[];
+  /** Shell for M17.44: not yet offered. */
+  correspondences?: readonly GrimoireFacetChoice[];
 }
 
 export interface GrimoireListProps {

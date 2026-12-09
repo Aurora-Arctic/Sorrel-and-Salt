@@ -2,17 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { COMPENDIUM_PARAMS } from '@/components/CompendiumList/params';
 import { GRIMOIRE_PARAMS } from '@/components/GrimoireList/params';
 
-const EMPTY = { moonPhases: [], daysOfWeek: [], visibility: '' as const, makers: [] };
+const EMPTY = {
+  moonPhases: [],
+  daysOfWeek: [],
+  visibility: '' as const,
+  makers: [],
+  correspondences: [],
+};
 const MAKER = '00000000-0000-4000-8000-000000000001';
 const PATH = '/coven/test-coven/grimoire';
 const LOOKUPS = { categories: new Map([['protection', 'cat-1']]) };
 
 describe('the grimoire parameter table', () => {
-  it('is the compendium search text and category filter, then the four facets', () => {
+  it('is the compendium search text and category filter, then the five facets', () => {
     expect(Object.keys(GRIMOIRE_PARAMS.entries).sort()).toEqual(
       [
         'categories',
         'categoryMode',
+        'correspondences',
         'daysOfWeek',
         'makers',
         'moonPhases',
@@ -71,6 +78,7 @@ describe('the grimoire parameter table', () => {
       daysOfWeek: ['Friday', 'Monday'],
       visibility: 'private' as const,
       makers: [MAKER],
+      correspondences: [],
     };
     const href = GRIMOIRE_PARAMS.href(PATH, filter);
     const read = GRIMOIRE_PARAMS.read(
@@ -97,5 +105,51 @@ describe('the grimoire parameter table', () => {
     });
     expect(read.visibility).toBe('');
     expect(read.makers).toEqual([MAKER]);
+  });
+
+  it("round-trips the correspondence picks as repeated `correspondence` values, and becomes the service's `correspondences`", () => {
+    const filter = {
+      query: '',
+      categories: [],
+      categoryMode: 'all' as const,
+      ...EMPTY,
+      correspondences: ['element:fire', 'deity:Testmars'],
+    };
+    const href = GRIMOIRE_PARAMS.href(PATH, filter);
+    const address = new URL(`http://x${href}`).searchParams;
+    expect(address.getAll('correspondence')).toEqual(['element:fire', 'deity:Testmars']);
+
+    expect(GRIMOIRE_PARAMS.read({ correspondence: address.getAll('correspondence') })).toEqual(
+      filter,
+    );
+    expect(GRIMOIRE_PARAMS.variables(filter, LOOKUPS)).toEqual({
+      correspondences: ['element:fire', 'deity:Testmars'],
+    });
+  });
+
+  it('reads a repeated pick once, and drops a pick of an unknown kind or with no value', () => {
+    const read = GRIMOIRE_PARAMS.read({
+      correspondence: [
+        'element:fire',
+        'element:fire',
+        'planet:Testmars',
+        'color:',
+        'color:   ',
+        'Testmars',
+        'celestialBody:Testmars',
+        'zodiacSign:Testaries',
+        'color:Testred',
+        'deity:Testmars',
+      ],
+    });
+    expect(read).toMatchObject({
+      correspondences: [
+        'element:fire',
+        'celestialBody:Testmars',
+        'zodiacSign:Testaries',
+        'color:Testred',
+        'deity:Testmars',
+      ],
+    });
   });
 });
