@@ -40,6 +40,15 @@ services:
       # Where `npx skills add --global` keeps a skill's files; ~/.claude/skills
       # holds only a link to each, which a rebuild would leave pointing nowhere.
       - ./agents-home:/home/node/.agents:cached
+      # tailscaled's state, kept the same way so a rebuild keeps the same
+      # Tailscale device; root writes it, so no ownership matters.
+      - ./tailscale-home:/var/lib/tailscale:cached
+      # OpenCode's sessions and logins (data), global config and downloaded
+      # plugins (cache), in git-ignored Docker/opencode-home, kept the same
+      # way. Its state dir (prompt history) is left to reset on a rebuild.
+      - ./opencode-home/data:/home/node/.local/share/opencode:cached
+      - ./opencode-home/config:/home/node/.config/opencode:cached
+      - ./opencode-home/cache:/home/node/.cache/opencode:cached
       # Git over SSH with no editor attached. VS Code forwards the host's SSH
       # agent and copies ~/.gitconfig itself; the Dev Containers CLI does
       # neither, so these mounts do it (claude-docs/docker.md, "Without VS Code").
@@ -90,6 +99,8 @@ services:
       # Plannotator's daily usage ping, off. Set here and not in the
       # `plannotator` wrapper, so its plugin inside Claude Code reads it too.
       NO_ANON_PING: '1'
+      # Plannotator's launch-announcement check, off.
+      PLANNOTATOR_LAUNCH_URL: 'off'
       # The forwarded agent mounted above; VS Code, when attached, sets its own.
       SSH_AUTH_SOCK: /run/host-services/ssh-auth.sock
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
@@ -118,6 +129,15 @@ services:
       # As `app`, so `npm run dev` and `npm run e2e` here mail into Mailpit.
       MAIL_TRANSPORT: mailpit
       MAILPIT_URL: http://mailpit:8025
+      # The Mac's Ollama, read by opencode.json's `llama` provider; the
+      # default is a dead address (port 9 answers nothing) so Claude sessions start.
+      LLAMA_BASE_URL: ${LLAMA_BASE_URL:-http://127.0.0.1:9/v1}
+      LLAMA_API_KEY: ${LLAMA_API_KEY:-}
+      # Plannotator's OpenCode plugin offers the Inbox as a tool.
+      PLANNOTATOR_INBOX_TOOL: '1'
+      # An untagged, non-ephemeral Tailscale auth key from Docker/.env; `:-`
+      # keeps a missing file quiet and the Inbox stays on loopback.
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
     depends_on:
       postgres:
         condition: service_healthy

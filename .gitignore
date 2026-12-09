@@ -36,6 +36,8 @@ Docker/.env
 Docker/claude-home
 Docker/plannotator-home
 Docker/agents-home
+Docker/tailscale-home
+Docker/opencode-home
 graphify-out/
 pgdata
 docker-data

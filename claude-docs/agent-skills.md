@@ -102,6 +102,10 @@ architecture rule is never renumbered or gutted, since code cites them by
 number (`CLAUDE.md rule 4`); and a rule file's citation into `claude-docs/`
 resolves.
 
+## Under OpenCode
+
+`opencode2` reads `.claude/skills/` and needs no second copy. `create-feature`, `create-hotfix` and `project-progress` are Markdown that runs `git`, `gh` and `node` scripts, and work under OpenCode unchanged. The rule files do not: OpenCode has no `paths:` trigger, so `.opencode/rule-index.md` stands in for it ([`docker.md`](docker.md), "OpenCode").
+
 ## Splitting work among agents
 
 When several agents fix one audit's findings, each finding goes to one agent with every one of its callers, even where a caller sits in another agent's files. An agent given only the callers in its own files leaves the finding half done, and another agent has to finish it.
