@@ -2,7 +2,7 @@
 
 The tasks on the **N · Z. Deferred** milestone: each waits for a trigger, named in its entry, and starts only when it fires.
 
-_4 tasks · 14 hours_
+_10 tasks · 28.5 hours_
 
 **ND.1 — Move the Account Expiry and the Address-Change Lapse to Hourly Cron Jobs on Vercel Pro** · 3h
 
@@ -80,3 +80,72 @@ _Acceptance criteria:_
 - A required-status-checks rule exists on `main` and `staging`.
 - A hotfix pull request still deploys a preview.
 - `npm run format:check` and `npm run lint` pass.
+
+**ND.5 — Reach the Local Model Server From the Dev Container** · 1h
+
+_Story:_ As the owner, I want to know the dev container can reach my PC's model server, so that OpenCode's failures are never a network problem.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- From the container, a request for the model list with `LLAMA_API_KEY` lists `qwen4` and `qwen38`
+- The same request with a wrong key is refused
+- `claude-docs/docker.md` records the check as a command, with no address or key
+
+**ND.6 — Do One Real Task With the Local Model** · 3h
+
+_Story:_ As the owner, I want qwen4 to finish one real task end to end, so that I can see what it does with the repo's rules.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- qwen4 under OpenCode does one cleanup task of about an hour in a worktree, chosen by the owner
+- The tests the task names pass, and the diff passes `npm run pre-commit`
+- The task records how many times the 65,536-token window filled, and each edit under `src/db/` or `src/graphql/` made before the matching rule file was read
+
+**ND.7 — Claude Reviews the Local Model's Work** · 1.5h
+
+_Story:_ As the owner, I want the OpenCode review agent to review qwen4's diff, so that I know whether its review matches a Claude Code review.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- The review agent from M17.48 reviews ND.6's diff and reports findings without editing a file
+- A Claude Code review of the same diff is run, and the two sets of findings are compared in the task's notes
+
+**ND.8 — Run the Plannotator Loop From OpenCode** · 2h
+
+_Story:_ As the owner, I want OpenCode agents to ask me through the Plannotator Inbox and open plan reviews, so that working with them feels the same as with Claude Code.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- With `PLANNOTATOR_INBOX_TOOL=1`, an OpenCode agent sends an Inbox question, and the owner's answer comes back to the same OpenCode session
+- An OpenCode plan review opens in Plannotator, and its verdict returns to the agent
+
+**ND.9 — Port the Skills to OpenCode** · 4h
+
+_Story:_ As the owner, I want the repo's skills to work under OpenCode, so that a local model follows the same branch, task and PR workflows.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. Seven skills ask with `AskUserQuestion` or notify with `PushNotification`, which OpenCode lacks, and eight call another skill by its slash command, where OpenCode runs a skill only by `@skill-id`. The Claude Code versions keep working unchanged. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- Each of the ten skills loads in OpenCode by `@skill-id`
+- No skill run under OpenCode calls a tool OpenCode lacks
+- Each skill still works under Claude Code, checked by running create-feature and start-task there
+
+**ND.10 — Decide Whether to Keep OpenCode** · 3h
+
+_Story:_ As the owner, I want to decide whether OpenCode stays after using it on real work, so that the repo does not carry tooling I do not use.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by `llama-server` on the owner's PC. There is no measured rule: the owner decides by how it feels after use. **Trigger:** the PC serves `qwen4` and the dev container has both `LLAMA_BASE_URL` and `LLAMA_API_KEY` set.
+
+_Acceptance criteria:_
+
+- The owner's decision and its reason are recorded in one sentence in `claude-docs/design-decisions/`
+- If OpenCode stays, the task closes with that record; if it goes, one PR removes the config, the agents folder, the image layer, the compose variables and the docs together, and Claude Code is unchanged
