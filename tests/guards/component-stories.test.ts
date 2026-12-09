@@ -5,6 +5,7 @@ import { sourceFiles } from '../support/repo-scan';
 const DRAWS_NOTHING = new Map([
   ['CovenSwitchTargets', 'renders nothing; its effect shows in the coven switcher story'],
   ['CovenFacts', 'renders nothing; its effect shows in the coven home story'],
+  ['HashTarget', 'renders nothing; it only marks the row the page address names'],
 ]);
 
 const COMPONENT_ENTRY = /^src\/components\/([^/]+)\/index\.tsx$/;
