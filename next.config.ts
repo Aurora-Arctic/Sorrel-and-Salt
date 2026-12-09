@@ -1,8 +1,12 @@
 import type { NextConfig } from 'next';
 // oxlint-disable-next-line no-restricted-imports -- a build plugin, not code that runs in the app
 import { withWorkflow } from 'workflow/next';
+import { devExtraOrigin } from './src/lib/dev-origin';
 import { cdnCacheHeaders } from './src/lib/cdn-cache-headers';
 import { securityHeaders } from './src/lib/security-headers';
+
+// Throws on a malformed `DEV_EXTRA_ORIGIN`, so `next dev` refuses to start rather than ignoring it.
+const extraOrigin = devExtraOrigin();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,7 +14,12 @@ const nextConfig: NextConfig = {
   // `make docker-codegen` loads the dev server as `http://sorrel-app:8000`, and
   // `next dev` 403s cross-origin `/_next/*` for every host but localhost — a
   // rejected HMR socket under Turbopack means the page never hydrates.
-  allowedDevOrigins: ['sorrel-app', 'devcontainer'],
+  // `DEV_EXTRA_ORIGIN` adds the host a reviewer on another device uses, such as a Tailscale address.
+  allowedDevOrigins: [
+    'sorrel-app',
+    'devcontainer',
+    ...(extraOrigin ? [new URL(extraOrigin).hostname] : []),
+  ],
   // `next dev` and the e2e webServer's production build would otherwise
   // share `.next/`, and a concurrent dev rebuild can corrupt what e2e is
   // serving; playwright.config.ts sets it.

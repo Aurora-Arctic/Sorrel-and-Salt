@@ -192,6 +192,68 @@ describe('baseURL', () => {
   });
 });
 
+// A developer reviewing from another device reaches `next dev` at one extra origin, such as a Tailscale address.
+describe('the extra dev origin', () => {
+  const EXTRA = 'https://host.example.ts.net:8001';
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  async function authAt(nodeEnv: string, extra: string | undefined) {
+    vi.stubEnv('NODE_ENV', nodeEnv);
+    vi.stubEnv('DEV_EXTRA_ORIGIN', extra);
+    vi.stubEnv('PORT', '8000');
+    vi.stubEnv('BETTER_AUTH_SECRET', 'production-test-secret-at-least-32-characters-long');
+    vi.stubEnv('ADMIN_BOOTSTRAP_EMAIL', 'placeholder@admin-bootstrap.invalid');
+    vi.resetModules();
+    const { auth } = await import('@/lib/auth');
+    return { options: auth.options, context: await auth.$context };
+  }
+
+  it('is the base URL under next dev, so OAuth callbacks return to it', async () => {
+    const { options, context } = await authAt('development', EXTRA);
+
+    expect(options.baseURL).toBe(EXTRA);
+    expect(context.baseURL).toBe(`${EXTRA}/api/auth`);
+  });
+
+  it('is trusted under next dev beside localhost, and an unrelated origin is still refused', async () => {
+    const { context } = await authAt('development', EXTRA);
+
+    expect(context.trustedOrigins).toContain(EXTRA);
+    expect(context.isTrustedOrigin(`${EXTRA}/coven`)).toBe(true);
+    expect(context.isTrustedOrigin(`${ORIGIN}/coven`)).toBe(true);
+    expect(context.isTrustedOrigin('https://other.example.ts.net:8001/coven')).toBe(false);
+    expect(context.isTrustedOrigin('http://host.example.ts.net:8001/coven')).toBe(false);
+  });
+
+  it('leaves the base URL and the trusted origins as localhost alone when unset', async () => {
+    const { options, context } = await authAt('development', undefined);
+
+    expect(options.baseURL).toBe(ORIGIN);
+    expect(context.isTrustedOrigin(`${ORIGIN}/coven`)).toBe(true);
+    expect(context.isTrustedOrigin(`${EXTRA}/coven`)).toBe(false);
+  });
+
+  it('is ignored by a production build, the e2e servers included', async () => {
+    vi.stubEnv('E2E_PLAIN_SESSION_COOKIE', 'true');
+    vi.stubEnv('VERCEL_ENV', undefined);
+    const e2e = await authAt('production', EXTRA);
+
+    expect(e2e.options.baseURL).toBe(ORIGIN);
+    expect(e2e.context.isTrustedOrigin(`${ORIGIN}/coven`)).toBe(true);
+    expect(e2e.context.isTrustedOrigin(`${EXTRA}/coven`)).toBe(false);
+
+    vi.stubEnv('E2E_PLAIN_SESSION_COOKIE', undefined);
+    const deployed = await authAt('production', EXTRA);
+
+    expect(deployed.options.baseURL).toMatchObject({ fallback: 'https://sorrelandsalt.com' });
+    expect(deployed.context.trustedOrigins).not.toContain(EXTRA);
+    expect(deployed.context.isTrustedOrigin(`${EXTRA}/coven`)).toBe(false);
+  });
+});
+
 // `role`/`canCreateWorkspace` are registered with `input: false`, so no client
 // request sets them; `name`/`image` keep Better Auth's own names.
 describe('user field mapping', () => {

@@ -30,6 +30,8 @@
 
 **M17.50 follows M17.45 and comes before M11.14**, minted on the owner's call of 2026-12-09. It keeps the Postgres image CI and the devcontainer run on the major version Neon runs, and stops Dependabot proposing a new major, because Neon cannot change a project's major version in place. It is a prerequisite for nothing.
 
+**M17.51 follows M17.50 and comes before M11.14**, minted on the owner's call of 2026-12-09. It lets the dev server work, signed in, at a Tailscale address set in a dev-only variable, so a branch can be reviewed from another device. It is developer tooling, and a prerequisite for nothing.
+
 **M17.34 → M17.37 were minted on the owner's call of 2026-11-17.** M17.35, M17.36, and M17.37 change the spell screens: a spell's page gains the correspondences of its ingredients (M17.35), the burn on the spell card grows stronger and keeps moving (M17.36), and a spell's extra categories are ordered by how many ingredients add each (M17.37). They follow the finished tasks and come before the remaining audits, so the audits see them. M17.34 is a seventh whole-site audit, of security: it follows M17.6, the last of the other audits, and comes before M17.20. It changes no code, writes its findings to `claude-docs/audits/security.md`, and each finding becomes its own task after the owner reviews it. None of the four is a prerequisite for anything.
 
 **M11.14 and M7.A.1 close the row**, moved here from Wave 15 on the owner's call of 2026-11-08. M11.14 promotes `release/1.0.0` to `main` once the wave's other work is done. M7.A.1 turns on the merge queue; it is unscheduled by design, its trigger is in [`tasks/v1/m7a.md`](../../tasks/v1/m7a.md), and it sits last only so it has a place.
