@@ -1,4 +1,3 @@
-/* oxlint-disable no-console -- the log is how a page count that did not land is seen */
 import { getSessionCookie } from 'better-auth/cookies';
 import { type NextRequest, NextResponse } from 'next/server';
 import { clientAddress } from './lib/client-address';
@@ -130,6 +129,7 @@ async function refuseOverLimit(request: NextRequest): Promise<NextResponse | nul
         headers: { 'Retry-After': String(error.retryAfterSeconds) },
       });
     }
+    // oxlint-disable-next-line no-console -- the log is how a page count that did not land is seen
     console.error('proxy: the page limit could not be counted; the page loads', error);
     return null;
   }
