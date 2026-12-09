@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import { fn } from 'storybook/test';
@@ -7,12 +7,12 @@ import { CheckIcon } from '../IconTip';
 import MenuButton from '.';
 import { sectionsFor } from './sections';
 import type { MenuButtonItem } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Forms / Menu Button',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const ITEMS: MenuButtonItem[] = [
   {

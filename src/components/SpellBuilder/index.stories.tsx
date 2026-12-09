@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { RequestHandler } from 'msw';
 import type { Route } from 'next';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -22,12 +22,12 @@ import { CategoriesDocument } from '../CategoryPicker/categories';
 import SpellDialog from './spell-dialog';
 import { SpellBuilderStepsDocument, SpellIngredientSuggestionsDocument } from './steps/documents';
 import type { SpellBuilderStep, SpellBuilderValues, SpellDialogSpell } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Spell Builder',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const USER = 'fixture-user';
 

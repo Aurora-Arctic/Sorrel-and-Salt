@@ -1,5 +1,5 @@
 import type { HelpTermSource } from '../../lib/types';
-import type { HelpWidgets } from '../DocumentPage/markdown';
+import type { HelpWidgets } from '../DocumentPage/types';
 
 export interface HelpSubpageLink {
   title: string;

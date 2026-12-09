@@ -10,11 +10,10 @@ import Until from '../LocalTime/until';
 import Notice from '../Notice';
 import SupportReplyShell from './reply-shell';
 import { useSupportAction } from './use-support-action';
+import type { Mode } from './types';
 
 // Reply on a request, or an internal note nobody is mailed; it opens on Internal Note so a reply is always chosen. A
 // reply to a timed-out sender asks first, since they cannot answer until the time-out ends.
-
-type Mode = 'reply' | 'note';
 
 const MODES = [
   {

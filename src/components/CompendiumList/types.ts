@@ -131,3 +131,27 @@ export type CompendiumListFilterProps = Pick<
   workspaceId?: string;
   covens?: readonly MyCoven[];
 };
+
+export interface DeityVocabulary {
+  slug: string;
+  name: string;
+  tradition: string;
+}
+
+export interface FacetVocabularies {
+  formIcons: ReadonlyMap<string, FormGroupIcon>;
+  deities: ReadonlyMap<string, DeityVocabulary>;
+  categories: ReadonlyMap<string, CompendiumCategoryChoice>;
+}
+
+export type Held = CompendiumListFilterProps['filter'];
+
+/** The row's props, with the counts already drawn into choices once. */
+export type RowProps = Omit<CompendiumListFilterProps, 'counts'> & {
+  facets: CompendiumFacetCounts;
+};
+
+export interface Where {
+  path: Route;
+  covenSlug?: string;
+}

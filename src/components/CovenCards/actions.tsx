@@ -5,25 +5,11 @@ import { ANNOTATE_HEADING } from '../IngredientEntry/annotate-heading';
 import StockDialog from '../StockDialog';
 import CardMore from './card-more';
 import { CardAnnotateLink, CardEditLink } from './sortable-links';
-import type { CovenCardEntry } from './types';
+import type { CovenCardActionsEntry } from './types';
 
 // A coven card's foot controls, shared by the list's cards and Quick Look: Edit Stock where the page
 // gave the stock and the role may update it, Edit (own entry) or Annotate (compendium entry), then
 // `card-more.tsx`. Not a client file (claude-docs/components/coven-cards.md).
-
-/** What the foot's controls read of an entry, so the Quick Look window can pass the same. */
-export type CovenCardActionsEntry = Pick<
-  CovenCardEntry,
-  | 'id'
-  | 'label'
-  | 'canonicalName'
-  | 'editHref'
-  | 'editHeading'
-  | 'annotateHref'
-  | 'mayMakeOurs'
-  | 'mayRemove'
-  | 'stock'
->;
 
 /** Edit and Annotate in the text colour rather than the accent green, here and not in admin. */
 const PLAIN = 'icon-tip__edit icon-tip__edit--plain';
@@ -92,3 +78,4 @@ export function covenCardActions(
     </>
   );
 }
+export type { CovenCardActionsEntry } from './types';

@@ -18,6 +18,7 @@ import Notice from '../Notice';
 import PasswordField from '../PasswordField';
 import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
+import type { Refusal } from './types';
 
 // The account page's Password section: change through Better Auth's client, or set a first password through
 // `setPassword`, as its endpoint for that answers only on the server (claude-docs/components/password-section.md).
@@ -30,12 +31,6 @@ const SetPasswordDocument = graphql(`
     setPassword(newPassword: $newPassword)
   }
 `);
-
-interface Refusal {
-  alert?: string;
-  current?: string;
-  chosen?: string;
-}
 
 function changeRefusal(failure: AuthFailure): Refusal {
   const chosen = newPasswordRefusal(failure);

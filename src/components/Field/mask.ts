@@ -1,24 +1,8 @@
 import { useRef } from 'react';
 import type { FieldMask } from '../../lib/types';
+import type { Deletion, MaskEdit, MaskedText } from './types';
 
 // Formatting while the person types (claude-docs/components/field.md, "Masks").
-
-export type Deletion = 'backward' | 'forward' | null;
-
-export interface MaskEdit {
-  /** What the control held before this edit. */
-  previous: string;
-  /** What it holds now, before the mask has touched it. */
-  text: string;
-  /** The caret in `text`. */
-  caret: number;
-  deletion: Deletion;
-}
-
-export interface MaskedText {
-  value: string;
-  caret: number;
-}
 
 const count = (mask: FieldMask, text: string): number =>
   [...text].filter(mask.isSignificant).length;
@@ -102,3 +86,4 @@ export function useMask(mask: FieldMask | undefined) {
     },
   };
 }
+export type { Deletion, MaskEdit, MaskedText } from './types';

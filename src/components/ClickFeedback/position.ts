@@ -2,6 +2,7 @@ import { flip, offset, shift, useFloating } from '@floating-ui/react-dom';
 import type { Middleware } from '@floating-ui/react-dom';
 import type { CSSProperties } from 'react';
 import { useAutoPosition } from '../../lib/use-auto-position';
+import type { Placed } from './types';
 
 // Where the callout and badge go, on Floating UI as InfoTip's bubble is (InfoTip/use-tip.ts). The
 // callout is fixed, so no ancestor cuts it; the badge is absolute, so it scrolls and clips with its
@@ -80,12 +81,6 @@ const pointAt: Middleware = {
     return { data: { x: Math.min(Math.max(middle, ARROW_INSET_PX), end) } };
   },
 };
-
-interface Placed {
-  setFloating: (node: HTMLElement | null) => void;
-  style: CSSProperties;
-  placed: boolean;
-}
 
 /**
  * The callout's place: bottom-start, else bottom-end, else pinned inside its box. Never above: the

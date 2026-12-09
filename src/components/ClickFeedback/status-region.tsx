@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { repeatable } from '@/lib/repeat-announcement';
 import type { Announce } from './types';
+import type { Said } from './types';
 
 // The page's one polite status region, an `<output>` mounted with the page so a screen reader is
 // already listening when the first sentence arrives. Controls speak through `announce`
@@ -14,11 +15,6 @@ const NOTHING: Announce = () => undefined;
 // Without a provider, `announce` does nothing rather than throw: a component
 // drawn alone in a test or a story still works, and says nothing.
 const StatusRegionContext = createContext<Announce>(NOTHING);
-
-interface Said {
-  text: string;
-  count: number;
-}
 
 export function StatusRegionProvider({ children }: { children: ReactNode }): ReactElement {
   const [said, setSaid] = useState<Said>({ text: '', count: 0 });

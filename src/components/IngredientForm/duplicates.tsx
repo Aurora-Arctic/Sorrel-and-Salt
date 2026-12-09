@@ -33,6 +33,7 @@ import type { Duplicate, DuplicateWarning, IngredientFormValues, NameFieldProps 
 // The +'s look is the card's plus's, so its stylesheet; not AddIcon itself, which sends its own
 // add where this one hands the entry to the form.
 import { plural } from '@/lib/text';
+import type { Row, Held, Choice, PlusPhase } from './types';
 
 // The "did you mean": once typing settles the name asks `possibleDuplicates`, and each near match
 // is listed under the field with a + or an eye. A save is held while a match shows; an edit's never
@@ -203,25 +204,6 @@ export function useDuplicateWarning(
     dismiss,
     added,
   };
-}
-
-/**
- * Where a row is in the list's slide: `entering` is a new row's first frame,
- * unseen, so that its fade is a transition; `leaving` a row the answer
- * dropped, fading out whole until the list's bottom has slid up over it.
- */
-type RowPhase = 'entering' | 'present' | 'leaving';
-
-interface Row {
-  match: Duplicate;
-  phase: RowPhase;
-  gone?: Duplicate;
-}
-
-/** An answer waiting under the shapes until they are fully in. */
-interface Held {
-  matches: readonly Duplicate[];
-  key: string;
 }
 
 /** The slide's length; keep equal to `$skeleton-fade` in index.scss. */
@@ -450,12 +432,6 @@ function sentenceFor(blocking: boolean, asking: boolean, exactCount: number): st
 
 const isHeld = (match: Duplicate): boolean => !match.isGlobal || match.inCupboard === true;
 
-interface Choice {
-  control: ReactElement;
-  ghost: ReactElement;
-  shape: 'icon';
-}
-
 /**
  * One list of the warning's matches, sliding between answers on its own (`useSlidingRows`), drawn
  * while it has a row, the leaving ones too. A `heading` names the list, an `h4` beneath the form's
@@ -552,8 +528,6 @@ function MatchList({
     </div>
   );
 }
-
-type PlusPhase = 'busy' | 'added' | 'eye';
 
 /**
  * The + of a compendium match the coven does not hold, and the Quick Look eye it becomes once the

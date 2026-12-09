@@ -3,11 +3,7 @@
 import type { ReactElement } from 'react';
 import { emailAddressProblem, normaliseEmail } from '../../lib/email-address';
 import { PlainTextField } from './plain-text-field';
-import type { PlainTextFieldProps } from './types';
-
-type EmailFieldProps = Omit<PlainTextFieldProps, 'type' | 'format' | 'check' | 'label'> & {
-  label?: string;
-};
+import type { EmailFieldProps } from './types';
 
 /** An email address in a plain-state form: tidied when the box is left and checked against the one address rule. */
 export function EmailField({

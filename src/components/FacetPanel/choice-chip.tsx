@@ -6,7 +6,6 @@ import {
   type FocusEvent,
   type MouseEvent,
   type ReactElement,
-  type ReactNode,
   type TransitionEvent,
   useEffect,
   useId,
@@ -21,6 +20,7 @@ import { FieldError } from '../Field/shell';
 import InfoTip from '../InfoTip';
 import TipAnchor from '../InfoTip/tip-anchor';
 import { FacetCount } from './facet-count';
+import type { Phase, ChoiceChipProps } from './types';
 
 // One choice from a few, drawn as a chip reading "Match: All" that opens a menu of radios. A
 // `<details>` so it opens before the script runs, with native radios so the GET form sends the
@@ -32,37 +32,6 @@ const clipRight = (from: HTMLElement): number => {
   }
   return document.documentElement.clientWidth;
 };
-
-type Phase = 'closed' | 'opening' | 'open' | 'closing';
-
-interface ChoiceChipOption<T extends string> {
-  value: T;
-  label: string;
-  display?: ReactNode;
-  count?: number;
-  icon?: ReactNode;
-  /** Shown in the menu but cannot be chosen. */
-  disabled?: boolean;
-}
-
-export interface ChoiceChipProps<T extends string> {
-  legend: string;
-  name: string;
-  options: ReadonlyArray<ChoiceChipOption<T>>;
-  value: T;
-  onChange: (value: T) => void;
-  /** Rests on its value and cannot be changed; the chip does not open and takes no focus. */
-  disabled?: boolean;
-  hint?: string;
-  /** What the choice means, in a tip bubble on pointer or (while enabled) focus, with no icon; hidden while the menu is open. */
-  chipHint?: string;
-  /** A line under the chip, always visible, that describes the group. */
-  note?: ReactNode;
-  /** A message under the chip that describes the group and marks it and its radios invalid. */
-  error?: string;
-  /** False where no labelled field sits beside the chip, such as in a stacked column, so no empty line stands above it. */
-  spacer?: boolean;
-}
 
 export function ChoiceChip<T extends string>({
   legend,
@@ -286,3 +255,4 @@ export function ChoiceChip<T extends string>({
     </div>
   );
 }
+export type { ChoiceChipProps } from './types';

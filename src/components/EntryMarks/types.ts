@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export type EntryKind = 'own' | 'cupboard' | 'compendium';
 
 import type { EntryRecency } from '@/lib/types';
@@ -36,3 +38,17 @@ export interface EntryMarksProps {
 export interface RecencyMarkProps {
   recency: EntryRecency | null | undefined;
 }
+
+export type Tone = 'green' | 'neutral' | 'red';
+
+export interface Mark {
+  key: string;
+  tone: Tone;
+  node: ReactNode;
+}
+
+export type TipMarkProps = {
+  label: string;
+  palette: 'retired' | 'annotated' | 'local';
+  tip: string;
+};

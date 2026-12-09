@@ -1,3 +1,5 @@
+import type { CategoryMode } from '@/modules/ingredients/schema/ingredient-enums';
+
 import type { Route } from 'next';
 import type { SpellStatus } from '@/modules/grimoire';
 import type { SearchCursor, SearchFilter } from '../../lib/types';
@@ -50,3 +52,12 @@ export interface EmptyGrimoireProps extends Pick<
   GrimoireListProps,
   'status' | 'filter' | 'canCreate' | 'path'
 > {}
+
+export interface Held {
+  categories: readonly string[];
+  categoryMode: CategoryMode;
+  moonPhases: readonly string[];
+  daysOfWeek: readonly string[];
+  visibility: GrimoireListFilter['visibility'];
+  makers: readonly string[];
+}

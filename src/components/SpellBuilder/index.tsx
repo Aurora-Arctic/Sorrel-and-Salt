@@ -63,6 +63,7 @@ import type {
   SpellBuilderValues,
 } from './types';
 import { plural } from '@/lib/text';
+import type { SectionField } from './types';
 
 // The spell builder: four folding sections inside the dialog (./spell-dialog.tsx). It autosaves (./autosave.ts) and
 // Close saves first (./save-on-close.ts) (claude-docs/components/spell-builder.md, "The builder's sections and autosave").
@@ -79,8 +80,6 @@ const FIELDS: readonly SpellBuilderField[] = [
   'dayOfWeek',
   'note',
 ];
-
-type SectionField = keyof SpellBuilderValues;
 
 const SECTIONS = {
   Purpose: ['title', 'intent', 'categoryIds'],

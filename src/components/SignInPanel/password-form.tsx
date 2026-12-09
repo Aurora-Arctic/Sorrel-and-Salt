@@ -17,6 +17,7 @@ import PasswordField from '../PasswordField';
 import ModeSwitch from './mode-switch';
 import TwoFactorStep from './two-factor-step';
 import type { PasswordFormProps, SignInMode } from './types';
+import type { Refusal } from './types';
 
 // The email and password half of the panel: sign in, or switch to create an account. Every refusal is
 // the server's, said where it belongs; nothing here judges a password but the meter's advice
@@ -30,12 +31,6 @@ export const GENERIC_SIGN_UP_ERROR = "We couldn't create your account. Please tr
 const FIELD_ERRORS: Record<string, { field: 'email' | 'password'; message: string }> = {
   INVALID_EMAIL: { field: 'email', message: 'Enter an email address, such as name@example.com.' },
 };
-
-interface Refusal {
-  alert?: string;
-  email?: string;
-  password?: string;
-}
 
 // Better Auth answers `{ error }` for a refusal and throws for a dropped connection; both arrive
 // here.

@@ -34,3 +34,9 @@ export interface SectionNavProps {
   label: string;
   sections: readonly SectionNavItem[];
 }
+
+export type Natural = {
+  widths: number[];
+  gap: number;
+  more: number;
+};

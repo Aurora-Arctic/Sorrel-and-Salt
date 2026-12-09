@@ -1,7 +1,8 @@
 import 'server-only';
 import { supplyOf } from '@/components/SpellBuilder/steps/supply';
 import { jarOf } from '@/components/SpellBuilder/steps/values';
-import { verdictOf, type VerdictKind } from '@/components/SpellBuilder/verdict-mark';
+import { verdictOf } from '@/components/SpellBuilder/verdict-mark';
+import type { VerdictKind } from '@/components/SpellBuilder/types';
 import { amountOf } from '@/lib/quantity';
 import type { Session } from '@/lib/session';
 import type { SpellStepView } from '@/modules/grimoire';

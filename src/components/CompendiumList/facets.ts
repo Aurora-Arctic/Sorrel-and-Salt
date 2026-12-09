@@ -1,5 +1,5 @@
 import type { CompendiumFacets, WorkspaceIngredientFacets } from '@/modules/ingredients';
-import type { FormGroupIcon } from '@/modules/vocabulary/schema/form-group-icons';
+
 import { capitalise, fold } from '../../lib/text';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import type {
@@ -12,18 +12,7 @@ import type {
   FacetChoice,
   FormFacetChoice,
 } from './types';
-
-interface DeityVocabulary {
-  slug: string;
-  name: string;
-  tradition: string;
-}
-
-export interface FacetVocabularies {
-  formIcons: ReadonlyMap<string, FormGroupIcon>;
-  deities: ReadonlyMap<string, DeityVocabulary>;
-  categories: ReadonlyMap<string, CompendiumCategoryChoice>;
-}
+import type { FacetVocabularies } from './types';
 
 const SOURCE_LABELS = { local: 'Local', compendium: 'Compendium' } as const;
 
@@ -121,3 +110,4 @@ export function facetChoices(
     ? covenFacetCounts(counts, vocabularies)
     : compendiumFacetCounts(counts, vocabularies);
 }
+export type { FacetVocabularies } from './types';

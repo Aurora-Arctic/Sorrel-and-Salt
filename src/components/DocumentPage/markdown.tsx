@@ -19,6 +19,7 @@ import HelpScreenshot from '../HelpScreenshot';
 import HelpTerm from '../HelpTerm';
 import type { PageNavEntry } from '../PageNav/types';
 import type { DocumentPlaceholders } from './types';
+import type { HelpWidgets } from './types';
 
 // Raw HTML in a body becomes text, never an element (there is no rehype-raw); a link is kept
 // only for an address the site opens.
@@ -78,9 +79,6 @@ function markPlaceholders(
     return { type: 'element', tagName: PLACEHOLDER_TAG, properties: { name }, children: [] };
   });
 }
-
-/** The widgets a help page hands the renderer, by the name a body's `::widget[name]` tag gives. */
-export type HelpWidgets = Partial<Record<HelpWidgetName, ReactNode>>;
 
 /** The tag a widget paragraph becomes, so the React step can swap it for the widget the page handed over. */
 const WIDGET_TAG = 'help-widget';

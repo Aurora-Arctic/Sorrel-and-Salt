@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useEffect, useId, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -42,13 +42,13 @@ import type {
   SavedIngredient,
 } from './types';
 import { EMPTY_VALUES, EMPTY_VARIANT } from './values';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Ingredient Form',
   beforeEach: ({ msw }) => msw.use(CANNED_API),
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const WORKSPACE_ID = '00000000-0000-4000-8000-000000000000';
 

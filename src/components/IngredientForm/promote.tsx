@@ -3,10 +3,11 @@
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useContext, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import type { PromoteFolkNameMutation } from '../../gql/graphql';
+
 import { graphqlRequest } from '../../lib/graphql-client';
 import { ConfirmQuestion } from '../Modal';
 import { DiscardAskingContext } from './remove-question';
+import type { PromotedIngredient, PromoteFolkNameQuestionProps, Step } from './types';
 
 // Making a folk name the ingredient's display name: the mutation, the hook that sends it and the
 // question that always comes first, for either tier. The swap is the server's, in one transaction
@@ -26,13 +27,6 @@ const PromoteFolkNameDocument = graphql(`
   }
 `);
 
-export type PromotedIngredient = PromoteFolkNameMutation['promoteFolkName'];
-
-export interface PromotedName {
-  id: string;
-  value: string;
-}
-
 export function usePromoteFolkName(workspaceId: string | null, ingredientId: string) {
   return useMutation({
     mutationFn: async (folkNameId: string): Promise<PromotedIngredient> =>
@@ -45,27 +39,6 @@ export function usePromoteFolkName(workspaceId: string | null, ingredientId: str
       ).promoteFolkName,
   });
 }
-
-type Promotion = ReturnType<typeof usePromoteFolkName>;
-
-export interface PromoteFolkNameQuestionProps {
-  promotion: Promotion;
-  folkName: PromotedName | null;
-  displayName: string;
-  tier: 'compendium' | 'coven';
-  dirty: boolean;
-  /** Saves the form's changes, true if they landed. On false the form has shown why and
-   * closed the question. */
-  saveFirst: () => Promise<boolean>;
-  discardFirst: () => void;
-  onPromoted: (ingredient: PromotedIngredient) => void;
-  onKeep: () => void;
-  /** The server refused: its first sentence, for the form's alert; the form closes the
-   * question. */
-  onRefused: (message: string) => void;
-}
-
-type Step = 'confirm' | 'also' | null;
 
 export function PromoteFolkNameQuestion({
   promotion,
