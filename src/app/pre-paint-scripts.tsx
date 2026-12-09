@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 // Runs before first paint, so a stored choice never flashes the wrong theme. With nothing stored it
 // sets nothing: globals.scss resolves an absent data-theme through prefers-color-scheme, and stamping
@@ -44,4 +44,15 @@ export default function PrePaintScripts({ nonce }: { nonce?: string }) {
       <script nonce={nonce} dangerouslySetInnerHTML={{ __html: CARD_DENSITY_SCRIPT }} />
     </>
   );
+}
+
+/**
+ * Sets the same mark once the page is running. A page the browser draws itself (the error shell)
+ * never runs the server-HTML scripts above, and a panel hidden under the mark must still be reachable.
+ */
+export function JsMark() {
+  useEffect(() => {
+    document.documentElement.setAttribute('data-js', '');
+  }, []);
+  return null;
 }

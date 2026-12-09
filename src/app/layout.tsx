@@ -10,7 +10,7 @@ import CatalogLink from './catalog-link';
 import { body, display } from './fonts';
 import ImpersonationBannerSlot from './impersonation-banner';
 import { pageNonce } from '@/lib/page-nonce';
-import PrePaintScripts from './pre-paint-scripts';
+import PrePaintScripts, { JsMark } from './pre-paint-scripts';
 import Providers from './providers';
 import SupportDialog from '@/components/SupportDialog';
 import './globals.scss';
@@ -37,6 +37,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <head>
         <CatalogLink />
         <PrePaintScripts nonce={await pageNonce()} />
+        <JsMark />
       </head>
       <body>
         {/* First, above what it describes; mounted only where impersonation is
