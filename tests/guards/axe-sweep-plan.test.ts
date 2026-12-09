@@ -6,17 +6,7 @@ import * as scanList from '../e2e/axe-scans';
 import { MODAL_SCANS, ROUTE_SCANS } from '../e2e/axe-scans';
 import { fromRoot } from '../support/paths';
 import type { Persona } from '../e2e/types';
-
-// The accessibility sweep's tests, as tests/e2e/axe-scans.ts plans them: one test per route group or modal group
-// and per person, so `fullyParallel` can spread the sweep across workers and shards instead of one test holding
-// every page a person sees. Each test signs in once, as one person, so it never mixes two people's scans.
-
-type SweepTest = {
-  title: string;
-  kind: 'pages' | 'modals';
-  as: Persona;
-  scans: readonly string[];
-};
+import type { SweepTest } from './types';
 
 const plan = (scanList as Record<string, unknown>).SWEEP_TESTS as readonly SweepTest[] | undefined;
 

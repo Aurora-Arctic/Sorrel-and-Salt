@@ -12,6 +12,7 @@ import {
   runStepScript,
 } from '../../support/github-workflow';
 import type { Context, Step } from '../../support/types';
+import type { Stack } from './types';
 
 // The `changes` job of the PR gate, evaluated as GitHub evaluates it: the step that finds the pull
 // request's place in its stack is run, and the job's outputs and the filter step's inputs are read
@@ -47,8 +48,6 @@ beforeEach(() => {
 afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
-
-type Stack = { position: number; size: number; base: { sha: string } } | null;
 
 const gate = (stack: Stack) => {
   const event: Context = {
