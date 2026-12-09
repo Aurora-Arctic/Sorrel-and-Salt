@@ -55,6 +55,7 @@ import { runInBackground } from './background-tasks';
 import { emailPagePath, returnPathOf } from './account-email';
 import { LAST_USED_PROVIDER_COOKIE, SIGN_IN_TO_VERIFY_PATH } from './sign-in';
 import { signedInLanding } from './landing';
+import { devExtraOrigin } from './dev-origin';
 import { e2eTrustedOrigins, plainSessionCookie } from './e2e-session-cookie';
 import { impersonation, impersonationEnabled, impersonationTargetRefused } from './impersonation';
 import { breachedPasswordCheck } from './breached-password';
@@ -147,7 +148,8 @@ function socialProviders(): BetterAuthOptions['socialProviders'] {
 }
 
 // Per request, not a `BETTER_AUTH_URL` variable: production spans three origins. The e2e servers take a fixed localhost
-// host under a gate that keeps every deploy off it (claude-docs/auth/config.md, "Base URL").
+// host under a gate that keeps every deploy off it; `next dev` takes `DEV_EXTRA_ORIGIN` when set
+// (claude-docs/auth/config.md, "Base URL").
 function baseURL(): BetterAuthOptions['baseURL'] {
   if (process.env.NODE_ENV === 'production' && !plainSessionCookie()) {
     return {
@@ -161,7 +163,16 @@ function baseURL(): BetterAuthOptions['baseURL'] {
       protocol: 'https',
     };
   }
-  return `http://localhost:${process.env.PORT || '8000'}`;
+  return devExtraOrigin() ?? `http://localhost:${process.env.PORT || '8000'}`;
+}
+
+// Better Auth trusts only its own base URL, so with the extra origin as that, `localhost` is listed to stay usable.
+function trustedOrigins(): string[] {
+  const extra = devExtraOrigin();
+  return [
+    ...e2eTrustedOrigins(),
+    ...(extra ? [extra, `http://localhost:${process.env.PORT || '8000'}`] : []),
+  ];
 }
 
 // The provider's fresh profile, carried from `validateUserInfo` — the one hook
@@ -592,7 +603,7 @@ export const auth = betterAuth({
   baseURL: baseURL(),
   // Empty but on the e2e servers, whose browsers post from localhost or
   // devcontainer (claude-docs/testing/e2e.md).
-  trustedOrigins: e2eTrustedOrigins(),
+  trustedOrigins: trustedOrigins(),
   socialProviders: socialProviders(),
   database: drizzleAdapter(db, {
     provider: 'pg',
