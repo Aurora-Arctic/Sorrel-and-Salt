@@ -126,9 +126,9 @@ services:
       # As `app`, so `npm run dev` and `npm run e2e` here mail into Mailpit.
       MAIL_TRANSPORT: mailpit
       MAILPIT_URL: http://mailpit:8025
-      # The PC's llama-server, read by opencode.json's `llama` provider;
-      # `:-` keeps unset quiet.
-      LLAMA_BASE_URL: ${LLAMA_BASE_URL:-}
+      # The PC's llama-server, read by opencode.json's `llama` provider; the
+      # default is a dead address (port 9 answers nothing) so Claude sessions start.
+      LLAMA_BASE_URL: ${LLAMA_BASE_URL:-http://127.0.0.1:9/v1}
       LLAMA_API_KEY: ${LLAMA_API_KEY:-}
       # Plannotator's OpenCode plugin offers the Inbox as a tool.
       PLANNOTATOR_INBOX_TOOL: '1'
