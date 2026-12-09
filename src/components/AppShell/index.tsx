@@ -29,7 +29,7 @@ const AppShell = ({ viewer, workspaces, children }: AppShellProps): ReactElement
   }
   if (curates) {
     links.push({ label: 'Curator', href: '/curator', base: '/curator' });
-    links.push({ label: 'Keepers', href: '/keepers', base: '/keepers' });
+    links.push({ label: 'Keepers', href: '/keepers', base: '/keepers', alsoAt: ['/help/staff'] });
   }
   const brand = <BrandName block="app-shell" />;
 

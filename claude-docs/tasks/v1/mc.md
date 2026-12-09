@@ -433,7 +433,7 @@ _Acceptance criteria:_
 
 - First check in a browser whether the Documents tab strip already starts at Terms of Use; the owner believes it does.
 - Every tab strip starts at its first tab and shows a fade cue where it clips, so the three hidden support filters at 375 are cued.
-- Keeper form pages use one narrow width, and `.claude/rules/components.md` gains the sentence "Keeper form pages share one narrow width."
+- A keeper form that edits published text (the documents editor, the help article form) stands at the width that text has on the public page, the business cards form stands in `$narrow-column`, and `.claude/rules/components.md` says so
 - Download CSV is disabled while the list is empty.
 - `claude-docs/styling.md` and `claude-docs/components/app-shell.md` name the shell bar's Add Ingredient as the exception to "one solid button per view".
 - The Refused Opens intro reads easily at desktop and 375.

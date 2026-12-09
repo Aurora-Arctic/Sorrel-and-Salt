@@ -113,7 +113,7 @@ export {
   findWorkspaceRole,
   findWorkspaceSeat,
 } from './memberships';
-export { findDemoWorkspace } from './workspaces';
+export { findCovenNamesFor, findDemoWorkspace } from './workspaces';
 export { findWorkspaceHoldingSlug } from './workspace-slugs';
 export {
   findCoMemberNamesIncludingSoftDeleted,

@@ -153,6 +153,16 @@ describe('every staff help page runs the curation guard before it reads', () => 
 });
 
 describe('/help/staff', () => {
+  // Staff Help is a Keepers page, so the index's way back leads to the Keepers hub, not public Help.
+  it('links back to the Keepers hub', async () => {
+    listStaffHelpArticles.mockResolvedValue(entries([row('testwort-vocabularies')]));
+    const { default: Page } = await loadIndex();
+
+    render((await Page()) as React.ReactElement);
+
+    expect(screen.getByRole('link', { name: /^Back to/ })).toHaveAttribute('href', '/keepers');
+  });
+
   it("lists the reader's top-level staff and keeper articles under /help/staff and their FAQ entries", async () => {
     requireCuratorSession.mockResolvedValue(KEEPER);
     listStaffHelpArticles.mockResolvedValue(

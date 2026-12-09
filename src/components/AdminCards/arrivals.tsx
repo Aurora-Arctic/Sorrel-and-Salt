@@ -91,8 +91,8 @@ const AdminArrivals = ({
   </section>
 );
 
-export const ArrivalsActions = ({ filter }: ArrivalsActionsProps): ReactElement => (
-  <DownloadCsv read={() => readArrivalsCsv(filter)} />
+export const ArrivalsActions = ({ filter, empty }: ArrivalsActionsProps): ReactElement => (
+  <DownloadCsv read={() => readArrivalsCsv(filter)} empty={empty} />
 );
 
 export default AdminArrivals;
