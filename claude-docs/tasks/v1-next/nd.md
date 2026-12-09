@@ -93,17 +93,7 @@ _Acceptance criteria:_
 - Ollama cannot be reached from another device on the owner's network
 - `claude-docs/docker.md` records the check as a command, with no address or key
 
-**ND.6 — Do One Real Task With the Local Model** · 3h
-
-_Story:_ As the owner, I want the local model to finish one real task end to end, so that I can see what it does with the repo's rules.
-
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
-
-_Acceptance criteria:_
-
-- `qwen3.8` under OpenCode does one cleanup task of about an hour in a worktree, chosen by the owner
-- The tests the task names pass, and the diff passes `npm run pre-commit`
-- The task records how many times the 65,536-token window filled, and each edit under `src/db/` or `src/graphql/` made before the matching rule file was read
+**ND.6 — [RETIRED] Do One Real Task With the Local Model** · **RETIRED 2026-12-09, `qwen3.8` on the Mac was too slow to finish a cleanup task**
 
 **ND.7 — Claude Reviews the Local Model's Work** · 1.5h
 
