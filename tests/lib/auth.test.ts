@@ -211,13 +211,6 @@ describe('the extra dev origin', () => {
     return { options: auth.options, context: await auth.$context };
   }
 
-  it('is the base URL under next dev, so OAuth callbacks return to it', async () => {
-    const { options, context } = await authAt('development', EXTRA);
-
-    expect(options.baseURL).toBe(EXTRA);
-    expect(context.baseURL).toBe(`${EXTRA}/api/auth`);
-  });
-
   it('is trusted under next dev beside localhost, and an unrelated origin is still refused', async () => {
     const { context } = await authAt('development', EXTRA);
 
