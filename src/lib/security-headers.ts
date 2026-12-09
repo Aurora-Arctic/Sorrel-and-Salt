@@ -1,13 +1,9 @@
 import type { HeaderRules } from './security-headers-types';
 // The headers every page and API response outside the workshop carries (claude-docs/security-headers.md).
-// A static policy, not a per-request nonce: a nonce needs every page rendered per request, which would
-// end the cached public compendium.
+// The page policy is not here: it carries a per-request nonce, so src/proxy.ts sets it.
 
 /** Every path but the workshop, which sets its own policy in src/proxy.ts. */
 const EVERYTHING = '/((?!workshop(?:/|$)).*)';
-
-/** Documents only: a policy on a JSON response protects nothing, and Altair (dev only) loads its assets from a CDN. */
-const DOCUMENTS = '/((?!workshop(?:/|$)|api/).*)';
 
 /** The page a signed-out request's mailed link opens: the browser reads its token from the fragment, so nothing of it is cached or sent as a referrer. */
 const VIEW_LINK = '/support/request';
@@ -32,13 +28,13 @@ const PERMISSIONS_POLICY = ['camera', 'microphone', 'geolocation', 'payment', 'u
   .map((feature) => `${feature}=()`)
   .join(', ');
 
-export function contentSecurityPolicy(development: boolean, _nonce?: string): string {
+/** The policy a page is sent: its `script-src` runs an inline script only when it carries `nonce`. */
+export function contentSecurityPolicy(development: boolean, nonce?: string): string {
   return [
     "default-src 'self'",
-    // 'unsafe-inline': Next streams its hydration data in inline scripts, and the root layout's pre-paint
-    // theme scripts are inline. Both are the app's own markup, so their hashes change per page.
+    // A nonce, never 'unsafe-inline': Next stamps it on its own scripts and the root layout on the pre-paint ones.
     // 'unsafe-eval' only in development, where React's debugging tools need it.
-    `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self'${nonce ? ` 'nonce-${nonce}'` : ''}${development ? " 'unsafe-eval'" : ''}`,
     // 'unsafe-inline': React `style` attributes and Next's inline <style> blocks.
     "style-src 'self' 'unsafe-inline'",
     // Backdrop images are inlined as data: URIs by the build when small.
@@ -58,10 +54,6 @@ export function contentSecurityPolicy(development: boolean, _nonce?: string): st
 // ignored over http.
 export function securityHeaders(development: boolean): HeaderRules {
   return [
-    {
-      source: DOCUMENTS,
-      headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy(development) }],
-    },
     {
       source: REFERRING_DOCUMENTS,
       headers: [{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }],

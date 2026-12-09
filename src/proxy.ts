@@ -5,6 +5,7 @@ import { indexNowKey } from './lib/indexnow';
 import { matchPattern } from './lib/navigation/match-pattern';
 import { PAGE_PATTERNS, PUBLIC_FILES } from './lib/page-routes';
 import { isPublic } from './lib/public-routes';
+import { contentSecurityPolicy } from './lib/security-headers';
 import { RETURN_PATH_HEADER, signInPath } from './lib/sign-in';
 import { assertWorkshopAccess } from '@/modules/identity';
 
@@ -133,7 +134,18 @@ async function route(request: NextRequest): Promise<NextResponse> {
   // survives to the page.
   const headers = new Headers(request.headers);
   headers.set(RETURN_PATH_HEADER, returnPath);
-  if (!workshop) return NextResponse.next({ request: { headers } });
+  if (!workshop) {
+    // Next reads the nonce from the forwarded request's policy and stamps its own scripts with it, so the
+    // request carries the policy the browser is sent; a client's own policy header is overwritten here.
+    const policy = contentSecurityPolicy(
+      process.env.NODE_ENV === 'development',
+      Buffer.from(crypto.randomUUID()).toString('base64'),
+    );
+    headers.set('Content-Security-Policy', policy);
+    const page = NextResponse.next({ request: { headers } });
+    page.headers.set('Content-Security-Policy', policy);
+    return page;
+  }
 
   // Storybook links its files relative to the page, so the manager is served from under /workshop/ by
   // redirect, not rewrite (claude-docs/workshop.md, "On staging").
