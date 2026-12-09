@@ -62,6 +62,8 @@ services:
       # Plannotator's daily usage ping, off. Set here and not in the
       # `plannotator` wrapper, so its plugin inside Claude Code reads it too.
       NO_ANON_PING: '1'
+      # Plannotator's launch-announcement check, off.
+      PLANNOTATOR_LAUNCH_URL: 'off'
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
       # From `make docker-update-token`, via git-ignored Docker/.env; `:-`
       # keeps a missing file quiet and the CLI falls back to `/login`.
