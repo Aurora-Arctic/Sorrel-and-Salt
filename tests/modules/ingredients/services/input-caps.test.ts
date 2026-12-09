@@ -3,7 +3,12 @@ import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { NotFound } from '@/lib/errors';
 import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import type { PageRequest } from '@/lib/types';
-import { compendiumFacetsHeldIn, findPossibleDuplicates, saveStock } from '@/modules/ingredients';
+import {
+  compendiumFacetsHeldIn,
+  findPossibleDuplicates,
+  saveStock,
+  suggestIngredients,
+} from '@/modules/ingredients';
 import { FILTER_LIST_LIMIT, STOCK_BATCH_LIMIT } from '@/modules/ingredients/validation/limits';
 import { A, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
@@ -47,6 +52,17 @@ describe('findPossibleDuplicates', () => {
 
     expect(await refusalOf(search(TITLE_MAX_LENGTH))).toBeUndefined();
     await expectRefusedAt(search(TITLE_MAX_LENGTH + 1), ['name']);
+  });
+});
+
+describe('suggestIngredients', () => {
+  // The form names a variant's form, which the names cap holds; the query beside it is a search phrase, capped elsewhere.
+  it('refuses a form over the names cap, and suggests for one at it', async () => {
+    const suggest = (length: number) =>
+      suggestIngredients(asUser(A), WORKSPACE_W_ID, 'Testwort', PAGE, textOf(length));
+
+    expect(await refusalOf(suggest(TITLE_MAX_LENGTH))).toBeUndefined();
+    await expectRefusedAt(suggest(TITLE_MAX_LENGTH + 1), ['form']);
   });
 });
 
