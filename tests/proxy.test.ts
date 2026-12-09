@@ -11,7 +11,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isPublic } from '@/lib/public-routes';
 import type { Session } from '@/lib/session';
 import { RETURN_PATH_HEADER } from '@/lib/sign-in';
+import { contentSecurityPolicy } from '@/lib/security-headers';
 import { ORIGIN, USER_ID } from './support/constants';
+import { nonceOf, sourcesOf } from './support/content-security-policy';
 import { server } from './support/msw/server';
 import { sessionFromHeaders } from './support/request-session';
 
@@ -742,20 +744,21 @@ describe('the workshop', () => {
 describe('the page policy', () => {
   const signedIn = (path: string) => request(path, `${SESSION_COOKIE}=t.s`);
 
-  /** The sources the policy's `script-src` names. */
-  function scriptSources(policy: string | null): string[] {
-    const directive = (policy ?? '')
-      .split(';')
-      .map((part) => part.trim().split(/\s+/))
-      .find(([name]) => name === 'script-src');
-    return directive ? directive.slice(1) : [];
-  }
+  // Read as next.config.ts reads it; the test run is not development.
+  const development = process.env.NODE_ENV === 'development';
 
-  function nonceOf(policy: string | null): string | undefined {
-    return scriptSources(policy)
-      .find((source) => source.startsWith("'nonce-"))
-      ?.slice("'nonce-".length, -1);
-  }
+  // The whole policy, not a lone `script-src`: the config no longer sends a page one beside it.
+  it.each(['/', '/compendium', '/account'])(
+    'sends %s the whole page policy the shared builder makes for its nonce',
+    async (path) => {
+      const policy = (await proxy(signedIn(path))).headers.get('content-security-policy');
+      const nonce = nonceOf(policy);
+
+      expect(nonce).toBeDefined();
+      expect(policy).toBe(contentSecurityPolicy(development, nonce));
+      expect(policy).toContain("frame-ancestors 'none'");
+    },
+  );
 
   it.each([
     { path: '/', cookie: undefined },
@@ -772,7 +775,7 @@ describe('the page policy', () => {
       expect(response.headers.get('x-middleware-next')).toBe('1');
       const policy = response.headers.get('content-security-policy');
       expect(nonceOf(policy) ?? '').toMatch(/^[A-Za-z0-9+/=_-]{16,}$/);
-      expect(scriptSources(policy)).not.toContain("'unsafe-inline'");
+      expect(sourcesOf(policy, 'script-src')).not.toContain("'unsafe-inline'");
     },
   );
 

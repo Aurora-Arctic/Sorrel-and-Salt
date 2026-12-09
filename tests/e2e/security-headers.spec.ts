@@ -3,6 +3,7 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
 import { hydrated } from './waits';
+import { nonceOf } from '../support/content-security-policy';
 
 // Against the built server: the headers arrive, and the policy blocks nothing the pages need. Chromium
 // logs a refused load to the console and fires `securitypolicyviolation`; both are collected.
@@ -34,15 +35,6 @@ async function policiesOf(response: Response | null): Promise<string[]> {
   return (await response.headersArray())
     .filter(({ name }) => name.toLowerCase() === 'content-security-policy')
     .map(({ value }) => value);
-}
-
-/** The nonce the policy's `script-src` names, or undefined when it names none. */
-function nonceOf(policy: string | undefined): string | undefined {
-  const scripts = (policy ?? '')
-    .split(';')
-    .map((part) => part.trim().split(/\s+/))
-    .find(([name]) => name === 'script-src');
-  return scripts?.find((source) => source.startsWith("'nonce-"))?.slice("'nonce-".length, -1);
 }
 
 /**

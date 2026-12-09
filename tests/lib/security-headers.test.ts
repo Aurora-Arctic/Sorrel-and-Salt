@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { contentSecurityPolicy, securityHeaders } from '@/lib/security-headers';
 import { COMPENDIUM_REVALIDATE_SECONDS } from '@/lib/compendium-revalidate';
 import { nextConfig } from '../../next.config';
+import { sourcesOf } from '../support/content-security-policy';
 
 // Next reads a `source` as path-to-regexp; the rules here are one regex group, which a RegExp
 // reads too. Without `rules`, the config's own, which the test run reads as production.
@@ -47,15 +48,6 @@ const UNHANDLED_API_PATH = '/api/testwort-not-a-route';
 
 function directivesOf(policy: string | undefined): Set<string> {
   return new Set((policy ?? '').split(';').map((directive) => directive.trim()));
-}
-
-/** The sources one directive of a policy names, or none when the policy lacks it. */
-function sourcesOf(policy: string, directive: string): string[] {
-  const found = policy
-    .split(';')
-    .map((part) => part.trim().split(/\s+/))
-    .find(([name]) => name === directive);
-  return found ? found.slice(1) : [];
 }
 
 /** An invented nonce; the proxy makes a random one per request. */
