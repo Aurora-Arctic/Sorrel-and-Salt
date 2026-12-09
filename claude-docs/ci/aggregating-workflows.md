@@ -137,10 +137,10 @@
   the top layer. The rule stays a process rule until a run proves a guard
   (`claude-docs/review-poc/stacks.md`, "Required checks on `staging`").
 
-  Cost of a stack: no figure is recorded yet. The repository is public, so a run
-  bills 0 ms. When a private run of a real stack exists, record here its number
-  of gate runs and the billable time of each, from
-  `gh api repos/<owner>/<repo>/actions/runs/<run id>/timing`.
+  Cost of a stack: the repository is public, so a run bills 0 ms. Each layer
+  still adds a gate run, measured in job-minutes in
+  `design-decisions/process.md`, "A task is one pull request unless its diff is
+  over 400 lines".
 
 - **The `oversized` label.** `oversized-label.yml` runs on `pull_request`
   (opened, synchronize, reopened) with `pull-requests: write` and no other

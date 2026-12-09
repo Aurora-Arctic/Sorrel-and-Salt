@@ -33,7 +33,7 @@ Turn the current branch's work into a pull request against a Gitflow-appropriate
 
      Any _other_ target, such as another `feature/*` branch, has no source restriction.
 
-   - **If the owner asks for a stack of layered PRs for the task, stop here and read [reference-stack.md](reference-stack.md) instead.** Offer a stack only when asked; otherwise carry on with one PR. A `hotfix/*` branch is never stacked.
+   - **If the owner asks for a stack of layered PRs for the task, or the branch's diff against its target is over the size limit, stop here and read [reference-stack.md](reference-stack.md) instead.** Otherwise carry on with one PR. A `hotfix/*` branch is never stacked.
    - **If the source branch is `hotfix/*`, stop here and read [reference-hotfix.md](reference-hotfix.md) instead.** It covers steps 3–10 for the multi-target case. The rest of this step, and steps 5–9, assume a single target.
    - Otherwise, classify the source branch by prefix:
      - `feature/*` → `staging`, plus any other existing `feature/*` branch.
