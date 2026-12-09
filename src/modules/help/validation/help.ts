@@ -41,3 +41,5 @@ export const HelpArticlePatch = z.object({
   parentId: RowId.nullish(),
   childIds: ChildIds,
 });
+
+export const OrderedIds = z.object({ ids: cappedList(z.string(), HELP_ID_LIST_LIMIT) });
