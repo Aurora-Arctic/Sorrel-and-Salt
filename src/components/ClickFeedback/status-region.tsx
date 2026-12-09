@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { repeatable } from '@/lib/repeat-announcement';
-import type { Announce } from './types';
+import type { Announce, ClaimSlot } from './types';
 
 // The page's one polite status region, an `<output>` mounted with the page so a screen reader is
 // already listening when the first sentence arrives. Controls speak through `announce`
@@ -15,8 +15,6 @@ const NOTHING: Announce = () => undefined;
 // drawn alone in a test or a story still works, and says nothing.
 const StatusRegionContext = createContext<Announce>(NOTHING);
 
-/** Lends the region a place to stand; the returned function takes it back. */
-type ClaimSlot = (slot: HTMLElement) => () => void;
 const SlotContext = createContext<ClaimSlot>(() => () => undefined);
 
 interface Said {
@@ -36,9 +34,7 @@ export function StatusRegionProvider({ children }: { children: ReactNode }): Rea
     setSaid((last) => ({ text, count: last.text === text ? last.count + 1 : 1 }));
   }, []);
 
-  // The one element is moved, never redrawn: a new `<output>` that arrives already holding its sentence may never be
-  // read, and a portal given a new target mounts a new element. A slot's cleanup runs before React removes its dialog,
-  // so the region is out of it first.
+  // The one element is moved, never redrawn: a new `<output>` that arrives holding its sentence may never be read.
   const claim = useCallback<ClaimSlot>((slot) => {
     const place = () => {
       const target = slots.current[slots.current.length - 1] ?? home.current;
@@ -72,10 +68,7 @@ export function useAnnounce(): Announce {
   return useContext(StatusRegionContext);
 }
 
-/**
- * Where the page's region stands while this is drawn: a modal dialog draws one, since `showModal()` makes the rest of
- * the page inert, a region in it too. The latest drawn wins, and the region goes back as each is taken away.
- */
+/** Where the page's region stands while this is drawn: a modal dialog draws one, as `showModal()` makes the rest of the page inert. */
 export function StatusRegionSlot(): ReactElement {
   const claim = useContext(SlotContext);
   const ref = useRef<HTMLDivElement>(null);
