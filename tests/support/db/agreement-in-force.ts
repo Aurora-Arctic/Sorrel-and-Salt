@@ -1,6 +1,5 @@
 import type postgres from 'postgres';
-
-type AnySql = postgres.Sql | postgres.TransactionSql;
+import type { AnySql } from './types';
 
 const AGREED_KEYS = ['terms', 'disclaimer', 'code-of-ethics'] as const;
 

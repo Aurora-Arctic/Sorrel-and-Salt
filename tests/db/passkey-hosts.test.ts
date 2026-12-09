@@ -3,9 +3,10 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import postgres from 'postgres';
 import { base64 } from '@better-auth/utils/base64';
 import { cookieHeader } from '../support/oauth';
-import { assert, softKey, type SoftKey } from '../support/passkey-authenticator';
+import { assert, softKey } from '../support/passkey-authenticator';
 import { authenticationOptions } from '../support/passkey';
 import { useTestDatabase } from '../support/db/database';
+import type { SoftKey } from '../support/types';
 
 // The passkey plugin as a deploy runs it: NODE_ENV=production, the base URL
 // resolved per request across the three hosts, and the limiter on. Better Auth

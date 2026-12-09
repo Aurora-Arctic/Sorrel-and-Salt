@@ -10,6 +10,7 @@ import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
+import type { Form } from './types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -19,11 +20,6 @@ useTestDatabase((client) => {
 beforeEach(async () => {
   await sql`truncate spells, ingredients cascade`;
 });
-
-interface Form {
-  ingredientId: string;
-  variantId: string;
-}
 
 async function formOf(
   name: string,

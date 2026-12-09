@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { stringify } from 'yaml';
 import type { LoadedCompendium } from '@/db/seed/compendium/load';
 import { entryFilePath, parseEntryFile } from '@/db/seed/compendium/parse-entry';
-import { renderEntryFile, type RenderableEntryFile } from '../../../support/seed/render-entry';
+import { renderEntryFile } from '../../../support/seed/render-entry';
 import { FIXTURE_SHARD } from '../compendium-fixture';
 import type {
   SeedCitation,
@@ -12,6 +12,8 @@ import type {
   SeedCompendiumFile,
   SeedCompendiumShard,
 } from '@/db/seed/types';
+import type { RenderableEntryFile } from '../../../support/seed/types';
+import type { FixtureFolder } from './types';
 
 function stated<Field extends string>(citation: SeedCitation<Field>): SeedCitation<Field> {
   return { ...citation, nameBasis: 'stated' };
@@ -47,13 +49,6 @@ export function fileOf(
 }
 
 const TEMPLATE = '---\nstatus:\nnomenclature:\nreferences:\n  - source:\n---\n\n# TITLE\n';
-
-export interface FixtureFolder {
-  root: string;
-  write: (path: string, text: string) => void;
-  writeEntry: (file: RenderableEntryFile, at?: string) => void;
-  remove: () => void;
-}
 
 export function fixtureFolder(
   entries: readonly RenderableEntryFile[] = [fileOf(TESTWORT), fileOf(SAMPLEWORT)],

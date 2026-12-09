@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
+import type { Probe } from './skip-target.types';
 
 // Where the keyboard goes after a click, and where the skip link sends it, in both page frames. The skip target
 // is an empty `span#main`, focusable by script only: a `tabindex="-1"` wrapper once took the focus on a click on
@@ -13,8 +14,6 @@ test.beforeAll(async () => {
 
 const TABBABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-type Probe = { tabbableBefore: number; tabbableAfter: number; x: number; y: number } | null;
 
 async function probe(page: Page): Promise<Probe> {
   return page.evaluate((selector) => {

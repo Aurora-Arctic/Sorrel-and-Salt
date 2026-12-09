@@ -1,3 +1,7 @@
+import type {
+  PromoteFolkNameMutationVariables,
+  UpdateCompendiumIngredientMutationVariables,
+} from '@/gql/graphql';
 import type { ListFieldName, LookupListFieldProps } from '@/components/IngredientForm/types';
 import type {
   CommonNameSuggestionsQuery,
@@ -53,3 +57,9 @@ export interface Variant {
 }
 
 export type LookupList = Omit<LookupListFieldProps, 'workspaceId'>;
+
+export interface Sent {
+  order: string[];
+  promotes: PromoteFolkNameMutationVariables[];
+  saves: UpdateCompendiumIngredientMutationVariables[];
+}

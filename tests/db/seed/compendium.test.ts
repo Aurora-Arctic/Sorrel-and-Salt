@@ -19,7 +19,7 @@ import {
 } from '@/db/seed/compendium';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
 import { emptyReport, hasRefusals } from '@/db/seed/compendium/report';
-import type { RenderableEntryFile } from '../../support/seed/render-entry';
+
 import { REASONS } from '@/db/seed/compendium/update';
 import { beginSeedTransaction } from '@/db/seed/idempotent';
 import { seedDeities } from '@/db/seed/deities';
@@ -40,6 +40,7 @@ import {
 } from './compendium/files-fixture';
 import type { SeedCompendiumEntry } from '@/db/seed/types';
 import { useTestDatabase } from '../../support/db/database';
+import type { RenderableEntryFile } from '../../support/seed/types';
 
 // The five vocabularies the compendium picks from are seeded once for the file and each case empties only what it writes, because re-seeding per case cost most of the file's time;
 // cases that need other vocabularies, or none, have describes of their own that put the shared state back.

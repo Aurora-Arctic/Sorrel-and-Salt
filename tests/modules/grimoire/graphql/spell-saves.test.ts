@@ -9,6 +9,7 @@ import { insertSpell } from '../../../support/db/insert-spell';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { makeIngredient, makeSpell, makeVariant } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { SpellNode } from './types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -33,23 +34,6 @@ const UPDATE = `mutation ($workspaceId: ID!, $id: ID!, $input: UpdateSpellInput!
 const ONE = `query ($workspaceId: ID!, $id: ID!) {
   spell(workspaceId: $workspaceId, id: $id) { ${SPELL} }
 }`;
-
-type SpellNode = {
-  id: string;
-  title: string | null;
-  status: string;
-  visibility: string;
-  revision: number;
-  jarDescription: string | null;
-  steps: {
-    position: number;
-    body: string | null;
-    name: string | null;
-    form: string | null;
-    ingredient: { id: string } | null;
-    variant: { form: string } | null;
-  }[];
-};
 
 async function testroot() {
   const ingredientId = await insertIngredient(

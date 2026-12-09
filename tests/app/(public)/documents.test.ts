@@ -1,7 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Metadata } from 'next';
+
 import { NotFound } from '@/lib/errors';
 import { getSession, sessionIsVerified } from '../../support/request-session';
+import type { Page, VersionMetadata } from './types';
 
 const notFound = vi.fn(() => {
   throw new Error('NEXT_NOT_FOUND');
@@ -17,9 +18,6 @@ vi.mock('@/modules/documents', () => ({ readDocument, readDocumentVersion, listD
 
 const documentPage = vi.fn((_props: Record<string, unknown>) => null);
 vi.mock('@/components/DocumentPage', () => ({ default: documentPage }));
-
-type Page = (props?: unknown) => Promise<unknown>;
-type VersionMetadata = (props: { params: Promise<{ number: string }> }) => Promise<Metadata>;
 
 // Literal paths, so the bundler resolves each route.
 const PAGES: Record<

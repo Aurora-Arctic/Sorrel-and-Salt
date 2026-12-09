@@ -11,6 +11,7 @@ import { makeIngredient, makeVariant } from '../support/fixtures/ingredient';
 import { ADD, HELD_MARK } from '../support/cupboard-wording';
 import { ingredientSlug, slugify } from '@/lib/slugify';
 import { insertWorkspace } from '../support/db/insert-workspace';
+import type { Line, Drawn } from './types';
 
 // The compendium section under forced colours: every surface keeps an edge, and every state a mark, in the system colours (claude-docs/styling.md, "Forced colours").
 // A system colour is compared by what this browser resolves it to, read from a probe in the same page, so no assertion is tied to one palette.
@@ -49,19 +50,6 @@ async function systemColours(page: Page): Promise<Palette> {
   expect(p.GrayText).not.toBe(p.CanvasText);
   expect(p.LinkText).not.toBe(p.Canvas);
   return p;
-}
-
-interface Line {
-  width: number;
-  style: string;
-  color: string;
-}
-interface Drawn {
-  color: string;
-  background: string;
-  content: string;
-  borders: Line[];
-  outline: Line;
 }
 
 function drawnOf(locator: Locator, pseudo: string | null = null): Promise<Drawn> {

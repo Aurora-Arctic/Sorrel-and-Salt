@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { Forbidden } from '@/lib/errors';
-import type { Session } from '@/lib/session';
+
 import {
   categoriesOf,
   categoriesOfVariants,
@@ -28,6 +28,7 @@ import {
   insertVariantReferenceLink,
 } from '../../../support/db/insert-reference';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
+import type { BatchRead } from './types';
 
 // The service half: the compendium's reads take no session, and a signed-out caller (a null session) is refused every read that names a coven.
 // The reads below are every one a null session can reach that can name a coven: the batch reads behind an entry's fields, and the page body's `ingredientDetailOf` for a compendium entry read under a coven, live or retired.
@@ -71,8 +72,6 @@ beforeEach(async () => {
   local = { id, workspaceId: WORKSPACE_W_ID };
   localVariant = { id: variantId, ingredientId: id, workspaceId: WORKSPACE_W_ID };
 });
-
-type BatchRead = (session: Session | null) => Promise<unknown[]>;
 
 const BATCH_READS: [string, BatchRead][] = [
   ['its folk names', (session) => folkNamesOf(session, [local])],

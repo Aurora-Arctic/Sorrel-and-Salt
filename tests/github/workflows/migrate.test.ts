@@ -7,14 +7,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
 import { fromRoot } from '../../support/paths';
+import type { Step } from './types';
 
 const SHA = 'abc1234def5678';
 const SNAPSHOT = 'snapshot-abc1234';
-
-interface Step {
-  id?: string;
-  run?: string;
-}
 
 function stepScript(id: string): string {
   const workflow = parse(readFileSync(fromRoot('.github/workflows/migrate.yml'), 'utf8')) as {
