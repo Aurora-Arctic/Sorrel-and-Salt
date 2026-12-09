@@ -41,8 +41,27 @@
   position: relative;
 }
 
+// The Quick Look button and the name's link side by side, so a wrapped name starts every line where its first line's text
+// starts and none wraps under the button (claude-docs/components/compendium-list.md).
+.compendium-list__name-cell {
+  display: flex;
+  align-items: flex-start;
+  column-gap: space(1);
+
+  > :first-child {
+    flex: none;
+  }
+}
+
 .compendium-list__name {
   @include icon-link;
+
+  // The name's first line is centred on the Quick Look button, which is taller than a line, whatever the name's length.
+  margin-block-start: calc((#{$icon-size-large} - 1lh) / 2);
+}
+
+.compendium-list__tail {
+  white-space: nowrap;
 }
 
 // The Edit column is pinned right (the shared `sticky-action-column`). The Categories +N panel is
@@ -64,9 +83,19 @@
 $categories-floor: 16.75rem;
 $categories-wide: 75rem;
 
+// The Name and Formal Name cells may wrap, so the table narrows to its frame at 1280px before any column slides under the pinned Edit column (claude-docs/components/compendium-list.md, "The table fits its frame").
+.data-table.data-table--nowrap > :is(thead, tbody) > tr > .compendium-list__wraps {
+  white-space: normal;
+}
+
 // The heading wraps to two lines, so the column is narrower than its words and the heading stays clear of the pinned Edit column.
 .data-table.data-table--nowrap > thead > tr > .compendium-list__score {
   white-space: normal;
+
+  // Two lines whatever the column's width, so the skeleton's heading row stands as tall as the page's.
+  .data-table__sort-link {
+    max-inline-size: min-content;
+  }
 }
 
 .compendium-list__categories {

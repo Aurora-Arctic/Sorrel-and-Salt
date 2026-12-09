@@ -29,6 +29,8 @@ export interface ListBodySkeletonProps {
   sortable?: readonly string[];
   /** The real table's modifier classes (`data-table--roomy`, `data-table--nowrap`), so its rows stand as tall and as wide. */
   tableClassName?: string;
+  /** A class for a heading and its cells, as the real column carries, so the skeleton's cells wrap and size as the page's do. */
+  columnClasses?: Readonly<Record<string, string>>;
   /** How many rows or cards. Default 6. */
   count?: number;
 }
@@ -52,6 +54,7 @@ export const ListBodySkeleton = ({
   density,
   tableClassName,
   sortable = [],
+  columnClasses = {},
   count = 6,
 }: ListBodySkeletonProps): ReactElement => {
   const cardAt = (at: number) =>
@@ -73,6 +76,10 @@ export const ListBodySkeleton = ({
     ...(actions.includes(heading) && { action: 'corner' as const }),
     ...(hidden.includes(heading) && { hiddenHeading: true }),
     ...(sortable.includes(heading) && { sort: PLACEHOLDER_SORT }),
+    ...(columnClasses[heading] && {
+      className: columnClasses[heading],
+      headingClassName: columnClasses[heading],
+    }),
   }));
   return (
     <StackTable
