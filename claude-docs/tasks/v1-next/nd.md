@@ -85,31 +85,31 @@ _Acceptance criteria:_
 
 _Story:_ As the owner, I want to know the dev container can reach my Mac's model server, so that OpenCode's failures are never a network problem.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 
-- From the container, a request for the model list at `LLAMA_BASE_URL` lists `qwen4:latest` and `qwen3.8:latest`
+- From the container, a request for the model list at `LLAMA_BASE_URL` lists `qwen3.8:latest`
 - Ollama cannot be reached from another device on the owner's network
 - `claude-docs/docker.md` records the check as a command, with no address or key
 
 **ND.6 — Do One Real Task With the Local Model** · 3h
 
-_Story:_ As the owner, I want qwen4 to finish one real task end to end, so that I can see what it does with the repo's rules.
+_Story:_ As the owner, I want the local model to finish one real task end to end, so that I can see what it does with the repo's rules.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 
-- qwen4 under OpenCode does one cleanup task of about an hour in a worktree, chosen by the owner
+- `qwen3.8` under OpenCode does one cleanup task of about an hour in a worktree, chosen by the owner
 - The tests the task names pass, and the diff passes `npm run pre-commit`
 - The task records how many times the 65,536-token window filled, and each edit under `src/db/` or `src/graphql/` made before the matching rule file was read
 
 **ND.7 — Claude Reviews the Local Model's Work** · 1.5h
 
-_Story:_ As the owner, I want the OpenCode review agent to review qwen4's diff, so that I know whether its review matches a Claude Code review.
+_Story:_ As the owner, I want the OpenCode review agent to review the local model's diff, so that I know whether its review matches a Claude Code review.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 
@@ -120,7 +120,7 @@ _Acceptance criteria:_
 
 _Story:_ As the owner, I want OpenCode agents to ask me through the Plannotator Inbox and open plan reviews, so that working with them feels the same as with Claude Code.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 
@@ -131,7 +131,7 @@ _Acceptance criteria:_
 
 _Story:_ As the owner, I want the repo's skills to work under OpenCode, so that a local model follows the same branch, task and PR workflows.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. Seven skills ask with `AskUserQuestion` or notify with `PushNotification`, which OpenCode lacks, and eight call another skill by its slash command, where OpenCode runs a skill only by `@skill-id`. The Claude Code versions keep working unchanged. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. Seven skills ask with `AskUserQuestion` or notify with `PushNotification`, which OpenCode lacks, and eight call another skill by its slash command, where OpenCode runs a skill only by `@skill-id`. The Claude Code versions keep working unchanged. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 
@@ -143,7 +143,7 @@ _Acceptance criteria:_
 
 _Story:_ As the owner, I want to decide whether OpenCode stays after using it on real work, so that the repo does not carry tooling I do not use.
 
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. There is no measured rule: the owner decides by how it feels after use. **Trigger:** the Mac's Ollama has `qwen4` and `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. There is no measured rule: the owner decides by how it feels after use. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
 
 _Acceptance criteria:_
 

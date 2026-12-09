@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama/qwen4",
+  "model": "llama/qwen3.8",
   "enabled_providers": ["llama", "claude-agent"],
   "instructions": ["CLAUDE.md", ".opencode/rule-index.md"],
   "plugins": ["@plannotator/opencode@0.29.26"],
@@ -10,8 +10,7 @@
       "package": "aisdk:@ai-sdk/openai-compatible",
       "settings": { "baseURL": "{env:LLAMA_BASE_URL}", "apiKey": "{env:LLAMA_API_KEY}" },
       "models": {
-        "qwen4": { "name": "qwen4", "limit": { "context": 65536, "output": 16384 } },
-        "qwen3.8": { "name": "qwen3.8" }
+        "qwen3.8": { "name": "qwen3.8", "limit": { "context": 65536, "output": 16384 } }
       }
     }
   },
