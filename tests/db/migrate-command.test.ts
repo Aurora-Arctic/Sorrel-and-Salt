@@ -15,6 +15,7 @@ import {
   runMigrate,
 } from '../support/db/migrate-command';
 import type { JournalEntry } from '../support/db/types';
+import type { Database } from './types';
 
 // Each run starts from the extensions-only base rather than this worker's clone, which the template build has
 // already migrated to the head: a fresh database is the only one on which a run has migrations to apply.
@@ -30,8 +31,6 @@ const AFTER_KIT = {
 };
 
 const slot = process.env.VITEST_POOL_ID;
-
-type Database = { name: string; url: string; sql: postgres.Sql };
 
 async function freshDatabase(name: string): Promise<Database> {
   await cloneDatabase(name, BASE_TEMPLATE);

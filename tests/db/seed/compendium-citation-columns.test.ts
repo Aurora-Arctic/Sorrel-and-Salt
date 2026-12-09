@@ -19,6 +19,7 @@ import { citationText } from '@/lib/citation';
 import { TESTWORT, fileOf, loadedOf, parsed } from './compendium/files-fixture';
 import { useTestDatabase } from '../../support/db/database';
 import type { RenderableEntryFile } from '../../support/seed/types';
+import type { LinkRow, EntryRow } from './types';
 
 // A file citation's `nameBasis` and `supports` land on its link, on the entry and on a form, and a work the seed knows as
 // scholarly lands with its mark. On a present entry they are provenance, not content: each link and source the seed wrote and no
@@ -63,15 +64,6 @@ const testwort = (): RenderableEntryFile =>
 
 const run = (file: RenderableEntryFile) => seedCompendium(db, loadedOf([file]), { manifest: null });
 
-interface LinkRow {
-  id: string;
-  seed_key: string;
-  locator: string | null;
-  form: string | null;
-  name_basis: string | null;
-  supports: string[] | null;
-}
-
 const links = () => sql<LinkRow[]>`
   select l.id, r.seed_key, l.locator, v.form, l.name_basis, l.supports
     from reference_links l
@@ -113,13 +105,6 @@ describe('a seeded citation', () => {
 });
 
 const A_ID = FIXTURE_USERS.A.id;
-
-interface EntryRow {
-  seed_content_hash: string | null;
-  updated_by: string;
-  updated_at: Date;
-  curator_reviewed_at: Date | null;
-}
 
 const entryRow = async () =>
   (

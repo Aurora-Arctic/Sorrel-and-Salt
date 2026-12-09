@@ -13,6 +13,7 @@ import type {
   SeedCompendiumShard,
 } from '@/db/seed/types';
 import type { RenderableEntryFile } from '../../../support/seed/types';
+import type { FixtureFolder } from './types';
 
 function stated<Field extends string>(citation: SeedCitation<Field>): SeedCitation<Field> {
   return { ...citation, nameBasis: 'stated' };
@@ -48,13 +49,6 @@ export function fileOf(
 }
 
 const TEMPLATE = '---\nstatus:\nnomenclature:\nreferences:\n  - source:\n---\n\n# TITLE\n';
-
-export interface FixtureFolder {
-  root: string;
-  write: (path: string, text: string) => void;
-  writeEntry: (file: RenderableEntryFile, at?: string) => void;
-  remove: () => void;
-}
 
 export function fixtureFolder(
   entries: readonly RenderableEntryFile[] = [fileOf(TESTWORT), fileOf(SAMPLEWORT)],
