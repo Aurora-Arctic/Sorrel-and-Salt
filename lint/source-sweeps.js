@@ -906,6 +906,104 @@ export const rules = {
     },
   },
 
+  // A date or time is printed only by a formatter in `src/lib/utc.ts`, so its zone and its pattern are one edit.
+  'dates-format-through-utc': {
+    create: (context) => {
+      const file = fileOf(context);
+      if (!/^src\/.*\.tsx?$/.test(file) || file === 'src/lib/utc.ts') return {};
+      const message =
+        'Dates and times format only through `src/lib/utc.ts`: call one of its formatters, or add the form there.';
+      const ALWAYS_DATE = new Set([
+        'toLocaleDateString',
+        'toLocaleTimeString',
+        'toUTCString',
+        'toDateString',
+        'toTimeString',
+      ]);
+      const DATE_OPTIONS = new Set([
+        'dateStyle',
+        'timeStyle',
+        'day',
+        'month',
+        'year',
+        'hour',
+        'minute',
+        'second',
+        'weekday',
+        'era',
+        'timeZone',
+        'timeZoneName',
+        'hour12',
+        'hourCycle',
+        'fractionalSecondDigits',
+        'dayPeriod',
+      ]);
+      const methodOf = (call) =>
+        call.callee?.type === 'MemberExpression' && !call.callee.computed
+          ? call.callee.property?.name
+          : undefined;
+      const isNewDate = (node) =>
+        node?.type === 'NewExpression' &&
+        node.callee.type === 'Identifier' &&
+        node.callee.name === 'Date';
+      const isIntl = (callee, name) =>
+        callee.type === 'MemberExpression' &&
+        callee.object.type === 'Identifier' &&
+        callee.object.name === 'Intl' &&
+        callee.property.name === name;
+      const hasDateOption = (arg) =>
+        arg?.type === 'ObjectExpression' &&
+        arg.properties.some(
+          (property) =>
+            property.type === 'Property' &&
+            (property.key.name ?? property.key.value) !== undefined &&
+            DATE_OPTIONS.has(property.key.name ?? property.key.value),
+        );
+      const isMonthPlusOne = (node) =>
+        node.operator === '+' &&
+        node.right.type === 'Literal' &&
+        node.right.value === 1 &&
+        node.left.type === 'CallExpression' &&
+        (methodOf(node.left) === 'getMonth' || methodOf(node.left) === 'getUTCMonth');
+      const takesMonthNumber = (parent) =>
+        parent?.type === 'NewExpression'
+          ? isNewDate(parent)
+          : parent?.type === 'CallExpression' &&
+            (['setMonth', 'setUTCMonth'].includes(methodOf(parent)) ||
+              (parent.callee.type === 'MemberExpression' &&
+                parent.callee.object.name === 'Date' &&
+                methodOf(parent) === 'UTC'));
+      const report = (node) => context.report({ node, message });
+      const reportIntl = (node) => {
+        if (isIntl(node.callee, 'DateTimeFormat') || isIntl(node.callee, 'RelativeTimeFormat')) {
+          report(node);
+        }
+      };
+      return {
+        CallExpression(node) {
+          // Both `Intl` formatters also work when called without `new`.
+          reportIntl(node);
+          const method = methodOf(node);
+          if (ALWAYS_DATE.has(method)) return report(node);
+          if (method === 'toLocaleString') {
+            if (isNewDate(node.callee.object) || node.arguments.some(hasDateOption)) {
+              report(node);
+            }
+            return;
+          }
+          if (['slice', 'substring', 'split'].includes(method)) {
+            const inner = node.callee.object;
+            if (inner.type === 'CallExpression' && methodOf(inner) === 'toISOString') report(node);
+          }
+        },
+        NewExpression: reportIntl,
+        BinaryExpression(node) {
+          if (isMonthPlusOne(node) && !takesMonthNumber(node.parent)) report(node);
+        },
+      };
+    },
+  },
+
   // A spell's shown name is `spellNameOf(title)`, so its trimming and its untitled fallback are one edit.
   'spell-name-through-spell-name-of': {
     create: (context) => {

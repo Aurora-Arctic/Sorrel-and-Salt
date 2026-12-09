@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react';
-import { isoDayInUtc } from '../../lib/utc';
+import { dayInUtc, shortDayInZone } from '../../lib/utc';
 
-/** A moment shown as its UTC day, `YYYY-MM-DD`, in a `<time>` that carries the full instant. */
-const Day = ({ at }: { at: Date }): ReactElement => (
+/** A moment shown as its UTC day, `17 Nov 2026` (the month in full with `long`), in a `<time>` that carries the full instant. */
+const Day = ({ at, long = false }: { at: Date; long?: boolean }): ReactElement => (
   <time className="day" dateTime={at.toISOString()}>
-    {isoDayInUtc(at)}
+    {long ? dayInUtc(at) : shortDayInZone(at, 'UTC')}
   </time>
 );
 

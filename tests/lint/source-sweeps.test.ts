@@ -718,3 +718,119 @@ tester.run('spell-name-through-spell-name-of', rules['spell-name-through-spell-n
     },
   ],
 });
+
+// A date or time is printed through a formatter in `src/lib/utc.ts`. Each invalid case is its own spelling of a hand-written format;
+// a number's toLocaleString, a whole ISO string and date arithmetic print no date, and pass.
+const COMPONENT = at('src/components/Passkeys/label.ts');
+const formatsByHand = (code: string, filename = COMPONENT) => ({
+  filename,
+  cwd: REPO_ROOT,
+  code,
+  errors: 1,
+});
+tester.run('dates-format-through-utc', rules['dates-format-through-utc'], {
+  valid: [
+    {
+      // The formatters themselves.
+      filename: at('src/lib/utc.ts'),
+      cwd: REPO_ROOT,
+      code: `export const day = (at) => at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+export const time = (at) => at.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+export const long = (at) => at.toLocaleString('en-GB', { dateStyle: 'long' });
+export const now = () => new Date().toLocaleString();
+export const month = new Intl.DateTimeFormat('en-GB', { month: 'short' });
+export const ago = new Intl.RelativeTimeFormat('en-GB', { numeric: 'always' });
+export const isoDay = (at) => at.toISOString().slice(0, 10);
+export const header = (at) => at.toUTCString();
+export const monthNumber = (date) => date.getUTCMonth() + 1;`,
+    },
+    {
+      filename: at('src/lib/formats.ts'),
+      cwd: REPO_ROOT,
+      code: "export const limitText = (limit) => limit.toLocaleString('en-US');",
+    },
+    {
+      filename: at('src/lib/formats.ts'),
+      cwd: REPO_ROOT,
+      code: "export const amountText = (amount) => amount.toLocaleString('en-GB', { maximumFractionDigits: 3 });",
+    },
+    {
+      filename: COMPONENT,
+      cwd: REPO_ROOT,
+      code: 'const sent = at.toISOString();',
+    },
+    {
+      filename: at('src/components/AdminCards/filter.tsx'),
+      cwd: REPO_ROOT,
+      code: 'at.setDate(at.getDate() + shift);',
+    },
+    {
+      filename: at('src/components/DateField/calendar.tsx'),
+      cwd: REPO_ROOT,
+      code: 'const first = new Date(at.getFullYear(), at.getMonth() + shift, 1);',
+    },
+    {
+      filename: at('src/components/DateField/calendar.tsx'),
+      cwd: REPO_ROOT,
+      code: 'const sameMonth = date.getMonth() === Number(match[2]) - 1;',
+    },
+    {
+      filename: at('src/modules/support/services/retention.ts'),
+      cwd: REPO_ROOT,
+      code: 'shifted.setUTCMonth(shifted.getUTCMonth() - months);',
+    },
+    {
+      // The next month handed back to a date is arithmetic, not a month number in a text.
+      filename: at('src/components/UserDetail/access-pause-parts.tsx'),
+      cwd: REPO_ROOT,
+      code: 'end.setMonth(end.getMonth() + 1);',
+    },
+    {
+      filename: at('src/components/DateField/calendar.tsx'),
+      cwd: REPO_ROOT,
+      code: 'const last = new Date(at.getFullYear(), at.getMonth() + 1, 0);',
+    },
+    {
+      filename: COMPONENT,
+      cwd: REPO_ROOT,
+      code: `import { shortDayInZone } from '@/lib/utc';
+export const added = (at) => shortDayInZone(at, 'UTC');`,
+    },
+  ],
+  invalid: [
+    formatsByHand(
+      "const day = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });",
+    ),
+    formatsByHand(
+      "const time = at.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });",
+    ),
+    formatsByHand("const long = at.toLocaleString('en-GB', { dateStyle: 'long' });"),
+    formatsByHand("const month = at.toLocaleString('en-GB', { month: 'long' });"),
+    formatsByHand("const zoned = at.toLocaleString('en-GB', { timeZone: 'UTC' });"),
+    formatsByHand('const now = new Date().toLocaleString();'),
+    formatsByHand("const month = new Intl.DateTimeFormat('en-GB', { month: 'short' });"),
+    formatsByHand("const ago = new Intl.RelativeTimeFormat('en-GB', { numeric: 'always' });"),
+    formatsByHand("const month = Intl.DateTimeFormat('en-GB', { month: 'short' }).format(at);"),
+    formatsByHand('const day = at.toISOString().slice(0, 10);'),
+    formatsByHand('const day = at.toISOString().substring(0, 10);'),
+    formatsByHand("const [day] = at.toISOString().split('T');"),
+    formatsByHand('const header = at.toUTCString();'),
+    formatsByHand('const day = at.toDateString();'),
+    formatsByHand('const time = at.toTimeString();'),
+    formatsByHand('const month = date.getMonth() + 1;'),
+    formatsByHand('const month = date.getUTCMonth() + 1;'),
+    formatsByHand(
+      "const expires = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });",
+      at('src/modules/coven/services/invitations.ts'),
+    ),
+    formatsByHand(
+      'const ends = at.toISOString().slice(0, 10);',
+      at('src/emails/parts/pause-end.ts'),
+    ),
+    // A story is shown to a person too, so it is not left out.
+    formatsByHand(
+      "const day = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });",
+      at('src/components/RecordWorking/index.stories.tsx'),
+    ),
+  ],
+});

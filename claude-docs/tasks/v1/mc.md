@@ -301,9 +301,11 @@ Minted from the design and UX audit (M17.7). Findings: F-1, R-3; each is in `cla
 
 _Acceptance criteria:_
 
-- Every date and time shown on a screen or in a mail comes from a formatter in `src/lib/utc.ts`: the long form in detail views and the short form in tables.
-- The hand-written date formats in components and in the one mail that formats its own are gone.
-- A guard fails the build on a hand-written date format outside `src/lib/utc.ts`, and `.claude/rules/components.md` gains the sentence "Dates and times format only through `src/lib/utc.ts`."
+- Every date and time shown on a screen, in a mail, or in a message comes from a formatter in `src/lib/utc.ts`. A table or list row prints the short form, `17 Nov 2026`, or `17 Nov 2026, 9:07 pm` with a time. A detail view, a sentence, a mail, or a message prints the long form, `17 November 2026`, or `17 November 2026, 9:07 pm` with a time. The PR body lists each place with its formatter.
+- A time that names UTC uses the 12-hour clock everywhere: `30 October 2026, 2:05 pm UTC`.
+- The hand-written date formats in components and services are gone, and so is the "UTC" the pause mails add by hand: each calls a formatter in `src/lib/utc.ts`, and `tests/lib/utc.test.ts` asserts the text of every form it exports.
+- `npm run lint` fails on a hand-written date or time format in any file under `src/` other than `src/lib/utc.ts`, through the lint rule `sorrel/dates-format-through-utc`, which has no exemption list. `tests/guards/iso-day.test.ts` is gone, because the lint rule covers what it checked.
+- `.claude/rules/components.md` gains the sentence "Dates and times format only through `src/lib/utc.ts`."
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.17 — Give Error, Gate And Blocked Pages One Layout** · 5h

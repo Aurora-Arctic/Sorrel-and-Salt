@@ -224,7 +224,7 @@ describe('AdminCards', () => {
     expect(within(row).getByText('Revoked')).toBeInTheDocument();
     expect(within(row).getByText(/^2 times,/)).toBeInTheDocument();
     const times = row.querySelectorAll('time');
-    expect(times[0]).toHaveTextContent(/^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)$/);
+    expect(times[0]).toHaveTextContent(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/);
     expect(times[0]).toHaveAttribute('datetime', '2026-10-28T08:00:00.000Z');
     expect(times[1]).toHaveAttribute('datetime', '2026-10-29T09:30:00.000Z');
     const headings = within(list).getAllByRole('columnheader');
@@ -330,9 +330,9 @@ describe('AdminCards', () => {
     expect(within(third).getByText('Revoked')).toBeInTheDocument();
     expect(within(fourth).getByText('Expired')).toBeInTheDocument();
     // Expires is a UTC day; Minted On keeps the time, in the viewer's zone.
-    expect(within(first).getByText('2026-12-01')).toBeInTheDocument();
+    expect(within(first).getByText('1 Dec 2026')).toBeInTheDocument();
     expect(first.querySelector('time[datetime="2026-10-01T00:00:00.000Z"]')).toHaveTextContent(
-      /^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)$/,
+      /^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/,
     );
     expect(screen.queryByRole('button', { name: /^Revoke card/i })).toBeNull();
   });

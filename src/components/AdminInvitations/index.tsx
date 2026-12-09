@@ -142,7 +142,7 @@ const AdminInvitations = ({
               },
               {
                 heading: 'Expires',
-                cell: (invitation) => <LocalTime at={invitation.expiresAt} long />,
+                cell: (invitation) => <LocalTime at={invitation.expiresAt} />,
               },
               // An action, so a card's foot with no label of its own.
               {

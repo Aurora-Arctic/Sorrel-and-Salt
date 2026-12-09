@@ -4,7 +4,8 @@ import type { ReactElement } from 'react';
 import { ModalButton } from '../Modal';
 import ConfirmedAction from '../ConfirmedAction';
 import { RenameFields } from './rename-fields';
-import { passkeyAdded, passkeyLabel } from './label';
+import { passkeyLabel } from './label';
+import { shortDayInZone } from '../../lib/utc';
 import { GENERIC_FAILURE } from '../../lib/graphql-failure';
 import type { PasskeyRowProps } from './types';
 
@@ -15,7 +16,9 @@ export function PasskeyRow({ passkey, onRename, onRemove }: PasskeyRowProps): Re
   return (
     <li className="passkeys__item">
       <span className="passkeys__label">{label}</span>
-      <span className="meta passkeys__added">Added {passkeyAdded(passkey.createdAt)}</span>
+      <span className="meta passkeys__added">
+        Added {shortDayInZone(new Date(passkey.createdAt), 'UTC')}
+      </span>
       <ModalButton
         label="Rename"
         className="btn btn--quiet btn--small"

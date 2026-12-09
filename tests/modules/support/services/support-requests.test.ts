@@ -4,6 +4,7 @@ import { Forbidden, NotFound, ValidationError } from '@/lib/errors';
 import { SIGNED_OUT_SENDER_ID } from '@/lib/support-sender';
 import { ERROR_DETAIL_MAX_LENGTH } from '@/modules/support/validation/limits';
 import { SYSTEM_ACTOR_ID } from '@/lib/system-actor';
+import { inUtc } from '@/lib/utc';
 import type { Cursor, PageEntry, PageRequest } from '@/lib/types';
 import {
   assignSupportRequest,
@@ -205,9 +206,7 @@ describe('sendSupportRequest', () => {
     );
     const refusal = await failureOf(send(C));
     expect(refusal).toBeInstanceOf(Forbidden);
-    expect((refusal as Forbidden).message).toContain(
-      until.toISOString().slice(0, 16).replace('T', ' '),
-    );
+    expect((refusal as Forbidden).message).toContain(inUtc(until));
 
     await liftSupportTimeout(asUser(E), timeout.id);
     expect(await send(C)).toBeDefined();

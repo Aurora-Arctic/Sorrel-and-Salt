@@ -30,7 +30,7 @@ import {
 } from '../../../lib/invitation-cards/limits';
 import { newCardToken } from '../../../lib/invitation-token';
 import { isNotFuture } from '../../../lib/pause-message';
-import { isCalendarDay } from '../../../lib/utc';
+import { isoDayInUtc, isRealCalendarDay } from '../../../lib/utc';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
 import { RowId, parseInput } from '../../../lib/validation';
@@ -46,12 +46,7 @@ import type { OwnedCovenLookup } from '../types';
 function parsedBatchFilter(filter: CardBatchFilter): CardBatchFilter {
   const day = (value: string | undefined) => {
     if (!value) return undefined;
-    if (
-      !isCalendarDay(value) ||
-      Number.isNaN(Date.parse(value)) ||
-      new Date(value).toISOString().slice(0, 10) !== value
-    )
-      throw fieldRefusal('day', 'A day is written YYYY-MM-DD');
+    if (!isRealCalendarDay(value)) throw fieldRefusal('day', 'A day is written YYYY-MM-DD');
     return value;
   };
   return {
@@ -255,7 +250,7 @@ export async function cardArrivalsCsv(
       [
         account?.name ?? '',
         account?.email ?? '',
-        node.acceptedAt.toISOString().slice(0, 10),
+        isoDayInUtc(node.acceptedAt),
         batchName(node.batchId),
         node.beta ? 'Yes' : 'No',
         (owned.get(node.acceptedBy) ?? []).join('; '),

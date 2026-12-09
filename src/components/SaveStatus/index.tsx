@@ -2,7 +2,7 @@
 
 import { useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
-import { clockTime } from '../LastEdit/relative';
+import { clockTime } from '../../lib/utc';
 import Notice from '../Notice';
 import Spinner from '../Spinner';
 import type { SaveStatusProps } from './types';

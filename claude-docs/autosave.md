@@ -85,7 +85,7 @@ A form with its own Save button must hold the blur flush while Save is submittin
 | `failed`   | A `warn` `Notice` (`role="alert"`) with "Could not save." and a Retry button, until a save succeeds |
 | `conflict` | A `warn` `Notice` with the message, Reload Latest (small outline) and Keep My Version (small quiet) |
 
-The time is `clockTime` from `src/components/LastEdit/relative.ts`: hours and minutes on a 12-hour clock with am or pm ("2:02 pm"), in the viewer's time zone, the two joined by a no-break space (`TIME_PERIOD_SPACE`, from `src/lib/utc.ts`) so the am or pm never wraps alone.
+The time is `clockTime` from `src/lib/utc.ts`: hours and minutes on a 12-hour clock with am or pm ("2:02 pm"), in the viewer's time zone, the two joined by a no-break space (`TIME_PERIOD_SPACE`, from `src/lib/utc.ts`) so the am or pm never wraps alone.
 
 **`RecoveryNotice`** (`recovery-notice.tsx`) is the banner a form opens with when this browser kept typing that never reached the server: "Restored unsaved changes from 2:02 pm." with Keep (load the kept typing into the form) and Discard (drop it). Props: `at`, `onKeep`, `onDiscard`. Keep is a small outline button, ahead of a quiet Discard. The form decides whether to draw it and where: the spell builder and `IngredientForm` put it in the modal's header note, as they do the conflict notice. The spell builder and `IngredientForm` use both components ([`spell-builder.md`](components/spell-builder.md), "Saving"); `CupboardEntryForm` uses `SaveStatus` alone.
 

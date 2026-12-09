@@ -132,7 +132,7 @@ const UserDetail = ({
         <div>
           <dt>Signed Up</dt>
           <dd>
-            <Day at={user.createdAt} />
+            <Day at={user.createdAt} long />
           </dd>
         </div>
       </dl>
@@ -154,7 +154,7 @@ const UserDetail = ({
                 <span>{workspaceRoleLabel(coven.role)}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Joined <Day at={coven.joinedAt} />
+                  Joined <Day at={coven.joinedAt} long />
                 </span>
               </span>
             </li>

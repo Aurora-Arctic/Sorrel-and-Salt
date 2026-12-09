@@ -64,7 +64,7 @@ describe('AdminInvitations', () => {
     expect(within(third).getByText('Coven Creator')).toBeInTheDocument();
     expect(within(first).getByText('Curates the resins')).toBeInTheDocument();
     expect(
-      within(first).getByText(/^\d{1,2} October \d{4}, \d{1,2}:\d{2} (am|pm)$/),
+      within(first).getByText(/^\d{1,2} Oct \d{4}, \d{1,2}:\d{2} (am|pm)$/),
     ).toBeInTheDocument();
     expect(within(second).getByText('brook@example.test')).toBeInTheDocument();
   });

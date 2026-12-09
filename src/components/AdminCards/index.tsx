@@ -4,7 +4,7 @@ import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { noMatchText } from '../../lib/text';
-import { dayInUtc, printedDayOf } from '../../lib/utc';
+import { dayInUtc, printedDateOf, shortDayInZone } from '../../lib/utc';
 import StackTable from '../DataTable';
 import LocalTime from '../LocalTime';
 import ListFrame, { ListBody } from '../ListFrame';
@@ -112,7 +112,7 @@ const AdminCards = ({
               className: 'admin-cards__fact',
               cell: (batch) => (
                 <time dateTime={batch.expiresAt.toISOString()}>
-                  {printedDayOf(batch.expiresAt)}
+                  {shortDayInZone(printedDateOf(batch.expiresAt), 'UTC')}
                 </time>
               ),
             },

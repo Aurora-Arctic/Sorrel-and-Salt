@@ -46,6 +46,7 @@ Each job below has one shared piece, and a component or page uses it, never a co
 - **Reduced motion and the 400 ms fade limit**: `prefersReducedMotion` and `FADE_LIMIT_MS` (`src/lib/motion.ts`). Guard: `reduced-motion`.
 - **Matching typed text**: `fold` (`src/lib/text.ts`). Guard: `text-folding`.
 - **Showing a quantity**: `formatQuantity` (`src/lib/quantity.ts`).
+- **Showing a date or time**: `src/lib/utc.ts`. Dates and times format only through `src/lib/utc.ts`. A table or list row prints the short form (`17 Nov 2026`, or `17 Nov 2026, 9:07 pm` with a time); a detail view, a sentence, a mail, or a message prints the long form (`17 November 2026`, or `17 November 2026, 9:07 pm`); a time that names UTC is 12-hour (`30 October 2026, 2:05 pm UTC`). Lint rule: `sorrel/dates-format-through-utc`.
 - **Joining class names**: `cx` (`src/lib/class-names.ts`). Lint rule: `sorrel/class-names-joined-through-cx`.
 - **Plural words, "has text", and option labels**: `plural` and `hasText` (`src/lib/text.ts`), `labelOf` (`src/lib/options.ts`).
 - **An untitled spell's name**: `spellNameOf` (`src/components/SpellCard/untitled.ts`). Lint rule: `sorrel/spell-name-through-spell-name-of`.

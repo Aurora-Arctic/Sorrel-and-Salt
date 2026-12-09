@@ -1,6 +1,7 @@
 import { ISO_DAY, QUOTE_PAIRS } from '../../../lib/citation';
 import { tidy, trimEnds, withScheme } from '../../../lib/formats';
 import type { FieldFormat } from '../../../lib/types';
+import { isoDayInUtc } from '../../../lib/utc';
 import type { ReferenceTextField } from './types';
 
 // How a reference's fields are tidied, and the shapes the schema's extra checks accept. Pure and client-safe, so the server stores
@@ -114,5 +115,5 @@ export const isNumberList = (text: string): boolean => NUMBER_LIST.test(text);
 export function latestDay(now: Date = new Date()): string {
   const tomorrow = new Date(now);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-  return tomorrow.toISOString().slice(0, 10);
+  return isoDayInUtc(tomorrow);
 }

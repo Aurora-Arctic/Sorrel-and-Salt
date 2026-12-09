@@ -1424,8 +1424,8 @@ describe('the date columns', () => {
     expect(columns).toContain('Created');
     expect(columns).toContain('Last From Sender');
     const cells = rowCells(screen.getByRole('row', { name: /The moon icon/ }));
-    expect(cells[columns.indexOf('Created')]).toHaveTextContent('2026-10-29 9:00 am');
-    expect(cells[columns.indexOf('Last From Sender')]).toHaveTextContent('2026-10-30 2:05 pm');
+    expect(cells[columns.indexOf('Created')]).toHaveTextContent('29 Oct 2026, 9:00 am');
+    expect(cells[columns.indexOf('Last From Sender')]).toHaveTextContent('30 Oct 2026, 2:05 pm');
   });
 });
 
