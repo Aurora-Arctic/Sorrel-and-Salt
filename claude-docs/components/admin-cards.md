@@ -6,8 +6,8 @@
 
 ### Dates
 
-- **Expires** is the day the card was chosen to last through (`2026-10-30`), read back from the stored instant by `printedDayOf`, never a time.
-- **Minted On, the Refused Opens dates and Card Sign-Ups Accepted On** are `2026-10-30 2:05 pm` in the viewer's own zone, through [`LocalTime`](local-time.md). Above the stacking width each is muted at caption size (`admin-cards__fact`), as the user list's Signed Up is.
+- **Expires** is the day the card was chosen to last through (`30 Oct 2026`), read back from the stored instant by `printedDateOf` and printed with `shortDayInZone` in UTC, never a time.
+- **Minted On, the Refused Opens dates, and Card Sign-Ups Accepted On** are `30 Oct 2026, 2:05 pm` in the viewer's own zone, through [`LocalTime`](local-time.md). Above the stacking width each is muted at caption size (`admin-cards__fact`), as the user list's Signed Up is.
 - **The Card Sign-Ups CSV keeps its own date format** and has the table's headings (Account, Email, Accepted On, Batch, Beta, Covens Owned) with the same short batch name; Beta is Yes or No, as a CSV cell cannot draw a mark. Covens Owned joins the covens the account owns with "; ". The coven module's resolver supplies them from one batched memberships read for every account on the list, because `identity` may import no module.
 
 ### Invitation Cards (`index.tsx`)

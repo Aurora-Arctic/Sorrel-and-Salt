@@ -780,6 +780,17 @@ export const monthNumber = (date) => date.getUTCMonth() + 1;`,
       code: 'shifted.setUTCMonth(shifted.getUTCMonth() - months);',
     },
     {
+      // The next month handed back to a date is arithmetic, not a month number in a text.
+      filename: at('src/components/UserDetail/access-pause-parts.tsx'),
+      cwd: REPO_ROOT,
+      code: 'end.setMonth(end.getMonth() + 1);',
+    },
+    {
+      filename: at('src/components/DateField/calendar.tsx'),
+      cwd: REPO_ROOT,
+      code: 'const last = new Date(at.getFullYear(), at.getMonth() + 1, 0);',
+    },
+    {
       filename: COMPONENT,
       cwd: REPO_ROOT,
       code: `import { shortDayInZone } from '@/lib/utc';
@@ -799,6 +810,7 @@ export const added = (at) => shortDayInZone(at, 'UTC');`,
     formatsByHand('const now = new Date().toLocaleString();'),
     formatsByHand("const month = new Intl.DateTimeFormat('en-GB', { month: 'short' });"),
     formatsByHand("const ago = new Intl.RelativeTimeFormat('en-GB', { numeric: 'always' });"),
+    formatsByHand("const month = Intl.DateTimeFormat('en-GB', { month: 'short' }).format(at);"),
     formatsByHand('const day = at.toISOString().slice(0, 10);'),
     formatsByHand('const day = at.toISOString().substring(0, 10);'),
     formatsByHand("const [day] = at.toISOString().split('T');"),
