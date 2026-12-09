@@ -2,10 +2,10 @@ import type {
   KeeperNamedPerson,
   KeeperOpenedUser,
   KeeperSanctionEntry,
-  KeeperUserCoven,
   KeeperUserRow,
   SanctionRow,
 } from '@/modules/identity';
+import type { OpenedUserParts } from './keeper-opened-user-types';
 
 // The one place the opened-user modal's data is put together, shared by the identity service and the pages that read the
 // same pieces through other services: they differ in how they read, never in what they build.
@@ -31,15 +31,6 @@ export function sanctionEntriesOf(
     setBy: person(row.createdBy),
     liftedBy: person(row.liftedBy),
   }));
-}
-
-export interface OpenedUserParts {
-  user: Omit<KeeperUserRow, 'supportTimeout' | 'accessPause'>;
-  memberships: readonly KeeperUserCoven[];
-  timeouts: readonly (SanctionRow & { note: string })[];
-  /** Undefined where no one pauses the account: the primary keeper's and the asking keeper's own. */
-  pauses: readonly SanctionRow[] | undefined;
-  named: ReadonlyMap<string, KeeperNamedPerson>;
 }
 
 export function keeperOpenedUserOf(parts: OpenedUserParts): KeeperOpenedUser {
