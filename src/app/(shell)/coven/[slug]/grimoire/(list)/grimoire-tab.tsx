@@ -37,23 +37,30 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
 /**
- * The five facets' choices from their counts. A picked moon phase or day no spell holds is still
- * offered at 0 and keeps its chip; Visibility is the fixed pair, always shown.
+ * Each correspondence by its row ("Element: Fire"; a linked deity's row carries its own "Deity: Hecate (Greek)").
+ * A pick the counts lack is offered at 0, compared trimmed and ignoring capitals, labelled from the pick alone.
  */
-/** Each correspondence by its row ("Element: Fire"); a pick the counts lack is offered at 0, compared trimmed and ignoring capitals. */
 function correspondenceChoices(
   picked: readonly string[],
-  found: readonly { value: string; count: number }[],
+  found: readonly { value: string; count: number; label?: string }[],
 ) {
   const held = new Set(found.map(({ value }) => correspondencePickKey(value)));
   return [
-    ...found.map(({ value, count }) => ({ value, label: correspondencePickLabel(value), count })),
+    ...found.map(({ value, count, label }) => ({
+      value,
+      label: label ? `Deity: ${label}` : correspondencePickLabel(value),
+      count,
+    })),
     ...picked
       .filter((value) => !held.has(correspondencePickKey(value)))
       .map((value) => ({ value, label: correspondencePickLabel(value), count: 0 })),
   ];
 }
 
+/**
+ * The five facets' choices from their counts. A picked moon phase or day no spell holds is still
+ * offered at 0 and keeps its chip; Visibility is the fixed pair, always shown.
+ */
 function facetsOf(
   filter: GrimoireListFilter,
   counts: Awaited<ReturnType<typeof readGrimoireFacetCounts>>,

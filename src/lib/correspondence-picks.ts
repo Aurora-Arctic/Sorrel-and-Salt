@@ -1,16 +1,15 @@
 import { capitalise, fold } from './text';
-import type { CorrespondencePick } from './types';
+import type { CorrespondenceKind, CorrespondencePick } from './types';
 
-/** The five kinds of correspondence a spell can be found by, each the word before the colon of a pick. */
+/** The kinds of correspondence a spell can be found by, each the word before the colon of a pick. */
 export const CORRESPONDENCE_KINDS = [
   'element',
   'celestialBody',
   'zodiacSign',
   'color',
   'deity',
-] as const;
-
-export type CorrespondenceKind = (typeof CORRESPONDENCE_KINDS)[number];
+  'deityLink',
+] as const satisfies readonly CorrespondenceKind[];
 
 /** The kind as the Correspondences picker words it, ahead of the value: "Element: Fire". */
 const KIND_LABELS: Record<CorrespondenceKind, string> = {
@@ -19,6 +18,7 @@ const KIND_LABELS: Record<CorrespondenceKind, string> = {
   zodiacSign: 'Zodiac Sign',
   color: 'Colour',
   deity: 'Deity',
+  deityLink: 'Deity',
 };
 
 /** A pick is `<kind>:<value>`; one of an unknown kind, or with a blank value, is no pick. */
@@ -46,10 +46,18 @@ export function readCorrespondencePicks(picks: readonly string[]): string[] {
   return kept;
 }
 
-/** How a pick reads in the picker: "Element: Fire". */
+/**
+ * How a pick reads in the picker: "Element: Fire". A linked deity's value is its slug, so a pick no spell holds
+ * reads as the slug's words ("Deity: Hecate Greek"); the counts carry "Hecate (Greek)" for the ones that exist.
+ */
 export function correspondencePickLabel(pick: string): string {
   const parsed = parseCorrespondencePick(pick);
-  return parsed ? `${KIND_LABELS[parsed.kind]}: ${capitalise(parsed.value)}` : pick;
+  if (!parsed) return pick;
+  const value =
+    parsed.kind === 'deityLink'
+      ? parsed.value.split('-').map(capitalise).join(' ')
+      : capitalise(parsed.value);
+  return `${KIND_LABELS[parsed.kind]}: ${value}`;
 }
 
 /** What two picks of one value share, however each is spaced or capitalised. */

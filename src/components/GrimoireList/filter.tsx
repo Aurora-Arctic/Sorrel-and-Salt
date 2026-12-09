@@ -284,9 +284,10 @@ const GrimoireFilter = ({
             facets.visibilities.map(({ value, label }) => [value, label]),
           ),
           makers: Object.fromEntries(facets.makers.map(({ value, label }) => [value, label])),
-          correspondences: Object.fromEntries(
-            searched.correspondences.map((pick) => [pick, correspondencePickLabel(pick)]),
-          ),
+          correspondences: Object.fromEntries([
+            ...searched.correspondences.map((pick) => [pick, correspondencePickLabel(pick)]),
+            ...facets.correspondences.map(({ value, label }) => [value, label]),
+          ]),
         },
         total,
         noun: nounOf(status),

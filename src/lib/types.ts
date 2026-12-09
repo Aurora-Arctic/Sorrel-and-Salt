@@ -460,8 +460,12 @@ export interface EscapeEvent {
   preventDefault: () => void;
 }
 
+/** The kinds of correspondence a spell is found by; `deityLink` is a deity linked to the compendium, valued by its slug, and `deity` a typed one. */
+export type CorrespondenceKind =
+  'element' | 'celestialBody' | 'zodiacSign' | 'color' | 'deity' | 'deityLink';
+
 /** One pick of the grimoire's Correspondences picker, read from `<kind>:<value>` (`lib/correspondence-picks.ts`). */
 export interface CorrespondencePick {
-  kind: (typeof import('./correspondence-picks').CORRESPONDENCE_KINDS)[number];
+  kind: CorrespondenceKind;
   value: string;
 }

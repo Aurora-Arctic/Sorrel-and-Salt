@@ -18,6 +18,7 @@ import { selectFrom } from './select';
 import { readableSpells, visibilityIn, visibilityText } from './spells';
 import type {
   AggregateJoin,
+  CorrespondenceCount,
   FacetCount,
   GrimoireFacetCounts,
   GrimoireQuery,
@@ -214,15 +215,20 @@ export async function findGrimoireFacetCounts(
     groupBy: SQL,
     present?: SQL,
     joins?: AggregateJoin[],
-  ): Promise<FacetCount[]> => {
+    caption?: SQL<string | null>,
+  ): Promise<CorrespondenceCount[]> => {
     const rest: GrimoireQuery = { ...query, [drop]: undefined };
     const match = searchMatch(membership, rest.query);
     return selectFrom(spells, and(readableSpells(membership), whereOf(membership, rest), present), {
-      aggregate: { value, count: sql<number>`count(distinct ${spells.id})::int` },
+      aggregate: {
+        value,
+        count: sql<number>`count(distinct ${spells.id})::int`,
+        label: caption ?? sql<string | null>`null`,
+      },
       over: { join: match?.join, wordMatch: match !== undefined },
       joins,
       groupBy: [groupBy],
-    });
+    }).then((rows) => rows.map(({ label, ...row }) => (label === null ? row : { ...row, label })));
   };
   const text = (column: TextColumn) =>
     [
@@ -247,6 +253,7 @@ export async function findGrimoireFacetCounts(
           on: sql`corr.spell_id = ${spells.id}`,
         },
       ],
+      sql<string | null>`max(corr.caption)`,
     ),
   ]);
   return {
