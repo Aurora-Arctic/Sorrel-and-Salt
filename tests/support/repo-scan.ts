@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, inject } from 'vitest';
 import { fromRoot } from './paths';
@@ -10,6 +11,7 @@ import { fromRoot } from './paths';
  * - `expectNamedOnlyIn(files, regex, allowed, { definition })`: the files naming `regex` are exactly `allowed`.
  * - `exemptFilesFor(files, importRegex)`: files with an `oxlint-disable no-restricted-imports` directive on the line above a matching import.
  * - `diagnosticsAt(probe, rule?)`, `expectProbeFlagged(probe, rule?)`: the lint diagnostics a probe module draws.
+ * - `envFileEntries(file)`: an env file's `NAME=value` lines as a map; `isGitIgnored(file)`: whether the ignore rules match it.
  * - `timedSleepsIn(text)`, `blankStrings(text, keep?)`, `lineAt(text, index)`: the sleep scan the two waits guards share.
  *
  * Usage: `expectNamedOnlyIn(sourceFiles(), /\bfoo\b/, ALLOWED, { definition: DEFINITION })`.
@@ -31,6 +33,21 @@ export function sourceFiles(options: { under?: string; extension?: RegExp } = {}
 }
 
 export const readSource = (file: string): string => readFileSync(fromRoot(file), 'utf8');
+
+export function envFileEntries(file: string): Map<string, string> {
+  const entries = new Map<string, string>();
+  for (const line of readSource(file).split('\n')) {
+    const match = /^([A-Z_][A-Z0-9_]*)=(.*)$/.exec(line);
+    if (match) entries.set(match[1], match[2]);
+  }
+  return entries;
+}
+
+// `--no-index` asks the ignore rules alone, so a file already tracked still answers.
+export const isGitIgnored = (file: string): boolean =>
+  spawnSync('git', ['-c', 'safe.directory=*', 'check-ignore', '-q', '--no-index', file], {
+    cwd: fromRoot(),
+  }).status === 0;
 
 export const filesMatching = (files: string[], regex: RegExp): string[] =>
   files.filter((file) => regex.test(readSource(file)));

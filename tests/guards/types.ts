@@ -119,3 +119,13 @@ export type RuleIndexMismatch =
   | { kind: 'unknown'; rule: string }
   | { kind: 'globs'; rule: string; expected: string[]; indexed: string[] }
   | { kind: 'no-instruction' };
+
+/** The keys of a compose service the dev container guards read. */
+export interface ComposeService {
+  command?: unknown;
+  environment?: Record<string, string>;
+  volumes?: unknown[];
+  cap_add?: unknown;
+  devices?: unknown;
+  privileged?: unknown;
+}
