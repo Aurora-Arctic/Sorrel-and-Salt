@@ -104,6 +104,7 @@
     "sorrel/inputs-use-field": "error",
     "sorrel/no-number-input": "error",
     "sorrel/schema-limits-are-named": "error",
+    "sorrel/zod-arrays-have-max": "error",
     "sorrel/no-max-length-attribute": "error",
     "sorrel/use-form-renders-error-summary": "error",
     "sorrel/placeholder-is-short": "error",

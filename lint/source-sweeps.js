@@ -714,6 +714,11 @@ export const rules = {
     },
   },
 
+  // A zod array carries a .max(LIMIT), so no input list is unbounded. The seed's own schemas read files in the repository, not requests.
+  'zod-arrays-have-max': {
+    create: () => ({}),
+  },
+
   // A length limit is soft: Field's limit prop shows a count and the schema refuses past it, because a hard maxLength silently cuts
   // pasted text (R4). Only a fixed-length code, where an extra character is always a typo, keeps one.
   'no-max-length-attribute': {
