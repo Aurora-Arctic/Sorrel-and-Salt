@@ -245,3 +245,14 @@ export interface KeeperUsersPage {
   /** Undefined when no `?user=` was asked, or it names no listed live user. */
   opened: KeeperOpenedUser | undefined;
 }
+
+/** A time-out or pause as stored: who set it and who lifted it, by id. */
+export interface SanctionRow {
+  id: string;
+  until: Date | null;
+  note: string | null;
+  createdAt: Date;
+  liftedAt: Date | null;
+  createdBy: string | null;
+  liftedBy: string | null;
+}

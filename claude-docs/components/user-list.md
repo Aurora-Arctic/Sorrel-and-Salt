@@ -1,6 +1,6 @@
 # UserList
 
-`src/components/UserList/` draws the filter, table and pager of `/keepers/users`. It is render-only and a server component: the page reads one page of users through the identity service and hands it over with the filter as asked and the hrefs of the pages either side ([`auth/admin-users.md`](../auth/admin-users.md)). The page reads each row's `primaryAdmin` from `isPrimaryAdmin`, the linked providers (`providersOf`) and whether each user holds a passkey (`holdsPasskey`), both identity, and the standing time-outs (`standingTimeoutsOf`, support) and access pauses (`standingAccessPausesOf`, identity) of the whole page in one query each, both under `assertSiteAdmin`.
+`src/components/UserList/` draws the filter, table and pager of `/keepers/users`. It is render-only and a server component: the page asks one identity service, `getKeeperUsersPage`, for everything it draws and hands it over with the filter as asked and the hrefs of the pages either side ([`auth/admin-users.md`](../auth/admin-users.md)). The service reads each row's `primaryAdmin` from `isPrimaryAdmin`, the linked providers (`providersOf`) and whether each user holds a passkey (`holdsPasskey`), both identity, and the standing time-outs (`findStandingSupportTimeoutsFor`, a repository finder) and access pauses (`standingAccessPausesOf`, identity) of the whole page in one query each, both under `assertSiteAdmin`.
 
 ## Contracts
 
