@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assertLocalDropTarget, DropRefused } from '@/db/seed/reset';
 import { fromRoot } from '../support/paths';
+import type { DropRun } from './types';
 
 // `.invalid` (RFC 2606) never resolves, so a run that skipped the refusal fails at the lookup rather than reaching a server.
 const REMOTE =
@@ -36,9 +37,7 @@ describe('assertLocalDropTarget', () => {
   });
 });
 
-type Run = { code: number | null; output: string };
-
-function runDrop(env: Record<string, string>): Promise<Run> {
+function runDrop(env: Record<string, string>): Promise<DropRun> {
   return new Promise((resolve) => {
     execFile(
       fromRoot('node_modules/.bin/tsx'),
