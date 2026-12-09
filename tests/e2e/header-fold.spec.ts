@@ -4,6 +4,7 @@ import { assertNoAccessibilityViolations, assertNoSidewaysScroll } from './axe';
 import { seedWorld, signIn, visit } from './axe-sweep';
 import { BAND_WIDTHS, DESKTOP_WIDTH, PURPOSE_WIDTHS } from './breakpoints';
 import { recreateE2eDatabase } from './database';
+import { settled } from './waits';
 import { seedCoven } from './stories/coven-ingredients';
 
 // The header stays one line at every width and text size: what does not fit is folded, Add Ingredient first to a
@@ -474,18 +475,6 @@ const barShows = (page: Page, signedIn: boolean): Promise<Record<string, boolean
   ]).then(([links, add, named]) => ({ links, add, named }));
 };
 
-/** What the bar shows once the fold stops changing it: it refits after the root font changes, a frame or more later. */
-const settledBar = async (page: Page, signedIn: boolean) => {
-  let last = await barShows(page, signedIn);
-  for (let steady = 0; steady < 5;) {
-    await page.waitForTimeout(100);
-    const now = await barShows(page, signedIn);
-    steady = JSON.stringify(now) === JSON.stringify(last) ? steady + 1 : 0;
-    last = now;
-  }
-  return last;
-};
-
 test.describe('a window resized after the page has loaded, at a 200% root font', () => {
   for (const [kind, open, signedIn] of [
     ['a signed-in coven page', signedInCovenPage, true],
@@ -502,7 +491,7 @@ test.describe('a window resized after the page has loaded, at a 200% root font',
         await page.setViewportSize({ width: to, height: 812 });
         await visit(page, path);
         await rootFont(page, '200%');
-        const loaded = await settledBar(page, signedIn);
+        const loaded = await settled(() => barShows(page, signedIn));
 
         await page.setViewportSize({ width: from, height: 812 });
         await page.reload();
