@@ -10,7 +10,7 @@ and is the container the stacked layout measures against.
 
 - **The frame is a named region with a Tab stop** (`role="region"`, `aria-label`, `tabIndex={0}`). A scrolling
   box a keyboard cannot reach cannot be scrolled by one, and a focusable box with no role or name fails the
-  accessibility scan. The component sets all three, so a caller cannot leave one out.
+  accessibility scan. The component sets all three, so a caller cannot leave one out. A frame holding a placeholder (`pending`) is none of the three: the placeholder sits in an `aria-hidden` list, and axe refuses a Tab stop there.
 - **Every table frame is this component.** `StackTable`, the help outline's order table, the role permission
   table, the rich text editor's table, a document's tables (named from the heading above them, or "Table"; a second under one heading adds ", Table 2"; in an FAQ answer a table under no heading is "<question>, Table", then "<question>, Table 2") and
   the list story all use it. A hand-written `.data-table-frame` in `src/` fails `tests/guards/table-frame.test.ts`.

@@ -12,22 +12,13 @@ import MenuButton from '../MenuButton';
 import type { MenuButtonItem } from '../MenuButton/types';
 import ThemeToggle from '../ThemeToggle';
 import { SignInLink, SignInLinkWithQuery, useSignInReturn } from './sign-in-link';
-import type { PublicEndProps } from './types';
+import type { PublicEndNatural as Natural, PublicEndProps, SiteMenuProps } from './types';
 
-// The public bar's end block, measured so the bar stays one line at every width and text size, as the shell's is.
-// The site links move first into a menu beside Sign In, then Sign In joins them: beside the brand, the room left at
-// the narrowest window and largest text holds two squares, and Sign In's label alone is wider than one. The theme
-// disc never folds (claude-docs/components/public-frame.md, "The end block").
+// The public bar's end block, measured so it stays one line, as the shell's is: Sign In joins the menu because its
+// label alone is wider than one square (claude-docs/components/public-frame.md, "The end block").
 
 const MENU = 1;
 const SIGN_IN_IN_MENU = 2;
-
-type Natural = {
-  // The width each step needs: everything in the bar, the links in the menu, then Sign In in it too.
-  widths: number[];
-  // The disc's own width, kept to tell a change of text size from a change of the window.
-  disc: number;
-};
 
 const measureEnd = (end: HTMLElement): Natural | null => {
   const disc = end.querySelector<HTMLElement>(':scope > .app-shell__theme');
@@ -56,8 +47,6 @@ const textSizeChanged = ({ disc }: Natural, end: HTMLElement): boolean => {
   const now = end.querySelector<HTMLElement>(':scope > .app-shell__theme');
   return now !== null && now.offsetWidth !== disc;
 };
-
-type SiteMenuProps = Pick<PublicEndProps, 'links'> & { withSignIn: boolean };
 
 const linkItems = (links: PublicEndProps['links']): MenuButtonItem[] =>
   links.map(({ label, href }) => ({ key: href, label, href }));
