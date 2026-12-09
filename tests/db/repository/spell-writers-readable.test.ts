@@ -9,6 +9,7 @@ import { A, B, asUser } from '../../support/as-user';
 import { useTestDatabase } from '../../support/db/database';
 import { insertSpell } from '../../support/db/insert-spell';
 import { makeSpell } from '../../support/fixtures';
+import type { SpellWrite, User } from './types';
 
 // The three by-id spell writers answer to the reader rule themselves, not only to the service's earlier read
 // (claude-docs/db/spell-visibility.md). Each call goes straight to the writer, so no service read stands in front of it.
@@ -23,8 +24,6 @@ useTestDatabase((client) => {
 beforeEach(async () => {
   await sql`truncate spells cascade`;
 });
-
-type User = typeof A;
 
 const proofFor = (user: User): Promise<Membership> =>
   assertMembership(asUser(user), WORKSPACE_W_ID, { spell: ['update', 'delete'] });
@@ -45,12 +44,9 @@ async function rowOf(id: string) {
   return row;
 }
 
-type Writer = Parameters<Parameters<typeof withAudit>[1]>[0];
-type Write = (write: Writer, membership: Membership, id: string) => Promise<unknown[]>;
-
 const retitled = async (id: string) => (await rowOf(id)).title === 'Testwort Tonic';
 
-const writers: [string, Write, (id: string) => Promise<boolean>][] = [
+const writers: [string, SpellWrite, (id: string) => Promise<boolean>][] = [
   [
     'updateByIdInWorkspace',
     (write, membership, id) =>
@@ -77,7 +73,7 @@ const writers: [string, Write, (id: string) => Promise<boolean>][] = [
 ];
 
 /** `user`'s write straight to the writer, with no service read in front of it. */
-async function writeAs(user: User, id: string, write: Write): Promise<unknown[]> {
+async function writeAs(user: User, id: string, write: SpellWrite): Promise<unknown[]> {
   const membership = await proofFor(user);
   return withAudit(asUser(user), (writer) => write(writer, membership, id));
 }
