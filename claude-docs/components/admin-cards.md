@@ -39,7 +39,7 @@ Each batch shows its count of refused opens across all its cards. Above zero, an
 - **The dialog is `size="listed"` (49rem)**, so the four columns show as a table above the stacking width and stack as cards below it. The Email cell has a `<wbr />` before the @ and each dot, so a long address breaks only between its parts.
 - **The batches table is `data-table--nowrap`**, and the `data-table-nowrap` mixin reaches only that table's own cells (`> thead > tr > th`, `> tbody > tr > td`), so this dialog's table, opened from one of its cells, wraps as normal.
 - **Loading.** The first page shows three placeholder rows of the table's own columns at once, announced once as "Loading". A later page keeps the rows and Show More is a `BusyButton` ([`loading.md`](../loading.md)).
-- **A paragraph under the head says** every card listed already admits nobody, because the list is a record and no card in it can be opened or revoked from here.
+- **A paragraph under the head says** each card here already admits nobody and that further tries are refused and counted below, because the list is a record and no card in it can be opened or revoked from here. Stacked, a refusal's card takes no side inset, so its labels stand under the paragraph's left edge.
 
 ### Mint Cards (`mint-form.tsx`)
 
@@ -65,6 +65,6 @@ A link to `?mint`, which opens a modal.
 ### Card Sign-Ups (`arrivals.tsx`)
 
 - **Every account that accepted a card**, as a **Name** and an **Email** column (empty for a removed account), **Accepted On**, the batch, **Beta** (the batch's flag, a check or a cross), and **Covens Owned** ("None yet" when none). An account that can no longer be read keeps its row as plain "Removed account" text.
-- **The name opens that account's user modal on this page** (`/keepers/card-sign-ups?user=<id>`, the page's own `UserDialog`, read by the shared `readOpenedUser`). Closing it returns to the list at the same cursor.
+- **The name opens that account's user modal on this page** (`/keepers/card-sign-ups?user=<id>`, the page's own `UserDialog`, read by the shared `readOpenedUser`, which builds the modal with the same `keeperOpenedUserOf` assembler (`src/lib/keeper-opened-user.ts`) as `getKeeperUsersPage`). Closing it returns to the list at the same cursor.
 - **Download CSV** reads `cardArrivalsCsv` through GraphQL and hands the string to the browser as `card-sign-ups.csv`. A failure shows as the button's click feedback. The service refuses anyone but a keeper.
 - **The filter** (`arrivals-filter.tsx`) is the shared `FilterForm` ("Filter Card Sign-Ups") with one search box, **Name, Email or Batch** (`query`, held in the URL, sent by the magnifier or Enter). It keeps a sign-up whose account name or email holds the text, or whose batch number starts with it, case-folded. An info tip beside the label says so. `cardArrivals` and its count filter in SQL and page through `findPage`. Download CSV sends the same `query` to `cardArrivalsCsv`, so the file holds the filtered rows.

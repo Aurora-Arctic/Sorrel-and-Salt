@@ -118,10 +118,19 @@ and every endpoint that checks the password an account already holds, in
   `repository/sign-in-failures.ts` decides it in one statement.
 - **The owner is told.** When a failure starts a lock, `countFailure` mails
   `src/emails/password-locked.ts` to the account: how long the lock lasts, and a
-  reset link, so the owner can choose a new password at once. The link is made as
-  Better Auth makes its own (a `reset-password:` verification row, valid 15
-  minutes, `callbackURL` fixed to `/reset-password`), and goes, like the reset
-  mail, only to a verified, real address. The mail runs in the background, after
+  reset link, so the owner can choose a new password at once. The mail's job mints
+  the token when it sends (`issueLockoutResetToken`), as a `lock.` token, so the run
+  carries the account id alone. Better Auth is told to store a `reset-password:lock.`
+  identifier as a hash (`verification.storeIdentifier`, `hashLockoutIdentifier`), so
+  the plain token exists only in the mail and the table holds `lock.` and the
+  token's SHA-256; a hash read from the table and posted back is hashed again and
+  matches nothing. Better Auth looks the row up the way it does any reset, and its
+  `/reset-password` deletes the row in the same transaction as the password change
+  (`consumeVerificationValue`, `better-auth/dist/api/routes/password.mjs`), so the
+  link works once. It is valid 15 minutes, with `callbackURL` fixed to
+  `/reset-password`, and goes, like the reset mail, only to a verified, real
+  address. A retried step replaces the account's earlier lockout row, so one link is
+  live. The mail runs in the background, after
   the answer, so a failure that starts a lock answers like any other. A mail that
   fails there is logged and otherwise silent, by design: failing the guess it
   followed would tell the guesser the mail was tried.
@@ -213,8 +222,9 @@ the forms are
 - **The link.** It is Better Auth's `/reset-password/:token`, which redirects to
   `/reset-password?token=…`, or to `/reset-password?error=INVALID_TOKEN` for a
   token spent or past its life. `resetPasswordTokenExpiresIn` is 15 minutes, short
-  because Better Auth stores the token unhashed in `verifications`; a reset deletes
-  it, so it works once.
+  because Better Auth stores an ordinary reset token unhashed in `verifications`; a
+  reset deletes it, so it works once. A lockout link's token is the exception: it is
+  stored as a hash ("Lockout", above).
 - **Resetting.** `/reset-password` posts the token and the new password.
   `revokeSessionsOnPasswordReset` signs out every session the account had. A reset
   gives no session: the person signs in with the new password.
@@ -222,6 +232,9 @@ the forms are
   password to `/change-password`. A `before` hook sets `revokeOtherSessions: true`
   whatever the request says, so every other session is signed out and the one that
   made the change is kept.
+- **Other changes that end sessions.** An email change's swap, a passkey's removal
+  and two-factor turning on each sign out every other session and keep the one
+  that made the change, through `revokeOtherSessions` in `src/lib/other-sessions.ts`.
 - **The rules.** `/reset-password` and `/change-password` are hashed through
   `ctx.password.hash`, so the length rules and the breached-password check, failing
   closed, hold for both as they do at sign-up. No rule makes anyone change a

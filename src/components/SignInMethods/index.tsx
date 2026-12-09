@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactElement, useId, useState } from 'react';
+import { clearAllMirrors } from '../../lib/autosave';
 import { linkSocial, signOut, unlinkAccount } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
 import { GENERIC_FAILURE } from '../../lib/graphql-failure';
@@ -111,6 +112,7 @@ const SignInMethods = ({
       signInAgain.report(GENERIC_FAILURE);
       return;
     }
+    clearAllMirrors();
     reportLeaving();
     window.location.assign(signInPath(ACCOUNT_SIGN_IN_PATH));
   };

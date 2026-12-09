@@ -3,9 +3,11 @@ import type { Route } from 'next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ModalHeading, RouteModalOpener } from '@/components/Modal/types';
 import { Navigating } from '../../support/navigating';
+import { statusRegion } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
 
 const { RouteModal, RouteModalProvider, useOpenModalClick } = await import('@/components/Modal');
+const { StatusRegionProvider } = await import('@/components/ClickFeedback/status-region');
 const { RouteModalContext } = await import('@/components/Modal/route-modal-provider');
 const { EditLink } = await import('@/components/IconTip');
 const { default: MenuButton } = await import('@/components/MenuButton');
@@ -51,24 +53,28 @@ describe('RouteModal', () => {
 
   it('shows a pressed modal at once over a status, then its form in the same dialog, the focus on its first field', async () => {
     const { rerender } = render(
-      <RouteModalContext.Provider value={opener(HEADING)}>
-        <RouteModal closeHref={CLOSE} />
-      </RouteModalContext.Provider>,
+      <StatusRegionProvider>
+        <RouteModalContext.Provider value={opener(HEADING)}>
+          <RouteModal closeHref={CLOSE} />
+        </RouteModalContext.Provider>
+      </StatusRegionProvider>,
     );
     const loading = screen.getByRole('dialog', { name: NAME });
-    expect(within(loading).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(loading)).toHaveTextContent('Loading');
     expect(within(loading).queryByRole('textbox')).not.toBeInTheDocument();
     await act(async () => {});
 
     rerender(
-      <RouteModalContext.Provider value={opener()}>
-        <RouteModal closeHref={CLOSE} content={content} />
-      </RouteModalContext.Provider>,
+      <StatusRegionProvider>
+        <RouteModalContext.Provider value={opener()}>
+          <RouteModal closeHref={CLOSE} content={content} />
+        </RouteModalContext.Provider>
+      </StatusRegionProvider>,
     );
 
     const arrived = screen.getByRole('dialog', { name: NAME });
     expect(arrived).toBe(loading);
-    expect(within(arrived).queryByRole('status')).not.toBeInTheDocument();
+    expect(statusRegion(arrived)).not.toHaveTextContent('Loading');
     expect(within(arrived).getByRole('textbox', { name: 'Name' })).toHaveFocus();
   });
 
@@ -84,12 +90,14 @@ describe('RouteModal', () => {
 describe('RouteModalProvider', () => {
   const renderPage = () =>
     render(
-      <Navigating push={router.push}>
-        <RouteModalProvider>
-          <EditLink href={EDIT} name="Testcraft" heading={HEADING} />
-          <RouteModal closeHref={CLOSE} />
-        </RouteModalProvider>
-      </Navigating>,
+      <StatusRegionProvider>
+        <Navigating push={router.push}>
+          <RouteModalProvider>
+            <EditLink href={EDIT} name="Testcraft" heading={HEADING} />
+            <RouteModal closeHref={CLOSE} />
+          </RouteModalProvider>
+        </Navigating>
+      </StatusRegionProvider>,
     );
   const link = () => screen.getByRole('link', { name: 'Edit Testcraft' });
 
@@ -107,7 +115,7 @@ describe('RouteModalProvider', () => {
 
     expect(router.push).toHaveBeenCalledWith(EDIT, { scroll: false });
     const dialog = screen.getByRole('dialog', { name: NAME });
-    expect(within(dialog).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(dialog)).toHaveTextContent('Loading');
   });
 
   it('closes the pressed modal on Close while it loads, and goes back to its page', async () => {

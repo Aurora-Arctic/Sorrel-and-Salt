@@ -13,6 +13,7 @@ import { newestFirst, notSoftDeleted } from './predicates';
 import { existsByKey, selectFrom, whenIds } from './select';
 import { nameOrEmailHolds, notStandIn } from './user-filters';
 import { timeoutStands } from './support';
+import { LOCKOUT_IDENTIFIER_PREFIX, RESET_IDENTIFIER_PREFIX } from './tokens';
 import { pauseStands } from './user-access-pauses';
 import type {
   AuditWriter,
@@ -233,8 +234,8 @@ export async function findHoldsPasskey(userId: string): Promise<boolean> {
 }
 
 /**
- * The token of this user's newest unexpired reset link, as Better Auth stores it in `verifications`, or `undefined`. Read by
- * the reset and lockout mails' step when it sends, so the job's run never carries the token.
+ * The token of this user's newest unexpired reset link, as Better Auth stores it in `verifications`, or `undefined`. A lockout
+ * link is stored as a hash and never read back. Read by the reset mail's step when it sends, so the job's run never carries the token.
  */
 export async function findNewestResetToken(
   userId: string,
@@ -246,6 +247,7 @@ export async function findNewestResetToken(
       notSoftDeleted(verifications),
       eq(verifications.value, userId),
       like(verifications.identifier, `${RESET_IDENTIFIER_PREFIX}%`),
+      not(like(verifications.identifier, `${LOCKOUT_IDENTIFIER_PREFIX}%`)),
       gt(verifications.expiresAt, now),
     ),
   );
@@ -255,9 +257,6 @@ export async function findNewestResetToken(
   );
   return newest?.identifier.slice(RESET_IDENTIFIER_PREFIX.length);
 }
-
-/** How Better Auth names a reset link's row in `verifications`: this, then the token. */
-const RESET_IDENTIFIER_PREFIX = 'reset-password:';
 
 export function userWrites({
   update,

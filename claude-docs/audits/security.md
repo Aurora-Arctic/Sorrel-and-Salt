@@ -155,6 +155,7 @@ The agents did not find this. The owner raised it on 2026-11-19, after reading t
 - **How sure:** 8. Code. Verifier: confirmed.
 - **Sources:** C-2, G-2.
 - **Recommended Fix:** I need the owner to decide whether staff ids are meant to be public. If not, return null signed out or scope the field to a Curator, about 1.5h with a test.
+- **Owner decision (2026-12-09):** staff ids are not public. `createdBy` and `updatedBy` are nullable, and on a Compendium row only a Curator or a Keeper reads them; every other reader, signed in or not, gets null. A coven row names its own members and keeps them for any signed-in reader of the row (MC.49).
 
 ### SEC-4 Password-Reset Tokens Are Stored Unhashed
 
@@ -202,6 +203,7 @@ The agents did not find this. The owner raised it on 2026-11-19, after reading t
 - **Where:** `src/lib/impersonation.ts:16`: `env.ENABLE_IMPERSONATION === 'true' && env.VERCEL_ENV !== 'production'`. `claude-docs/auth/impersonation.md:70-90`.
 - **Found:** where the two conditions hold, a Keeper can act as another user who is not a Keeper. A Keeper cannot impersonate another Keeper, the primary Keeper included: `allowImpersonatingAdmins` stays off (`src/lib/impersonation.ts:21`), and the installed plugin refuses at `node_modules/better-auth/dist/plugins/admin/routes.mjs:598`. Beyond the role there is no check on the target: the plugin looks the target up by id, so it would hand over a soft-deleted user or the seed's bootstrap user (`claude-docs/auth/impersonation.md`, "Who may impersonate whom"). Production never runs it, because the flag is never set there and `VERCEL_ENV` blocks it. Where this runs outside Vercel production (including non-Vercel production), only the flag stands in the way.
 - **Not settled:** whether staging and previews sit behind Vercel Deployment Protection, and whether `ENABLE_IMPERSONATION` is set on Preview.
+- **Owner answers (2026-11-19):** previews sit behind Vercel Deployment Protection, and `ENABLE_IMPERSONATION` is set on the Preview environment. Fixed by MC.50: see `claude-docs/auth/impersonation.md`.
 - **How sure:** 7. Code. Verifier: confirmed.
 - **Sources:** B-2, D-10.
 - **Recommended Fix:** refuse a soft-deleted or bootstrap target, and allow impersonation only where the environment is positively staging, a preview, local, or a test run.

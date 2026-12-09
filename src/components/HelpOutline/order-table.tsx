@@ -160,6 +160,7 @@ const HelpOrderTable = ({
       >
         {/* The pane around this table is a region named by its heading, which is `label` too; a second region of that name fails the accessibility scan. */}
         <TableFrame label={`${label} Table`}>
+          {/* Not DataTable: its cells are server functions and cannot hold a row's grip; the markup copies its roles. */}
           <table
             className="data-table data-table--stack help-outline__order-table"
             aria-label={label}

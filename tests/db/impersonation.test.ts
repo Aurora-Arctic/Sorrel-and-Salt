@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import postgres from 'postgres';
+import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { cookieHeader } from '../support/oauth';
 import { liftUserAccessPause, pauseUserAccess } from '@/modules/identity';
@@ -57,6 +58,13 @@ function post(path: string, cookie: string, body?: unknown): Promise<Response> {
 const impersonate = (cookie: string, userId: string) =>
   post('/admin/impersonate-user', cookie, { userId });
 
+async function impersonationsOf(userId: string): Promise<number> {
+  const [{ count }] = await sql`
+    select count(*)::int as count from sessions where user_id = ${userId} and impersonated_by is not null
+  `;
+  return count as number;
+}
+
 async function insertUser(role: 'user' | 'admin'): Promise<string> {
   const id = randomUUID();
   await sql`
@@ -93,6 +101,34 @@ describe('impersonating a user', () => {
     );
 
     expect((await impersonate(asE, target)).status).toBe(403);
+  });
+
+  it('refuses a soft-deleted user, where the same user live is handed over', async () => {
+    const asE = await signedInAs(E.id);
+    const target = await insertUser('user');
+    // The precondition: the live user is a target the endpoint hands over.
+    expect((await impersonate(asE, target)).status).toBe(200);
+    await sql`delete from sessions where impersonated_by = ${E.id}`;
+
+    await sql`update users set deleted_at = now(), deleted_by = ${E.id} where id = ${target}`;
+    const [row] =
+      await sql`select role, deleted_at is not null as deleted from users where id = ${target}`;
+    expect(row).toEqual({ role: 'user', deleted: true });
+
+    expect((await impersonate(asE, target)).ok).toBe(false);
+    expect(await impersonationsOf(target)).toBe(0);
+  });
+
+  it('refuses the seed’s bootstrap user, an ordinary live user to the plugin', async () => {
+    const asE = await signedInAs(E.id);
+    // The preconditions: the bootstrap user is live and holds no keeper role, as B does, and B is handed over.
+    const [row] = await sql`
+      select role, deleted_at is null as live from users where id = ${BOOTSTRAP_USER_ID}`;
+    expect(row).toEqual({ role: 'user', live: true });
+    expect((await impersonate(asE, B.id)).status).toBe(200);
+
+    expect((await impersonate(asE, BOOTSTRAP_USER_ID)).ok).toBe(false);
+    expect(await impersonationsOf(BOOTSTRAP_USER_ID)).toBe(0);
   });
 
   // A curator holds no permission in the plugin, whose admin roles

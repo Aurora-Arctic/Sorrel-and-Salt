@@ -206,7 +206,8 @@ function renderForm(props: Partial<HelpArticleFormProps> = {}): void {
 
 const button = (name: string) => screen.getByRole('button', { name });
 const radio = (name: string) => screen.getByRole('radio', { name });
-const shownSwitch = () => screen.getByRole('switch', { name: 'Shown' });
+// The switch carries no text of its own: the field label above names it, so the label shows once.
+const shownSwitch = () => screen.getByRole('switch', { name: /^Shown to Readers\b/ });
 const textbox = (label: string) => byLabel(label, 'input, textarea');
 const queryTextbox = (label: string) => screen.queryByLabelText(new RegExp(`^${label}\\b`));
 const combobox = (label: string) => byLabel(label, '[role="combobox"]');
@@ -269,6 +270,15 @@ function fillNew(title = 'Fixture New Page') {
   type('Title', title);
   type('Body', 'Fixture body.');
 }
+
+describe('HelpArticleForm, Shown to Readers', () => {
+  it('names the switch by the label above it, not a label of its own', () => {
+    renderForm();
+
+    expect(shownSwitch()).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Shown' })).not.toBeInTheDocument();
+  });
+});
 
 describe('HelpArticleForm, its kinds', () => {
   it('starts a new row as an Article, headed and saved as the kind chosen', () => {

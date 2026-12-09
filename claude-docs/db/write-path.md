@@ -254,6 +254,15 @@ Every workspace-scoped finder takes a `Membership` and ANDs its `workspace_id`
 workspaces. Each is a named, pinned exception: the repository index's export list
 is tested, so adding another is a decision, not an edit.
 
+- **A seat, before a proof exists** (`findWorkspaceSeat`, `findWorkspaceRole`)
+  read one user's role in one workspace, and the pause standing on it. They are
+  the read that mints the `Membership` proof, so they cannot take one.
+- **An invitation by its token** (`findInvitationByToken`) is admitted by
+  holding the token alone; expired, revoked and accepted rows come back for the
+  service to tell apart. `findInvitedCoven` returns two fields of the invited
+  coven, after the service has checked the session's verified address is the
+  invited one. `hasAcceptedCard` asks, of the session's own account, whether it
+  has accepted a printed card.
 - **A user's memberships** (`findMembershipsOfUsers`) are every live seat the
   users hold, in a workspace that is itself live. A user's own seats span
   workspaces, so no single workspace exists to hold a proof for. The calling

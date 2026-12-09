@@ -128,7 +128,7 @@ The compendium choice `navigate`s to `/curator/compendium?new=ingredient-compend
 | `ingredient-coven-<slug>` | Add Ingredient for that coven, on any shell page                  |
 | `ingredient`              | Add Ingredient for the default coven                              |
 | bare `?new`               | Off the admin pages, as `ingredient`; on them, the page's own add |
-| `ingredient-compendium`   | The compendium's New Entry, on `/curator/compendium`              |
+| `ingredient-compendium`   | The compendium's Add Ingredient, on `/curator/compendium`         |
 | `spell-<slug>`            | That coven's New Spell ([`spell-builder.md`](spell-builder.md))   |
 | `spell`                   | New Spell for the grimoire the page is on                         |
 
