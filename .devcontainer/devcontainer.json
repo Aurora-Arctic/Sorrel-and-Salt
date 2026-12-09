@@ -6,7 +6,7 @@
   // Closing VS Code leaves the stack running, as `make devcontainer-up` does; `make docker-down` stops it.
   "shutdownAction": "none",
   "overrideCommand": false,
-  "initializeCommand": "mkdir -p \"${localWorkspaceFolder}/Docker/claude-home\" \"${localWorkspaceFolder}/Docker/plannotator-home\" \"${localWorkspaceFolder}/Docker/agents-home\" \"${localWorkspaceFolder}/Docker/tailscale-home\"\"${localWorkspaceFolder}/Docker/opencode-home/data\" \"${localWorkspaceFolder}/Docker/opencode-home/config\" \"${localWorkspaceFolder}/Docker/opencode-home/cache\" \"${localWorkspaceFolder}/graphify-out\"",
+  "initializeCommand": "mkdir -p \"${localWorkspaceFolder}/Docker/claude-home\" \"${localWorkspaceFolder}/Docker/plannotator-home\" \"${localWorkspaceFolder}/Docker/agents-home\" \"${localWorkspaceFolder}/Docker/tailscale-home\" \"${localWorkspaceFolder}/Docker/opencode-home/data\" \"${localWorkspaceFolder}/Docker/opencode-home/config\" \"${localWorkspaceFolder}/Docker/opencode-home/cache\" \"${localWorkspaceFolder}/graphify-out\"",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": true,

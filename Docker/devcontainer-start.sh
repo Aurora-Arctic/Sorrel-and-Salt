@@ -33,6 +33,15 @@
   if [ -n "${TS_AUTHKEY:-}" ] && ! tailscale status --json 2>/dev/null | grep -q '"BackendState"[[:space:]]*:[[:space:]]*"Running"'; then
     tailscale up --auth-key="$TS_AUTHKEY" --hostname=sorrel-devcontainer || true
   fi
+  # Once signed in (now, or from saved state), publish the Inbox: this starts
+  # it published, or asks the running one to publish. Gives up after a minute.
+  for _ in $(seq 60); do
+    if tailscale status --json 2>/dev/null | grep -q '"BackendState"[[:space:]]*:[[:space:]]*"Running"'; then
+      sh /app/Docker/inbox-start.sh || true
+      break
+    fi
+    sleep 1
+  done
 ) >/dev/null 2>&1 &
 
 # Git without an editor: VS Code would copy the host's ~/.gitconfig and forward
