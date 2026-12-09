@@ -15,6 +15,43 @@ async function headersFor(path: string): Promise<Record<string, string>> {
   return applied;
 }
 
+/** The browser features the Permissions-Policy turns off; each is sent as `name=()`. */
+const FEATURES_OFF = ['camera', 'microphone', 'geolocation', 'payment', 'usb'];
+
+/** Features the site uses, which the Permissions-Policy must not name. */
+const KEPT_FEATURES = [
+  'fullscreen',
+  'clipboard-write',
+  'publickey-credentials-get',
+  'publickey-credentials-create',
+];
+
+const API_REFERRER_POLICY = 'no-referrer';
+
+/** The feature names a Permissions-Policy value sets, mapped to their allow lists. */
+function permissionsNamed(policy: string | undefined): Map<string, string> {
+  const named = new Map<string, string>();
+  for (const directive of (policy ?? '').split(',')) {
+    const [name, allow] = directive.trim().split('=');
+    if (name) named.set(name.trim(), (allow ?? '').trim());
+  }
+  return named;
+}
+
+/** Headers every path but the workshop carries, `/api/*` included, with the check each value must pass. */
+const BROWSER_DEFENCES: { header: string; check: (value: string | undefined) => void }[] = [
+  { header: 'x-frame-options', check: (value) => expect(value).toBe('DENY') },
+  { header: 'cross-origin-opener-policy', check: (value) => expect(value).toBe('same-origin') },
+  {
+    header: 'permissions-policy',
+    check: (value) => {
+      expect(value).toBeDefined();
+      const named = permissionsNamed(value);
+      for (const feature of FEATURES_OFF) expect(named.get(feature)).toBe('()');
+    },
+  },
+];
+
 describe('security headers', () => {
   it.each(['/', '/compendium', '/coven/some-coven', '/keepers/people'])(
     '%s carries the page headers',
@@ -53,6 +90,38 @@ describe('security headers', () => {
     const headers = await headersFor('/api/graphql');
     expect(headers['content-security-policy']).toBeUndefined();
     expect(headers['x-content-type-options']).toBe('nosniff');
+  });
+
+  it.each(
+    BROWSER_DEFENCES.flatMap(({ header, check }) =>
+      ['/', '/compendium', '/api/graphql'].map((path) => ({ header, check, path })),
+    ),
+  )('sends $header on $path', async ({ header, check, path }) => {
+    check((await headersFor(path))[header]);
+  });
+
+  it.each(BROWSER_DEFENCES)(
+    'sends the workshop no $header, which every other path carries',
+    async ({ header }) => {
+      expect((await headersFor('/'))[header]).toBeDefined();
+      expect((await headersFor('/workshop/index.html'))[header]).toBeUndefined();
+    },
+  );
+
+  // SpellPreview goes fullscreen, the copy buttons write to the clipboard, and passkey sign-in uses the credentials API.
+  it('leaves fullscreen, the clipboard and passkeys to their defaults', async () => {
+    const policy = (await headersFor('/'))['permissions-policy'];
+    expect(policy).toBeDefined();
+    const named = permissionsNamed(policy);
+    for (const feature of KEPT_FEATURES) expect(named.has(feature)).toBe(false);
+  });
+
+  it.each(['/api/graphql', '/api/auth/get-session'])('sends %s no referrer', async (path) => {
+    expect((await headersFor(path))['referrer-policy']).toBe(API_REFERRER_POLICY);
+  });
+
+  it('turns off the X-Powered-By header', () => {
+    expect(nextConfig.poweredByHeader).toBe(false);
   });
 
   // The page reads its request from the fragment in the browser; nothing of it is kept by a cache or sent as a referrer.
