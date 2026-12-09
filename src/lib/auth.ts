@@ -163,16 +163,17 @@ function baseURL(): BetterAuthOptions['baseURL'] {
       protocol: 'https',
     };
   }
-  return devExtraOrigin() ?? `http://localhost:${process.env.PORT || '8000'}`;
+  return devExtraOrigin() ?? localOrigin();
+}
+
+function localOrigin(): string {
+  return `http://localhost:${process.env.PORT || '8000'}`;
 }
 
 // Better Auth trusts only its own base URL, so with the extra origin as that, `localhost` is listed to stay usable.
 function trustedOrigins(): string[] {
   const extra = devExtraOrigin();
-  return [
-    ...e2eTrustedOrigins(),
-    ...(extra ? [extra, `http://localhost:${process.env.PORT || '8000'}`] : []),
-  ];
+  return [...e2eTrustedOrigins(), ...(extra ? [extra, localOrigin()] : [])];
 }
 
 // The provider's fresh profile, carried from `validateUserInfo` — the one hook
