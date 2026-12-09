@@ -21,7 +21,6 @@ import {
   useFormContext,
   useWatch,
 } from 'react-hook-form';
-import { graphql } from '@/lib/graphql-document';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
 
 import IconTip from '../IconTip';
@@ -57,65 +56,11 @@ import type {
 } from './types';
 import { useReportPanelChanges } from './panel-changes';
 import { placeServerIssues } from '../../lib/graphql-failure';
+import { CreateReferenceDocument, UpdateReferenceDocument, ReferenceDocument } from './documents';
 
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
 // A fieldset running its own react-hook-form, as a <form> cannot nest in the ingredient's; opened
 // on a recorded source it edits that one (claude-docs/components/ingredient-form.md, "The new reference panel").
-
-const CreateReferenceDocument = graphql(`
-  mutation CreateReference($workspaceId: ID, $input: ReferenceInput!) {
-    createReference(workspaceId: $workspaceId, input: $input) {
-      id
-      citation
-      isGlobal
-      kind
-      authors
-      title
-      container
-    }
-  }
-`);
-
-const UpdateReferenceDocument = graphql(`
-  mutation UpdateReference($workspaceId: ID, $id: ID!, $input: ReferenceInput!) {
-    updateReference(workspaceId: $workspaceId, id: $id, input: $input) {
-      id
-      citation
-      isGlobal
-      kind
-      authors
-      title
-      container
-    }
-  }
-`);
-
-const ReferenceDocument = graphql(`
-  query Reference($workspaceId: ID, $id: ID!) {
-    reference(workspaceId: $workspaceId, id: $id) {
-      id
-      kind
-      title
-      authors
-      container
-      contributors
-      edition
-      volume
-      issue
-      series
-      place
-      publisher
-      published
-      pages
-      host
-      url
-      modified
-      accessed
-      note
-      scholarly
-    }
-  }
-`);
 
 const EMPTY_REFERENCE: ReferenceFormValues = {
   kind: '',

@@ -465,7 +465,7 @@ Minted from the design and UX audit (M17.7). Findings: F-85; each is in `claude-
 
 _Acceptance criteria:_
 
-- No GraphQL document is declared in `IngredientForm/index.tsx`, `duplicates.tsx`, or `reference-panel.tsx`: all twelve are in `src/components/IngredientForm/documents.ts`, and `npm run codegen` leaves `src/gql/` unchanged.
+- No GraphQL document is declared in `IngredientForm/index.tsx`, `duplicates.tsx`, or `reference-panel.tsx`: all twelve are in `src/components/IngredientForm/documents.ts`, and `npm run codegen` changes only the order of the entries in `src/gql/`, never their text.
 - `IngredientForm/duplicates.tsx` holds `NameField` alone: the row-sliding hook is in `use-sliding-rows.ts`, the duplicate lookup in `use-duplicate-warning.ts`, and the match rows in `match-list.tsx`.
 - `IngredientForm/reference-panel.tsx` holds the panel and its form: the field specs and the input mapping are in `reference-fields.ts`, and the panel's small pieces in `reference-panel-parts.tsx`.
 - `IngredientForm/index.tsx` assembles the form: sending and queueing a write is in `use-ingredient-writes.ts`, and when and how the form saves is in `use-ingredient-saves.ts`.

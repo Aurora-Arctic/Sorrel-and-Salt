@@ -5,7 +5,6 @@ import { type ReactElement, useEffect, useLayoutEffect, useRef, useState } from 
 import { useOnEachSubmit } from './on-submit';
 import { createPortal, flushSync } from 'react-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { graphql } from '@/lib/graphql-document';
 import type {
   CompendiumIngredientInput,
   CompendiumIngredientUpdateInput,
@@ -100,106 +99,19 @@ import ReviewRow from '../IngredientEntry/review-row';
 import ShownToggle from '../IngredientEntry/shown-toggle';
 import { reportLeaving } from '../../lib/navigation';
 import type { AutosaveValue } from './types';
+import {
+  CreateWorkspaceIngredientDocument,
+  UpdateWorkspaceIngredientDocument,
+  AddCupboardEntryDocument,
+  CreateCompendiumIngredientDocument,
+  UpdateCompendiumIngredientDocument,
+  DeleteCompendiumIngredientDocument,
+  DeleteWorkspaceIngredientDocument,
+} from './documents';
 
 // Every property of an ingredient, validated by the shared schema before the mutation is sent and by
 // the service after; an error lands beside the field its path names, or above them all. A coven's
 // ingredient or a compendium entry, new or edited (claude-docs/components/ingredient-form.md).
-
-const CreateWorkspaceIngredientDocument = graphql(`
-  mutation CreateWorkspaceIngredient($workspaceId: ID!, $input: IngredientInput!) {
-    createWorkspaceIngredient(workspaceId: $workspaceId, input: $input) {
-      id
-      name
-      slug
-      revision
-      stock(workspaceId: $workspaceId) {
-        quantityOnHand
-        unit
-        variant {
-          form
-        }
-      }
-    }
-  }
-`);
-
-const UpdateWorkspaceIngredientDocument = graphql(`
-  mutation UpdateWorkspaceIngredient(
-    $workspaceId: ID!
-    $id: ID!
-    $input: IngredientUpdateInput!
-    $expectedRevision: Int
-  ) {
-    updateIngredient(
-      workspaceId: $workspaceId
-      id: $id
-      input: $input
-      expectedRevision: $expectedRevision
-    ) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const AddCupboardEntryDocument = graphql(`
-  mutation AddCupboardEntryFromForm(
-    $workspaceId: ID!
-    $ingredientId: ID!
-    $input: CupboardEntryInput
-  ) {
-    addCupboardEntry(workspaceId: $workspaceId, ingredientId: $ingredientId, input: $input) {
-      id
-    }
-  }
-`);
-
-const CreateCompendiumIngredientDocument = graphql(`
-  mutation CreateCompendiumIngredient($input: CompendiumIngredientInput!, $endRedirect: Boolean) {
-    createCompendiumIngredient(input: $input, endRedirect: $endRedirect) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const UpdateCompendiumIngredientDocument = graphql(`
-  mutation UpdateCompendiumIngredient(
-    $id: ID!
-    $input: CompendiumIngredientUpdateInput!
-    $endRedirect: Boolean
-    $expectedRevision: Int
-  ) {
-    updateCompendiumIngredient(
-      id: $id
-      input: $input
-      endRedirect: $endRedirect
-      expectedRevision: $expectedRevision
-    ) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const DeleteCompendiumIngredientDocument = graphql(`
-  mutation DeleteCompendiumIngredient($id: ID!) {
-    deleteCompendiumIngredient(id: $id)
-  }
-`);
-
-// A coven's own entry is deleted from this coven alone: a spell holding it still reaches it.
-const DeleteWorkspaceIngredientDocument = graphql(`
-  mutation DeleteWorkspaceIngredient($id: ID!, $workspaceId: ID!) {
-    deleteIngredient(id: $id, workspaceId: $workspaceId)
-  }
-`);
 
 const inReferencePanel = (target: HTMLElement): boolean =>
   target.closest('.ingredient-form__panel') !== null;

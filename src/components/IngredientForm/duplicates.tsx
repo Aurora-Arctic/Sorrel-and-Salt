@@ -15,7 +15,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import { graphql } from '@/lib/graphql-document';
 import { useDebouncedValue } from '../../lib/debounce';
 import { graphqlQuery } from '../../lib/graphql-client';
 import { TextField } from '../Field';
@@ -34,48 +33,11 @@ import type { Duplicate, DuplicateWarning, IngredientFormValues, NameFieldProps 
 // add where this one hands the entry to the form.
 import { plural } from '@/lib/text';
 import type { Row, Held, Choice, PlusPhase } from './types';
+import { PossibleDuplicatesDocument, CompendiumMatchesDocument } from './documents';
 
 // The "did you mean": once typing settles the name asks `possibleDuplicates`, and each near match
 // is listed under the field with a + or an eye. A save is held while a match shows; an edit's never
 // is (claude-docs/components/ingredient-form.md, "The duplicate warning").
-
-const PossibleDuplicatesDocument = graphql(`
-  query PossibleDuplicates($workspaceId: ID, $name: String!, $first: Int) {
-    possibleDuplicates(workspaceId: $workspaceId, name: $name, first: $first) {
-      edges {
-        node {
-          id
-          name
-          canonicalName
-          nomenclature
-          slug
-          isGlobal
-          inCupboard(workspaceId: $workspaceId)
-        }
-      }
-    }
-  }
-`);
-
-// The compendium entries whose name is the typed one exactly: asked
-// when a save is sent, since only a save is held on the answer.
-const CompendiumMatchesDocument = graphql(`
-  query CompendiumMatches($workspaceId: ID!, $name: String!, $first: Int) {
-    compendiumMatches(workspaceId: $workspaceId, name: $name, first: $first) {
-      edges {
-        node {
-          id
-          name
-          canonicalName
-          nomenclature
-          slug
-          isGlobal
-          inCupboard(workspaceId: $workspaceId)
-        }
-      }
-    }
-  }
-`);
 
 /** Exact matches a question names: more than a handful of one name is not a choice a person makes. */
 const EXACT_ROWS = 5;
