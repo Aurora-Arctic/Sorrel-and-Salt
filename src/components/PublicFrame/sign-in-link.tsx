@@ -10,10 +10,7 @@ import type { ProviderId } from '../../lib/types';
 // The bar's Sign In, carrying the page the visitor is on so signing in comes back to it
 // (claude-docs/auth/route-protection.md, "The return path round trip").
 
-/**
- * The page signing in comes back to, or null on the sign-in page itself, where a Sign In would open the page already
- * open. Reads the query string, which suspends a statically drawn page.
- */
+/** The page signing in comes back to, or null on the sign-in page itself; reading the query string suspends a static page. */
 export function useSignInReturn(): string | null {
   const pathname = usePathname();
   const query = useSearchParams().toString();

@@ -49,3 +49,12 @@ export interface PausedNoticeProps {
   until: Date | null;
   className: string;
 }
+
+export type ShellEndNatural = {
+  // The width each step's block needs.
+  widths: number[];
+  // The disc's own width, kept to tell a change of text size from a change of the window.
+  disc: number;
+  // Add Ingredient was in the block when measured: it can arrive after, once its boundary resolves.
+  group: boolean;
+};
