@@ -2,6 +2,7 @@ import { COMPENDIUM_PARAMS } from '../CompendiumList/params';
 import { isRowId } from '../../lib/validation';
 import { list } from '../../lib/search-params';
 import { typedPick, typedPickName } from '../../lib/typed-deity';
+import { fold } from '../../lib/text';
 import type { SearchParam } from '../../lib/types';
 import {
   defineSearchParams,
@@ -23,7 +24,7 @@ function readDeityPicks(raw: Parameters<typeof list>[0]): string[] {
     const name = typedName ?? pick;
     if (!name || name.includes(':')) return [];
     const value = typedName === null ? name : typedPick(name);
-    const folded = value.toLocaleLowerCase();
+    const folded = fold(value);
     if (seen.has(folded)) return [];
     seen.add(folded);
     return [value];
