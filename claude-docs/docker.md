@@ -122,6 +122,16 @@ Each target wraps `docker compose -f Docker/docker-compose.yaml` (the `COMPOSE` 
 - **`opencode-home`.** `Docker/opencode-home` (git-ignored) holds the folders that bind-mount to OpenCode's state; see "OpenCode" below.
   - **`~/.claude.json` is not under that bind mount**, so anything an MCP server stores there (an OAuth grant, say) is lost on `make docker-rebuild`. `/home/node/worktrees` is not preserved either, so commit worktree work before a rebuild.
 
+### Tailscale
+
+Tailscale runs inside the dev container so the Plannotator Inbox is reachable from the owner's phone over their tailnet. Nothing is installed on the host, and nothing is served on the public internet (no Funnel, no extra published port).
+
+- **What runs.** The `devcontainer` stage installs `tailscale` and `tailscaled` (pinned, checked by SHA-256). `Docker/devcontainer-start.sh` runs `tailscaled` as root through `sudo -n`, in a restart loop, with userspace networking, so compose adds no capability and no device. It makes `node` the operator, so `tailscale` needs no `sudo`.
+- **The key.** Make an auth key in the Tailscale admin console that is **untagged and not ephemeral**. A tagged device has no owner, and the Inbox lets in only the account that owns the node, so a tagged node lets nobody in. In the tailnet, **MagicDNS and HTTPS certificates must be on**.
+- **Where it goes.** Set `TS_AUTHKEY` in `Docker/.env` (named in `Docker/.env.example`), then rebuild the container so compose passes it. With the key set and the node signed out, the start script runs `tailscale up` under the hostname `sorrel-devcontainer`.
+- **The Inbox.** `postStartCommand` runs `Docker/inbox-start.sh`, which starts the Inbox with `--tailscale` when `tailscale status --json` reports `Running`, and without it otherwise. With no key, the Inbox runs on loopback as before and the container starts normally.
+- **State.** `Docker/tailscale-home` (git-ignored, created by `initializeCommand`) is mounted at `/var/lib/tailscale`, so a rebuild keeps the same Tailscale device.
+
 ### OpenCode
 
 `opencode2` (the image's OpenCode) is set up by `opencode.json` at the repo root, `.opencode/rule-index.md` and `.opencode/agents/`. It uses the PC's `llama-server` by default (`llama/qwen4` for coding, `llama/qwen38` for writing) and Claude through its `claude-agent` provider; no other provider is enabled.
