@@ -14,6 +14,7 @@ import {
 import { recordCardAttempt } from '../services/invitation-acceptance';
 import type { CardState, MintedCards } from '../types';
 import { UserRef } from './user';
+import type { CardBatch } from '../types';
 
 // The invitation cards an admin mints. A card answers its state and who arrived by it, never its token or a link: the
 // token is returned once, by the mint mutation, and the row holds its hash (claude-docs/auth/admin-bootstrap.md, "Invitation cards").
@@ -112,14 +113,6 @@ const CardBatchStatusEnum = builder.enumType('InvitationCardBatchStatus', {
     usedUp: { value: 'used-up' },
   } satisfies Record<string, { value: CardBatchStatus }>,
 });
-
-export interface CardBatch {
-  batchId: string;
-  mintedAt: Date;
-  expiresAt: Date;
-  note: string | null;
-  beta: boolean;
-}
 
 const CardBatchRef = builder.objectRef<CardBatch>('InvitationCardBatch').implement({
   description: 'The cards minted together: one sheet count, one expiry. Counts are summed in SQL.',
