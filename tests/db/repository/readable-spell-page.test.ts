@@ -678,8 +678,12 @@ describe('the grimoire correspondence filter', () => {
 
   const NEWEST: GrimoireQuery = { order: 'UPDATED_DESC' };
 
-  const facetsOf = async (user: User, query: GrimoireQuery = NEWEST) => {
-    const counts = await findGrimoireFacetCounts(await proofFor(user), query);
+  const facetsOf = async (
+    user: User,
+    query: GrimoireQuery = NEWEST,
+    workspaceId: string = WORKSPACE_W_ID,
+  ) => {
+    const counts = await findGrimoireFacetCounts(await proofFor(user, workspaceId), query);
     const byValue = (rows: readonly { value: string; count: number }[] = []) =>
       Object.fromEntries(rows.map(({ value, count }) => [value, count]));
     return {
@@ -688,13 +692,13 @@ describe('the grimoire correspondence filter', () => {
     };
   };
 
-  const titlesOf = async (user: User, query: GrimoireQuery) =>
-    (await findGrimoirePage(await proofFor(user), FIRST_PAGE, query))
+  const titlesOf = async (user: User, query: GrimoireQuery, workspaceId: string = WORKSPACE_W_ID) =>
+    (await findGrimoirePage(await proofFor(user, workspaceId), FIRST_PAGE, query))
       .map(({ node }) => node.title)
       .sort();
 
-  const countOf = async (user: User, query: GrimoireQuery) =>
-    (await findGrimoireCount(await proofFor(user), query, undefined)).totalCount;
+  const countOf = async (user: User, query: GrimoireQuery, workspaceId: string = WORKSPACE_W_ID) =>
+    (await findGrimoireCount(await proofFor(user, workspaceId), query, undefined)).totalCount;
 
   const picking = (...correspondences: string[]): GrimoireQuery => ({
     ...NEWEST,
@@ -832,7 +836,7 @@ describe('the grimoire correspondence filter', () => {
     expect((await facetsOf(B)).correspondences).toEqual({ 'element:fire': 1, 'element:water': 1 });
     expect(await titlesOf(B, picking('element:water'))).toEqual(['Hidden']);
     expect(await countOf(B, picking('element:water'))).toBe(1);
-    expect(await titlesOf(D, picking('element:spirit'))).toEqual(['Away']);
+    expect(await titlesOf(D, picking('element:spirit'), WORKSPACE_X_ID)).toEqual(['Away']);
 
     expect((await facetsOf(A)).correspondences).toEqual({ 'element:fire': 1 });
     expect(await titlesOf(A, picking('element:water'))).toEqual([]);
