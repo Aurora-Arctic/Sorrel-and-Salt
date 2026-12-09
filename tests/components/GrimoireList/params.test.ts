@@ -127,6 +127,30 @@ describe('the grimoire parameter table', () => {
     });
   });
 
+  it('round-trips a linked deity’s pick by its slug, and drops one with a blank slug', () => {
+    const filter = {
+      query: '',
+      categories: [],
+      categoryMode: 'all' as const,
+      ...EMPTY,
+      correspondences: ['deityLink:testhecate-testgreek', 'deity:Testhecate'],
+    };
+    const address = new URL(`http://x${GRIMOIRE_PARAMS.href(PATH, filter)}`).searchParams;
+    expect(address.getAll('correspondence')).toEqual([
+      'deityLink:testhecate-testgreek',
+      'deity:Testhecate',
+    ]);
+    expect(GRIMOIRE_PARAMS.read({ correspondence: address.getAll('correspondence') })).toEqual(
+      filter,
+    );
+
+    expect(
+      GRIMOIRE_PARAMS.read({
+        correspondence: ['deityLink:', 'deityLink:   ', 'deityLink:testhecate-testroman'],
+      }),
+    ).toMatchObject({ correspondences: ['deityLink:testhecate-testroman'] });
+  });
+
   it('reads a repeated pick once, and drops a pick of an unknown kind or with no value', () => {
     const read = GRIMOIRE_PARAMS.read({
       correspondence: [

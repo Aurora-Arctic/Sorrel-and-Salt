@@ -272,6 +272,35 @@ describe('the Grimoire tabs', () => {
     }
   });
 
+  it('offers a linked deity by its name and tradition, apart from a typed deity of that name', async () => {
+    countGrimoireFacets.mockResolvedValue({
+      moonPhases: [],
+      daysOfWeek: [],
+      visibilities: [],
+      makers: [],
+      correspondences: [
+        { value: 'deityLink:testhecate-testgreek', label: 'Testhecate (Testgreek)', count: 2 },
+        { value: 'deityLink:testhecate-testroman', label: 'Testhecate (Testroman)', count: 1 },
+        { value: 'deity:Testhecate', count: 1 },
+      ],
+    });
+    await renderTab(SpellsPage);
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    const box = screen.getByRole('combobox', { name: 'Correspondences' });
+    box.focus();
+    fireEvent.keyDown(box, { key: 'ArrowDown' });
+    expect(screen.getAllByRole('option', { name: /^Deity: Testhecate/ })).toHaveLength(3);
+    expect(
+      screen.getByRole('option', { name: /^Deity: Testhecate \(Testgreek\)\D*2/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('option', { name: /^Deity: Testhecate \(Testroman\)\D*1/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('option', { name: /^Deity: Testhecate(?! \()\D*1/ }),
+    ).toBeInTheDocument();
+  });
+
   it('keeps both visibilities in the chip whether or not a spell holds each, resting on Any when one holds none', async () => {
     await renderTab(SpellsPage);
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));

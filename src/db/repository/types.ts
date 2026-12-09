@@ -1325,7 +1325,12 @@ export interface GrimoireFacetCounts {
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
   /** Each value as `<kind>:<value>`, counting the readable spells that hold it. */
-  correspondences: FacetCount[];
+  correspondences: CorrespondenceCount[];
+}
+
+/** A correspondence count; `label` is how a value its pick cannot spell reads, a linked deity as "Hecate (Greek)". */
+export interface CorrespondenceCount extends FacetCount {
+  label?: string;
 }
 
 export interface UserFilter {

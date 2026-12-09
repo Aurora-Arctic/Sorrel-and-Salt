@@ -19,7 +19,12 @@ import { spellSteps } from '@/modules/grimoire/schema/spell-steps';
 import { GRIMOIRE_ORDERS, spells } from '@/modules/grimoire/schema/spells';
 import { A, B, D, asUser } from '../../support/as-user';
 import { useTestDatabase } from '../../support/db/database';
-import { insertIngredient, insertVariant } from '../../support/db/insert-ingredient';
+import {
+  insertDeity,
+  insertDeityLink,
+  insertIngredient,
+  insertVariant,
+} from '../../support/db/insert-ingredient';
 import { insertSpell } from '../../support/db/insert-spell';
 import {
   type IngredientFixture,
@@ -767,6 +772,53 @@ describe('the grimoire correspondence filter', () => {
     });
     expect(await titlesOf(A, picking('deity:Testmars'))).toEqual(['God']);
     expect(await titlesOf(A, picking('celestialBody:Testmars'))).toEqual(['Planet']);
+  });
+
+  it('keeps a deity linked to the compendium apart by its tradition, and a typed deity of the same name apart from both', async () => {
+    const greek = await insertDeity(sql, 'Testhecate', 'Testgreek', A.id);
+    const roman = await insertDeity(sql, 'Testhecate', 'Testroman', A.id);
+    const greekHerb = await herb({});
+    await insertDeityLink(sql, greekHerb, greek.id, 0, A.id);
+    const romanHerb = await herb({});
+    await insertDeityLink(sql, romanHerb, roman.id, 0, A.id);
+    const typedHerb = await herb({ deities: ['Testhecate'] });
+    await spellOf(A, 'Greek', [greekHerb]);
+    await spellOf(A, 'Roman', [romanHerb]);
+    await spellOf(A, 'Typed', [typedHerb]);
+
+    expect(greek.slug).toBe('testhecate-testgreek');
+    expect((await facetsOf(A)).correspondences).toEqual({
+      'deityLink:testhecate-testgreek': 1,
+      'deityLink:testhecate-testroman': 1,
+      'deity:Testhecate': 1,
+    });
+    const rows = (await findGrimoireFacetCounts(await proofFor(A, WORKSPACE_W_ID), NEWEST))
+      .correspondences;
+    expect(Object.fromEntries(rows.map(({ value, label }) => [value, label]))).toEqual({
+      'deityLink:testhecate-testgreek': 'Testhecate (Testgreek)',
+      'deityLink:testhecate-testroman': 'Testhecate (Testroman)',
+      'deity:Testhecate': undefined,
+    });
+    expect(await titlesOf(A, picking('deityLink:testhecate-testgreek'))).toEqual(['Greek']);
+    expect(await titlesOf(A, picking('deityLink:testhecate-testroman'))).toEqual(['Roman']);
+    expect(await countOf(A, picking('deityLink:testhecate-testroman'))).toBe(1);
+    // A typed pick matches typed names trimmed and ignoring capitals, never a linked deity of that name.
+    expect(await titlesOf(A, picking('deity: TESTHECATE '))).toEqual(['Typed']);
+    expect(await countOf(A, picking('deity:testhecate'))).toBe(1);
+  });
+
+  it('reads a link to a removed deity as the name its row keeps, beside a typed deity of that name', async () => {
+    const gone = await insertDeity(sql, 'Testselene', 'Testgreek', A.id);
+    const linked = await herb({});
+    await insertDeityLink(sql, linked, gone.id, 0, A.id);
+    const typed = await herb({ deities: ['Testselene'] });
+    await spellOf(A, 'Linked', [linked]);
+    await spellOf(A, 'Typed', [typed]);
+    await sql`update deities set deleted_at = now(), deleted_by = ${A.id} where id = ${gone.id}`;
+
+    expect((await facetsOf(A)).correspondences).toEqual({ 'deity:Testselene': 2 });
+    expect(await titlesOf(A, picking('deity:Testselene'))).toEqual(['Linked', 'Typed']);
+    expect(await titlesOf(A, picking('deityLink:testselene-testgreek'))).toEqual([]);
   });
 
   it('ORs the picks within the picker and ANDs them with the search, the status, a category and another facet', async () => {
