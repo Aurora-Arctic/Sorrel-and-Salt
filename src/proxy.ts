@@ -1,6 +1,8 @@
+/* oxlint-disable no-console -- the log is how a page count that did not land is seen */
 import { getSessionCookie } from 'better-auth/cookies';
 import { type NextRequest, NextResponse } from 'next/server';
-import { Forbidden } from './lib/errors';
+import { clientAddress } from './lib/client-address';
+import { Forbidden, RateLimited } from './lib/errors';
 import { indexNowKey } from './lib/indexnow';
 import { matchPattern } from './lib/navigation/match-pattern';
 import { PAGE_PATTERNS, PUBLIC_FILES } from './lib/page-routes';
@@ -10,7 +12,7 @@ import { RETURN_PATH_HEADER, signInPath } from './lib/sign-in';
 import { assertWorkshopAccess } from '@/modules/identity';
 
 // Route protection's first layer: deny by default, an optimistic cookie check that never touches the
-// database, except under /workshop (claude-docs/auth/route-protection.md, "Route protection").
+// database, except under /workshop and the two counted pages, /compendium and /help/search (claude-docs/auth/route-protection.md, "Route protection").
 
 /**
  * Whether an address is a page or a file the app serves; one that is neither holds nothing to protect, so a signed-out visitor
@@ -106,9 +108,39 @@ function indexNowKeyFile(pathname: string): NextResponse | null {
   return new NextResponse(key, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
+// A page cannot answer 429, so the proxy counts these two pages' loads (prefetches included) per client address.
+const COUNTED_PAGES: Record<string, 'compendium' | 'help-search'> = {
+  '/compendium': 'compendium',
+  '/help/search': 'help-search',
+};
+
+/** Answers 429 over the page's limit; a count that fails for any other reason lets the page load. */
+async function refuseOverLimit(request: NextRequest): Promise<NextResponse | null> {
+  const limit = COUNTED_PAGES[request.nextUrl.pathname];
+  if (!limit) return null;
+  try {
+    // Imported here so every other request keeps a proxy that never loads the database client.
+    const { assertUnderClientLimit } = await import('@/modules/support');
+    await assertUnderClientLimit(limit, clientAddress(request.headers));
+    return null;
+  } catch (error) {
+    if (error instanceof RateLimited) {
+      return new NextResponse(error.message, {
+        status: 429,
+        headers: { 'Retry-After': String(error.retryAfterSeconds) },
+      });
+    }
+    console.error('proxy: the page limit could not be counted; the page loads', error);
+    return null;
+  }
+}
+
 async function route(request: NextRequest): Promise<NextResponse> {
   const keyFile = indexNowKeyFile(request.nextUrl.pathname);
   if (keyFile) return keyFile;
+
+  const overLimit = await refuseOverLimit(request);
+  if (overLimit) return overLimit;
 
   const gone = await goneEntry(request);
   if (gone) return gone;
