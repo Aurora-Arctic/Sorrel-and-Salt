@@ -22,4 +22,15 @@ describe('TableFrame', () => {
     expect(frame).toHaveAttribute('tabindex', '0');
     expect(within(frame).getByRole('table')).toBeInTheDocument();
   });
+
+  it('is no region and takes no Tab stop while the table is a placeholder', () => {
+    const { container } = render(
+      <TableFrame label="Testwort Measures" pending>
+        <table />
+      </TableFrame>,
+    );
+
+    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    expect(container.querySelector('[tabindex]')).toBeNull();
+  });
 });

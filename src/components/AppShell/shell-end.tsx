@@ -12,11 +12,14 @@ import ThemeToggle from '../ThemeToggle';
 import { ADD_INGREDIENT_TITLE } from './add-href';
 import AddIngredientButton, { addsIngredient } from './add-ingredient-button';
 import NewSpellElsewhere from './new-spell-elsewhere';
-import type { AddIngredientForm, AddIngredientHandle, ShellEndProps } from './types';
+import type {
+  AddIngredientForm,
+  AddIngredientHandle,
+  ShellEndNatural as Natural,
+  ShellEndProps,
+} from './types';
 
-// The bar's end block, measured so the bar stays one line at every width and text size. Each step gives up a
-// little more: the account's name goes first, then Add Ingredient's label for a plus, then Add Ingredient
-// folds into the account panel as its first item, and last the bar's site links move into the panel too. The account button and the theme disc never fold
+// The bar's end block, measured so it stays one line at every width and text size, giving up one step at a time
 // (claude-docs/components/app-shell.md, "The end block").
 
 const STEPS: readonly { form: AddIngredientForm; compact: boolean; links: boolean }[] = [
@@ -30,15 +33,6 @@ const STEPS: readonly { form: AddIngredientForm; compact: boolean; links: boolea
 // The steps the site nav stays in the bar for: its width is added when the room is weighed, as it comes and goes with
 // the window's width after the block is measured.
 const NAV_IN_BAR = STEPS.map(({ links }) => !links);
-
-type Natural = {
-  // The width each step's block needs.
-  widths: number[];
-  // The disc's own width, kept to tell a change of text size from a change of the window.
-  disc: number;
-  // Add Ingredient was in the block when measured: it can arrive after, once its boundary resolves.
-  group: boolean;
-};
 
 const shownChildren = (end: HTMLElement): HTMLElement[] =>
   Array.from(end.children).filter(

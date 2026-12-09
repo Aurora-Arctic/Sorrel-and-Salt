@@ -15,3 +15,6 @@ export interface ClickFeedback {
 }
 
 export type Announce = (text: string) => void;
+
+/** Lends the region a place to stand; the returned function takes it back. */
+export type ClaimSlot = (slot: HTMLElement) => () => void;

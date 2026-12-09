@@ -1,9 +1,9 @@
 'use client';
 
-import { type ReactElement, useState } from 'react';
+import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { repeatable } from '@/lib/repeat-announcement';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmedAction from '../ConfirmedAction';
 import { PlainSelectField, SwitchField } from '../Field';
 import LocalTime from '../LocalTime';
@@ -240,13 +240,9 @@ const standingTimeout = (timeouts: SupportTimeoutEntry[]): SupportTimeoutEntry |
   timeouts.find((timeout) => stands(timeout, Date.now()));
 
 const SupportDetail = (props: SupportDetailProps): ReactElement => {
-  // The last write's outcome. `repeatable` lets a repeat be spoken,
-  // since a live region speaks only a change.
-  const [said, setSaid] = useState({ text: '', count: 0 });
-  const announce = (text: string): void => setSaid(({ count }) => ({ text, count: count + 1 }));
+  const announce = useAnnounce();
   return (
     <AnnounceContext value={announce}>
-      <output className="visually-hidden">{repeatable(said.text, said.count)}</output>
       <DetailBody {...props} />
     </AnnounceContext>
   );

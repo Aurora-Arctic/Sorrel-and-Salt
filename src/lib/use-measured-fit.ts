@@ -1,30 +1,10 @@
 'use client';
 
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { MeasuredFitOptions } from './types';
 
-// How many of a row's items fit its room, found by measuring rather than by a media query, so it follows the text
-// size as well as the window (claude-docs/components/section-nav.md, "What is measured"). The caller renders every
-// item while the answer is null, the hook measures that render before it is painted, and the caller then renders
-// the answer.
-
-export interface MeasuredFitOptions<Natural> {
-  /** The row: observed for a change of size. */
-  ref: RefObject<HTMLElement | null>;
-  /** Off, nothing is measured or observed and the answer is null. */
-  enabled?: boolean;
-  /** The items' own sizes, read from the render that shows them all; null when nothing is laid out. */
-  measure: (element: HTMLElement) => Natural | null;
-  /** The answer, from the sizes measured and the room the row has now. */
-  choose: (natural: Natural, element: HTMLElement) => number;
-  /** The sizes measured no longer hold, as when the text size changed, so they are measured afresh. */
-  stale?: (natural: Natural, element: HTMLElement) => boolean;
-  /** What else to observe: an item's size changes with the text size where the row's may not. */
-  watch?: (element: HTMLElement) => Iterable<Element>;
-  /** The answer when there is no layout to measure. */
-  fallback: number;
-  /** A change of it measures afresh, as a navigation that changes the items' widths. */
-  resetKey?: unknown;
-}
+// How many of a row's items fit, measured rather than by a media query so it follows the text size
+// (claude-docs/components/section-nav.md, "What is measured").
 
 export function useMeasuredFit<Natural>({
   ref,
