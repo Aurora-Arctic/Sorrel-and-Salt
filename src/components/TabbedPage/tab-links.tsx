@@ -43,8 +43,11 @@ const TabLinks = ({ tabs, open: openTab }: TabLinksProps): ReactElement => {
       shape.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
       const box = row.getBoundingClientRect();
       const tab = link.getBoundingClientRect();
-      row.scrollLeft +=
-        tab.left + tab.width / 2 - (box.left + row.clientLeft + row.clientWidth / 2);
+      // The row stays where it is while the tab shows; otherwise it moves only as far as brings the tab fully into view.
+      const start = box.left + row.clientLeft;
+      if (tab.right > start + row.clientWidth)
+        row.scrollLeft += tab.right - (start + row.clientWidth);
+      else if (tab.left < start) row.scrollLeft += tab.left - start;
       // Placed before the slide is switched on, so the first placing does not slide in from the row's start.
       if (!row.hasAttribute('data-sliding')) {
         void shape.offsetWidth;
