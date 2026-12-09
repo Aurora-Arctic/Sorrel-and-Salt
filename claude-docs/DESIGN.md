@@ -498,6 +498,7 @@ An FAQ, a set of help articles on how the site is used, and a glossary of the si
 - The rows ship as a `help` seed target keyed on `seed_key` (MB.171), in `migrate.yml`'s step and `deploy.yml`'s paths. The seed does not overwrite a row a keeper has edited.
 
 96. As a Steward, I want to rename my coven and have its previous address still lead there until another coven takes it, so that its name fits what it has become without breaking the links people already have. A coven's name is not unique, only its address is, so the coven switcher shows the address beside a name two of a member's covens share.
+97. As a coven member, I want to filter the Grimoire by a correspondence, so that I can find the spells that draw on Fire, the Moon, or a deity without opening each one.
 
 ## 11. TDD approach
 

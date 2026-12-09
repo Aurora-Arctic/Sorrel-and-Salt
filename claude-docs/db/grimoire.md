@@ -139,6 +139,15 @@ Beside Categories the grimoire filter has Moon Phase, Day of Week, Visibility an
 - **Visibility** counts `private` and `workspace` of the readable spells, so a member's Private is their own private spells only. The column is named in `visibilityIn` and `visibilityText` in `spells.ts`, beside `readableSpells`, the only places the lint rule `sorrel/spell-visibility-read-in-one-place` allows it; they narrow after `readableSpells` and never decide who reads.
 - **Coven Member** groups on `created_by`, the maker, never `updated_by`. It reads spells and not seats, so someone who has left the coven is still a choice while a readable spell of theirs stays. A pick of a user who made no readable spell lists nothing.
 
+### The Correspondences filter
+
+`src/db/repository/spell-correspondences.ts` (not exported from the repository index) derives, in SQL, a set of `(spell_id, kind, label, folded)` pairs from a spell's live steps: the ingredient a step names, or the ingredient a form it names belongs to, contributes its element, celestial body, zodiac sign and colour lists (`unnest`) and its deities' names. `folded` is `lower(btrim(value))`; a blank value is not a pair.
+
+- **The filter** (`correspondenceArm`, used by `whereOf`) is an `exists` over the pairs, correlated to `spells.id`, matching kind and folded value, the picks ORed. It sits in the same `where` as `readableSpells`, so another member's private spell reaches neither the list nor the counts (rule 7).
+- **A removed ingredient or variant still counts**: the pairs apply no soft-delete filter to them, as the recipe page still shows a removed ingredient. The tier check (`inTiers`) still limits them to the compendium and the viewer's own coven, and only live steps count.
+- **A deity is read by name** (`deityValueOf`, the one place the rule is written), from `ingredient_deities.name`. This is not a way round the soft-delete rule: no finder is exported and the module stays out of the repository index.
+- **The counts** are a fifth read of `findGrimoireFacetCounts`: the pairs joined as a source join (`AggregateJoin` with `source`, which skips the automatic soft-delete filter because the source is derived SQL), grouped by kind and folded value, `count(distinct spells.id)`. The facet value is `kind || ':' || mode() within group (order by label)`. As with every facet, the counts drop the picker's own picks and keep the rest.
+
 ### Column decisions
 
 - **`status` is a `spell_status` enum defaulting to `draft`**, on the column rather than in the service, so the default lives where every code path meets it. An enum rather than a text column with a CHECK because §13's viewer-approval workflow adds values to this same column in v2: `ALTER TYPE ... ADD VALUE` is expand-only, where widening a CHECK re-validates every existing row.
