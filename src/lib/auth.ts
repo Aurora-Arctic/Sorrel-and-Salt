@@ -28,10 +28,9 @@ import { users } from '../modules/identity/schema/users';
 import { defaultPasskeyName } from './passkey-name';
 import { revokeOtherSessions } from './other-sessions';
 import {
-  LOCKOUT_IDENTIFIER_PREFIX,
+  RESET_IDENTIFIER_PREFIX,
   RESET_TOKEN_SECONDS,
   findDemoWorkspace,
-  hashLockoutIdentifier,
   removePasskeyKeepingAWayIn,
 } from '../db/repository';
 import {
@@ -619,11 +618,12 @@ export const auth = betterAuth({
     usePlural: true,
     schema: { users, sessions, accounts, verifications, rateLimits, passkeys, twoFactors },
   }),
-  // Only the lockout mail's reset rows are stored as hashes; every other identifier stays as Better Auth writes it.
+  // Reset rows are stored as a bare hash, which the library's plain-identifier fallback cannot match; every other identifier
+  // stays as Better Auth writes it.
   verification: {
     storeIdentifier: {
       default: 'plain',
-      overrides: { [LOCKOUT_IDENTIFIER_PREFIX]: { hash: hashLockoutIdentifier } },
+      overrides: { [RESET_IDENTIFIER_PREFIX]: 'hashed' },
     },
   },
   // Better Auth's default, stated so a bump cannot move it; counted in the database, as each instance would otherwise

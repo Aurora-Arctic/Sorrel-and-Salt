@@ -4,9 +4,17 @@ import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader } from '../support/oauth';
 import { asTouch } from '../support/db/touch-row';
 import { importAuth } from '../support/auth-module';
-import { post, pwnedRange } from '../support/password';
+import {
+  post,
+  postStoredIdentifiers,
+  pwnedRange,
+  resetTokenIn,
+  resetWith,
+} from '../support/password';
+import { deleteVerificationsOf, verificationRowsOf } from '../support/db/verification-rows';
 import type { Message } from '@/lib/types';
 import { placeholderEmail } from '@/modules/identity';
+import type { SecretLink } from '@/modules/identity';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
 import { send } from '../support/mail';
@@ -47,13 +55,13 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  await deleteVerificationsOf(sql, DOMAIN);
   const mine = sql`select id from users where email like ${`%${DOMAIN}`}`;
   await sql`delete from sign_in_failures where user_id in (${mine})`;
   await sql`delete from workspace_members where user_id in (${mine})`;
   await sql`delete from sessions where user_id in (${mine})`;
   await sql`delete from accounts where user_id in (${mine})`;
   await sql`delete from users where email like ${`%${DOMAIN}`}`;
-  await sql`delete from verifications where identifier like 'reset-password:%'`;
   send.mockReset();
   startJob.mockClear();
 });
@@ -67,11 +75,6 @@ async function secretLinkRuns(): Promise<Record<string, unknown>[]> {
     .filter(([job]) => job === secretLinkMail)
     .map(([, args]) => (args as [Record<string, unknown>])[0]);
 }
-
-const resetTokens = async (id: string) =>
-  (
-    await sql`select identifier from verifications where value = ${id} and identifier like 'reset-password:%'`
-  ).map((row) => String(row.identifier).slice('reset-password:'.length));
 
 async function signUp() {
   const response = await post(auth, '/sign-up/email', {
@@ -94,7 +97,7 @@ describe('a secret-link mail starts its job with ids alone', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it('starts the reset mail with the account id, and the token Better Auth stored is not in it', async () => {
+  it('starts the reset mail with the account id, and neither what is stored nor the token its step mails is in it', async () => {
     await signUp();
     await asTouch(sql, (tx) => tx`update users set email_verified = true where email = ${OWNER}`);
     startJob.mockClear();
@@ -104,11 +107,46 @@ describe('a secret-link mail starts its job with ids alone', () => {
     const id = await userId();
     const runs = await secretLinkRuns();
     expect(runs).toEqual([{ kind: 'reset', userId: id, authBase: expect.any(String) }]);
-    const [token] = await resetTokens(id);
-    // Precondition: a token exists, so its absence from the run is meaningful.
+    expect(JSON.stringify(runs)).not.toContain(DOMAIN);
+    const stored = (await verificationRowsOf(sql, id)).map((row) => row.identifier);
+    // Precondition: the request stored a row, so its absence from the run is meaningful.
+    expect(stored.length).toBeGreaterThan(0);
+    for (const identifier of stored) {
+      expect(JSON.stringify(runs)).not.toContain(identifier.replace(/^reset-password:/, ''));
+    }
+
+    const { secretLinkStep } = await import('@/modules/identity/jobs/secret-link-mail-steps');
+    delivered.length = 0;
+    expect(await secretLinkStep(runs[0] as SecretLink)).toBe(true);
+    const token = resetTokenIn(delivered[0]!.text);
+    // Precondition: the step mailed a token, so its absence from the run is meaningful.
     expect(token).toBeTruthy();
     expect(JSON.stringify(runs)).not.toContain(token);
-    expect(JSON.stringify(runs)).not.toContain(DOMAIN);
+    expect((await resetWith(auth, token!, WRONG)).status).toBe(200);
+  });
+
+  it('stores the row Better Auth writes at the request in no form that can be posted back as a token', async () => {
+    await signUp();
+    await asTouch(sql, (tx) => tx`update users set email_verified = true where email = ${OWNER}`);
+    expect((await post(auth, '/request-password-reset', { email: OWNER })).status).toBe(200);
+    const id = await userId();
+    // Only the request has run: the mail's step is held, so every row is the one written at the request.
+    const before = await verificationRowsOf(sql, id);
+    expect(before.length).toBeGreaterThan(0);
+
+    const answers = await postStoredIdentifiers(
+      auth,
+      before.map((row) => row.identifier),
+      WRONG,
+    );
+
+    expect(
+      answers.filter((answer) => answer.status !== 400 || answer.code !== 'INVALID_TOKEN'),
+    ).toEqual([]);
+    expect(await verificationRowsOf(sql, id)).toEqual(before);
+    expect((await post(auth, '/sign-in/email', { email: OWNER, password: RIGHT })).status).toBe(
+      200,
+    );
   });
 
   it('starts the lockout mail with the account id and the lock length, and no token', async () => {
@@ -127,7 +165,7 @@ describe('a secret-link mail starts its job with ids alone', () => {
       { kind: 'lockout', userId: id, authBase: expect.any(String), minutes: 1 },
     ]);
     // The job mints the lockout link's token when it sends, so nothing is stored yet for the run to carry.
-    expect(await resetTokens(id)).toEqual([]);
+    expect(await verificationRowsOf(sql, id)).toEqual([]);
   });
 
   it('tries the mail once itself when the run cannot be started', async () => {

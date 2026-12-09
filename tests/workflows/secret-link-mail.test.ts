@@ -3,12 +3,18 @@ import postgres from 'postgres';
 import { jwtVerify } from 'jose';
 import { getRun, start } from 'workflow/api';
 import { waitForSleep } from '@workflow/vitest';
-import { hashToken } from '@/db/repository';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { verificationSigningSecret } from '@/lib/auth-secrets';
 import { secretLinkMail } from '@/modules/identity/jobs/secret-link-mail';
+import { placeholderEmail } from '@/modules/identity';
 import type { SecretLink } from '@/modules/identity';
 import { useTestDatabase } from '../support/db/database';
+import {
+  deleteVerificationsOf,
+  verificationRowsOf,
+  verificationsHold,
+} from '../support/db/verification-rows';
+import { resetTokenIn } from '../support/password';
 import { MAILPIT_URL, ORIGIN } from '../support/constants';
 import { requiredDelay } from '../support/waits';
 
@@ -23,6 +29,7 @@ useTestDatabase((client) => {
 
 let failNext = 0;
 const attempts: string[] = [];
+const attemptedTexts: string[] = [];
 const received: { to: string; subject: string; text: string }[] = [];
 
 // The stand-in answers fetch itself, not on a port: the local world finds its queue by this process's port, so a second listener would take its deliveries.
@@ -36,6 +43,7 @@ async function mailpit(input: RequestInfo | URL, init?: RequestInit): Promise<Re
     Text: string;
   };
   attempts.push(mail.To[0]!.Email);
+  attemptedTexts.push(mail.Text);
   if (failNext > 0) {
     failNext -= 1;
     return new Response('down', { status: 503 });
@@ -59,8 +67,9 @@ afterAll(async () => {
 beforeEach(async () => {
   failNext = 0;
   attempts.length = 0;
+  attemptedTexts.length = 0;
   received.length = 0;
-  await sql`delete from verifications where identifier like 'reset-password:%'`;
+  await deleteVerificationsOf(sql, DOMAIN);
 });
 
 let made = 0;
@@ -73,13 +82,6 @@ async function account(verified: boolean): Promise<{ id: string; email: string }
     returning id
   `;
   return { id: id as string, email };
-}
-
-async function resetRow(userId: string, token: string, minutes = 15): Promise<void> {
-  await sql`
-    insert into verifications (identifier, value, expires_at)
-    values (${`reset-password:${token}`}, ${userId}, ${new Date(Date.now() + minutes * 60_000)})
-  `;
 }
 
 async function askForChange(userId: string, pending: string): Promise<Date> {
@@ -141,23 +143,33 @@ describe('the secret-link mail run', () => {
     errors.mockRestore();
   });
 
-  it('sends the newest live reset token Better Auth holds, read when the step runs', async () => {
+  it('mails a reset token it makes as the step runs, storing it only as a hash that lives 15 minutes from then', async () => {
     const holder = await account(true);
-    await resetRow(holder.id, 'testwort-older-token');
-    await requiredDelay(5, 'the newer token must carry a later Postgres timestamp than the older');
-    await resetRow(holder.id, 'testwort-newest-token');
-    await resetRow(holder.id, 'testwort-expired-token', -1);
     const link: SecretLink = { kind: 'reset', userId: holder.id, authBase: AUTH_BASE };
+    const started = Date.now();
 
     const run = await start(secretLinkMail, [link]);
 
     await expect(run.returnValue).resolves.toBe(true);
+    const sent = Date.now();
     expect(received).toHaveLength(1);
     expect(received[0]!.to).toBe(holder.email);
+    const token = resetTokenIn(received[0]!.text);
+    // Precondition: the mail carries a token, so its absence from the table is meaningful.
+    expect(token).toBeTruthy();
     expect(linkIn(received[0]!.text, '/reset-password/')).toBe(
-      `${AUTH_BASE}/reset-password/testwort-newest-token?callbackURL=%2Freset-password`,
+      `${AUTH_BASE}/reset-password/${token}?callbackURL=%2Freset-password`,
     );
-    expect(JSON.stringify(link)).not.toContain('testwort-newest-token');
+    expect(await verificationsHold(sql, token!)).toBe(false);
+    const rows = await verificationRowsOf(sql, holder.id);
+    expect(
+      rows.filter(
+        (row) =>
+          row.expires_at.getTime() >= started + 15 * 60_000 - 1_000 &&
+          row.expires_at.getTime() <= sent + 15 * 60_000 + 1_000,
+      ),
+    ).not.toEqual([]);
+    expect(JSON.stringify(link)).not.toContain(token);
   });
 
   it('mints the lockout mail reset link as it sends, storing only its hash', async () => {
@@ -170,17 +182,16 @@ describe('the secret-link mail run', () => {
     await expect(run.returnValue).resolves.toBe(true);
     expect(received).toHaveLength(1);
     expect(received[0]!.to).toBe(holder.email);
-    const token = received[0]!.text.match(/\/reset-password\/(lock\.[^\s\]?]+)/)?.[1];
+    const token = resetTokenIn(received[0]!.text);
+    // Precondition: the mail carries a token and the account holds a row for it, so the token's absence is meaningful.
     expect(token).toBeTruthy();
-    const rows = await sql`select identifier from verifications where value = ${holder.id}`;
-    expect(rows).toHaveLength(1);
-    expect(String(rows[0]!.identifier)).toBe(`reset-password:lock.${hashToken(token!)}`);
+    expect((await verificationRowsOf(sql, holder.id)).length).toBeGreaterThan(0);
+    expect(await verificationsHold(sql, token!)).toBe(false);
   });
 
   it('logs and returns false when every attempt fails', async () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const holder = await account(true);
-    await resetRow(holder.id, 'testwort-lost-token');
     failNext = 99;
 
     const run = await start(secretLinkMail, [
@@ -191,23 +202,28 @@ describe('the secret-link mail run', () => {
     // Precondition: the step was retried, so false follows the last retry and not the first refusal.
     expect(attempts.length).toBeGreaterThan(1);
     expect(received).toHaveLength(0);
+    const tokens = attemptedTexts.map(resetTokenIn);
+    // Precondition: each refused attempt carried a token, so its absence from the log is meaningful.
+    expect(tokens.length).toBeGreaterThan(1);
+    expect(tokens.every(Boolean)).toBe(true);
     const logged = errors.mock.calls.map((call) => String(call[0])).join('\n');
     expect(logged).toContain(`the reset mail to user ${holder.id} was not sent`);
-    expect(logged).not.toContain('testwort-lost-token');
+    for (const token of tokens) expect(logged).not.toContain(token);
     errors.mockRestore();
   });
 
-  it('sends nothing when there is nothing left to verify or reset', async () => {
+  it('sends nothing when there is nothing left to verify, or no proved address to reset', async () => {
     const verified = await account(true);
     const unverified = await account(false);
-    await resetRow(unverified.id, 'testwort-unproved-token');
+    const placeholder = await account(true);
+    await sql`update users set email = ${placeholderEmail('google', placeholder.id)} where id = ${placeholder.id}`;
 
     const runs = await Promise.all([
       start(secretLinkMail, [
         { kind: 'verification', userId: verified.id, authBase: AUTH_BASE, next: null },
       ]),
       start(secretLinkMail, [{ kind: 'reset', userId: unverified.id, authBase: AUTH_BASE }]),
-      start(secretLinkMail, [{ kind: 'reset', userId: verified.id, authBase: AUTH_BASE }]),
+      start(secretLinkMail, [{ kind: 'reset', userId: placeholder.id, authBase: AUTH_BASE }]),
     ]);
 
     for (const run of runs) await expect(run.returnValue).resolves.toBe(false);

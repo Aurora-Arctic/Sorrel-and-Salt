@@ -1,7 +1,7 @@
-import { and, eq, gt, inArray, isNotNull, like, not, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, not, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { workspaceMembers, workspaces } from '../../modules/coven/schema/workspaces';
-import { accounts, passkeys, verifications } from '../../modules/identity/schema/auth';
+import { accounts, passkeys } from '../../modules/identity/schema/auth';
 import { userPrivilegeChanges } from '../../modules/identity/schema/user-privilege-changes';
 import { users } from '../../modules/identity/schema/users';
 import { userAccessPauses } from '../../modules/identity/schema/user-access-pauses';
@@ -13,7 +13,6 @@ import { newestFirst, notSoftDeleted } from './predicates';
 import { existsByKey, selectFrom, whenIds } from './select';
 import { nameOrEmailHolds, notStandIn } from './user-filters';
 import { timeoutStands } from './support';
-import { LOCKOUT_IDENTIFIER_PREFIX, RESET_IDENTIFIER_PREFIX } from './tokens';
 import { pauseStands } from './user-access-pauses';
 import type {
   AuditWriter,
@@ -231,31 +230,6 @@ export async function findHoldsPasskey(userId: string): Promise<boolean> {
     and(notSoftDeleted(passkeys), eq(passkeys.userId, userId)),
   );
   return rows.length > 0;
-}
-
-/**
- * The token of this user's newest unexpired reset link, as Better Auth stores it in `verifications`, or `undefined`. A lockout
- * link is stored as a hash and never read back. Read by the reset mail's step when it sends, so the job's run never carries the token.
- */
-export async function findNewestResetToken(
-  userId: string,
-  now: Date = new Date(),
-): Promise<string | undefined> {
-  const rows = await selectFrom(
-    verifications,
-    and(
-      notSoftDeleted(verifications),
-      eq(verifications.value, userId),
-      like(verifications.identifier, `${RESET_IDENTIFIER_PREFIX}%`),
-      not(like(verifications.identifier, `${LOCKOUT_IDENTIFIER_PREFIX}%`)),
-      gt(verifications.expiresAt, now),
-    ),
-  );
-  const newest = rows.reduce<(typeof rows)[number] | undefined>(
-    (best, row) => (!best || row.createdAt > best.createdAt ? row : best),
-    undefined,
-  );
-  return newest?.identifier.slice(RESET_IDENTIFIER_PREFIX.length);
 }
 
 export function userWrites({

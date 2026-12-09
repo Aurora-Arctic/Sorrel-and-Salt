@@ -152,6 +152,13 @@ export type Role = 'owner' | 'member' | 'viewer';
 
 export type Sql = postgres.Sql | postgres.TransactionSql;
 
+/** A `verifications` row as a reader of the table sees it. */
+export interface VerificationRow {
+  identifier: string;
+  value: string;
+  expires_at: Date;
+}
+
 export interface InsertWorkspaceOptions {
   // Only when a test needs a fixed address; otherwise it comes from the name.
   slug?: string;
