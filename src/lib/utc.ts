@@ -127,6 +127,26 @@ export function isRealCalendarDay(text: string): boolean {
   return !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === text;
 }
 
+export function relativePhrase(_at: Date, _now: Date = new Date()): string {
+  throw new Error('Not implemented');
+}
+
+export function clockTime(_at: Date): string {
+  throw new Error('Not implemented');
+}
+
+export function localIsoDay(_date: Date): string {
+  throw new Error('Not implemented');
+}
+
+export function longDayInZone(_at: Date, _timeZone?: string): string {
+  throw new Error('Not implemented');
+}
+
+export function shortDayOfYearInZone(_at: Date, _timeZone?: string): string {
+  throw new Error('Not implemented');
+}
+
 /** How a pause or time-out ends, as a phrase after its subject: "until <date>", or `noEnd` where it has no end. */
 export function untilPhrase(
   until: Date | null,

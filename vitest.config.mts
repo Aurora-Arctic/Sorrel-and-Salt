@@ -92,8 +92,14 @@ export const NOT_UNIT = [...DB_FILES, 'tests/rsc/**', 'tests/e2e/**', 'tests/wor
 
 // The `.ts` tests that need a browser's `location` all the same: Better Auth's
 // client reads `window.location.origin` and `document.cookie`, and the MSW
-// helpers' test fetches the relative `/api/graphql` the helpers match.
-export const DOM_TS = ['tests/lib/auth-client.test.ts', 'tests/support/msw/graphql.test.ts'];
+// helpers' test fetches the relative `/api/graphql` the helpers match. The
+// viewer's-zone test needs `dom`'s forks instead: a worker thread cannot change
+// the zone by setting TZ, and `unit` runs in threads.
+export const DOM_TS = [
+  'tests/lib/auth-client.test.ts',
+  'tests/support/msw/graphql.test.ts',
+  'tests/lib/utc-viewer-zone.test.ts',
+];
 
 // Five projects: `unit` in node and `dom` in happy-dom, both with MSW refusing any
 // request a test did not register; `db` and `db-mocking` against local

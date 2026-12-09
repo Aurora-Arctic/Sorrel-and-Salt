@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clockTime,
+  dayInUtc,
   expiryOfDay,
   inUtc,
   isCalendarDay,
   isoDayInUtc,
+  localIsoDay,
+  longDayInZone,
   longMinuteInZone,
   untilPhrase,
   minuteInZone,
   printedDayOf,
+  relativePhrase,
+  shortDayOfYearInZone,
   shortMinuteInZone,
 } from '@/lib/utc';
 
@@ -100,6 +106,60 @@ describe('isCalendarDay', () => {
     '2026-11-10T00:00',
     '',
   ])('refuses %j', (text) => expect(isCalendarDay(text)).toBe(false));
+});
+
+describe('relativePhrase', () => {
+  const now = new Date('2026-10-21T12:00:00.000Z');
+  const ago = (ms: number) => new Date(now.getTime() - ms);
+  const MIN = 60_000;
+
+  it('picks the largest whole unit', () => {
+    expect(relativePhrase(ago(5 * MIN), now)).toBe('5 minutes ago');
+    expect(relativePhrase(ago(120 * MIN), now)).toBe('2 hours ago');
+    expect(relativePhrase(ago(3 * 24 * 60 * MIN), now)).toBe('3 days ago');
+    expect(relativePhrase(ago(14 * 24 * 60 * MIN), now)).toBe('2 weeks ago');
+    expect(relativePhrase(ago(400 * 24 * 60 * MIN), now)).toBe('1 year ago');
+  });
+
+  it('reads just now under a minute and for a moment ahead of the clock', () => {
+    expect(relativePhrase(ago(10_000), now)).toBe('just now');
+    expect(relativePhrase(new Date(now.getTime() + 5 * MIN), now)).toBe('just now');
+  });
+});
+
+describe('clockTime', () => {
+  it('reads the time of day as hours and minutes on a 12-hour clock, with am or pm held to the time by a no-break space', () => {
+    expect(clockTime(new Date(2026, 9, 27, 14, 2, 59))).toBe('2:02 pm');
+    expect(clockTime(new Date(2026, 9, 27, 9, 5))).toBe('9:05 am');
+    expect(clockTime(new Date(2026, 9, 27, 0, 30))).toBe('12:30 am');
+  });
+});
+
+describe('localIsoDay', () => {
+  it('writes the day of a date built from local parts as YYYY-MM-DD, late in the evening too', () => {
+    expect(localIsoDay(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
+  });
+});
+
+// An instant late on 17 November in UTC is already 18 November in Auckland (UTC+13 in summer).
+const LATE_UTC = new Date('2026-11-17T23:30:00.000Z');
+
+describe('longDayInZone', () => {
+  it('writes the day, the month in full and the year in the zone given', () => {
+    expect(longDayInZone(LATE_UTC, 'UTC')).toBe('17 November 2026');
+    expect(longDayInZone(LATE_UTC, 'Pacific/Auckland')).toBe('18 November 2026');
+  });
+
+  it('is what dayInUtc writes when the zone is UTC', () => {
+    expect(longDayInZone(LATE_UTC, 'UTC')).toBe(dayInUtc(LATE_UTC));
+  });
+});
+
+describe('shortDayOfYearInZone', () => {
+  it('writes the day and the short month, with no year, in the zone given', () => {
+    expect(shortDayOfYearInZone(LATE_UTC, 'UTC')).toBe('17 Nov');
+    expect(shortDayOfYearInZone(LATE_UTC, 'Pacific/Auckland')).toBe('18 Nov');
+  });
 });
 
 describe('untilPhrase', () => {

@@ -139,7 +139,7 @@ what it scans — an empty listing satisfies every `toEqual([])`.
 
 - **`unit`** — `environment: 'node'`, `globals: true`. `include`s
   `tests/**/*.test.ts`, excluding every file `db` runs, `tests/rsc/**`,
-  `tests/e2e/**` and the two `DOM_TS` files `dom`
+  `tests/e2e/**` and the `DOM_TS` files `dom`
   claims (below). `db`'s files are listed by a `globSync` when the config
   loads rather than excluded as two trees, since Vitest's `exclude` takes no
   negation and `DB_FREE` could not be carved back out of them; a file added
@@ -177,7 +177,11 @@ what it scans — an empty listing satisfies every `toEqual([])`.
   `location` all the same — `tests/lib/auth-client.test.ts`, because Better
   Auth's client reads `window.location.origin` and `document.cookie`, and
   `tests/support/msw/graphql.test.ts`, which fetches the relative
-  `/api/graphql` the helpers match — with `unit`'s excludes. The extension
+  `/api/graphql` the helpers match — and one `.ts` test that needs `dom`'s
+  separate processes (`pool: 'forks'`): `tests/lib/utc-viewer-zone.test.ts`
+  sets `TZ` to test the viewer's own zone, and a change to `TZ` takes effect
+  in a process of its own but not in `unit`'s worker threads. `dom` takes
+  `unit`'s excludes. The extension
   is the rule: a `.tsx` test renders and a `.ts` test does not, and
   happy-dom, jest-dom and React Testing Library together cost a `.ts` guard more
   than its own assertions do — `environment` was a third of CI's worker time
