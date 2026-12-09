@@ -1,10 +1,10 @@
 import { type ZodType, z } from 'zod';
 import { ValidationError } from './errors';
-import { limitMessage, parseQuantity, tidy, trimEnds } from './formats';
+import { countMessage, limitMessage, parseQuantity, tidy, trimEnds } from './formats';
 import type { FieldFormat } from './types';
 import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from './utc';
 import { QUANTITY_FORMAT_MESSAGE, amountProblem } from './quantity-rule';
-import { TEXT_MAX_LENGTH } from './text-limits';
+import { LIST_ITEM_MAX_LENGTH, TEXT_LIST_LIMIT, TEXT_MAX_LENGTH } from './text-limits';
 import type { ValidationIssue } from './types';
 
 // Apart from errors.ts so that stays schema-library-free (claude-docs/validation.md).
@@ -51,6 +51,20 @@ export const optionalText = (format: FieldFormat = tidy, limit: number = TEXT_MA
         .max(limit, { error: limitMessage(limit) })
         .nullish(),
     );
+
+/** Text a form sends whole, blank included, tidied by trimming and at most `limit` characters. */
+export const trimmedText = (limit: number = TEXT_MAX_LENGTH) =>
+  z
+    .string()
+    .trim()
+    .max(limit, { error: limitMessage(limit) });
+
+/** A list of `item` with at most `limit` entries, refused in the words the form shows (`countMessage`). */
+export const cappedList = <Item extends ZodType>(item: Item, limit: number) =>
+  z.array(item).max(limit, { error: countMessage(limit) });
+
+/** A list of short free texts, each tidied and none longer than `LIST_ITEM_MAX_LENGTH`, at most `TEXT_LIST_LIMIT` of them. */
+export const shortTextList = () => cappedList(trimmedText(LIST_ITEM_MAX_LENGTH), TEXT_LIST_LIMIT);
 
 /**
  * A stock or recipe amount: a number from 0 to what the columns hold with up to three decimals. Not a CHECK for the
