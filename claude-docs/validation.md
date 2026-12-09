@@ -68,9 +68,9 @@ hand-written ids and so refused a parent the service would have found.
 The text shapes every module shares are there too, so a message or
 a rule changes in one place:
 
-- **`requiredText(message)`**: trimmed, and blank or missing refused with
+- **`requiredText`**: trimmed, and blank or missing refused with
   the one message, since a blank is missing rather than a wrong value.
-- **`optionalText(format?)`**: trimmed, or tidied by `format` (a
+- **`optionalText`**: trimmed, or tidied by `format` (a
   reference field's, below), and a blank taken as `null`, the absence a
   column's non-blank CHECK accepts. A filter has no column, and wants no
   value as `undefined`, so `CompendiumFilter` maps `null` itself rather
@@ -93,6 +93,23 @@ number in a schema (`sorrel/schema-limits-are-named`).
   cap is counted after tidying, and the refusal reads "Keep this to N
   characters or fewer" (`limitMessage`). `trimmedText(limit)` is the same for
   text a form sends whole, blank included.
+- **Search text.** Text typed into a search box is capped at
+  `SEARCH_TEXT_MAX_LENGTH` (200 characters, phrases and exclusions counted),
+  also in `src/lib/text-limits.ts`. Every GraphQL field that takes search
+  text refuses a longer one through `assertSearchText` in
+  `src/lib/validation.ts`, called by the service. The one exception is
+  `compendiumMatches(name)`, which is a name and takes `TITLE_MAX_LENGTH`.
+  The screens cut before they ask, so a person never meets the refusal:
+  - A list page whose address holds a longer search uses its first 200
+    characters and says "The search uses its first 200 characters." under
+    the box (`cutSearch` in `src/lib/search-cut.ts`, `searchOf` in
+    `src/lib/search-params.ts`, and `SearchCutProvider` with
+    `useSearchCutNote` in `src/components/Field/search-cut.tsx`). At exactly
+    200 nothing is cut and nothing is said.
+  - A type-ahead cuts what it sends and says nothing; the box keeps what was
+    typed. The duplicate-name check cuts to `TITLE_MAX_LENGTH` with
+    `cutText`.
+  - Help search is separate: it reads only a question's first 20 words.
 - **Lists.** `cappedList(item, limit)` is a zod array with a `.max()`,
   refused as "Keep this to N entries or fewer" (`countMessage`).
   `shortTextList()` is a list of short texts, at most `TEXT_LIST_LIMIT`. A
