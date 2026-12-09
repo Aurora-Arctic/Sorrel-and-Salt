@@ -48,14 +48,18 @@ export function readCorrespondencePicks(picks: readonly string[]): string[] {
 
 /**
  * How a pick reads in the picker: "Element: Fire". A linked deity's value is its slug, so a pick no spell holds
- * reads as the slug's words ("Deity: Hecate Greek"); the counts carry "Hecate (Greek)" for the ones that exist.
+ * reads from `deityNames` (slug to "Hecate (Greek)", from the compendium) when given one, else as the slug's words
+ * ("Deity: Hecate Greek"); the counts carry the first form for the ones that exist.
  */
-export function correspondencePickLabel(pick: string): string {
+export function correspondencePickLabel(
+  pick: string,
+  deityNames?: ReadonlyMap<string, string>,
+): string {
   const parsed = parseCorrespondencePick(pick);
   if (!parsed) return pick;
   const value =
     parsed.kind === 'deityLink'
-      ? parsed.value.split('-').map(capitalise).join(' ')
+      ? (deityNames?.get(parsed.value) ?? parsed.value.split('-').map(capitalise).join(' '))
       : capitalise(parsed.value);
   return `${KIND_LABELS[parsed.kind]}: ${value}`;
 }
