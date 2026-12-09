@@ -465,8 +465,13 @@ Minted from the design and UX audit (M17.7). Findings: F-85; each is in `claude-
 
 _Acceptance criteria:_
 
-- The row-sliding hook and the GraphQL documents move out of the two ingredient-form files, and the spell builder and reference panel split by job.
-- No file in the list stays over 300 lines with mixed jobs.
+- No GraphQL document is declared in `IngredientForm/index.tsx`, `duplicates.tsx`, or `reference-panel.tsx`: all twelve are in `src/components/IngredientForm/documents.ts`, and `npm run codegen` leaves `src/gql/` unchanged.
+- `IngredientForm/duplicates.tsx` holds `NameField` alone: the row-sliding hook is in `use-sliding-rows.ts`, the duplicate lookup in `use-duplicate-warning.ts`, and the match rows in `match-list.tsx`.
+- `IngredientForm/reference-panel.tsx` holds the panel and its form: the field specs and the input mapping are in `reference-fields.ts`, and the panel's small pieces in `reference-panel-parts.tsx`.
+- `IngredientForm/index.tsx` assembles the form: sending and queueing a write is in `use-ingredient-writes.ts`, and when and how the form saves is in `use-ingredient-saves.ts`.
+- `SpellBuilder/index.tsx` assembles the spell form: its values and resolver are in `values.ts`, and its save path is in `use-spell-saves.ts`.
+- None of the four files is over 300 lines unless it holds one job, and the PR body names each file still over 300 lines with its one job.
+- Behaviour does not change: no test's assertions change, and the only edits under `tests/` are import paths and a comment.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.27 — Extend The Pagination Guard To Page-Level Reads** · 3h
