@@ -6,7 +6,7 @@ import type {
   helpArticles,
 } from '../../modules/help/schema/help-articles';
 
-import type { ExtractTablesWithRelations, SQL, SQLWrapper } from 'drizzle-orm';
+import type { ExtractTablesWithRelations, SQL, SQLWrapper, Subquery } from 'drizzle-orm';
 import type { AnyPgColumn, PgTable, PgTransaction } from 'drizzle-orm/pg-core';
 import type { PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
 import type { supportReplies } from '../../modules/support/schema/support-replies';
@@ -206,8 +206,8 @@ export type AggregateJoin = {
   on: SQL | undefined;
 } & (
   | { table: PgTable; source?: never }
-  /** A derived relation, written as an aliased subquery: it carries its own filters, so none is added to it. */
-  | { source: SQL; table?: never }
+  /** A derived relation, an aliased subquery that carries its own filters, so none is added to it. */
+  | { source: Subquery; table?: never }
 );
 
 /** The joined row takes no filter of its own; alias it when a correlated `where` reads the table too. */
@@ -1311,11 +1311,7 @@ export interface GrimoireQuery {
    * readable spell here lists nothing.
    */
   makerIds?: readonly string[];
-  /**
-   * One list per correspondence picker. Picks within one list are alternatives; every list given must hold. A spell holds a value
-   * when one of its steps' ingredients, or the form a step names, has it, trimmed and ignoring capitals, a removed ingredient included.
-   * `deities` holds a compendium deity's slug, or `typed:<name>` for a deity typed by hand or linked to a removed deity.
-   */
+  /** One list per correspondence picker; `deities` holds a compendium slug or `typed:<name>`. */
   celestialBodies?: readonly string[];
   zodiacSigns?: readonly string[];
   deities?: readonly string[];
@@ -1329,7 +1325,6 @@ export interface GrimoireFacetCounts {
   daysOfWeek: FacetCount[];
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
-  /** One per picker, each counting under every filter but its own picks. */
   celestialBodies: FacetCount[];
   zodiacSigns: FacetCount[];
   deities: DeityFacetCount[];
@@ -1337,7 +1332,7 @@ export interface GrimoireFacetCounts {
   colors: FacetCount[];
 }
 
-/** A deity's count: a compendium deity by its slug with its name and tradition, a typed one as `typed:<name>` with no tradition. */
+/** A deity count: `name` and `tradition` belong to a compendium deity, a typed one has no tradition. */
 export interface DeityFacetCount extends FacetCount {
   name: string;
   tradition?: string;
@@ -1519,4 +1514,19 @@ export type SignInFailureRow = typeof signInFailures.$inferSelect;
 /** What a slug read does with a hidden entry: left out unless the caller curates or is checking the address is free. */
 export interface SlugReach {
   includeHidden?: boolean;
+}
+
+/** One join of a `derivedUnion` arm; its `on` carries any tombstone filter itself. */
+export interface ArmJoin {
+  type: 'inner' | 'left';
+  table: PgTable;
+  on: SQL | undefined;
+}
+
+/** One `select` of a `derivedUnion`: every arm names the same fields, each sql field aliased. */
+export interface UnionArm {
+  fields: Record<string, unknown>;
+  from: PgTable;
+  joins?: ArmJoin[];
+  where: SQL | undefined;
 }

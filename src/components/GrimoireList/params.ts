@@ -12,13 +12,10 @@ import {
 
 // The grimoire's search parameters: the compendium's text and category filter with the match mode (claude-docs/components/ingredient-search.md,
 // "The parameter table"), no status, plus Moon Phases and Days of the Week (free text), Visibility (a fixed
-// pair), Coven Members (makers' ids, each checked, repeats dropped) and five correspondence pickers: Celestial
-// Bodies, Zodiac and Elements share the compendium's entries, Deities reads a slug or `typed:` and a name, and
-// Colours is free text.
+// pair) and Coven Members (makers' ids, each checked, repeats dropped).
 const { query, categories, categoryMode, celestialBodies, zodiac, elements } =
   COMPENDIUM_PARAMS.entries;
 
-/** A deity pick: a compendium deity's slug, or `typed:` and the name a spell holds. Anything else, and a repeat, is dropped. */
 function readDeityPicks(raw: Parameters<typeof list>[0]): string[] {
   const seen = new Set<string>();
   return list(raw).flatMap((pick) => {
@@ -68,7 +65,7 @@ export const GRIMOIRE_PARAMS = defineSearchParams({
     write: (value) => value,
     toVariable: (value) => (value.length > 0 ? value : undefined),
   }),
-  // Typed as plain text so a filter built in a test or story needs no cast; the read still drops a value outside the set and a repeat.
+  // Typed as plain text so a story needs no cast; the read still drops values outside the set.
   elements: {
     ...(elements as SearchParam<string[]>),
     read: (raw) => [...new Set(elements.read(raw))],

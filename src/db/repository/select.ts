@@ -11,8 +11,9 @@ import {
   sql,
   type SQL,
   type SQLWrapper,
+  type Subquery,
 } from 'drizzle-orm';
-import { PgColumn, PgTable } from 'drizzle-orm/pg-core';
+import { PgColumn, PgTable, unionAll } from 'drizzle-orm/pg-core';
 // The choke point the rule exists to protect: lint refuses any other import of the client (claude-docs/db/soft-delete.md, "Soft-delete filtering and the partial-index convention").
 // oxlint-disable-next-line no-restricted-imports
 import { db } from '../connection';
@@ -36,6 +37,7 @@ import type {
   SortColumn,
   SortPart,
   ReadRow,
+  UnionArm,
 } from './types';
 
 /**
@@ -379,6 +381,47 @@ export function existsInIncludingSoftDeleted<TTable extends PgTable>(
     db
       .select({ one: sql`1` })
       .from(table as never)
+      .where(where),
+  );
+}
+
+/**
+ * An aliased subquery over the `UNION ALL` of `arms`, narrowed and reshaped by `over`. The arms carry their own filters,
+ * so a join to it (`AggregateJoin.source`) or `existsOver` adds none.
+ */
+export function derivedUnion<TColumn extends string>(
+  alias: string,
+  arms: readonly [UnionArm, UnionArm, ...UnionArm[]],
+  over: (union: Record<string, SQL>) => { fields: Record<TColumn, unknown>; where?: SQL },
+): Subquery & Record<TColumn, SQL> {
+  const built = arms.map(({ fields, from, joins = [], where }) => {
+    const query = db
+      .select(fields as never)
+      .from(from as never)
+      .$dynamic();
+    for (const { type, table, on } of joins) {
+      if (type === 'inner') query.innerJoin(table, on);
+      else query.leftJoin(table, on);
+    }
+    return query.where(where);
+  });
+  const union = (unionAll as (...queries: unknown[]) => { as(name: string): Subquery })(
+    ...built,
+  ).as('arms') as Subquery & Record<string, SQL>;
+  const { fields, where } = over(union);
+  return db
+    .select(fields as never)
+    .from(union)
+    .where(where)
+    .as(alias) as never;
+}
+
+/** A correlated `EXISTS` over a `derivedUnion`, whose arms hold the filters; `where` names the outer row by its columns. */
+export function existsOver(derived: Subquery, where: SQL | undefined): SQL {
+  return exists(
+    db
+      .select({ one: sql`1` })
+      .from(derived)
       .where(where),
   );
 }

@@ -17,7 +17,6 @@ interface GrimoireFacetChoice {
   value: string;
   label: string;
   count: number;
-  /** The heading the option is listed under: a compendium deity's tradition. */
   group?: string;
 }
 

@@ -37,10 +37,8 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 // each page whole. Dialogs: claude-docs/design-decisions/grimoire.md, "The spell builder is a modal".
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
-/** A deity slug read as words, for a compendium deity the compendium no longer holds: "testhecate-testgreek" is "Testhecate Testgreek". */
 const slugWords = (slug: string) => titleCase(slug.replace(/-/g, ' '));
 
-/** The compendium's name for each picked compendium deity no spell holds, read (cached) only when there is one. */
 async function unheldDeityNames(
   picked: readonly string[],
   found: readonly { value: string }[] = [],
@@ -54,10 +52,7 @@ async function unheldDeityNames(
   return new Map(deities.map(({ slug, name }) => [slug, name]));
 }
 
-/**
- * The facets' choices from their counts. A pick no spell holds under the other filters is still
- * offered at 0 and keeps its chip, compared ignoring capitals; Visibility is the fixed pair, always shown.
- */
+/** A pick no spell holds under the other filters is still offered at 0, compared ignoring capitals. */
 function facetsOf(
   filter: GrimoireListFilter,
   counts: Awaited<ReturnType<typeof readGrimoireFacetCounts>>,

@@ -14,6 +14,7 @@ import {
 } from './category-arms';
 import {
   CORRESPONDENCE_PICKERS,
+  type PickerKind,
   correspondenceArms,
   correspondencePairs,
 } from './spell-correspondences';
@@ -231,35 +232,32 @@ export async function findGrimoireFacetCounts(
     }) as Promise<TRow[]>;
   };
   // A picker counts the pairs of its own kind, each value once however many spells' steps hold it.
-  const pairsOf = (kind: string) => [
-    {
-      type: 'inner' as const,
-      source: sql`(${correspondencePairs(membership, sql`vals.kind = ${kind}`)}) as corr`,
-      on: sql`corr.spell_id = ${spells.id}`,
-    },
-  ];
-  const picker = (key: (typeof CORRESPONDENCE_PICKERS)[number][0], kind: string) =>
-    read(
+  const picker = (key: (typeof CORRESPONDENCE_PICKERS)[number][0], kind: PickerKind) => {
+    const corr = correspondencePairs(membership, kind);
+    return read(
       key,
-      sql<string>`mode() within group (order by corr.label)`,
-      sql`corr.folded`,
+      sql<string>`mode() within group (order by ${corr.label})`,
+      sql`${corr.folded}`,
       undefined,
-      pairsOf(kind),
+      [{ type: 'inner', source: corr, on: eq(corr.spellId, spells.id) }],
     );
-  const deityPicker = () =>
-    read<DeityFacetCount>(
+  };
+  const deityPicker = () => {
+    const corr = correspondencePairs(membership, 'deity');
+    return read<DeityFacetCount>(
       'deities',
-      sql<string>`mode() within group (order by corr.label)`,
-      sql`corr.folded`,
+      sql<string>`mode() within group (order by ${corr.label})`,
+      sql`${corr.folded}`,
       undefined,
-      pairsOf('deity'),
+      [{ type: 'inner', source: corr, on: eq(corr.spellId, spells.id) }],
       {
-        name: sql<string | null>`mode() within group (order by corr.name)`,
-        tradition: sql<string | null>`max(corr.tradition)`,
+        name: sql<string | null>`mode() within group (order by ${corr.name})`,
+        tradition: sql<string | null>`max(${corr.tradition})`,
       },
     ).then((rows) =>
       rows.map(({ tradition, ...row }) => (tradition === null ? row : { ...row, tradition })),
     );
+  };
   const text = (column: TextColumn) =>
     [
       sql<string>`mode() within group (order by btrim(${column}))`,
