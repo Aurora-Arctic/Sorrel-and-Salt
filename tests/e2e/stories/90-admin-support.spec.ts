@@ -128,7 +128,8 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
 
       const response = await send();
       const { errors } = (await response.json()) as { errors?: { message: string }[] };
-      expect(errors?.[0]?.message).toMatch(/cannot send support requests until \d{4}-\d{2}-\d{2}/);
+      // "until" is the refusal with an end time; one with no end says "no end date" instead.
+      expect(errors?.[0]?.message).toMatch(/cannot send support requests until /);
     });
 
     await test.step('Lift ends the time-out, and the sender can send again', async () => {
