@@ -28,6 +28,7 @@ export const ListBodySkeleton = ({
   density,
   tableClassName,
   sortable = [],
+  columnClasses = {},
   count = 6,
 }: ListBodySkeletonProps): ReactElement => {
   const cardAt = (at: number) =>
@@ -49,6 +50,10 @@ export const ListBodySkeleton = ({
     ...(actions.includes(heading) && { action: 'corner' as const }),
     ...(hidden.includes(heading) && { hiddenHeading: true }),
     ...(sortable.includes(heading) && { sort: PLACEHOLDER_SORT }),
+    ...(columnClasses[heading] && {
+      className: columnClasses[heading],
+      headingClassName: columnClasses[heading],
+    }),
   }));
   return (
     <StackTable

@@ -101,6 +101,7 @@ function Table(props: PlateElementProps): ReactElement {
   return (
     <PlateElement {...props}>
       <TableFrame label={`Table ${place}`}>
+        {/* Not DataTable: Plate owns the rows and cells, so the table cannot be built from columns. */}
         <table className="data-table">
           <thead>{head}</thead>
           <tbody>{body}</tbody>

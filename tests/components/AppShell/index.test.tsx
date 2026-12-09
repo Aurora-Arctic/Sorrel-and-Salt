@@ -85,6 +85,33 @@ describe('AppShell', () => {
     );
   });
 
+  // Staff Help is a Keepers page served under /help/staff, so the bar marks Keepers there, and public Help marks none.
+  it.each(['/keepers', '/help/staff', '/help/staff/testwort-vocabularies/testwort-forms'])(
+    'marks Keepers as the current tab at %s',
+    (at) => {
+      pathname.mockReturnValue(at);
+      shell(ADMIN);
+
+      const nav = screen.getByRole('navigation', { name: 'Site' });
+      expect(within(nav).getByRole('link', { name: 'Keepers' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      expect(within(nav).getByRole('link', { name: 'Curator' })).not.toHaveAttribute(
+        'aria-current',
+      );
+    },
+  );
+
+  it('marks no tab as current on public Help', () => {
+    pathname.mockReturnValue('/help/testwort-guide');
+    shell(ADMIN);
+
+    const nav = screen.getByRole('navigation', { name: 'Site' });
+    expect(within(nav).getByRole('link', { name: 'Keepers' })).toBeInTheDocument();
+    expect(within(nav).queryAllByRole('link', { current: 'page' })).toEqual([]);
+  });
+
   it('sends a keeper in no coven to the /coven landing, which offers the create page', () => {
     shell(ADMIN, []);
 

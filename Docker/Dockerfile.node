@@ -195,6 +195,12 @@ cat > /opt/review-bin/plannotator <<'WRAPPER'
 # environment and runs it directly.
 export PLANNOTATOR_REMOTE=1 PLANNOTATOR_PORT=19432-19436 PLANNOTATOR_SHARE=disabled
 export PLANNOTATOR_UPDATE_CHECK=0 PLANNOTATOR_JINA=0
+# Claude Code strips CLAUDE_CODE_OAUTH_TOKEN from commands it starts; take the container's copy.
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+  t=$({ tr '\0' '\n' < /proc/1/environ; } 2>/dev/null | sed -n 's/^CLAUDE_CODE_OAUTH_TOKEN=//p' | sed -n 1p)
+  [ -n "$t" ] && export CLAUDE_CODE_OAUTH_TOKEN="$t"
+  unset t
+fi
 exec /opt/plannotator/plannotator "$@"
 WRAPPER
 chmod 755 /opt/review-bin/plannotator /opt/review-bin/difft

@@ -126,9 +126,8 @@ describe('a secret-link mail starts its job with ids alone', () => {
     expect(runs).toEqual([
       { kind: 'lockout', userId: id, authBase: expect.any(String), minutes: 1 },
     ]);
-    const [token] = await resetTokens(id);
-    expect(token).toBeTruthy();
-    expect(JSON.stringify(runs)).not.toContain(token);
+    // The job mints the lockout link's token when it sends, so nothing is stored yet for the run to carry.
+    expect(await resetTokens(id)).toEqual([]);
   });
 
   it('tries the mail once itself when the run cannot be started', async () => {

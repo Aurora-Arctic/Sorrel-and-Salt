@@ -2,9 +2,14 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { longMinuteInZone } from '@/lib/utc';
 import { printed } from '../../../../../support/printed-text';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { encodeCursor } from '@/lib/pagination';
-import type { PageRequest } from '@/lib/types';
+import type {
+  KeeperOpenedUser,
+  KeeperUserRow,
+  KeeperUsersPage,
+  KeeperUsersQuery,
+} from '@/modules/identity';
 import { filterForm, sent } from '../../../../../support/filter-form';
 import { emptyCellMark, rowCells } from '../../../../../support/table';
 import { requireAdminSession } from '../../../../../support/request-session';
@@ -12,72 +17,79 @@ import { router } from '../../../../../support/next-navigation';
 
 vi.mock('@/lib/request-session', () => import('../../../../../support/request-session'));
 
-// The rows' Approval controls hold the router, which only a mounted app provides.
-
-const listUsers = vi.fn();
-const countUsers = vi.fn();
-const providersOf = vi.fn();
-const holdsPasskey = vi.fn();
-const isPrimaryAdmin = vi.fn();
+// The page reads through one service; the action slot beside it still reads the pause state.
+const getKeeperUsersPage = vi.fn();
 const adminRoleChangePauseState = vi.fn();
-const usersForAdmin = vi.fn();
-const listedOnUserList = vi.fn();
-const listUserAccessPauses = vi.fn();
-const standingAccessPausesOf = vi.fn();
-vi.mock('@/modules/identity', () => ({
-  adminRoleChangePauseState,
-  countUsers,
-  holdsPasskey,
-  isPrimaryAdmin,
-  listedOnUserList,
-  listUserAccessPauses,
-  listUsers,
-  providersOf,
-  standingAccessPausesOf,
-  usersForAdmin,
-}));
+vi.mock('@/modules/identity', () => ({ adminRoleChangePauseState, getKeeperUsersPage }));
 
-const membershipsOf = vi.fn();
-vi.mock('@/modules/coven', () => ({ membershipsOf }));
-
-const standingTimeoutsOf = vi.fn();
-vi.mock('@/modules/support', () => ({ standingTimeoutsOf }));
-
-vi.mock('@/app/(shell)/keepers/support/reads', () => ({ readTimeoutsOf: vi.fn(async () => []) }));
+// The page reaches neither module itself: an empty mock fails any read of one.
+vi.mock('@/modules/coven', () => ({}));
+vi.mock('@/modules/support', () => ({}));
 
 const { default: AdminUsersPage } = await import('@/app/(shell)/keepers/(people)/users/page');
 const { default: UsersAction } = await import('@/app/(shell)/keepers/(people)/@action/users/page');
 
 const ADMIN = { userId: '6f1c2d4e-9b8a-4c3d-8e7f-0a1b2c3d4e5f', role: 'admin' } as const;
 
-const user = (index: number) => ({
-  id: `00000000-0000-0000-0000-0000000000${String(index).padStart(2, '0')}`,
+const idOf = (index: number) =>
+  `00000000-0000-0000-0000-0000000000${String(index).padStart(2, '0')}`;
+
+const row = (index: number, extra: Partial<KeeperUserRow> = {}): KeeperUserRow => ({
+  id: idOf(index),
   name: `Listed Fixture ${String(index).padStart(2, '0')}`,
   email: `listed-${index}@users.test`,
   role: 'user',
   canCreateWorkspace: false,
   createdAt: new Date('2026-03-04T05:06:07Z'),
   emailVerified: true,
+  agreedTermsVersion: null,
+  agreedDisclaimerVersion: null,
+  agreedEthicsVersion: null,
+  providers: [],
+  hasPasskey: false,
+  primaryAdmin: false,
+  ...extra,
 });
 
-const COVEN_ROW = {
-  workspaceId: '11111111-2222-4333-8444-555555555555',
-  userId: user(1).id,
-  role: 'owner',
-  joinedAt: new Date('2026-04-05T06:07:08Z'),
-  workspace: {
-    id: '11111111-2222-4333-8444-555555555555',
-    name: 'Fixture Coven',
-    slug: 'fixture-coven',
-  },
-};
+const cursorOf = (index: number) => encodeCursor({ key: [row(index).name], id: idOf(index) });
 
 const VIEWING_01 = 'User, Listed Fixture 01, listed-1@users.test';
 
-const entry = (index: number) => {
-  const node = user(index);
-  return { node, cursor: { key: [node.name], id: node.id } };
+const opened = (extra: Partial<KeeperOpenedUser> = {}): KeeperOpenedUser => {
+  const { supportTimeout: _t, accessPause: _p, ...user } = row(1, { hasPasskey: true });
+  return {
+    user,
+    memberships: [
+      {
+        workspaceId: '11111111-2222-4333-8444-555555555555',
+        name: 'Fixture Coven',
+        slug: 'fixture-coven',
+        role: 'owner',
+        joinedAt: new Date('2026-04-05T06:07:08Z'),
+      },
+    ],
+    timeouts: [],
+    pauses: [],
+    ...extra,
+  };
 };
+
+function answer(extra: Partial<KeeperUsersPage> = {}): KeeperUsersPage {
+  return {
+    users: [row(1, { providers: ['google'] }), row(2)],
+    pageInfo: {
+      startCursor: cursorOf(1),
+      endCursor: cursorOf(2),
+      hasNextPage: false,
+      hasPreviousPage: false,
+    },
+    position: { page: 1, pages: 1 },
+    totalCount: 2,
+    canImpersonate: false,
+    opened: undefined,
+    ...extra,
+  };
+}
 
 async function renderPage(params: Record<string, string> = {}) {
   const [action, page] = await Promise.all([
@@ -94,49 +106,21 @@ async function renderPage(params: Record<string, string> = {}) {
 
 function cellUnder(name: string, heading: string): HTMLElement {
   const headings = screen.getAllByRole('columnheader').map((header) => header.textContent);
-  const row = screen.getByRole('row', { name: new RegExp(name) });
-  return rowCells(row)[headings.indexOf(heading)] as HTMLElement;
+  const found = screen.getByRole('row', { name: new RegExp(name) });
+  return rowCells(found)[headings.indexOf(heading)] as HTMLElement;
 }
 
-function lastRequest(): PageRequest {
-  return listUsers.mock.calls[listUsers.mock.calls.length - 1]?.[2] as PageRequest;
+function lastAsk(): KeeperUsersQuery {
+  return getKeeperUsersPage.mock.calls[getKeeperUsersPage.mock.calls.length - 1]?.[1];
 }
 
 beforeEach(() => {
   requireAdminSession.mockReset();
   requireAdminSession.mockResolvedValue(ADMIN);
-  listUsers.mockReset();
-  listUsers.mockResolvedValue([entry(1), entry(2)]);
-  countUsers.mockReset();
-  countUsers.mockResolvedValue({ totalCount: 2, countBefore: 0 });
-  providersOf.mockReset();
-  providersOf.mockImplementation(async (_session, ids: string[]) =>
-    ids.map((_, index) => (index === 0 ? ['google'] : [])),
-  );
-  holdsPasskey.mockReset();
-  holdsPasskey.mockImplementation(async (_session, ids: string[]) => ids.map(() => false));
-  isPrimaryAdmin.mockReset();
-  isPrimaryAdmin.mockReturnValue(false);
+  getKeeperUsersPage.mockReset();
+  getKeeperUsersPage.mockResolvedValue(answer());
   adminRoleChangePauseState.mockReset();
   adminRoleChangePauseState.mockResolvedValue({ paused: false, canToggle: false });
-  usersForAdmin.mockReset();
-  usersForAdmin.mockImplementation(async (_session, ids: string[]) =>
-    ids.map((id) => (id === user(1).id ? user(1) : null)),
-  );
-  listedOnUserList.mockReset();
-  listedOnUserList.mockReturnValue(true);
-  listUserAccessPauses.mockReset();
-  standingAccessPausesOf.mockReset();
-  standingAccessPausesOf.mockImplementation(async (_session, ids: string[]) =>
-    ids.map(() => undefined),
-  );
-  standingTimeoutsOf.mockReset();
-  standingTimeoutsOf.mockImplementation(async (_session, ids: string[]) =>
-    ids.map(() => undefined),
-  );
-  listUserAccessPauses.mockResolvedValue([]);
-  membershipsOf.mockReset();
-  membershipsOf.mockImplementation(async (_session, ids: string[]) => ids.map(() => [COVEN_ROW]));
 });
 
 describe('the /keepers/users page', () => {
@@ -144,65 +128,53 @@ describe('the /keepers/users page', () => {
     requireAdminSession.mockRejectedValue(new Error('forbidden'));
 
     await expect(renderPage()).rejects.toThrow('forbidden');
-    expect(listUsers).not.toHaveBeenCalled();
-    expect(countUsers).not.toHaveBeenCalled();
+    expect(getKeeperUsersPage).not.toHaveBeenCalled();
     expect(adminRoleChangePauseState).not.toHaveBeenCalled();
-    expect(providersOf).not.toHaveBeenCalled();
   });
 
-  it("reads the first page of 25 and its count as the guard's session, with no filter", async () => {
+  it("asks the service once, as the guard's session, for the first page with no filter and no user", async () => {
     await renderPage();
 
-    expect(listUsers).toHaveBeenCalledOnce();
-    expect(listUsers).toHaveBeenCalledWith(
-      ADMIN,
-      { query: undefined, awaitingApproval: false },
-      {
-        limit: 26,
-        inverted: false,
-      },
-    );
-    expect(countUsers).toHaveBeenCalledOnce();
-    expect(countUsers).toHaveBeenCalledWith(
-      ADMIN,
-      { query: undefined, awaitingApproval: false },
-      entry(1).cursor,
-    );
-    expect(providersOf).toHaveBeenCalledWith(ADMIN, [user(1).id, user(2).id]);
+    expect(getKeeperUsersPage).toHaveBeenCalledExactlyOnceWith(ADMIN, {
+      query: '',
+      awaitingApproval: false,
+      role: undefined,
+      timedOut: false,
+      paused: false,
+      after: undefined,
+      before: undefined,
+      user: undefined,
+    });
   });
 
-  it('shows each user with the providers read for them', async () => {
+  it('shows each user with the providers the service read for them', async () => {
     await renderPage();
 
     expect(cellUnder('Listed Fixture 01', 'Logins')).toHaveTextContent('Google');
     expect(cellUnder('Listed Fixture 02', 'Logins').textContent).toBe(emptyCellMark());
   });
 
-  it("reads in one batch, as the guard's session, which users hold a passkey, and marks their rows", async () => {
-    holdsPasskey.mockImplementation(async (_session, ids: string[]) =>
-      ids.map((id) => id === user(2).id),
-    );
+  it('marks the rows the service says hold a passkey', async () => {
+    getKeeperUsersPage.mockResolvedValue(answer({ users: [row(1), row(2, { hasPasskey: true })] }));
     await renderPage();
 
-    expect(holdsPasskey).toHaveBeenCalledExactlyOnceWith(ADMIN, [user(1).id, user(2).id]);
     expect(screen.getByRole('cell', { name: /Passkey/ })).toBe(
       cellUnder('Listed Fixture 02', 'Logins'),
     );
   });
 
-  it('reads the page’s standing time-outs and pauses in one batch each, as the guard’s session, and marks each row', async () => {
+  it('marks each row with the standing time-out and pause the service read for it', async () => {
     const until = new Date('2026-11-20T09:30:00Z');
-    standingTimeoutsOf.mockImplementation(async (_session, ids: string[]) =>
-      ids.map((id) => ({ userId: id, until: id === user(1).id ? until : null })),
-    );
-    standingAccessPausesOf.mockImplementation(async (_session, ids: string[]) =>
-      ids.map((id) => (id === user(2).id ? { userId: id, until: null } : undefined)),
+    getKeeperUsersPage.mockResolvedValue(
+      answer({
+        users: [
+          row(1, { supportTimeout: { until } }),
+          row(2, { supportTimeout: { until: null }, accessPause: { until: null } }),
+        ],
+      }),
     );
     await renderPage();
 
-    const ids = [user(1).id, user(2).id];
-    expect(standingTimeoutsOf).toHaveBeenCalledExactlyOnceWith(ADMIN, ids);
-    expect(standingAccessPausesOf).toHaveBeenCalledExactlyOnceWith(ADMIN, ids);
     expect(
       within(cellUnder('Listed Fixture 01', 'Support')).getByText(
         `Timed out until ${printed(longMinuteInZone(until))}`,
@@ -220,11 +192,12 @@ describe('the /keepers/users page', () => {
   });
 
   it('labels the row the service says is the primary keeper, and no other', async () => {
-    isPrimaryAdmin.mockImplementation((node: { id: string }) => node.id === user(2).id);
+    getKeeperUsersPage.mockResolvedValue(
+      answer({ users: [row(1), row(2, { primaryAdmin: true })] }),
+    );
 
     await renderPage();
 
-    expect(isPrimaryAdmin).toHaveBeenCalledTimes(2);
     const primary = screen.getByRole('row', { name: /Listed Fixture 02/ });
     expect(within(primary).getByText('Primary Keeper')).toBeInTheDocument();
     const other = screen.getByRole('row', { name: /Listed Fixture 01/ });
@@ -244,8 +217,7 @@ describe('the /keepers/users page', () => {
     // `?awaiting` arrives as an empty string.
     await renderPage({ query: 'fixture', awaiting: '' });
 
-    expect(listUsers.mock.calls[0]?.[1]).toEqual({ query: 'fixture', awaitingApproval: true });
-    expect(countUsers.mock.calls[0]?.[1]).toEqual({ query: 'fixture', awaitingApproval: true });
+    expect(lastAsk()).toMatchObject({ query: 'fixture', awaitingApproval: true });
     expect(screen.getByLabelText('Name or Email')).toHaveValue('fixture');
     expect(screen.getByRole('switch', { name: 'Needs Approval' })).toBeChecked();
   });
@@ -253,9 +225,7 @@ describe('the /keepers/users page', () => {
   it('reads ?timed-out and ?paused as the time-out and pause filters', async () => {
     await renderPage({ 'timed-out': '', paused: '' });
 
-    const filter = { query: undefined, awaitingApproval: false, timedOut: true, paused: true };
-    expect(listUsers.mock.calls[0]?.[1]).toEqual(filter);
-    expect(countUsers.mock.calls[0]?.[1]).toEqual(filter);
+    expect(lastAsk()).toMatchObject({ awaitingApproval: false, timedOut: true, paused: true });
     expect(screen.getByRole('switch', { name: 'Support Timed Out' })).toBeChecked();
     expect(screen.getByRole('switch', { name: 'Access Paused' })).toBeChecked();
   });
@@ -264,24 +234,23 @@ describe('the /keepers/users page', () => {
   it('reads awaiting with a value as awaiting', async () => {
     await renderPage({ awaiting: '1' });
 
-    expect(listUsers.mock.calls[0]?.[1]).toEqual({ query: undefined, awaitingApproval: true });
+    expect(lastAsk()).toMatchObject({ awaitingApproval: true });
   });
 
-  it('reads on after a cursor, and back before one', async () => {
-    const cursor = { key: ['Listed Fixture 25'], id: user(25).id };
+  it('asks on after a cursor, and back before one', async () => {
+    const cursor = cursorOf(25);
 
-    await renderPage({ after: encodeCursor(cursor) });
-    expect(lastRequest()).toEqual({ after: cursor, limit: 26, inverted: false });
+    await renderPage({ after: cursor });
+    expect(lastAsk()).toMatchObject({ after: cursor, before: undefined });
 
-    await renderPage({ before: encodeCursor(cursor) });
-    expect(lastRequest()).toEqual({ before: cursor, limit: 26, inverted: true });
+    await renderPage({ before: cursor });
+    expect(lastAsk()).toMatchObject({ after: undefined, before: cursor });
   });
 
   it('reads ?role as the role filter', async () => {
     await renderPage({ role: 'admin' });
 
-    expect(listUsers.mock.calls[0]?.[1]).toEqual({ awaitingApproval: false, role: 'admin' });
-    expect(countUsers.mock.calls[0]?.[1]).toEqual({ awaitingApproval: false, role: 'admin' });
+    expect(lastAsk()).toMatchObject({ role: 'admin' });
     expect(filterSends('role')).toBe('admin');
   });
 
@@ -289,13 +258,24 @@ describe('the /keepers/users page', () => {
   it('reads a role it does not know as no role', async () => {
     await renderPage({ role: 'wizard' });
 
-    expect(listUsers.mock.calls[0]?.[1]).toEqual({ awaitingApproval: false });
+    expect(lastAsk().role).toBeUndefined();
     expect(filterSends('role')).toBe('');
   });
 
   it('links the pages either side, keeping the filter', async () => {
-    listUsers.mockResolvedValue(Array.from({ length: 26 }, (_, index) => entry(index + 1)));
-    countUsers.mockResolvedValue({ totalCount: 60, countBefore: 25 });
+    getKeeperUsersPage.mockResolvedValue(
+      answer({
+        users: Array.from({ length: 25 }, (_, index) => row(index + 1)),
+        pageInfo: {
+          startCursor: cursorOf(1),
+          endCursor: cursorOf(25),
+          hasNextPage: true,
+          hasPreviousPage: true,
+        },
+        position: { page: 2, pages: 3 },
+        totalCount: 60,
+      }),
+    );
 
     await renderPage({
       query: 'listed',
@@ -303,31 +283,30 @@ describe('the /keepers/users page', () => {
       role: 'user',
       'timed-out': '',
       paused: '',
-      after: encodeCursor(entry(0).cursor),
+      after: cursorOf(0),
     });
 
     const filter = '/keepers/users?query=listed&awaiting&role=user&timed-out&paused';
     expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute(
       'href',
-      `${filter}&after=${encodeURIComponent(encodeCursor(entry(25).cursor))}`,
+      `${filter}&after=${encodeURIComponent(cursorOf(25))}`,
     );
     expect(screen.getByRole('link', { name: 'Prev' })).toHaveAttribute(
       'href',
-      `${filter}&before=${encodeURIComponent(encodeCursor(entry(1).cursor))}`,
+      `${filter}&before=${encodeURIComponent(cursorOf(1))}`,
     );
   });
 });
 
 describe('the /keepers/users page, the user modal', () => {
-  it('reads the user and their covens as the guard’s session, and shows them in the modal', async () => {
-    holdsPasskey.mockImplementation(async (_session, ids: string[]) => ids.map(() => true));
-    await renderPage({ query: 'listed', user: user(1).id });
+  it('asks the service for the user ?user= names, and shows them and their covens in the modal', async () => {
+    getKeeperUsersPage.mockResolvedValue(answer({ opened: opened() }));
+    await renderPage({ query: 'listed', user: idOf(1) });
 
-    expect(usersForAdmin).toHaveBeenCalledExactlyOnceWith(ADMIN, [user(1).id]);
-    expect(listedOnUserList).toHaveBeenCalledWith(user(1).id);
-    expect(membershipsOf).toHaveBeenCalledExactlyOnceWith(ADMIN, [user(1).id]);
-    expect(providersOf).toHaveBeenCalledWith(ADMIN, [user(1).id]);
-    expect(holdsPasskey).toHaveBeenCalledWith(ADMIN, [user(1).id]);
+    expect(getKeeperUsersPage).toHaveBeenCalledExactlyOnceWith(
+      ADMIN,
+      expect.objectContaining({ query: 'listed', user: idOf(1) }),
+    );
     const dialog = screen.getByRole('dialog', { name: VIEWING_01 });
     expect(within(dialog).getAllByText('Passkey')[0]).toBeInTheDocument();
     expect(
@@ -336,33 +315,26 @@ describe('the /keepers/users page, the user modal', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('reads the newest 25 of the user’s access pauses as the guard’s session, and names who set and lifted each', async () => {
-    const ash = { ...user(3), name: 'Ash Warden' };
-    const ivy = { ...user(4), name: 'Ivy Keeper' };
-    listUserAccessPauses.mockResolvedValue([
-      {
-        node: {
-          id: 'p1',
-          userId: user(1).id,
-          until: null,
-          note: null,
-          createdAt: new Date('2026-08-01T00:00:00Z'),
-          createdBy: ash.id,
-          liftedAt: new Date('2026-08-02T00:00:00Z'),
-          liftedBy: ivy.id,
-        },
-        cursor: { key: [0], id: 'p1' },
-      },
-    ]);
-    usersForAdmin.mockImplementation(async (_session, ids: string[]) =>
-      ids.map((id) => [user(1), ash, ivy].find((found) => found.id === id) ?? null),
+  it('names who set and lifted each of the user’s access pauses the service read', async () => {
+    getKeeperUsersPage.mockResolvedValue(
+      answer({
+        opened: opened({
+          pauses: [
+            {
+              id: 'p1',
+              until: null,
+              note: null,
+              createdAt: new Date('2026-08-01T00:00:00Z'),
+              liftedAt: new Date('2026-08-02T00:00:00Z'),
+              setBy: { id: idOf(3), name: 'Ash Warden' },
+              liftedBy: { id: idOf(4), name: 'Ivy Keeper' },
+            },
+          ],
+        }),
+      }),
     );
-    await renderPage({ user: user(1).id });
+    await renderPage({ user: idOf(1) });
 
-    expect(listUserAccessPauses).toHaveBeenCalledExactlyOnceWith(ADMIN, user(1).id, {
-      limit: 25,
-      inverted: false,
-    });
     const access = within(screen.getByRole('dialog', { name: VIEWING_01 })).getByRole('region', {
       name: 'Site Access',
     });
@@ -373,30 +345,21 @@ describe('the /keepers/users page, the user modal', () => {
     ).toHaveTextContent('Set by Ash Warden · Lifted by Ivy Keeper');
   });
 
-  it('draws no Site Access section, and reads no pauses, on the primary admin', async () => {
-    isPrimaryAdmin.mockReturnValue(true);
-    await renderPage({ user: user(1).id });
+  // The service gives no pauses for the primary keeper and for the keeper's own account.
+  it('draws no Site Access section where the service gives the user no pauses', async () => {
+    getKeeperUsersPage.mockResolvedValue(answer({ opened: opened({ pauses: undefined }) }));
+    await renderPage({ user: idOf(1) });
 
     expect(screen.getByRole('dialog', { name: VIEWING_01 })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Site Access' })).toBeNull();
-    expect(listUserAccessPauses).not.toHaveBeenCalled();
   });
 
-  it('draws no Site Access section, and reads no pauses, on the admin’s own account', async () => {
-    requireAdminSession.mockResolvedValue({ ...ADMIN, userId: user(1).id });
-    await renderPage({ user: user(1).id });
-
-    expect(screen.getByRole('dialog', { name: VIEWING_01 })).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Site Access' })).toBeNull();
-    expect(listUserAccessPauses).not.toHaveBeenCalled();
-  });
-
-  it('opens no modal, and reads no user, without ?user=', async () => {
+  it('opens no modal, and asks for no user, without ?user=', async () => {
     await renderPage();
 
+    expect(lastAsk().user).toBeUndefined();
+    expect(screen.getByRole('row', { name: /Listed Fixture 01/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(usersForAdmin).not.toHaveBeenCalled();
-    expect(membershipsOf).not.toHaveBeenCalled();
   });
 
   it('links each name to its modal, keeping the filter', async () => {
@@ -404,7 +367,7 @@ describe('the /keepers/users page, the user modal', () => {
 
     expect(screen.getByRole('link', { name: 'Listed Fixture 02' })).toHaveAttribute(
       'href',
-      `/keepers/users?query=listed&role=user&user=${user(2).id}`,
+      `/keepers/users?query=listed&role=user&user=${idOf(2)}`,
     );
   });
 
@@ -414,7 +377,8 @@ describe('the /keepers/users page, the user modal', () => {
     [undefined, '/keepers/users?query=listed'],
     ['https://elsewhere.test', '/keepers/users?query=listed'],
   ])('closes a modal opened from %s to %s', async (from, closeTo) => {
-    await renderPage({ query: 'listed', user: user(1).id, ...(from && { from }) });
+    getKeeperUsersPage.mockResolvedValue(answer({ opened: opened() }));
+    await renderPage({ query: 'listed', user: idOf(1), ...(from && { from }) });
 
     await userEvent.click(
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }),
@@ -423,50 +387,36 @@ describe('the /keepers/users page, the user modal', () => {
     expect(router.replace).toHaveBeenCalledWith(closeTo, { scroll: false });
   });
 
-  // Hand-edited, or copied wrong: the list beneath is still the page asked for.
-  it('says the address names no user, opens no modal and reads no user, for an id that is not one', async () => {
-    await renderPage({ user: 'not-an-id' });
+  // Hand-edited, copied wrong, a user the service finds none of, or the seed's bootstrap user, which is live and off
+  // the list: the list beneath is still the page asked for.
+  it.each(['not-an-id', idOf(9)])(
+    'says the address names no user, and opens no modal, when the service opens none for ?user=%s',
+    async (raw) => {
+      await renderPage({ user: raw });
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(usersForAdmin).not.toHaveBeenCalled();
-    expect(membershipsOf).not.toHaveBeenCalled();
-    expect(screen.getByRole('row', { name: /Listed Fixture 01/ })).toBeInTheDocument();
-  });
-
-  it('says the address names no user, and opens no modal, for a user the service finds none of', async () => {
-    await renderPage({ user: user(9).id });
-
-    expect(usersForAdmin).toHaveBeenCalledWith(ADMIN, [user(9).id]);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-
-  // The seed’s bootstrap user is live, and off the list.
-  it('says the address names no user, and opens no modal, for a user the list leaves out', async () => {
-    listedOnUserList.mockReturnValue(false);
-
-    await renderPage({ user: user(1).id });
-
-    expect(listedOnUserList).toHaveBeenCalledWith(user(1).id);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
+      expect(lastAsk().user).toBe(raw);
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('row', { name: /Listed Fixture 01/ })).toBeInTheDocument();
+    },
+  );
 });
 
 describe('the /keepers/users page, impersonation', () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
-  it('offers it on each row where impersonation is on', async () => {
-    vi.stubEnv('ENABLE_IMPERSONATION', 'true');
-    vi.stubEnv('VERCEL_ENV', 'preview');
+  it('offers it on each row where the service says impersonation is on', async () => {
+    getKeeperUsersPage.mockResolvedValue(answer({ canImpersonate: true }));
     await renderPage();
 
     expect(
       screen.getByRole('button', { name: 'Impersonate Listed Fixture 01' }),
     ).toBeInTheDocument();
+  });
+
+  it('offers it on no row where the service says impersonation is off', async () => {
+    await renderPage();
+
+    expect(screen.getByRole('row', { name: /Listed Fixture 01/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Impersonate / })).not.toBeInTheDocument();
   });
 });
 

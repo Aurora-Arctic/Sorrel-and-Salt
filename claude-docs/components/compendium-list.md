@@ -40,9 +40,13 @@ The column draws the shared `CategoryChips` ([`category-chips.md`](category-chip
 
 At a frame of 75rem or more the column is at least 16.75rem of content (plus the cell inset on each side). That is the widest row of chips any of the 313 seeded entries shows with the compact, dot-less chips, measured in Chromium at a 16px root: Aspen's Ancestor Work and Communication with its +8 button and the row's 4px gaps, 266px (16.625rem), rounded up to the next 0.25rem. Narrower, the floor does not apply and the table scrolls instead of wrapping the chips.
 
+## The table fits its frame
+
+At 1280px the whole table fits its frame, so no column slides under the pinned Edit column at scroll 0. The Name and Formal Name cells (`.compendium-list__wraps`) may wrap, so the table narrows to its frame instead of holding its one-line width (1390px against a 1248px frame at 1280 with the e2e seed; 1248px after, Name 223 to 153px, Formal Name 265 to 173px). The Categories floor above is unchanged. Below the frame width the table still scrolls, as before. The Name cell is a flex row (`.compendium-list__name-cell`), the Quick Look button beside the name's link, so a name that wraps starts each line where its first line's text starts, never under the button; the last word and the link icon stay in one box. The row aligns to the top and the link is offset by half the difference between the button and one line, so the button is centred on the first line for a one-line and a wrapped name alike.
+
 ## The pinned Edit column
 
-- **The Edit column stays at the table's right edge** while the others scroll beneath it, in the neutral `sticky-action-column` mixin ([`styling.md`](../styling.md)). The +N panel is `layer('floating')`, above `$sticky-column-layer`, so it passes over the pinned pencils. The pencil's tip opens inside the cell's stacking context, to its left, so no later pinned cell reaches it.
+- **The Edit column stays at the table's right edge** while the others scroll beneath it, in the neutral `sticky-action-column` mixin ([`styling.md`](../styling.md)), which casts a soft shade (`$shadow-edge`) onto the columns sliding under it, so a heading it covers reads as scrolled. The Sourcing Score heading wraps to two lines to give that column less width. The +N panel is `layer('floating')`, above `$sticky-column-layer`, so it passes over the pinned pencils. The pencil's tip opens inside the cell's stacking context, to its left, so no later pinned cell reaches it.
 - **A row stays on one line while the table is a table.** `data-table--nowrap` alone does not hold the two flex rows, so `.compendium-list__forms` and the Categories cell's chip row are set to `flex-wrap: nowrap` too (the chip rule is scoped to the Categories cell, so cards elsewhere still wrap).
 
 ## The Reviewed filter and the shown switch

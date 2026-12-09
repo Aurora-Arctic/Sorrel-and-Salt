@@ -107,7 +107,7 @@ test('the Invitation Cards tab filters batches by status and Minted day without 
   await assertNoAccessibilityViolations(page);
 });
 
-test('the Card Sign-Ups tab is empty until a card is accepted, downloads as CSV and searches', async ({
+test('the Card Sign-Ups tab is empty until a card is accepted, offers no CSV while empty, and searches', async ({
   page,
 }) => {
   await signInAs(page, 'cards-admin-signups@admin-cards.test', ['discord'], 'admin');
@@ -116,9 +116,7 @@ test('the Card Sign-Ups tab is empty until a card is accepted, downloads as CSV 
   // Sweep gap: the empty Card Sign-Ups tab
   await assertNoAccessibilityViolations(page);
 
-  const csv = page.waitForEvent('download');
-  await page.getByRole('button', { name: /Download CSV/ }).click();
-  expect((await csv).suggestedFilename()).toBe('card-sign-ups.csv');
+  await expect(page.getByRole('button', { name: /Download CSV/ })).toBeDisabled();
 
   await page.getByRole('searchbox', { name: 'Name, Email or Batch' }).fill('nobody');
   await page.getByRole('searchbox', { name: 'Name, Email or Batch' }).press('Enter');

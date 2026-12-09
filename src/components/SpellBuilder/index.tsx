@@ -15,7 +15,7 @@ import {
   readMirror,
   useAutosave,
 } from '../../lib/autosave';
-import { GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
+import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
 import { placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
@@ -195,15 +195,6 @@ const STEPS_FAILED =
   "The spell's steps could not be loaded, so nothing can be saved. Reload the page to try again.";
 
 const RELOAD_FAILED = 'The latest version could not be loaded. Try again.';
-
-const FIX_FIELDS = 'Some fields need fixing before this can be saved.';
-
-/** The error a save throws for a form the browser's own check refused: a refusal, so the hook does not retry it. */
-const fieldsRefused = (): GraphQLClientError =>
-  new GraphQLClientError({
-    status: 400,
-    errors: [{ message: FIX_FIELDS, extensions: { code: 'VALIDATION' } }],
-  });
 
 const SpellBuilder = ({
   workspaceId,

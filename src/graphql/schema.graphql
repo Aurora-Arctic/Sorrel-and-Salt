@@ -6,9 +6,9 @@ input AgreementVersionInput {
 
 type AuditInfo {
   createdAt: DateTime!
-  createdBy: ID!
+  createdBy: ID
   updatedAt: DateTime!
-  updatedBy: ID!
+  updatedBy: ID
 }
 
 type Category {

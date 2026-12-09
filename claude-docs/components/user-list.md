@@ -1,6 +1,6 @@
 # UserList
 
-`src/components/UserList/` draws the filter, table and pager of `/keepers/users`. It is render-only and a server component: the page reads one page of users through the identity service and hands it over with the filter as asked and the hrefs of the pages either side ([`auth/admin-users.md`](../auth/admin-users.md)). The page reads each row's `primaryAdmin` from `isPrimaryAdmin`, the linked providers (`providersOf`) and whether each user holds a passkey (`holdsPasskey`), both identity, and the standing time-outs (`standingTimeoutsOf`, support) and access pauses (`standingAccessPausesOf`, identity) of the whole page in one query each, both under `assertSiteAdmin`.
+`src/components/UserList/` draws the filter, table and pager of `/keepers/users`. It is render-only and a server component: the page asks one identity service, `getKeeperUsersPage`, for everything it draws and hands it over with the filter as asked and the hrefs of the pages either side ([`auth/admin-users.md`](../auth/admin-users.md)). The service reads each row's `primaryAdmin` from `isPrimaryAdmin`, the linked providers (`providersOf`) and whether each user holds a passkey (`holdsPasskey`), both identity, and the standing time-outs (`findStandingSupportTimeoutsFor`, a repository finder) and access pauses (`standingAccessPausesOf`, identity) of the whole page in one query each, both under `assertSiteAdmin`.
 
 ## Contracts
 
@@ -66,6 +66,7 @@ The primary keeper's role carries a crown button named "Primary Keeper" with a t
 Built from the shared list primitives ([`styling.md`](../styling.md), "Designing a section"). The binding facts:
 
 - **Borders are separate, not collapsed**, so each rule belongs to its own cell; a collapsed rule belongs to the table's grid and the headings' hairline was drawn across the sticky Impersonate heading's red one. Mark columns are centred above the stacking width only, since a card leads each fact with its label.
+- **A stacked card pairs its short facts.** Under the stacking width Name, Email and Role take a line each, and the four marks, Terms and Signed Up sit two to a line, so a card is about half as tall.
 - **The history link, crown and locked control stay off [`IconTip`](icon-tip.md)**: it puts its word left on a card, where a card's first item, the history icon, would be clipped, and a locked control's reason is a description re-announced as an alert, where IconTip's word is hidden decoration.
 - **The Impersonate column** is the shared `row-action-column` mixin (`src/scss/_mixins.scss`), also used by MemberList's Remove column. Its wax tint is 6% into the page and 5% into a banded row's `$surface-card`, since at 6% the dark card leaves the label at 4.48:1, under the text floor (`tests/scss/tokens.test.ts` holds both). It stays sticky down to 80rem, since the columns need about 77rem of frame before they stop scrolling.
 

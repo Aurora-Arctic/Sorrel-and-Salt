@@ -433,7 +433,7 @@ _Acceptance criteria:_
 
 - First check in a browser whether the Documents tab strip already starts at Terms of Use; the owner believes it does.
 - Every tab strip starts at its first tab and shows a fade cue where it clips, so the three hidden support filters at 375 are cued.
-- Keeper form pages use one narrow width, and `.claude/rules/components.md` gains the sentence "Keeper form pages share one narrow width."
+- A keeper form that edits published text (the documents editor, the help article form) stands at the width that text has on the public page, the business cards form stands in `$narrow-column`, and `.claude/rules/components.md` says so
 - Download CSV is disabled while the list is empty.
 - `claude-docs/styling.md` and `claude-docs/components/app-shell.md` name the shell bar's Add Ingredient as the exception to "one solid button per view".
 - The Refused Opens intro reads easily at desktop and 375.
@@ -791,7 +791,7 @@ _Acceptance criteria:_
 
 - The three writers in `write.ts` AND `readableSpells(membership)` for spells.
 - A test calls the writer directly with a spell the caller cannot read and sees it refused, with the service's read removed.
-- `UpdateSpellInputSchema` is recorded as refusing, or is made to refuse, a null revision.
+- `UpdateSpellInputSchema` accepts a null revision on purpose: the autosave design uses it for a save that read no revision (`claude-docs/autosave.md`, "The server's half"), and `tests/modules/grimoire/validation/spell.test.ts` pins it. The writer's readable-spell check, not the revision, is what keeps a null revision from reaching another member's private spell.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.48 — Refuse Seed Drops On Non-Local Databases** · 1h
@@ -815,7 +815,7 @@ Minted from the security audit (M17.34). Finding: SEC-3; it is in `claude-docs/a
 _Acceptance criteria:_
 
 - The owner has decided whether staff ids are public.
-- If not, a signed-out `compendium` query returns null for `createdBy` and `updatedBy`.
+- If not, a `compendium` query returns null for `createdBy` and `updatedBy` to every reader except a Curator or a Keeper.
 - A Curator still reads them.
 - A test fails with the scope removed.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
@@ -970,6 +970,43 @@ _Acceptance criteria:_
 - A public page keeps today's policy, and the build still lists it as static.
 - A browser test shows a script without the nonce is blocked on a signed-in page.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
+
+_Story:_ As an account holder, I want the token from an ordinary password reset stored as a hash, so that a database read does not hand out a working reset link.
+
+Minted from the follow-up MC.58 leaves. Finding: SEC-4; it is in `claude-docs/audits/security.md`. MC.58 hashes only the lockout mail's reset token, through Better Auth's `verification.storeIdentifier` override in `src/lib/auth.ts`. The token from an ordinary reset is still stored as plain text for its 15 minutes: `findNewestResetToken` in `src/db/repository/users.ts` reads it plain so the reset mail's step can send it, and the reset tests read it plain as well. Hashing it means the mail step can no longer read the token back from the table, so the task also settles where the mailed token is minted.
+
+_Acceptance criteria:_
+
+- An ordinary reset token is stored only as its hash.
+- A reset token is looked up by its hash.
+- The mailed reset token still works, and works once.
+- A test fails with the hashing removed.
+- The tests that read the plain token (`tests/db/password-reset.test.ts`, `tests/db/password-reset-background.test.ts`, `tests/db/secret-link-start.test.ts`, `tests/db/password-lockout.test.ts`, `tests/workflows/secret-link-mail.test.ts`) are corrected to the hashed store.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.62 — The Plannotator Wrapper Takes The Container's Claude Token** · 1h
+
+_Story:_ As the owner reviewing code from a Claude Code session, I want the Plannotator review page to write its guided review with the container's long-lived Claude token, so that the review does not fail with "Failed to authenticate: this login reached its time limit".
+
+Found on 2026-12-09. The review page writes a guided review by running `claude -p`. When a Claude Code session starts `plannotator review`, that `claude -p` fails at once: Claude Code strips `CLAUDE_CODE_OAUTH_TOKEN` from every command it starts, so the review server lacks the token and `claude` falls back to the stored browser login in `~/.claude`, which expires. The container itself has the token: `Docker/.env` supplies it (`make docker-update-token`), `.devcontainer/docker-compose.yml` passes it in, and PID 1's environment holds it.
+
+_Steps to reproduce:_
+
+1. From a Claude Code session in the devcontainer, run `plannotator review`.
+2. Open the review page and ask for a guided review.
+
+Actual: the `claude -p` it runs fails at once with the time-limit authentication error. Expected: the guided review is written.
+
+_Acceptance criteria:_
+
+- The `plannotator` wrapper in `Docker/Dockerfile.node` sets `CLAUDE_CODE_OAUTH_TOKEN` from PID 1's environment (`/proc/1/environ`) when its own copy is empty or unset, then runs Plannotator as before.
+- A value the caller already set is kept.
+- The wrapper never prints the token, and prints nothing and exports nothing when `/proc/1/environ` is unreadable or has no such line.
+- The wrapper uses only POSIX `sh` and busybox tools.
+- `claude-docs/docker.md` says the wrapper takes the token from the container when a caller stripped it.
+- `npm run format:check` and `npm run lint` pass on the files touched.
 
 **MC.63 — Types Live Only In Type-Only Files, Guarded** · 8h
 

@@ -4,7 +4,7 @@ import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader, signIn as oauthSignIn } from '../support/oauth';
 import { asTouch } from '../support/db/touch-row';
 import { importAuth } from '../support/auth-module';
-import { get, post, pwnedRange, pwnedUnreachable } from '../support/password';
+import { get, isSignedIn, post, pwnedRange, pwnedUnreachable } from '../support/password';
 import type { passwordSetter as PasswordSetterFactory } from '@/lib/password-setter';
 import type {
   Forbidden as ForbiddenClass,
@@ -83,11 +83,6 @@ async function sessionOf(password = OLD, email = OWNER): Promise<string> {
   const response = await signIn(password, email);
   expect(response.status, await response.clone().text()).toBe(200);
   return cookieHeader(response);
-}
-
-async function isSignedIn(cookie: string): Promise<boolean> {
-  const response = await get(auth, '/get-session', cookie);
-  return ((await response.json()) as { user?: unknown } | null)?.user !== undefined;
 }
 
 const requestReset = (email = OWNER) => post(auth, '/request-password-reset', { email });
@@ -236,13 +231,13 @@ describe('Story 71: resetting', () => {
     const first = await sessionOf();
     const second = await sessionOf();
     // The precondition: both sessions are live before the reset.
-    expect(await isSignedIn(first)).toBe(true);
-    expect(await isSignedIn(second)).toBe(true);
+    expect(await isSignedIn(auth, first)).toBe(true);
+    expect(await isSignedIn(auth, second)).toBe(true);
 
     expect((await reset(await mailedToken())).status).toBe(200);
 
-    expect(await isSignedIn(first)).toBe(false);
-    expect(await isSignedIn(second)).toBe(false);
+    expect(await isSignedIn(auth, first)).toBe(false);
+    expect(await isSignedIn(auth, second)).toBe(false);
     expect(await liveSessions()).toBe(0);
   });
 
@@ -312,7 +307,7 @@ describe('Story 71: changing a password', () => {
     const other = await sessionOf();
     const mine = await sessionOf();
     // The precondition: the other session is live before the change.
-    expect(await isSignedIn(other)).toBe(true);
+    expect(await isSignedIn(auth, other)).toBe(true);
 
     const response = await change(mine, {
       currentPassword: OLD,
@@ -321,9 +316,9 @@ describe('Story 71: changing a password', () => {
     });
 
     expect(response.status, await response.clone().text()).toBe(200);
-    expect(await isSignedIn(other)).toBe(false);
+    expect(await isSignedIn(auth, other)).toBe(false);
     const kept = cookieHeader(response) || mine;
-    expect(await isSignedIn(kept)).toBe(true);
+    expect(await isSignedIn(auth, kept)).toBe(true);
     expect(await liveSessions()).toBe(1);
     expect((await signIn(NEW)).status).toBe(200);
     expect((await signIn(OLD)).status).toBe(401);
@@ -376,7 +371,7 @@ describe('Story 71: a provider-only account sets a password', () => {
       verified: true,
     });
     const cookie = cookieHeader(response);
-    expect(await isSignedIn(cookie)).toBe(true);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
     return cookie;
   }
 
@@ -451,7 +446,7 @@ describe('Story 71: a provider-only account sets a password', () => {
       update sessions set created_at = now() - interval '25 hours'
       where user_id = (select id from users where email = ${PROVIDER_OWNER})
     `;
-    expect(await isSignedIn(cookie)).toBe(true);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
 
     const refusal = setPassword(await serviceSession(), NEW, setterFor(cookie));
     await expect(refusal).rejects.toBeInstanceOf(Forbidden);
@@ -478,6 +473,6 @@ describe('Story 71: no periodic change', () => {
     expect(response.status).toBe(200);
     const body = (await response.json()) as Record<string, unknown>;
     expect(body).not.toHaveProperty('redirect', true);
-    expect(await isSignedIn(cookieHeader(response))).toBe(true);
+    expect(await isSignedIn(auth, cookieHeader(response))).toBe(true);
   });
 });
