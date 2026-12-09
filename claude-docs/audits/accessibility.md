@@ -97,7 +97,7 @@ I did not write a task for the candidate findings AX-13 to AX-20 and AX-22. Each
 - **Found:** measured, `scrollWidth` against `clientWidth`. Page zoom to 200% overflows on 0 views, so the failure is in text-only scaling and at 320 px, not in page zoom.
 - **Why It Matters:** A person who sets a larger text size, or uses a window 320 px wide, has to scroll sideways to reach a header control. Reflow asks that content fit a 320 px wide window without two-dimensional scrolling [S2], and resized text must stay usable without loss of content or function [S3]. I rated it Medium because the controls are reachable only by sideways scrolling.
 - **Recommended Fix:** Let `app-shell__end` and `public-frame__end` wrap (flex wrap with `min-inline-size: 0`) at 320 px and at large text sizes, and make the section nav's "More" overflow follow the font size and not only the viewport width.
-- **Follow-up Task:** MC.28 Let The App Header Wrap At 320 Pixels And Large Text
+- **Follow-up Task:** MC.28 Keep The App Header On One Line At 320 Pixels And Large Text
 
 ### AX-2 Help Search Button Is 20 Pixels Wide
 
@@ -488,7 +488,7 @@ MC.20 already holds the same rule for Promote and Leave (F-11), so this is the s
 
 ### New Tasks
 
-**MC.28 — Let The App Header Wrap At 320 Pixels And Large Text** · 3h
+**MC.28 — Keep The App Header On One Line At 320 Pixels And Large Text** · 3h
 
 _Story:_ As a person who reads at a large text size or on a narrow screen, I want the header controls to stay on screen, so that I never scroll sideways to reach them.
 
@@ -515,11 +515,13 @@ _Acceptance criteria:_
 
 - `GripHandle` offers Move Up and Move Down as single presses, beside drag and keyboard, which keep working.
 - The combobox chips, the help outline guides and rows, and the spell builder steps all use it.
+- Only the Guides list has a Reorder toggle; every other list draws the grip and the Move buttons all the time.
+- Move Up and Move Down are always in the Tab order and show only while the focus is inside the grip or its Move buttons, never for a pointer over the row. No list stacks them into a separate layout at 375 px.
 - Move Up is unavailable on the first item and Move Down on the last, without losing focus.
 - Moving an item announces its new position.
 - A component test, with role and label queries, proves that pressing Move Down changes the order (a regression test, because the missing route is shipped behaviour).
-- The `sortable-wiring` guard also fails a sortable list that uses no `GripHandle`, was seen failing once with a drag-only handle put back, and its allowlist is empty (R3).
-- The R3 rule text is added to `.claude/rules/components.md`, "Shared pieces", on the existing `GripHandle` line.
+- The `sortable-wiring` guard also fails a sortable list that uses no `GripHandle`, a Move Up or Move Down drawn outside `GripHandle`, a `ReorderMode` around any list but the Guides list, and a `ReorderMode` with no `ReorderToggle`; it was seen failing once with a copy put back, and its allowlist is empty (R3).
+- The R3 rule text is added to `.claude/rules/components.md`, "Shared pieces", on the existing `GripHandle` line, and says the buttons show only while the focus is inside the handle.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 Estimate based on: M12.25 (3h) and M12.47 (3h). The figure is an estimate; it is one shared piece, three call sites and tests.

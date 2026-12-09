@@ -21,3 +21,6 @@ export interface Sent {
 }
 
 export type Values = { name: string; description: string };
+
+/** The measured widths a use-measured-fit test stands in for layout with. */
+export type Natural = { widths: number[] };

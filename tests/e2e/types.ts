@@ -172,3 +172,13 @@ export interface SweepResult {
   findings: (AxeFinding & { scan: string; theme: 'dark' | 'light' })[];
   unreached: Unreached[];
 }
+
+/** A sortable row, its grip and its Move buttons, as a spec finds them. */
+export interface SortableRow {
+  row: Locator;
+  grip: Locator;
+  up: Locator;
+  down: Locator;
+}
+
+export type Rgba = [number, number, number, number];

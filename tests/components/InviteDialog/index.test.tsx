@@ -4,6 +4,9 @@ import InviteDialog from '@/components/InviteDialog';
 import type { CreateInvitationMutation, CreateInvitationMutationVariables } from '@/gql/graphql';
 import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { router } from '../../support/next-navigation';
+import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
+import { expectSaidInRegionFrom, statusRegionsNow } from '../../support/click-feedback';
+import { expectFocusOnError } from '../../support/error-summary';
 
 // claude-docs/components/invite-dialog.md
 
@@ -118,7 +121,7 @@ describe('InviteDialog', () => {
     fireEvent.click(within(dialog()).getByRole('radio', { name: /Practitioner/ }));
     fireEvent.click(send());
 
-    const sent = await screen.findByRole('status');
+    const sent = await screen.findByText(/Invitation sent to/);
     expect(calls).toEqual([{ workspaceId: WORKSPACE, email: 'ada@example.test', role: 'member' }]);
     expect(sent).toHaveTextContent('ada@example.test');
     expect(router.refresh).toHaveBeenCalledTimes(1);
@@ -137,7 +140,7 @@ describe('InviteDialog', () => {
     fireEvent.click(send());
     expectNothingToCopy();
 
-    await screen.findByRole('status');
+    await screen.findByText(/Invitation sent to/);
     expectNothingToCopy();
   });
 
@@ -157,12 +160,65 @@ describe('InviteDialog', () => {
     open();
     typeAddress('ada@example.test');
     fireEvent.click(send());
-    await screen.findByRole('status');
+    await screen.findByText(/Invitation sent to/);
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Done' }));
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(trigger()).toHaveFocus();
+  });
+
+  // Regression: after a send, nothing reached a status region a screen reader already knew.
+  it('keeps the dialog open after a send, saying "Invitation sent" in a status region there before it, and gives the focus back to Invite from Done', async () => {
+    const calls = mockSending();
+    render(
+      <StatusRegionProvider>
+        <InviteDialog workspaceId={WORKSPACE} />
+      </StatusRegionProvider>,
+    );
+    fireEvent.click(trigger());
+    const before = statusRegionsNow();
+    typeAddress('ada@example.test');
+
+    fireEvent.click(send());
+
+    await expectSaidInRegionFrom(before, 'Invitation sent');
+    expect(calls).toHaveLength(1);
+    expect(dialog()).toBeInTheDocument();
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Done' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(trigger()).toHaveFocus();
+  });
+
+  // Regression: Send Invitation, holding the focus, was replaced by Done, and the focus fell out of the dialog.
+  it('moves the focus to Done once the invitation is sent', async () => {
+    mockSending();
+    open();
+    typeAddress('ada@example.test');
+    send().focus();
+    // Precondition: the focus was on the button the send removes.
+    expect(send()).toHaveFocus();
+
+    fireEvent.click(send());
+
+    const done = await within(dialog()).findByRole('button', { name: 'Done' });
+    await waitFor(() => expect(done).toHaveFocus());
+  });
+
+  // Regression: the refusal showed while the focus stayed on Send Invitation.
+  it('moves the focus to a refused address, or to a summary linking to it', async () => {
+    const calls = mockSending();
+    open();
+    typeAddress('ada@example.invalid');
+    send().focus();
+    expect(send()).toHaveFocus();
+
+    fireEvent.click(send());
+
+    await waitFor(() => expectFocusOnError(emailField()));
+    expect(calls).toEqual([]);
   });
 
   // A navigation from inside a modal goes unheld (tests/components/Modal/discard.test.tsx), so the guard here is the tab close and reload.
@@ -194,7 +250,7 @@ describe('InviteDialog', () => {
     open();
     typeAddress('ada@example.test');
     fireEvent.click(send());
-    await screen.findByRole('status');
+    await screen.findByText(/Invitation sent to/);
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Done' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 

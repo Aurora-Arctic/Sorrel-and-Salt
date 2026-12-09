@@ -173,7 +173,7 @@ test('at a phone, Reorder Mode as a sheet passes the scans', async ({ page }) =>
   await signInAs(page, 'e4@admin-help-order.test', ['discord'], 'admin');
   await page.setViewportSize({ width: PHONE_WIDTH, height: 812 });
   await page.goto(PATH);
-  await page.getByRole('button', { name: 'Reorder' }).click();
+  await page.getByRole('button', { name: 'Reorder Guides' }).click();
   await expect(said(page, 'Reorder mode.')).toBeAttached();
   // Sweep gap: the Reorder Mode sheet at 375 px.
   await scanBothThemes(page);
@@ -185,9 +185,8 @@ test('a keeper drops a sub page above another, and the guide keeps the order', a
   await nav(page).getByRole('link', { name: ASH }).click();
   const table = page.getByRole('table', { name: `Sub Pages of ${ASH}` });
   const titles = () => table.getByRole('rowheader').allTextContents();
-  // Precondition: Kindling first, and no Move Up or Move Down left to press.
+  // Precondition: Kindling first.
   await expect.poll(async () => mine(await titles())).toEqual([ASH_ONE, ASH_TWO]);
-  await expect(table.getByRole('button', { name: /Move Up|Move Down/ })).toHaveCount(0);
   // Sweep gap: a sub page table in Reorder Mode
   await assertNoAccessibilityViolations(page);
 

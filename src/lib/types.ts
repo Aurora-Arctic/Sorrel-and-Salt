@@ -302,6 +302,25 @@ export interface PublicDocumentLink {
   title: string;
 }
 
+export interface MeasuredFitOptions<Natural> {
+  /** The row: observed for a change of size. */
+  ref: { readonly current: HTMLElement | null };
+  /** Off, nothing is measured or observed and the answer is null. */
+  enabled?: boolean;
+  /** The items' own sizes, read from the render that shows them all; null when nothing is laid out. */
+  measure: (element: HTMLElement) => Natural | null;
+  /** The answer, from the sizes measured and the room the row has now. */
+  choose: (natural: Natural, element: HTMLElement) => number;
+  /** The sizes measured no longer hold, as when the text size changed, so they are measured afresh. */
+  stale?: (natural: Natural, element: HTMLElement) => boolean;
+  /** What else to observe: an item's size changes with the text size where the row's may not. */
+  watch?: (element: HTMLElement) => Iterable<Element>;
+  /** The answer when there is no layout to measure. */
+  fallback: number;
+  /** A change of it measures afresh, as a navigation that changes the items' widths. */
+  resetKey?: unknown;
+}
+
 /** What a Better Auth call answers for a refusal; a dropped connection has none of the three. */
 export interface AuthFailure {
   status?: number;

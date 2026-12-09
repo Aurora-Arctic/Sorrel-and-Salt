@@ -77,12 +77,14 @@ const DETAIL: SupportRequestDetailEntry = {
 
 const open = (viewer: SupportViewer, detail: Partial<SupportRequestDetailEntry> = {}) =>
   render(
-    <SupportRequests
-      requests={[ROW]}
-      viewer={viewer}
-      opened={{ ...DETAIL, ...detail }}
-      assignees={[{ id: 'curator-1', name: 'Curtis' }]}
-    />,
+    <StatusRegionProvider>
+      <SupportRequests
+        requests={[ROW]}
+        viewer={viewer}
+        opened={{ ...DETAIL, ...detail }}
+        assignees={[{ id: 'curator-1', name: 'Curtis' }]}
+      />
+    </StatusRegionProvider>,
   );
 
 const dialog = () => screen.getByRole('dialog', { name: new RegExp(ROW.subject) });

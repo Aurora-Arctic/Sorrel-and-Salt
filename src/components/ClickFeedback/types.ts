@@ -58,3 +58,6 @@ export interface GuardedAction {
   announce: (text: string) => void;
   feedback: ReactNode;
 }
+
+/** Lends the region a place to stand; the returned function takes it back. */
+export type ClaimSlot = (slot: HTMLElement) => () => void;
