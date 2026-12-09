@@ -1,3 +1,4 @@
+import type { Session } from '@/lib/session';
 export interface EmailUserRow {
   id: string;
   email: string;
@@ -99,4 +100,16 @@ export interface InvitationFixture {
   revoked?: boolean;
   accepted?: boolean;
   card?: boolean;
+}
+
+export type Mail = { to: string; subject: string; text: string; html: string };
+
+export type Call = (session: Session) => Promise<unknown>;
+
+export interface AgreementRow {
+  agreed_terms_version: number | null;
+  agreed_disclaimer_version: number | null;
+  agreed_ethics_version: number | null;
+  terms_accepted_at: Date | null;
+  updated_by: string;
 }

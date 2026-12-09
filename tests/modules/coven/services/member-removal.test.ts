@@ -7,10 +7,9 @@ import { createWorkspaceIngredient } from '@/modules/ingredients';
 import { A, B, C, D, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
+import type { Role } from './types';
 
 useRawClient();
-
-type Role = 'owner' | 'member' | 'viewer';
 
 async function seat(covenId: string, userId: string) {
   const [row] = await sql`

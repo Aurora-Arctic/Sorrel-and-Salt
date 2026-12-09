@@ -5,6 +5,7 @@ import { useTestDatabase } from '../../../support/db/database';
 import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { FlaggedNode } from './types';
 
 // The transport half: the `Ingredient` and `IngredientVariant` types carry each row's own toxic flag, so both searches return both,
 // the compendium's to a reader with no session, as the public page reads it. Who may set a flag is services/toxic-flags.test.ts's.
@@ -17,12 +18,6 @@ useTestDatabase((client) => {
 beforeEach(async () => {
   await sql`truncate ingredients cascade`;
 });
-
-interface FlaggedNode {
-  id: string;
-  toxic: boolean;
-  variants: { form: string; toxic: boolean }[];
-}
 
 const FLAGS = 'id toxic variants { form toxic }';
 

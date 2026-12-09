@@ -3,6 +3,7 @@ import { supportTimeoutMail } from '@/modules/support/jobs/support-timeout-mail'
 import { C, E, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { run } from '../../../support/graphql/run';
+import type { Arg, TimedOut } from './types';
 
 useRawClient();
 
@@ -28,11 +29,6 @@ const WITHOUT_MESSAGE = /* GraphQL */ `
   }
 `;
 
-type Arg = {
-  name: string;
-  type: { kind: string; name: string | null; ofType: { name: string } | null };
-};
-
 const ARGUMENTS = /* GraphQL */ `
   {
     __type(name: "Mutation") {
@@ -52,8 +48,6 @@ const ARGUMENTS = /* GraphQL */ `
     }
   }
 `;
-
-type TimedOut = { timeOutSupportSender: { id: string } | null };
 
 beforeEach(async () => {
   startJob.mockClear();
