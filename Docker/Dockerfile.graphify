@@ -6,7 +6,7 @@
 # Installed from PyPI at a pinned version, because graphify releases almost
 # daily. The extras: `mcp` for the HTTP server, `watch` for rebuilds, and `sql`
 # so the migrations add to the graph.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Python holds back output written to a pipe, so without this `docker logs`
 # can show nothing from a running build or watch for minutes.
