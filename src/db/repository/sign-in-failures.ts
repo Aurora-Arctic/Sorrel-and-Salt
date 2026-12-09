@@ -1,13 +1,7 @@
 import { randomBytes } from 'node:crypto';
-import { and, eq, gt, like, sql } from 'drizzle-orm';
+import { eq, gt, sql } from 'drizzle-orm';
 import { signInFailures, verifications } from '../../modules/identity/schema/auth';
-import {
-  LOCKOUT_IDENTIFIER_PREFIX,
-  LOCKOUT_TOKEN_PREFIX,
-  RESET_IDENTIFIER_PREFIX,
-  RESET_TOKEN_SECONDS,
-  hashLockoutIdentifier,
-} from './tokens';
+import { RESET_TOKEN_SECONDS, hashResetIdentifier } from './tokens';
 // The database client; why only the repository may import it: see `select.ts`.
 // oxlint-disable-next-line no-restricted-imports
 import { db } from '../connection';
@@ -57,23 +51,14 @@ export async function clearSignInFailures(userId: string): Promise<void> {
 }
 
 /**
- * Mints the reset token the lockout mail carries and stores only its hash, replacing any earlier lockout link of the account,
- * so a retried mail step leaves one live link. Returns the token to the mail step alone. Outside `withAudit`: `verifications`
- * has no audit columns.
+ * Mints a reset token and stores only its hash, in the form Better Auth looks a posted token up by, so no stored value is a
+ * token. Earlier tokens are kept: every mailed link lives its 15 minutes and is taken once. Returns the token to the mail step
+ * alone. Outside `withAudit`: `verifications` has no audit columns.
  */
-export async function issueLockoutResetToken(userId: string): Promise<string> {
-  const token = `${LOCKOUT_TOKEN_PREFIX}${randomBytes(18).toString('base64url')}`;
-  const identifier = await hashLockoutIdentifier(`${RESET_IDENTIFIER_PREFIX}${token}`);
-  await db
-    .delete(verifications)
-    .where(
-      and(
-        eq(verifications.value, userId),
-        like(verifications.identifier, `${LOCKOUT_IDENTIFIER_PREFIX}%`),
-      ),
-    );
+export async function issueResetToken(userId: string): Promise<string> {
+  const token = randomBytes(18).toString('base64url');
   await db.insert(verifications).values({
-    identifier,
+    identifier: hashResetIdentifier(token),
     value: userId,
     expiresAt: new Date(Date.now() + RESET_TOKEN_SECONDS * 1000),
   });

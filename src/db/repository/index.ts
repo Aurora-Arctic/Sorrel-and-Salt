@@ -2,12 +2,7 @@
 // `withAudit`'s `AuditWriter` is the sole write mechanism. Import this file, never a sibling.
 
 export { rotateInvitationToken, withAudit } from './write';
-export {
-  LOCKOUT_IDENTIFIER_PREFIX,
-  RESET_TOKEN_SECONDS,
-  hashLockoutIdentifier,
-  hashToken,
-} from './tokens';
+export { RESET_TOKEN_SECONDS, RESET_IDENTIFIER_PREFIX, hashToken } from './tokens';
 export {
   findMany,
   findManyByIds,
@@ -123,7 +118,6 @@ export { findWorkspaceHoldingSlug } from './workspace-slugs';
 export {
   findCoMemberNamesIncludingSoftDeleted,
   findHoldsPasskey,
-  findNewestResetToken,
   findOwnProviderIds,
   findPrivilegeChangeCount,
   findPrivilegeChangePage,
@@ -245,7 +239,7 @@ export {
 export { removePasskeyKeepingAWayIn } from './passkeys';
 export {
   clearSignInFailures,
-  issueLockoutResetToken,
+  issueResetToken,
   lockPasswordSignIn,
   readSignInFailure,
   recordSignInFailure,

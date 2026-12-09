@@ -2,10 +2,9 @@ import 'server-only';
 import {
   findHoldsPasskey,
   findInvitedCoven,
-  findNewestResetToken,
   findOneById,
   findOwnProviderIds,
-  issueLockoutResetToken,
+  issueResetToken,
   rotateInvitationToken,
 } from '../../../db/repository';
 import { invitationLinkMessage } from '../../../lib/invitation-link-mail';
@@ -25,7 +24,7 @@ import type { Message } from '../../../lib/types';
 import type { SecretLink } from '../types';
 
 // The secret-link mails, built from the rows when they are sent, so the job that retries one carries ids alone: a
-// verification link is signed afresh, and a reset link's token is the newest Better Auth holds for the account, and a lockout link's is minted as it is sent.
+// verification link is signed afresh, and a reset or lockout link's token is minted as it is sent.
 
 export async function secretLinkMessage(link: SecretLink): Promise<Message | null> {
   if (link.kind === 'invitation') return invitationMessage(link);
@@ -60,12 +59,9 @@ export async function secretLinkMessage(link: SecretLink): Promise<Message | nul
   }
   // A reset reaches only an inbox the account has proved.
   if (!user.emailVerified) return null;
-  if (link.kind === 'reset') {
-    const token = await findNewestResetToken(user.id);
-    return token ? resetLinkMessage(link.authBase, user.email, token) : null;
-  }
   // Minted here and stored as a hash, so the token exists in plain form only in this mail.
-  const token = await issueLockoutResetToken(user.id);
+  const token = await issueResetToken(user.id);
+  if (link.kind === 'reset') return resetLinkMessage(link.authBase, user.email, token);
   return lockNoticeMessage(link.authBase, user.email, token, {
     minutes: link.minutes,
     providers,
