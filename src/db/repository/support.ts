@@ -620,7 +620,7 @@ export function supportWrites({
   AuditWriter,
   | 'lockSupportSender'
   | 'countSignedOutSend'
-  | 'countSignedOutView'
+  | 'countClientRequest'
   | 'moveSupportRequest'
   | 'closeIdleResolvedSupportRequests'
   | 'markClosingNoticeSent'
@@ -714,7 +714,7 @@ export function supportWrites({
         );
       return rows.length;
     },
-    countSignedOutView: (clientKey, now, windowSeconds) =>
+    countClientRequest: (clientKey, now, windowSeconds) =>
       countKey('client', clientKey, now, windowSeconds),
     countSignedOutSend: async (addressKey, clientKey, now, windowSeconds) => ({
       // Fixed order, so two sends taking both locks cannot wait on each other.
