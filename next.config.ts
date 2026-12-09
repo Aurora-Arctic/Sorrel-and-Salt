@@ -10,6 +10,7 @@ const extraOrigin = devExtraOrigin();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   typedRoutes: true,
   // `make docker-codegen` loads the dev server as `http://sorrel-app:8000`, and
   // `next dev` 403s cross-origin `/_next/*` for every host but localhost — a
