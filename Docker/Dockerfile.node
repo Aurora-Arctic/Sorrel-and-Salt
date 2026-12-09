@@ -244,6 +244,9 @@ install -m 755 /tmp/opencode/opencode /usr/local/bin/opencode2
 rm -rf /tmp/opencode opencode.tar.gz
 apk del .opencode-fetch
 EOF2
+# The parents of OpenCode's bind mounts, owned by node: left out, Docker
+# creates them as root and node can write nothing else under them.
+RUN install -d -o node -g node /home/node/.local/share /home/node/.local/state /home/node/.cache
 # The dft alias, in the system config: writing ~/.gitconfig here or at container
 # create stops VS Code copying the host’s name and email into the container.
 RUN printf '[alias]\n\tdft = -c diff.external=difft diff\n' >> /etc/gitconfig
