@@ -4,7 +4,6 @@ import { createContext, type MouseEvent, type ReactElement, useContext } from 'r
 import { cx } from '@/lib/class-names';
 import { ReorderButton } from '../IconTip';
 import type { ReorderModeProps, ReorderModeValue, ReorderToggleProps } from './types';
-import './index.scss';
 
 // The Guides bar's Reorder toggle, for a list drawn differently while it is reordered; every other sortable list shows
 // its Move buttons without one (claude-docs/components/reorder-mode.md).

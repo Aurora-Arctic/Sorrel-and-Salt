@@ -6,11 +6,9 @@ import { useAnnounce } from '../ClickFeedback/status-region';
 import { GripIcon } from '../Combobox/icons';
 import { ChevronIcon } from '../IconTip/icons';
 import type { GripHandleProps } from './types';
-import './index.scss';
 
-// The controls a sortable item is moved by: the grip, for pointer and keyboard drag from dnd-kit's listeners and the sort
-// list's keys from src/lib/sortable, and after it Move Up and Move Down, single presses for a person who cannot drag,
-// always in the Tab order and shown while the focus is inside the handle (claude-docs/components/grip-handle.md).
+// The grip and its Move Up and Move Down buttons, single presses for a person who cannot drag
+// (claude-docs/components/grip-handle.md).
 
 export default function GripHandle({
   sortable,

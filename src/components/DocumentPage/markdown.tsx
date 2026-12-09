@@ -357,12 +357,7 @@ function openableLinks(children: ElementContent[]): ElementContent[] {
   });
 }
 
-/**
- * Seats each table in the scrolling frame the page's styles give a wide table, so it never widens the page.
- * The frame takes focus and is named for the heading above it, so a keyboard can scroll it. A second table under one
- * heading is numbered, since two regions of one name are one landmark too many in a screen reader's list. A table under
- * no heading takes `untitled`, numbered the same way.
- */
+/** Seats each table in a focusable scrolling frame named for its heading, numbered when a heading holds several. */
 function frameTables(children: ElementContent[], untitled: string): ElementContent[] {
   let heading = '';
   const seen = new Map<string, number>();
