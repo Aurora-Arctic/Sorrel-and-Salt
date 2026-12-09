@@ -21,7 +21,7 @@ import { seedHelp } from '../src/db/seed/help.ts';
 import { seedCompendium } from '../src/db/seed/compendium.ts';
 import { seedReferenceData } from '../src/db/seed/reference-data.ts';
 import { formatReport, hasRefusals, keptLines } from '../src/db/seed/compendium/report.ts';
-import { dropSchema } from '../src/db/seed/reset.ts';
+import { assertLocalDropTarget, dropSchema } from '../src/db/seed/reset.ts';
 
 const target = process.argv[2] ?? 'scenario';
 const flags = new Set(process.argv.slice(3));
@@ -112,10 +112,8 @@ try {
     );
   } else if (target === 'drop') {
     // The one guard on the one destructive verb: nothing in CI calls it, so a
-    // production URL in a local shell is refused rather than confirmed.
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('Refusing to drop the schema with NODE_ENV=production.');
-    }
+    // remote URL in a local shell is refused rather than confirmed.
+    assertLocalDropTarget(process.env.DATABASE_URL ?? '');
     await dropSchema(db);
     console.log('Dropped the public and drizzle schemas. Run db:migrate to rebuild.');
   } else if (target === 'scenario') {

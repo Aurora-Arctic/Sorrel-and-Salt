@@ -11,19 +11,23 @@ adds is the gate, the column, the audit rules and the way back out.
 ### The gate: `VERCEL_ENV`, and both conditions
 
 The plugin is registered only when `ENABLE_IMPERSONATION` is `true` **and**
-`VERCEL_ENV` is not `production` (`impersonationEnabled()`). Unset means the
-plugin is never constructed, so `/api/auth/admin/*` is **absent** (404) rather
-than refusing. That makes impersonation impossible at production, not just
-forbidden. It takes both conditions, as the two authorization layers each do,
+the environment is positively one it serves (`impersonationEnabled()`):
+
+- `VERCEL_ENV` is `preview` (staging and every `hotfix-<slug>` alias) or `development`; or
+- `VERCEL_ENV` is unset and `NODE_ENV` is `development` or `test`.
+
+Every other value is refused: production, an unnamed `VERCEL_ENV`, and a local
+`next start` (which runs at `NODE_ENV=production`). Unset means the plugin is
+never constructed, so `/api/auth/admin/*` is **absent** (404) rather than
+refusing. It takes both conditions, as the two authorization layers each do,
 so one mis-scoped Vercel variable is not the whole defence.
 
-- **`NODE_ENV` is the wrong signal.** `next build` and `next start` run at
+- **`NODE_ENV` alone is the wrong signal.** `next build` and `next start` run at
   `NODE_ENV=production` in every Vercel build, staging and the hotfix previews
-  included ([`config.md`](config.md)). A `NODE_ENV` gate would switch
-  impersonation off in two of the three environments it serves.
-- **`VERCEL_ENV`** is `production` only on the `main` deploy, `preview` for
-  staging and every `hotfix-<slug>` alias, and unset locally. Anything that is
-  not `production` passes, unset included.
+  included ([`config.md`](config.md)), so `NODE_ENV` counts only where `VERCEL_ENV`
+  is unset.
+- **Owner answers, 2026-11-19:** previews sit behind Vercel Deployment
+  Protection, and `ENABLE_IMPERSONATION` is set on the Preview environment.
 - The variable's row, and the rule that it is never set on Production, are in
   [`secrets.md`](../secrets.md).
 - A hotfix preview cannot finish an OAuth sign-in, since no provider has its
@@ -81,9 +85,9 @@ a keeper looks.
   (`claude-docs/design-decisions/auth.md`, "What the site access pause closes, and what it decides along the way").
 - **An impersonation lasts an hour**, Better Auth's default. The session row
   expires on its own if Stop is never pressed.
-- **No target check beyond the role.** Better Auth looks the target up by id
-  with its own adapter, so it would hand over a soft-deleted user or the seed's
-  bootstrap user if asked for one by id. `/keepers/users` offers neither.
+- **A soft-deleted user and the seed's bootstrap user are refused.** Better Auth looks
+  the target up by id with no filter of its own, so a `before` hook in
+  `src/lib/auth.ts` checks it first (`impersonationTargetRefused()`) and answers 403.
 
 ### The audit follows the impersonated user
 
@@ -119,7 +123,7 @@ name and address, and carries Stop Impersonating, at the top of every page
   would make every page dynamic, including the public compendium that is meant
   to be cached.
 - **It is mounted only where impersonation is registered.** The root layout
-  checks `impersonationEnabled()`, so at production the slot does not exist and
+  checks `impersonationEnabled()`, so wherever the gate is shut the slot does not exist and
   no page pays for the session read. A static page applies the check at
   build time. On Vercel the build and the deployment have the same variables,
   so the answer is the same.

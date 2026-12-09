@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import { format } from 'node:util';
 import { http, HttpResponse } from 'msw/http';
 import { server } from '../support/msw/server';
 import { deliver, MailNotSent } from '@/lib/mail-transport';
@@ -101,5 +102,67 @@ describe('MailNotSent', () => {
     expect(
       new MailNotSent('resend answered 429', { status: 429, code: 'monthly_quota_exceeded' }),
     ).toMatchObject({ status: 429, code: 'monthly_quota_exceeded' });
+  });
+});
+
+describe('deliver, logging in production', () => {
+  const LINK = 'https://sorrelandsalt.test/reset-password?token=Tq9linkInTheBody';
+  let info: MockInstance;
+  let error: MockInstance;
+
+  // Every argument every log call received, formatted the way the log prints it.
+  function logged(): string {
+    return [...info.mock.calls, ...error.mock.calls].map((args) => format(...args)).join('\n');
+  }
+
+  beforeEach(() => {
+    vi.stubEnv('NODE_ENV', 'production');
+    info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
+    error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  it('logs the subject but not the address or the body when no transport is set', async () => {
+    vi.stubEnv('MAIL_TRANSPORT', '');
+    const message = {
+      ...MESSAGE,
+      text: `Reset it here: ${LINK}`,
+      html: `<a href="${LINK}">Reset it</a>`,
+    };
+
+    expect(await deliver(message)).toBe(true);
+
+    const log = logged();
+    expect(info).toHaveBeenCalled();
+    expect(log).toContain(MESSAGE.subject);
+    expect(log).not.toContain(LINK);
+    expect(log).not.toContain(MESSAGE.to);
+  });
+
+  it('does not log the whole of the provider’s error answer', async () => {
+    const answer = JSON.stringify({
+      statusCode: 422,
+      name: 'validation_error',
+      message: `${'Refused. '.repeat(100)}${LINK}`,
+    });
+    server.use(
+      http.post(
+        'https://api.resend.com/emails',
+        () =>
+          new HttpResponse(answer, {
+            status: 422,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      ),
+    );
+
+    expect(await failureOf(deliver(MESSAGE))).toMatchObject({
+      status: 422,
+      code: 'validation_error',
+    });
+
+    const log = logged();
+    expect(error).toHaveBeenCalled();
+    expect(log).toContain(MESSAGE.subject);
+    expect(log).not.toContain(LINK);
   });
 });

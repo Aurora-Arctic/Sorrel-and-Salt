@@ -791,7 +791,7 @@ _Acceptance criteria:_
 
 - The three writers in `write.ts` AND `readableSpells(membership)` for spells.
 - A test calls the writer directly with a spell the caller cannot read and sees it refused, with the service's read removed.
-- `UpdateSpellInputSchema` is recorded as refusing, or is made to refuse, a null revision.
+- `UpdateSpellInputSchema` accepts a null revision on purpose: the autosave design uses it for a save that read no revision (`claude-docs/autosave.md`, "The server's half"), and `tests/modules/grimoire/validation/spell.test.ts` pins it. The writer's readable-spell check, not the revision, is what keeps a null revision from reaching another member's private spell.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.48 — Refuse Seed Drops On Non-Local Databases** · 1h
@@ -815,7 +815,7 @@ Minted from the security audit (M17.34). Finding: SEC-3; it is in `claude-docs/a
 _Acceptance criteria:_
 
 - The owner has decided whether staff ids are public.
-- If not, a signed-out `compendium` query returns null for `createdBy` and `updatedBy`.
+- If not, a `compendium` query returns null for `createdBy` and `updatedBy` to every reader except a Curator or a Keeper.
 - A Curator still reads them.
 - A test fails with the scope removed.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
@@ -969,6 +969,21 @@ _Acceptance criteria:_
 - The pre-paint scripts a signed-in page uses run under the nonce set in `src/proxy.ts`.
 - A public page keeps today's policy, and the build still lists it as static.
 - A browser test shows a script without the nonce is blocked on a signed-in page.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
+
+_Story:_ As an account holder, I want the token from an ordinary password reset stored as a hash, so that a database read does not hand out a working reset link.
+
+Minted from the follow-up MC.58 leaves. Finding: SEC-4; it is in `claude-docs/audits/security.md`. MC.58 hashes only the lockout mail's reset token, through Better Auth's `verification.storeIdentifier` override in `src/lib/auth.ts`. The token from an ordinary reset is still stored as plain text for its 15 minutes: `findNewestResetToken` in `src/db/repository/users.ts` reads it plain so the reset mail's step can send it, and the reset tests read it plain as well. Hashing it means the mail step can no longer read the token back from the table, so the task also settles where the mailed token is minted.
+
+_Acceptance criteria:_
+
+- An ordinary reset token is stored only as its hash.
+- A reset token is looked up by its hash.
+- The mailed reset token still works, and works once.
+- A test fails with the hashing removed.
+- The tests that read the plain token (`tests/db/password-reset.test.ts`, `tests/db/password-reset-background.test.ts`, `tests/db/secret-link-start.test.ts`, `tests/db/password-lockout.test.ts`, `tests/workflows/secret-link-mail.test.ts`) are corrected to the hashed store.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.63 — Types Live Only In Type-Only Files, Guarded** · 8h

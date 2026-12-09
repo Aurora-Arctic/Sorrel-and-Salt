@@ -21,3 +21,6 @@ export type BoardItem = {
 };
 
 export type Field = { id?: string; name?: string; options?: { id: string; name: string }[] };
+
+/** What a `db:drop` run in a child process left: its exit code and everything it printed. */
+export type DropRun = { code: number | null; output: string };

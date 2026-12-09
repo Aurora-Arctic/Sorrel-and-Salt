@@ -50,3 +50,9 @@ export function get(auth: AuthInstance, path: string, cookie?: string): Promise<
     new Request(`${ORIGIN}/api/auth${path}`, { headers: cookie ? { cookie } : {} }),
   );
 }
+
+/** Whether the session the Cookie header carries is still live, read through Better Auth's own `/get-session`. */
+export async function isSignedIn(auth: AuthInstance, cookie: string): Promise<boolean> {
+  const response = await get(auth, '/get-session', cookie);
+  return ((await response.json()) as { user?: unknown } | null)?.user !== undefined;
+}
