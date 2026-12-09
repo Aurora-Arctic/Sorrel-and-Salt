@@ -17,6 +17,7 @@ interface GrimoireFacetChoice {
   value: string;
   label: string;
   count: number;
+  group?: string;
 }
 
 export interface GrimoireFacets {
@@ -24,6 +25,11 @@ export interface GrimoireFacets {
   daysOfWeek: readonly GrimoireFacetChoice[];
   visibilities: readonly GrimoireFacetChoice[];
   makers: readonly GrimoireFacetChoice[];
+  celestialBodies: readonly GrimoireFacetChoice[];
+  zodiac: readonly GrimoireFacetChoice[];
+  deities: readonly GrimoireFacetChoice[];
+  elements: readonly GrimoireFacetChoice[];
+  colors: readonly GrimoireFacetChoice[];
 }
 
 export interface GrimoireListProps {
@@ -60,4 +66,9 @@ export interface Held {
   daysOfWeek: readonly string[];
   visibility: GrimoireListFilter['visibility'];
   makers: readonly string[];
+  celestialBodies: readonly string[];
+  zodiac: readonly string[];
+  deities: readonly string[];
+  elements: readonly string[];
+  colors: readonly string[];
 }

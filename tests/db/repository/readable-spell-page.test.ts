@@ -19,8 +19,20 @@ import { spellSteps } from '@/modules/grimoire/schema/spell-steps';
 import { GRIMOIRE_ORDERS, spells } from '@/modules/grimoire/schema/spells';
 import { A, B, D, asUser } from '../../support/as-user';
 import { useTestDatabase } from '../../support/db/database';
+import {
+  insertDeity,
+  insertDeityLink,
+  insertIngredient,
+  insertVariant,
+} from '../../support/db/insert-ingredient';
 import { insertSpell } from '../../support/db/insert-spell';
-import { makeSpell } from '../../support/fixtures';
+import {
+  type IngredientFixture,
+  type Overrides,
+  makeIngredient,
+  makeSpell,
+  makeVariant,
+} from '../../support/fixtures';
 import type { Cursor, PageRequest } from '@/lib/types';
 import type { User } from './types';
 
@@ -619,5 +631,302 @@ describe('the grimoire facets', () => {
     expect(inW.moonPhases).toEqual({ 'Full Moon': 1 });
     expect(inW.daysOfWeek).toEqual({});
     expect(inW.makers).toEqual({ [B.id]: 1 });
+  });
+});
+
+// Each picker has its own list of picks: ANDed across pickers, ORed within one. A compendium deity is its slug and a typed deity is `typed:<name>`.
+describe('the grimoire correspondence pickers', () => {
+  // A facets test above removes B's seat, and the database lives for the whole file.
+  beforeEach(async () => {
+    await sql`
+      update workspace_members set deleted_at = null, deleted_by = null
+      where user_id = ${B.id} and workspace_id = ${WORKSPACE_W_ID}`;
+  });
+
+  // Ingredients outlive the spells truncate, so each takes a fresh invented name.
+  let made = 0;
+  const herb = (
+    fields: Overrides<IngredientFixture>,
+    author: User = A,
+    workspaceId: string = WORKSPACE_W_ID,
+  ): Promise<string> =>
+    insertIngredient(
+      sql,
+      makeIngredient({
+        workspaceId,
+        nomenclature: 'none',
+        name: `Testwort ${++made}`,
+        variants: [makeVariant({ form: 'Root' })],
+        ...fields,
+      }),
+      author.id,
+    );
+
+  const spellOf = (
+    author: User,
+    title: string,
+    ingredientIds: string[],
+    fields: Partial<Parameters<typeof makeSpell>[0]> = {},
+    workspaceId: string = WORKSPACE_W_ID,
+  ): Promise<string> =>
+    insertSpell(
+      sql,
+      makeSpell({
+        title,
+        workspaceId,
+        visibility: 'workspace',
+        steps: ingredientIds.map((ingredientId) => ({ ingredientId })),
+        ...fields,
+      }),
+      author.id,
+    );
+
+  const NEWEST: GrimoireQuery = { order: 'UPDATED_DESC' };
+
+  const facetsOf = async (
+    user: User,
+    query: GrimoireQuery = NEWEST,
+    workspaceId: string = WORKSPACE_W_ID,
+  ) => {
+    const counts = await findGrimoireFacetCounts(await proofFor(user, workspaceId), query);
+    const byValue = (rows: readonly { value: string; count: number }[] = []) =>
+      Object.fromEntries(rows.map(({ value, count }) => [value, count]));
+    return {
+      celestialBodies: byValue(counts.celestialBodies),
+      zodiacSigns: byValue(counts.zodiacSigns),
+      deities: byValue(counts.deities),
+      elements: byValue(counts.elements),
+      colors: byValue(counts.colors),
+      moonPhases: byValue(counts.moonPhases),
+    };
+  };
+
+  const titlesOf = async (user: User, query: GrimoireQuery, workspaceId: string = WORKSPACE_W_ID) =>
+    (await findGrimoirePage(await proofFor(user, workspaceId), FIRST_PAGE, query))
+      .map(({ node }) => node.title)
+      .sort();
+
+  const countOf = async (user: User, query: GrimoireQuery, workspaceId: string = WORKSPACE_W_ID) =>
+    (await findGrimoireCount(await proofFor(user, workspaceId), query, undefined)).totalCount;
+
+  type Picker = 'celestialBodies' | 'zodiacSigns' | 'deities' | 'elements' | 'colors';
+  const picking = (picker: Picker, ...values: string[]): GrimoireQuery => ({
+    ...NEWEST,
+    [picker]: values,
+  });
+
+  it('counts every value of a step’s ingredient and of the form the step names, each in its own picker, and none of a form it does not name', async () => {
+    const root = await herb({
+      elements: ['fire'],
+      celestialBodies: ['Testmoon'],
+      zodiacSigns: ['Testaries'],
+      colors: ['Testred'],
+      deities: ['Testmars'],
+      variants: [makeVariant({ form: 'Root', elements: ['water'] })],
+    });
+    await spellOf(A, 'Named', [root]);
+    // Added after the step was written, so the step names the Root and not this form.
+    await insertVariant(sql, root, makeVariant({ form: 'Leaf', colors: ['Testgreen'] }), A.id);
+
+    const facets = await facetsOf(A);
+    expect(facets.elements).toEqual({ fire: 1, water: 1 });
+    expect(facets.celestialBodies).toEqual({ Testmoon: 1 });
+    expect(facets.zodiacSigns).toEqual({ Testaries: 1 });
+    expect(facets.colors).toEqual({ Testred: 1 });
+    expect(facets.deities).toEqual({ 'typed:Testmars': 1 });
+    expect(await titlesOf(A, picking('elements', 'water'))).toEqual(['Named']);
+    expect(await titlesOf(A, picking('celestialBodies', 'Testmoon'))).toEqual(['Named']);
+    expect(await titlesOf(A, picking('zodiacSigns', 'Testaries'))).toEqual(['Named']);
+    expect(await titlesOf(A, picking('deities', 'typed:Testmars'))).toEqual(['Named']);
+    expect(await titlesOf(A, picking('colors', 'Testred'))).toEqual(['Named']);
+    expect(await titlesOf(A, picking('colors', 'Testgreen'))).toEqual([]);
+  });
+
+  it('still counts and lists by an ingredient that has been removed, as the spell’s page does', async () => {
+    const gone = await herb({ elements: ['earth'] });
+    await spellOf(A, 'Kept', [gone]);
+    await sql`update ingredients set deleted_at = now(), deleted_by = ${A.id} where id = ${gone}`;
+
+    expect((await facetsOf(A)).elements).toEqual({ earth: 1 });
+    expect(await titlesOf(A, picking('elements', 'earth'))).toEqual(['Kept']);
+  });
+
+  it('compares values trimmed and ignoring capitals, counting a spell once however many of its ingredients hold the value', async () => {
+    const plain = await herb({ colors: ['Testblue'] });
+    const padded = await herb({ colors: [' testblue '] });
+    const loud = await herb({ colors: ['TESTBLUE'] });
+    await spellOf(A, 'Both', [plain, padded]);
+    await spellOf(A, 'Plain', [plain]);
+    await spellOf(A, 'Loud', [loud]);
+
+    const { colors } = await facetsOf(A);
+    expect(Object.keys(colors)).toHaveLength(1);
+    expect(Object.keys(colors)[0]).toMatch(/^testblue$/i);
+    expect(Object.values(colors)).toEqual([3]);
+    expect(await titlesOf(A, picking('colors', ' TestBlue '))).toEqual(['Both', 'Loud', 'Plain']);
+  });
+
+  it('keeps a celestial body and a deity of the same name apart, each in its own picker', async () => {
+    const planet = await herb({ celestialBodies: ['Testmars'] });
+    const god = await herb({ deities: ['Testmars'] });
+    await spellOf(A, 'Planet', [planet]);
+    await spellOf(A, 'God', [god]);
+
+    const facets = await facetsOf(A);
+    expect(facets.celestialBodies).toEqual({ Testmars: 1 });
+    expect(facets.deities).toEqual({ 'typed:Testmars': 1 });
+    expect(await titlesOf(A, picking('deities', 'typed:Testmars'))).toEqual(['God']);
+    expect(await titlesOf(A, picking('celestialBodies', 'Testmars'))).toEqual(['Planet']);
+  });
+
+  it('keeps a deity linked to the compendium apart by its tradition, as its slug, and a typed deity of the same name apart from both', async () => {
+    const greek = await insertDeity(sql, 'Testhecate', 'Testgreek', A.id);
+    const roman = await insertDeity(sql, 'Testhecate', 'Testroman', A.id);
+    const greekHerb = await herb({});
+    await insertDeityLink(sql, greekHerb, greek.id, 0, A.id);
+    const romanHerb = await herb({});
+    await insertDeityLink(sql, romanHerb, roman.id, 0, A.id);
+    const typedHerb = await herb({ deities: ['Testhecate'] });
+    await spellOf(A, 'Greek', [greekHerb]);
+    await spellOf(A, 'Roman', [romanHerb]);
+    await spellOf(A, 'Typed', [typedHerb]);
+
+    expect(greek.slug).toBe('testhecate-testgreek');
+    expect((await facetsOf(A)).deities).toEqual({
+      'testhecate-testgreek': 1,
+      'testhecate-testroman': 1,
+      'typed:Testhecate': 1,
+    });
+    // A linked deity's row carries its name and tradition, which its slug cannot give back; a typed one has no tradition.
+    const rows = (await findGrimoireFacetCounts(await proofFor(A, WORKSPACE_W_ID), NEWEST)).deities;
+    expect(
+      Object.fromEntries(
+        (rows ?? []).map(({ value, name, tradition }) => [value, { name, tradition }]),
+      ),
+    ).toEqual({
+      'testhecate-testgreek': { name: 'Testhecate', tradition: 'Testgreek' },
+      'testhecate-testroman': { name: 'Testhecate', tradition: 'Testroman' },
+      'typed:Testhecate': { name: 'Testhecate', tradition: undefined },
+    });
+    expect(await titlesOf(A, picking('deities', 'testhecate-testgreek'))).toEqual(['Greek']);
+    expect(await titlesOf(A, picking('deities', 'testhecate-testroman'))).toEqual(['Roman']);
+    expect(await countOf(A, picking('deities', 'testhecate-testroman'))).toBe(1);
+    // A typed pick matches typed names trimmed and ignoring capitals, never a linked deity of that name.
+    expect(await titlesOf(A, picking('deities', 'typed: TESTHECATE '))).toEqual(['Typed']);
+    expect(await countOf(A, picking('deities', 'typed:testhecate'))).toBe(1);
+  });
+
+  it('reads a link to a removed deity as the typed name its row keeps, beside a typed deity of that name', async () => {
+    const gone = await insertDeity(sql, 'Testselene', 'Testgreek', A.id);
+    const linked = await herb({});
+    await insertDeityLink(sql, linked, gone.id, 0, A.id);
+    const typed = await herb({ deities: ['Testselene'] });
+    await spellOf(A, 'Linked', [linked]);
+    await spellOf(A, 'Typed', [typed]);
+    await sql`update deities set deleted_at = now(), deleted_by = ${A.id} where id = ${gone.id}`;
+
+    expect((await facetsOf(A)).deities).toEqual({ 'typed:Testselene': 2 });
+    expect(await titlesOf(A, picking('deities', 'typed:Testselene'))).toEqual(['Linked', 'Typed']);
+    expect(await titlesOf(A, picking('deities', 'testselene-testgreek'))).toEqual([]);
+  });
+
+  it('ORs the picks within one picker and ANDs them with the search, the status, a category and another facet', async () => {
+    const fire = await herb({ elements: ['fire'] });
+    const water = await herb({ elements: ['water'] });
+    const earth = await herb({ elements: ['earth'] });
+    await spellOf(A, 'Fire Full', [fire], {
+      moonPhase: 'Full Moon',
+      status: 'complete',
+      categories: ['Protection'],
+    });
+    await spellOf(A, 'Water Full', [water], { moonPhase: 'Full Moon', status: 'complete' });
+    await spellOf(A, 'Earth Full', [earth], { moonPhase: 'Full Moon', status: 'complete' });
+    await spellOf(A, 'Fire New', [fire], { moonPhase: 'New Moon', status: 'draft' });
+
+    expect(await titlesOf(A, picking('elements', 'fire', 'water'))).toEqual([
+      'Fire Full',
+      'Fire New',
+      'Water Full',
+    ]);
+    expect(
+      await titlesOf(A, { ...picking('elements', 'fire', 'water'), moonPhases: ['Full Moon'] }),
+    ).toEqual(['Fire Full', 'Water Full']);
+    expect(await titlesOf(A, { ...picking('elements', 'fire'), status: 'draft' })).toEqual([
+      'Fire New',
+    ]);
+    expect(await titlesOf(A, { ...picking('elements', 'fire'), query: 'full' })).toEqual([
+      'Fire Full',
+    ]);
+    const [protection] = await sql<{ id: string }[]>`
+      select id from categories where name = 'Protection' and deleted_at is null`;
+    expect(
+      await titlesOf(A, {
+        ...picking('elements', 'fire', 'water'),
+        categoryIds: [protection.id],
+      }),
+    ).toEqual(['Fire Full']);
+    expect(await countOf(A, picking('elements', 'fire', 'water'))).toBe(3);
+
+    // A picker's counts drop its own picks and keep every other filter.
+    const counts = await facetsOf(A, { ...picking('elements', 'fire'), moonPhases: ['Full Moon'] });
+    expect(counts.elements).toEqual({ earth: 1, fire: 1, water: 1 });
+    expect(counts.moonPhases).toEqual({ 'Full Moon': 1, 'New Moon': 1 });
+    expect((await facetsOf(A, { ...NEWEST, status: 'draft' })).elements).toEqual({ fire: 1 });
+  });
+
+  it('ANDs the picks of different pickers, each picker’s counts keeping the other’s picks and dropping its own', async () => {
+    const fireMoon = await herb({ elements: ['fire'], celestialBodies: ['Testmoon'] });
+    const fireSun = await herb({ elements: ['fire'], celestialBodies: ['Testsun'] });
+    const waterMoon = await herb({ elements: ['water'], celestialBodies: ['Testmoon'] });
+    await spellOf(A, 'Fire Moon', [fireMoon]);
+    await spellOf(A, 'Fire Sun', [fireSun]);
+    await spellOf(A, 'Water Moon', [waterMoon]);
+
+    // The precondition: each pick alone leaves two spells, so only an AND leaves one.
+    expect(await titlesOf(A, picking('elements', 'fire'))).toEqual(['Fire Moon', 'Fire Sun']);
+    expect(await titlesOf(A, picking('celestialBodies', 'Testmoon'))).toEqual([
+      'Fire Moon',
+      'Water Moon',
+    ]);
+    const both: GrimoireQuery = { ...NEWEST, elements: ['fire'], celestialBodies: ['Testmoon'] };
+    expect(await titlesOf(A, both)).toEqual(['Fire Moon']);
+    expect(await countOf(A, both)).toBe(1);
+    // Within a picker the second pick still widens: fire or water, under the moon.
+    expect(await titlesOf(A, { ...both, elements: ['fire', 'water'] })).toEqual([
+      'Fire Moon',
+      'Water Moon',
+    ]);
+
+    const counts = await facetsOf(A, both);
+    // Elements count under the moon pick only; celestial bodies under the fire pick only.
+    expect(counts.elements).toEqual({ fire: 1, water: 1 });
+    expect(counts.celestialBodies).toEqual({ Testmoon: 1, Testsun: 1 });
+  });
+
+  it('never counts or lists another member’s private spell, nor another coven’s', async () => {
+    const shared = await herb({ elements: ['fire'] });
+    const secret = await herb({ elements: ['water'] });
+    await spellOf(B, 'Shared', [shared]);
+    const hidden = await spellOf(B, 'Hidden', [secret], { visibility: 'private' });
+    const away = await herb({ elements: ['spirit'] }, D, WORKSPACE_X_ID);
+    await spellOf(D, 'Away', [away], {}, WORKSPACE_X_ID);
+
+    // The preconditions: the private spell sits in A's coven, is B's, holds water, and B is counted and listed it.
+    const [row] = await sql`
+      select workspace_id, created_by, visibility from spells where id = ${hidden}`;
+    expect({ ...row }).toEqual({
+      workspace_id: WORKSPACE_W_ID,
+      created_by: B.id,
+      visibility: 'private',
+    });
+    expect((await facetsOf(B)).elements).toEqual({ fire: 1, water: 1 });
+    expect(await titlesOf(B, picking('elements', 'water'))).toEqual(['Hidden']);
+    expect(await countOf(B, picking('elements', 'water'))).toBe(1);
+    expect(await titlesOf(D, picking('elements', 'spirit'), WORKSPACE_X_ID)).toEqual(['Away']);
+
+    expect((await facetsOf(A)).elements).toEqual({ fire: 1 });
+    expect(await titlesOf(A, picking('elements', 'water'))).toEqual([]);
+    expect(await countOf(A, picking('elements', 'water'))).toBe(0);
+    expect(await titlesOf(A, picking('elements', 'spirit'))).toEqual([]);
   });
 });

@@ -34,6 +34,11 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  celestialBodies,
+  zodiac,
+  deities,
+  elements,
+  colors,
 }: GrimoireListFilter): Held => ({
   categories,
   categoryMode,
@@ -41,6 +46,11 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  celestialBodies,
+  zodiac,
+  deities,
+  elements,
+  colors,
 });
 
 const NONE: Held = {
@@ -50,6 +60,11 @@ const NONE: Held = {
   daysOfWeek: [],
   visibility: '',
   makers: [],
+  celestialBodies: [],
+  zodiac: [],
+  deities: [],
+  elements: [],
+  colors: [],
 };
 
 const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: string): Route =>
@@ -65,6 +80,11 @@ const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: str
         daysOfWeek: [...held.daysOfWeek],
         visibility: held.visibility,
         makers: [...held.makers],
+        celestialBodies: [...held.celestialBodies],
+        zodiac: [...held.zodiac],
+        deities: [...held.deities],
+        elements: [...held.elements],
+        colors: [...held.colors],
       },
     ),
   ) as Route;
@@ -101,7 +121,12 @@ const PanelCategories = ({
         held.moonPhases.length +
         held.daysOfWeek.length +
         (held.visibility === '' ? 0 : 1) +
-        held.makers.length
+        held.makers.length +
+        held.celestialBodies.length +
+        held.zodiac.length +
+        held.deities.length +
+        held.elements.length +
+        held.colors.length
       }
       clearHref={path}
       onApply={() => {
@@ -165,6 +190,79 @@ const PanelCategories = ({
             onChange={(makers) => onHeld({ ...held, makers })}
           />
         </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Celestial Bodies"
+            name="celestialBodies"
+            typeahead
+            placeholder="Add a Body"
+            removeNoun="Celestial Body"
+            loading={pending}
+            choices={facets.celestialBodies}
+            values={held.celestialBodies}
+            onChange={(celestialBodies) => onHeld({ ...held, celestialBodies })}
+          />
+        </div>
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Zodiac"
+            name="zodiac"
+            typeahead
+            placeholder="Add a Sign"
+            removeNoun="Sign"
+            loading={pending}
+            choices={facets.zodiac}
+            values={held.zodiac}
+            onChange={(zodiac) => onHeld({ ...held, zodiac })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Deities"
+            name="deities"
+            typeahead
+            placeholder="Add a Deity"
+            removeNoun="Deity"
+            loading={pending}
+            choices={facets.deities}
+            values={held.deities}
+            onChange={(deities) => onHeld({ ...held, deities })}
+          />
+        </div>
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Elements"
+            name="elements"
+            typeahead
+            placeholder="Add an Element"
+            removeNoun="Element"
+            loading={pending}
+            choices={facets.elements}
+            values={held.elements}
+            onChange={(elements) => onHeld({ ...held, elements })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Colours"
+            name="colors"
+            typeahead
+            placeholder="Add a Colour"
+            removeNoun="Colour"
+            loading={pending}
+            choices={facets.colors}
+            values={held.colors}
+            onChange={(colors) => onHeld({ ...held, colors })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
         <div className="facet-panel__quick">
           <ChoiceChip
             legend="Visibility"
@@ -263,6 +361,8 @@ const GrimoireFilter = ({
             facets.visibilities.map(({ value, label }) => [value, label]),
           ),
           makers: Object.fromEntries(facets.makers.map(({ value, label }) => [value, label])),
+          deities: Object.fromEntries(facets.deities.map(({ value, label }) => [value, label])),
+          elements: Object.fromEntries(facets.elements.map(({ value, label }) => [value, label])),
         },
         total,
         noun: nounOf(status),

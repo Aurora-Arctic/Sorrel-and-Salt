@@ -6,7 +6,7 @@ import type {
   helpArticles,
 } from '../../modules/help/schema/help-articles';
 
-import type { ExtractTablesWithRelations, SQL, SQLWrapper } from 'drizzle-orm';
+import type { ExtractTablesWithRelations, SQL, SQLWrapper, Subquery } from 'drizzle-orm';
 import type { AnyPgColumn, PgTable, PgTransaction } from 'drizzle-orm/pg-core';
 import type { PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
 import type { supportReplies } from '../../modules/support/schema/support-replies';
@@ -201,11 +201,14 @@ export interface Aggregate<TRow extends Record<string, unknown>> {
   limit?: number;
 }
 
-export interface AggregateJoin {
+export type AggregateJoin = {
   type: 'inner' | 'left' | 'right';
-  table: PgTable;
   on: SQL | undefined;
-}
+} & (
+  | { table: PgTable; source?: never }
+  /** A derived relation, an aliased subquery that carries its own filters, so none is added to it. */
+  | { source: Subquery; table?: never }
+);
 
 /** The joined row takes no filter of its own; alias it when a correlated `where` reads the table too. */
 export interface LeftJoin<TJoined extends PgTable> {
@@ -1308,6 +1311,12 @@ export interface GrimoireQuery {
    * readable spell here lists nothing.
    */
   makerIds?: readonly string[];
+  /** One list per correspondence picker; `deities` holds a compendium slug or `typed:<name>`. */
+  celestialBodies?: readonly string[];
+  zodiacSigns?: readonly string[];
+  deities?: readonly string[];
+  elements?: readonly string[];
+  colors?: readonly string[];
 }
 
 export interface GrimoireFacetCounts {
@@ -1316,6 +1325,17 @@ export interface GrimoireFacetCounts {
   daysOfWeek: FacetCount[];
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
+  celestialBodies: FacetCount[];
+  zodiacSigns: FacetCount[];
+  deities: DeityFacetCount[];
+  elements: FacetCount[];
+  colors: FacetCount[];
+}
+
+/** A deity count: `name` and `tradition` belong to a compendium deity, a typed one has no tradition. */
+export interface DeityFacetCount extends FacetCount {
+  name: string;
+  tradition?: string;
 }
 
 export interface UserFilter {
@@ -1494,4 +1514,19 @@ export type SignInFailureRow = typeof signInFailures.$inferSelect;
 /** What a slug read does with a hidden entry: left out unless the caller curates or is checking the address is free. */
 export interface SlugReach {
   includeHidden?: boolean;
+}
+
+/** One join of a `derivedUnion` arm; its `on` carries any tombstone filter itself. */
+export interface ArmJoin {
+  type: 'inner' | 'left';
+  table: PgTable;
+  on: SQL | undefined;
+}
+
+/** One `select` of a `derivedUnion`: every arm names the same fields, each sql field aliased. */
+export interface UnionArm {
+  fields: Record<string, unknown>;
+  from: PgTable;
+  joins?: ArmJoin[];
+  where: SQL | undefined;
 }

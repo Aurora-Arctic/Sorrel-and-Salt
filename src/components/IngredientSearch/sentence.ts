@@ -170,6 +170,7 @@ export function buildSearchSentence({
     (v) => lower(label('elements', v)),
     ' element',
   );
+  listClause('in the colour ', 'colors', picked(filter.colors), OR, (v) => v);
 
   if (filter.toxic === 'toxic' || filter.toxic === 'not_toxic') {
     clause(text('that are '), {

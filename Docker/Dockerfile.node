@@ -279,4 +279,6 @@ RUN install -d -o node -g node /home/node/.local/share /home/node/.local/state /
 # create stops VS Code copying the host’s name and email into the container.
 RUN printf '[alias]\n\tdft = -c diff.external=difft diff\n' >> /etc/gitconfig
 USER node
+# The image must own this folder, so a volume mounted below it does not make Docker create it as root.
+RUN mkdir -p /home/node/.local/share
 EXPOSE 19432-19436

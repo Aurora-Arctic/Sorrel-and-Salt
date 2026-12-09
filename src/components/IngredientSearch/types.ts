@@ -77,6 +77,7 @@ export type SearchSentenceFacet =
   | 'zodiac'
   | 'celestialBodies'
   | 'elements'
+  | 'colors'
   | 'toxic'
   | 'source'
   | 'inStock'
@@ -97,6 +98,7 @@ export interface SearchSentenceFilter {
   daysOfWeek?: readonly string[];
   visibility?: string;
   makers?: readonly string[];
+  colors?: readonly string[];
   forms?: readonly string[];
   deities?: readonly string[];
   zodiac?: readonly string[];
