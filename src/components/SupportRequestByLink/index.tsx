@@ -15,6 +15,7 @@ import type { SupportAbout, SupportStatus } from '../SupportRequests/types';
 import SupportSenderRequest from '../SupportSenderRequest';
 import { senderStatusLabel } from '../SupportSenderRequest/status';
 import SupportViewReplyForm from '../SupportViewReplyForm';
+import { SUPPORT_VIEW_TOKEN_KEY } from './storage';
 import type { LinkedRequest, LinkState } from './types';
 import { PendingLink } from '../../lib/navigation';
 
@@ -43,11 +44,10 @@ const NOT_FOUND = 'NOT_FOUND';
 
 /** The token in the address's fragment, or an empty string when there is none. */
 const readToken = (): string => decodeURIComponent(window.location.hash.replace(/^#/, ''));
-const STORAGE_KEY = 'support-view-token';
 
 function readStored(): string | null {
   try {
-    return window.sessionStorage.getItem(STORAGE_KEY);
+    return window.sessionStorage.getItem(SUPPORT_VIEW_TOKEN_KEY);
   } catch {
     return null;
   }
@@ -55,8 +55,8 @@ function readStored(): string | null {
 
 function writeStored(value: string | null): void {
   try {
-    if (value === null) window.sessionStorage.removeItem(STORAGE_KEY);
-    else window.sessionStorage.setItem(STORAGE_KEY, value);
+    if (value === null) window.sessionStorage.removeItem(SUPPORT_VIEW_TOKEN_KEY);
+    else window.sessionStorage.setItem(SUPPORT_VIEW_TOKEN_KEY, value);
   } catch {
     // Storage is blocked: the page falls back to showing not-found on a reload.
   }
