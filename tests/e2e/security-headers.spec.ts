@@ -11,11 +11,7 @@ test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
 
-/**
- * Collects each refused load once, from the standard `securitypolicyviolation` event, not the console: Chromium
- * also logs the refusal there, so counting both counts one block twice. The listener is an init script, so it is in
- * place before the page's own scripts run and a refusal during the load is caught.
- */
+/** Counts each refused load once, by the `securitypolicyviolation` event alone: Chromium also logs it to the console. */
 async function collectViolations(page: Page): Promise<string[]> {
   const violations: string[] = [];
   await page.exposeFunction('reportViolation', (text: string) => violations.push(text));
