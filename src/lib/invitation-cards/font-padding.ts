@@ -1,14 +1,10 @@
+import type { Table } from './types';
 // A TrueType font rewritten with every glyph padded to four bytes and a long `loca`, which the
 // subsetter in `@pdf-lib/fontkit` needs: it misplaces glyphs whose data has an odd length.
 // The outlines, metrics and every other table are kept byte for byte.
 
 const TABLE_RECORD = 16;
 const DIRECTORY = 12;
-
-interface Table {
-  tag: string;
-  data: Uint8Array;
-}
 
 function tagAt(view: DataView, offset: number): string {
   return String.fromCharCode(

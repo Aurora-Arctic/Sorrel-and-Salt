@@ -12,19 +12,19 @@ import {
 import { useHydrated } from '../../lib/hydrated';
 import { useSlide } from '../../lib/use-slide';
 import { ChevronIcon } from '../IconTip/icons';
-import { clausesText, type ClausePart, MATCHING, sentenceParts } from './parts';
+import { clausesText, MATCHING, sentenceParts } from './parts';
+import type { ClausePart } from './types';
 import {
   advance,
   convergeOnce,
   editsLeft,
-  type Goal,
   HOLD_MS,
-  type Line,
   RUSH_STEP,
   SEARCHING,
   TICK_MS,
   WIPE_MS,
 } from './typing';
+import type { Goal, Line } from './types';
 import type { SearchSentenceProps } from './types';
 import { cx } from '@/lib/class-names';
 

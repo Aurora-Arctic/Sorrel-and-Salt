@@ -1,89 +1,24 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
-import { cache } from 'react';
 import UserList from '@/components/UserList';
 import { USER_MODAL_ORIGINS, userListHref } from '@/components/UserList/href';
 import { ROLES } from '@/components/UserList/roles';
 import type { UserModalOrigin } from '@/components/UserList/href';
 import type { UserListEntry } from '@/components/UserList/types';
-import { answerOf } from '@/lib/errors';
-import { impersonationEnabled } from '@/lib/impersonation';
 import { requireAdminSession } from '@/lib/request-session';
 import { oneOf, single } from '@/lib/search-params';
-import type { Session, UserRole } from '@/lib/session';
-import {
-  countUsers,
-  holdsPasskey,
-  isPrimaryAdmin,
-  listUsers,
-  providersOf,
-  standingAccessPausesOf,
-} from '@/modules/identity';
-import { standingTimeoutsOf } from '@/modules/support';
+import { getKeeperUsersPage } from '@/modules/identity';
 import { pagerHrefs } from '@/lib/list-href';
 import { readListPlace } from '@/app/(shell)/_admin/list-page';
-import { cursorOf, readNumberedPage } from '@/lib/numbered-page';
+import { cursorOf } from '@/lib/numbered-page';
 import MissingNotice from '@/app/(shell)/_admin/missing-notice';
 import { readPauseState } from '../pause-state';
 import UserDialogHost from './user-dialog-host';
-import { readOpenedUser } from './opened-user';
+import { openedUserOf } from './opened-view';
 import { userHeading } from './user-heading';
 import type { AdminUsersPageProps, UsersSearchParams } from './types';
 
 export const metadata: Metadata = pageTitle('Users');
-
-// The page and GraphQL's `users` end at the same service, paged by the same helper (rules 1 and 8)
-// and counted for the pager as every admin list is; a cursor naming no row gives the first page
-// again. Cached so a second render in the request reads once.
-const readUsers = cache(
-  async (
-    session: Session,
-    query: string,
-    awaitingApproval: boolean,
-    role: UserRole | undefined,
-    timedOut: boolean,
-    paused: boolean,
-    after: string | undefined,
-    before: string | undefined,
-  ) => {
-    const filter = {
-      query: query || undefined,
-      awaitingApproval,
-      role,
-      timedOut: timedOut || undefined,
-      paused: paused || undefined,
-    };
-    const here = { query, awaitingApproval, role, timedOut, paused };
-    const page = await readNumberedPage(
-      { after, before },
-      (request) => listUsers(session, filter, request),
-      (start) => countUsers(session, filter, start),
-    );
-    const ids = page.edges.map((edge) => edge.node.id);
-    const [providers, passkeys, timeouts, pauses] = await Promise.all([
-      providersOf(session, ids),
-      holdsPasskey(session, ids),
-      standingTimeoutsOf(session, ids),
-      standingAccessPausesOf(session, ids),
-    ]);
-    const users = page.edges.map(({ node }, index): UserListEntry => {
-      // A keeper's batch answers every slot; a refusal here is the guard's bug.
-      const linked = answerOf(providers[index]);
-      const passkey = answerOf(passkeys[index]);
-      return {
-        ...node,
-        providers: linked,
-        hasPasskey: passkey,
-        supportTimeout: timeouts[index] ? { until: timeouts[index].until } : undefined,
-        accessPause: pauses[index] ? { until: pauses[index].until } : undefined,
-        primaryAdmin: isPrimaryAdmin(node),
-        openHref: userListHref(here, cursorOf({ after, before }), node.id),
-        heading: userHeading(node),
-      };
-    });
-    return { users, pageInfo: page.pageInfo, position: page.position };
-  },
-);
 
 // Everyone with an account, for a keeper to act on without being sent an id. A read of who has an
 // account confers no workspace access, and the page offers no control over one
@@ -102,12 +37,26 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
   const userParam = single(params.user) || undefined;
   const from = oneOf(Object.keys(USER_MODAL_ORIGINS) as UserModalOrigin[], single(params.from));
 
-  const [{ users, pageInfo, position }, adminChanges, opened] = await Promise.all([
-    readUsers(session, query, awaitingApproval, role, timedOut, paused, after, before),
+  const [answer, adminChanges] = await Promise.all([
+    getKeeperUsersPage(session, {
+      query,
+      awaitingApproval,
+      role,
+      timedOut,
+      paused,
+      after,
+      before,
+      user: userParam,
+    }),
     readPauseState(session),
-    userParam ? readOpenedUser(session, userParam) : undefined,
   ]);
-  const canImpersonate = impersonationEnabled();
+  const { pageInfo, position, canImpersonate } = answer;
+  const opened = answer.opened && openedUserOf(answer.opened);
+  const users = answer.users.map((user): UserListEntry => ({
+    ...user,
+    openHref: userListHref(here, cursorOf({ after, before }), user.id),
+    heading: userHeading(user),
+  }));
 
   return (
     <>

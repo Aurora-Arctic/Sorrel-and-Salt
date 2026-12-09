@@ -4,8 +4,7 @@ import { type ReactElement, useRef, useState } from 'react';
 import { QuickLookButton } from '../IconTip';
 import { LazyDuplicateQuickLook as DuplicateQuickLook } from '../IngredientForm/lazy-quick-look';
 import { covenPath } from '@/lib/coven-path';
-
-export type QuickLookCoven = { workspaceId: string; covenSlug: string };
+import type { QuickLookCoven } from './types';
 
 // The Quick Look eye on an ingredient step's row, opening `DuplicateQuickLook` over the builder so nothing typed is lost.
 // Until the entry arrives the head shows only the name (claude-docs/components/spell-builder.md).

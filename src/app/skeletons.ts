@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { SkeletonHost } from '@/lib/navigation/skeleton-for';
+import type { SkeletonHost } from '@/lib/navigation/types';
 import { CompendiumSkeleton } from './(public)/compendium/skeleton';
 import { CompendiumEntrySkeleton } from './(public)/compendium/ingredients/[slug]/skeleton';
 import { TermsSkeleton } from './(public)/terms/skeleton';
@@ -92,9 +92,9 @@ export const skeletons: Record<string, { host: SkeletonHost; Skeleton: Component
   '/help/search': { host: 'help', Skeleton: HelpSearchPageSkeleton },
   '/help/[slug]': { host: 'help', Skeleton: HelpArticlePageSkeleton },
   '/help/[slug]/[child]': { host: 'help', Skeleton: HelpSubPageSkeleton },
-  '/help/staff': { host: 'main', Skeleton: StaffHelpSkeleton },
-  '/help/staff/[slug]': { host: 'main', Skeleton: StaffHelpArticleSkeleton },
-  '/help/staff/[slug]/[child]': { host: 'main', Skeleton: StaffHelpSubPageSkeleton },
+  '/help/staff': { host: 'admin', Skeleton: StaffHelpSkeleton },
+  '/help/staff/[slug]': { host: 'admin', Skeleton: StaffHelpArticleSkeleton },
+  '/help/staff/[slug]/[child]': { host: 'admin', Skeleton: StaffHelpSubPageSkeleton },
   '/account': { host: 'main', Skeleton: AccountSkeleton },
   '/account/sign-in': { host: 'main', Skeleton: AccountSignInSkeleton },
   '/account/support': { host: 'main', Skeleton: AccountSupportSkeleton },

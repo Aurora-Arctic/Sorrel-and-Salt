@@ -14,6 +14,7 @@ import { ModalButton } from '../Modal';
 import Notice from '../Notice';
 import { LeaveWorkspaceDocument } from './documents';
 import type { OwnerExitProps, WayOut } from './types';
+import type { Report } from './types';
 
 // The only steward's Leave: a dialog asking whether to hand the coven over or delete it.
 // Promote-then-leave is two requests in that order so a failed leave leaves two stewards, never none
@@ -36,8 +37,6 @@ const OwnerExit = ({ workspaceId, name, successors }: OwnerExitProps): ReactElem
     )}
   </ModalButton>
 );
-
-type Report = (message: string | undefined) => void;
 
 /**
  * The dialog's body. Promote and Leave's refusal is a plain notice at its top, not a callout

@@ -19,6 +19,13 @@ export const CompendiumListBodySkeleton = (): ReactElement => (
       'Updated',
       'Edit',
     ]}
+    columnClasses={{
+      Name: 'compendium-list__wraps',
+      'Formal Name': 'compendium-list__wraps',
+      Categories: 'compendium-list__categories',
+      'Sourcing Score': 'compendium-list__score',
+      Edit: 'compendium-list__edit',
+    }}
     actions={['Edit']}
     hidden={['Edit']}
   />

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { GROUP_NAMES, asSlugs } from '../../../.storybook/fixtures';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -7,12 +7,12 @@ import FilterForm from '.';
 import GroupedValueListFilter from '../GroupedValueList/filter';
 import type { GroupedValueListFilter as Shown } from '../GroupedValueList/types';
 import ListFrame from '../ListFrame';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Filter Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const GROUPS = asSlugs(GROUP_NAMES.category);
 

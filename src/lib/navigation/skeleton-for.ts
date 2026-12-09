@@ -5,9 +5,7 @@ import { ADMIN_PAGES } from '../../components/AdminNav/sections';
 import { covenSlugOf } from '../coven-path';
 import { isPublicHelp } from './staff-help';
 import { matchRoute } from './route-match';
-
-/** Which body draws a page's skeleton: the shell's `main`, a coven's body, an admin area's body or the public help pages' body. */
-export type SkeletonHost = 'main' | 'coven' | 'admin' | 'help';
+import type { SkeletonHost } from './types';
 
 const pathOf = (href: string): string => href.split(/[?#]/)[0] ?? href;
 
@@ -15,8 +13,9 @@ const pathOf = (href: string): string => href.split(/[?#]/)[0] ?? href;
 const queryWords = (href: string): string =>
   new URLSearchParams(href.split('#')[0]?.split('?')[1] ?? '').get('q') ?? '';
 
-/** The area an admin address is in (`curator` or `keepers`); each area has its own layout and so its own host. */
+/** The area an admin address is in (`curator` or `keepers`); each area has its own layout and so its own host. Staff Help is in `keepers`. */
 const adminAreaOf = (pathname: string): string | null => {
+  if (pathname === '/help/staff' || pathname.startsWith('/help/staff/')) return 'keepers';
   const [, first] = pathname.split('/');
   return first === 'curator' || first === 'keepers' ? first : null;
 };

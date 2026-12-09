@@ -1,10 +1,7 @@
+import type { HeaderRules } from './security-headers-types';
 // The headers every page and API response outside the workshop carries (claude-docs/security-headers.md).
 // A static policy, not a per-request nonce: a nonce needs every page rendered per request, which would
 // end the cached public compendium.
-
-import type { NextConfig } from 'next';
-
-type HeaderRules = Awaited<ReturnType<NonNullable<NextConfig['headers']>>>;
 
 /** Every path but the workshop, which sets its own policy in src/proxy.ts. */
 const EVERYTHING = '/((?!workshop(?:/|$)).*)';

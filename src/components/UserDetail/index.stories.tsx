@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import Modal from '../Modal';
 import { InModal } from '../../../.storybook/in-modal';
 import UserDetail from '.';
 import type { UserCoven, UserDetailUser } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / User Detail',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const FACTS = {
   emailVerified: true,

@@ -1,3 +1,10 @@
+import type { PromoteFolkNameMutation } from '../../gql/graphql';
+
+import type { usePromoteFolkName } from './promote';
+import type { DuplicateQuickLookQuery } from '../../gql/graphql';
+
+import type { ReactElement } from 'react';
+
 import type { ReactNode, Ref, RefObject } from 'react';
 import type { SectionFold } from '../CollapsibleSection/types';
 import type { RouteModalLink } from '../Modal/types';
@@ -551,3 +558,92 @@ export interface ReadFailureProps {
   error: unknown;
   onRetry: () => void;
 }
+
+export type CorrespondenceField = 'elements' | 'celestialBodies' | 'zodiacSigns' | 'colors';
+
+export type CorrespondenceFieldsProps = {
+  workspaceId: string | null;
+  /** The path the four fields sit under in the form, such as a variant's `variants.0`. */
+  prefix?: VariantPath;
+  /** Suggest only from the compendium's curated values, as a compendium entry does. */
+  pickOnly?: boolean;
+  hints?: Partial<Record<CorrespondenceField, string>>;
+  /** What sits beside each field's label; the lists hand it a function to announce with. */
+  action?: (field: CorrespondenceField, announce?: (message: string) => void) => ReactNode;
+};
+
+/**
+ * Where a row is in the list's slide: `entering` is a new row's first frame,
+ * unseen, so that its fade is a transition; `leaving` a row the answer
+ * dropped, fading out whole until the list's bottom has slid up over it.
+ */
+export type RowPhase = 'entering' | 'present' | 'leaving';
+
+export interface Row {
+  match: Duplicate;
+  phase: RowPhase;
+  gone?: Duplicate;
+}
+
+/** An answer waiting under the shapes until they are fully in. */
+export interface Held {
+  matches: readonly Duplicate[];
+  key: string;
+}
+
+export interface Choice {
+  control: ReactElement;
+  ghost: ReactElement;
+  shape: 'icon';
+}
+
+export type PlusPhase = 'busy' | 'added' | 'eye';
+
+export interface AutosaveValue {
+  fields: IngredientFormValues;
+  reviewed: boolean;
+  shown: boolean;
+}
+
+/** The names a Quick Look's head shows before the entry arrives; the formal name's two fields come together or not at all. */
+export type QuickLookNames = Pick<Duplicate, 'name'> &
+  (
+    | Pick<Duplicate, 'canonicalName' | 'nomenclature'>
+    | { canonicalName?: never; nomenclature?: never }
+  );
+
+export type Looked = DuplicateQuickLookQuery['ingredient'];
+
+export type IssuePath = readonly (string | number)[];
+
+export type Issues = Record<string, unknown>;
+
+export type ErrorShown = (path: string) => boolean;
+
+export type Promotion = ReturnType<typeof usePromoteFolkName>;
+
+export type PromotedIngredient = PromoteFolkNameMutation['promoteFolkName'];
+
+export interface PromotedName {
+  id: string;
+  value: string;
+}
+
+export interface PromoteFolkNameQuestionProps {
+  promotion: Promotion;
+  folkName: PromotedName | null;
+  displayName: string;
+  tier: 'compendium' | 'coven';
+  dirty: boolean;
+  /** Saves the form's changes, true if they landed. On false the form has shown why and
+   * closed the question. */
+  saveFirst: () => Promise<boolean>;
+  discardFirst: () => void;
+  onPromoted: (ingredient: PromotedIngredient) => void;
+  onKeep: () => void;
+  /** The server refused: its first sentence, for the form's alert; the form closes the
+   * question. */
+  onRefused: (message: string) => void;
+}
+
+export type Step = 'confirm' | 'also' | null;

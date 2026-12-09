@@ -3,6 +3,7 @@ import { dirname, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '../support/paths';
 import { sourceFiles } from '../support/repo-scan';
+import type { Host } from './types';
 
 // While a navigation is on its way, the shell draws the destination's own skeleton, chosen by its
 // address from the registry in src/app/skeletons.ts. A page with no entry would wait on a bare page
@@ -66,7 +67,6 @@ function skeletonHomes(file: string): string[] {
   return homes;
 }
 
-type Host = 'main' | 'coven' | 'admin' | 'help';
 const REGION = /<SectionBody\s+region="(coven|admin|help)"/;
 
 /** The region a layout's source mounts, directly or through a component of `src/components`, or a shared layout of `src/app`, it draws. */
@@ -158,7 +158,7 @@ describe('the skeleton registry', () => {
     expect(hostOf('src/app/(shell)/keepers/(people)/users/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(shell)/curator/compendium/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/help/search/page.tsx')).toBe('help');
-    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('main');
+    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/compendium/page.tsx')).toBe('main');
     expect(hostOf('src/app/(shell)/coven/new/page.tsx')).toBe('main');
     expect(wrong).toEqual([]);

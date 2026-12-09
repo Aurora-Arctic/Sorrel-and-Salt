@@ -984,7 +984,10 @@ $heading-line-heights: (
   z-index: $layer;
   // The hairline is an inset shadow, not a border: a collapsed border is the table's to paint, so it would stay where the cell began
   // while the scrolling columns slide over it.
-  box-shadow: inset 1px 0 0 $hairline;
+  // The soft shade beside it shows the columns slide under this one, so a heading cut by it reads as scrolled, not clipped.
+  box-shadow:
+    inset 1px 0 0 $hairline,
+    $shadow-edge;
   background-color: $surface-page;
 
   // The shadow is dropped, so a line drawn at the cell's start edge travels with the sticky cell
@@ -1225,6 +1228,7 @@ $heading-line-heights: (
   --focus-ring-tab-strength: #{$focus-ring-strength};
   --shadow-elevated: 0 20px 45px #{$shadow-dark};
   --shadow-floating: 0 2px 8px #{$shadow-dark};
+  --shadow-edge: -6px 0 8px -3px #{$shadow-dark};
   --shadow-lifted: 0 8px 20px #{$shadow-dark};
   --surface-card-hover: #{$soot-lifted};
   --drawer-slot: #{$drawer-slot-dark};
@@ -1291,6 +1295,7 @@ $heading-line-heights: (
   --focus-ring-tab-strength: #{$focus-ring-tab-strength-light};
   --shadow-elevated: 0 20px 45px #{$shadow-light};
   --shadow-floating: 0 2px 8px #{$shadow-light};
+  --shadow-edge: -6px 0 8px -3px #{$shadow-light};
   --shadow-lifted: 0 8px 20px #{$shadow-light};
   --surface-card-hover: #{$parchment-lifted};
   --drawer-slot: #{$drawer-slot-light};

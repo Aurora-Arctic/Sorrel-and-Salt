@@ -3,8 +3,7 @@
 import { type ReactElement, useEffect, useState } from 'react';
 import { BAR_FADE_MS, LOADING_DELAY_MS } from './timing';
 import { useNavigationState } from './use-navigation';
-
-type Phase = 'hidden' | 'shown' | 'leaving';
+import type { Phase } from './types';
 
 /** A timer, not a CSS `animation-delay`, so a navigation settling first cancels it. While fading it carries `hidden` and `data-leaving`: drawn for the fade, gone to readers. */
 export function NavigationBar(): ReactElement {

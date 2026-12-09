@@ -2,7 +2,7 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import type { FieldFormat } from '../../lib/formats';
+import type { FieldFormat } from '../../lib/types';
 import { graphqlRequest } from '../../lib/graphql-client';
 import {
   ISSUE_LINK_EXPECTED,

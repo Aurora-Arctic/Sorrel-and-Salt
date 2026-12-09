@@ -18,6 +18,7 @@ import type { UserRow } from './types';
 import { useTestDatabase } from '../support/db/database';
 import { ORIGIN } from '../support/constants';
 import { send } from '../support/mail';
+import { isSignedIn } from '../support/password';
 
 // Through Better Auth's real endpoints: an address becomes the account's only when the mailed change link is followed from a session holding the row,
 // so an established account never re-enters the provisional sweep (claude-docs/auth/admin-bootstrap.md, "The email page").
@@ -419,5 +420,25 @@ describe('Story 59: a provider that shares no address', () => {
     expect(cookieHeader(response)).toMatch(/session_token=/);
     expect(send).not.toHaveBeenCalled();
     expect(await userRow(PLACEHOLDER)).toMatchObject({ email_verified: false });
+  });
+});
+
+describe('Story 59: a changed address', () => {
+  it('ends every other session of the account and keeps the one that followed the link', async () => {
+    const { cookie, before } = await signUpUnverified();
+    const second = await signIn('microsoft', { sub: 'ms-owner', email: OWNER, verified: true });
+    const other = cookieHeader(second);
+    // The preconditions: two distinct sessions of the one account, both live before the change.
+    expect(other).not.toBe(cookie);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
+    expect(await isSignedIn(auth, other)).toBe(true);
+    const link = await changeLink(cookie, OWNER);
+
+    const response = await follow(link, cookie);
+
+    expect(landingOf(response)).toBe('/account/email?verified');
+    expect(await userRow(NEW)).toMatchObject({ id: before.id });
+    expect(await isSignedIn(auth, other)).toBe(false);
+    expect(await isSignedIn(auth, cookieHeader(response) || cookie)).toBe(true);
   });
 });

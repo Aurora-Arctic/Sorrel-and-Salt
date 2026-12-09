@@ -6,7 +6,7 @@ import { plural } from '@/lib/text';
 import TipAnchor from '../InfoTip/tip-anchor';
 import CategoryTipChip from './category-tip-chip';
 import { chipTip } from './chip-tip';
-import type { CardCategory, CategoryChipsProps } from './types';
+import type { CategoryMoreProps } from './types';
 
 const PANEL_MIN_PX = 192;
 const PANEL_GAP_PX = 8;
@@ -15,12 +15,6 @@ const GRACE_MS = 120;
 // The card's +N button and the panel behind it: a toggletip floating over the chip row, so the card's
 // height never changes (WCAG 1.4.13). A client child so `IngredientCard` stays server-compatible
 // (claude-docs/components/category-chips.md, "Contracts").
-
-interface CategoryMoreProps {
-  categories: readonly CardCategory[];
-  label: string;
-  tipOf?: CategoryChipsProps['tipOf'];
-}
 
 const CategoryMore = ({ categories, label, tipOf }: CategoryMoreProps): ReactElement => {
   const button = useRef<HTMLButtonElement>(null);

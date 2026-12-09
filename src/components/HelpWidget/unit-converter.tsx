@@ -10,6 +10,7 @@ import EmptyMark from '../EmptyMark';
 import { PlainTextField } from '../Field';
 import { unitLabel } from '../StockFields/units';
 import { CONVERSION_REFUSALS } from './conversion-refusals';
+import type { Answer } from './types';
 
 // Every unit, with no None: a conversion needs both sides.
 const UNIT_CHOICES = UNITS.map((unit) => ({ value: unit, label: unitLabel(unit) }));
@@ -20,12 +21,6 @@ const UNIT_CHOICES = UNITS.map((unit) => ({ value: unit, label: unitLabel(unit) 
 const AMOUNT_LABEL = 'Amount';
 
 const checkAmount = (text: string) => quantityProblem(text, AMOUNT_LABEL);
-
-type Answer =
-  | { kind: 'asked' }
-  | { kind: 'unusable' }
-  | { kind: 'refused'; sentence: string }
-  | { kind: 'converted'; value: number };
 
 function answer(amount: string, from: Unit, to: Unit): Answer {
   const value = parseQuantity(amount);

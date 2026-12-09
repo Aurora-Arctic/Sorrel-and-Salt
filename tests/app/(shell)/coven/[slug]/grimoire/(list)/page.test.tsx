@@ -107,8 +107,7 @@ const spell = (
   cursor: { key: ['2026-01-01T00:00:00.000Z'], id },
 });
 
-type PageFn = typeof SpellsPage;
-async function renderTab(Page: PageFn, search: Record<string, string | string[]> = {}) {
+async function renderTab(Page: typeof SpellsPage, search: Record<string, string | string[]> = {}) {
   const page = await Page({
     params: Promise.resolve({ slug: COVEN.slug }),
     searchParams: Promise.resolve(search),

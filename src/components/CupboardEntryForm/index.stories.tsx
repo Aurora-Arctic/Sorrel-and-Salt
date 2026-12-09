@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { Reopenable } from '../../../.storybook/reopenable';
 import Modal from '../Modal';
 import CupboardEntryForm from '.';
 import type { CompendiumValues, CupboardOverrides } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Cupboard Entry Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const COMPENDIUM: CompendiumValues = {
   name: 'Testwort',

@@ -18,13 +18,7 @@ import { isRowId, parseInput } from '@/lib/validation';
 import type { z } from 'zod';
 import { assertSiteAdmin } from '@/modules/identity';
 import { helpArticles } from '../schema/help-articles';
-import type {
-  HelpArticle,
-  HelpArticleInput,
-  HelpArticleKind,
-  HelpArticlePatch,
-  HelpAudience,
-} from '../types';
+import type { HelpArticle, HelpArticleInput, HelpArticleKind, HelpArticlePatch } from '../types';
 import {
   HelpArticleInput as InputSchema,
   HelpArticlePatch as PatchSchema,
@@ -33,21 +27,12 @@ import { pingHelpPages } from './help-ping';
 import { requireHelpArticle } from './help-reads';
 import { assertMarksExist, assertWidgetsKnown } from './marks';
 import { NO_HELP_ARTICLE, toHelpArticles } from './rows';
+import type { Merged } from '../types';
 
 // The keeper's writing of the help centre. Every call is a keeper's alone: a curator reads staff help and writes none of it.
 
 // A slug is always slugify(title), never typed: a title change moves the address. Slugs the routes beneath /help take for themselves.
 const RESERVED_SLUGS = ['glossary', 'staff', 'search'];
-
-interface Merged {
-  kind: HelpArticleRow['kind'];
-  audience: HelpAudience;
-  slug: string;
-  position: number | null;
-  parentId: string | null;
-  /** The children the save sets, in order; undefined leaves them as they are. */
-  childIds: readonly string[] | undefined;
-}
 
 const KIND_NAMES: Record<HelpArticleKind, string> = {
   faq: 'FAQ entry',

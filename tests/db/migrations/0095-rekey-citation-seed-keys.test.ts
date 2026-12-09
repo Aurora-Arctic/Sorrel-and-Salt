@@ -14,6 +14,7 @@ import { makeIngredient, makeVariant } from '../../support/fixtures';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { citationText } from '@/lib/citation';
+import type { Fields } from './types';
 
 // A migration test, retired once `0095` is in production's journal. `0095` rewrites the `seed_key` of every compendium reference-work
 // entry stored under the old "s.v." wording, merging it into the row the seed wrote under "under" where there is one.
@@ -39,11 +40,6 @@ beforeEach(async () => {
 const run = async () => {
   for (const statement of STATEMENTS) await sql.unsafe(statement);
 };
-
-interface Fields {
-  title?: string;
-  accessed?: string;
-}
 
 const entryFields = ({ title = 'Testwort', accessed }: Fields = {}) => ({
   kind: 'entry' as const,

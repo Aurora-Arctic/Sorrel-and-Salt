@@ -433,7 +433,7 @@ _Acceptance criteria:_
 
 - First check in a browser whether the Documents tab strip already starts at Terms of Use; the owner believes it does.
 - Every tab strip starts at its first tab and shows a fade cue where it clips, so the three hidden support filters at 375 are cued.
-- Keeper form pages use one narrow width, and `.claude/rules/components.md` gains the sentence "Keeper form pages share one narrow width."
+- A keeper form that edits published text (the documents editor, the help article form) stands at the width that text has on the public page, the business cards form stands in `$narrow-column`, and `.claude/rules/components.md` says so
 - Download CSV is disabled while the list is empty.
 - `claude-docs/styling.md` and `claude-docs/components/app-shell.md` name the shell bar's Add Ingredient as the exception to "one solid button per view".
 - The Refused Opens intro reads easily at desktop and 375.
@@ -482,18 +482,22 @@ _Acceptance criteria:_
 - The guard fails once with a fixed limit put back on the search page, after help search has its pager.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.28 — Let The App Header Wrap At 320 Pixels And Large Text** · 3h
+**MC.28 — Keep The App Header On One Line At 320 Pixels And Large Text** · 3h
 
 _Story:_ As a person who reads at a large text size or on a narrow screen, I want the header controls to stay on screen, so that I never scroll sideways to reach them.
 
-Minted from the accessibility audit (M17.9). Findings: AX-1 (A-2); each is in `claude-docs/audits/accessibility.md`. The header end blocks (`app-shell__end` in `AppShell` and `public-frame__end` in `PublicFrame`) do not wrap, so at a 320 px window and at a 200% root font the page scrolls sideways and header controls leave the screen. The section nav's More overflow follows the viewport width, not the font size.
+Minted from the accessibility audit (M17.9). Findings: AX-1 (A-2); each is in `claude-docs/audits/accessibility.md`. The header end blocks (`app-shell__end` in `AppShell` and `public-frame__end` in `PublicFrame`) do not fit, so at a 320 px window and at a 200% root font the page scrolls sideways and header controls leave the screen. The section nav's More overflow follows the viewport width, not the font size. The header folds what does not fit rather than wrapping (claude-docs/components/app-shell.md, "The end block").
 
 _Acceptance criteria:_
 
+- The header stays one line tall at every width and text size, and every header control ends inside the window.
+- The signed-in header's end block measures what fits, so it follows the font size, not a media query. Where Add Ingredient's full label does not fit, its main part shows a plus, keeping the accessible name "Add Ingredient"; where even the plus does not fit, Add Ingredient leads the account panel as its first item. The theme disc and the account button never fold.
+- At 320 px with normal text the plus shows; at 320 px with a 200% root font Add Ingredient is in the account panel.
+- The section nav and the end block share one measuring hook in `src/lib/`.
 - At a window 320 px wide, no signed-in or public page scrolls sideways because of the header.
 - With the root font at 200% at 1280 px, the header and the section nav do not scroll the page sideways, and the section nav's More overflow follows the font size.
-- Every header control stays reachable by keyboard and by pointer at both settings.
-- A Playwright check fails on sideways page scroll at 320 px and at 200% root font, on one signed-in page and one public page (R5).
+- Every header control stays reachable by keyboard and by pointer at both settings, the folded Add Ingredient included.
+- A Playwright check fails on sideways page scroll at 320 px and at 200% root font, on one signed-in page and one public page (R5), and another checks the one line and each fold (`tests/e2e/header-fold.spec.ts`).
 - The R5 rule text is added to `.claude/rules/testing.md`, "What a test asserts".
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
@@ -507,11 +511,18 @@ _Acceptance criteria:_
 
 - `GripHandle` offers Move Up and Move Down as single presses, beside drag and keyboard, which keep working.
 - The combobox chips, the help outline guides and rows, and the spell builder steps all use it.
-- Move Up is unavailable on the first item and Move Down on the last, without losing focus.
+- The spell steps, the help sub page and FAQ tables, and the ordered comboboxes have no Reorder toggle: each row draws its grip, Move Up, and Move Down all the time. The Guides list alone keeps its Reorder toggle (`src/components/ReorderMode/`), because it draws links at rest and sortable rows in the mode.
+- On every sortable list and at every width, Move Up and Move Down are always in the Tab order, and they show only while the focus is inside the row's grip or its Move buttons: after a click or tap on the grip, or a Tab onto it. They hide again when the focus leaves. A pointer over the row shows nothing, and focus on another control in the row does not show them.
+- A click or tap on the grip or on a Move button focuses that button, so two taps on Move Down in a row move the item two places.
+- The Guides toggle moves the focus to the first grip when turned on, and back to itself when turned off or on Escape. Turning it off while the focus is on a Move button moves the focus to the toggle, never to the page body.
+- Dragging a row and the grip's keyboard pick-up (Space, the arrow keys, Space) still move it.
+- Move Up is unavailable on the first item and Move Down on the last, through `aria-disabled`, without losing focus.
 - Moving an item announces its new position.
+- Each Move button's hit area is at least 24 by 24 CSS pixels.
 - A component test, with role and label queries, proves that pressing Move Down changes the order (a regression test, because the missing route is shipped behaviour).
 - The `sortable-wiring` guard also fails a sortable list that uses no `GripHandle`, was seen failing once with a drag-only handle put back, and its allowlist is empty (R3).
-- The R3 rule text is added to `.claude/rules/components.md`, "Shared pieces", on the existing `GripHandle` line.
+- The `sortable-wiring` guard also fails a Move Up or Move Down drawn outside `GripHandle`, a `ReorderMode` around any list but the Guides list, and a `ReorderMode` with no `ReorderToggle`. Each part was seen failing once with a copy put back, and its allowlist is empty.
+- The R3 rule text is added to `.claude/rules/components.md`, "Shared pieces", on the existing `GripHandle` line, and says the buttons show only while the focus is inside the handle, and that only the Guides list has a Reorder toggle.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.30 — Move Focus To Errors And Announce Outcomes** · 5h
@@ -522,7 +533,7 @@ Minted from the accessibility audit (M17.9). Findings: AX-4 (A-16), AX-6 (A-14) 
 
 _Acceptance criteria:_
 
-- After Send Invitation succeeds, focus returns to the Invite button and "Invitation sent" is written into a status region that existed before the text.
+- After Send Invitation succeeds, the dialog stays open and "Invitation sent" is written into a status region that existed before the text; pressing Done closes the dialog and returns focus to the Invite button.
 - "Your name was saved." is written into a status region that existed before the text.
 - On forgot-password, the account email form, Send Invitation and the keeper invite, a refused submit moves focus to the error summary or to the invalid field.
 - Sign In stays enabled once any field has text; pressing it with the password empty flags the field and moves focus to it.
@@ -780,7 +791,7 @@ _Acceptance criteria:_
 
 - The three writers in `write.ts` AND `readableSpells(membership)` for spells.
 - A test calls the writer directly with a spell the caller cannot read and sees it refused, with the service's read removed.
-- `UpdateSpellInputSchema` is recorded as refusing, or is made to refuse, a null revision.
+- `UpdateSpellInputSchema` accepts a null revision on purpose: the autosave design uses it for a save that read no revision (`claude-docs/autosave.md`, "The server's half"), and `tests/modules/grimoire/validation/spell.test.ts` pins it. The writer's readable-spell check, not the revision, is what keeps a null revision from reaching another member's private spell.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.48 — Refuse Seed Drops On Non-Local Databases** · 1h
@@ -804,7 +815,7 @@ Minted from the security audit (M17.34). Finding: SEC-3; it is in `claude-docs/a
 _Acceptance criteria:_
 
 - The owner has decided whether staff ids are public.
-- If not, a signed-out `compendium` query returns null for `createdBy` and `updatedBy`.
+- If not, a `compendium` query returns null for `createdBy` and `updatedBy` to every reader except a Curator or a Keeper.
 - A Curator still reads them.
 - A test fails with the scope removed.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
@@ -960,6 +971,21 @@ _Acceptance criteria:_
 - A browser test shows a script without the nonce is blocked on a signed-in page.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
+**MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
+
+_Story:_ As an account holder, I want the token from an ordinary password reset stored as a hash, so that a database read does not hand out a working reset link.
+
+Minted from the follow-up MC.58 leaves. Finding: SEC-4; it is in `claude-docs/audits/security.md`. MC.58 hashes only the lockout mail's reset token, through Better Auth's `verification.storeIdentifier` override in `src/lib/auth.ts`. The token from an ordinary reset is still stored as plain text for its 15 minutes: `findNewestResetToken` in `src/db/repository/users.ts` reads it plain so the reset mail's step can send it, and the reset tests read it plain as well. Hashing it means the mail step can no longer read the token back from the table, so the task also settles where the mailed token is minted.
+
+_Acceptance criteria:_
+
+- An ordinary reset token is stored only as its hash.
+- A reset token is looked up by its hash.
+- The mailed reset token still works, and works once.
+- A test fails with the hashing removed.
+- The tests that read the plain token (`tests/db/password-reset.test.ts`, `tests/db/password-reset-background.test.ts`, `tests/db/secret-link-start.test.ts`, `tests/db/password-lockout.test.ts`, `tests/workflows/secret-link-mail.test.ts`) are corrected to the hashed store.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
 **MC.62 — The Plannotator Wrapper Takes The Container's Claude Token** · 1h
 
 _Story:_ As the owner reviewing code from a Claude Code session, I want the Plannotator review page to write its guided review with the container's long-lived Claude token, so that the review does not fail with "Failed to authenticate: this login reached its time limit".
@@ -981,3 +1007,17 @@ _Acceptance criteria:_
 - The wrapper uses only POSIX `sh` and busybox tools.
 - `claude-docs/docker.md` says the wrapper takes the token from the container when a caller stripped it.
 - `npm run format:check` and `npm run lint` pass on the files touched.
+
+**MC.63 — Types Live Only In Type-Only Files, Guarded** · 8h
+
+_Story:_ As a developer, I want every type and interface to live in a type-only file, and a lint rule that fails a new one in a code file, so that a code file reads as behaviour and the rule cannot be broken again unnoticed.
+
+Found in the MC.28 review on 2026-12-09. `claude-docs/modules.md`, "Where types live", sets the rule and its three exceptions, but nothing enforces it. A text search counts 293 code files under `src/` on staging that declare a `type` or `interface` outside a `types.ts`; some of those are allowed exceptions.
+
+_Acceptance criteria:_
+
+- The lint rule `sorrel/types-in-type-only-files` in `lint/sorrel-lint.js` fails when a code file under `src/`, `scripts/` or `tests/` declares a `type` or `interface` that "Where types live" does not except. A probe test, `tests/guards/lint-types-in-type-only-files.test.ts`, shows it flagging a type and passing each exception.
+- The rule has no allowlist of files.
+- No code file under `src/`, `scripts/` or `tests/` declares a type that the rule does not except.
+- "Where types live" names the rule.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.

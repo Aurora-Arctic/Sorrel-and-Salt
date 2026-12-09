@@ -25,14 +25,13 @@ import type {
   SupportTimeoutEntry,
 } from '@/components/SupportRequests/types';
 import { serviceFilter } from './filter';
+import type { Names } from './types';
 
 const pick = ({ about, errorCode, senderGroup }: SupportRequestFilter) => ({
   about,
   errorCode,
   senderGroup,
 });
-
-type Names = Map<string, SupportSender>;
 
 // The System account is never named: it is an anonymised request's sender, which the screens do not show.
 async function namesOf(session: Session, ids: readonly (string | null)[]): Promise<Names> {

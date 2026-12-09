@@ -1,3 +1,5 @@
+import type { StoryObj } from '@storybook/nextjs-vite';
+
 import type { ReactNode } from 'react';
 
 export type NoticeKind = 'error' | 'warn' | 'caution' | 'success' | 'plain';
@@ -26,3 +28,5 @@ export interface NoticeProps {
   className?: string;
   children: ReactNode;
 }
+
+export type Story = StoryObj<{ onCreateAnyway: () => void; created: boolean }>;

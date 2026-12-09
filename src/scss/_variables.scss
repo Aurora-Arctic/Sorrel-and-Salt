@@ -447,6 +447,8 @@ $sloe: var(--sloe);
 $woad: var(--woad);
 $shadow-elevated: var(--shadow-elevated);
 $shadow-floating: var(--shadow-floating);
+// Cast sideways from a pinned column onto what scrolls under it.
+$shadow-edge: var(--shadow-edge);
 $shadow-lifted: var(--shadow-lifted);
 // A halo of the page colour behind small text over a backdrop ornament: two blurs, the tight one for density, the wide one for a soft edge.
 $text-halo:
@@ -598,6 +600,14 @@ $quote-mark-size: 3.25em;
   @return map.get($type-sizes, $role);
 }
 
+// A phone tab's label, set inside a tab that is a size container: at a large text size it shrinks to its tab, so the widest
+// label ("Ingredients" in the current tab's weight, 5.85em) fits whole, and never below its size at the default 16px text.
+$tab-label-size: clamp(
+  #{math.div(type-size('tab'), 1rem) * 16px},
+  100cqi / 6.5,
+  #{type-size('tab')}
+);
+
 // Kept apart from $type-sizes, which runs below body copy by role. h1 is fluid between its two ends, so a phone's title does not
 // take the whole screen. A component that sets a name in the heading face takes its size from here too.
 $heading-sizes: (
@@ -607,12 +617,26 @@ $heading-sizes: (
   4: 1.5rem,
 );
 
+// Each level's cap: its own size in a 320px window at the default 16px text (2.15rem is 34.4px, 10.75vw there). A larger text
+// size or a narrower window shrinks the heading so an ordinary word fits whole, never below the body text; at a phone's or a
+// desktop's width at the default text the cap is never reached.
+$heading-fit: (
+  1: 12.5vw,
+  2: 10.75vw,
+  3: 9vw,
+  4: 7.5vw,
+);
+
 @function heading-size($level) {
   @if not map.has-key($heading-sizes, $level) {
     @error 'Unknown heading size "#{$level}". The sizes are: #{map.keys($heading-sizes)}.';
   }
 
-  @return map.get($heading-sizes, $level);
+  @return clamp(
+    #{type-size('body')},
+    #{map.get($heading-fit, $level)},
+    #{map.get($heading-sizes, $level)}
+  );
 }
 
 // Not a level of $heading-sizes, which a heading takes: this is a name set in the heading face outside a heading, between h4 and
@@ -1072,7 +1096,7 @@ $card-skeleton-heights: (
 // with no list named.
 $stack-row-skeleton-heights: (
   'default': 16rem,
-  'users': 32rem,
+  'users': 22rem,
   'members': 24.5rem,
   'support': 30.666rem,
   'invitation-cards': 28.25rem,

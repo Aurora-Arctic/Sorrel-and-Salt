@@ -46,3 +46,6 @@ export interface SectionRowProps {
   href: string;
   linkLabel: string;
 }
+
+export type StoryProps = Omit<SignInMethodsProps, 'passwordHeld' | 'passkeyCount'> &
+  Partial<SignInMethodsProps>;

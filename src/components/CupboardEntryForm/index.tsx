@@ -33,7 +33,8 @@ import {
   isOwn,
   openingValues,
 } from './changes';
-import { fromForm, toForm, type CupboardFormValues } from './form-values';
+import { fromForm, toForm } from './form-values';
+import type { CupboardFormValues } from './types';
 import type {
   CupboardChanges,
   CupboardEntryFormProps,

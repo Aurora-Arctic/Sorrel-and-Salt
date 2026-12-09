@@ -6,7 +6,7 @@ import FacetCombobox from '../FacetCombobox';
 import CardDensitySwitch from '../CardDensitySwitch';
 import { type ReactElement, useMemo } from 'react';
 import { useFilterDraft } from '../FilterForm/use-filter-draft';
-import type { CategoryMode } from '@/modules/ingredients/schema/ingredient-enums';
+
 import { ChoiceChip } from '../FacetPanel/choice-chip';
 import { stuckChoice } from '../FacetPanel/stuck-choice';
 import { CategoryLine } from '../FacetPanel/category-line';
@@ -21,19 +21,11 @@ import { SPELL_LOOK_PLACE } from '../SpellCard';
 import { lookHrefOf } from './recipe-href';
 import { nounOf } from './noun';
 import type { GrimoireFilterProps, GrimoireListFilter } from './types';
+import type { Held } from './types';
 
 // The grimoire's filter row, the compendium's (CompendiumList/filter.tsx) on the grimoire's parameters:
 // the title search and the Filters (n) panel, holding the Categories line alone, applied in one soft
 // navigation when it shuts. Spells and Drafts are two tabs, not a status filter (claude-docs/components/grimoire-list.md).
-
-interface Held {
-  categories: readonly string[];
-  categoryMode: CategoryMode;
-  moonPhases: readonly string[];
-  daysOfWeek: readonly string[];
-  visibility: GrimoireListFilter['visibility'];
-  makers: readonly string[];
-}
 
 const heldOf = ({
   categories,

@@ -77,18 +77,29 @@ const bestMatch = (filter: Filter): OtherOrder[] =>
 const columnsFor = (filter: Filter): readonly StackColumn<CompendiumListEntry>[] => [
   {
     heading: 'Name',
+    className: 'compendium-list__wraps',
+    headingClassName: 'compendium-list__wraps',
     sort: nameSort(filter),
     cell: (entry) => (
-      <>
-        <DetailsLink opens={entry.details} name={nameOf(entry)} />{' '}
+      <span className="compendium-list__name-cell">
+        <DetailsLink opens={entry.details} name={nameOf(entry)} />
         <PendingLink className="compendium-list__name" href={compendiumEntryPath(entry.slug)}>
-          {entry.name}
-          <LinkIconHint />
+          {entry.name.slice(0, entry.name.lastIndexOf(' ') + 1)}
+          {/* The last word and the icon in one box, so a wrapped name never leaves the icon alone. */}
+          <span className="compendium-list__tail">
+            {entry.name.slice(entry.name.lastIndexOf(' ') + 1)}
+            <LinkIconHint />
+          </span>
         </PendingLink>
-      </>
+      </span>
     ),
   },
-  { heading: 'Formal Name', cell: (entry) => entry.canonicalName },
+  {
+    heading: 'Formal Name',
+    className: 'compendium-list__wraps',
+    headingClassName: 'compendium-list__wraps',
+    cell: (entry) => entry.canonicalName,
+  },
   {
     heading: 'Classification',
     cell: (entry) => labelOf(NOMENCLATURE_OPTIONS, entry.nomenclature),
@@ -131,6 +142,7 @@ const columnsFor = (filter: Filter): readonly StackColumn<CompendiumListEntry>[]
   },
   {
     heading: 'Sourcing Score',
+    headingClassName: 'compendium-list__score',
     sort: scoreSort(filter),
     cell: (entry) => entry.sourcingScore,
   },
@@ -199,6 +211,7 @@ const CompendiumList = ({
         <NoMatches clearHref={compendiumHref({})} />
       ) : (
         <StackTable
+          aria-label="Compendium"
           columns={columnsFor(filter)}
           otherOrders={bestMatch(filter)}
           rows={entries}

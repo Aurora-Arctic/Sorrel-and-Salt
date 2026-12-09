@@ -67,6 +67,7 @@ A form with its own Save button must hold the blur flush while Save is submittin
 - **Cleared only after the server confirms** the value it holds. A change made while that save was in flight keeps the copy, since the server does not have it yet; clearing the copy when the save is sent rather than when it lands loses typing on a failure. A new row's key changes once it has an id; both copies go together.
 - **Not cleared when the form goes back to clean**, since that is the form agreeing with the server, not the server confirming. It is cleared on `reload`, because the person chose to drop their copy.
 - **`readMirror(key)` ignores a copy over a day old** and removes it, and answers `null` for nothing stored or something unreadable. Recovery (the spell builder's banner) offers the copy when its `at` is later than the row's `updatedAt`.
+- **Sign Out clears every copy on the browser**, anyone's, through `clearAllMirrors()`, which the Sign Out button and the account page's sign-in-again step call once the server has ended the session.
 - **Every access is in `try`/`catch`.** Storage can throw in a private window or with blocked site data, even on reaching `window.localStorage`. Then there is no copy, and the hook saves as before.
 
 ## `SaveStatus`

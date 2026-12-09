@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { chromium, expect, test, type Browser } from '@playwright/test';
+import type { IndexEntry } from './types';
 
 // Opens each story of a running Storybook and fails on a page error, a console error, a failed request or an
 // axe violation. Manual: only `npm run workshop:check` runs it (claude-docs/workshop.md, "The every-story check").
@@ -22,12 +23,6 @@ const PAGE_RULES = [
   'landmark-banner-is-top-level',
   'landmark-contentinfo-is-top-level',
 ];
-
-interface IndexEntry {
-  id: string;
-  type: string;
-  tags?: string[];
-}
 
 async function connect(): Promise<Browser> {
   const ws = process.env.PLAYWRIGHT_WS_ENDPOINT;

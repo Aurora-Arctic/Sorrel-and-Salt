@@ -10,6 +10,7 @@ Tests are `tests/components/Modal/`, `tests/support/discard-guard.tsx` (`expectG
 - **The owner decides when it closes.** Close, Escape and a click outside call `onClose`; Escape's `cancel` is `preventDefault`ed, so a URL-driven modal never shuts before the address changes. A click outside is a press that began and ended outside the dialog's rectangle, so a selection dragged out of a field keeps the form.
 - **Each dialog answers only a `cancel` aimed at itself**, since React passes a nested dialog's `cancel` up to the outer one's handler.
 - **The platform traps focus.** `showModal()` makes the rest of the document inert; nothing traps focus by hand.
+- **The page's status region moves into it.** `showModal()` makes the page inert, the page's status region with it, so the dialog's first child is a [`StatusRegionSlot`](click-feedback.md), outside the body, foot and header row a question holds. While the dialog is open the page's one `<output>` stands there, so every `announce` is heard and still said once, and it moves in as the dialog opens, before anything in it can speak. It goes back to the page as the dialog closes, the same element moved rather than a new one, so a sentence said as a dialog closes stays in the region a screen reader was already listening to.
 - **It is named** by its eyebrow then its `<h2>` through `aria-labelledby`, so `getByRole('dialog', { name })` finds it.
 - **The body scrolls, the dialog does not**, and the page behind does not scroll or move ("Styling").
 
@@ -127,7 +128,7 @@ The compendium choice `navigate`s to `/curator/compendium?new=ingredient-compend
 | `ingredient-coven-<slug>` | Add Ingredient for that coven, on any shell page                  |
 | `ingredient`              | Add Ingredient for the default coven                              |
 | bare `?new`               | Off the admin pages, as `ingredient`; on them, the page's own add |
-| `ingredient-compendium`   | The compendium's New Entry, on `/curator/compendium`              |
+| `ingredient-compendium`   | The compendium's Add Ingredient, on `/curator/compendium`         |
 | `spell-<slug>`            | That coven's New Spell ([`spell-builder.md`](spell-builder.md))   |
 | `spell`                   | New Spell for the grimoire the page is on                         |
 

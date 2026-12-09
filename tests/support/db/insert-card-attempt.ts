@@ -1,15 +1,5 @@
 import type postgres from 'postgres';
-
-// The one way a test seeds a refused card open it is not testing the writing of: raw, as `insertStock` is,
-// so setup does not depend on the attempts service (claude-docs/testing/fixture-factories.md, "Fixture factories").
-
-export interface CardAttemptFixture {
-  invitationId: string;
-  userId: string;
-  reason?: string;
-  attempts?: number;
-  deleted?: boolean;
-}
+import type { CardAttemptFixture } from './types';
 
 export async function insertCardAttempt(
   sql: postgres.Sql,

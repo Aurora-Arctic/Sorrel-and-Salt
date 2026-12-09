@@ -7,6 +7,7 @@ import { importAuth } from '../support/auth-module';
 import { get, post, pwnedRange } from '../support/password';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
+import { hashToken } from '@/db/repository';
 
 // Password lockout (@story-72) through Better Auth's real `/sign-in/email`: the per-account lock in DESIGN.md §8, "Passwords", and
 // claude-docs/auth/passwords.md, "Lockout". Counts are seeded in SQL rather than reached by a hundred sign-ins.
@@ -366,6 +367,32 @@ describe('Story 72: a lock is mailed to the account', () => {
     expect((await post(auth, '/reset-password', { token, newPassword: NEW })).status).toBe(200);
 
     expect(await failureRow()).toBeUndefined();
+    expect((await signIn(NEW)).status).toBe(200);
+  });
+
+  it('stores the mailed token only as its hash', async () => {
+    await seedFailures(4);
+    await signIn(WRONG);
+
+    const token = lockMails()[0].text.match(/\/reset-password\/([^\s\]?]+)/)![1];
+    const rows = await sql<{ identifier: string; value: string }[]>`
+      select identifier, value from verifications
+      where value = (select id::text from users where email = ${OWNER})`;
+
+    expect(rows.filter((row) => row.identifier.endsWith(hashToken(token)))).toHaveLength(1);
+    expect(rows.filter((row) => `${row.identifier} ${row.value}`.includes(token))).toEqual([]);
+  });
+
+  it('takes the mailed token once: a second reset with it is refused', async () => {
+    await seedFailures(4);
+    await signIn(WRONG);
+    const token = lockMails()[0].text.match(/\/reset-password\/([^\s\]?]+)/)![1];
+    expect((await post(auth, '/reset-password', { token, newPassword: NEW })).status).toBe(200);
+
+    const again = await post(auth, '/reset-password', { token, newPassword: WRONG });
+
+    expect(again.status).not.toBe(200);
+    expect((await signIn(WRONG)).status).toBe(401);
     expect((await signIn(NEW)).status).toBe(200);
   });
 

@@ -1,14 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import { PHONE_WIDTH } from './breakpoints';
-
-/** One failed axe rule on one element, named so a report can say where. */
-export interface AxeFinding {
-  rule: string;
-  impact: string;
-  help: string;
-  selector: string;
-}
+import type { AxeFinding } from './types';
 
 // Settles first: a theme switch scanned straight after would read a colour part-way along its ease. The title
 // is waited for too: a soft navigation leaves the document with no <title> for milliseconds, so axe's

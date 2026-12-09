@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement } from 'react';
 import { WorkshopNavigation } from '../../../.storybook/navigation';
 import SupportRequests from '.';
 import type { SupportRequestDetailEntry, SupportRequestEntry } from './types';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Admin / Support Requests',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const SENDER = { id: 'sender-1', name: 'Hazel Brook', email: 'hazel@example.test' };
 const ADMIN = { id: 'admin-1', name: 'Ash Warden' };

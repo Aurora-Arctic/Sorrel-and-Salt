@@ -25,17 +25,13 @@ import {
   readMirror,
   useAutosave,
 } from '../../lib/autosave';
-import { GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
+import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
 import { useViewerId } from '../../lib/viewer-id';
 import SaveStatus, { RecoveryNotice } from '../SaveStatus';
 import { useSaveOnClose } from '../SpellBuilder/save-on-close';
 import { PanelChangesContext, usePanelChanges } from './panel-changes';
-import {
-  PromoteFolkNameQuestion,
-  usePromoteFolkName,
-  type PromotedIngredient,
-  type PromotedName,
-} from './promote';
+import { PromoteFolkNameQuestion, usePromoteFolkName } from './promote';
+import type { PromotedIngredient, PromotedName } from './types';
 import { PromoteIcon } from './icons';
 import { DeleteUsers } from './delete-users';
 import Notice from '../Notice';
@@ -103,6 +99,7 @@ import { VariantsField, useVariantFolds } from './variants';
 import ReviewRow from '../IngredientEntry/review-row';
 import ShownToggle from '../IngredientEntry/shown-toggle';
 import { reportLeaving } from '../../lib/navigation';
+import type { AutosaveValue } from './types';
 
 // Every property of an ingredient, validated by the shared schema before the mutation is sent and by
 // the service after; an error lands beside the field its path names, or above them all. A coven's
@@ -211,20 +208,6 @@ const isPanelState = (name: string): boolean => /(^|\.)referencePanelOpen$/.test
 
 /** The error path of the refusal when a write would end another entry's redirect. */
 const END_REDIRECT = 'endRedirect';
-
-const FIX_FIELDS = 'Some fields need fixing before this can be saved.';
-
-const fieldsRefused = (): GraphQLClientError =>
-  new GraphQLClientError({
-    status: 400,
-    errors: [{ message: FIX_FIELDS, extensions: { code: 'VALIDATION' } }],
-  });
-
-interface AutosaveValue {
-  fields: IngredientFormValues;
-  reviewed: boolean;
-  shown: boolean;
-}
 
 const IngredientForm = ({
   workspaceId,

@@ -12,6 +12,7 @@ import { A, B, C, D, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
 import type { CovenInvitationStateRow } from './types';
+import type { State } from './types';
 
 // An accepted invitation is a member to remove, so it is refused in words that say so (claude-docs/db/invitations.md).
 
@@ -22,8 +23,6 @@ useTestDatabase((client) => {
 
 const DOMAIN = '@coven-invitation-revocation.test';
 const FIRST_PAGE = { limit: 26, inverted: false };
-
-type State = 'pending' | 'accepted' | 'revoked' | 'expired' | 'declined';
 
 async function insertInvitation(
   workspaceId: string,

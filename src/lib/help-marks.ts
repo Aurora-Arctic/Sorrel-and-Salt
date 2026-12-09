@@ -4,35 +4,13 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { slugify } from './slugify';
 import { fold } from './text';
+import type { HelpTermSource, HelpTermEntry, HelpTerms } from './types';
 
 // The marks a help body carries: `[[Term]]` and `[[Term|shown text]]`, matched against the glossary by title or slug
 // (claude-docs/components/help-pages.md, "Glossary marks").
 
 /** One mark inside a single run of text: group 1 the term, group 2 the shown text if it has one. */
 export const MARK = /\[\[([^[\]|\n]+?)(?:\|([^[\]\n]+?))?\]\]/g;
-
-/** A glossary row, as far as a mark needs it. */
-export interface HelpTermSource {
-  slug: string;
-  title: string;
-  /** Markdown. */
-  body: string;
-}
-
-/** What a tooltip shows for a term. */
-interface HelpTermEntry {
-  slug: string;
-  title: string;
-  /** The term's body as plain text. */
-  definition: string;
-}
-
-export interface HelpTerms {
-  /** The term a mark names, by title in any case or by the slug the name makes; undefined when none. */
-  find: (name: string) => HelpTermEntry | undefined;
-  /** Whether a marked term opens a tooltip; the glossary itself only links. */
-  tooltips: boolean;
-}
 
 /** The text a mark shows. */
 export const shownText = (term: string, shown: string | undefined): string =>

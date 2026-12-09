@@ -2,15 +2,12 @@ import { BACK_LEDE, SITE_ADDRESS, WORDMARK } from '../invitation-cards/copy';
 import {
   ARTBOARD,
   CHALK,
-  type CardFonts,
-  type FontKey,
   MUTED,
-  type PictureItem,
   PX_PER_INCH,
   SAFE_RIGHT,
   SORREL_BRIGHT,
-  type TextItem,
 } from '../invitation-cards/layout';
+import type { CardFonts, FontKey, PictureItem, TextItem } from '../invitation-cards/types';
 import { inkedWidth, textWidth, wrap } from '../invitation-cards/text';
 import type { BusinessCardDetails, RuleItem } from './types';
 

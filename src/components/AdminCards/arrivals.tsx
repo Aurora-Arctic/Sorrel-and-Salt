@@ -44,6 +44,7 @@ const AdminArrivals = ({
       <ArrivalsFilterForm filter={filter} />
       <ListBody skeleton={<CardArrivalsBodySkeleton />}>
         <StackTable
+          aria-label="Card Sign-Ups"
           columns={[
             {
               heading: 'Name',
@@ -90,8 +91,8 @@ const AdminArrivals = ({
   </section>
 );
 
-export const ArrivalsActions = ({ filter }: ArrivalsActionsProps): ReactElement => (
-  <DownloadCsv read={() => readArrivalsCsv(filter)} />
+export const ArrivalsActions = ({ filter, empty }: ArrivalsActionsProps): ReactElement => (
+  <DownloadCsv read={() => readArrivalsCsv(filter)} empty={empty} />
 );
 
 export default AdminArrivals;

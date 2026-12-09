@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import PageColumn from '../PageColumn';
 import PageHeader from '../PageHeader';
@@ -6,6 +6,7 @@ import PageNav from '../PageNav';
 import type { PageNavEntry } from '../PageNav/types';
 import PageWithNav from '../PageWithNav';
 import PageFrame from '.';
+import type { StateStory as Story } from '../types';
 
 // Render-only; the three layout frames a page and its skeleton both draw. Each is drawn as a `div`
 // so the story holds no second `main` landmark.
@@ -13,7 +14,6 @@ const meta = {
   title: 'Layout / Page Frames',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const MENU: PageNavEntry[] = [
   { href: '#account', label: 'Account' },

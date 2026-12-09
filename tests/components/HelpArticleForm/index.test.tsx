@@ -14,6 +14,7 @@ import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../s
 import { answer } from '../../support/discard-guard';
 import { byLabel, choose, press, type } from '../../support/interact';
 import { Navigating } from '../../support/navigating';
+import type { CreateVariables, UpdateVariables, ShownVariables } from './types';
 
 // The keeper's full-page form for a help row: the text beside a Details card holding the row's kind, shown, parent, sub
 // pages, audience and position (claude-docs/components/help-article-form.md).
@@ -55,19 +56,6 @@ vi.mock('@/components/RichTextEditor', () => ({
 
 // The form itself, not the lazy entry that loads it.
 const { default: HelpArticleForm } = await import('@/components/HelpArticleForm/form');
-
-type Input = Record<string, unknown>;
-interface CreateVariables {
-  input: Input;
-}
-interface UpdateVariables {
-  id: string;
-  input: Input;
-}
-interface ShownVariables {
-  id: string;
-  shown: boolean;
-}
 
 const RETURN = '/keepers/help' as Route;
 
@@ -218,7 +206,8 @@ function renderForm(props: Partial<HelpArticleFormProps> = {}): void {
 
 const button = (name: string) => screen.getByRole('button', { name });
 const radio = (name: string) => screen.getByRole('radio', { name });
-const shownSwitch = () => screen.getByRole('switch', { name: 'Shown' });
+// The switch carries no text of its own: the field label above names it, so the label shows once.
+const shownSwitch = () => screen.getByRole('switch', { name: /^Shown to Readers\b/ });
 const textbox = (label: string) => byLabel(label, 'input, textarea');
 const queryTextbox = (label: string) => screen.queryByLabelText(new RegExp(`^${label}\\b`));
 const combobox = (label: string) => byLabel(label, '[role="combobox"]');
@@ -281,6 +270,15 @@ function fillNew(title = 'Fixture New Page') {
   type('Title', title);
   type('Body', 'Fixture body.');
 }
+
+describe('HelpArticleForm, Shown to Readers', () => {
+  it('names the switch by the label above it, not a label of its own', () => {
+    renderForm();
+
+    expect(shownSwitch()).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Shown' })).not.toBeInTheDocument();
+  });
+});
 
 describe('HelpArticleForm, its kinds', () => {
   it('starts a new row as an Article, headed and saved as the kind chosen', () => {

@@ -7,7 +7,8 @@ import { beginSeedTransaction, insertStamped } from './idempotent';
 import { isCalendarDay } from '../../lib/utc';
 import { documents } from '../../modules/documents/schema/documents';
 import { documentVersions } from '../../modules/documents/schema/document-versions';
-import type { SeedDatabase, SeedDocument, SeedRunOptions, SeedTransaction } from './types';
+import type { SeedDatabase, SeedDocument, SeedTransaction } from './types';
+import type { SeedDocumentsOptions } from './types';
 
 // The site's documents (the privacy policy, the disclaimer, the code of ethics, the terms, the About Us page), seeded from the markdown files under
 // `documents/`. Each file is a document and its published version 1; a document that holds any version row is left as it is, so an
@@ -51,11 +52,6 @@ function parseDocumentFile(name: string, text: string): SeedDocument {
   const body = match[2].trim();
   if (body === '') throw new Error(`${name}: the file has no body`);
   return { key, title, lede, publishedOn, body };
-}
-
-export interface SeedDocumentsOptions extends SeedRunOptions {
-  /** The documents to seed, where the default is every file under `documents/`. */
-  documents?: SeedDocument[];
 }
 
 /** Seeds the documents in a transaction of its own. */

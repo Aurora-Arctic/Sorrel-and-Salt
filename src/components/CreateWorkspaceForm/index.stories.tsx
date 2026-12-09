@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import Notice from '../Notice';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import { setInputValue, submitForm, useSteps } from '../../../.storybook/press';
 import CreateWorkspaceForm from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Create Coven Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = ({
   steps = [],

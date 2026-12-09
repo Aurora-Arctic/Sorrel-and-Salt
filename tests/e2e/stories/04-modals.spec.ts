@@ -6,8 +6,6 @@ import { insertIngredient } from '../../support/db/insert-ingredient';
 import { makeIngredient } from '../../support/fixtures/ingredient';
 import { signInAgainAs, signInAs } from '../session';
 import {
-  type Coven,
-  type Role,
   graphqlFromPage,
   ingredientList,
   localIngredient,
@@ -32,6 +30,7 @@ import {
   shellEditControls,
   holdSaves,
 } from './ingredient-dialogs';
+import type { Coven, Role } from './types';
 
 // Each flow writes its own coven, and its ingredients' invented names share no word, so the duplicate warning never holds a save meant to go through.
 

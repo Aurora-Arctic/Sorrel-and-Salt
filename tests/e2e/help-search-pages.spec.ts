@@ -4,6 +4,7 @@ import { recreateE2eDatabase, withE2eSql } from './database';
 import { PUBLIC_WORD, helpRowState, seedHelpArticles } from './help-articles';
 import { insertHelpArticle } from '../support/db/insert-help-article';
 import { signInAs } from './session';
+import type { ReadPage } from './types';
 
 // The help search's matches, a page at a time, against the built server: every match is reachable through the
 // shared pager, the address holds the words and the page, and a reader never pages onto a row their audience bars.
@@ -106,8 +107,6 @@ const pagerPosition = async (page: Page): Promise<number[]> =>
         .textContent()
     )?.match(/\d+/g) ?? []
   ).map(Number);
-
-type ReadPage = { hrefs: string[]; numbers: number[] };
 
 /** Every page of the search, from the first, each as the hrefs it links and the numbers its status states. */
 async function walk(page: Page): Promise<ReadPage[]> {

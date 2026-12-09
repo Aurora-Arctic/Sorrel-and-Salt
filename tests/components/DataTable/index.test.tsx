@@ -4,12 +4,8 @@ import { describe, expect, it } from 'vitest';
 import StackTable, { updatedColumn } from '@/components/DataTable';
 import type { UpdatedStamp } from '@/components/DataTable/types';
 import { emptyCellMark, rowCells } from '../../support/table';
+import type { Row } from './types';
 
-// The admin lists' table. Its first column names each row, so a screen reader moving down a column
-// hears which row it is in; a cell with no value shows one shared mark, so a card's label never stands alone;
-// and a table with no rows says so in the shared empty state.
-
-type Row = { name: string; role: string };
 const columns = [
   { heading: 'Name', cell: (row: Row) => row.name },
   { heading: 'Role', cell: (row: Row) => row.role },
@@ -27,7 +23,15 @@ const ROWS: Row[] = [
 
 describe('StackTable', () => {
   it("heads each body row with its first column's cell, and leaves the rest as cells", () => {
-    render(<StackTable columns={columns} rows={ROWS} rowKey={(row) => row.name} empty="None" />);
+    render(
+      <StackTable
+        aria-label="Herbs"
+        columns={columns}
+        rows={ROWS}
+        rowKey={(row) => row.name}
+        empty="None"
+      />,
+    );
 
     const headers = screen.getAllByRole('rowheader');
     expect(headers.map((header) => header.textContent)).toEqual(['Testwort', 'Fixturebane']);
@@ -61,7 +65,15 @@ describe('StackTable', () => {
         { name: 'Falsewort', note: false },
         { name: 'Blankwort', note: '' },
       ];
-      render(<StackTable columns={sparse} rows={ROWS} rowKey={(row) => row.name} empty="None" />);
+      render(
+        <StackTable
+          aria-label="Herbs"
+          columns={sparse}
+          rows={ROWS}
+          rowKey={(row) => row.name}
+          empty="None"
+        />,
+      );
 
       for (const { name } of ROWS) {
         const cell = valueOf(name);
@@ -77,6 +89,7 @@ describe('StackTable', () => {
 
       render(
         <StackTable
+          aria-label="Herbs"
           columns={sparse}
           rows={[
             { name: 'Keptwort', note: 'Kept dry' },
@@ -98,6 +111,7 @@ describe('StackTable', () => {
       type Stamped = { name: string } & UpdatedStamp;
       render(
         <StackTable
+          aria-label="Herbs"
           columns={[
             { heading: 'Name', cell: (row: Stamped) => row.name },
             updatedColumn<Stamped>(),
@@ -113,7 +127,15 @@ describe('StackTable', () => {
   });
 
   it('says there are no rows in a status region, and draws no table', () => {
-    render(<StackTable columns={columns} rows={[]} rowKey={(row) => row.name} empty="None" />);
+    render(
+      <StackTable
+        aria-label="Herbs"
+        columns={columns}
+        rows={[]}
+        rowKey={(row) => row.name}
+        empty="None"
+      />,
+    );
 
     expect(screen.queryByRole('table')).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('None');

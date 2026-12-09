@@ -1,12 +1,12 @@
 import type { ReactElement } from 'react';
-import { WORKSPACE_STATEMENTS, rolePermits } from '@/modules/coven';
+import { rolePermits } from '@/modules/coven';
 import { WORKSPACE_ROLE_LABELS } from '../MemberList/roles';
 import { Mark } from '../UserList/marks';
+import TableFrame from '../TableFrame';
+import type { Statements } from './types';
 
 // Who may do what in a coven, each cell asked of the access check itself (claude-docs/components/help-pages.md,
 // "Widgets"). The labels are keyed by the statements, so a statement added to the check fails to compile here.
-
-type Statements = typeof WORKSPACE_STATEMENTS;
 
 export const STATEMENT_LABELS: {
   readonly [R in keyof Statements]: Readonly<Record<Statements[R][number], string>>;
@@ -47,7 +47,8 @@ export const STATEMENT_LABELS: {
 
 const RolePermissionTable = (): ReactElement => (
   <figure className="figure help-widget">
-    <div className="data-table-frame">
+    <TableFrame label="What Each Role May Do">
+      {/* Not DataTable: it has no row-header cells, and this grid reads by row and by column. */}
       <table className="data-table">
         <caption className="visually-hidden">What Each Role May Do</caption>
         <thead>
@@ -78,7 +79,7 @@ const RolePermissionTable = (): ReactElement => (
           )}
         </tbody>
       </table>
-    </div>
+    </TableFrame>
     <figcaption>
       Read from the coven&rsquo;s own access check. A private spell is its writer&rsquo;s alone,
       whatever the role.
