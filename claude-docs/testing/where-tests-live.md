@@ -84,7 +84,8 @@ project) and by the whole tree passing `npm run lint`:
   box, Locator and the help search, and an `aria-hidden` honeypot passes),
   `no-number-input` (`type="number"` outside a list of bounded whole numbers),
   `schema-limits-are-named` (a bare number in a zod `.max()` or `.min()`, bar
-  `.min(0)` and `.min(1)`), `no-max-length-attribute` (`maxLength` outside
+  `.min(0)` and `.min(1)`), `zod-arrays-have-max` (a zod array with no
+  `.max()`, bar the seed's own schemas), `no-max-length-attribute` (`maxLength` outside
   Field, bar the two-factor code inputs), `use-form-renders-error-summary` (a
   `useForm` component without `FormErrorSummary`) and `placeholder-is-short` (a
   placeholder over two words, not counting "a", "an" and "the").

@@ -80,6 +80,38 @@ a rule changes in one place:
   name", "Describe the tradition". Every vocabulary's schema is built on it
   (below).
 
+## Size limits
+
+Every text and every list an input can carry has a cap, so one large
+request cannot slow the site. The caps are named constants, never a bare
+number in a schema (`sorrel/schema-limits-are-named`).
+
+- **Text.** `requiredText(message, format, limit)` and
+  `optionalText(format, limit)` default to `TEXT_MAX_LENGTH`. A name or
+  title passes `TITLE_MAX_LENGTH`, and a short list entry
+  `LIST_ITEM_MAX_LENGTH`; all three are in `src/lib/text-limits.ts`. The
+  cap is counted after tidying, and the refusal reads "Keep this to N
+  characters or fewer" (`limitMessage`). `trimmedText(limit)` is the same for
+  text a form sends whole, blank included.
+- **Lists.** `cappedList(item, limit)` is a zod array with a `.max()`,
+  refused as "Keep this to N entries or fewer" (`countMessage`).
+  `shortTextList()` is a list of short texts, at most `TEXT_LIST_LIMIT`. A
+  module's own figures (`VARIANT_LIMIT`, `SPELL_STEP_LIMIT`,
+  `DOCUMENT_BODY_MAX_LENGTH`, `HELP_BODY_MAX_LENGTH` and the rest) sit in
+  its `validation/limits.ts`.
+- **Arguments of a service with no schema of its own.** A service that took
+  a bare list or text parses it through a schema in its module's
+  `validation/` before it reaches the repository (`saveStock`, the
+  duplicate and form suggestions, the held-in look-up behind the coven
+  scope, `saveDocumentDraft` and the help `placeAll`).
+- **The request.** The GraphQL route reads at most `REQUEST_BODY_MAX_BYTES`
+  (`src/graphql/limits.ts`), set on Yoga's `maxRequestBodySize`, and
+  answers a larger body 413 before parsing it.
+- **Guards.** The lint rule `sorrel/zod-arrays-have-max` fails a zod array
+  with no `.max()` anywhere under `src/`, bar the seed's own schemas, and
+  `tests/guards/graphql-list-caps.test.ts` fails a GraphQL list argument or
+  input field whose schema array has none. Neither keeps an allowance list.
+
 ## The two ingredient variants
 
 Both take the same fields. Text is trimmed, and **a blank optional field is
