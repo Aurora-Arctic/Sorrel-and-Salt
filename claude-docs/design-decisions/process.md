@@ -698,6 +698,27 @@ Each lane edited only its own paths in the shared worktree, committed with a pat
 
 The loss audit took every line removed since `origin/staging`, kept the fact-shaped sentences, matched each against the live docs and code, and read every unmatched one: two facts were stated nowhere and were restored, the rest were history, plan steps or stated elsewhere. Then `lint`, `format:check`, `typecheck`, `test:coverage` and a production build into a separate dist dir.
 
+## A task is one pull request unless its diff is over 400 lines
+
+**Status:** decided. Live home: `CLAUDE.md`, "Conventions", and `claude-docs/review-workflow.md`, steps 2 and 3.
+
+### Decision
+
+- **A task is one pull request by default.** It becomes a stack only when its diff is over 400 changed lines, counted as `.github/scripts/label-oversized.mjs` counts. That file is the one place the limit is written, and it is the limit the `oversized` label already uses.
+- **Inside a stack, a layer is about 30 minutes of reading.**
+- **The failing tests are the first commit of the task's first pull request**, committed alone and read before any implementation is written. They are not a pull request of their own.
+- **`/create-pr` offers a stack** when the branch's diff against its target is over the limit, or when the owner asks for one, and otherwise opens one pull request. It never adds a tests-only layer.
+
+### Why
+
+Every pull request in a stack runs the gate on its own. A three-layer stack for a small task cost 129 and 141 job-minutes, the sum of every job's run time, where one pull request costs about 65 (one full gate run, 61 to 70 measured). Inside a large stack each layer adds one more gate run of 23 jobs, about 9 job-minutes, on every push of the stack. The cost buys nothing for a diff a reader finishes in one sitting, so the stack is kept for the diffs that need splitting.
+
+### Rules out
+
+- A stack for a task whose diff is at or under the limit.
+- A pull request of failing tests, which fails by design and is never merged alone.
+- Counting the 400 lines anywhere but `.github/scripts/label-oversized.mjs`.
+
 ## Stack choices that were weighed and rejected
 
 **Status:** decided. These rows came from the DESIGN.md decision log, which was retired when the log moved into records.

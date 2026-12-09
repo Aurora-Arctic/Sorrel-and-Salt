@@ -1,12 +1,12 @@
 # Stacked PRs: one task as layered pull requests
 
-A stack is a chain of pull requests where each layer targets the one below it, and `gh stack` (the GitHub command-line extension) manages the chain. Offer a stack **only when the owner asks for one**; otherwise `SKILL.md` opens one pull request, as before. Never stack a `hotfix/*` branch: it goes to two targets already ([reference-hotfix.md](reference-hotfix.md)). The reasoning is in `claude-docs/review-poc/stacks.md`.
+A stack is a chain of pull requests where each layer targets the one below it, and `gh stack` (the GitHub command-line extension) manages the chain. Offer a stack **only when the branch's diff against its target is over the size limit, or when the owner asks for one**; otherwise `SKILL.md` opens one pull request. The limit, 400 changed lines, is written in `.github/scripts/label-oversized.mjs`, and the diff is counted the way that file counts it (additions plus deletions, minus the files it excludes). Never stack a `hotfix/*` branch: it goes to two targets already ([reference-hotfix.md](reference-hotfix.md)). The reasoning is in `claude-docs/review-poc/stacks.md`.
 
 Steps 1, 2 and 4 of `SKILL.md` (sign-in, preconditions, offer to commit) are unchanged. From step 3 on, apply these differences.
 
 **Who owns a stack.** One session owns a whole stack, and no other session runs `gh stack` on it. `gh stack` creates, rebases and force-pushes the layer branches; this is the one exception to `SKILL.md`'s never-rebase and never-force-push rules (step 5 and the notes). A dirty checkout of a layer makes `gh stack rebase` and `gh stack sync` refuse and change nothing.
 
-**Step 3, target.** The bottom layer targets `staging`; every other layer targets the layer below it, which `gh stack submit` sets. Ask the owner for the layers (a name and a one-line scope each) with AskUserQuestion, bottom first. When the owner has not named a tests-first layer, do not add one.
+**Step 3, target.** The bottom layer targets `staging`; every other layer targets the layer below it, which `gh stack submit` sets. Ask the owner for the layers (a name and a one-line scope each) with AskUserQuestion, bottom first. Never add a tests-only layer: the failing tests are the first commit of the bottom layer.
 
 **Creating the layers.** Run `gh stack init --base staging <bottom branch> <next branch> ...`, naming the layers bottom first. It adopts a branch that exists and creates one that does not, each based on the one before it. Without `--base staging` the stack targets the default branch, `main`, which Gitflow refuses for a feature. To put a layer on top of a stack that already exists, check out its top layer and run `gh stack add <branch>`. `gh stack view` lists the layers.
 

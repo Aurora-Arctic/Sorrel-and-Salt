@@ -11,9 +11,9 @@ Who does what:
 The loop, in one screen:
 
 1. Acceptance criteria exist in writing before any code.
-2. The tests for those criteria come first, in their own layer, and you review them before the implementation is written.
-3. The implementation is written as small layers, each reviewable in under 15 minutes.
-4. The layers are submitted as pull requests, and you read a layer when the top layer's gate is green.
+2. The tests for those criteria come first, as the first commit of the task's first pull request, and you review them before the implementation is written.
+3. The implementation is one pull request, or, when the diff is over 400 changed lines, a stack of layers, each reviewable in about 30 minutes.
+4. The pull request, or each layer of a stack, is submitted, and you read it when the gate is green: on a stack, the top layer's gate.
 5. You open the impact graph of the layer, to see which modules it reaches.
 6. When a symbol is unfamiliar, you explore it.
 7. You read the diff.
@@ -56,7 +56,7 @@ The agent must not rewrite the criteria unasked, start work, or move the task's 
 
 ## Step 2. Tests first, reviewed before the implementation
 
-**What it is for.** To make the first layer hold only the tests for the criteria, so you review what "correct" means before reading code that claims to be correct.
+**What it is for.** To make the first commit hold only the tests for the criteria, so you review what "correct" means before reading code that claims to be correct.
 
 **By hand.** After the coding agent has stopped with only tests committed (the project rule is a failing test first, `CLAUDE.md`, "Testing"):
 
@@ -66,23 +66,25 @@ git show --stat HEAD
 npm test -- tests/path/to/the-file.test.ts
 ```
 
-Run only the test files the layer touches. A good result: the commit touches only files under `tests/`, plus the empty shells described below; every criterion has a test; and the run fails for the reason the criterion names (a missing function or a wrong result), not a syntax error or an unrelated failure. Read each test and ask whether it would still pass with the feature removed. If so, it proves nothing (`CLAUDE.md`, "Testing"). Under Claude Code, Vitest prints nothing unless you run it with `env -u CLAUDECODE npm test -- <file>`.
+Run only the test files the commit touches. A good result: the commit touches only files under `tests/`, plus the empty shells described below; every criterion has a test; and the run fails for the reason the criterion names (a missing function or a wrong result), not a syntax error or an unrelated failure. Read each test and ask whether it would still pass with the feature removed. If so, it proves nothing (`CLAUDE.md`, "Testing"). Under Claude Code, Vitest prints nothing unless you run it with `env -u CLAUDECODE npm test -- <file>`.
 
-**Empty shells.** The pre-commit hook and a lower layer's checks both run the type check, so a test that names a function, type, or prop that does not exist yet cannot be committed as it stands. The tests layer therefore also carries an empty shell in `src/` for each such name: the type, an optional prop that is accepted and ignored, or a function that only throws `Not implemented`. A shell holds no logic, so every new test still fails when run. Never get past the type check with `--no-verify` or with `@ts-expect-error` in a test: a later layer must not have to edit a test.
+**Empty shells.** The pre-commit hook and the pull request's checks both run the type check, so a test that names a function, type, or prop that does not exist yet cannot be committed as it stands. The tests commit therefore also carries an empty shell in `src/` for each such name: the type, an optional prop that is accepted and ignored, or a function that only throws `Not implemented`. A shell holds no logic, so every new test still fails when run. Never get past the type check with `--no-verify` or with `@ts-expect-error` in a test: a later commit must not have to edit a test.
 
 **With an agent.** Paste:
 
 > Write only the tests for the acceptance criteria of task M17.31, following `.claude/rules/testing.md`. Write no implementation, except an empty shell for each new function, type, or prop a test names, so that the type check passes. Run each new test file on its own, show me that each fails and why, commit the tests alone with `git commit`, and stop. Do not write the implementation until I say so.
 
-The agent must not write the implementation in the same layer beyond those shells, and must not run the full suites (`test:coverage`, `test:stories`, the full e2e run) unless you say so.
+The agent must not write the implementation in the same commit beyond those shells, and must not run the full suites (`test:coverage`, `test:stories`, the full e2e run) unless you say so.
 
-The tests-first layer is its own pull request in a stack. It fails by design until the implementation layers land, so it is read before its tests pass and is never merged alone.
+The failing tests are the first commit of the task's first pull request. The agent commits them alone and stops, and they are read before any implementation is written.
 
 **Done when.** You have read the tests, each fails for the right reason, and you have told the agent to continue.
 
 ## Step 3. Layer the implementation
 
-**What it is for.** To split the implementation into logical layers small enough to review in under 15 minutes each.
+**What it is for.** To split a large implementation into logical layers of about 30 minutes of reading each.
+
+**When.** A task is one pull request by default, and this step is skipped. Stack it only when its diff is over 400 changed lines, counted as `.github/scripts/label-oversized.mjs` counts (that file is the one place the limit is written). The reason, in job-minutes, is in `claude-docs/design-decisions/process.md`, "A task is one pull request unless its diff is over 400 lines".
 
 **By hand.** `gh stack` is the GitHub command for stacked pull requests, where each layer targets the one below. It is installed in the dev container. Start the stack from `staging` and add a layer per logical change:
 
@@ -96,31 +98,31 @@ A good result: `gh stack view` lists every layer in order, and each layer's diff
 
 **With an agent.** Paste:
 
-> Implement task M17.31 so the tests pass, as layers: after each logical change, commit it and run `gh stack add <name>` so the next change starts a new branch. Keep each layer's diff small enough for a 15-minute read, and tell me the line count of each. Do not run `gh stack submit`, `push`, `sync`, `link`, `merge` or `unstack`, do not push, and do not open a PR. Stop when the implementation is finished.
+> Implement task M17.31 so the tests pass, as layers: after each logical change, commit it and run `gh stack add <name>` so the next change starts a new branch. Keep each layer's diff small enough for a 30-minute read, and tell me the line count of each. Do not run `gh stack submit`, `push`, `sync`, `link`, `merge` or `unstack`, do not push, and do not open a PR. Stop when the implementation is finished.
 
 The agent must not run any `gh stack` command that writes to GitHub, and must not rebase or force-push by hand.
 
 Stack branches are the one exception to `/create-pr`'s "never rebase, never force-push" rules: `gh stack` owns them, and one session owns a whole stack.
 
-**Done when.** `gh stack view` lists the layers, and each layer's diff is small enough that you expect to read it in 15 minutes.
+**Done when.** `gh stack view` lists the layers, and each layer's diff is small enough that you expect to read it in about 30 minutes.
 
 ## Step 4. Submit, and read once the top layer is green
 
 **What it is for.** To push the layers as pull requests, so the gate (types, lint, Vitest, Playwright, and the rest) runs before you spend time on a layer.
 
-**By hand.** Ask `/create-pr` for a stack (it offers one only when you ask, and otherwise opens one pull request). It commits after asking, pushes, opens each pull request, and links the board task. Then read the gate result:
+**By hand.** Run `/create-pr`. It offers a stack when the diff is over 400 changed lines or when you ask for one, and otherwise opens one pull request. It commits after asking, pushes, opens each pull request, and links the board task. Then read the gate result:
 
 ```
 gh pr checks <pr-number>
 ```
 
-A good result: every required check is green on the top layer. Read a layer when the top layer's gate is green; the tests-first layer is read before its tests pass.
+A good result: every required check is green on the top layer. Read a layer when the top layer's gate is green. The failing tests are read earlier, in step 2, before the implementation exists.
 
 The gate on a stack:
 
 - The top layer runs every job the whole stack's diff needs. Its base is the layer below it, a `feature/*` branch, so the gate's trigger in `.github/workflows/pr-gate.yml` lists `feature/**` beside `main`, `staging`, and `release/**`.
 - A layer below the top runs only format, lint, and types, so a green lower layer means only those passed. A failure is placed by the failing test's name.
-- A pull request over 400 changed lines gets the `oversized` label, which is a sign to ask for a stack. The label never fails a pull request.
+- A pull request over 400 changed lines gets the `oversized` label, which is the sign to stack the task. The label never fails a pull request.
 
 **With an agent.** Paste:
 
