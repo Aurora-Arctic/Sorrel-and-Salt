@@ -128,7 +128,7 @@
     "slugify": "^1.6.9",
     "superjson": "^2.2.6",
     "unified": "^11.0.5",
-    "workflow": "5.5.0",
+    "workflow": "5.7.1",
     "zod": "^4.6.5"
   },
   "devDependencies": {
@@ -152,7 +152,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-istanbul": "^5.0.5",
     "@vitest/ui": "^5.0.5",
-    "@workflow/vitest": "5.0.9",
+    "@workflow/vitest": "5.0.13",
     "chrome-launcher": "1.2.2",
     "dependency-cruiser": "^18.8.0",
     "drizzle-kit": "^0.31.11",
