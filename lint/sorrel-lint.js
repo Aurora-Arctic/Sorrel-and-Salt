@@ -46,6 +46,20 @@ const isTypeOnlyFile = (body) =>
   });
 
 /** The names the top-level statements declare as values, and those among them declared `unique symbol`. */
+// Every name a binding pattern introduces: through object and array patterns, renamed properties, defaults and rest elements.
+function* boundNames(pattern) {
+  if (!pattern) return;
+  if (pattern.type === 'Identifier') yield pattern;
+  else if (pattern.type === 'ObjectPattern') {
+    for (const property of pattern.properties) {
+      yield* boundNames(property.type === 'RestElement' ? property.argument : property.value);
+    }
+  } else if (pattern.type === 'ArrayPattern') {
+    for (const element of pattern.elements) yield* boundNames(element);
+  } else if (pattern.type === 'RestElement') yield* boundNames(pattern.argument);
+  else if (pattern.type === 'AssignmentPattern') yield* boundNames(pattern.left);
+}
+
 function topLevelValues(body) {
   const values = new Set();
   const symbols = new Set();
@@ -53,10 +67,13 @@ function topLevelValues(body) {
     const node = unwrap(statement);
     if (node.type === 'VariableDeclaration') {
       for (const { id } of node.declarations) {
-        if (id.type !== 'Identifier') continue;
-        values.add(id.name);
+        for (const name of boundNames(id)) values.add(name.name);
         const annotation = id.typeAnnotation?.typeAnnotation;
-        if (annotation?.type === 'TSTypeOperator' && annotation.operator === 'unique') {
+        if (
+          id.type === 'Identifier' &&
+          annotation?.type === 'TSTypeOperator' &&
+          annotation.operator === 'unique'
+        ) {
           symbols.add(id.name);
         }
       }
