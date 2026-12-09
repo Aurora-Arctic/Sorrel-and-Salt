@@ -4,6 +4,7 @@ import {
   aliasProbe,
   brandProbe,
   derivedProbe,
+  destructuredProbe,
   executorElsewhereProbe,
   exportedDefaultProbe,
   generatedProbe,
@@ -35,6 +36,7 @@ describe('a type or interface is declared in a type-only file', () => {
 
   it.each([
     { probe: derivedProbe, kept: 'a type derived from a value of the same file' },
+    { probe: destructuredProbe, kept: 'a type derived from a destructured value of the same file' },
     { probe: brandProbe, kept: 'a unique-symbol brand' },
     { probe: repositoryProbe, kept: 'Executor and Transaction in the repository' },
     { probe: typeOnlyProbe, kept: 'a type-only file' },

@@ -25,6 +25,7 @@ export const brandProbe = `${SRC_DIR}/brand.ts`;
 export const repositoryProbe = `${REPOSITORY_DIR}/pair.ts`;
 export const typeOnlyProbe = `${SRC_DIR}/types.ts`;
 export const nestedProbe = `${SRC_DIR}/nested.ts`;
+export const destructuredProbe = `${SRC_DIR}/destructured.ts`;
 export const generatedProbe = `${GENERATED_DIR}/graphql.ts`;
 
 export const typesInTypeOnlyFiles: ProbeSet = {
@@ -70,6 +71,11 @@ export const typesInTypeOnlyFiles: ProbeSet = {
     [
       nestedProbe,
       'export function build() {\n  type Inner = { id: string };\n  return {} as Inner;\n}\ndeclare global {\n  interface Window {\n    probe: true;\n  }\n}\n',
+    ],
+    // A value bound by a destructuring pattern is a value of this file: renamed, defaulted, rest and array elements too.
+    [
+      destructuredProbe,
+      'const source = { plain: 1, original: 2, defaulted: 3, other: 4 };\nconst { plain, original: renamed, defaulted = 5, ...rest } = source;\nconst [first, , ...others] = [1, 2, 3];\nexport type Plain = typeof plain;\nexport type Renamed = typeof renamed;\nexport type Defaulted = typeof defaulted;\nexport type Rest = typeof rest;\nexport type First = typeof first;\nexport type Others = typeof others;\nexport default source;\n',
     ],
     [generatedProbe, 'export const value = 1;\nexport type Row = { id: string };\n'],
   ]),
