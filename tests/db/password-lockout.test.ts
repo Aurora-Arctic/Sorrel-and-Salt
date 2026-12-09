@@ -4,11 +4,21 @@ import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader, signIn as oauthSignIn } from '../support/oauth';
 import { asTouch } from '../support/db/touch-row';
 import { importAuth } from '../support/auth-module';
-import { get, post, pwnedRange } from '../support/password';
+import {
+  get,
+  post,
+  postStoredIdentifiers,
+  pwnedRange,
+  resetTokenIn,
+  resetWith,
+} from '../support/password';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
-import { deleteVerificationsOf } from '../support/db/verification-rows';
-import { hashToken } from '@/db/repository';
+import {
+  deleteVerificationsOf,
+  verificationRowsOf,
+  verificationsHold,
+} from '../support/db/verification-rows';
 
 // Password lockout (@story-72) through Better Auth's real `/sign-in/email`: the per-account lock in DESIGN.md §8, "Passwords", and
 // claude-docs/auth/passwords.md, "Lockout". Counts are seeded in SQL rather than reached by a hundred sign-ins.
@@ -371,17 +381,43 @@ describe('Story 72: a lock is mailed to the account', () => {
     expect((await signIn(NEW)).status).toBe(200);
   });
 
-  it('stores the mailed token only as its hash', async () => {
+  const ownerId = async () =>
+    (await sql`select id from users where email = ${OWNER}`)[0]!.id as string;
+
+  it('holds the mailed token in no column of any verification row, and the token still sets the password', async () => {
     await seedFailures(4);
     await signIn(WRONG);
+    const token = resetTokenIn(lockMails()[0].text)!;
+    // Precondition: the account holds a row for the mailed token to be redeemed against.
+    expect((await verificationRowsOf(sql, await ownerId())).length).toBeGreaterThan(0);
 
-    const token = lockMails()[0].text.match(/\/reset-password\/([^\s\]?]+)/)![1];
-    const rows = await sql<{ identifier: string; value: string }[]>`
-      select identifier, value from verifications
-      where value = (select id::text from users where email = ${OWNER})`;
+    expect(await verificationsHold(sql, token)).toBe(false);
+    expect((await resetWith(auth, token, NEW)).status).toBe(200);
+    expect((await signIn(NEW)).status).toBe(200);
+  });
 
-    expect(rows.filter((row) => row.identifier.endsWith(hashToken(token)))).toHaveLength(1);
-    expect(rows.filter((row) => `${row.identifier} ${row.value}`.includes(token))).toEqual([]);
+  it('refuses every stored identifier of the locked account posted back as a token, whole or without its prefix, and keeps the rows', async () => {
+    await seedFailures(4);
+    await signIn(WRONG);
+    const token = resetTokenIn(lockMails()[0].text)!;
+    const id = await ownerId();
+    const before = await verificationRowsOf(sql, id);
+    // Precondition: there is a stored identifier to post back.
+    expect(before.length).toBeGreaterThan(0);
+
+    const answers = await postStoredIdentifiers(
+      auth,
+      before.map((row) => row.identifier),
+      NEW,
+    );
+
+    expect(
+      answers.filter((answer) => answer.status !== 400 || answer.code !== 'INVALID_TOKEN'),
+    ).toEqual([]);
+    expect(await verificationRowsOf(sql, id)).toEqual(before);
+    // The mailed token, which no row holds, is what still works.
+    expect((await resetWith(auth, token, NEW)).status).toBe(200);
+    expect((await signIn(NEW)).status).toBe(200);
   });
 
   it('takes the mailed token once: a second reset with it is refused', async () => {

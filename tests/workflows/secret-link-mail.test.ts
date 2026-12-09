@@ -3,7 +3,6 @@ import postgres from 'postgres';
 import { jwtVerify } from 'jose';
 import { getRun, start } from 'workflow/api';
 import { waitForSleep } from '@workflow/vitest';
-import { hashToken } from '@/db/repository';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { verificationSigningSecret } from '@/lib/auth-secrets';
 import { secretLinkMail } from '@/modules/identity/jobs/secret-link-mail';
@@ -183,11 +182,11 @@ describe('the secret-link mail run', () => {
     await expect(run.returnValue).resolves.toBe(true);
     expect(received).toHaveLength(1);
     expect(received[0]!.to).toBe(holder.email);
-    const token = received[0]!.text.match(/\/reset-password\/(lock\.[^\s\]?]+)/)?.[1];
+    const token = resetTokenIn(received[0]!.text);
+    // Precondition: the mail carries a token and the account holds a row for it, so the token's absence is meaningful.
     expect(token).toBeTruthy();
-    const rows = await sql`select identifier from verifications where value = ${holder.id}`;
-    expect(rows).toHaveLength(1);
-    expect(String(rows[0]!.identifier)).toBe(`reset-password:lock.${hashToken(token!)}`);
+    expect((await verificationRowsOf(sql, holder.id)).length).toBeGreaterThan(0);
+    expect(await verificationsHold(sql, token!)).toBe(false);
   });
 
   it('logs and returns false when every attempt fails', async () => {

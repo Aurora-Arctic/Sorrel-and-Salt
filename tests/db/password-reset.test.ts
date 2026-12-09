@@ -188,6 +188,26 @@ describe('Story 71: asking for a reset', () => {
 });
 
 describe('Story 71: the reset link', () => {
+  it('keeps an earlier mailed link working after a second request, and each link works once', async () => {
+    await verifiedAccount();
+    const older = await mailedToken();
+    const newer = await mailedToken();
+    expect(newer).not.toBe(older);
+    const NEWER = 'Testwort follows the second link';
+
+    expect((await reset(older)).status).toBe(200);
+    const olderAgain = await reset(older, 'Testwort tries the older link twice');
+    expect(olderAgain.status).toBe(400);
+    expect(await codeOf(olderAgain)).toBe('INVALID_TOKEN');
+    expect((await signIn(NEW)).status).toBe(200);
+
+    expect((await reset(newer, NEWER)).status).toBe(200);
+    const newerAgain = await reset(newer, 'Testwort tries the newer link twice');
+    expect(newerAgain.status).toBe(400);
+    expect(await codeOf(newerAgain)).toBe('INVALID_TOKEN');
+    expect((await signIn(NEWER)).status).toBe(200);
+  });
+
   it('opens the reset page carrying its token, then works once', async () => {
     await verifiedAccount();
     expect((await requestReset()).status).toBe(200);
