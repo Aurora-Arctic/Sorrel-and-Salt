@@ -815,7 +815,7 @@ Minted from the security audit (M17.34). Finding: SEC-3; it is in `claude-docs/a
 _Acceptance criteria:_
 
 - The owner has decided whether staff ids are public.
-- If not, a signed-out `compendium` query returns null for `createdBy` and `updatedBy`.
+- If not, a `compendium` query returns null for `createdBy` and `updatedBy` to every reader except a Curator or a Keeper.
 - A Curator still reads them.
 - A test fails with the scope removed.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
