@@ -23,15 +23,20 @@
     sleep 1
   done
 ) &
-# Once the daemon answers: make node its operator and, with TS_AUTHKEY set and
-# the node signed out, sign in. Nothing here stops the container starting.
+# Once the daemon has loaded its state: with TS_AUTHKEY set and the node signed
+# out, sign in, otherwise make node the operator. `up` runs as root and names
+# the operator itself, since `up` refuses to drop a setting it is not given.
+# Nothing here stops the container starting; /tmp/tailscale-start.log says why
+# a sign-in failed.
 (
-  for _ in 1 2 3 4 5 6 7 8 9 10; do
-    sudo -n tailscale set --operator=node >/dev/null 2>&1 && break
+  for _ in $(seq 60); do
+    tailscale status --json 2>/dev/null | grep -q '"BackendState"[[:space:]]*:[[:space:]]*"\(NeedsLogin\|NeedsMachineAuth\|Stopped\|Starting\|Running\)"' && break
     sleep 1
   done
   if [ -n "${TS_AUTHKEY:-}" ] && ! tailscale status --json 2>/dev/null | grep -q '"BackendState"[[:space:]]*:[[:space:]]*"Running"'; then
-    tailscale up --auth-key="$TS_AUTHKEY" --hostname=sorrel-devcontainer || true
+    sudo -n tailscale up --operator=node --auth-key="$TS_AUTHKEY" --hostname=sorrel-devcontainer || true
+  else
+    sudo -n tailscale set --operator=node || true
   fi
   # Once signed in (now, or from saved state), publish the Inbox: this starts
   # it published, or asks the running one to publish. Gives up after a minute.
@@ -42,7 +47,7 @@
     fi
     sleep 1
   done
-) >/dev/null 2>&1 &
+) >/tmp/tailscale-start.log 2>&1 &
 
 # Git without an editor: VS Code would copy the host's ~/.gitconfig and forward
 # its SSH agent, so with VS Code closed these do it (claude-docs/docker.md). An
