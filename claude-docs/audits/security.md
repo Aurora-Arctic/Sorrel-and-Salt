@@ -155,7 +155,7 @@ The agents did not find this. The owner raised it on 2026-11-19, after reading t
 - **How sure:** 8. Code. Verifier: confirmed.
 - **Sources:** C-2, G-2.
 - **Recommended Fix:** I need the owner to decide whether staff ids are meant to be public. If not, return null signed out or scope the field to a Curator, about 1.5h with a test.
-- **Owner decision (2026-12-09):** staff ids are not public. `createdBy` and `updatedBy` are nullable, and only a Curator or a Keeper reads them; every other reader, signed in or not, gets null (MC.49).
+- **Owner decision (2026-12-09):** staff ids are not public. `createdBy` and `updatedBy` are nullable, and on a Compendium row only a Curator or a Keeper reads them; every other reader, signed in or not, gets null. A coven row names its own members and keeps them for any signed-in reader of the row (MC.49).
 
 ### SEC-4 Password-Reset Tokens Are Stored Unhashed
 
