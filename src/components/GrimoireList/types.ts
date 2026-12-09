@@ -61,4 +61,5 @@ export interface Held {
   daysOfWeek: readonly string[];
   visibility: GrimoireListFilter['visibility'];
   makers: readonly string[];
+  correspondences: readonly string[];
 }

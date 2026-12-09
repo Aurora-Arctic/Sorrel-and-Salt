@@ -153,6 +153,13 @@ export function buildSearchSentence({
     (v) => lower(label('visibilities', v)),
   );
   listClause('made by ', 'makers', picked(filter.makers), OR, (v) => label('makers', v));
+  listClause(
+    'with the correspondence ',
+    'correspondences',
+    picked(filter.correspondences),
+    OR,
+    (v) => label('correspondences', v),
+  );
   listClause('in the form ', 'forms', picked(filter.forms), OR, (v) =>
     lower(formLabel(label('forms', v))),
   );

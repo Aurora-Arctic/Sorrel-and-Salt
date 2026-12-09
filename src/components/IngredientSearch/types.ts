@@ -72,6 +72,7 @@ export type SearchSentenceFacet =
   | 'daysOfWeek'
   | 'visibilities'
   | 'makers'
+  | 'correspondences'
   | 'forms'
   | 'deities'
   | 'zodiac'
@@ -97,6 +98,7 @@ export interface SearchSentenceFilter {
   daysOfWeek?: readonly string[];
   visibility?: string;
   makers?: readonly string[];
+  correspondences?: readonly string[];
   forms?: readonly string[];
   deities?: readonly string[];
   zodiac?: readonly string[];
@@ -118,6 +120,7 @@ export type SearchSentenceLabelFacet =
   | 'categories'
   | 'visibilities'
   | 'makers'
+  | 'correspondences'
   | 'forms'
   | 'deities'
   | 'zodiac'

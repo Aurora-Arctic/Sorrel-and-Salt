@@ -16,6 +16,7 @@ import { IngredientSearchForm } from '../IngredientSearch';
 import { buildSearchSentence } from '../IngredientSearch/sentence';
 import { useListNavigation } from '../ListFrame';
 import SearchSentence from '../SearchSentence';
+import { correspondencePickLabel } from '@/lib/correspondence-picks';
 import { GRIMOIRE_PARAMS } from './params';
 import { SPELL_LOOK_PLACE } from '../SpellCard';
 import { lookHrefOf } from './recipe-href';
@@ -34,6 +35,7 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  correspondences,
 }: GrimoireListFilter): Held => ({
   categories,
   categoryMode,
@@ -41,6 +43,7 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  correspondences,
 });
 
 const NONE: Held = {
@@ -50,6 +53,7 @@ const NONE: Held = {
   daysOfWeek: [],
   visibility: '',
   makers: [],
+  correspondences: [],
 };
 
 const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: string): Route =>
@@ -65,6 +69,7 @@ const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: str
         daysOfWeek: [...held.daysOfWeek],
         visibility: held.visibility,
         makers: [...held.makers],
+        correspondences: [...held.correspondences],
       },
     ),
   ) as Route;
@@ -101,7 +106,8 @@ const PanelCategories = ({
         held.moonPhases.length +
         held.daysOfWeek.length +
         (held.visibility === '' ? 0 : 1) +
-        held.makers.length
+        held.makers.length +
+        held.correspondences.length
       }
       clearHref={path}
       onApply={() => {
@@ -165,6 +171,21 @@ const PanelCategories = ({
             onChange={(makers) => onHeld({ ...held, makers })}
           />
         </div>
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Correspondences"
+            name="correspondence"
+            typeahead
+            placeholder="Add a Value"
+            removeNoun="Correspondence"
+            loading={pending}
+            choices={facets.correspondences}
+            values={held.correspondences}
+            onChange={(correspondences) => onHeld({ ...held, correspondences })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
         <div className="facet-panel__quick">
           <ChoiceChip
             legend="Visibility"
@@ -263,6 +284,9 @@ const GrimoireFilter = ({
             facets.visibilities.map(({ value, label }) => [value, label]),
           ),
           makers: Object.fromEntries(facets.makers.map(({ value, label }) => [value, label])),
+          correspondences: Object.fromEntries(
+            searched.correspondences.map((pick) => [pick, correspondencePickLabel(pick)]),
+          ),
         },
         total,
         noun: nounOf(status),
