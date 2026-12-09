@@ -1048,6 +1048,8 @@ The forms and fields below are read from the schemas on MC.54's branch; the task
 - Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
 - The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
 - The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
+- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
+- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
 
 _Acceptance criteria:_
 
