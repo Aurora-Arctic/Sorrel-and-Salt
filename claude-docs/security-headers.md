@@ -1,6 +1,6 @@
 # Security headers
 
-What the browser is told about every page, set in `next.config.ts` through `src/lib/security-headers.ts`.
+What the browser is told about every page. The page policy is set per request in `src/proxy.ts`; the other headers are set in `next.config.ts` through `src/lib/security-headers.ts`, which also builds the policy.
 
 ## What is sent
 
@@ -31,14 +31,26 @@ What the browser is told about every page, set in `next.config.ts` through `src/
 ## The policy
 
 - `default-src 'self'`: anything not named below comes from the site itself.
-- `script-src 'self' 'unsafe-inline'`: Next streams its page data in inline scripts, and the root layout's four pre-paint scripts (theme, Facebook hash, `data-js`, card density) are inline, so they run before first paint. `'unsafe-eval'` is added in development only, where React's debugging tools need it.
+- `script-src 'self' 'nonce-…'`: Next streams its page data in inline scripts, and the root layout's four pre-paint scripts (theme, Facebook hash, `data-js`, card density) are inline, so they run before first paint. Each carries the request's nonce (see "The nonce"). `'unsafe-eval'` is added in development only, where React's debugging tools need it.
 - `style-src 'self' 'unsafe-inline'`: React `style` attributes and Next's inline style blocks.
 - `img-src 'self' data: blob:`: small build images are inlined as `data:` URIs.
 - `font-src 'self'`: `next/font` serves both fonts from this site.
 - `connect-src 'self'`: the site's own `/api/graphql` and `/api/auth/*`. Development adds `ws: wss:` for hot reload.
 - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`: no plugins, no re-pointed relative links, no forms sent to another site, and no framing by any site.
 
-There is no nonce (a one-use random value that marks which inline scripts may run). A nonce needs every page rendered per request, which would end the cached public compendium, so the inline scripts are allowed as a group instead. Nothing here loads from another origin, so a script injected from elsewhere is still refused.
+## The nonce
+
+A nonce is a one-use random value that marks which inline scripts may run. `src/proxy.ts` makes one for each page request, builds the page policy with it, and sets that policy on the forwarded request and on the response. A client's own policy header is overwritten, never trusted. The policy has `'nonce-…'` in `script-src` and no `'unsafe-inline'`, so an injected inline script is refused and one carrying the nonce runs.
+
+Next reads the nonce from the forwarded request's policy and stamps its own inline and loaded scripts with it. The root layout reads the same value through `pageNonce()` (`src/lib/page-nonce.ts`) and passes it to the four pre-paint scripts in `src/app/pre-paint-scripts.tsx`. A new inline script takes `nonce={await pageNonce()}` from a server component; without it the browser blocks the script. JSON-LD blocks (`type="application/ld+json"`) are data, not script, and need none.
+
+Next stamps a nonce only on a page rendered per request, and the root layout reads the request's headers, so every page is rendered per request, public pages included. The compendium, vocabulary, document and help data caches (`unstable_cache`) are unchanged: only the page's own render is no longer built ahead.
+
+`style-src` keeps `'unsafe-inline'`, because a React `style` attribute cannot carry a nonce.
+
+The workshop and `/api/*` do not get this policy: the workshop sets its own in the proxy, and `/api/*` is outside the proxy's matcher. `next.config.ts` sends no page policy, so each page has exactly one `Content-Security-Policy` header.
+
+A page the browser draws itself, such as a not-found page (`claude-docs/auth/admin-guard.md`), never runs the server-HTML scripts. `JsMark` in `src/app/pre-paint-scripts.tsx` sets `data-js` there once the page is running.
 
 Zod, which the browser bundle uses, probes for `eval` with `new Function` and catches the failure; the policy would report that as a violation. `src/app/providers.tsx` sets Zod's `jitless` option in the browser to skip the probe.
 
@@ -48,4 +60,4 @@ Add the origin to the one directive that needs it in `contentSecurityPolicy` (`s
 
 ## Tests
 
-`tests/lib/security-headers.test.ts` checks which paths get which headers, and `tests/guards/api-route-folders.test.ts` that the API folder list is whole. `tests/e2e/security-headers.spec.ts` loads the home page, `/compendium` and a signed-in page in a browser and fails on any policy violation.
+`tests/lib/security-headers.test.ts` checks which paths get which headers, and `tests/guards/api-route-folders.test.ts` that the API folder list is whole. `tests/e2e/security-headers.spec.ts` loads the home page, `/compendium`, a signed-in page and an unmatched address in a browser and fails on any policy violation; it also checks that an injected inline script runs only with the nonce. `tests/proxy.test.ts` checks the nonce, the single policy and the client-header overwrite.
