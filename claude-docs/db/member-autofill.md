@@ -161,7 +161,7 @@ shape it:
   The test seeds 50,000 entries, which it needs: at 30,000 the full statement still
   walks.
 - **`findSimilarIngredients`' `id IN (…)` shape does not transfer.** Over a single
-  table it is a self-join on the primary key, which Postgres 18's self-join
+  table it is a self-join on the primary key, which Postgres's self-join
   elimination removes, leaving the same plan. It survives there only because its
   `IN` is a union over two tables.
 

@@ -213,7 +213,7 @@ async function migrated(name: string) {
     join pg_class f on f.oid = c.confrelid
     where c.conrelid = ${name}::regclass and c.contype = 'f'
   `;
-  // `contype = 'c'` alone: Postgres 18 records NOT NULL as a constraint too
+  // `contype = 'c'` alone: Postgres records NOT NULL as a constraint too
   // (`'n'`), which the column read above already covers.
   const checks = await sql<{ name: string }[]>`
     select conname as name from pg_constraint

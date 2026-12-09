@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Postgres 18 image for CI and docker-compose; the walkthrough is
+# Postgres image for CI and docker-compose; the walkthrough is
 # claude-docs/ci.md, "Database image".
 #
 # Baked in at build time: pg_trgm, an empty `sorrel_template` to clone, and

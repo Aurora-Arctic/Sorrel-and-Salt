@@ -42,7 +42,7 @@ at the same `categories` rows, and the difference is which table they came from.
   would silently exempt both tables.
 
 **`NOT NULL` on the pair is redundant with the key, and kept anyway.** Both columns
-are declared `.notNull()`, matching the other join tables, and Postgres 18 records
+are declared `.notNull()`, matching the other join tables, and Postgres records
 each as its own named constraint (`spell_categories_spell_id_not_null`). A primary
 key column is implicitly non-null regardless, so stripping the declaration leaves
 an insert omitting `spell_id` refused with the same `23502`. It stays because it

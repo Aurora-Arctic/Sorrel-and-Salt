@@ -29,7 +29,7 @@ The tree: `tests/db/`, `tests/modules/<name>/`, `tests/lib/`, `tests/components/
 
 ## The database under test
 
-Tests never touch Neon, which is deployment-only. They run on a local Postgres 18, because SQLite cannot run PL/pgSQL triggers, `num_nonnulls` constraints, `pg_trgm`, or array columns, which are exactly what needs testing.
+Tests never touch Neon, which is deployment-only. They run on a local Postgres (the image built from `Docker/Dockerfile.postgres`), because SQLite cannot run PL/pgSQL triggers, `num_nonnulls` constraints, `pg_trgm`, or array columns, which are exactly what needs testing.
 
 Each `db`-project worker clones `sorrel_test_${VITEST_POOL_ID}` from `sorrel_test_template` — the pool _slot_, never `VITEST_WORKER_ID`, which counts test files rather than workers and so runs past the set of clones that exist. The `unit` and `dom` projects get no such rewrite and see the plain `sorrel` database, which is why a Postgres test must sit where the `db` project's path glob reaches. A test that has to watch a server render — React's `cache()` dedupe — belongs in the fourth project, under `tests/rsc/`, which resolves under the `react-server` condition and takes no database.
 

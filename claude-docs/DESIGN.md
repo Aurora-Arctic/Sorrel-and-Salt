@@ -505,15 +505,15 @@ Every story becomes a failing test first: **write test → watch it fail → min
 
 ### Test database: local Postgres, not Neon, not SQLite
 
-**Postgres 18 in Docker, everywhere except deployment.**
+**Postgres in Docker, everywhere except deployment.**
 
-| Context              | How                                                                                           |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| Local dev            | `postgres` service in `docker-compose.yaml`, seeded on first boot                             |
-| Local tests          | Same container, separate database per Vitest worker                                           |
-| CI unit + db         | Actions `services: postgres:18`, reachable by service name from the existing job `container:` |
-| CI e2e               | Same service container                                                                        |
-| Staging + production | Neon                                                                                          |
+| Context              | How                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local dev            | `postgres` service in `docker-compose.yaml`, seeded on first boot                                                                           |
+| Local tests          | Same container, separate database per Vitest worker                                                                                         |
+| CI unit + db         | Actions `services:` running the image built from `Docker/Dockerfile.postgres`, reachable by service name from the existing job `container:` |
+| CI e2e               | Same service container                                                                                                                      |
+| Staging + production | Neon                                                                                                                                        |
 
 **SQLite was rejected.** It cannot run `num_nonnulls` check constraints, `pg_trgm` fuzzy matching, PL/pgSQL triggers, native array columns for `celestial_bodies[]` and `colors[]`, stored generated columns for `identity_key`, or `set_config('app.current_user_id', …)`. The isolation tests are the point: they query every workspace-scoped entity by direct id as a non-member and assert refusal, against the same partial unique indexes, generated columns and constraints production runs. Under SQLite that suite would test a different database than the one that ships, and the failure it guards against is one user's grimoire visible to another.
 

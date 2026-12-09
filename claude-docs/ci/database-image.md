@@ -5,7 +5,7 @@
   the `RUN` step instead. `POSTGRES_HOST_AUTH_METHOD=trust` was considered as
   the fix and **rejected**: it bakes passwordless auth into the shipped
   `pg_hba.conf`.
-- **`Docker/Dockerfile.postgres`** — `FROM postgres:18` with `pg_trgm` and
+- **`Docker/Dockerfile.postgres`** — the official `postgres` image with `pg_trgm` and
   `unaccent` (the two extensions §5 names) and an empty `sorrel_template` database baked in at
   _build_ time, by running the official image's own `docker-entrypoint.sh`
   inside a `RUN` step instead of leaving it to first boot. No schema or seed
