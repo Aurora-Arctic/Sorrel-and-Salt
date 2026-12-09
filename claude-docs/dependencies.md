@@ -15,7 +15,7 @@ From a clean checkout, in this order:
 
 ## What Dependabot covers
 
-`.github/dependabot.yml` opens weekly npm, GitHub Actions and Docker PRs into `staging`, and groups React, Better Auth, GraphQL Yoga, Stylelint and Workflow (`workflow` with `@workflow/vitest`, whose pinned `@workflow/core` must match). It does not swap a deprecated package for its successor, take a major that needs code changes, move a held package, or explain an advisory with no fix. Those are tasks. The CI `audit` leg in `checks.yml` is non-blocking and only comments.
+`.github/dependabot.yml` opens weekly npm, GitHub Actions and Docker PRs into `staging`, groups React, Better Auth, GraphQL Yoga, Stylelint and Workflow (`workflow` with `@workflow/vitest`, whose pinned `@workflow/core` must match), and ignores major updates of the `postgres` image (below). It does not swap a deprecated package for its successor, take a major that needs code changes, move a held package, or explain an advisory with no fix. Those are tasks. The CI `audit` leg in `checks.yml` is non-blocking and only comments.
 
 ## `graphql` 17 is blocked upstream
 
@@ -29,6 +29,10 @@ From a clean checkout, in this order:
 ## `postgres` 4 is held
 
 `postgres` 4.0.0 was released on 2026-10-29. It rewrites the pool, connection, protocol and socket layer, and changes behaviour the repo could rely on: `infer: false` is now the default, a `Date` written to a `timestamp` column outside UTC is taken as UTC, `sql.array()` is removed, a transaction the server rolled back now rejects, and the package is ES-module only. `drizzle-orm` 0.45's peer range is `>=3`, so the range allows it, but drizzle has said nothing about postgres 4. The repo stays on 3. **Revisit when** 4.0.1 or later ships, or `drizzle-orm` says postgres 4 works.
+
+## The Postgres server's major version is held
+
+The Postgres image the tests run on (`Docker/Dockerfile.postgres`, used by CI and the devcontainer) stays on the major version production runs on Neon. Neon cannot upgrade a project's major version in place: a move means a new project, a full copy of the data, and new connection settings. So the repo does not move its test image ahead of production, and `.github/dependabot.yml` ignores major updates of the `postgres` image. Minor updates still arrive. **Revisit when** the owner decides to move the Neon project to a new major version; the image moves in the same change.
 
 ## Only prereleases ahead
 
