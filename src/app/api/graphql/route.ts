@@ -6,6 +6,9 @@ import { createContext } from '@/graphql/context';
 import { maskedErrors } from '@/graphql/errors';
 import { REQUEST_BODY_MAX_BYTES } from '@/graphql/limits';
 import { schema } from '@/graphql/schema';
+import { RateLimited } from '@/lib/errors';
+import { clientAddress } from '@/lib/client-address';
+import { assertUnderClientLimit } from '@/modules/support';
 
 // Every deploy, staging included, runs at NODE_ENV=production; local
 // development is the one place that does not.
@@ -36,6 +39,16 @@ async function handle(request: Request): Promise<Response> {
   }
   const refusal = refuseCrossSite(request);
   if (refusal) return refusal;
+  // The route is outside the proxy's matcher, so it limits itself; before Yoga reads the body.
+  try {
+    await assertUnderClientLimit('graphql', clientAddress(request.headers));
+  } catch (error) {
+    if (!(error instanceof RateLimited)) throw error;
+    return Response.json(
+      { errors: [{ message: error.message, extensions: { code: 'RATE_LIMITED' } }] },
+      { status: 429, headers: { 'Retry-After': String(error.retryAfterSeconds) } },
+    );
+  }
   return yoga.handleRequest(request, {});
 }
 
