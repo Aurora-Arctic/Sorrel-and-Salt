@@ -210,6 +210,34 @@ COPY --from=review-tools /opt/review-bin/ /usr/local/bin/
 USER root
 # Plannotator’s code navigation runs `rg` from PATH.
 RUN apk add --no-cache ripgrep
+# OpenCode 2, installed as `opencode2`. Fetched here with its own `fetch` and a
+# curl that is removed again, so the archive and its pin stay beside the install; the
+# tarball holds one file, `opencode`, at its root. musl build, for Alpine.
+ARG TARGETARCH
+RUN <<'EOF2'
+set -eu
+apk add --no-cache --virtual .opencode-fetch curl
+cd /tmp
+fetch() { curl -fsSL --retry 3 -o "$2" "$1" && echo "$3  $2" | sha256sum -c -; }
+OPENCODE=https://github.com/anomalyco/opencode/releases/download/v2.4.6
+case "$TARGETARCH" in
+  arm64)
+    fetch "$OPENCODE/opencode-linux-arm64-musl.tar.gz" opencode.tar.gz 24f69fdbc9ec6f407cc13ca62cdf4bc7b2bb44cfca1e48909495a677be7fbc6c
+    ;;
+  amd64)
+    fetch "$OPENCODE/opencode-linux-x64-musl.tar.gz" opencode.tar.gz 3261f89b9e0a034b5718de4e507d4d7c9169dcfad811a1bb0dac491c37e14f93
+    ;;
+  *)
+    echo "devcontainer: no OpenCode build for $TARGETARCH" >&2
+    exit 1
+    ;;
+esac
+mkdir /tmp/opencode
+tar -xzf opencode.tar.gz -C /tmp/opencode opencode
+install -m 755 /tmp/opencode/opencode /usr/local/bin/opencode2
+rm -rf /tmp/opencode opencode.tar.gz
+apk del .opencode-fetch
+EOF2
 # The dft alias, in the system config: writing ~/.gitconfig here or at container
 # create stops VS Code copying the host’s name and email into the container.
 RUN printf '[alias]\n\tdft = -c diff.external=difft diff\n' >> /etc/gitconfig
