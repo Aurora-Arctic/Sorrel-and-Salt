@@ -15,6 +15,9 @@ const VIEW_LINK = '/support/request';
 /** Documents but the view link, which has its own referrer policy. */
 const REFERRING_DOCUMENTS = '/((?!workshop(?:/|$)|api/|support/request(?:/|$)).*)';
 
+/** The folders under src/app/api/ whose responses carry the strict API policy in production. */
+export const API_ROUTE_FOLDERS: readonly string[] = [];
+
 export function contentSecurityPolicy(development: boolean): string {
   return [
     "default-src 'self'",

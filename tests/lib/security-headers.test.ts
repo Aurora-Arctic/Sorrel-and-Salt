@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { contentSecurityPolicy } from '@/lib/security-headers';
+import { contentSecurityPolicy, securityHeaders } from '@/lib/security-headers';
 import { COMPENDIUM_REVALIDATE_SECONDS } from '@/lib/compendium-revalidate';
 import { nextConfig } from '../../next.config';
 
 // Next reads a `source` as path-to-regexp; the rules here are one regex group, which a RegExp
-// reads too.
-async function headersFor(path: string): Promise<Record<string, string>> {
-  const rules = (await nextConfig.headers?.()) ?? [];
+// reads too. Without `rules`, the config's own, which the test run reads as production.
+async function headersFor(
+  path: string,
+  rules: { source: string; headers: { key: string; value: string }[] }[] | undefined = undefined,
+): Promise<Record<string, string>> {
+  rules ??= (await nextConfig.headers?.()) ?? [];
   const applied: Record<string, string> = {};
   for (const rule of rules) {
     if (!new RegExp(`^${rule.source}$`).test(path)) continue;
@@ -27,6 +30,24 @@ const KEPT_FEATURES = [
 ];
 
 const API_REFERRER_POLICY = 'no-referrer';
+
+/** The directives a real API route's response carries in production. */
+const API_POLICY_DIRECTIVES = ["default-src 'none'", "frame-ancestors 'none'"];
+
+/** A path under each route folder in src/app/api/. */
+const API_ROUTE_PATHS = [
+  '/api/graphql',
+  '/api/auth/get-session',
+  '/api/cron/document-mailing',
+  '/api/compendium/deleted-slugs',
+];
+
+/** An address under /api/ that no route handles, answered with the site's not-found page. */
+const UNHANDLED_API_PATH = '/api/testwort-not-a-route';
+
+function directivesOf(policy: string | undefined): Set<string> {
+  return new Set((policy ?? '').split(';').map((directive) => directive.trim()));
+}
 
 /** The feature names a Permissions-Policy value sets, mapped to their allow lists. */
 function permissionsNamed(policy: string | undefined): Map<string, string> {
@@ -86,10 +107,33 @@ describe('security headers', () => {
     }
   });
 
-  it('keeps the policy off API responses, which are not documents', async () => {
+  it('sends an API response the strict policy, not the page one, as it is not a document', async () => {
     const headers = await headersFor('/api/graphql');
-    expect(headers['content-security-policy']).toBeUndefined();
+    const directives = directivesOf(headers['content-security-policy']);
+    expect(directives.has("default-src 'none'")).toBe(true);
+    expect(headers['content-security-policy']).not.toContain('script-src');
     expect(headers['x-content-type-options']).toBe('nosniff');
+  });
+
+  it.each(API_ROUTE_PATHS)('sends %s the strict policy in production', async (path) => {
+    const directives = directivesOf((await headersFor(path))['content-security-policy']);
+    for (const directive of API_POLICY_DIRECTIVES) expect(directives.has(directive)).toBe(true);
+  });
+
+  // In development the in-browser query tool loads its files from another site.
+  it.each(API_ROUTE_PATHS)('sends %s no policy in development', async (path) => {
+    expect(
+      (await headersFor(path, securityHeaders(false)))['content-security-policy'],
+    ).toBeDefined();
+    expect(
+      (await headersFor(path, securityHeaders(true)))['content-security-policy'],
+    ).toBeUndefined();
+  });
+
+  // The site's not-found page answers it, and keeps its styles and scripts.
+  it('sends an address under /api/ that no route handles no policy', async () => {
+    expect((await headersFor('/api/graphql'))['content-security-policy']).toBeDefined();
+    expect((await headersFor(UNHANDLED_API_PATH))['content-security-policy']).toBeUndefined();
   });
 
   it.each(

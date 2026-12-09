@@ -61,6 +61,7 @@ test('a GraphQL response from the built server carries the browser defences and 
   expect(headers['cross-origin-opener-policy']).toBe('same-origin');
   expect(headers['permissions-policy']).toContain('camera=()');
   expect(headers['referrer-policy']).toBe('no-referrer');
+  expect(headers['content-security-policy']).toContain("default-src 'none'");
   expect(headers['x-powered-by']).toBeUndefined();
 });
 
