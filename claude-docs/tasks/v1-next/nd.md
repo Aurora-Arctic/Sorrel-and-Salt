@@ -95,16 +95,7 @@ _Acceptance criteria:_
 
 **ND.6 — [RETIRED] Do One Real Task With the Local Model** · **RETIRED 2026-12-09, `qwen3.8` on the Mac was too slow to finish a cleanup task**
 
-**ND.7 — Claude Reviews the Local Model's Work** · 1.5h
-
-_Story:_ As the owner, I want the OpenCode review agent to review the local model's diff, so that I know whether its review matches a Claude Code review.
-
-Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
-
-_Acceptance criteria:_
-
-- The review agent from M17.48 reviews ND.6's diff and reports findings without editing a file
-- A Claude Code review of the same diff is run, and the two sets of findings are compared in the task's notes
+**ND.7 — [RETIRED] Claude Reviews the Local Model's Work** · **RETIRED 2026-12-09, ND.6 was retired, so there is no diff to review**
 
 **ND.8 — Run the Plannotator Loop From OpenCode** · 2h
 
