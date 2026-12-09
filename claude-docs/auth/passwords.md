@@ -119,12 +119,12 @@ and every endpoint that checks the password an account already holds, in
 - **The owner is told.** When a failure starts a lock, `countFailure` mails
   `src/emails/password-locked.ts` to the account: how long the lock lasts, and a
   reset link, so the owner can choose a new password at once. The mail's job mints
-  the token when it sends (`issueLockoutResetToken`), as a `lock.` token, so the run
-  carries the account id alone. Better Auth is told to store a `reset-password:lock.`
-  identifier as a hash (`verification.storeIdentifier`, `hashLockoutIdentifier`), so
-  the plain token exists only in the mail and the table holds `lock.` and the
-  token's SHA-256; a hash read from the table and posted back is hashed again and
-  matches nothing. Better Auth looks the row up the way it does any reset, and its
+  the token when it sends (`issueResetToken`), so the run carries the account id
+  alone. Better Auth is told to store every `reset-password:` identifier as its
+  own `hashed` form (`verification.storeIdentifier`), a bare base64url SHA-256 with
+  no prefix, so the plain token exists only in the mail. Better Auth's fallback
+  looks a posted token up as `reset-password:` plus the token, so a stored hash
+  posted back, whole or without a prefix, matches nothing. Better Auth looks the row up the way it does any reset, and its
   `/reset-password` deletes the row in the same transaction as the password change
   (`consumeVerificationValue`, `better-auth/dist/api/routes/password.mjs`), so the
   link works once. It is valid 15 minutes, with `callbackURL` fixed to
@@ -221,10 +221,11 @@ the forms are
   mail its call sent.
 - **The link.** It is Better Auth's `/reset-password/:token`, which redirects to
   `/reset-password?token=…`, or to `/reset-password?error=INVALID_TOKEN` for a
-  token spent or past its life. `resetPasswordTokenExpiresIn` is 15 minutes, short
-  because Better Auth stores an ordinary reset token unhashed in `verifications`; a
-  reset deletes it, so it works once. A lockout link's token is the exception: it is
-  stored as a hash ("Lockout", above).
+  token spent or past its life. `resetPasswordTokenExpiresIn` is 15 minutes, a reset
+  takes its row, so a link works once. The ordinary reset mail mints its token in the
+  mail step like the lockout mail does, and every mail keeps its own row until it
+  lapses: a second request does not cancel the first link. The row Better Auth
+  writes when the reset is requested is hashed too, and no mail carries its token.
 - **Resetting.** `/reset-password` posts the token and the new password.
   `revokeSessionsOnPasswordReset` signs out every session the account had. A reset
   gives no session: the person signs in with the new password.

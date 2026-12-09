@@ -1405,12 +1405,11 @@ The owner chose that the six secret-link mails go through a retried job, with a 
 **Built.** `secretLinkMail(link)` (`src/modules/identity/jobs/secret-link-mail.ts`) takes a `SecretLink`: the kind, the account id, the request's `/api/auth` base, and for a verification where the account was going, for a lockout its length in minutes. Its step (`services/secret-link-mail.ts`) reads the account's address when it sends.
 
 - **The sign-up and resend verification link** is re-signed in the step with `createEmailVerificationToken`, under `verificationSigningSecret()` (`src/lib/auth-secrets.ts`), which picks the secret as Better Auth picks `ctx.secret`. The link is good for the full lifetime from the moment it is sent. A row verified meanwhile gets nothing.
-- **The password reset link** carries the newest unexpired `reset-password:` token Better Auth stored in `verifications` for the account (`findNewestResetToken`). Better Auth already stores that token unhashed, which is why it lasts 15 minutes; nothing new is stored.
-- **The lockout mail** mints its reset token in its step, as `lock.` and a random value, and stores only its hash (`verification.storeIdentifier` for the `reset-password:lock.` prefix), so nothing can read the token back. The ordinary reset still stores its token plain, and its step reads it back.
+- **The password reset and lockout links** carry a token minted in the mail step (`issueResetToken`) and stored only as its hash, the form `verification.storeIdentifier: 'hashed'` gives a `reset-password:` identifier, so nothing can read the token back and a stored value posted back matches nothing. An earlier link is never cancelled by a later mail: each lives its 15 minutes and works once.
 
 `scheduleSecretLinkMail` (`services/secret-link-start.ts`) starts the run. While `MAIL_TRANSPORT` is unset, or when the run cannot be started, it builds the mail in the request and tries it once through `send`.
 
-Tests: `tests/workflows/secret-link-mail.test.ts` (a verification mail refused twice is retried and goes to the address the row holds when the step runs, signed with a token Better Auth's secret verifies; the newest live reset token; the lockout link; every attempt failing logs without the token and returns false; nothing to send). `tests/db/secret-link-start.test.ts` (sign-up, reset and lockout start the run with ids alone, and no address or stored token is in it; a failed start tries the mail once). `tests/db/email-verification.test.ts` holds the signing secret to Better Auth's, and its link-following cases follow a re-signed link. `tests/lib/auth-secrets.test.ts` covers the secret's choice.
+Tests: `tests/workflows/secret-link-mail.test.ts` (a verification mail refused twice is retried and goes to the address the row holds when the step runs, signed with a token Better Auth's secret verifies; the reset and lockout tokens made in the step and held in no column; every attempt failing logs without the token and returns false; nothing to send). `tests/db/secret-link-start.test.ts` (sign-up, reset and lockout start the run with ids alone, and no address or stored token is in it; a failed start tries the mail once). `tests/db/email-verification.test.ts` holds the signing secret to Better Auth's, and its link-following cases follow a re-signed link. `tests/lib/auth-secrets.test.ts` covers the secret's choice.
 
 **Built afterwards (owner's calls, 2026-11-02).**
 
@@ -1632,7 +1631,7 @@ Every mail goes through a durable job whose run holds ids, a kind and the site o
 A run's arguments are stored in the job's event log for as long as its events are kept, so a run never holds a token or a signed link. The step gets the token when it sends:
 
 - **The verification link** is re-signed in the step under the secret Better Auth signs with.
-- **The reset and lockout links** carry the newest unexpired reset token Better Auth stored for the account.
+- **The reset and lockout links** carry a token minted in the step and stored only as a hash.
 - **The change-of-address link** is signed in the step for the address held in `users.pending_email` ([`auth/admin-bootstrap.md`](../auth/admin-bootstrap.md), "The email page").
 - **The coven and admin invitations** get a fresh token in the step through `rotateInvitationToken`, so a retry mints again and only the newest mailed link works ([`auth.md`, "The invitation mail mints its token in the job step"](auth.md#the-invitation-mail-mints-its-token-in-the-job-step)). A printed card is never mailed.
 
