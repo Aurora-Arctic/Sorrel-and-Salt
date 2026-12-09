@@ -81,6 +81,13 @@ export interface NavigatingProps {
 
 export type AuthInstance = (typeof import('@/lib/auth'))['auth'];
 
+/** What the reset answered when a form of a stored identifier was posted to it as a token. */
+export interface PostedForm {
+  form: string;
+  status: number;
+  code: string | undefined;
+}
+
 export interface Diagnostic {
   code: string;
   filename: string;
