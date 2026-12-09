@@ -1,3 +1,6 @@
+import type { IngredientFacets } from '@/db/repository';
+import type { A } from '../../support/as-user';
+import type { listCompendium } from '@/modules/ingredients';
 import type { PageCount } from '@/lib/types';
 
 /** Every page of a filter, followed to the end: the ids in order, and the count each page read. */
@@ -13,3 +16,18 @@ export interface InvitationOverrides {
   expiresAt?: Date;
   note?: string;
 }
+
+export type Stamps = {
+  accepted_at?: Date | null;
+  accepted_by?: string | null;
+  revoked_at?: Date | null;
+  declined_at?: Date | null;
+  expires_at?: Date;
+  deleted_at?: Date | null;
+};
+
+export type User = typeof A;
+
+export type Kind = keyof IngredientFacets;
+
+export type ListFilter = Parameters<typeof listCompendium>[0];

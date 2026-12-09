@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactElement, type ReactNode, useEffect, useRef } from 'react';
 import AccountMenu from '.';
 import { WorkshopPathname } from '../../../.storybook/navigation';
 import { press } from '../../../.storybook/press';
 import { route } from '../../../.storybook/route';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Shell / Account Menu',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Right = ({ children }: { children: ReactElement }) => (
   <div

@@ -1,40 +1,4 @@
-// The accessibility sweep's scan list: every route and modal, each with the people it is scanned as.
-// tests/e2e/axe.spec.ts scans it; tests/guards/axe-scans.test.ts fails on a page, a §9 route (design/routes.md) or a
-// modal file with no entry. Plain data, with no Playwright import, so the Vitest guard can read it.
-
-/** Who a scan signs in as. Coven roles are the schema's; `user` holds no coven seat. */
-export type Persona =
-  | 'signedOut'
-  | 'user'
-  | 'invitee'
-  | 'unverified'
-  | 'unagreed'
-  | 'pausedAccount'
-  | 'pausedMember'
-  | 'observer'
-  | 'practitioner'
-  | 'steward'
-  | 'curator'
-  | 'keeper';
-
-export interface RouteScan {
-  /** The address pattern, as §9 (claude-docs/design/routes.md) writes it: route groups and parallel-route slots left out. */
-  route: string;
-  /** Everyone the page is scanned as; empty only for a route §9 names that has no page yet. */
-  as: readonly Persona[];
-  /** In §9 but with no `page.tsx`: listed so the guard sees it, and scanned once it is built. */
-  unbuilt?: true;
-  /** The status the page answers with when it is not a success: the page for an address nothing else answers is a 404. */
-  status?: 404;
-}
-
-export interface ModalScan {
-  /** What the spec calls the scan; one source file may draw several modals. */
-  id: string;
-  /** The file under src/ whose `<Modal>`, `<RouteModal>`, `<ModalButton>`, `<dialog>` or `role="dialog"` it opens. */
-  source: string;
-  as: Persona;
-}
+import type { Persona, RouteScan, ModalScan, SweepTest } from './types';
 
 export const ROUTE_SCANS = [
   // Open to everyone.
@@ -227,14 +191,6 @@ export const MODAL_SCANS = [
 
 export type ScannedRoute = (typeof ROUTE_SCANS)[number]['route'];
 export type ScannedModal = (typeof MODAL_SCANS)[number]['id'];
-
-/** One test of the sweep: a run of scans signed in as one person. */
-export interface SweepTest {
-  title: string;
-  kind: 'pages' | 'modals';
-  as: Persona;
-  scans: readonly string[];
-}
 
 // Scans per test: small enough that `fullyParallel` can spread a person's scans over several workers and shards.
 const SWEEP_CHUNK = 6;

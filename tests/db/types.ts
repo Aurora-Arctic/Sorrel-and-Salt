@@ -1,3 +1,4 @@
+import type postgres from 'postgres';
 import type { updateCompendiumEntry } from '@/modules/ingredients';
 
 export interface UserRow {
@@ -88,3 +89,5 @@ export interface PrivilegeLedgerRow {
   created_by: string;
   updated_by: string;
 }
+
+export type Database = { name: string; url: string; sql: postgres.Sql };

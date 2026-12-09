@@ -1,3 +1,11 @@
+import type { signInFailures } from '../../modules/identity/schema/auth';
+
+import type {
+  helpAudience,
+  helpArticleKind,
+  helpArticles,
+} from '../../modules/help/schema/help-articles';
+
 import type { ExtractTablesWithRelations, SQL, SQLWrapper } from 'drizzle-orm';
 import type { AnyPgColumn, PgTable, PgTransaction } from 'drizzle-orm/pg-core';
 import type { PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
@@ -1424,4 +1432,66 @@ export interface SupportMenuCounts {
 export interface SupportStatusCounts {
   open: number;
   closed: number;
+}
+
+export type CategoryLink = {
+  table: PgTable;
+  owner: AnyPgColumn;
+  category: AnyPgColumn;
+  /** The id the link's owner column must equal: the outer row's. */
+  outer: AnyPgColumn;
+  /** A further term every carrying link must meet. */
+  also?: SQL | undefined;
+};
+
+export type MailingAccount = Pick<typeof users.$inferSelect, 'id' | 'email' | 'name'>;
+
+export type TextColumn = typeof spells.moonPhase | typeof spells.dayOfWeek;
+
+export type HelpAudience = (typeof helpAudience.enumValues)[number];
+
+export type HelpReach = HelpAudience;
+
+export type HelpArticleKind = (typeof helpArticleKind.enumValues)[number];
+
+export type HelpArticleRow = typeof helpArticles.$inferSelect;
+
+// The columns the reader scope reads, so it applies to the table or to an alias of it.
+export type HelpTable = Record<'audience' | 'shown' | 'parentId', AnyPgColumn>;
+
+export interface HelpScore {
+  score: number;
+}
+
+export interface FacetRead {
+  scope: SQL | undefined;
+  membership?: Membership;
+}
+
+/** A grouped kind's counted values, in SQL order, and the chosen ones counting nothing. */
+export interface Counted {
+  counted: FacetCount[];
+  zeros: string[];
+}
+
+/**
+ * Every live id of a grouped kind in listing order, as `rankOf` reads it; empty
+ * where nothing is chosen, since only a chosen value can count zero.
+ */
+export interface Orders {
+  deities: string[];
+  categories: string[];
+}
+
+/** What became of a request to remove a passkey: removed, refused as the last way in, or not the account's own. */
+export type PasskeyRemoval = 'removed' | 'last-way-in' | 'not-held';
+
+/** The two columns every pause table (access, coven member, support time-out) shares. */
+export type PauseTable = PgTable & { liftedAt: AnyPgColumn; until: AnyPgColumn };
+
+export type SignInFailureRow = typeof signInFailures.$inferSelect;
+
+/** What a slug read does with a hidden entry: left out unless the caller curates or is checking the address is free. */
+export interface SlugReach {
+  includeHidden?: boolean;
 }

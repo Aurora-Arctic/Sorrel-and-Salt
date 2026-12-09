@@ -12,7 +12,8 @@ import {
 import { useDismiss } from '../../lib/use-dismiss';
 import type { Route } from 'next';
 import { PendingLink } from '../../lib/navigation';
-import TipAnchor, { type TipControls } from '../InfoTip/tip-anchor';
+import TipAnchor from '../InfoTip/tip-anchor';
+import type { TipControls } from '../InfoTip/types';
 import type { HelpTermProps } from './types';
 
 // A glossary term marked in a help body: a link to the term in the glossary that opens the term's definition. It

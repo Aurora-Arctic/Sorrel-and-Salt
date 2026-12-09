@@ -3,11 +3,10 @@ import type { AuditWriter } from '../../../db/repository';
 import { Forbidden } from '../../../lib/errors';
 import type { WorkspaceRole } from '../types';
 import type { Membership } from './membership';
+import type { LastOwnerRemedy } from '../types';
 
 // Called inside the transaction of every write that can take the steward role from someone (demotion, removal, leave),
 // so the count it reads is the one the write lands on.
-
-export type LastOwnerRemedy = 'promote' | 'delete';
 
 export class LastOwner extends Forbidden {
   readonly remedy: LastOwnerRemedy;

@@ -7,3 +7,27 @@ export interface SearchSentenceProps {
   pending: boolean;
   className?: string;
 }
+
+export interface ClausePart {
+  text: string;
+  strong?: boolean;
+  join?: boolean;
+}
+
+export interface SentenceParts {
+  lead: string;
+  term: string;
+  clauses: ClausePart[];
+}
+
+export type Region = 'lead' | 'term' | 'clauses';
+
+export interface Goal {
+  lead: string;
+  term: string;
+  clauses: string;
+}
+
+export interface Line extends Goal {
+  caret: Region;
+}

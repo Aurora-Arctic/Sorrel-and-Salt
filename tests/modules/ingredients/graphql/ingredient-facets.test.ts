@@ -10,19 +10,7 @@ import { insertReference, insertReferenceLink } from '../../../support/db/insert
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../../support/fixtures';
 import type { Overrides } from '../../../support/fixtures';
 import { run as runOperation } from '../../../support/graphql/run';
-
-// The two queries, `compendiumFacets` and `workspaceIngredientFacets`.
-// How each value is counted, and who may read which coven's counts, is services/ingredient-facets.test.ts's and tests/db/repository/ingredient-facets.test.ts's.
-// Here: the arguments reaching the service, each value typed as its argument, and the one refusal on the wire. Signed-out answers are tests/db/graphql-query-scopes.test.ts's.
-
-interface FacetCount {
-  value: string;
-  count: number;
-}
-type Facets = Record<
-  'forms' | 'deities' | 'categories' | 'zodiacSigns' | 'celestialBodies' | 'elements' | 'toxic',
-  FacetCount[]
->;
+import type { FacetCount, Facets } from './types';
 
 const SELECTION = `{
   forms { value count }

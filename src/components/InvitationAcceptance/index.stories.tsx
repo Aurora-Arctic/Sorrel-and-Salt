@@ -1,17 +1,17 @@
 import type { Route } from 'next';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { AcceptInvitationDocument } from '@/gql/graphql';
 import { answerMutation, refusal } from '../../../.storybook/mock-api';
 import { usePressOnMount } from '../../../.storybook/press';
 import InvitationAcceptance from '.';
 import type { InvitationAcceptanceProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Pages / Invitation Acceptance',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = (props: InvitationAcceptanceProps) => (
   <main className="page-frame page-frame--narrow">

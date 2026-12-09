@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 
@@ -8,12 +8,12 @@ import ListFrame, { ListBody } from '../ListFrame';
 import { ListBodySkeleton } from '../ListFrame/skeleton';
 import StackTable, { GroupChip } from '.';
 import type { ColumnSort, SortDirection, StackColumn } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Layout / Data Table',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const PAIRS = [
   { colorDark: '#7fb38a', colorLight: '#2f6b3c' },
@@ -48,13 +48,20 @@ const Frame = ({ children }: { children: ReactNode }) => (
 
 const defaultNode = (
   <Frame>
-    <StackTable columns={COLUMNS} rows={ROWS} rowKey={(row) => row.id} empty="" />
+    <StackTable
+      aria-label="Herbs"
+      columns={COLUMNS}
+      rows={ROWS}
+      rowKey={(row) => row.id}
+      empty=""
+    />
   </Frame>
 );
 
 const roomyNode = (
   <Frame>
     <StackTable
+      aria-label="Herbs"
       columns={COLUMNS}
       rows={ROWS}
       rowKey={(row) => row.id}
@@ -67,6 +74,7 @@ const roomyNode = (
 const emptyNode = (
   <Frame>
     <StackTable
+      aria-label="Herbs"
       columns={COLUMNS}
       rows={[]}
       rowKey={(row) => row.id}
@@ -78,6 +86,7 @@ const emptyNode = (
 const noMatchesNode = (
   <Frame>
     <StackTable
+      aria-label="Herbs"
       columns={COLUMNS}
       rows={[]}
       rowKey={(row) => row.id}
@@ -160,7 +169,13 @@ const SORTED_COLUMNS: StackColumn<(typeof ROWS)[number]>[] = [
 
 const sortedNode = (
   <Frame>
-    <StackTable columns={SORTED_COLUMNS} rows={ROWS} rowKey={(row) => row.id} empty="" />
+    <StackTable
+      aria-label="Herbs"
+      columns={SORTED_COLUMNS}
+      rows={ROWS}
+      rowKey={(row) => row.id}
+      empty=""
+    />
   </Frame>
 );
 
@@ -168,6 +183,7 @@ const sortedPhoneNode = (
   <div style={{ inlineSize: '24rem' }}>
     <Frame>
       <StackTable
+        aria-label="Herbs"
         columns={SORTED_COLUMNS}
         rows={ROWS}
         rowKey={(row) => row.id}

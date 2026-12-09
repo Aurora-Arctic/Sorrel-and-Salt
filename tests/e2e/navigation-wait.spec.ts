@@ -6,7 +6,6 @@ import { signInAgainAs, signInAs } from './session';
 import { slotUrl } from './slots';
 import { slugify } from '@/lib/slugify';
 import {
-  type Coven,
   cardsIn,
   compendiumList,
   ingredientList,
@@ -18,6 +17,7 @@ import {
 import { holdServerAnswers } from './hold-server-answers';
 import { insertWorkspace } from '../support/db/insert-workspace';
 import { requiredDelay } from './waits';
+import type { Coven } from './stories/types';
 
 // Every loading wait looks the same (claude-docs/design-decisions/ui.md, "One Loading Standard for the Site"), held open through a coven switch, a section link and a site link. A non-member's 404 is coven.spec.ts's.
 

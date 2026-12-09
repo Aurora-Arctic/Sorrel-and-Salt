@@ -3,12 +3,11 @@ import { describe, expect, it } from 'vitest';
 import DocumentPage from '@/components/DocumentPage';
 import { slugify } from '@/lib/slugify';
 import { expectBefore } from '../../support/interact';
+import type { Props } from './types';
 
 // claude-docs/components/document-page.md
 
 const DAY = new Date('2026-03-04T00:00:00Z');
-
-type Props = Parameters<typeof DocumentPage>[0];
 
 const show = (body: string, extra: Partial<Props> = {}) =>
   render(<DocumentPage title="Fixture Policy" updatedOn={DAY} body={body} {...extra} />);

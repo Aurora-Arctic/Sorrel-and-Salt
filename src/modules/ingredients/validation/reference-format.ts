@@ -1,5 +1,6 @@
 import { ISO_DAY, QUOTE_PAIRS } from '../../../lib/citation';
-import { type FieldFormat, tidy, trimEnds, withScheme } from '../../../lib/formats';
+import { tidy, trimEnds, withScheme } from '../../../lib/formats';
+import type { FieldFormat } from '../../../lib/types';
 import type { ReferenceTextField } from './types';
 
 // How a reference's fields are tidied, and the shapes the schema's extra checks accept. Pure and client-safe, so the server stores

@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import EmailPreview, { WORKSHOP_ORIGIN } from '../../.storybook/EmailPreview';
 import { emailChangeNoticeMessage } from './email-change-notice';
+import type { StateStory as Story } from './types';
 
 const meta = {
   title: 'Emails / Email Change Notice',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const AT = new Date('2026-10-30T14:05:00Z');
 

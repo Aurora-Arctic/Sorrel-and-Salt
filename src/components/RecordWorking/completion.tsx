@@ -3,7 +3,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import type { WorkingDeductionPreviewQuery } from '../../gql/graphql';
+
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
 import { GENERIC_FAILURE, failureMessage } from '../../lib/graphql-failure';
@@ -14,8 +14,9 @@ import Notice from '../Notice';
 import Skeleton from '../Skeleton';
 import { stockState } from '../StockBadge/stock-state';
 import { formatQuantity } from '@/lib/quantity';
-import type { WorkingCompletionProps, WorkingStep } from './types';
+import type { WorkingCompletionProps } from './types';
 import { SKIP_REASON } from './warnings';
+import type { PreviewRow } from './types';
 
 // The step before a working is completed: the preview from `workingDeductionPreview`, then `completeWorking`. Both
 // share one plan on the server (claude-docs/components/record-working.md).
@@ -59,11 +60,6 @@ const CompleteWorkingDocument = graphql(`
     }
   }
 `);
-
-type Plan = WorkingDeductionPreviewQuery['workingDeductionPreview'];
-type Taken = Plan['deductions'][number];
-type Skipped = Plan['warnings'][number];
-type PreviewRow = { step: WorkingStep; taken: Taken } | { step: WorkingStep; skipped: Skipped };
 
 const amount = (quantity: number, unit: string) =>
   formatQuantity(Number(quantity.toFixed(3)), unit);

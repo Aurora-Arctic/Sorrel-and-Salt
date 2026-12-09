@@ -245,3 +245,10 @@ export interface ComboboxMultiSelectProps {
   'aria-describedby'?: string;
   'aria-invalid'?: boolean;
 }
+
+export interface Run {
+  group: string | undefined;
+  /** The run's first index, which keys it. */
+  at: number;
+  rows: { choice: ComboboxChoice; index: number }[];
+}

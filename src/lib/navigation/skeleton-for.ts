@@ -5,9 +5,7 @@ import { ADMIN_PAGES } from '../../components/AdminNav/sections';
 import { covenSlugOf } from '../coven-path';
 import { isPublicHelp } from './staff-help';
 import { matchRoute } from './route-match';
-
-/** Which body draws a page's skeleton: the shell's `main`, a coven's body, an admin area's body or the public help pages' body. */
-export type SkeletonHost = 'main' | 'coven' | 'admin' | 'help';
+import type { SkeletonHost } from './types';
 
 const pathOf = (href: string): string => href.split(/[?#]/)[0] ?? href;
 

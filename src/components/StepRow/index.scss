@@ -358,8 +358,8 @@ $step-line: type-size('body') * 1.65;
   .step-row.step-row--card.step-row--open {
     grid-template-areas:
       'handle position name controls'
-      '. . marks marks'
-      '. . summary summary';
+      'handle . marks marks'
+      'handle . summary summary';
     grid-template-columns: auto auto minmax(0, 1fr) auto;
 
     .step-row__marks {

@@ -13,4 +13,11 @@
   done
 ) &
 
+# Git without an editor: VS Code would copy the host's ~/.gitconfig and forward
+# its SSH agent, so with VS Code closed these do it (claude-docs/docker.md). An
+# existing ~/.gitconfig, VS Code's copy included, is left alone.
+[ -e ~/.gitconfig ] || [ ! -f ~/.host-gitconfig ] || cp ~/.host-gitconfig ~/.gitconfig
+# Docker Desktop's forwarded agent socket arrives owned by root.
+[ ! -S /run/host-services/ssh-auth.sock ] || sudo -n chmod a+rw /run/host-services/ssh-auth.sock || true
+
 exec sleep infinity

@@ -2,17 +2,13 @@ import { http, HttpResponse } from 'msw';
 import { type MockInstance, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pingIndexNow } from '@/lib/indexnow';
 import { server } from '../support/msw/server';
+import type { Sent } from './types';
 
 // The IndexNow protocol (indexnow.org/documentation): one JSON POST names the host, the key and every changed address.
 // No `keyLocation`: the key file is `/<key>.txt` at the root, where IndexNow looks when none is named.
 // The key is invented; the real one is set only on the deploy.
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const KEY = 'fixture0indexnow0key0001';
-
-interface Sent {
-  contentType: string | null;
-  body: unknown;
-}
 
 /** Answers IndexNow with `status`, recording each request it receives. */
 function indexNow(status = 202): Sent[] {

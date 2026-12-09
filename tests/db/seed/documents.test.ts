@@ -6,6 +6,7 @@ import type { SeedDocument } from '@/db/seed/types';
 import { E } from '../../support/as-user';
 import { insertDocument, insertDocumentVersion } from '../../support/db/insert-document';
 import { useTestDatabase } from '../../support/db/database';
+import type { SeededRow } from './types';
 
 // What running the documents seed writes: each file as its document and published version 1, dated by its front matter, and
 // nothing once a document holds a version, so a keeper's published text is never overwritten. The shape every seed shares —
@@ -42,17 +43,6 @@ const TERMS: SeedDocument = {
   publishedOn: new Date('2026-03-05T00:00:00Z'),
   body: '## Fixture Rules\n\nFixture rule.',
 };
-
-interface SeededRow {
-  key: string;
-  title: string;
-  lede: string;
-  seed_key: string | null;
-  number: number;
-  body: string;
-  status: string;
-  published_at: string | null;
-}
 
 /** Every document with each of its versions, as text, keyed and numbered in order. */
 async function seeded(): Promise<SeededRow[]> {

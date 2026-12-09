@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactElement, useState } from 'react';
 import { CollapsibleSection } from '.';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Forms / Collapsible Section',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 function Section({
   title,

@@ -1,4 +1,5 @@
 import type { Route } from 'next';
+import type { PathInCovenOptions } from './types';
 
 // A workspace is named by the address alone, never by session state, so two tabs can sit in two workspaces without disagreeing.
 const COVEN = 'coven';
@@ -61,19 +62,6 @@ export function destinationCovenSlug(href: string): string | null {
 }
 
 const PEOPLE_SECTIONS = new Set(['members', 'invitations']);
-
-export interface PathInCovenOptions {
-  /** The role there may read members; without it the members and invitations pages are a 404. */
-  canReadMembers?: boolean;
-  /** The role there may invite; without it the invitations page is a 404 (a steward's alone). */
-  canInvite?: boolean;
-  /**
-   * The slugs of the covens the page being left also opens in, when it is one
-   * the address cannot vouch for: an ingredient's page, whose row the page has
-   * read. Absent, nothing beneath a section carries over.
-   */
-  opens?: readonly string[];
-}
 
 /**
  * Where the same page is in another workspace: a section's index, or a page beneath

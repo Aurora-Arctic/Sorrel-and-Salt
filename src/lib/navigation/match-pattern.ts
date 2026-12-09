@@ -1,5 +1,4 @@
-/** The page an address opens: the pattern as the folders under `src/app` name it, and its dynamic segments' values. */
-export type RouteMatch = { pattern: string; params: Record<string, string> };
+import type { RouteMatch } from './types';
 
 const dynamicName = (segment: string): string | null => {
   const found = /^\[([^\]]+)\]$/.exec(segment);

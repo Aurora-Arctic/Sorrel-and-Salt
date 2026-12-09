@@ -5,6 +5,7 @@ import { SITE_NAME, siteUrl } from '@/lib/site';
 import type { HelpArticleLink } from '@/modules/help';
 import type { CompendiumSlugEntry } from '@/modules/ingredients';
 import { compendiumEntryPath } from '@/lib/compendium-path';
+import type { AiCatalog } from './types';
 
 // The two public files that describe the compendium to a crawler or AI agent: `/llms.txt` and the
 // catalog at `/.well-known/ai-catalog.json` and `/.well-known/ard.json`. Every URL is built on
@@ -66,21 +67,6 @@ function note(description: string | null): string {
 
 /** The catalog's media type: the AI Catalog draft's SHOULD; ARD names none for `ard.json`. */
 export const CATALOG_MEDIA_TYPE = 'application/ai-catalog+json';
-
-export type AiCatalog = {
-  specVersion: string;
-  host: { displayName: string };
-  entries: {
-    identifier: string;
-    displayName: string;
-    description: string;
-    type: string;
-    url: string;
-    tags: string[];
-    representativeQueries?: string[];
-    updatedAt?: string;
-  }[];
-};
 
 /**
  * One body for two specs: the AI Catalog draft needs `specVersion` and per-entry `identifier`,

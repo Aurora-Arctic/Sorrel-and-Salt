@@ -1,4 +1,5 @@
 import { Kind, parse, type OperationDefinitionNode } from 'graphql';
+import type { OperationParams } from './types';
 
 // The root fields a paused account's session may still act through: the signed-in support form's, and nothing else, so a
 // paused user can ask about the pause and read the answer (claude-docs/design-decisions/auth.md, "What the site access pause closes, and what it decides along the way").
@@ -12,11 +13,6 @@ const SUPPORT_FIELDS = new Set([
   'sendSupportMessage',
   'resolveMySupportRequest',
 ]);
-
-export interface OperationParams {
-  query?: string;
-  operationName?: string | null;
-}
 
 function chosenOperation(
   query: string,

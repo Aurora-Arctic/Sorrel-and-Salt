@@ -26,7 +26,7 @@
     "test:coverage": "scripts/with-lock.sh /tmp/sorrel-vitest.lock vitest run --coverage",
     "test:stories": "scripts/with-lock.sh /tmp/sorrel-e2e.lock playwright test --config playwright.stories.config.ts",
     "test:debug": "vitest run --inspectBrk=0.0.0.0:9230 --no-file-parallelism --maxWorkers=1",
-    "test:ui": "vitest --ui",
+    "test:ui": "vitest --ui --api.host 0.0.0.0",
     "e2e": "playwright test",
     "e2e:audit": "E2E_AUDIT=1 scripts/with-lock.sh /tmp/sorrel-e2e.lock playwright test --project webkit --project firefox --project phone",
     "test:stories:audit": "E2E_AUDIT=1 scripts/with-lock.sh /tmp/sorrel-e2e.lock playwright test --config playwright.stories.config.ts --project webkit --project firefox --project phone",
@@ -128,7 +128,7 @@
     "slugify": "^1.6.9",
     "superjson": "^2.2.6",
     "unified": "^11.0.5",
-    "workflow": "5.5.0",
+    "workflow": "5.7.1",
     "zod": "^4.6.5"
   },
   "devDependencies": {
@@ -152,7 +152,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-istanbul": "^5.0.5",
     "@vitest/ui": "^5.0.5",
-    "@workflow/vitest": "5.0.9",
+    "@workflow/vitest": "5.0.13",
     "chrome-launcher": "1.2.2",
     "dependency-cruiser": "^18.8.0",
     "drizzle-kit": "^0.31.11",
@@ -205,16 +205,16 @@
     },
     "@vercel/queue": {
       "zod": "4.6.7",
-      "minimatch": "11.0.6"
+      "minimatch": "11.0.12"
     },
     "@storybook/react-vite": {
       "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1"
     },
     "graphql-config": {
-      "minimatch": "11.0.6"
+      "minimatch": "11.0.12"
     },
     "@oclif/core": {
-      "minimatch": "11.0.6"
+      "minimatch": "11.0.12"
     }
   }
 }

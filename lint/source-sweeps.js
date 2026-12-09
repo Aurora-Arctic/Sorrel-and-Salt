@@ -43,7 +43,7 @@ function children(node) {
   return out;
 }
 
-function* walk(node) {
+export function* walk(node) {
   yield node;
   for (const child of children(node)) yield* walk(child);
 }

@@ -24,6 +24,7 @@ import type {
   WeightedSearch,
 } from './types';
 import { weightedSearch } from './weighted-search';
+import type { TextColumn } from './types';
 
 // The grimoire list's read, apart from `spells.ts` so `finders.ts` and this file do not import each other.
 
@@ -107,8 +108,6 @@ const categoryArms = ({ categoryIds = [], categoryMode = 'all' }: GrimoireQuery)
     categoryIds,
     categoryMode,
   );
-
-type TextColumn = typeof spells.moonPhase | typeof spells.dayOfWeek;
 
 const folded = (column: TextColumn) => sql<string>`lower(btrim(${column}))`;
 
