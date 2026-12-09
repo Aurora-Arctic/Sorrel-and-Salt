@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { socialSignInTarget } from '@/lib/sign-in';
 import { importAuth } from '../support/auth-module';
+import { ORIGIN } from '../support/constants';
 import { PROVIDER_CREDENTIALS } from '../support/oauth';
 import type { AuthInstance } from '../support/types';
 
@@ -115,17 +116,17 @@ describe('a Discord sign-in under next dev with DEV_EXTRA_ORIGIN set', () => {
     expect(
       await discordReturnAddress(auth, {
         host: 'localhost:8000',
-        origin: 'http://localhost:8000',
+        origin: ORIGIN,
         headers: { 'x-forwarded-host': `${TAILNET}:8000`, 'x-forwarded-proto': 'https' },
       }),
-    ).toBe('http://localhost:8000/api/auth/callback/discord');
+    ).toBe(`${ORIGIN}/api/auth/callback/discord`);
     expect(
       await discordReturnAddress(auth, {
         host: 'localhost:8000',
-        origin: 'http://localhost:8000',
+        origin: ORIGIN,
         headers: { 'x-forwarded-host': 'evil.example:8000' },
       }),
-    ).toBe('http://localhost:8000/api/auth/callback/discord');
+    ).toBe(`${ORIGIN}/api/auth/callback/discord`);
   });
 
   it('keeps https for the tailnet address when a forwarded header says http', async () => {
