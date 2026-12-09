@@ -11,7 +11,9 @@ import type {
   SiteInvitationRow,
   SiteInvitationFilter,
 } from '../../../db/repository';
-import { NotFound, ValidationError, fieldRefusal } from '../../../lib/errors';
+import { NotFound, RateLimited, ValidationError, fieldRefusal } from '../../../lib/errors';
+import { SIGNED_OUT_SENDER_ID } from '../../../lib/support-sender';
+import { clientCountKey } from '../../../lib/send-count-key';
 import { newToken } from '../../../lib/invitation-token';
 import { trimmedOrUndefined } from '../../../lib/text';
 import type { Session } from '../../../lib/session';
@@ -26,12 +28,17 @@ import type { AdminInvitationFilter, InvitationSender } from '../types';
 
 // Accepting is invitation-acceptance.ts's (claude-docs/auth/admin-users.md, "Inviting a keeper").
 
+/** Each invitation sends one mail from the site's address. */
+export const ADMIN_INVITATION_LIMIT = 20;
+export const ADMIN_INVITATION_WINDOW_SECONDS = 60 * 60;
+
 const REFUSAL = 'Only a site Keeper may invite or withdraw a Keeper invitation';
 
 /**
  * Stored as its hash alone (claude-docs/auth/admin-users.md, "Inviting a keeper").
  *
  * @throws {Forbidden} the session's role is not `admin`, or keeper changes are paused and the caller is not the primary keeper.
+ * @throws {RateLimited} the keeper has sent `ADMIN_INVITATION_LIMIT` invitations in the window; nothing is written or mailed.
  * @throws {ValidationError} on `email`: malformed, unmailable, or a live account's that holds `siteRole` or above, or for `user` may already create a coven.
  */
 export async function createAdminInvitation(
@@ -52,6 +59,17 @@ export async function createAdminInvitation(
   if (holder && siteRole !== 'user' && !outranks(siteRole, holder.role)) {
     throw fieldRefusal('email', `That address belongs to ${ROLE_NOUNS[holder.role]} already`);
   }
+
+  // The count table is support's, reached through the repository's writer, as identity may not import support. It is stamped
+  // as the signed-out stand-in, as every count is, so a count row never holds a keeper's account.
+  const sent = await withAudit({ userId: SIGNED_OUT_SENDER_ID }, (write) =>
+    write.countClientRequest(
+      clientCountKey(`keeper-invitation|${session.userId}`),
+      new Date(),
+      ADMIN_INVITATION_WINDOW_SECONDS,
+    ),
+  );
+  if (sent > ADMIN_INVITATION_LIMIT) throw new RateLimited(ADMIN_INVITATION_WINDOW_SECONDS);
 
   // The waiting site-tier invitation to this address is withdrawn in the same write. The token stored here is never told
   // to anyone: the mail's step replaces it with the one it mails.
