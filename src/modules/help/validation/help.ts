@@ -13,7 +13,7 @@ const Position = z
   .nonnegative('Give the position as 0 or more')
   .nullish();
 
-const ChildIds = cappedList(RowId, HELP_ID_LIST_LIMIT)
+const ChildIds = cappedList(RowId, HELP_ID_LIST_LIMIT, 'Choose articles as the children')
   .refine((ids) => new Set(ids).size === ids.length, 'Choose each child once')
   .nullish();
 

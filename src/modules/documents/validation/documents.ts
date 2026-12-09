@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { tidy, trimEnds } from '../../../lib/formats';
+import { limitMessage, tidy, trimEnds } from '../../../lib/formats';
 import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '../../../lib/text-limits';
 import { cappedList, requiredRowId, requiredText } from '../../../lib/validation';
-import { limitMessage } from '../../../lib/formats';
 import { DOCUMENT_BODY_MAX_LENGTH, DOCUMENT_SUMMARY_LIMIT } from './limits';
 
 export const DocumentInput = z.object({
