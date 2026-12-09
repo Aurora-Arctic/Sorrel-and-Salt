@@ -40,6 +40,9 @@ services:
       # Where `npx skills add --global` keeps a skill's files; ~/.claude/skills
       # holds only a link to each, which a rebuild would leave pointing nowhere.
       - ./agents-home:/home/node/.agents:cached
+      # tailscaled's state, kept the same way so a rebuild keeps the same
+      # Tailscale device; root writes it, so no ownership matters.
+      - ./tailscale-home:/var/lib/tailscale:cached
       # OpenCode's sessions and logins (data), global config and downloaded
       # plugins (cache), in git-ignored Docker/opencode-home, kept the same
       # way. Its state dir (prompt history) is left to reset on a rebuild.
@@ -132,6 +135,9 @@ services:
       LLAMA_API_KEY: ${LLAMA_API_KEY:-}
       # Plannotator's OpenCode plugin offers the Inbox as a tool.
       PLANNOTATOR_INBOX_TOOL: '1'
+      # An untagged, non-ephemeral Tailscale auth key from Docker/.env; `:-`
+      # keeps a missing file quiet and the Inbox stays on loopback.
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
     depends_on:
       postgres:
         condition: service_healthy

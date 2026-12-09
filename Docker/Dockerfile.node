@@ -244,6 +244,34 @@ install -m 755 /tmp/opencode/opencode /usr/local/bin/opencode2
 rm -rf /tmp/opencode opencode.tar.gz
 apk del .opencode-fetch
 EOF2
+# Tailscale, for the Plannotator Inbox over the owner's tailnet. Fetched the same
+# way as OpenCode above; the tarball holds `tailscale` and `tailscaled` in a
+# folder named for the version and architecture.
+ARG TAILSCALE_VERSION=1.106.4
+RUN <<'EOF3'
+set -eu
+apk add --no-cache --virtual .tailscale-fetch curl
+cd /tmp
+fetch() { curl -fsSL --retry 3 -o "$2" "$1" && echo "$3  $2" | sha256sum -c -; }
+case "$TARGETARCH" in
+  arm64)
+    fetch "https://pkgs.tailscale.com/stable/tailscale_${TAILSCALE_VERSION}_arm64.tgz" tailscale.tgz 60f9338104b1fef6cb1a9bfc2343ada46af245f31ec725851df267b8fa4d987d
+    ;;
+  amd64)
+    fetch "https://pkgs.tailscale.com/stable/tailscale_${TAILSCALE_VERSION}_amd64.tgz" tailscale.tgz b2ed0c7b6109669d690ceef57e9112a0fc24f45c5cafacdc2ae999a91d1050f1
+    ;;
+  *)
+    echo "devcontainer: no Tailscale build for $TARGETARCH" >&2
+    exit 1
+    ;;
+esac
+mkdir /tmp/tailscale
+tar -xzf tailscale.tgz -C /tmp/tailscale --strip-components=1
+install -m 755 /tmp/tailscale/tailscale /usr/local/bin/tailscale
+install -m 755 /tmp/tailscale/tailscaled /usr/local/bin/tailscaled
+rm -rf /tmp/tailscale tailscale.tgz
+apk del .tailscale-fetch
+EOF3
 # The dft alias, in the system config: writing ~/.gitconfig here or at container
 # create stops VS Code copying the host’s name and email into the container.
 RUN printf '[alias]\n\tdft = -c diff.external=difft diff\n' >> /etc/gitconfig
