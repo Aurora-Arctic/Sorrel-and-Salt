@@ -1,8 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ChoiceChip, type ChoiceChipProps } from '@/components/FacetPanel/choice-chip';
-
-type Reach = 'wide' | 'middle' | 'narrow';
+import type { Reach } from './types';
 
 const OPTIONS: ChoiceChipProps<Reach>['options'] = [
   { value: 'wide', label: 'Wide' },

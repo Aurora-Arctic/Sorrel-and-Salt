@@ -5,6 +5,7 @@ import { CategoriesField } from '@/components/CategoryPicker/field';
 import type { CategoryNode } from '../IngredientForm/types';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
+import type { Values } from './types';
 
 // Invented groups, given out of order: the picker sorts them and knows none by name, as it knows no group a keeper adds.
 const WARDS = { id: 'a3e1c9b2-0d4f-4a8e-9c71-5b2f6e8d0a11', name: 'Wards & Fixtures' };
@@ -40,8 +41,6 @@ export const pickCategory = async (name: string) => {
     await screen.findByRole('option', { name: new RegExp(`^${name}`) }, { timeout: 10_000 }),
   );
 };
-
-type Values = { categoryIds: string[]; drafts: { categoryIds: string } };
 
 // Passes every value, so a change after a save re-runs validation and clears what the save set, as a form's schema does.
 const passing: Resolver<Values> = async (values) => ({ values, errors: {} });

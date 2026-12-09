@@ -4,12 +4,8 @@ import { describe, expect, it } from 'vitest';
 import StackTable, { updatedColumn } from '@/components/DataTable';
 import type { UpdatedStamp } from '@/components/DataTable/types';
 import { emptyCellMark, rowCells } from '../../support/table';
+import type { Row } from './types';
 
-// The admin lists' table. Its first column names each row, so a screen reader moving down a column
-// hears which row it is in; a cell with no value shows one shared mark, so a card's label never stands alone;
-// and a table with no rows says so in the shared empty state.
-
-type Row = { name: string; role: string };
 const columns = [
   { heading: 'Name', cell: (row: Row) => row.name },
   { heading: 'Role', cell: (row: Row) => row.role },

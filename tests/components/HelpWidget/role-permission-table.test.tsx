@@ -5,10 +5,7 @@ import RolePermissionTable, {
 } from '@/components/HelpWidget/role-permission-table';
 import { WORKSPACE_ROLE_LABELS } from '@/components/MemberList/roles';
 import { WORKSPACE_STATEMENTS, rolePermits } from '@/modules/coven';
-
-// Each cell is the access check's own answer: the table asks `rolePermits` for every statement and every role.
-
-type Resource = keyof typeof WORKSPACE_STATEMENTS;
+import type { Resource } from './types';
 
 const statements = (Object.keys(WORKSPACE_STATEMENTS) as Resource[]).flatMap((resource) =>
   WORKSPACE_STATEMENTS[resource].map((action) => ({ resource, action })),
