@@ -22,6 +22,7 @@ import {
 } from '../../support/compendium-list';
 import { waitFor } from '../../support/ingredient-form';
 import { useNavigationState } from '@/lib/navigation';
+import { shortDayInZone } from '@/lib/utc';
 import { Navigating } from '../../support/navigating';
 import { mockGraphQLQuery } from '../../support/msw/graphql';
 import { RouteModal, RouteModalProvider } from '@/components/Modal';
@@ -112,10 +113,9 @@ describe('CompendiumList', () => {
     expect(screen.getByRole('columnheader', { name: 'Updated' })).toBeInTheDocument();
     const row = screen.getByRole('row', { name: /Testwort/ });
     expect(within(row).getByText('Fixture Editor')).toBeInTheDocument();
-    expect(within(row).getByText('2026-05-06')).toHaveAttribute(
-      'datetime',
-      '2026-05-06T10:00:00.000Z',
-    );
+    expect(
+      within(row).getByText(shortDayInZone(new Date('2026-05-06T10:00:00.000Z'), 'UTC')),
+    ).toHaveAttribute('datetime', '2026-05-06T10:00:00.000Z');
   });
 
   it('links each row to its edit modal, named for the entry and its formal name', () => {

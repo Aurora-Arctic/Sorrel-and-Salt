@@ -26,6 +26,7 @@ import type {
 import { citationText } from '../../lib/citation';
 import { fold } from '../../lib/text';
 import type { CitationFields } from '../../lib/types';
+import { inUtc } from '../../lib/utc';
 import { ComboboxEntry } from '../Combobox';
 import Modal from '../Modal';
 import IngredientForm from '.';
@@ -575,8 +576,7 @@ function saveRefusal(operation: string, variables: Record<string, unknown>) {
       fieldErrors: [
         {
           path: ['endRedirect'],
-          message:
-            '"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until 4 April 2027, 12:00\u00a0am UTC — confirm to end that redirect',
+          message: `"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until ${inUtc(new Date('2027-04-04T00:00:00Z'))} — confirm to end that redirect`,
         },
       ],
     });
