@@ -4,13 +4,27 @@ What the browser is told about every page, set in `next.config.ts` through `src/
 
 ## What is sent
 
-| Header                    | Value                             | On                                                  |
-| ------------------------- | --------------------------------- | --------------------------------------------------- |
-| `Content-Security-Policy` | The policy below                  | Every page; not `/api/*`, not the workshop          |
-| `Referrer-Policy`         | `strict-origin-when-cross-origin` | The same paths                                      |
-| `X-Content-Type-Options`  | `nosniff`                         | Every path, `/api/*` included, but not the workshop |
+| Header                       | Value                                                          | On                                                                     |
+| ---------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `Content-Security-Policy`    | The page policy below                                          | Every page; not `/api/*`, not the workshop                             |
+| `Content-Security-Policy`    | `default-src 'none'; frame-ancestors 'none'`                   | Responses of the route folders in `API_ROUTE_FOLDERS`; production only |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`                              | Every page but the mailed-link page; not `/api/*`, not the workshop    |
+| `Referrer-Policy`            | `no-referrer`                                                  | `/api/*` and `/support/request`                                        |
+| `X-Content-Type-Options`     | `nosniff`                                                      | Every path, `/api/*` included, but not the workshop                    |
+| `X-Frame-Options`            | `DENY`                                                         | The same paths                                                         |
+| `Cross-Origin-Opener-Policy` | `same-origin`                                                  | The same paths                                                         |
+| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` | The same paths                                                         |
+| `X-Powered-By`               | Not sent (`poweredByHeader: false` in `next.config.ts`)        | Everywhere                                                             |
 
-The workshop (`/workshop/*`, staging only) is left out of all three: it sets its own policy in `src/proxy.ts`, and a second `Content-Security-Policy` header would make the browser apply both. `/api/*` is left out of the policy because a policy on a JSON response protects nothing, and because in development Altair, the in-browser query tool, loads its assets from a CDN.
+`Permissions-Policy` names only the features the site never uses. Fullscreen (the spell preview), clipboard writes (the copy buttons) and the two passkey features (sign-in) are left at their defaults, so naming any of them would break a feature.
+
+**The workshop** (`/workshop/*`, staging only) is left out of every header above except `X-Powered-By`: it sets its own policy in `src/proxy.ts`, and a second `Content-Security-Policy` header would make the browser apply both.
+
+**The page policy skips `/api/*`** because it describes scripts and styles, which a JSON response has none of.
+
+**The API policy** is sent in production only, because in development Altair, the in-browser query tool at `/api/graphql`, loads its files from another site. It goes on the folders listed in `API_ROUTE_FOLDERS` (`src/lib/security-headers.ts`) and not on all of `/api/*`: an address under `/api/` that no route handles is answered with the site's not-found page, which needs its styles and scripts. `tests/guards/api-route-folders.test.ts` fails when the list and the folders under `src/app/api/` differ, so a new folder must be added to the list.
+
+**The production GraphQL endpoint** refuses an introspection query, and a failing query answers with its own message and code and nothing else (`claude-docs/graphql/protections.md`).
 
 **HSTS** (`Strict-Transport-Security`, which tells the browser to use HTTPS only) is not set here. Checked on 2026-10-30: the production domain already answers with `strict-transport-security: max-age=63072000`, which Vercel adds. The header is ignored over plain http, so setting it again would add nothing.
 
@@ -34,4 +48,4 @@ Add the origin to the one directive that needs it in `contentSecurityPolicy` (`s
 
 ## Tests
 
-`tests/lib/security-headers.test.ts` checks which paths get which headers. `tests/e2e/security-headers.spec.ts` loads the home page, `/compendium` and a signed-in page in a browser and fails on any policy violation.
+`tests/lib/security-headers.test.ts` checks which paths get which headers, and `tests/guards/api-route-folders.test.ts` that the API folder list is whole. `tests/e2e/security-headers.spec.ts` loads the home page, `/compendium` and a signed-in page in a browser and fails on any policy violation.

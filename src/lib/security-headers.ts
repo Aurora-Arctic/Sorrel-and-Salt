@@ -15,6 +15,23 @@ const VIEW_LINK = '/support/request';
 /** Documents but the view link, which has its own referrer policy. */
 const REFERRING_DOCUMENTS = '/((?!workshop(?:/|$)|api/|support/request(?:/|$)).*)';
 
+/** The folders under src/app/api/ whose responses carry the strict API policy in production; tests/guards/api-route-folders.test.ts keeps the list whole. */
+export const API_ROUTE_FOLDERS: readonly string[] = ['auth', 'compendium', 'cron', 'graphql'];
+
+/** An API response only in a real route folder, so an address no route handles keeps the not-found page's styles. */
+const API_ROUTES = `/api/((?:${API_ROUTE_FOLDERS.join('|')})(?:/.*)?)`;
+
+/** Every API response, handled or not. */
+const API = '/api/(.*)';
+
+/** A response is data, so it may load and embed nothing. */
+const API_POLICY = "default-src 'none'; frame-ancestors 'none'";
+
+/** Each feature off is `name=()`; fullscreen, the clipboard and passkeys stay on their defaults, as the site uses them. */
+const PERMISSIONS_POLICY = ['camera', 'microphone', 'geolocation', 'payment', 'usb']
+  .map((feature) => `${feature}=()`)
+  .join(', ');
+
 export function contentSecurityPolicy(development: boolean): string {
   return [
     "default-src 'self'",
@@ -57,8 +74,26 @@ export function securityHeaders(development: boolean): HeaderRules {
       ],
     },
     {
+      source: API,
+      headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+    },
+    // The development query tool at /api/graphql loads its files from another site, so it gets no policy.
+    ...(development
+      ? []
+      : [
+          {
+            source: API_ROUTES,
+            headers: [{ key: 'Content-Security-Policy', value: API_POLICY }],
+          },
+        ]),
+    {
       source: EVERYTHING,
-      headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }],
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+        { key: 'Permissions-Policy', value: PERMISSIONS_POLICY },
+      ],
     },
   ];
 }
