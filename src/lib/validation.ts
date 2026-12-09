@@ -4,7 +4,12 @@ import { countMessage, limitMessage, parseQuantity, tidy, trimEnds } from './for
 import type { FieldFormat } from './types';
 import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from './utc';
 import { QUANTITY_FORMAT_MESSAGE, amountProblem } from './quantity-rule';
-import { LIST_ITEM_MAX_LENGTH, TEXT_LIST_LIMIT, TEXT_MAX_LENGTH } from './text-limits';
+import {
+  LIST_ITEM_MAX_LENGTH,
+  TEXT_LIST_LIMIT,
+  TEXT_MAX_LENGTH,
+  TITLE_MAX_LENGTH,
+} from './text-limits';
 import type { ValidationIssue } from './types';
 
 // Apart from errors.ts so that stays schema-library-free (claude-docs/validation.md).
@@ -84,7 +89,7 @@ export const quantityText = (label: string) =>
 /** No slug: it is derived by src/lib/slugify.ts, so one in the input is dropped. */
 export const curatedValueInput = (noun: string) =>
   z.object({
-    name: requiredText(`Give the ${noun} a name`),
+    name: requiredText(`Give the ${noun} a name`, tidy, TITLE_MAX_LENGTH),
     description: requiredText(`Describe the ${noun}`, trimEnds),
   });
 
