@@ -201,11 +201,14 @@ export interface Aggregate<TRow extends Record<string, unknown>> {
   limit?: number;
 }
 
-export interface AggregateJoin {
+export type AggregateJoin = {
   type: 'inner' | 'left' | 'right';
-  table: PgTable;
   on: SQL | undefined;
-}
+} & (
+  | { table: PgTable; source?: never }
+  /** A derived relation, written as an aliased subquery: it carries its own filters, so none is added to it. */
+  | { source: SQL; table?: never }
+);
 
 /** The joined row takes no filter of its own; alias it when a correlated `where` reads the table too. */
 export interface LeftJoin<TJoined extends PgTable> {
@@ -1308,7 +1311,10 @@ export interface GrimoireQuery {
    * readable spell here lists nothing.
    */
   makerIds?: readonly string[];
-  /** Shell for M17.44: `<kind>:<value>` picks; not yet read. */
+  /**
+   * `<kind>:<value>` picks (kinds in `lib/correspondence-picks.ts`), alternatives; a spell matches when one of its steps' ingredients or
+   * the form a step names holds a value, trimmed and ignoring capitals, a removed ingredient included.
+   */
   correspondences?: readonly string[];
 }
 
@@ -1318,8 +1324,8 @@ export interface GrimoireFacetCounts {
   daysOfWeek: FacetCount[];
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
-  /** Shell for M17.44: not yet counted. */
-  correspondences?: FacetCount[];
+  /** Each value as `<kind>:<value>`, counting the readable spells that hold it. */
+  correspondences: FacetCount[];
 }
 
 export interface UserFilter {

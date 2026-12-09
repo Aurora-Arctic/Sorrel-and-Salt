@@ -12,10 +12,12 @@ import {
   categoryFacetJoins,
   withoutChosenIfAny,
 } from './category-arms';
+import { correspondenceArm, correspondencePairs } from './spell-correspondences';
 import { newestFirst, scopedTo } from './predicates';
 import { selectFrom } from './select';
 import { readableSpells, visibilityIn, visibilityText } from './spells';
 import type {
+  AggregateJoin,
   FacetCount,
   GrimoireFacetCounts,
   GrimoireQuery,
@@ -120,12 +122,13 @@ function textArm(column: TextColumn, values: readonly string[] | undefined): SQL
  * Everything a query narrows by besides the search, ANDed in SQL (rule 7); the picks within a facet are alternatives.
  * The search narrows through its join.
  */
-function whereOf(query: GrimoireQuery): SQL | undefined {
+function whereOf(membership: Membership, query: GrimoireQuery): SQL | undefined {
   return and(
     query.status === undefined ? undefined : eq(spells.status, query.status),
     ...categoryArms(query),
     ...textArm(spells.moonPhase, query.moonPhases),
     ...textArm(spells.dayOfWeek, query.daysOfWeek),
+    ...correspondenceArm(membership, query.correspondences),
     query.visibilities?.length ? visibilityIn(query.visibilities) : undefined,
     query.makerIds?.length ? inArray(spells.createdBy, [...query.makerIds]) : undefined,
   );
@@ -145,7 +148,7 @@ export function findGrimoirePage(
   query: GrimoireQuery,
 ): Promise<PageEntry<typeof spells.$inferSelect>[]> {
   const order = listOrder(membership, query);
-  return findPageInReadableSpells(membership, spells, order, page, whereOf(query));
+  return findPageInReadableSpells(membership, spells, order, page, whereOf(membership, query));
 }
 
 /**
@@ -159,7 +162,13 @@ export function findGrimoireCount(
   start: Cursor | undefined,
 ): Promise<PageCount> {
   const order = listOrder(membership, query);
-  return findPageCountInReadableSpells(membership, spells, order, start, whereOf(query));
+  return findPageCountInReadableSpells(
+    membership,
+    spells,
+    order,
+    start,
+    whereOf(membership, query),
+  );
 }
 
 /**
@@ -174,7 +183,7 @@ export function findGrimoireCategoryCounts(
   const rest = withoutChosenIfAny(query);
   const match = searchMatch(membership, rest.query);
   const pair = alias(spellCategories, 'facet_pair');
-  return selectFrom(spells, and(readableSpells(membership), whereOf(rest)), {
+  return selectFrom(spells, and(readableSpells(membership), whereOf(membership, rest)), {
     aggregate: {
       value: sql<string>`${categories.id}`,
       count: sql<number>`count(distinct ${spells.id})::int`,
@@ -204,12 +213,14 @@ export async function findGrimoireFacetCounts(
     value: SQL<string>,
     groupBy: SQL,
     present?: SQL,
+    joins?: AggregateJoin[],
   ): Promise<FacetCount[]> => {
     const rest: GrimoireQuery = { ...query, [drop]: undefined };
     const match = searchMatch(membership, rest.query);
-    return selectFrom(spells, and(readableSpells(membership), whereOf(rest), present), {
+    return selectFrom(spells, and(readableSpells(membership), whereOf(membership, rest), present), {
       aggregate: { value, count: sql<number>`count(distinct ${spells.id})::int` },
       over: { join: match?.join, wordMatch: match !== undefined },
+      joins,
       groupBy: [groupBy],
     });
   };
@@ -219,16 +230,30 @@ export async function findGrimoireFacetCounts(
       folded(column),
       and(isNotNull(column), sql`btrim(${column}) <> ''`),
     ] as const;
-  const [moonPhases, daysOfWeek, visibilities, makers] = await Promise.all([
+  const [moonPhases, daysOfWeek, visibilities, makers, correspondences] = await Promise.all([
     read('moonPhases', ...text(spells.moonPhase)),
     read('daysOfWeek', ...text(spells.dayOfWeek)),
     read('visibilities', visibilityText, visibilityText),
     read('makerIds', sql<string>`${spells.createdBy}::text`, sql`${spells.createdBy}`),
+    read(
+      'correspondences',
+      sql<string>`corr.kind || ':' || mode() within group (order by corr.label)`,
+      sql`corr.kind, corr.folded`,
+      undefined,
+      [
+        {
+          type: 'inner',
+          source: sql`(${correspondencePairs(membership)}) as corr`,
+          on: sql`corr.spell_id = ${spells.id}`,
+        },
+      ],
+    ),
   ]);
   return {
     moonPhases,
     daysOfWeek,
     visibilities: visibilities as GrimoireFacetCounts['visibilities'],
     makers,
+    correspondences,
   };
 }

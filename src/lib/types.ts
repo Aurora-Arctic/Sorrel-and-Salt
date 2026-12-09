@@ -459,3 +459,9 @@ export interface EscapeEvent {
   defaultPrevented: boolean;
   preventDefault: () => void;
 }
+
+/** One pick of the grimoire's Correspondences picker, read from `<kind>:<value>` (`lib/correspondence-picks.ts`). */
+export interface CorrespondencePick {
+  kind: (typeof import('./correspondence-picks').CORRESPONDENCE_KINDS)[number];
+  value: string;
+}

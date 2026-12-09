@@ -178,11 +178,12 @@ export async function selectFrom(
     if (keyed?.join) query.innerJoin(keyed.join.source, keyed.join.on);
     if (keyed?.leftJoined) query.leftJoin(keyed.leftJoined.leftJoin, keyed.leftJoined.on);
     if (joined) query.leftJoin(joined.leftJoin, joined.on);
-    for (const { type, table, on } of aggregated?.joins ?? []) {
-      const live = and(on, notSoftDeleted(table));
-      if (type === 'inner') query.innerJoin(table, live);
-      else if (type === 'left') query.leftJoin(table, live);
-      else query.rightJoin(table, live);
+    for (const { type, table, source, on } of aggregated?.joins ?? []) {
+      const live = source ? on : and(on, notSoftDeleted(table));
+      const joinee = source ?? table;
+      if (type === 'inner') query.innerJoin(joinee, live);
+      else if (type === 'left') query.leftJoin(joinee, live);
+      else query.rightJoin(joinee, live);
     }
     return query.where(where);
   };
