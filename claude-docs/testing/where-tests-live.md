@@ -99,7 +99,8 @@ schema, the repository's source, the config or the module graph, which lint
 cannot:
 
 - `pagination.test.ts` — no `Query` field is a bare list, and every
-  connection takes `first` and `after` (CLAUDE.md rule 8).
+  connection takes `first` and `after` (CLAUDE.md rule 8); no page hands a
+  service read a fixed size, bar the exemptions it names.
 - `soft-delete-finder-guard.test.ts` — every finder the repository's index
   exports filters tombstones, bar the escape hatches each named
   `…IncludingSoftDeleted` (rule 4).

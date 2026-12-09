@@ -477,8 +477,8 @@ Minted from the design and UX audit (M17.7). Findings: R-7; each is in `claude-d
 
 _Acceptance criteria:_
 
-- The pagination guard fails a page that passes `HELP_PAGE_LIMIT` or a literal `limit:` to a service read.
-- The help glossary, the help front page and the staff help index each have a recorded exemption in the guard, with the reason.
+- The pagination guard fails a page, or a `src/lib/` helper a page reads through, that passes a service read a fixed size: `limit:` a number or a `*_LIMIT` constant, or `first:` a number or `MAX_PAGE_SIZE`.
+- The help glossary (its page and its helper), the help front page, the staff help index, the support assignee picker, and the curator's vocabulary groups each have a recorded exemption in the guard, with the reason, and the guard fails an exemption whose file no longer passes a fixed size.
 - The guard fails once with a fixed limit put back on the search page, after help search has its pager.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
