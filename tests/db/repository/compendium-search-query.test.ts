@@ -116,7 +116,9 @@ describe('the ranked search plan over ~20,000 rows', () => {
       // the coven's cupboard rows is built once and probed.
       const perRow = plan
         .split('\n')
-        .filter((line) => /SubPlan/.test(line) && !/hashed SubPlan|^\s*SubPlan \d+\s*$/.test(line));
+        .filter(
+          (line) => /SubPlan/.test(line) && !/hashed SubPlan|^\s*SubPlan [\w-]+\s*$/.test(line),
+        );
       expect(perRow).toEqual([]);
       expect(plan).not.toContain('Seq Scan');
     });
