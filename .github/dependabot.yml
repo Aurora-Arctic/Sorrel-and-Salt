@@ -43,3 +43,8 @@ updates:
     target-branch: staging
     schedule:
       interval: weekly
+    # Production runs on Neon, which has no in-place major upgrade; the test
+    # image stays on the major Neon runs (claude-docs/dependencies.md).
+    ignore:
+      - dependency-name: 'postgres'
+        update-types: ['version-update:semver-major']
