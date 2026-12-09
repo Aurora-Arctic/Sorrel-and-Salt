@@ -11,13 +11,7 @@ import { batchName } from '../../lib/invitation-cards/batch-name';
 import { saveFile } from '../../lib/save-file';
 import { CARDS_PER_SHEET } from '../../lib/invitation-cards/limits';
 import { plural } from '@/lib/text';
-
-// The tokens live in this component's props alone: nothing stores them, the PDF keeps them.
-export interface MintedBatch {
-  batchId: string;
-  expiresAt: Date | string;
-  tokens: string[];
-}
+import type { MintedBatch } from './types';
 
 const linkOf = (token: string): string => `${window.location.origin}/i/${token}`;
 

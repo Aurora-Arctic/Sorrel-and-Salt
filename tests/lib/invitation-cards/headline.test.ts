@@ -4,13 +4,13 @@ import * as fontkit from '@pdf-lib/fontkit';
 import { describe, expect, it } from 'vitest';
 import { FRONT_COPY } from '@/lib/invitation-cards/copy';
 import {
-  type CardFonts,
   COLUMN,
   HEADLINE_MAX_LINES,
   HEADLINE_SIZE,
   headlineLines,
   headlineStyle,
 } from '@/lib/invitation-cards/layout';
+import type { CardFonts } from '@/lib/invitation-cards/types';
 import { textWidth } from '@/lib/invitation-cards/text';
 
 const FONTS = path.join(process.cwd(), 'public/invitation-cards/fonts');

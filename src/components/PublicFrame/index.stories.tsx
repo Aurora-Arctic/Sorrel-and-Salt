@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import { Navigating } from '../../../.storybook/navigating';
 import { WorkshopPathname } from '../../../.storybook/navigation';
 import PublicFrame from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Shell / Public Frame',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = ({ open = '/compendium' }: { open?: string }): ReactElement => (
   <WorkshopPathname.Provider value={open}>

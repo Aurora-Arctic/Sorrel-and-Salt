@@ -25,12 +25,11 @@ import {
   variantsOf,
   workspaceIngredientFacets,
 } from '@/modules/ingredients';
+import type { Filter } from './types';
 
 // The Ingredients page's reads, twin of `compendium-reads.ts`: through the services as the signed-in
 // session, none data-cached (rule 6). `cache` keys the page read by the coven's `Membership` last;
 // `requireCovenMembership` is cached per slug, so a fresh object would only miss.
-
-type Filter = Parameters<typeof listWorkspaceIngredients>[2];
 
 export const readCovenIngredients = cache(
   async (

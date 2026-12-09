@@ -1,21 +1,21 @@
 import { and, eq, inArray, isNull, ne, or, sql, type SQL } from 'drizzle-orm';
 import { alias, type AnyPgColumn } from 'drizzle-orm/pg-core';
-import {
-  helpArticleKind,
-  helpArticles,
-  helpAudience,
-} from '../../modules/help/schema/help-articles';
-type HelpAudience = (typeof helpAudience.enumValues)[number];
-type HelpReach = HelpAudience;
-type HelpArticleKind = (typeof helpArticleKind.enumValues)[number];
+import { helpArticles } from '../../modules/help/schema/help-articles';
+
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../lib/types';
 import type { HelpKeeperFilter } from '@/modules/help';
 import { findPage, findPageCount } from './finders';
 import { containsText, foldedWordMatch, notSoftDeleted } from './predicates';
 import { selectFrom, selectOne, whenIds } from './select';
 import type { ListOrder, SortPart } from './types';
-
-export type HelpArticleRow = typeof helpArticles.$inferSelect;
+import type {
+  HelpAudience,
+  HelpReach,
+  HelpArticleKind,
+  HelpArticleRow,
+  HelpTable,
+  HelpScore,
+} from './types';
 
 // The audiences a reader of each reach is admitted to. Help is the one table whose rows are scoped by audience, not by workspace.
 const ADMITTED: Record<HelpReach, HelpAudience[]> = {
@@ -31,8 +31,6 @@ const isPage = (): SQL => inArray(helpArticles.kind, PAGE_KINDS);
 const admits = (reach: HelpReach, column: AnyPgColumn = helpArticles.audience): SQL =>
   inArray(column, ADMITTED[reach]);
 
-// The columns the reader scope reads, so it applies to the table or to an alias of it.
-type HelpTable = Record<'audience' | 'shown' | 'parentId', AnyPgColumn>;
 const parentRow = alias(helpArticles, 'help_parent');
 
 /**
@@ -230,10 +228,6 @@ export function findHelpArticleHoldingSlug(
       eq(helpArticles.slug, slug),
     ),
   );
-}
-
-export interface HelpScore {
-  score: number;
 }
 
 // The share of a question's words a row's body alone must hold to be kept: a third keeps a row among three words and drops it among four.

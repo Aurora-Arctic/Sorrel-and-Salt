@@ -1,15 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import JarShelf, { JarDrawing } from '.';
-import { BOTTLES, JARS, type SHAPES } from './shapes';
+import { BOTTLES, JARS } from './shapes';
 import type { StockForm, StockJar } from '../StockDialog/types';
 import type { HeldJar, ShelfForm } from './types';
+import type { ShapeName } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Jar Shelf',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const WORKSPACE = '00000000-0000-4000-8000-000000000001';
 const INGREDIENT = '00000000-0000-4000-8000-000000000002';
@@ -73,8 +74,6 @@ export const States: Story = {
 };
 
 const PART_FULL: Pick<HeldJar, 'quantity' | 'threshold'> = { quantity: 10, threshold: 10 };
-
-type ShapeName = keyof typeof SHAPES;
 
 function ShapeGroup({ heading, shapes }: { heading: string; shapes: readonly ShapeName[] }) {
   return (

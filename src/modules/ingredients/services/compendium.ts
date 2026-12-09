@@ -65,6 +65,7 @@ import type {
   IngredientRow,
   PickedLists,
 } from '../types';
+import type { SlugMove } from '../types';
 
 /**
  * The columns a public compendium card and its dialog headings read: the name and its formal name, the address,
@@ -533,9 +534,6 @@ async function refuseEndingARedirect(
   const refused = await redirectRefusal([{ slug, entryId: excluding }], at);
   if (refused) throw refused;
 }
-
-/** When a rename happens, and whether it leaves the old address behind to redirect from. */
-type SlugMove = { at: Date; moves: boolean };
 
 async function planSlugMove(
   current: IngredientRow,

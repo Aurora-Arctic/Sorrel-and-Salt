@@ -1,19 +1,6 @@
 import type postgres from 'postgres';
-import { type Unit, dimensionOf } from '@/modules/ingredients/schema/units';
-
-// The one way a test seeds a stock row it is not testing the writing of: raw,
-// as `insertIngredient` is, so setup does not depend on the stock service
-// (claude-docs/testing/fixture-factories.md, "Fixture factories").
-
-export interface StockFixture {
-  workspaceId: string;
-  ingredientId: string;
-  variantId: string;
-  quantityOnHand?: string | null;
-  unit?: Unit | null;
-  lowStockThreshold?: string | null;
-  deleted?: boolean;
-}
+import { dimensionOf } from '@/modules/ingredients/schema/units';
+import type { StockFixture } from './types';
 
 export async function insertStock(
   sql: postgres.Sql,

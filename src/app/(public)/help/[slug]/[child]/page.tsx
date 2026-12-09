@@ -5,8 +5,7 @@ import { helpArticleMetadata, helpArticleProps } from '@/lib/help-article-props'
 import { linkTo } from '@/lib/help-pages';
 import { orNotFound } from '@/lib/or-not-found';
 import { readHelpArticle } from '@/modules/help';
-
-type Props = { params: Promise<{ slug: string; child: string }> };
+import type { Props } from './types';
 
 // The sub page answers only beneath its own parent.
 async function subPage(parent: string, slug: string) {

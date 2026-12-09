@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { fn } from 'storybook/test';
 import { type ReactNode, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -12,12 +12,13 @@ import { UNIT_OPTIONS } from '../StockFields';
 import StepRow from '.';
 import OneOffBadge from './one-off-badge';
 import { cx } from '@/lib/class-names';
+import type { Values } from './types';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Step Row',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const List = ({ children }: { children: ReactNode }) => (
   <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>{children}</ol>
@@ -26,12 +27,6 @@ const List = ({ children }: { children: ReactNode }) => (
 const NAME = 'Testwort (Dried Leaf)';
 const SAFETY = { toxic: true, safetyNotes: 'Keep away from the skin; wash hands after use.' };
 const CAUTION = { toxic: false, safetyNotes: 'Strong scent; air the room while working.' };
-
-interface Values {
-  quantity: string;
-  unit: string;
-  body: string;
-}
 
 const EditButton = ({ open, onClick }: { open: boolean; onClick: () => void }) => (
   <button

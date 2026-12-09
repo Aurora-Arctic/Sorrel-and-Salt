@@ -1,15 +1,6 @@
 import { type ReactElement, useId } from 'react';
 import LocalTime from '../LocalTime';
-
-interface SupportThreadEntry {
-  id: string;
-  name?: string;
-  // Left out when the name already says who wrote it.
-  tag?: string;
-  internal?: boolean;
-  at: Date;
-  body: string;
-}
+import type { SupportThreadEntry } from './types';
 
 // `headingLevel` follows the title above it: 3 under a dialog’s title, 2 on a page whose only heading above is its h1.
 const SupportThread = ({

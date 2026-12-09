@@ -20,18 +20,13 @@ import { CheckIcon } from '../../IconTip';
 import { useLookup } from '../../IngredientForm/suggestions';
 import { COMPENDIUM_HEADING, YOUR_INGREDIENTS } from '../../IngredientForm/values';
 import { SpellIngredientSuggestionsDocument } from './documents';
-import type { IngredientPickOption, SpellStepValue } from './types';
+import type { IngredientPickOption } from './types';
 import { jarOf, jarUnitOf, newStep } from './values';
+import type { StepPickerProps } from './types';
 
 // Add to Jar: one type-ahead over the coven's ingredients and the compendium's, a row per form. Its
 // first row offers the typed text as a one-off ingredient for this jar alone
 // (claude-docs/components/spell-builder.md, "Steps").
-
-export interface StepPickerProps {
-  workspaceId: string;
-  oneOffs: ReadonlySet<string>;
-  onAdd: (step: SpellStepValue) => void;
-}
 
 const PICKER_HINT = 'Type to search your ingredients and the compendium.';
 const ONE_OFF_TAKEN = 'This ingredient is already in the jar.';

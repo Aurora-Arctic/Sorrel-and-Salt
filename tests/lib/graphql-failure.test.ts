@@ -7,8 +7,7 @@ import {
   placeServerIssues,
   readGraphqlFailureCode,
 } from '@/lib/graphql-failure';
-
-type Values = { name: string; description: string };
+import type { Values } from './types';
 
 function refusal(
   fieldErrors: { path: (string | number)[]; message: string }[],

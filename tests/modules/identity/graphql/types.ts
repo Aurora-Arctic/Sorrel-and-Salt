@@ -74,3 +74,14 @@ export interface AcceptInvitationByIdResult {
 export interface DeclineInvitationByIdResult {
   declineInvitationById: { id: string; declinedAt: string; acceptedAt: string | null };
 }
+
+export interface Minted {
+  createInvitationCards: { batchId: string; expiresAt: string; tokens: string[] };
+}
+
+export type Arg = {
+  name: string;
+  type: { kind: string; name: string | null; ofType: { name: string } | null };
+};
+
+export type Paused = { pauseUserAccess: { id: string } | null };

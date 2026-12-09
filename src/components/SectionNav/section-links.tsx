@@ -19,6 +19,7 @@ import { FacetCount } from '../FacetPanel/facet-count';
 import { ChevronIcon } from '../IconTip/icons';
 import SectionIcon from './icons';
 import type { SectionNavItem, SectionNavProps } from './types';
+import type { Natural } from './types';
 
 // The nav itself, the one client part: `usePathname()`, the More button and the on-screen keyboard are browser state.
 // The list is the server's, passed as plain data (claude-docs/components/section-nav.md).
@@ -28,12 +29,6 @@ import type { SectionNavItem, SectionNavProps } from './types';
 const VISIBLE = 4;
 
 const pixels = (value: string): number => Number.parseFloat(value) || 0;
-
-type Natural = {
-  widths: number[];
-  gap: number;
-  more: number;
-};
 
 const measureNatural = (list: HTMLElement): Natural | null => {
   const items = Array.from(

@@ -1,4 +1,5 @@
-import { seedDemoCovenContent, type DemoCovenContentReport } from './demo-coven-content';
+import { seedDemoCovenContent } from './demo-coven-content';
+import type { DemoCovenContentReport } from './types';
 import { and, eq, isNull, ne, or } from 'drizzle-orm';
 import { beginSeedTransaction, insertMissingBy, insertStamped } from './idempotent';
 import { DEMO_WORKSPACE_ID, BOOTSTRAP_USER_ID } from '../bootstrap';

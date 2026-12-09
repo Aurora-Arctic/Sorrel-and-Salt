@@ -1,11 +1,5 @@
 import { dayInUtc, printedDateOf } from '../utc';
-
-export interface FrontCopy {
-  headline: string;
-  tagline: string;
-  howTo: string;
-  admits: string;
-}
+import type { FrontCopy } from './types';
 
 // Nine texts, taken in turn card after card across the sheets, so neighbouring cards read differently.
 export const FRONT_COPY: readonly FrontCopy[] = [

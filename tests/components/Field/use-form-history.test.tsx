@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form';
 import { useFormHistory } from '@/components/Field';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { byLabel, choose, press, redo, save, type, typeIn, undo } from '../../support/interact';
-import { HistoryProbe, type ProbeHandles } from '../../support/form-history';
+import { HistoryProbe } from '../../support/form-history';
+import type { ProbeHandles } from '../../support/types';
 
 function mount(
   props: Parameters<typeof HistoryProbe>[0] = {},

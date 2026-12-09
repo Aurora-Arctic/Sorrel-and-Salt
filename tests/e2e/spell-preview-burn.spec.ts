@@ -4,6 +4,7 @@ import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
 import { insertSpell, seedCoven, withSql } from './stories/coven-ingredients';
 import { DESKTOP_WIDTH } from './breakpoints';
+import type { Series, Probe } from './types';
 
 // The full-screen spell preview's burn (claude-docs/components/spell-preview.md, "The background"). Each test pauses
 // every animation in the scene and sets its time, so a frame is read exactly rather than caught by the clock. A layer's
@@ -22,18 +23,6 @@ const EDGE = {
   fleck: '[data-burn-part="fleck"]',
   heat: '[data-burn-part="heat"]',
 } as const;
-
-interface Series {
-  label: string;
-  values: number[];
-}
-
-interface Probe {
-  freeze(): number;
-  series(selector: string | null, times: number[]): Series[];
-  widths(selector: string, times: number[]): number[];
-  filteredAfter(after: number): { offenders: string[]; filtered: number; later: number };
-}
 
 function installProbe() {
   let animations: Animation[] = [];

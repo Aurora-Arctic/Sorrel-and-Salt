@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import JarLine from '.';
 import type { StockForm, StockJar } from '../StockDialog/types';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Jar Line',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const FORM: StockForm = {
   variantId: '00000000-0000-4000-8000-0000000000f1',

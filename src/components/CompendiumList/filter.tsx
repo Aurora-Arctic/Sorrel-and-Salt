@@ -1,7 +1,7 @@
 'use client';
 
 import { covenPath } from '@/lib/coven-path';
-import type { Route } from 'next';
+
 import { type ReactElement, useMemo } from 'react';
 import { useFilterDraft } from '../FilterForm/use-filter-draft';
 import { INGREDIENT_ELEMENTS } from '@/modules/ingredients/schema/ingredient-enums';
@@ -25,21 +25,12 @@ import {
   covenIngredientsHref,
 } from './href';
 import { COMPENDIUM_PARAMS } from './params';
-import type { CompendiumFacetCounts, CompendiumListFilterProps } from './types';
+import type { CompendiumListFilterProps } from './types';
+import type { Held, RowProps, Where } from './types';
 
 // The compendium's filter row: the name search, the Filters button with its panel of facets and the
 // search sentence. The panel holds its changes until it shuts; a coven's list is the same row on
 // COVEN_PARAMS (claude-docs/components/compendium-list.md, "The filter row").
-
-type Held = CompendiumListFilterProps['filter'];
-
-/** The row's props, with the counts already drawn into choices once. */
-type RowProps = Omit<CompendiumListFilterProps, 'counts'> & { facets: CompendiumFacetCounts };
-
-interface Where {
-  path: Route;
-  covenSlug?: string;
-}
 
 const whereOf = ({
   audience = 'admin',

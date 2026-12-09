@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { Route } from 'next';
@@ -14,12 +14,12 @@ import Modal, {
 } from '.';
 import { RouteModalContext } from './route-modal-provider';
 import { usePressOnMount } from '../../../.storybook/press';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Surfaces / Modal',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const DefaultView = () => {
   const [open, setOpen] = useState(true);

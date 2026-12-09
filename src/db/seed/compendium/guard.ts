@@ -9,7 +9,8 @@ import { citationText } from '../../../lib/citation';
 import { ingredientSlug, slugify } from '../../../lib/slugify';
 import { fold } from '../../../lib/text';
 import { entryFilePath } from './parse-entry';
-import { UNAUDITED_LIST, type LoadedCompendium } from './load';
+import { UNAUDITED_LIST } from './load';
+import type { LoadedCompendium } from './types';
 import type { CitationFields } from '../../../lib/types';
 import type {
   CompendiumEntryField,
@@ -21,24 +22,12 @@ import type {
   SeedCompendiumVariant,
   SeedSubstitute,
 } from '../types';
+import type { CuratedNames, GuardOptions, FilesGuardOptions } from './types';
 
 // The compendium seed's guard: every rule the entry files are written to that a function can check, run by a database-free
 // test and by `seedCompendium` before its transaction opens. `checkCompendium` takes a list of shards (the loader hands it
 // the files as one) and returns every issue, not the first
 // (claude-docs/compendium/compendium-seed/README.md).
-
-/**
- * The curated vocabularies an entry may name, each by the slug of a name its
- * seed literal holds. A deity may be named by one of its other names too,
- * so `deities` answers the curated deities a name can mean.
- */
-export interface CuratedNames {
-  forms: ReadonlySet<string>;
-  categories: ReadonlySet<string>;
-  deities: (name: string) => readonly string[];
-  celestialBodies: ReadonlySet<string>;
-  zodiacSigns: ReadonlySet<string>;
-}
 
 const slugsOf = (rows: readonly { name: string }[]) =>
   new Set(rows.map((row) => slugify(row.name)));
@@ -117,26 +106,6 @@ function repeats(values: readonly string[]): string[] {
     seen.add(folded);
   }
   return [...repeated];
-}
-
-/**
- * Every issue in `shards`, in shard and entry order; empty when the list is
- * fit to seed. `works` and `curated` are the shared works and the curated
- * vocabularies, given so a test can hold them still.
- */
-export interface GuardOptions {
-  works?: Record<string, CitationFields>;
-  curated?: CuratedNames;
-  /**
-   * How an issue names an entry: `<shard>: <label>` by default, the file's
-   * path for a file, since two files may share a label (the two Aspens).
-   */
-  whereOf?: (shard: SeedCompendiumShard, entry: SeedCompendiumEntry) => string;
-  /**
-   * Which entries the content rules are reported for: every one by default; the files' guard passes the `approved` ones, as a
-   * `needs-review` file may be unfinished but its identity, slug and path rules still run on every entry.
-   */
-  reportContent?: (entry: SeedCompendiumEntry) => boolean;
 }
 
 export function checkCompendium(
@@ -425,11 +394,6 @@ export function releaseBranch(
   const ref = env.GITHUB_REF?.trim();
   if (ref?.startsWith('refs/heads/')) return ref.slice('refs/heads/'.length);
   return null;
-}
-
-export interface FilesGuardOptions extends Pick<GuardOptions, 'works' | 'curated'> {
-  /** The branch the run is for; `releaseBranch()` by default. `null` is no release branch. */
-  branch?: string | null;
 }
 
 /**

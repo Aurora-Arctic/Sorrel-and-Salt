@@ -3,8 +3,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { ingredientSlug } from '@/lib/slugify';
 import { SIGNED_OUT_SENDER_ID } from '@/lib/support-sender';
-import { accessibilityFindings, COLOUR_RULES, switchColourScheme, type AxeFinding } from './axe';
-import type { Persona, ScannedModal, ScannedRoute } from './axe-scans';
+import { accessibilityFindings, COLOUR_RULES, switchColourScheme } from './axe';
+import type { ScannedModal, ScannedRoute } from './axe-scans';
 import { PASSWORD, signInAgainAs, signInAs } from './session';
 import {
   compendiumVariant,
@@ -17,33 +17,14 @@ import {
   seedCoven,
   withSql,
 } from './stories/coven-ingredients';
+import type { World, SweepResult } from './types';
+import type { Persona } from './types';
 
 // The accessibility sweep's harness: the rows a sweep scans over, the address each listed route is visited at,
 // and how each listed modal is opened. Typed by the scan list, so a route or modal added to tests/e2e/axe-scans.ts
 // without a visit or an opener here fails the type check.
 
 const sha256Hex = (token: string) => createHash('sha256').update(token).digest('hex');
-
-/** Everything one sweep test scans over, seeded fresh for it: one coven, its spells and ingredients, and the tokens the token pages read. */
-export interface World {
-  tag: string;
-  coven: { id: string; slug: string; name: string };
-  /** The coven's members by role, and the paused practitioner. */
-  members: { steward: string; practitioner: string; observer: string; paused: string };
-  /** A second coven the steward holds, which holds the compendium entry too. */
-  second: { id: string; slug: string };
-  compendium: { name: string; slug: string; ingredientId: string };
-  local: { name: string; ingredientId: string };
-  spell: { id: string; title: string };
-  draftId: string;
-  /** A shipped help guide, which the keeper's edit page opens. */
-  helpArticleId: string;
-  /** Who the test signs in as, made by `signIn`. */
-  userId?: string;
-  email?: string;
-  tokens: { invite: string; card: string; supportView?: string };
-  supportRequestId?: string;
-}
 
 /** Seeds the world one sweep test scans: a coven of four with a stocked compendium entry, a local ingredient, a complete spell with a step and two workings, and a draft. */
 export async function seedWorld(page: Page): Promise<World> {
@@ -669,19 +650,6 @@ async function openTwoFactorWarning(page: Page): Promise<Locator> {
   await section.getByLabel(/^Code From Your App/).fill(await totpCode(appUri));
   await section.getByRole('button', { name: 'Confirm and Turn On' }).click();
   return dialogNamed(page, 'Turn On Without Saving Your Codes?');
-}
-
-/** One place the sweep could not scan, with what the page held, so the opener can be corrected. */
-interface Unreached {
-  scan: string;
-  error: string;
-  page: string;
-}
-
-export interface SweepResult {
-  persona: Persona;
-  findings: (AxeFinding & { scan: string; theme: 'dark' | 'light' })[];
-  unreached: Unreached[];
 }
 
 /** Scans what is on screen in the dark theme (colour rules only) and the light (every rule). */

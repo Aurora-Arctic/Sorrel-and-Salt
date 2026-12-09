@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import Backdrop from '../Backdrop';
 import Welcome from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Pages / Welcome',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = ({ children }: { children: ReactNode }) => (
   <>

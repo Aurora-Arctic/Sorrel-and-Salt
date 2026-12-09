@@ -1,20 +1,5 @@
 import type postgres from 'postgres';
-
-export interface DocumentSeed {
-  key: string;
-  title?: string;
-  lede?: string;
-  deleted_at?: Date | null;
-}
-
-export interface DocumentVersionSeed {
-  number: number;
-  body?: string;
-  status?: 'draft' | 'published';
-  /** As stored: a `timestamp` without a zone, read as UTC. */
-  published_at?: string | null;
-  deleted_at?: Date | null;
-}
+import type { DocumentSeed, DocumentVersionSeed, DocumentMailingSeed } from './types';
 
 export async function insertDocument(
   sql: postgres.Sql,
@@ -58,13 +43,6 @@ export async function insertDocumentVersion(
     })}
     returning id`;
   return row.id as string;
-}
-
-export interface DocumentMailingSeed {
-  items: readonly { versionId: string; summary?: string }[];
-  status?: 'sending' | 'sent' | 'replaced' | 'paused';
-  recipient_count?: number;
-  startedSecondsAgo?: number;
 }
 
 // No version or summary of its own, as a mailing written since the items table leaves it.

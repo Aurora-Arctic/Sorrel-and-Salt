@@ -38,6 +38,7 @@ import { users } from '../schema/users';
 import { assertSiteAdmin } from './site-admin';
 import { trimmedOrNull, trimmedOrUndefined } from '../../../lib/text';
 import type { CardState, LiveCard, MintedCards } from '../types';
+import type { OwnedCovenLookup } from '../types';
 
 // What a card admits is invitation-acceptance.ts's (claude-docs/design-decisions/auth.md, "An invitation card is a third shape of `invitations`").
 
@@ -215,10 +216,6 @@ export async function countCardArrivals(
 
 const CSV_HEADER = ['Account', 'Email', 'Accepted On', 'Batch', 'Beta', 'Covens Owned'];
 const ARRIVAL_PAGE = 100;
-
-export type OwnedCovenLookup = (
-  userIds: string[],
-) => Promise<ReadonlyMap<string, readonly string[]>>;
 
 /**
  * `identity` may import no module, so the caller supplies `ownedCovens`. A formula-opening cell is prefixed with an apostrophe.

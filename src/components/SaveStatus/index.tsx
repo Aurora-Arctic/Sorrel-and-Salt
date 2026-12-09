@@ -7,20 +7,13 @@ import Notice from '../Notice';
 import Spinner from '../Spinner';
 import type { SaveStatusProps } from './types';
 import { cx } from '@/lib/class-names';
+import type { Seen } from './types';
 
 // Where an autosaving form says how its saves go: inline beside the primary action, never a toast.
 // Only the conflict notice may go elsewhere (`conflictInto`), as it asks for a decision. Screen
 // readers hear only a burst's first save (claude-docs/autosave.md).
 
 export const BURST_GAP_MS = 60_000;
-
-type Seen = {
-  at: number | null;
-  /** A failure or conflict since then: the next save is news. */
-  interrupted: boolean;
-  failing: boolean;
-  announced: string;
-};
 
 const SaveStatus = ({
   status,

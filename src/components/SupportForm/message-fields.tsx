@@ -1,21 +1,9 @@
 'use client';
 
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { MESSAGE_MAX_LENGTH, SUBJECT_MAX_LENGTH } from '../../modules/support/validation/limits';
 import { PlainTextField } from '../Field/plain-text-field';
-
-interface SupportMessageFieldsProps {
-  subject: string;
-  message: string;
-  onSubject: (next: string) => void;
-  onMessage: (next: string) => void;
-  /** The problem to show beside each box. */
-  subjectError?: string;
-  messageError?: string;
-  disabled: boolean;
-  /** Between the subject and the message. */
-  between?: ReactNode;
-}
+import type { SupportMessageFieldsProps } from './types';
 
 /** The Subject and Message boxes both support request forms draw, with the warning about private information. */
 export const SupportMessageFields = ({

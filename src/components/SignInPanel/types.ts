@@ -90,3 +90,9 @@ export interface ModeSwitchProps {
   mode: SignInMode;
   onSwitch: (mode: SignInMode) => void;
 }
+
+export interface Refusal {
+  alert?: string;
+  email?: string;
+  password?: string;
+}

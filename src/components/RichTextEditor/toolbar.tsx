@@ -22,19 +22,10 @@ import IconTip, {
   UndoIcon,
 } from '../IconTip';
 import LinkDialog from './link-dialog';
+import type { EditorRef, ToolbarButton } from './types';
 
 // The editor's toolbar: one button for each thing the public page draws that a person can add. It is a single tab stop
 // (the WAI-ARIA toolbar pattern), and a press keeps the editor's selection, so a button acts on what was selected.
-
-type EditorRef = ReturnType<typeof useEditorRef>;
-
-interface ToolbarButton {
-  label: string;
-  icon: ReactElement;
-  pressed?: (editor: EditorRef) => boolean;
-  available?: (editor: EditorRef) => boolean;
-  run: (editor: EditorRef) => void;
-}
 
 const inBlock = (type: string) => (editor: EditorRef) =>
   Boolean(editor.selection) && editor.api.some({ match: { type } });

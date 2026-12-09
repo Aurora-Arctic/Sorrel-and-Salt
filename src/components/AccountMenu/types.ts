@@ -13,3 +13,10 @@ export interface AccountMenuProps {
   assignedSupport?: number;
   waitingSupport?: number;
 }
+
+export interface AccountMenuPanelProps extends Pick<AccountMenuProps, 'verified' | 'links'> {
+  pendingInvitations: number;
+  assignedSupport: number;
+  waitingSupport: number;
+  close: () => void;
+}
