@@ -4,6 +4,7 @@ import { limitMessage, parseQuantity, tidy, trimEnds } from './formats';
 import type { FieldFormat } from './types';
 import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from './utc';
 import { QUANTITY_FORMAT_MESSAGE, amountProblem } from './quantity-rule';
+import { TEXT_MAX_LENGTH } from './text-limits';
 import type { ValidationIssue } from './types';
 
 // Apart from errors.ts so that stays schema-library-free (claude-docs/validation.md).
@@ -19,15 +20,18 @@ export const CalendarDay = z
   .refine(isRealCalendarDay, { error: CALENDAR_DAY_MESSAGE });
 
 /** Tidied as the single-line field is on blur; a multiline field passes `trimEnds`, which keeps its line breaks. */
-export const requiredText = (message: string, format: FieldFormat = tidy) =>
-  z.string({ error: message }).overwrite(format).min(1, { error: message });
+export const requiredText = (
+  message: string,
+  format: FieldFormat = tidy,
+  _limit: number = TEXT_MAX_LENGTH,
+) => z.string({ error: message }).overwrite(format).min(1, { error: message });
 
 /** `requiredText` with at most `limit` characters, refused in the words the form shows (`limitMessage`). */
 export const limitedText = (message: string, limit: number, format: FieldFormat = tidy) =>
   requiredText(message, format).max(limit, { error: limitMessage(limit) });
 
 /** '' is what a form sends for an untouched field, so it becomes null, which a non-blank CHECK accepts. A caller wanting `undefined`, such as a filter, maps null itself. */
-export const optionalText = (format: FieldFormat = tidy) =>
+export const optionalText = (format: FieldFormat = tidy, _limit: number = TEXT_MAX_LENGTH) =>
   z
     .string()
     .nullish()
