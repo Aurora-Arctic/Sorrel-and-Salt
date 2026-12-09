@@ -9,6 +9,8 @@ import {
 } from '@/components/CompendiumList/href';
 import type { CompendiumListFilter } from '@/components/CompendiumList/types';
 import { DEBOUNCE_MS } from '@/lib/debounce';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
+import { textOf } from '../../support/input-caps';
 import { COMPENDIUM_PARAMS } from '@/components/CompendiumList/params';
 import {
   applyFilters,
@@ -168,6 +170,25 @@ describe('CompendiumList filter', () => {
 
     expect(await screen.findByRole('switch', { name: 'No Refs 7' })).toBeChecked();
     expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('counts with the first characters up to the cap of a longer name typed, saying nothing about the cut', async () => {
+    const asked = answerCounts(7);
+    render(<FilterRow {...props({ counts: { ...COUNTS, withoutReferences: 2 } })} />);
+    openPanel();
+    const kept = textOf(SEARCH_TEXT_MAX_LENGTH);
+
+    fireEvent.change(nameBox(), { target: { value: `${kept}${'b'.repeat(50)}` } });
+    fireEvent.click(unsourcedSwitch());
+
+    expect(await screen.findByRole('switch', { name: 'No Refs 7' })).toBeChecked();
+    // The first ask can leave before the typed text settles; the asks that carry a name are the ones read.
+    const named = () => asked.flatMap(({ query }) => (query ? [query] : []));
+    await waitFor(() => expect(named()).not.toEqual([]));
+    expect(named()).toEqual(named().map(() => kept));
+    expect(nameBox()).toHaveValue(`${kept}${'b'.repeat(50)}`);
+    expect(nameBox()).not.toHaveAccessibleDescription();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   // The server counts forms with the chosen forms left out of the filter, so the open panel must offer the others.

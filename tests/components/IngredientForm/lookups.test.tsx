@@ -17,7 +17,9 @@ import {
   ingredientResolver,
 } from '@/components/IngredientForm/values';
 import { DEBOUNCE_MS } from '@/lib/debounce';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import { waitFor } from '../../support/ingredient-form';
+import { textOf } from '../../support/input-caps';
 import { renderWithQuery } from '../../support/render-with-query';
 import { press, type, expectBefore } from '../../support/interact';
 import {
@@ -150,6 +152,21 @@ describe('FormField', () => {
     await settle();
     await waitFor(() => expect(calls).toHaveLength(2));
     expect(calls[1]).toEqual({ workspaceId: WORKSPACE_ID, query: 'wax', first: 10 });
+  });
+
+  // Every look-up on the form, and the Participants box of a working, asks through this one hook.
+  it('asks with the first characters up to the cap of longer text, saying nothing about the cut', async () => {
+    renderField();
+    const calls = offerForms([WAX_ANIMAL]);
+    const kept = textOf(SEARCH_TEXT_MAX_LENGTH);
+
+    await lookUp('Form', calls, `${kept}${'b'.repeat(50)}`);
+
+    expect(calls[1]).toEqual({ workspaceId: WORKSPACE_ID, query: kept, first: 10 });
+    expect(box('Form')).toHaveValue(`${kept}${'b'.repeat(50)}`);
+    expect(await screen.findByRole('option', { name: /^Wax \(Animal\)/ })).toBeInTheDocument();
+    expect(box('Form')).not.toHaveAccessibleDescription();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('offers the vocabulary first, each with its group and how many claim it, then forms in use', async () => {

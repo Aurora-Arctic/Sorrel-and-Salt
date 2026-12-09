@@ -14,6 +14,7 @@ import { filterForm, sent } from '../../../../../support/filter-form';
 import { emptyCellMark, rowCells } from '../../../../../support/table';
 import { requireAdminSession } from '../../../../../support/request-session';
 import { router } from '../../../../../support/next-navigation';
+import { itCutsALongSearch, queriesIn } from '../../../../../support/search-cap';
 
 vi.mock('@/lib/request-session', () => import('../../../../../support/request-session'));
 
@@ -121,6 +122,14 @@ beforeEach(() => {
   getKeeperUsersPage.mockResolvedValue(answer());
   adminRoleChangePauseState.mockReset();
   adminRoleChangePauseState.mockResolvedValue({ paused: false, canToggle: false });
+});
+
+describe("the /keepers/users page's search", () => {
+  itCutsALongSearch({
+    open: (query) => renderPage({ query }),
+    searched: queriesIn(getKeeperUsersPage),
+    box: () => screen.getByLabelText('Name or Email'),
+  });
 });
 
 describe('the /keepers/users page', () => {

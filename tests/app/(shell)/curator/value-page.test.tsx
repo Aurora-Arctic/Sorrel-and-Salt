@@ -7,6 +7,7 @@ import type { GroupedValueKind } from '@/components/GroupedValueForm/types';
 import { requireCuratorSession } from '../../../support/request-session';
 import { renderWithQuery } from '../../../support/render-with-query';
 import { router } from '../../../support/next-navigation';
+import { itCutsALongSearch, queriesIn } from '../../../support/search-cap';
 
 vi.mock('@/lib/request-session', () => import('../../../support/request-session'));
 
@@ -211,6 +212,15 @@ describe('a curated value page, on the categories', () => {
       '/curator/categories?query=test&group=fixture-healing',
       { scroll: false },
     );
+  });
+});
+
+// One page draws all five kinds, so the cap is shown on the categories alone.
+describe("a curated value page's search, on the categories", () => {
+  itCutsALongSearch({
+    open: (query) => renderPage({ query }),
+    searched: queriesIn(listCategories, countCategories),
+    box: () => screen.getByRole('searchbox', { name: 'Name' }),
   });
 });
 
