@@ -23,15 +23,20 @@ export const CalendarDay = z
 export const requiredText = (
   message: string,
   format: FieldFormat = tidy,
-  _limit: number = TEXT_MAX_LENGTH,
-) => z.string({ error: message }).overwrite(format).min(1, { error: message });
+  limit: number = TEXT_MAX_LENGTH,
+) =>
+  z
+    .string({ error: message })
+    .overwrite(format)
+    .min(1, { error: message })
+    .max(limit, { error: limitMessage(limit) });
 
 /** `requiredText` with at most `limit` characters, refused in the words the form shows (`limitMessage`). */
 export const limitedText = (message: string, limit: number, format: FieldFormat = tidy) =>
-  requiredText(message, format).max(limit, { error: limitMessage(limit) });
+  requiredText(message, format, limit);
 
 /** '' is what a form sends for an untouched field, so it becomes null, which a non-blank CHECK accepts. A caller wanting `undefined`, such as a filter, maps null itself. */
-export const optionalText = (format: FieldFormat = tidy, _limit: number = TEXT_MAX_LENGTH) =>
+export const optionalText = (format: FieldFormat = tidy, limit: number = TEXT_MAX_LENGTH) =>
   z
     .string()
     .nullish()
@@ -39,7 +44,13 @@ export const optionalText = (format: FieldFormat = tidy, _limit: number = TEXT_M
       if (value == null) return value;
       const formatted = format(value);
       return formatted === '' ? null : formatted;
-    });
+    })
+    .pipe(
+      z
+        .string()
+        .max(limit, { error: limitMessage(limit) })
+        .nullish(),
+    );
 
 /**
  * A stock or recipe amount: a number from 0 to what the columns hold with up to three decimals. Not a CHECK for the
