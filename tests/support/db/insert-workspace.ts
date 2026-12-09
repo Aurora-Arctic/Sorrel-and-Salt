@@ -1,23 +1,6 @@
-import type postgres from 'postgres';
 import { A } from '../as-user';
 import { makeWorkspace, workspaceColumns } from '../fixtures/workspace';
-
-// The one way a test seeds a coven it is not testing the writing of, through the raw client rather than
-// `withAudit`: the row, its seats and, when asked, its current address (claude-docs/testing/fixture-factories.md,
-// "Fixture factories").
-
-type Role = 'owner' | 'member' | 'viewer';
-type Sql = postgres.Sql | postgres.TransactionSql;
-
-export interface InsertWorkspaceOptions {
-  // Only when a test needs a fixed address; otherwise it comes from the name.
-  slug?: string;
-  // Whose id stamps every row; A by default.
-  author?: string;
-  demo?: boolean;
-  // Also write the coven's current address into `workspace_slugs`, as the seed and creation do.
-  address?: boolean;
-}
+import type { Role, Sql, InsertWorkspaceOptions } from './types';
 
 export async function insertWorkspaceWithSlug(
   sql: Sql,

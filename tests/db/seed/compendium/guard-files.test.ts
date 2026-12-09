@@ -7,7 +7,7 @@ import {
 } from '@/db/seed/compendium/guard';
 import { loadCompendium } from '@/db/seed/compendium/load';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
-import type { RenderableEntryFile } from '../../../support/seed/render-entry';
+
 import { wordsOf } from '../compendium-fixture';
 import {
   fileFor,
@@ -17,6 +17,7 @@ import {
   TESTWORT,
   type FixtureFolder,
 } from './files-fixture';
+import type { RenderableEntryFile } from '../../../support/seed/types';
 
 // The rules a folder of entry files must satisfy over and above the entries' own (guard.test.ts). The fixture folder passes whole; each case breaks one rule in one file and expects the one issue,
 // then shows the folder passes again with the condition removed, so a rule that never fired would fail here. The branch is always passed: CI sets `GITHUB_BASE_REF`, and the status gate must not read it by accident.

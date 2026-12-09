@@ -14,11 +14,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MCR from 'monocart-coverage-reports';
 import {
-  type Context,
-  type Job,
-  type Step,
-  type UsesHandler,
-  type Workflow,
   RECORDING_STUB,
   actionEnv,
   callWith,
@@ -43,12 +38,7 @@ import {
   uploadsOf,
   workflowResult,
 } from '../../support/github-workflow';
-import {
-  type TimedTest,
-  countNote,
-  mergedPlaywrightReport,
-  resultFacts,
-} from '../../support/github-scripts';
+import { countNote, mergedPlaywrightReport, resultFacts } from '../../support/github-scripts';
 import { fromRoot } from '../../support/paths';
 import {
   context as commentContext,
@@ -59,6 +49,7 @@ import {
   rowsOf,
   sectionsOf,
 } from '../../support/pr-comment';
+import type { Context, Job, Step, UsesHandler, Workflow, TimedTest } from '../../support/types';
 
 // The CI test jobs split into shards (claude-docs/ci/runner-budget.md): each shard's jobs and steps
 // evaluated as GitHub Actions evaluates them, and their `run:` scripts executed with stub commands, so

@@ -13,8 +13,8 @@ import {
   migrationsWith,
   runDrizzleKitMigrate,
   runMigrate,
-  type JournalEntry,
 } from '../support/db/migrate-command';
+import type { JournalEntry } from '../support/db/types';
 
 // Each run starts from the extensions-only base rather than this worker's clone, which the template build has
 // already migrated to the head: a fresh database is the only one on which a run has migrations to apply.

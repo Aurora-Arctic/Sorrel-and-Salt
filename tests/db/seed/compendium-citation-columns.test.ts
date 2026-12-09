@@ -15,9 +15,10 @@ import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { identityOf } from '@/db/seed/coven-content';
 import { asTouch } from '../../support/db/touch-row';
 import { citationText } from '@/lib/citation';
-import type { RenderableEntryFile } from '../../support/seed/render-entry';
+
 import { TESTWORT, fileOf, loadedOf, parsed } from './compendium/files-fixture';
 import { useTestDatabase } from '../../support/db/database';
+import type { RenderableEntryFile } from '../../support/seed/types';
 
 // A file citation's `nameBasis` and `supports` land on its link, on the entry and on a form, and a work the seed knows as
 // scholarly lands with its mark. On a present entry they are provenance, not content: each link and source the seed wrote and no

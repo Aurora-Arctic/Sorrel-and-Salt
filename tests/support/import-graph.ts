@@ -2,17 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { parseSync } from 'vite';
 import { REPO_ROOT } from './paths';
+import type { Walk, FirstLoad } from './types';
 
 // The source import graph the browser guards walk, through Vite's parser. A walk either follows a dynamic
 // `import()` like any other import (everything the browser may ever fetch) or stops at one (what a page's
 // first-load scripts carry, since the bundler splits a dynamic import into a chunk of its own).
 
 const EXTENSIONS = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
-
-export interface Walk {
-  /** Follow a dynamic `import()` with a literal specifier, as well as the static imports. */
-  dynamic: boolean;
-}
 
 /** The file a specifier names, or none for a package or a stylesheet. */
 function resolveLocal(from: string, specifier: string): string | undefined {
@@ -75,13 +71,6 @@ export function browserGraph(
     }
   }
   return reachedFrom;
-}
-
-export interface FirstLoad {
-  /** Every file the route's first-load scripts are built from. */
-  files: Set<string>;
-  /** How the route reaches a file, from one of its own files, for a failure to name. */
-  chain: (file: string) => string;
 }
 
 /**

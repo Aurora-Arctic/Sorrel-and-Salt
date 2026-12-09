@@ -8,12 +8,12 @@ import { findCompendiumPage } from '@/db/repository';
 import { useTestDatabase } from '../../support/db/database';
 import { insertIngredient } from '../../support/db/insert-ingredient';
 import {
-  type CitationFields,
   insertReference,
   insertReferenceLink,
   insertVariantReferenceLink,
 } from '../../support/db/insert-reference';
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../support/fixtures';
+import type { CitationFields } from '../../support/db/types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {

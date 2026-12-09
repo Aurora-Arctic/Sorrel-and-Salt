@@ -12,13 +12,14 @@ import {
 import { A, B, C, D, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertCupboardEntry } from '../../../support/db/insert-cupboard-entry';
-import type { CupboardEntryFixture } from '../../../support/db/insert-cupboard-entry';
+
 import { insertDeityLink, insertIngredient } from '../../../support/db/insert-ingredient';
 import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../../support/fixtures';
 import type { Overrides } from '../../../support/fixtures';
 import { clearDataCache } from '../../../support/next-data-cache';
+import type { CupboardEntryFixture } from '../../../support/db/types';
 
 // The two services: the compendium's facets, public and cached as the list is, and a coven's, under the coven's proof and never cached.
 // The data cache holds as Next's does, so a row written underneath a read shows whether the repeat read reached Postgres. The counting itself is tests/db/repository/ingredient-facets.test.ts's.
