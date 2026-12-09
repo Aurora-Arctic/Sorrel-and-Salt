@@ -905,11 +905,13 @@ Minted from the security audit (M17.34). Finding: SEC-10; it is in `claude-docs/
 
 _Acceptance criteria:_
 
-- The public searches and the GraphQL route answer a client over a set rate with a limit error.
-- Keeper invitation sends are limited.
-- The owner has read the Vercel firewall rules, and `claude-docs/auth/rate-limiting.md` says which kinds of client they already limit.
-- A test fails with the limit removed.
-- `claude-docs/auth/rate-limiting.md` lists the new limits.
+- A client address that sends more than 100 requests to the GraphQL route in 10 seconds is answered with status 429 and a `Retry-After` header. A request under the limit is answered as before.
+- A client address that loads the compendium page more than 30 times in 10 seconds, or the help search page more than 30 times in 10 seconds, is answered with status 429. Each page has its own count. Compendium entry pages are not counted.
+- A keeper who sends more than 20 keeper invitations in 60 minutes is refused with the limit error.
+- A request with no client address (the dev server, a test run) is not counted.
+- The counts are kept in the support module's count table, through a writer whose name is no longer specific to support, and the signed-out support limits still pass their tests.
+- A test fails with each limit removed.
+- `claude-docs/auth/rate-limiting.md` lists the new limits and says which kinds of client the Vercel firewall rules limit.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.56 — Harden The Supply Chain In CI** · 5h
