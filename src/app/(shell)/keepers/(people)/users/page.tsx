@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
+import { SearchCutProvider } from '@/components/Field';
 import UserList from '@/components/UserList';
 import { USER_MODAL_ORIGINS, userListHref } from '@/components/UserList/href';
 import { ROLES } from '@/components/UserList/roles';
@@ -26,7 +27,7 @@ export const metadata: Metadata = pageTitle('Users');
 export default async function AdminUsersPage({ searchParams }: AdminUsersPageProps) {
   const session = await requireAdminSession();
   const params: UsersSearchParams = await searchParams;
-  const { query, after, before } = readListPlace(params);
+  const { query, queryCut, after, before } = readListPlace(params);
   // A flag by presence: `?awaiting`, a native submit's `awaiting=`, or an
   // older link's `awaiting=1`.
   const awaitingApproval = params.awaiting !== undefined;
@@ -61,17 +62,19 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
   return (
     <>
       {userParam && !opened && <MissingNotice noun="user" />}
-      <UserList
-        users={users}
-        query={query}
-        awaitingApproval={awaitingApproval}
-        role={role}
-        timedOut={timedOut}
-        paused={paused}
-        canImpersonate={canImpersonate}
-        position={position}
-        {...pagerHrefs(pageInfo, (cursor) => userListHref(here, cursor))}
-      />
+      <SearchCutProvider cut={queryCut}>
+        <UserList
+          users={users}
+          query={query}
+          awaitingApproval={awaitingApproval}
+          role={role}
+          timedOut={timedOut}
+          paused={paused}
+          canImpersonate={canImpersonate}
+          position={position}
+          {...pagerHrefs(pageInfo, (cursor) => userListHref(here, cursor))}
+        />
+      </SearchCutProvider>
       {/* Rendered whatever the address opens, so a press on a name opens it at
           once and the covens arrive in it. */}
       <UserDialogHost

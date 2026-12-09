@@ -459,3 +459,9 @@ export interface EscapeEvent {
   defaultPrevented: boolean;
   preventDefault: () => void;
 }
+
+/** A search read from an address: what to search with, and whether it was longer than the cap. */
+export interface SearchCut {
+  text: string;
+  cut: boolean;
+}

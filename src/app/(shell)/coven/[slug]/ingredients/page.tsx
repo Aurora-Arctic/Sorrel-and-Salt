@@ -1,7 +1,8 @@
 import { covenAccessOf } from '@/lib/coven-access';
 import { covenPath } from '@/lib/coven-path';
 import { amountOf } from '@/lib/quantity';
-import { single } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
+import { SearchCutProvider } from '@/components/Field';
 import type { Metadata, Route } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
 import CovenCards from '@/components/CovenCards';
@@ -140,22 +141,24 @@ export default async function CovenIngredientsPage({
           title="Ingredients"
           action={canAdd ? <AddIngredientAction covenSlug={workspace.slug} /> : undefined}
         />
-        <CovenCards
-          covenSlug={workspace.slug}
-          workspaceId={workspace.id}
-          entries={entries}
-          filter={filter}
-          counts={counts}
-          categories={categories}
-          vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
-          position={page.position}
-          total={page.totalCount}
-          cursor={{ after, before }}
-          canAdd={canAdd}
-          {...pagerHrefs(page.pageInfo, (cursor) =>
-            covenIngredientsHref(workspace.slug, { ...filter, ...cursor }),
-          )}
-        />
+        <SearchCutProvider cut={searchOf(query.query).cut}>
+          <CovenCards
+            covenSlug={workspace.slug}
+            workspaceId={workspace.id}
+            entries={entries}
+            filter={filter}
+            counts={counts}
+            categories={categories}
+            vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
+            position={page.position}
+            total={page.totalCount}
+            cursor={{ after, before }}
+            canAdd={canAdd}
+            {...pagerHrefs(page.pageInfo, (cursor) =>
+              covenIngredientsHref(workspace.slug, { ...filter, ...cursor }),
+            )}
+          />
+        </SearchCutProvider>
         {/* The details Quick Look opens, in their own place beneath the edit modal's,
           so an Edit pressed in them opens over them. Edit only on the
           coven's own entry, for a role that may edit it. */}

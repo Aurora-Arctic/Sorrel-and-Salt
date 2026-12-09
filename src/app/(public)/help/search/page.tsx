@@ -1,4 +1,4 @@
-import { trimmed } from '@/lib/search-params';
+import { searchOf } from '@/lib/search-params';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { noIndexMetadata } from '@/lib/page-metadata';
@@ -21,7 +21,7 @@ export default async function Page({
   searchParams: Promise<{ q?: string | string[]; after?: string; before?: string }>;
 }) {
   const params = await searchParams;
-  const query = trimmed(params.q);
+  const { text: query } = searchOf(params.q);
   // A box emptied and sent without script lands on the index, as it does with script.
   if (params.q !== undefined && query === '') redirect('/help');
   const session = await getSession();

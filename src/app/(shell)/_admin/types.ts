@@ -21,7 +21,10 @@ export interface ListSearchParams {
 }
 
 export interface ListPlace {
+  /** The search, cut to the search cap. */
   query: string;
+  /** True when the address held more than the cap and `query` is its first part. */
+  queryCut: boolean;
   /** At most one cursor: `before` is dropped when `after` is given. Unreadable is none. */
   after: string | undefined;
   before: string | undefined;

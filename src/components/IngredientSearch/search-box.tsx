@@ -10,6 +10,7 @@ import { useDebouncedValue } from '../../lib/debounce';
 import { graphqlQuery } from '../../lib/graphql-client';
 import Combobox from '../Combobox';
 import { spellNameOf } from '../SpellCard/untitled';
+import { useSearchCutNote } from '../Field/search-cut';
 import { SearchSubmit } from '../Field/search-submit';
 import { useApplyFilter } from '../FilterForm';
 import { useRouteModalOpener } from '../Modal/route-modal-provider';
@@ -131,6 +132,7 @@ const IngredientSearchBox = ({
   const wording = source.kind === 'grimoire' ? WORDING.spell : WORDING.ingredient;
   const workspaceId = source.kind === 'compendium' ? '' : source.workspaceId;
   const controlId = useId();
+  const cut = useSearchCutNote(controlId);
   const input = useRef<HTMLInputElement>(null);
   const apply = useApplyFilter();
   const { navigate } = usePendingNavigation();
@@ -240,50 +242,56 @@ const IngredientSearchBox = ({
     else navigate(href);
   }
 
+  // No visible label: the placeholder says what the box is for, and the combobox draws its
+  // own visually hidden one, so no FieldShell here.
   return (
-    // No visible label: the placeholder says what the box is for, and the combobox draws its
-    // own visually hidden one, so no FieldShell here.
-    <Combobox<IngredientSearchOption>
-      id={controlId}
-      label={wording.label}
-      name="query"
-      searchText
-      value={text}
-      onChange={onText}
-      onFocus={() => setActive(true)}
-      onPick={pick}
-      onCommit={(value) => apply(searchHref(value.trim()))}
-      suggestions={{
-        options: shownOptions,
-        pending: !belowFloor && (text.trim() !== query || isFetching || shownOptions !== options),
-      }}
-      empty={belowFloor ? 'Keep typing to search' : searchesNow ? undefined : false}
-      // The last row of the listbox, reached by the arrows like a result, in italics so it reads
-      // apart from the matches.
-      action={hasMore ? { label: 'See All Results', onSelect: () => apply(seeAllHref) } : undefined}
-      offerTyped={false}
-      noun="result"
-      placeholder={wording.placeholder}
-      inputRef={input}
-      // The clear empties the box and applies the empty search, so the list drops its name filter
-      // and keeps the others.
-      clear={{
-        label: wording.clear,
-        onClear: () => {
-          onText('');
-          input.current?.focus();
-          apply(searchHref(''));
-        },
-        empty: text === '',
-      }}
-      toggle={false}
-      leading={
-        // The form's one submit, as SearchField's was, at the start of the box:
-        // Enter in the closed box reaches it too, and before hydration it
-        // sends the whole form.
-        <SearchSubmit id={`${controlId}-submit`} className="combobox__indicator" />
-      }
-    />
+    <>
+      <Combobox<IngredientSearchOption>
+        id={controlId}
+        aria-describedby={cut.describedBy}
+        label={wording.label}
+        name="query"
+        searchText
+        value={text}
+        onChange={onText}
+        onFocus={() => setActive(true)}
+        onPick={pick}
+        onCommit={(value) => apply(searchHref(value.trim()))}
+        suggestions={{
+          options: shownOptions,
+          pending: !belowFloor && (text.trim() !== query || isFetching || shownOptions !== options),
+        }}
+        empty={belowFloor ? 'Keep typing to search' : searchesNow ? undefined : false}
+        // The last row of the listbox, reached by the arrows like a result, in italics so it reads
+        // apart from the matches.
+        action={
+          hasMore ? { label: 'See All Results', onSelect: () => apply(seeAllHref) } : undefined
+        }
+        offerTyped={false}
+        noun="result"
+        placeholder={wording.placeholder}
+        inputRef={input}
+        // The clear empties the box and applies the empty search, so the list drops its name filter
+        // and keeps the others.
+        clear={{
+          label: wording.clear,
+          onClear: () => {
+            onText('');
+            input.current?.focus();
+            apply(searchHref(''));
+          },
+          empty: text === '',
+        }}
+        toggle={false}
+        leading={
+          // The form's one submit, as SearchField's was, at the start of the box:
+          // Enter in the closed box reaches it too, and before hydration it
+          // sends the whole form.
+          <SearchSubmit id={`${controlId}-submit`} className="combobox__indicator" />
+        }
+      />
+      {cut.note}
+    </>
   );
 };
 

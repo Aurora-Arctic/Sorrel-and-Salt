@@ -20,7 +20,8 @@ import { listHref, pagerHrefs } from '@/lib/list-href';
 import { readCursorPage, readPageCursors } from '@/lib/numbered-page';
 import { allPages } from '@/lib/pagination';
 import { requireAdminSession } from '@/lib/request-session';
-import { single } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
+import { SearchCutProvider } from '@/components/Field';
 import type { Session } from '@/lib/session';
 import {
   type HelpArticle,
@@ -117,7 +118,7 @@ export default async function KeepersHelpPage({
   const params = await searchParams;
   const { after, before } = readPageCursors(params);
   const filter: HelpOutlineFilter = {
-    query: single(params.q)?.trim() ?? '',
+    query: searchOf(params.q).text,
     kind: pick(KINDS, single(params.kind)) ?? '',
     audience: pick(AUDIENCES, single(params.audience)) ?? '',
     shown: pick(LISTINGS, single(params.shown)) ?? 'all',
@@ -237,18 +238,20 @@ export default async function KeepersHelpPage({
         title={label}
         action={<AddAction href={NEW_PATH as Route}>Add Help Article</AddAction>}
       />
-      <HelpOutline
-        filter={filter}
-        guides={outlineGuides}
-        others={others}
-        order={everyGuide.map((guide) => ({
-          id: guide.id,
-          title: guide.title,
-          audience: guide.audience,
-          shown: guide.shown,
-        }))}
-        pane={await readPane()}
-      />
+      <SearchCutProvider cut={searchOf(params.q).cut}>
+        <HelpOutline
+          filter={filter}
+          guides={outlineGuides}
+          others={others}
+          order={everyGuide.map((guide) => ({
+            id: guide.id,
+            title: guide.title,
+            audience: guide.audience,
+            shown: guide.shown,
+          }))}
+          pane={await readPane()}
+        />
+      </SearchCutProvider>
     </main>
   );
 }

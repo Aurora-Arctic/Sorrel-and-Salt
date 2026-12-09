@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
+import { SearchCutProvider } from '@/components/Field';
 import AdminArrivals from '@/components/AdminCards/arrivals';
 import { readArrivalsFilter } from '@/components/AdminCards/filter-params';
 import { arrivalsHref } from '@/components/AdminCards/href';
@@ -69,7 +70,7 @@ const readArrivals = async (
 export default async function ArrivalsPage({ searchParams }: ArrivalsPageProps) {
   const session = await requireAdminSession();
   const params = await searchParams;
-  const { after, before } = readListPlace(params);
+  const { after, before, queryCut } = readListPlace(params);
   const filter = readArrivalsFilter(params);
   const userParam = single(params.user) || undefined;
   const [{ arrivals, pageInfo, position }, adminChanges, opened] = await Promise.all([
@@ -80,12 +81,14 @@ export default async function ArrivalsPage({ searchParams }: ArrivalsPageProps) 
   return (
     <>
       {userParam && !opened && <MissingNotice noun="user" />}
-      <AdminArrivals
-        arrivals={arrivals}
-        position={position}
-        filter={filter}
-        {...pagerHrefs(pageInfo, (turn) => arrivalsHref(filter, turn))}
-      />
+      <SearchCutProvider cut={queryCut}>
+        <AdminArrivals
+          arrivals={arrivals}
+          position={position}
+          filter={filter}
+          {...pagerHrefs(pageInfo, (turn) => arrivalsHref(filter, turn))}
+        />
+      </SearchCutProvider>
       {/* Rendered whatever the address opens, so a press on a name opens it at once. Close returns to this list at its
           filter and cursor. */}
       <UserDialogHost

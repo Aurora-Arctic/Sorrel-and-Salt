@@ -1,4 +1,4 @@
-import { oneOf, trimmed } from '../../lib/search-params';
+import { oneOf, searchOf, trimmed } from '../../lib/search-params';
 import { isCalendarDay, isoDayInUtc } from '../../lib/utc';
 import { BATCH_STATUSES } from './batches';
 import type { ArrivalsFilter, CardsFilter } from './types';
@@ -23,7 +23,7 @@ export function readCardsFilter(params: {
   expiresTo?: string | string[];
 }): CardsFilter {
   return {
-    batch: trimmed(params.batch),
+    batch: searchOf(params.batch).text,
     status: oneOf(BATCH_STATUSES, trimmed(params.status)) ?? '',
     mintedFrom: day(params.mintedFrom),
     mintedTo: day(params.mintedTo),
@@ -33,5 +33,5 @@ export function readCardsFilter(params: {
 }
 
 export function readArrivalsFilter(params: { query?: string | string[] }): ArrivalsFilter {
-  return { query: trimmed(params.query) };
+  return { query: searchOf(params.query).text };
 }

@@ -13,7 +13,8 @@ import SpellDialog from '@/components/SpellBuilder/spell-dialog';
 import { GRIMOIRE_PARAMS, VISIBILITIES, VISIBILITY_LABELS } from '@/components/GrimoireList/params';
 import type { GrimoireFacets, GrimoireListFilter } from '@/components/GrimoireList/types';
 import { NEW, opensNewSpell } from '@/components/AppShell/add-href';
-import { single } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
+import { SearchCutProvider } from '@/components/Field';
 import { capitalise, titleCase } from '@/lib/text';
 import { typedPickName } from '@/lib/typed-deity';
 import { pagerHrefs, withParam } from '@/lib/list-href';
@@ -183,40 +184,42 @@ export async function grimoireTab({
           <strong>{deleted}</strong> was deleted.
         </Notice>
       )}
-      <GrimoireList
-        path={path}
-        workspaceId={workspace.id}
-        covenSlug={workspace.slug}
-        status={status}
-        spells={page.spells.map((spell) => ({
-          ...spell,
-          lookHref: lookHrefOf(closeHref, spell.id),
-          ...(canUpdate && { editHref: editHrefOf(closeHref, spell.id) }),
-          ...(recorder &&
-            spell.status === 'complete' && {
-              recordWorking: { workspaceId: workspace.id, recorder },
+      <SearchCutProvider cut={searchOf(query.query).cut}>
+        <GrimoireList
+          path={path}
+          workspaceId={workspace.id}
+          covenSlug={workspace.slug}
+          status={status}
+          spells={page.spells.map((spell) => ({
+            ...spell,
+            lookHref: lookHrefOf(closeHref, spell.id),
+            ...(canUpdate && { editHref: editHrefOf(closeHref, spell.id) }),
+            ...(recorder &&
+              spell.status === 'complete' && {
+                recordWorking: { workspaceId: workspace.id, recorder },
+              }),
+            ...((canCreate || canDelete) && {
+              more: {
+                workspaceId: workspace.id,
+                covenSlug: workspace.slug,
+                deletedHref: deletedHrefOf(spell.title),
+                canDuplicate: canCreate,
+                canDelete,
+              },
             }),
-          ...((canCreate || canDelete) && {
-            more: {
-              workspaceId: workspace.id,
-              covenSlug: workspace.slug,
-              deletedHref: deletedHrefOf(spell.title),
-              canDuplicate: canCreate,
-              canDelete,
-            },
-          }),
-        }))}
-        filter={filter}
-        categories={counted}
-        facets={facets}
-        position={page.position}
-        cursor={{ after, before }}
-        total={page.totalCount}
-        canCreate={canCreate}
-        {...pagerHrefs(page.pageInfo, (cursor) =>
-          GRIMOIRE_PARAMS.href(path, filter, { ...cursor }),
-        )}
-      />
+          }))}
+          filter={filter}
+          categories={counted}
+          facets={facets}
+          position={page.position}
+          cursor={{ after, before }}
+          total={page.totalCount}
+          canCreate={canCreate}
+          {...pagerHrefs(page.pageInfo, (cursor) =>
+            GRIMOIRE_PARAMS.href(path, filter, { ...cursor }),
+          )}
+        />
+      </SearchCutProvider>
       <SpellDialog
         workspaceId={workspace.id}
         covenSlug={workspace.slug}

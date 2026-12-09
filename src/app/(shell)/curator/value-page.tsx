@@ -1,4 +1,5 @@
 import { formLabel } from '@/modules/ingredients/validation/form-label';
+import { SearchCutProvider } from '@/components/Field';
 import type { ReactElement } from 'react';
 import { cache } from 'react';
 import type { GroupedValueKind } from '@/components/GroupedValueForm/types';
@@ -45,7 +46,7 @@ const readValues = cache(
  * that exists is kept, so an unknown one leaves every link.
  */
 async function readPlace(kind: GroupedValueKind, params: ValueSearchParams) {
-  const { query, after, before, editSlug, adding } = readListPlace(params);
+  const { query, queryCut, after, before, editSlug, adding } = readListPlace(params);
   const groupSpec = KINDS[kind].group;
   const groupParam = groupSpec?.param === 'tradition' ? params.tradition : params.group;
   const groupSlug = groupSpec ? single(groupParam) || undefined : undefined;
@@ -55,6 +56,7 @@ async function readPlace(kind: GroupedValueKind, params: ValueSearchParams) {
   return {
     filter,
     here: { ...filter, after, before },
+    queryCut,
     after,
     before,
     editSlug,
@@ -104,7 +106,7 @@ export async function ValueAction({ kind, searchParams }: ValuePageProps): Promi
 export async function ValuePage({ kind, searchParams }: ValuePageProps): Promise<ReactElement> {
   const session = await requireCuratorSession();
   const place = await readPlace(kind, await searchParams);
-  const { filter, here, after, before, adding, groups, group } = place;
+  const { filter, here, after, before, adding, groups, group, queryCut } = place;
   const { label, noun } = KINDS[kind];
 
   const [page, { edited, missing }] = await Promise.all([
@@ -141,16 +143,18 @@ export async function ValuePage({ kind, searchParams }: ValuePageProps): Promise
   return (
     <>
       {missing && <MissingNotice noun={noun} />}
-      <GroupedValueList
-        kind={kind}
-        values={values}
-        filter={filter}
-        groups={groups.map(({ slug, name }) => ({ slug, name }))}
-        position={page.position}
-        {...pagerHrefs(page.pageInfo, (cursor) =>
-          groupedValuesHref(kind, { ...filter, ...cursor }),
-        )}
-      />
+      <SearchCutProvider cut={queryCut}>
+        <GroupedValueList
+          kind={kind}
+          values={values}
+          filter={filter}
+          groups={groups.map(({ slug, name }) => ({ slug, name }))}
+          position={page.position}
+          {...pagerHrefs(page.pageInfo, (cursor) =>
+            groupedValuesHref(kind, { ...filter, ...cursor }),
+          )}
+        />
+      </SearchCutProvider>
       {/* One dialog in one place for an add and an edit alike, rendered
           whatever the address opens, so a press opens it at once and its form
           arrives in it. */}

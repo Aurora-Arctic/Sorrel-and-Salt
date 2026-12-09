@@ -10,6 +10,8 @@ import { requireAdminSession } from '@/lib/request-session';
 import type { Session } from '@/lib/session';
 import { readNumberedPage } from '@/lib/numbered-page';
 import { cardBatchTotals, countCardBatches, listCardBatches } from '@/modules/identity';
+import { SearchCutProvider } from '@/components/Field';
+import { searchOf } from '@/lib/search-params';
 import { readListPlace } from '@/app/(shell)/_admin/list-page';
 import type { CardsPageProps } from './types';
 
@@ -74,13 +76,15 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
   const filter = readCardsFilter(params);
   const { batches, pageInfo, position } = await readBatches(session, filter, after, before);
   return (
-    <AdminCards
-      batches={batches}
-      cursor={{ after, before }}
-      position={position}
-      filter={filter}
-      {...pagerHrefs(pageInfo, (turn) => cardsHref(turn, false, filter))}
-      minting={params.mint !== undefined}
-    />
+    <SearchCutProvider cut={searchOf(params.batch).cut}>
+      <AdminCards
+        batches={batches}
+        cursor={{ after, before }}
+        position={position}
+        filter={filter}
+        {...pagerHrefs(pageInfo, (turn) => cardsHref(turn, false, filter))}
+        minting={params.mint !== undefined}
+      />
+    </SearchCutProvider>
   );
 }
