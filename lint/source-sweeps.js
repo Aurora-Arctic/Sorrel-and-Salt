@@ -906,6 +906,11 @@ export const rules = {
     },
   },
 
+  // A date or time is printed only by a formatter in `src/lib/utc.ts`, so its zone and its pattern are one edit.
+  'dates-format-through-utc': {
+    create: () => ({}),
+  },
+
   // A spell's shown name is `spellNameOf(title)`, so its trimming and its untitled fallback are one edit.
   'spell-name-through-spell-name-of': {
     create: (context) => {
