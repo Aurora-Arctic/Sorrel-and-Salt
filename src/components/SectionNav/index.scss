@@ -124,6 +124,8 @@
 // four labelled tabs and More overflow from 642px.
 .section-nav {
   flex: 1 1 0;
+  // One tab and More at a doubled text size: under it the context row wraps the nav onto its own line.
+  min-width: min(16rem, 100%);
 }
 
 // Before the script has fitted the row, whatever outruns it is clipped rather than scrolled.
@@ -250,9 +252,11 @@
     padding: 0;
   }
 
+  // A size container, so a label's size can follow its own tab's width; the tab's width never follows its label.
   .section-nav .section-nav__list > li {
     flex: 1 1 0;
     min-width: 0;
+    container-type: inline-size;
   }
 
   .section-nav .section-nav__list > .section-nav__item--apart {
@@ -270,8 +274,14 @@
     gap: space(1);
     padding-inline: 0;
     border-radius: 0;
-    font-size: type-size('tab');
+    font-size: $tab-label-size;
     line-height: 1.2;
+    // A label still too wide for its tab at that floor wraps under its icon, hyphenated where the language allows, so
+    // no label runs into the next tab.
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   // The current tab takes no fill on the phone: the rule above its icon and its weight tell

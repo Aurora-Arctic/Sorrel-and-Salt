@@ -1,34 +1,14 @@
 'use client';
 
-import { type ReactElement, type ReactNode, useEffect, useId, useRef } from 'react';
+import { type ReactElement, useEffect, useId, useRef } from 'react';
 import ConfirmAnswersRow from './answers';
 import { giveFocusBack } from '../Modal/modal';
 import { holdPage } from '../Modal/page-hold';
+import type { ConfirmDialogProps } from './types';
 
 // A yes-or-no question in a modal of its own, for a confirm with no form to ask over (claude-docs/
 // components/confirm-dialog.md). An alert dialog: Escape and Cancel are the safe answer, and the focus
 // lands on it, never on the confirm. The owner unmounts it, so the focus goes back to what opened it here.
-
-export interface ConfirmDialogProps {
-  /** The dialog's name: "Delete Spell". */
-  title: string;
-  /** The question, the thing it names in bold. */
-  question: ReactNode;
-  /** The confirm's text, the verb: "Delete". */
-  confirmLabel: string;
-  /** The confirm's text while the write runs: "Deleting". */
-  busyLabel: string;
-  /** The write is running: the confirm is busy and Cancel is held. */
-  busy?: boolean;
-  /** The confirm's button style; `destructive` unless the answer can be taken back. */
-  tone?: 'destructive' | 'solid';
-  /** Under the question: a warning or a refusal. */
-  children?: ReactNode;
-  onConfirm: () => void;
-  onClose: () => void;
-  /** Where the focus goes once it closes, if its opener is gone. */
-  returnTo?: () => HTMLElement | null | undefined;
-}
 
 const ConfirmDialog = ({
   title,

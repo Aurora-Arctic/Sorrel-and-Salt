@@ -1,5 +1,5 @@
 import { compendiumEntryPath } from '@/lib/compendium-path';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { Route } from 'next';
 import { type ReactNode, useEffect } from 'react';
 import { FIXTURE_COVEN, FIXTURE_WORKSPACE_ID } from '../../../.storybook/fixtures';
@@ -22,12 +22,12 @@ import type {
   IngredientVariantRow,
   VariantDetail,
 } from '@/modules/ingredients';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Pages / Ingredient Entry',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const STAMPS = {
   createdAt: new Date('2026-01-01T00:00:00Z'),

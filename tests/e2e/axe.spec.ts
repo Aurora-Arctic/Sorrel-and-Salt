@@ -10,7 +10,6 @@ import {
   scanBothThemes as collectBothThemes,
   seedWorld,
   signIn,
-  type SweepResult,
   visit,
 } from './axe-sweep';
 import { recreateE2eDatabase } from './database';
@@ -25,6 +24,7 @@ import {
   withSql,
 } from './stories/coven-ingredients';
 import { PHONE_WIDTH } from './breakpoints';
+import type { SweepResult } from './types';
 
 test('a seeded violation fails the scan', async ({ page }) => {
   await page.setContent(

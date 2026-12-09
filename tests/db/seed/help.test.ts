@@ -8,6 +8,7 @@ import { slugify } from '@/lib/slugify';
 import { E } from '../../support/as-user';
 import { insertHelpArticle } from '../../support/db/insert-help-article';
 import { useTestDatabase } from '../../support/db/database';
+import type { HelpRow } from './types';
 
 // What running the help seed writes: each entry as a row keyed on its `seed_key`, its slug derived from its title, a sub page linked
 // to its parent by the parent's key. A re-run restates a row no person has touched and leaves one a keeper edited or deleted as
@@ -73,26 +74,6 @@ const TERM: SeedHelpArticle = {
   position: null,
   parent: null,
 };
-
-interface HelpRow {
-  id: string;
-  seed_key: string | null;
-  kind: string;
-  audience: string;
-  title: string;
-  slug: string;
-  summary: string | null;
-  body: string;
-  position: number | null;
-  parent_key: string | null;
-  parent_id: string | null;
-  shown: boolean;
-  created_by: string;
-  updated_by: string;
-  updated_at: string;
-  deleted_at: string | null;
-  deleted_by: string | null;
-}
 
 /** Every row, live or deleted, with its parent's `seed_key`, in key order. */
 async function rows(): Promise<HelpRow[]> {

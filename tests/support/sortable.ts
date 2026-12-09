@@ -136,3 +136,9 @@ export async function touchDragVertically(handle: HTMLElement, y: number, holdMs
   fireEvent.touchEnd(document, { touches: [], changedTouches: [{ clientX: 20, clientY: y }] });
   await advance(60);
 }
+
+export { GRIP_NAME } from './grip-name';
+
+/** The item a drag handle moves, read from its name. */
+export const gripItem = (grip: HTMLElement) =>
+  grip.getAttribute('aria-label')?.replace(/^Move /, '');

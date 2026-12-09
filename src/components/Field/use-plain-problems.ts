@@ -3,8 +3,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { Failure } from '../../lib/types';
-
-export type PlainProblems<K extends string> = Partial<Record<K, string>>;
+import type { PlainProblems } from './types';
 
 /**
  * The problems of a form that holds its values in state: the ones found before sending, merged with the one

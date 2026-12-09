@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { runScript } from '../../support/github-scripts';
+import type { File } from './types';
 
 // The size check runs as its own process on a file list, as the label workflow runs it.
 
@@ -17,8 +18,6 @@ beforeEach(() => {
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
-
-type File = { filename: string; additions: number; deletions: number };
 
 const sizeOf = (files: File[], labels: string[] = []) => {
   const path = join(dir, 'files.ndjson');

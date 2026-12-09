@@ -5,7 +5,6 @@ import {
   INGREDIENT_ELEMENTS,
   NAME_BASES,
   NOMENCLATURE_KINDS,
-  type NameBasis,
 } from '../../../modules/ingredients/schema/ingredient-enums';
 import type {
   CompendiumEntryField,
@@ -14,14 +13,13 @@ import type {
   SeedCompendiumEntry,
   SeedCompendiumVariant,
 } from '../types';
+import type { InFile, FileCitation } from './types';
 
 // The frontmatter of a compendium entry file as strict zod schemas: an unnamed key is an issue, so a misspelt `celestialBodies` cannot silently drop
 // a list (claude-docs/compendium/compendium-seed/README.md, "An entry, field by field"). The file
 // spells `colours`, the row `colors`; `toEntry` is where they meet.
 
 const FILE_STATUSES = ['draft', 'needs-review', 'approved'] as const;
-
-type InFile<Field> = Field extends 'colors' ? 'colours' : Field;
 
 /** A `supports` name as a file spells it: the column's name with `colours` for `colors`. */
 const inFile = <const Field extends string>(fields: readonly [Field, ...Field[]]) =>
@@ -102,16 +100,6 @@ export const frontmatterSchema = z.strictObject({
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
-
-/** A citation as either schema validates it, before its `supports` names are mapped. */
-interface FileCitation {
-  source: string;
-  locator?: string;
-  supports: readonly string[];
-  nameBasis?: NameBasis;
-  headedAs?: string;
-  resolvedBy?: string;
-}
 
 /**
  * What a YAML author writes to mean "nothing": `key:`, an empty `-`, `[null]`

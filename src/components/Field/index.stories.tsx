@@ -26,17 +26,13 @@ import {
   TextField,
   fieldDescription,
 } from '.';
+import type { Values, ActionHandlers, InUseArgs, SummaryValues } from './types';
 
 const meta = {
   title: 'Forms / Field',
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-interface Values {
-  name: string;
-  group: string;
-}
 
 const Form = ({ errors, children }: { errors?: FieldErrors<Values>; children: ReactNode }) => {
   const methods = useForm<Values>({
@@ -440,8 +436,6 @@ export const RadioSegmentedDisabled: Story = {
 
 const noop = () => {};
 
-type ActionHandlers = { onCancel: () => void; onDelete: () => void; onSave: () => void };
-
 export const Actions: StoryObj<ActionHandlers> = {
   args: { onCancel: fn(), onDelete: fn(), onSave: fn() },
   render: ({ onCancel, onDelete, onSave }) => (
@@ -484,10 +478,6 @@ export const Actions: StoryObj<ActionHandlers> = {
       />
     </div>
   ),
-};
-
-type InUseArgs = ActionHandlers & {
-  status: 'editing' | 'saving' | 'saved' | 'cancelled' | 'deleted';
 };
 
 export const ActionsInUse: StoryObj<InUseArgs> = {
@@ -654,11 +644,6 @@ const PlainTextDemo = () => {
 
 /** No react-hook-form: leave the field and the spaces are tidied; the count shows from 75% of the limit. */
 export const PlainText: Story = { render: () => <PlainTextDemo /> };
-
-interface SummaryValues {
-  name: string;
-  email: string;
-}
 
 const Summarised = () => {
   const methods = useForm<SummaryValues>({

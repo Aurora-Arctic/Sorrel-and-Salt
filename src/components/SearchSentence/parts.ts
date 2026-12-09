@@ -1,18 +1,7 @@
 import type { SearchSentenceFragment } from '../IngredientSearch/types';
+import type { ClausePart, SentenceParts } from './types';
 
 export const MATCHING = ' matching ';
-
-export interface ClausePart {
-  text: string;
-  strong?: boolean;
-  join?: boolean;
-}
-
-export interface SentenceParts {
-  lead: string;
-  term: string;
-  clauses: ClausePart[];
-}
 
 // `buildSearchSentence` puts a comma before every clause, the search term's too; the closed line
 // has none, so the sentence is taken apart here and the commas kept for the tail only.

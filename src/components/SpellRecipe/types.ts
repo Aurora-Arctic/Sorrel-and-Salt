@@ -8,7 +8,7 @@ import type { StockDialogProps } from '../StockDialog/types';
 import type { SafetyMarkProps } from '../SafetyNote/types';
 import type { SpellStatus, SpellVisibility } from '@/modules/grimoire';
 import type { SpellMarksProps } from '../SpellMarks/types';
-import type { VerdictKind } from '../SpellBuilder/verdict-mark';
+import type { VerdictKind } from '../SpellBuilder/types';
 import type { IngredientRow } from '@/modules/ingredients';
 import type { Row } from '../IngredientEntry/blocks';
 

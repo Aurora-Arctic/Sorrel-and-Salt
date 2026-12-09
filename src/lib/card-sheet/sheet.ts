@@ -30,13 +30,8 @@ import {
 } from 'pdf-lib';
 import { padGlyphs } from '../invitation-cards/font-padding';
 import { decodePng, GROUND_INK, inkOf, tintPicture } from '../invitation-cards/inks';
-import {
-  ARTBOARD,
-  type CardFonts,
-  type FontKey,
-  PX_PER_INCH,
-  type TextItem,
-} from '../invitation-cards/layout';
+import { ARTBOARD, PX_PER_INCH } from '../invitation-cards/layout';
+import type { CardFonts, FontKey, TextItem } from '../invitation-cards/types';
 import { CARDS_PER_SHEET } from '../invitation-cards/limits';
 import { glyphAdvances } from '../invitation-cards/text';
 import type { CardAssets } from '../invitation-cards/types';

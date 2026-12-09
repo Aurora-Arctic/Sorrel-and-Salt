@@ -53,10 +53,13 @@ export function useListPosition(
     matchWidth = true,
     placement: preferred = 'bottom-start',
     gap = 4,
+    transform = true,
   }: {
     matchWidth?: boolean;
     placement?: Placement;
     gap?: number;
+    /** False places the list by left and top: a transform would make the list the containing block of a fixed tip inside it, which its own scroll then clips. */
+    transform?: boolean;
   } = {},
 ) {
   const [control, setControl] = useState<HTMLElement | null>(null);
@@ -66,6 +69,7 @@ export function useListPosition(
     elements: { reference: anchor ?? control },
     placement: preferred,
     strategy: 'fixed',
+    transform,
     middleware: [
       measureBar,
       offset(gap),
@@ -88,10 +92,15 @@ export function useListPosition(
       }),
       size((state) => ({
         padding: edges(state),
-        // As wide as the anchor unless told not to be, no taller than the room it has.
+        // `--combobox-list-width-room` caps a list wider than a narrow window in its stylesheet, so the shift above can keep it whole.
         apply({ rects, availableHeight, elements: { floating } }) {
           if (matchWidth) setStyle(floating, 'width', `${rects.reference.width}px`);
           setStyle(floating, '--combobox-list-room', `${Math.max(0, availableHeight)}px`);
+          setStyle(
+            floating,
+            '--combobox-list-width-room',
+            `${Math.max(0, document.documentElement.clientWidth - 2 * EDGE_PX)}px`,
+          );
         },
       })),
     ],

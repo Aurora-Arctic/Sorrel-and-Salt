@@ -1,5 +1,6 @@
 import { skeletons } from '../../app/skeletons';
-import { matchPattern, type RouteMatch } from './match-pattern';
+import { matchPattern } from './match-pattern';
+import type { RouteMatch } from './types';
 
 export type { RouteMatch };
 

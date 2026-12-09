@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { StatesGrid } from '../../../.storybook/states-grid';
 import { route } from '../../../.storybook/route';
 import SpellCard, { SpellCardFilters } from '.';
 import { SpellCardSkeleton } from './skeleton';
 import type { SpellCardProps } from './types';
 import './index.stories.scss';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Spell Card',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const CATEGORIES = [
   {

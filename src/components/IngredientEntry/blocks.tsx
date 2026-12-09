@@ -11,6 +11,7 @@ import type {
 } from './types';
 import type { CategoryDetail, DeityDetail } from '@/modules/ingredients';
 import { cx } from '@/lib/class-names';
+import type { Block, BlockLevel } from './types';
 
 export type { Row } from './types';
 
@@ -84,17 +85,10 @@ function cardOf(row: Row, value: string, index: number): ValueCardProps | null {
     : { title: value, sources };
 }
 
-export interface Block {
-  id: string;
-  labelledBy: string;
-}
-
 export function blockOf(prefix: string, key: string, nameId?: string): Block {
   const id = `${prefix}-${key}`;
   return { id, labelledBy: nameId ? `${nameId} ${id}` : id };
 }
-
-export type BlockLevel = 2 | 3 | 4;
 
 export function ListBlock({
   block,

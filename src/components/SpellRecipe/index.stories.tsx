@@ -1,5 +1,5 @@
 import { covenPath } from '@/lib/coven-path';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import {
@@ -32,12 +32,12 @@ import SpellLookDialog from './look-dialog';
 import SpellMoreMenu from './more-menu';
 import type { InventoryDoor, RecipeStep } from './types';
 import SpellRecipe from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Spell Recipe',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const COVEN = 'fixture-coven';
 const GRIMOIRE = covenPath(COVEN, 'grimoire');

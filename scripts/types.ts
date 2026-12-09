@@ -35,3 +35,9 @@ export interface ProbeResult {
   /** Already scrubbed of secrets, so safe to print. */
   description?: string;
 }
+
+export interface SetupResult {
+  from: string;
+  to: string;
+  outcome: 'copied' | 'kept';
+}

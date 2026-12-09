@@ -2,7 +2,8 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { twoFactor } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { codeDigits } from '../../lib/formats';
 import { reportLeaving } from '../../lib/navigation';
 import { WRONG_CODE } from '../../lib/auth-messages';
@@ -11,6 +12,7 @@ import BusyButton from '../BusyButton';
 import { PlainTextField, SwitchField } from '../Field';
 import Notice from '../Notice';
 import type { TwoFactorStepProps } from './types';
+import type { Method, Refusal } from './two-factor-step-types';
 
 // The second step of a password sign-in with two-factor on: a code from an authenticator app, or a
 // backup code. The right password has already been checked; this step's answer is what signs in
@@ -21,13 +23,6 @@ export const CODE_LOCKED =
 export const CHALLENGE_EXPIRED =
   'Your sign-in timed out or had too many wrong codes. Please enter your password again.';
 const GENERIC_CODE_ERROR = "We couldn't check that code. Please try again.";
-
-type Method = 'app' | 'backup';
-
-interface Refusal {
-  alert?: string;
-  code?: string;
-}
 
 function refusal(failure: AuthFailure): Refusal | 'restart' {
   if (failure.code === 'INVALID_TWO_FACTOR_COOKIE') return 'restart';

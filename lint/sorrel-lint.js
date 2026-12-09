@@ -1,5 +1,5 @@
 import { posix, relative, sep } from 'node:path';
-import { rules as sweepRules } from './source-sweeps.js';
+import { rules as sweepRules, walk } from './source-sweeps.js';
 
 // The architecture rules lint can carry, as oxlint JS-plugin rules loaded by `.oxlintrc.json`'s `jsPlugins`, so a breaking diff fails in the editor and in `npm run lint`
 // and costs the test run nothing (claude-docs/testing/layer-ownership.md, "What a test may assert", rule 8).
@@ -20,10 +20,119 @@ const ALLOWED = {
 };
 const moduleOf = (path) => /^src\/modules\/([^/]+)\/?(.*)$/.exec(path);
 
+/** The files `codegen.ts` writes whole on every run; its `client` preset mixes types and query values in them (claude-docs/modules.md, "Where types live"). */
+const GENERATED = 'src/gql/';
+const REPOSITORY = 'src/db/repository/';
+const REPOSITORY_TYPES = new Set(['Executor', 'Transaction']);
+
+/** The declaration an `export` or `export default` wraps, or the statement itself. */
+const unwrap = (statement) =>
+  (statement.type === 'ExportNamedDeclaration' || statement.type === 'ExportDefaultDeclaration') &&
+  statement.declaration
+    ? statement.declaration
+    : statement;
+const isTypeDeclaration = (node) =>
+  node.type === 'TSTypeAliasDeclaration' || node.type === 'TSInterfaceDeclaration';
+
+/** A type-only file: every top-level statement is an import, a type, a `declare` or an `export type` re-export. */
+const isTypeOnlyFile = (body) =>
+  body.every((statement) => {
+    if (statement.type === 'ImportDeclaration') return true;
+    if (statement.type === 'ExportNamedDeclaration' && !statement.declaration) {
+      return statement.exportKind === 'type';
+    }
+    const node = unwrap(statement);
+    return isTypeDeclaration(node) || node.declare === true || node.type === 'TSDeclareFunction';
+  });
+
+/** The names the top-level statements declare as values, and those among them declared `unique symbol`. */
+// Every name a binding pattern introduces: through object and array patterns, renamed properties, defaults and rest elements.
+function* boundNames(pattern) {
+  if (!pattern) return;
+  if (pattern.type === 'Identifier') yield pattern;
+  else if (pattern.type === 'ObjectPattern') {
+    for (const property of pattern.properties) {
+      yield* boundNames(property.type === 'RestElement' ? property.argument : property.value);
+    }
+  } else if (pattern.type === 'ArrayPattern') {
+    for (const element of pattern.elements) yield* boundNames(element);
+  } else if (pattern.type === 'RestElement') yield* boundNames(pattern.argument);
+  else if (pattern.type === 'AssignmentPattern') yield* boundNames(pattern.left);
+}
+
+function topLevelValues(body) {
+  const values = new Set();
+  const symbols = new Set();
+  for (const statement of body) {
+    const node = unwrap(statement);
+    if (node.type === 'VariableDeclaration') {
+      for (const { id } of node.declarations) {
+        for (const name of boundNames(id)) values.add(name.name);
+        const annotation = id.typeAnnotation?.typeAnnotation;
+        if (
+          id.type === 'Identifier' &&
+          annotation?.type === 'TSTypeOperator' &&
+          annotation.operator === 'unique'
+        ) {
+          symbols.add(id.name);
+        }
+      }
+    } else if (
+      (node.type === 'FunctionDeclaration' ||
+        node.type === 'ClassDeclaration' ||
+        node.type === 'TSEnumDeclaration') &&
+      node.id
+    ) {
+      values.add(node.id.name);
+    }
+  }
+  return { values, symbols };
+}
+
 export default {
   meta: { name: 'sorrel' },
   rules: {
     ...sweepRules,
+    // claude-docs/modules.md, "Where types live": a `type` or `interface` is declared in a type-only file. The exceptions are a type derived from a value
+    // of the same file, a `unique symbol` brand, and the repository's `Executor` and `Transaction`; only top-level declarations count.
+    'types-in-type-only-files': {
+      create: (context) => {
+        const file = fileOf(context);
+        // A declaration file (`x.d.mts`) holds only declarations, so it is a type-only file whatever its keywords.
+        if (
+          !/^(?:src|scripts|tests)\//.test(file) ||
+          file.startsWith(GENERATED) ||
+          /\.d\.[cm]?ts$/.test(file)
+        )
+          return {};
+        return {
+          Program(program) {
+            if (isTypeOnlyFile(program.body)) return;
+            const { values, symbols } = topLevelValues(program.body);
+            for (const statement of program.body) {
+              const node = unwrap(statement);
+              if (!isTypeDeclaration(node)) continue;
+              let derived = false;
+              let branded = false;
+              for (const inner of walk(node)) {
+                if (inner.type === 'Identifier' && symbols.has(inner.name)) branded = true;
+                if (inner.type === 'TSTypeQuery') {
+                  let name = inner.exprName;
+                  while (name.type === 'TSQualifiedName') name = name.left;
+                  if (name.type === 'Identifier' && values.has(name.name)) derived = true;
+                }
+              }
+              const repository = file.startsWith(REPOSITORY) && REPOSITORY_TYPES.has(node.id.name);
+              if (derived || branded || repository) continue;
+              context.report({
+                node,
+                message: `Type ${node.id.name} is declared in a code file; move it to the types.ts beside its users (claude-docs/modules.md, "Where types live")`,
+              });
+            }
+          },
+        };
+      },
+    },
     // CLAUDE.md rule 1: no third access path. A directive, not an import, so
     // `no-restricted-imports` cannot see it.
     'no-use-server': {

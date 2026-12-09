@@ -9,13 +9,13 @@ import { WORKSPACE_ROLE_ACCESS } from '../MemberList/roles';
 import PageNav from '../PageNav';
 import { PendingLink } from '../../lib/navigation';
 import LeaveWorkspaceButton from '.';
+import type { ChosenStory } from './types';
 
 const meta = {
   title: 'Coven / Leave Coven Button',
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-type ChosenStory = StoryObj<{ state?: ReactNode }>;
 
 const ID = '00000000-0000-0000-0000-000000000001';
 

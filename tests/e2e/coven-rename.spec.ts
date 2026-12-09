@@ -2,7 +2,8 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
-import { type Coven, seedCoven, withSql } from './stories/coven-ingredients';
+import { seedCoven, withSql } from './stories/coven-ingredients';
+import type { Coven } from './stories/types';
 
 // For what story 96 does not walk: a non-member at an old address, another coven taking one, and a second rename
 // dropping the first address.

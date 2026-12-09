@@ -33,3 +33,14 @@ export type Heat = {
   bottom: number;
   delay: number;
 };
+
+// 'idle': not asked for; 'held': the screen is kept on; 'dropped': the browser took it back (tab hidden) and it is
+// asked for again on return; 'off': turned off by the person; 'asking': turned on again, unanswered; 'failed':
+// refused, nothing to show.
+export type WakeLockStatus = 'idle' | 'held' | 'dropped' | 'off' | 'asking' | 'failed';
+
+export type WakeLock = {
+  shown: boolean;
+  held: boolean;
+  toggle: () => void;
+};

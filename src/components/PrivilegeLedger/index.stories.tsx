@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import PrivilegeLedger from '.';
 import { privilegeLedgerHref } from './href';
 import type { PrivilegeLedgerEntry } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Privilege Ledger',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ADA = { name: 'Ada Fixturewort', href: '/keepers/users?query=ada%40users.test' };
 const BRAM = { name: 'Bram Testwort', href: '/keepers/users?query=bram%40users.test' };

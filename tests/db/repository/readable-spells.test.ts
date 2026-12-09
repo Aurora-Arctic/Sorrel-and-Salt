@@ -11,6 +11,7 @@ import { A, B, C, D, asUser } from '../../support/as-user';
 import { useTestDatabase } from '../../support/db/database';
 import { insertSpell } from '../../support/db/insert-spell';
 import { makeSpell } from '../../support/fixtures';
+import type { User, Cell } from './readable-spells.types';
 
 // Who may read which spell, as one matrix of relationship × visibility (DESIGN.md §5; claude-docs/db/spell-visibility.md, "Reading: one predicate, nine finders, and why the generic ones refuse"). Every finder reading a spell or its rows goes through `readableSpells`, so for each cell the direct-id read and both child tables must give the same answer; one that disagreed would be a second rule.
 // Every refusal first proves the read could have succeeded: the row is there, live, in the coven, and its author reads it through all three reads.
@@ -23,8 +24,6 @@ useTestDatabase((client) => {
 beforeEach(async () => {
   await sql`truncate spells cascade`;
 });
-
-type User = typeof A;
 
 const proofFor = (user: User, workspaceId: string = WORKSPACE_W_ID): Promise<Membership> =>
   assertMembership(asUser(user), workspaceId, { spell: ['read'] });
@@ -57,15 +56,6 @@ const liveInCoven = async (spellId: string, workspaceId: string = WORKSPACE_W_ID
     where id = ${spellId} and workspace_id = ${workspaceId} and deleted_at is null`;
   return rows.length === 1;
 };
-
-interface Cell {
-  relationship: string;
-  author: User;
-  reader: User;
-  readerWorkspace?: string;
-  softDeleted?: boolean;
-  readable: Record<SpellVisibility, boolean>;
-}
 
 const matrix: Cell[] = [
   {

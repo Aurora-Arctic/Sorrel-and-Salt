@@ -1,3 +1,7 @@
+import type { WORKSPACE_STATEMENTS } from '@/modules/coven';
+
+import type { unitConvert } from '@/modules/ingredients/validation/unit-convert';
+
 import type { Route } from 'next';
 
 /** Who can put a refusal right, as the invitation refusals widget words it. */
@@ -29,3 +33,13 @@ export interface RefusalEntry extends RefusalFix {
   card: boolean;
   action?: RefusalAction;
 }
+
+export type ConversionRefusal = Extract<ReturnType<typeof unitConvert>, { ok: false }>['reason'];
+
+export type Statements = typeof WORKSPACE_STATEMENTS;
+
+export type Answer =
+  | { kind: 'asked' }
+  | { kind: 'unusable' }
+  | { kind: 'refused'; sentence: string }
+  | { kind: 'converted'; value: number };

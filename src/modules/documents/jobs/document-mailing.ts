@@ -1,10 +1,7 @@
 import { createHook, sleep, start } from '@/lib/jobs/runtime';
 import { MAILING_BATCH_PAUSE_SECONDS, documentMailingHookToken } from '../mailing-pace';
 import { mailBatchStep, nextMailingStep, reportMailingUnsent } from './document-mailing-steps';
-
-/** How a run ended: `sent` all of it, `replaced` by a newer mailing, `paused` on the monthly quota, `tomorrow` for the day, `queued` behind an older mailing, `duplicate` of a run still going, or `failed` every attempt. */
-export type DocumentMailingResult =
-  'sent' | 'replaced' | 'paused' | 'tomorrow' | 'queued' | 'duplicate' | 'failed';
+import type { DocumentMailingResult } from '../types';
 
 /**
  * Emails a published document to every account on one mailing, a batch at a time

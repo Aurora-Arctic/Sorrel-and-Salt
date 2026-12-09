@@ -4,9 +4,7 @@ import { users } from '../../modules/identity/schema/users';
 // The database client; why only the repository may import it: see `select.ts`.
 // oxlint-disable-next-line no-restricted-imports
 import { db } from '../connection';
-
-/** What became of a request to remove a passkey: removed, refused as the last way in, or not the account's own. */
-export type PasskeyRemoval = 'removed' | 'last-way-in' | 'not-held';
+import type { PasskeyRemoval } from './types';
 
 /**
  * Removes the passkey unless it is the account's last way to sign in; outside `withAudit` (no audit columns),

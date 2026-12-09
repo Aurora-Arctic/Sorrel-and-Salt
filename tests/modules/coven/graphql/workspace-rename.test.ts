@@ -3,6 +3,7 @@ import { A, B, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { run } from '../../../support/graphql/run';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
+import type { Renamed } from './types';
 
 // The transport's half of the rename: the service's answer, and its refusals by code. Who is refused, and why, is the
 // service's (tests/modules/coven/services/workspace-rename.test.ts); a signed-out caller is the scope sweep's.
@@ -18,8 +19,6 @@ const RENAME = /* GraphQL */ `
     }
   }
 `;
-
-type Renamed = { renameWorkspace: { id: string; name: string; slug: string } | null };
 
 const MEMBERS = [
   [A.id, 'owner'],

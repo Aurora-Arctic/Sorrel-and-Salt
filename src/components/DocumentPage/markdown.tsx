@@ -7,7 +7,8 @@ import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { MARK, shownText, type HelpTerms } from '../../lib/help-marks';
+import { MARK, shownText } from '../../lib/help-marks';
+import type { HelpTerms } from '../../lib/types';
 import { widgetOf, type HelpWidgetName } from '../../lib/help-widgets';
 import { OPENABLE_ADDRESS } from '../../lib/link-address';
 import { SITE_ORIGIN } from '../../lib/site';
@@ -16,8 +17,10 @@ import { slugify } from '../../lib/slugify';
 import { HelpHeading } from '../HelpChrome/frame';
 import HelpScreenshot from '../HelpScreenshot';
 import HelpTerm from '../HelpTerm';
+import TableFrame from '../TableFrame';
 import type { PageNavEntry } from '../PageNav/types';
 import type { DocumentPlaceholders } from './types';
+import type { HelpWidgets } from './types';
 
 // Raw HTML in a body becomes text, never an element (there is no rehype-raw); a link is kept
 // only for an address the site opens.
@@ -77,9 +80,6 @@ function markPlaceholders(
     return { type: 'element', tagName: PLACEHOLDER_TAG, properties: { name }, children: [] };
   });
 }
-
-/** The widgets a help page hands the renderer, by the name a body's `::widget[name]` tag gives. */
-export type HelpWidgets = Partial<Record<HelpWidgetName, ReactNode>>;
 
 /** The tag a widget paragraph becomes, so the React step can swap it for the widget the page handed over. */
 const WIDGET_TAG = 'help-widget';
@@ -193,6 +193,7 @@ function shapeCallouts(children: ElementContent[]): ElementContent[] {
 const SITE_IMAGE = /^\/(?!\/)/;
 
 const SCREENSHOT_TAG = 'help-screenshot';
+const TABLE_FRAME_TAG = 'table-frame';
 
 /**
  * A figure's picture, drawn by HelpScreenshot: the written file for light and `<name>.dark.<ext>` beside it for dark,
@@ -275,6 +276,7 @@ function reactProcessorFor(
       [PLACEHOLDER_TAG]: ({ name }: { name: string }) => placeholders[name],
       [TERM_TAG]: HelpTerm,
       [SCREENSHOT_TAG]: HelpScreenshot,
+      [TABLE_FRAME_TAG]: TableFrame,
       [WIDGET_TAG]: ({ name }: { name: HelpWidgetName }) => widgets[name],
     },
   });
@@ -354,12 +356,16 @@ function openableLinks(children: ElementContent[]): ElementContent[] {
   });
 }
 
-/**
- * Seats each table in the scrolling frame the page's styles give a wide table, so it never widens the page.
- * The frame takes focus and is named for the heading above it, so a keyboard can scroll it.
- */
-function frameTables(children: ElementContent[]): ElementContent[] {
+/** Seats each table in a focusable scrolling frame named for its heading, numbered when a heading holds several. */
+function frameTables(children: ElementContent[], untitled: string): ElementContent[] {
   let heading = '';
+  const seen = new Map<string, number>();
+  const nameOf = (base: string): string => {
+    const count = (seen.get(base) ?? 0) + 1;
+    seen.set(base, count);
+    if (count === 1) return base;
+    return base === untitled ? `${untitled} ${count}` : `${base}, Table ${count}`;
+  };
   const frame = (nodes: ElementContent[]): ElementContent[] =>
     nodes.map((child) => {
       if (!isElement(child)) return child;
@@ -371,12 +377,9 @@ function frameTables(children: ElementContent[]): ElementContent[] {
       classes(child, 'data-table');
       return {
         type: 'element',
-        tagName: 'div',
+        tagName: TABLE_FRAME_TAG,
         properties: {
-          className: ['data-table-frame'],
-          role: 'region',
-          tabIndex: 0,
-          ...(heading ? { ariaLabel: heading } : {}),
+          label: nameOf(heading || untitled),
         },
         children: [child],
       };
@@ -438,6 +441,8 @@ export function renderMarkdown(
   terms?: HelpTerms,
   // The widgets a help page draws for its `::widget[name]` paragraphs. A caller that passes none keeps each tag as text.
   widgets: HelpWidgets = {},
+  // The name a table under no heading takes; a body drawn under a title of its own (an FAQ answer) passes one from it.
+  untitledTable = 'Table',
 ): { content: ReactNode; entries: PageNavEntry[] } {
   const tree = markdownProcessor.runSync(markdownProcessor.parse(body)) as Root;
   mapChildren(tree, openableLinks);
@@ -448,7 +453,7 @@ export function renderMarkdown(
   }
   mapChildren(tree, (children) => markWidgets(children, widgets));
   mapChildren(tree, (children) => markPlaceholders(children, placeholders));
-  mapChildren(tree, frameTables);
+  mapChildren(tree, (children) => frameTables(children, untitledTable));
   visitElements(tree, shapeFootnotes);
   const entries = sectionsOf(tree, reserved);
   if (lowerHeadings) {

@@ -1,8 +1,7 @@
 import { rolePermits, type WorkspaceRole } from '@/modules/coven';
 import { MAKE_IT_OURS_PERMISSION } from '@/modules/ingredients';
 import type { CovenAccess } from './types';
-
-type Statement = Parameters<typeof rolePermits>[1];
+import type { Statement } from './coven-access-types';
 
 // Each flag beside the statement its service asserts, so a control is offered only where the save would be accepted.
 const ASKS: Record<keyof CovenAccess, Statement> = {

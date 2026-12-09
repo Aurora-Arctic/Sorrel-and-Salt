@@ -1,7 +1,8 @@
 import type { AuthInstance } from './types';
 import { cookieHeader } from './oauth';
-import { assert, attest, type SoftKey } from './passkey-authenticator';
+import { assert, attest } from './passkey-authenticator';
 import { ORIGIN } from './constants';
+import type { SoftKey } from './types';
 
 const join = (...cookies: string[]) => cookies.filter(Boolean).join('; ');
 

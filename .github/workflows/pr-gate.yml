@@ -11,8 +11,10 @@ run-name: >-
   || github.event.action == 'closed' && ' · close: cancels the runs for this PR, then stands down'
   || '' }}
 
-# The gate on every PR into `main`, `staging` or `release/*`. format, audit
-# and gitflow always run; the rest are path-filtered by `changes`.
+# The gate on every PR into `main`, `staging`, `release/*` or `feature/*`. A
+# stacked layer above the bottom one has a feature branch as its base, so the
+# top layer, which carries the full run, is gated only through `feature/**`.
+# format, audit and gitflow always run; the rest are path-filtered by `changes`.
 # claude-docs/ci/aggregating-workflows.md, "Aggregating workflows" is the walkthrough.
 #
 # A run that stands down ends green and runs nothing: `changes` sets its
@@ -52,6 +54,7 @@ on:
       - main
       - staging
       - 'release/**'
+      - 'feature/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}

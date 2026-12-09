@@ -20,7 +20,7 @@ import { DiscardQuestion, RouteModal, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import MintedCards from './minted';
 import { fieldMessage } from '../../lib/graphql-failure';
-import type { MintedBatch } from './minted';
+import type { MintedBatch } from './types';
 import {
   CARDS_PER_SHEET,
   DEFAULT_EXPIRY_DAYS,

@@ -14,13 +14,12 @@ import { documentUpdateNotice } from '@/lib/document-mail';
 import { deliver, isUndeliverableAddress, MailNotSent } from '@/lib/mail-transport';
 import { SYSTEM_SESSION } from '@/lib/system-actor';
 import { MAILING_BATCH_SIZE, MAILING_DAILY_CAP } from '../mailing-pace';
+import type { BatchResult, Write } from '../types';
 
 // A file of its own, so the workflow bundle never holds the database code the steps reach.
 
 // The log is how a mailing lost after every retry is seen.
 /* oxlint-disable no-console */
-
-export type BatchResult = 'more' | 'sent' | 'replaced' | 'paused' | 'queued' | 'tomorrow';
 
 /**
  * Mails one batch of the mailing's unsent accounts within today's allowance, each
@@ -38,8 +37,6 @@ export async function mailBatchStep(mailingId: string, origin: string): Promise<
   }
   return MAILING_DAILY_CAP - (await countDocumentMailsSentToday()) <= 0 ? 'tomorrow' : 'more';
 }
-
-type Write = Parameters<Parameters<typeof withAudit>[1]>[0];
 
 /** 'mailed' and 'skipped' mean another account may follow. */
 async function mailNext(

@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { press, pressLast, useSteps } from '../../../.storybook/press';
 import DeleteWorkspaceButton from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Delete Coven Button',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ID = '00000000-0000-0000-0000-000000000001';
 
