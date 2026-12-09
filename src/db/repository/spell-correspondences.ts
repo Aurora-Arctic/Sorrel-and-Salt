@@ -1,5 +1,6 @@
 import { type SQL, sql } from 'drizzle-orm';
 import { fold } from '../../lib/text';
+import { TYPED_PREFIX, typedPick, typedPickName } from '../../lib/typed-deity';
 import { spellSteps } from '../../modules/grimoire/schema/spell-steps';
 import { spells } from '../../modules/grimoire/schema/spells';
 import { ingredientDeities } from '../../modules/ingredients/schema/ingredient-deities';
@@ -27,7 +28,7 @@ const deityBranches = (): SQL[] => [
     inner join ${deities} on ${deities.id} = ${ingredientDeities.deityId} and ${deities.deletedAt} is null
     inner join ${deityTraditions} on ${deityTraditions.id} = ${deities.traditionId}
     where ${ingredientDeities.ingredientId} = ${ingredients.id} and ${ingredientDeities.deletedAt} is null`,
-  sql`select 'deity'::text as kind, ('typed:' || btrim(${ingredientDeities.name}))::text as value, btrim(${ingredientDeities.name})::text as name, null::text as tradition
+  sql`select 'deity'::text as kind, (${TYPED_PREFIX}::text || btrim(${ingredientDeities.name}))::text as value, btrim(${ingredientDeities.name})::text as name, null::text as tradition
     from ${ingredientDeities}
     where ${ingredientDeities.ingredientId} = ${ingredients.id} and ${ingredientDeities.deletedAt} is null
       and btrim(${ingredientDeities.name}) <> ''
@@ -70,10 +71,8 @@ export function correspondencePairs(membership: Membership, extra?: SQL): SQL {
 
 // A typed deity pick is matched by its name trimmed and ignoring capitals, whatever the spacing after the prefix.
 const foldedPick = (kind: string, pick: string): string => {
-  if (kind === 'deity' && pick.trim().toLowerCase().startsWith('typed:')) {
-    return `typed:${fold(pick.trim().slice('typed:'.length))}`;
-  }
-  return fold(pick);
+  const name = kind === 'deity' ? typedPickName(pick) : null;
+  return name === null ? fold(pick) : typedPick(fold(name));
 };
 
 /** The spells holding any pick of one picker: one arm of the grimoire's `where`, the picks alternatives. */

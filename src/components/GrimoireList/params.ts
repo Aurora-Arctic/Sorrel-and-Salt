@@ -1,6 +1,7 @@
 import { COMPENDIUM_PARAMS } from '../CompendiumList/params';
 import { isRowId } from '../../lib/validation';
 import { list } from '../../lib/search-params';
+import { typedPick, typedPickName } from '../../lib/typed-deity';
 import type { SearchParam } from '../../lib/types';
 import {
   defineSearchParams,
@@ -17,16 +18,14 @@ import {
 const { query, categories, categoryMode, celestialBodies, zodiac, elements } =
   COMPENDIUM_PARAMS.entries;
 
-const TYPED = 'typed:';
-
 /** A deity pick: a compendium deity's slug, or `typed:` and the name a spell holds. Anything else, and a repeat, is dropped. */
 function readDeityPicks(raw: Parameters<typeof list>[0]): string[] {
   const seen = new Set<string>();
   return list(raw).flatMap((pick) => {
-    const isTyped = pick.startsWith(TYPED);
-    const name = isTyped ? pick.slice(TYPED.length).trim() : pick;
+    const typedName = typedPickName(pick);
+    const name = typedName ?? pick;
     if (!name || name.includes(':')) return [];
-    const value = isTyped ? TYPED + name : name;
+    const value = typedName === null ? name : typedPick(name);
     const folded = value.toLocaleLowerCase();
     if (seen.has(folded)) return [];
     seen.add(folded);

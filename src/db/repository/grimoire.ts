@@ -231,27 +231,28 @@ export async function findGrimoireFacetCounts(
     }) as Promise<TRow[]>;
   };
   // A picker counts the pairs of its own kind, each value once however many spells' steps hold it.
+  const pairsOf = (kind: string) => [
+    {
+      type: 'inner' as const,
+      source: sql`(${correspondencePairs(membership, sql`vals.kind = ${kind}`)}) as corr`,
+      on: sql`corr.spell_id = ${spells.id}`,
+    },
+  ];
   const picker = (key: (typeof CORRESPONDENCE_PICKERS)[number][0], kind: string) =>
-    read(key, sql<string>`mode() within group (order by corr.label)`, sql`corr.folded`, undefined, [
-      {
-        type: 'inner',
-        source: sql`(${correspondencePairs(membership, sql`vals.kind = ${kind}`)}) as corr`,
-        on: sql`corr.spell_id = ${spells.id}`,
-      },
-    ]);
+    read(
+      key,
+      sql<string>`mode() within group (order by corr.label)`,
+      sql`corr.folded`,
+      undefined,
+      pairsOf(kind),
+    );
   const deityPicker = () =>
     read<DeityFacetCount>(
       'deities',
       sql<string>`mode() within group (order by corr.label)`,
       sql`corr.folded`,
       undefined,
-      [
-        {
-          type: 'inner',
-          source: sql`(${correspondencePairs(membership, sql`vals.kind = 'deity'`)}) as corr`,
-          on: sql`corr.spell_id = ${spells.id}`,
-        },
-      ],
+      pairsOf('deity'),
       {
         name: sql<string | null>`mode() within group (order by corr.name)`,
         tradition: sql<string | null>`max(corr.tradition)`,

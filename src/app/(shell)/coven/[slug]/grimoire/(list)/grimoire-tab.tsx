@@ -14,6 +14,8 @@ import { GRIMOIRE_PARAMS, VISIBILITIES, VISIBILITY_LABELS } from '@/components/G
 import type { GrimoireFacets, GrimoireListFilter } from '@/components/GrimoireList/types';
 import { NEW, opensNewSpell } from '@/components/AppShell/add-href';
 import { single } from '@/lib/search-params';
+import { capitalise, titleCase } from '@/lib/text';
+import { typedPickName } from '@/lib/typed-deity';
 import { pagerHrefs, withParam } from '@/lib/list-href';
 import { readPageCursors } from '@/lib/numbered-page';
 import { requireCovenMembership } from '@/lib/request-session';
@@ -35,15 +37,8 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 // each page whole. Dialogs: claude-docs/design-decisions/grimoire.md, "The spell builder is a modal".
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
-const TYPED = 'typed:';
-
 /** A deity slug read as words, for a compendium deity the compendium no longer holds: "testhecate-testgreek" is "Testhecate Testgreek". */
-const slugWords = (slug: string) =>
-  slug
-    .split('-')
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+const slugWords = (slug: string) => titleCase(slug.replace(/-/g, ' '));
 
 /** The compendium's name for each picked compendium deity no spell holds, read (cached) only when there is one. */
 async function unheldDeityNames(
@@ -51,7 +46,9 @@ async function unheldDeityNames(
   found: readonly { value: string }[] = [],
 ): Promise<ReadonlyMap<string, string>> {
   const held = new Set(found.map(({ value }) => value.toLowerCase()));
-  const wanted = picked.some((pick) => !pick.startsWith(TYPED) && !held.has(pick.toLowerCase()));
+  const wanted = picked.some(
+    (pick) => typedPickName(pick) === null && !held.has(pick.toLowerCase()),
+  );
   if (!wanted) return new Map();
   const deities = await readDeities();
   return new Map(deities.map(({ slug, name }) => [slug, name]));
@@ -81,9 +78,8 @@ function facetsOf(
   };
   const texts = (picked: readonly string[], found?: readonly { value: string; count: number }[]) =>
     choices(picked, found);
-  const capitalised = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
   const deityLabel = (pick: string) =>
-    pick.startsWith(TYPED) ? pick.slice(TYPED.length) : (deityNames.get(pick) ?? slugWords(pick));
+    typedPickName(pick) ?? deityNames.get(pick) ?? slugWords(pick);
   const deityRows = counts.deities ?? [];
   const deities = [
     ...deityRows.map(({ value, name, tradition, count }) => ({
@@ -107,7 +103,7 @@ function facetsOf(
     celestialBodies: texts(filter.celestialBodies, counts.celestialBodies),
     zodiac: texts(filter.zodiac, counts.zodiacSigns),
     deities,
-    elements: choices(filter.elements, counts.elements, capitalised),
+    elements: choices(filter.elements, counts.elements, capitalise),
     colors: texts(filter.colors, counts.colors),
   };
 }
