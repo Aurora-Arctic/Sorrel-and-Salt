@@ -11,7 +11,7 @@
       "settings": { "baseURL": "{env:LLAMA_BASE_URL}", "apiKey": "{env:LLAMA_API_KEY}" },
       "models": {
         "qwen4": { "name": "qwen4", "limit": { "context": 65536, "output": 16384 } },
-        "qwen38": { "name": "qwen38" }
+        "qwen3.8": { "name": "qwen3.8" }
       }
     }
   },
