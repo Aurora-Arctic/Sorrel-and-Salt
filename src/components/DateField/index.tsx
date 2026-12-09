@@ -10,7 +10,8 @@ import {
 } from './calendar';
 import { dayPickerModule } from './lazy-day-picker';
 import { CalendarPanel, dayBounds, useDayPopover } from './popover';
-import { dayWords, isoDay, today } from './day';
+import { dayWords, today } from './day';
+import { localIsoDay } from '../../lib/utc';
 import { preloadOnIntent } from '../../lib/use-lazy-module';
 import type { DateFieldProps } from './types';
 
@@ -69,7 +70,7 @@ export default function DateField({
               weekStartsOn={1}
               selected={selected}
               defaultMonth={
-                selected ?? last ?? (first && isoDay(first) > today() ? first : undefined)
+                selected ?? last ?? (first && localIsoDay(first) > today() ? first : undefined)
               }
               captionLayout="dropdown"
               components={{ Dropdown: CaptionDropdown, Chevron: CalendarChevron }}
@@ -81,14 +82,14 @@ export default function DateField({
               endMonth={last ?? new Date(now.getFullYear() + YEARS_AHEAD, 11)}
               disabled={dayBounds(first, last)}
               onSelect={(day) => {
-                onChange(isoDay(day));
+                onChange(localIsoDay(day));
                 closeAndFocus();
               }}
               classNames={CALENDAR_CLASS_NAMES}
             />
           )}
           {/* Hidden when max is before today or min after it, so a refused day is never offered. */}
-          {(!last || isoDay(last) >= today()) && (!first || isoDay(first) <= today()) && (
+          {(!last || localIsoDay(last) >= today()) && (!first || localIsoDay(first) <= today()) && (
             <div className="calendar-panel__footer">
               <button
                 type="button"

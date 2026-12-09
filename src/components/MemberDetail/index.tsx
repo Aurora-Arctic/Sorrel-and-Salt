@@ -53,7 +53,7 @@ const MemberDetail = ({
         <div>
           <dt>Joined</dt>
           <dd>
-            <Day at={member.joinedAt} />
+            <Day at={member.joinedAt} long />
           </dd>
         </div>
         {member.invitedBy && (
@@ -66,7 +66,7 @@ const MemberDetail = ({
           <div>
             <dt>Updated</dt>
             <dd>
-              by <strong>{member.updatedBy}</strong> on <Day at={member.updatedAt} />
+              by <strong>{member.updatedBy}</strong> on <Day at={member.updatedAt} long />
             </dd>
           </div>
         )}

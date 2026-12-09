@@ -576,7 +576,7 @@ function saveRefusal(operation: string, variables: Record<string, unknown>) {
         {
           path: ['endRedirect'],
           message:
-            '"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until 4 April 2027, 00:00 UTC — confirm to end that redirect',
+            '"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until 4 April 2027, 12:00\u00a0am UTC — confirm to end that redirect',
         },
       ],
     });

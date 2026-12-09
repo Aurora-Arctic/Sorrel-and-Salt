@@ -13,7 +13,8 @@ import {
   useMockHandlers,
 } from '../../../.storybook/mock-api';
 import { press, useSteps } from '../../../.storybook/press';
-import { isoDay, dayWords, today } from '../DateField/day';
+import { dayWords, today } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import EditWorkingAction from '../SpellWorkings/edit-working';
 import RecordWorkingButton, { CompleteWorkingAction } from '.';
 import type { EditableWorking, WorkingStep } from './types';
@@ -173,7 +174,7 @@ const Edit = ({
 const weekAhead = (): string => {
   const day = new Date(`${today()}T00:00:00Z`);
   day.setUTCDate(day.getUTCDate() + 7);
-  return isoDay(day);
+  return localIsoDay(day);
 };
 
 const DatedAhead = (): ReactElement => {

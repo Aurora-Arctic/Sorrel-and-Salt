@@ -8,7 +8,8 @@ import {
   CalendarIcon,
   parseDay,
 } from '../DateField/calendar';
-import { dayCount, isoDay, shortDayWords as shortWords } from '../DateField/day';
+import { dayCount, shortDayWords as shortWords } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { CalendarPanel, dayBounds, useDayPopover } from '../DateField/popover';
 import { preloadOnIntent } from '../../lib/use-lazy-module';
@@ -112,7 +113,7 @@ export default function DateRangeField({
 
   const pick = (day: Date) => {
     setPickCount((count) => count + 1);
-    const picked = isoDay(day);
+    const picked = localIsoDay(day);
     if (pending === null) {
       setPending(picked);
       onChange({ from: picked, to: '' });

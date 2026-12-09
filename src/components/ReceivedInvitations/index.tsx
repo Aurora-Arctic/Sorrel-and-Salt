@@ -47,7 +47,7 @@ const ReceivedInvitations = ({
             {
               heading: 'Expires',
               className: 'received-invitations__expires',
-              cell: (invitation) => <LocalTime at={invitation.expiresAt} long />,
+              cell: (invitation) => <LocalTime at={invitation.expiresAt} />,
             },
             {
               heading: 'Answer',

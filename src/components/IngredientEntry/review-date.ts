@@ -1,13 +1,8 @@
 import type { IngredientDetail } from '@/modules/ingredients';
+import { shortDayInZone } from '@/lib/utc';
 
-/** The day, as LastEdit prints one, in UTC so the server's zone cannot move it. */
-export const reviewDay = (at: string): string =>
-  new Date(at).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+/** The day a stored review time falls on, in UTC so the server's zone cannot move it. */
+export const reviewDay = (at: string): string => shortDayInZone(new Date(at), 'UTC');
 
 export function reviewedAtOf({
   entry,

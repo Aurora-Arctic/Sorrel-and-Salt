@@ -3,7 +3,7 @@
 import { type ReactElement, useId } from 'react';
 import { useFilterDraft, useSearchDraft } from '../FilterForm/use-filter-draft';
 import { ComboboxSelect } from '../Combobox/select';
-import { isoDay } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import DateRangeField from '../DateRangeField';
 import type { DayRange, QuickPick } from '../DateRangeField/types';
 import { FieldShell } from '../Field/shell';
@@ -41,13 +41,13 @@ const countOf = ({ status, mintedFrom, mintedTo, expiresFrom, expiresTo }: Held)
 const day = (shift: number): string => {
   const at = new Date();
   at.setDate(at.getDate() + shift);
-  return isoDay(at);
+  return localIsoDay(at);
 };
 const monthOf = (shift: number): DayRange => {
   const at = new Date();
   return {
-    from: isoDay(new Date(at.getFullYear(), at.getMonth() + shift, 1)),
-    to: isoDay(new Date(at.getFullYear(), at.getMonth() + shift + 1, 0)),
+    from: localIsoDay(new Date(at.getFullYear(), at.getMonth() + shift, 1)),
+    to: localIsoDay(new Date(at.getFullYear(), at.getMonth() + shift + 1, 0)),
   };
 };
 const MINTED_PICKS: QuickPick[] = [

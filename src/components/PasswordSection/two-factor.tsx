@@ -9,6 +9,7 @@ import { TOO_MANY_ATTEMPTS, WRONG_CODE, rateLimited } from '../../lib/auth-messa
 import { useLeaveGuard } from '../../lib/navigation';
 import { codeDigits } from '../../lib/formats';
 import { saveFile } from '../../lib/save-file';
+import { longDayInZone } from '../../lib/utc';
 import { SITE_NAME, SITE_TITLE_NAME } from '../../lib/site';
 import BusyButton from '../BusyButton';
 import { CodeField } from '../Field';
@@ -94,7 +95,7 @@ function printCodes(codes: string[], email: string | undefined): void {
   add('style', PRINT_STYLE, doc.head);
   add('h1', `${SITE_NAME} Backup Codes`);
   if (email) add('p', email);
-  add('p', new Date().toLocaleDateString(undefined, { dateStyle: 'long' }));
+  add('p', longDayInZone(new Date()));
   add('p', "Each code signs you in once, if you can't use your authenticator app.");
   const list = add('ul', '');
   for (const backupCode of codes) add('code', backupCode, add('li', '', list));

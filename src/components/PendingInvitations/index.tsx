@@ -35,7 +35,7 @@ const PendingInvitations = ({
                 </>
               ) : (
                 <>
-                  Expires <LocalTime at={expiresAt} long />
+                  Expires <LocalTime at={expiresAt} />
                 </>
               ),
           },
