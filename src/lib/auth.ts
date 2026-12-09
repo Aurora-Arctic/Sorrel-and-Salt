@@ -26,7 +26,14 @@ import { db } from '../db/connection';
 import { workspaceMembers } from '../modules/coven/schema/workspaces';
 import { users } from '../modules/identity/schema/users';
 import { defaultPasskeyName } from './passkey-name';
-import { findDemoWorkspace, removePasskeyKeepingAWayIn } from '../db/repository';
+import { revokeOtherSessions } from './other-sessions';
+import {
+  LOCKOUT_IDENTIFIER_PREFIX,
+  RESET_TOKEN_SECONDS,
+  findDemoWorkspace,
+  hashLockoutIdentifier,
+  removePasskeyKeepingAWayIn,
+} from '../db/repository';
 import {
   sessions,
   accounts,
@@ -49,7 +56,7 @@ import { emailPagePath, returnPathOf } from './account-email';
 import { LAST_USED_PROVIDER_COOKIE, SIGN_IN_TO_VERIFY_PATH } from './sign-in';
 import { signedInLanding } from './landing';
 import { e2eTrustedOrigins, plainSessionCookie } from './e2e-session-cookie';
-import { impersonation, impersonationEnabled } from './impersonation';
+import { impersonation, impersonationEnabled, impersonationTargetRefused } from './impersonation';
 import { breachedPasswordCheck } from './breached-password';
 import { HELD_PASSWORD_FIELDS } from './held-password-paths';
 import { isFreshSession } from './session-fresh';
@@ -170,6 +177,20 @@ const actingUser = defineRequestState<string | undefined>(() => undefined);
 // Set by the update hook when it writes a change link's swap, so the hooks that follow know the swap verified the row.
 const addressSwapped = defineRequestState<boolean>(() => false);
 
+async function refuseUnfitTarget(ctx: HookContext) {
+  // Only a keeper is told: this hook runs before the plugin's own check, and anyone else's 403 would mark the id as deleted.
+  const session = await sessionOf(ctx);
+  if (session?.user.role !== 'admin') return;
+  const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
+  if (typeof userId !== 'string') return;
+  const target = await ctx.context.internalAdapter.findUserById(userId);
+  if (target && impersonationTargetRefused(target as { id: string; deletedAt?: Date | null }))
+    throw new APIError('FORBIDDEN', { message: 'This user cannot be impersonated' });
+}
+
+// Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
+const twoFactorTurnedOn = defineRequestState<boolean>(() => false);
+
 // Refusals are logged by user id, never address: a sign-in page must not
 // reveal that an address is special.
 const UNQUALIFIED = new Set<PrimaryAdminOutcome>([
@@ -279,6 +300,7 @@ async function keepAWayIn(ctx: HookContext) {
       message: 'This passkey is the only way to sign in to this account, so it cannot be removed',
     });
   }
+  await revokeOtherSessions(ctx);
   return ctx.json({ status: true });
 }
 
@@ -334,9 +356,6 @@ async function mailExistingHolder({ user }: { user: { id: string } }) {
     origin: endpointOrigin(),
   });
 }
-
-/** How long a reset link lasts. Short, because Better Auth stores the reset token unhashed in `verifications`. */
-const RESET_TOKEN_SECONDS = 15 * 60;
 
 function endpointOrigin(): string {
   return new URL(getCurrentAuthEndpointContext().context.baseURL).origin;
@@ -427,13 +446,7 @@ async function countFailure(ctx: HookContext, userId: string) {
 async function mailLockNotice(ctx: HookContext, userId: string, length: number) {
   const user = await ctx.context.internalAdapter.findUserById(userId);
   if (!user?.emailVerified || isPlaceholderEmail(user.email)) return;
-  const token = randomBytes(18).toString('base64url');
-  await ctx.context.internalAdapter.createVerificationValue({
-    value: user.id,
-    identifier: `reset-password:${token}`,
-    expiresAt: new Date(Date.now() + RESET_TOKEN_SECONDS * 1000),
-  });
-  // The job reads this token back when it sends, so the run carries the account id alone.
+  // The job mints the link's token when it sends, so the run carries the account id alone.
   await scheduleSecretLinkMail({
     kind: 'lockout',
     userId: user.id,
@@ -586,6 +599,13 @@ export const auth = betterAuth({
     usePlural: true,
     schema: { users, sessions, accounts, verifications, rateLimits, passkeys, twoFactors },
   }),
+  // Only the lockout mail's reset rows are stored as hashes; every other identifier stays as Better Auth writes it.
+  verification: {
+    storeIdentifier: {
+      default: 'plain',
+      overrides: { [LOCKOUT_IDENTIFIER_PREFIX]: { hash: hashLockoutIdentifier } },
+    },
+  },
   // Better Auth's default, stated so a bump cannot move it; counted in the database, as each instance would otherwise
   // count alone (claude-docs/auth/rate-limiting.md, "Rate limiting").
   rateLimit: {
@@ -739,6 +759,8 @@ export const auth = betterAuth({
       // Declared so the update hook below can set it at the swap; the account notice job clears it.
       formerEmail: { type: 'string', required: false, input: false, returned: false },
       // NOT NULL with no database default, so every insert must supply these.
+      // Declared so the impersonation check can read it; Better Auth's own lookup ignores deletion.
+      deletedAt: { type: 'date', required: false, input: false, returned: false },
       createdBy: { type: 'string', input: false, returned: false },
       updatedBy: { type: 'string', input: false, returned: false },
     },
@@ -753,6 +775,7 @@ export const auth = betterAuth({
       if (PASSKEY_VERIFY_PATHS.has(ctx.path)) return pinPasskeyOrigin(ctx);
       if (ctx.path === '/passkey/delete-passkey') return keepAWayIn(ctx);
       if (ctx.path === '/sign-up/email') return answerHeldSignUp(ctx);
+      if (ctx.path === '/admin/impersonate-user') return refuseUnfitTarget(ctx);
     }),
     after: createAuthMiddleware(async (ctx) => {
       // A new account answers with the same body a held address does; only its session cookie differs.
@@ -874,6 +897,10 @@ export const auth = betterAuth({
           await claimForVerifiedAccount(user, ctx);
           if ((await hasRequestState()) && (await addressSwapped.get())) {
             await finishVerifiedAddress(user, ctx?.request);
+            if (ctx) await revokeOtherSessions(ctx);
+          }
+          if (ctx && (await hasRequestState()) && (await twoFactorTurnedOn.get())) {
+            await revokeOtherSessions(ctx);
           }
         },
         // The same self-stamp as the create hook, outside `withAudit` for the
@@ -901,6 +928,7 @@ export const auth = betterAuth({
             data.verificationSentAt = null;
             await addressSwapped.set(true);
           }
+          if (patch.twoFactorEnabled === true) await twoFactorTurnedOn.set(true);
           // And the address being left is held for its notice, which reads it from the row.
           const leaving =
             typeof patch.email === 'string' && actor

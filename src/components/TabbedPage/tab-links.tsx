@@ -43,8 +43,11 @@ const TabLinks = ({ tabs, open: openTab }: TabLinksProps): ReactElement => {
       shape.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
       const box = row.getBoundingClientRect();
       const tab = link.getBoundingClientRect();
-      row.scrollLeft +=
-        tab.left + tab.width / 2 - (box.left + row.clientLeft + row.clientWidth / 2);
+      // The row stays where it is while the tab shows; otherwise it moves only as far as brings the tab fully into view.
+      const start = box.left + row.clientLeft;
+      if (tab.right > start + row.clientWidth)
+        row.scrollLeft += tab.right - (start + row.clientWidth);
+      else if (tab.left < start) row.scrollLeft += tab.left - start;
       // Placed before the slide is switched on, so the first placing does not slide in from the row's start.
       if (!row.hasAttribute('data-sliding')) {
         void shape.offsetWidth;
@@ -60,6 +63,26 @@ const TabLinks = ({ tabs, open: openTab }: TabLinksProps): ReactElement => {
     observer.observe(link);
     return () => observer.disconnect();
   }, [marked]);
+  // A fade at each edge where tabs are hidden (claude-docs/components/tabbed-page.md, "The fade cue"): the row's own attributes, read by its mask.
+  useLayoutEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    const cue = () => {
+      const hidden = row.scrollWidth - row.clientWidth;
+      const at = Math.abs(row.scrollLeft);
+      row.toggleAttribute('data-clip-start', hidden > 1 && at > 1);
+      row.toggleAttribute('data-clip-end', hidden > 1 && at < hidden - 1);
+    };
+    cue();
+    row.addEventListener('scroll', cue, { passive: true });
+    if (typeof ResizeObserver === 'undefined') return () => row.removeEventListener('scroll', cue);
+    const observer = new ResizeObserver(cue);
+    observer.observe(row);
+    return () => {
+      row.removeEventListener('scroll', cue);
+      observer.disconnect();
+    };
+  }, [tabs]);
   return (
     <ul ref={track} className="tabbed-page__row" aria-busy={pending || undefined}>
       <li ref={pill} className="tabbed-page__pill" aria-hidden="true" />

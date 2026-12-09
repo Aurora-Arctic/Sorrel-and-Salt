@@ -121,9 +121,7 @@ const AttemptList = ({ batchId }: { batchId: string }): ReactElement => {
   const reading = loading && attempts.length === 0;
   return (
     <>
-      <p>
-        Every card listed here already admits nobody. Further tries are refused and counted here.
-      </p>
+      <p>Each card here already admits nobody. Further tries are refused and counted below.</p>
       {reading ? (
         <LoadingStatus>
           <CardAttemptsBodySkeleton />

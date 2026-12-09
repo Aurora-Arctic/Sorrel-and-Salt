@@ -122,6 +122,23 @@
   }
 }
 
+// Stacked, the short facts (the four marks, Terms and Signed Up) pair up two to a line while Name, Email and Role
+// keep a line each, so a card is about half as tall.
+@include container-to(data-table, #{$table-stack-width}) {
+  .user-list .data-table--stack > tbody > tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: space(3) space(4);
+  }
+
+  .user-list .data-table--stack > tbody > tr > :is(td, th) {
+    grid-column: 1 / -1;
+  }
+
+  .user-list .data-table--stack > tbody > tr > :is(.user-list__mark-column, .user-list__fact) {
+    grid-column: auto;
+  }
+}
+
 // The Impersonate column: the shared dangerous-action column (`row-action-column`), red since it
 // acts as someone else. Still sticky with the admin column at 80rem, since the frame scrolls only
 // from about 77rem of table.

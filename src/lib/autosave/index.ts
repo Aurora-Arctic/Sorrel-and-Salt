@@ -1,5 +1,5 @@
 export { RETRY_DELAYS_MS, useAutosave } from './use-autosave';
-export { clearMirror, mirrorKey, readMirror, writeMirror } from './mirror';
+export { clearAllMirrors, clearMirror, mirrorKey, readMirror, writeMirror } from './mirror';
 export type {
   AutosaveOptions,
   AutosaveStatus,

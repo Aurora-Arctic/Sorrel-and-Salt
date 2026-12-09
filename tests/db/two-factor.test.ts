@@ -4,7 +4,7 @@ import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader } from '../support/oauth';
 import { asTouch } from '../support/db/touch-row';
 import { importAuth } from '../support/auth-module';
-import { get, post, pwnedRange } from '../support/password';
+import { get, isSignedIn, post, pwnedRange } from '../support/password';
 import { totpCode, wrongTotpCode } from '../support/two-factor';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
@@ -233,6 +233,22 @@ describe('Story 75: turning two-factor on and off', () => {
       200,
     );
     expect(await twoFactorEnabled()).toBe(false);
+  });
+
+  it('ends every other session of the account once it turns on, and keeps the one that turned it on', async () => {
+    const cookie = await notEnrolled();
+    const other = await signedInSession();
+    // The preconditions: two distinct sessions of the one account, both live before two-factor turns on.
+    expect(other).not.toBe(cookie);
+    expect(await sessionCount()).toBe(2);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
+    expect(await isSignedIn(auth, other)).toBe(true);
+
+    const { cookie: kept } = await enrolled(cookie);
+
+    expect(await twoFactorEnabled()).toBe(true);
+    expect(await isSignedIn(auth, other)).toBe(false);
+    expect(await isSignedIn(auth, kept)).toBe(true);
   });
 });
 

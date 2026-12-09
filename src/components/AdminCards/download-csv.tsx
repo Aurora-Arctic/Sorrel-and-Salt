@@ -8,7 +8,14 @@ import { saveFile } from '../../lib/save-file';
 // Download CSV: reads the arrivals as one string through GraphQL, then hands it to the browser as a file. The button stays enabled while busy, so it keeps the focus; a second press does nothing. A failure
 // is the button's click feedback, so it is read where the press was, not in the heading's action slot.
 
-const DownloadCsv = ({ read }: { read: () => Promise<string> }): ReactElement => {
+const DownloadCsv = ({
+  read,
+  empty = false,
+}: {
+  read: () => Promise<string>;
+  /** The list has no row, so there is nothing to download. */
+  empty?: boolean;
+}): ReactElement => {
   const {
     anchorRef,
     run,
@@ -29,6 +36,7 @@ const DownloadCsv = ({ read }: { read: () => Promise<string> }): ReactElement =>
         ref={anchorRef}
         className="btn btn--solid"
         busy={busy}
+        disabled={empty}
         busyLabel="Preparing"
         onClick={() => void run()}
       >

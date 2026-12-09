@@ -1406,7 +1406,7 @@ The owner chose that the six secret-link mails go through a retried job, with a 
 
 - **The sign-up and resend verification link** is re-signed in the step with `createEmailVerificationToken`, under `verificationSigningSecret()` (`src/lib/auth-secrets.ts`), which picks the secret as Better Auth picks `ctx.secret`. The link is good for the full lifetime from the moment it is sent. A row verified meanwhile gets nothing.
 - **The password reset link** carries the newest unexpired `reset-password:` token Better Auth stored in `verifications` for the account (`findNewestResetToken`). Better Auth already stores that token unhashed, which is why it lasts 15 minutes; nothing new is stored.
-- **The lockout mail** still mints its reset token in the hook, as Better Auth's own reset does, and its step reads it back the same way.
+- **The lockout mail** mints its reset token in its step, as `lock.` and a random value, and stores only its hash (`verification.storeIdentifier` for the `reset-password:lock.` prefix), so nothing can read the token back. The ordinary reset still stores its token plain, and its step reads it back.
 
 `scheduleSecretLinkMail` (`services/secret-link-start.ts`) starts the run. While `MAIL_TRANSPORT` is unset, or when the run cannot be started, it builds the mail in the request and tries it once through `send`.
 

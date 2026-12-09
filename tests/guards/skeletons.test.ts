@@ -158,7 +158,7 @@ describe('the skeleton registry', () => {
     expect(hostOf('src/app/(shell)/keepers/(people)/users/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(shell)/curator/compendium/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/help/search/page.tsx')).toBe('help');
-    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('main');
+    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/compendium/page.tsx')).toBe('main');
     expect(hostOf('src/app/(shell)/coven/new/page.tsx')).toBe('main');
     expect(wrong).toEqual([]);

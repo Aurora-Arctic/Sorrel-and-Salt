@@ -103,6 +103,8 @@ export interface ArrivalsFilterProps {
 
 export interface ArrivalsActionsProps {
   filter?: ArrivalsFilter;
+  /** No sign-up matches the filter, so Download CSV waits. */
+  empty?: boolean;
 }
 
 export type Held = Omit<CardsFilter, 'batch'>;

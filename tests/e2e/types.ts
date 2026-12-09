@@ -182,3 +182,10 @@ export interface SortableRow {
 }
 
 export type Rgba = [number, number, number, number];
+
+/** Where a keeper tab strip opens: at its start, or scrolled so the current tab shows at its right-hand edge. */
+export type TabStripOpens =
+  /** The current tab fits with the row at its start. */
+  | { at: 'start' }
+  /** The current tab is hidden at the start; `pastCentre` says centring it would scroll further than the right edge does. */
+  | { at: 'end'; pastCentre: boolean };

@@ -48,6 +48,7 @@ export const STATEMENT_LABELS: {
 const RolePermissionTable = (): ReactElement => (
   <figure className="figure help-widget">
     <TableFrame label="What Each Role May Do">
+      {/* Not DataTable: it has no row-header cells, and this grid reads by row and by column. */}
       <table className="data-table">
         <caption className="visually-hidden">What Each Role May Do</caption>
         <thead>

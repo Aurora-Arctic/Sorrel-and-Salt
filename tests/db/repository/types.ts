@@ -1,4 +1,5 @@
-import type { IngredientFacets } from '@/db/repository';
+import type { AuditWriter, IngredientFacets } from '@/db/repository';
+import type { Membership } from '@/modules/coven';
 import type { A } from '../../support/as-user';
 import type { listCompendium } from '@/modules/ingredients';
 import type { PageCount } from '@/lib/types';
@@ -31,3 +32,10 @@ export type User = typeof A;
 export type Kind = keyof IngredientFacets;
 
 export type ListFilter = Parameters<typeof listCompendium>[0];
+
+/** One of the by-id spell writers, called inside a `withAudit` transaction with the proof and the spell id. */
+export type SpellWrite = (
+  write: AuditWriter,
+  membership: Membership,
+  id: string,
+) => Promise<unknown[]>;
