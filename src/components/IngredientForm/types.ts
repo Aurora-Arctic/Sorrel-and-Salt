@@ -250,6 +250,13 @@ export interface IngredientSend {
   shown?: boolean;
 }
 
+export interface IngredientWritesParams {
+  workspaceId: string | null;
+  form: RefObject<HTMLFormElement | null>;
+  savedIdRef: RefObject<string | null>;
+  revisionRef: RefObject<number | null>;
+}
+
 export interface RedirectQuestion {
   message: string;
   input: IngredientFormInput;
