@@ -1,54 +1,25 @@
 'use client';
 
-import { rawValidator } from '../../lib/typed-resolver';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import {
-  type KeyboardEvent,
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import {
-  FormProvider,
-  type FieldPath,
-  type Resolver,
-  useController,
-  useForm,
-  useFormContext,
-  useWatch,
-} from 'react-hook-form';
+import { type KeyboardEvent, type ReactElement, useEffect, useId, useMemo, useRef } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
-
-import IconTip from '../IconTip';
-import InfoTip from '../InfoTip';
 import Notice from '../Notice';
-import { RemoveIcon } from './icons';
-import { REFERENCE_KINDS, type ReferenceKind } from '@/modules/ingredients/schema/ingredient-enums';
-import { ReferenceInput } from '@/modules/ingredients/validation/reference';
-import { FORMAT_OF, latestDay } from '@/modules/ingredients/validation/reference-format';
+import { FORMAT_OF } from '@/modules/ingredients/validation/reference-format';
 import {
-  DateFieldShell,
   FormActions,
   FormHistoryButtons,
   FormErrorSummary,
   FormHistoryContext,
   SelectField,
-  SwitchField,
   TextField,
-  useField,
   useFormHistory,
 } from '../Field';
 import { HeaderSlotContext } from '../Modal';
-import type { ReferenceQuery } from '../../gql/graphql';
 import type {
   EditSourcePanelProps,
   PanelFormProps,
   ReferenceFieldName,
-  ReferenceFieldSpec,
   ReferenceFormValues,
   ReferencePanelProps,
   ReferenceSendInput,
@@ -57,241 +28,20 @@ import type {
 import { useReportPanelChanges } from './panel-changes';
 import { placeServerIssues } from '../../lib/graphql-failure';
 import { CreateReferenceDocument, UpdateReferenceDocument, ReferenceDocument } from './documents';
+import {
+  EMPTY_REFERENCE,
+  KIND_OPTIONS,
+  FIELDS_OF,
+  FIELD_NAMES,
+  shownFor,
+  referenceValuesOf,
+  referenceResolver,
+} from './reference-fields';
+import { PanelHead, HowToCite, ReferenceDayField, ScholarlyField } from './reference-panel-parts';
 
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
 // A fieldset running its own react-hook-form, as a <form> cannot nest in the ingredient's; opened
 // on a recorded source it edits that one (claude-docs/components/ingredient-form.md, "The new reference panel").
-
-const EMPTY_REFERENCE: ReferenceFormValues = {
-  kind: '',
-  title: '',
-  authors: '',
-  container: '',
-  contributors: '',
-  edition: '',
-  volume: '',
-  issue: '',
-  series: '',
-  place: '',
-  publisher: '',
-  published: '',
-  pages: '',
-  host: '',
-  url: '',
-  modified: '',
-  accessed: '',
-  note: '',
-  scholarly: false,
-};
-
-/** The kinds as a reader would name them, in the enum's order. */
-const KIND_LABELS: Record<ReferenceKind, string> = {
-  book: 'Book',
-  chapter: 'Chapter in a Book',
-  article: 'Journal Article',
-  entry: 'Reference-Work Entry',
-  web_page: 'Web Page',
-};
-
-const KIND_OPTIONS = REFERENCE_KINDS.map((kind) => ({ value: kind, label: KIND_LABELS[kind] }));
-
-// No field carries a hint: how to cite is one How to Cite tip at the panel's head, and a placeholder is
-// only a short sample (claude-docs/components/info-tip.md, claude-docs/components/ingredient-form.md).
-const title = (label: string): ReferenceFieldSpec => ({
-  name: 'title',
-  label,
-  required: true,
-  placeholder: 'Add a Title',
-});
-const container = (label: string, required: boolean, placeholder: string): ReferenceFieldSpec => ({
-  name: 'container',
-  label,
-  required,
-  placeholder,
-});
-const AUTHORS: ReferenceFieldSpec = {
-  name: 'authors',
-  label: 'Authors',
-  placeholder: 'Shelley, Mary',
-};
-const CONTRIBUTORS: ReferenceFieldSpec = {
-  name: 'contributors',
-  label: 'Contributors',
-  placeholder: 'Add Contributors',
-};
-const EDITION: ReferenceFieldSpec = {
-  name: 'edition',
-  label: 'Edition',
-  placeholder: '2nd ed.',
-};
-const VOLUMES: ReferenceFieldSpec = {
-  name: 'volume',
-  label: 'Volume',
-  placeholder: 'Vol. 2',
-};
-const SERIES: ReferenceFieldSpec = {
-  name: 'series',
-  label: 'Series',
-  placeholder: 'Add a Series',
-};
-const PLACE: ReferenceFieldSpec = {
-  name: 'place',
-  label: 'Place',
-  placeholder: 'London',
-};
-const PUBLISHER: ReferenceFieldSpec = {
-  name: 'publisher',
-  label: 'Publisher',
-  placeholder: 'Add a Publisher',
-};
-const published = (required = false): ReferenceFieldSpec => ({
-  name: 'published',
-  label: 'Published',
-  required,
-  placeholder: '1985',
-});
-const PAGES: ReferenceFieldSpec = {
-  name: 'pages',
-  label: 'Pages',
-  placeholder: '112–30',
-};
-const HOST: ReferenceFieldSpec = {
-  name: 'host',
-  label: 'Read Through',
-  placeholder: 'Perseus',
-};
-const url = (required = false): ReferenceFieldSpec => ({
-  name: 'url',
-  label: 'Address',
-  required,
-  placeholder: 'https://',
-  type: 'url',
-  inputMode: 'url',
-});
-const MODIFIED: ReferenceFieldSpec = { name: 'modified', label: 'Last Modified', type: 'date' };
-const accessed = (required = false): ReferenceFieldSpec => ({
-  name: 'accessed',
-  label: 'Accessed',
-  required,
-  type: 'date',
-});
-const NOTE: ReferenceFieldSpec = {
-  name: 'note',
-  label: 'Note',
-  placeholder: 'Add a Note',
-};
-
-const ONLINE = [HOST, url(), MODIFIED, accessed(), NOTE];
-
-/**
- * Each kind's fields, in the order the citation prints them: what
- * `renderCitation` reads for it (`src/lib/citation.ts`), so the panel offers
- * nothing the citation would drop, and requires what the schema refuses.
- */
-const FIELDS_OF: Record<ReferenceKind, readonly ReferenceFieldSpec[]> = {
-  book: [
-    title('Title'),
-    AUTHORS,
-    CONTRIBUTORS,
-    EDITION,
-    VOLUMES,
-    SERIES,
-    PLACE,
-    PUBLISHER,
-    published(true),
-    ...ONLINE,
-  ],
-  chapter: [
-    title('Chapter Title'),
-    container('Book', true, 'Name the book'),
-    AUTHORS,
-    CONTRIBUTORS,
-    PAGES,
-    EDITION,
-    VOLUMES,
-    SERIES,
-    PLACE,
-    PUBLISHER,
-    published(),
-    ...ONLINE,
-  ],
-  article: [
-    title('Article Title'),
-    container('Journal', true, 'Name the journal'),
-    AUTHORS,
-    { name: 'volume', label: 'Volume', placeholder: 'Add a Volume' },
-    { name: 'issue', label: 'Issue', placeholder: 'Add an Issue' },
-    published(),
-    PAGES,
-    ...ONLINE,
-  ],
-  entry: [
-    title('Entry'),
-    container('Reference Work', true, 'Name the work'),
-    AUTHORS,
-    EDITION,
-    CONTRIBUTORS,
-    PLACE,
-    PUBLISHER,
-    published(),
-    ...ONLINE,
-  ],
-  web_page: [
-    title('Page Title'),
-    container('Site', false, 'Name the site'),
-    AUTHORS,
-    PUBLISHER,
-    published(),
-    MODIFIED,
-    url(true),
-    accessed(true),
-    NOTE,
-  ],
-};
-
-const FIELD_NAMES = Object.keys(EMPTY_REFERENCE).filter(
-  (name): name is ReferenceFieldName => name !== 'kind' && name !== 'scholarly',
-);
-
-const shownFor = (kind: ReferenceKind | ''): ReadonlySet<ReferenceFieldName> =>
-  new Set(kind === '' ? ['title'] : FIELDS_OF[kind].map(({ name }) => name));
-
-/**
- * The values as the mutation takes them: the chosen kind's fields as typed and every other field
- * null; a blank day goes as null, since `LocalDate` takes no empty text.
- */
-function toReferenceInput(values: ReferenceFormValues): ReferenceSendInput {
-  const shown = shownFor(values.kind);
-  const input: Record<string, string | null> = {};
-  for (const name of FIELD_NAMES) {
-    const blankDay = (name === 'modified' || name === 'accessed') && values[name] === '';
-    input[name] = shown.has(name) && !blankDay ? values[name] : null;
-  }
-  return {
-    ...input,
-    kind: values.kind as ReferenceKind,
-    title: values.title,
-    scholarly: values.scholarly,
-  };
-}
-
-function referenceValuesOf(source: ReferenceQuery['reference']): ReferenceFormValues {
-  const values: ReferenceFormValues = {
-    ...EMPTY_REFERENCE,
-    kind: source.kind,
-    scholarly: source.scholarly,
-  };
-  for (const name of FIELD_NAMES) values[name] = source[name] ?? '';
-  return values;
-}
-
-const validate = rawValidator<ReferenceFormValues, ReferenceSendInput>(ReferenceInput);
-
-const referenceResolver: Resolver<ReferenceFormValues, unknown, ReferenceSendInput> = (
-  values,
-  context,
-  options,
-) => validate(toReferenceInput(values), context, options);
 
 /**
  * The panel: a new source, or with `editing`, that source, read whole by id
@@ -302,76 +52,6 @@ export default function ReferencePanel(props: ReferencePanelProps): ReactElement
     <EditSourcePanel {...props} editing={props.editing} />
   ) : (
     <PanelForm {...props} defaults={EMPTY_REFERENCE} />
-  );
-}
-
-/**
- * The panel's head, one line: its title, then at the end edge its Undo and Redo, any tip, and a ×
- * that closes it as Cancel does (claude-docs/components/ingredient-form.md, "The new reference panel").
- */
-function PanelHead({
-  legend,
-  held = false,
-  onClose,
-  tip,
-  history,
-  children,
-}: {
-  legend: string;
-  held?: boolean;
-  onClose: () => void;
-  tip?: ReactNode;
-  history?: ReactNode;
-  children?: ReactNode;
-}): ReactElement {
-  return (
-    <div className="ingredient-form__panel-head">
-      {children}
-      <div className="ingredient-form__panel-end">
-        {history}
-        {tip}
-        <IconTip tip="Close">
-          <button
-            type="button"
-            className="ingredient-form__icon-button"
-            aria-label={`Close ${legend}`}
-            disabled={held}
-            onClick={onClose}
-          >
-            <RemoveIcon />
-          </button>
-        </IconTip>
-      </div>
-    </div>
-  );
-}
-
-/**
- * How to cite, said once for the whole panel and named by its `aria-describedby`, one rule to a
- * line (claude-docs/components/ingredient-form.md, "The new reference panel").
- */
-const CITE_RULES = [
-  'Names as printed, the first author inverted (Shelley, Mary).',
-  'Edition and volume as printed (2nd ed., Vol. 2).',
-  'Contributors as a sentence (Translated by Angela Hall).',
-  'A date as precise as the source gives it.',
-  'Underscores round a title inside a title italicise it (_Hamlet_).',
-  'A note prints after the citation, in brackets.',
-];
-
-function HowToCite({ id }: { id: string }): ReactElement {
-  return (
-    <InfoTip id={id} label="How to Cite">
-      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- these sit in a tooltip bubble as phrasing content; a ul would break the paragraph around it */}
-      <span role="list" className="ingredient-form__cite-rules">
-        {CITE_RULES.map((rule) => (
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- these sit in a tooltip bubble as phrasing content; an li would break the paragraph around it
-          <span key={rule} role="listitem" className="ingredient-form__cite-rule">
-            {rule}
-          </span>
-        ))}
-      </span>
-    </InfoTip>
   );
 }
 
@@ -406,56 +86,6 @@ function EditSourcePanel({ editing, ...props }: EditSourcePanelProps): ReactElem
         </button>
       </div>
     </fieldset>
-  );
-}
-
-/**
- * A day, picked from a calendar that offers none past tomorrow, the latest the server accepts. An optional
- * day can be cleared again, as the calendar has no way to unpick one.
- */
-function ReferenceDayField({ spec }: { spec: ReferenceFieldSpec }): ReactElement {
-  const name = spec.name as FieldPath<ReferenceFormValues>;
-  const { control } = useFormContext<ReferenceFormValues>();
-  const { field } = useController({ control, name });
-  const description = useField<ReferenceFormValues>(name);
-  const [latest] = useState(() => latestDay());
-  const value = typeof field.value === 'string' ? field.value : '';
-  return (
-    <DateFieldShell
-      description={description}
-      label={spec.label}
-      required={spec.required}
-      value={value}
-      max={latest}
-      onChange={field.onChange}
-      action={
-        value !== '' && !spec.required ? (
-          <button
-            type="button"
-            className="field__label-action"
-            aria-label={`Clear ${spec.label}`}
-            onClick={() => field.onChange('')}
-          >
-            Clear
-          </button>
-        ) : undefined
-      }
-    />
-  );
-}
-
-function ScholarlyField(): ReactElement {
-  const { control } = useFormContext<ReferenceFormValues>();
-  const { field } = useController({ control, name: 'scholarly' });
-  return (
-    <SwitchField
-      label="Scholarly"
-      name={field.name}
-      value="1"
-      checked={field.value}
-      onChange={field.onChange}
-      hint="Edited or reviewed by scholars: a peer-reviewed journal, a university, its press or museum, an academic press, a learned society's series, or a reference work with signed articles. Not a trade press, a wiki, a site that republishes others' works, or an unsigned site."
-    />
   );
 }
 
