@@ -15,7 +15,7 @@ From a clean checkout, in this order:
 
 ## What Dependabot covers
 
-`.github/dependabot.yml` opens weekly npm, GitHub Actions and Docker PRs into `staging`, groups React and Better Auth, and ignores major updates of the `postgres` image (below). It does not swap a deprecated package for its successor, take a major that needs code changes, move a held package, or explain an advisory with no fix. Those are tasks. The CI `audit` leg in `checks.yml` is non-blocking and only comments.
+`.github/dependabot.yml` opens weekly npm, GitHub Actions and Docker PRs into `staging`, groups React, Better Auth, GraphQL Yoga, Stylelint and Workflow (`workflow` with `@workflow/vitest`, whose pinned `@workflow/core` must match), and ignores major updates of the `postgres` image (below). It does not swap a deprecated package for its successor, take a major that needs code changes, move a held package, or explain an advisory with no fix. Those are tasks. The CI `audit` leg in `checks.yml` is non-blocking and only comments.
 
 ## `graphql` 17 is blocked upstream
 

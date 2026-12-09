@@ -31,6 +31,12 @@ updates:
         patterns:
           - 'stylelint'
           - 'stylelint-*'
+      # @workflow/vitest pins an exact @workflow/core that must match the one
+      # workflow pins; bumped apart, npm installs two copies of core.
+      workflow:
+        patterns:
+          - 'workflow'
+          - '@workflow/*'
 
   - package-ecosystem: github-actions
     directory: /
