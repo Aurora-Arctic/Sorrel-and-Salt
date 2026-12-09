@@ -3,6 +3,7 @@ import type postgres from 'postgres';
 import { B, E, F, asUser } from '../support/as-user';
 import { run } from '../support/graphql/run';
 import { useTestDatabase } from '../support/db/database';
+import type { StampedCompendium, StampedEntry } from './types';
 
 // Who created and last edited a compendium entry are staff accounts; a signed-out reader of the public compendium is not told
 // which (src/graphql/schema/audit.ts). Only a curator or a keeper reads them; every other reader, signed in or not, gets null.
@@ -11,10 +12,6 @@ let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
 });
-
-type Stamps = { createdBy: string | null; updatedBy: string | null };
-type Entry = { id: string; audit: Stamps; variants: { id: string; audit: Stamps }[] };
-type Page = { compendium: { edges: { node: Entry }[] } };
 
 const QUERY = `{
   compendium(first: 50) {
@@ -37,13 +34,13 @@ beforeAll(async () => {
   );
 });
 
-async function entriesAs(session: Parameters<typeof run>[0]): Promise<Entry[]> {
-  const result = await run<Page>(session, QUERY);
+async function entriesAs(session: Parameters<typeof run>[0]): Promise<StampedEntry[]> {
+  const result = await run<StampedCompendium>(session, QUERY);
   expect(result.errors).toBeUndefined();
   return result.data!.compendium.edges.map((edge) => edge.node);
 }
 
-const stampsOf = (entries: Entry[]) =>
+const stampsOf = (entries: StampedEntry[]) =>
   entries
     .flatMap((entry) => [entry, ...entry.variants])
     .map((row) => ({ id: row.id, ...row.audit }));
