@@ -6,7 +6,6 @@ import { useAnnounce } from '../ClickFeedback/status-region';
 import { GripIcon } from '../Combobox/icons';
 import { ChevronIcon } from '../IconTip/icons';
 import type { GripHandleProps } from './types';
-import './index.scss';
 
 // The grip and its Move Up and Move Down buttons, single presses for a person who cannot drag
 // (claude-docs/components/grip-handle.md).
