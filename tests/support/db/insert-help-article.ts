@@ -1,23 +1,5 @@
 import type postgres from 'postgres';
-
-type HelpArticleKind = 'faq' | 'article' | 'guide' | 'term';
-type HelpAudience = 'public' | 'staff' | 'keeper';
-
-export interface HelpArticleSeed {
-  id?: string;
-  kind?: HelpArticleKind;
-  audience?: HelpAudience;
-  title?: string;
-  slug?: string;
-  summary?: string | null;
-  search_terms?: string | null;
-  body?: string;
-  position?: number | null;
-  seed_key?: string | null;
-  parent_id?: string | null;
-  shown?: boolean;
-  deleted_at?: Date | null;
-}
+import type { HelpArticleKind, HelpArticleSeed } from './types';
 
 const token = () => crypto.randomUUID().slice(0, 8);
 

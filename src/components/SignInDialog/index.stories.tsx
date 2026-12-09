@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactElement, useEffect } from 'react';
 import SignInDialog from '.';
 import type { SignInDialogProps } from './types';
+import type { Story } from '../types';
 
 const meta = {
   title: 'Sign In / Dialog',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const ALL_PROVIDERS = ['discord', 'google', 'facebook', 'microsoft'] as const;
 

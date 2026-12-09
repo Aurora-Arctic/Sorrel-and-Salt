@@ -36,6 +36,7 @@ import type {
   VariantSectionKey,
 } from './types';
 import { fold } from '@/lib/text';
+import type { IssuePath, Issues, ErrorShown } from './types';
 
 // The form's values against the shape the schema and the mutation take, and the one mapping from
 // an issue's path back to a field, which the resolver's issues and the server's `fieldErrors` use
@@ -336,8 +337,6 @@ export function formRows(
   });
 }
 
-type IssuePath = readonly (string | number)[];
-
 /** The field an issue's path names, or undefined for a path naming none the form has,
  * whose message belongs above the fields. */
 export function fieldNameOf(
@@ -512,8 +511,6 @@ const PICK_ONLY_LISTS: readonly IngredientListName[] = [
   'zodiacSigns',
   'deities',
 ];
-
-type Issues = Record<string, unknown>;
 
 /**
  * The schema's issues among `lists` and the references, moved to where the form draws them, as
@@ -702,8 +699,6 @@ const VARIANT_SECTION_OF: Readonly<Record<string, VariantSectionKey>> = {
   form: 'identity',
   formLink: 'identity',
 };
-
-export type ErrorShown = (path: string) => boolean;
 
 /** A field's own error, rather than the errors of the fields beneath a path. */
 const isFieldError = (error: object): boolean => 'type' in error || 'message' in error;

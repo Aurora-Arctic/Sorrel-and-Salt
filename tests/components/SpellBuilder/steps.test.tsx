@@ -10,7 +10,7 @@ import type {
 } from '@/gql/graphql';
 import type { SpellBuilderProps, SpellBuilderSpell } from '@/components/SpellBuilder/types';
 import { UNMEASURABLE_UNIT } from '@/modules/grimoire/validation/step-unit';
-import type { Unit } from '@/modules/ingredients/schema/units';
+
 import type { FormGroupIcon } from '@/modules/vocabulary/schema/form-group-icons';
 import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
 import { useTurkishCaseFolding } from '../../support/turkish-locale';
@@ -18,12 +18,9 @@ import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
 import { renderSpellSteps } from './steps-harness';
+import type { Edge, FormSpec } from './types';
 
 const { default: SpellBuilder } = await import('@/components/SpellBuilder');
-
-// That a save writes ingredient and form ids and never a cupboard entry, and who may save one, is tests/modules/grimoire/services/spell-ingredient-steps.test.ts's.
-
-type Edge = SpellIngredientSuggestionsQuery['ingredientSuggestions']['edges'][number];
 
 /** Ids in the shape the schema reads: a step’s ids are checked as GUIDs before a save. */
 const ID = {
@@ -37,18 +34,6 @@ const ID = {
   savedRosewort: '00000000-0000-4000-8000-000000000008',
   savedOneOff: '00000000-0000-4000-8000-000000000009',
 };
-
-interface FormSpec {
-  id: string;
-  form: string;
-  icon?: FormGroupIcon | null;
-  categories?: string[];
-  jar?: Unit;
-  held?: number | null;
-  threshold?: number | null;
-  toxic?: boolean;
-  safetyNotes?: string;
-}
 
 const category = (name: string) => ({ id: `c-${name}`, name });
 

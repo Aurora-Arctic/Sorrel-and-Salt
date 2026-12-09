@@ -3,7 +3,8 @@
 import { type FormEvent, type ReactElement, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twoFactor, useSession } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { TOO_MANY_ATTEMPTS, WRONG_CODE, rateLimited } from '../../lib/auth-messages';
 import { useLeaveGuard } from '../../lib/navigation';
 import { codeDigits } from '../../lib/formats';
@@ -19,6 +20,7 @@ import Notice from '../Notice';
 import PasswordField from '../PasswordField';
 import QrCode from '../QrCode';
 import type { TwoFactorSettingsProps } from './types';
+import type { Enrolment, Refusal, Warning } from './two-factor-types';
 
 // Turning two-factor on and off, inside its own section of the account page. Turning on takes the password, then
 // shows the app's QR code and the backup codes once, and is on only when a code from the app is
@@ -33,17 +35,6 @@ export const PASSWORD_SIGN_IN_PAUSED_MESSAGE =
 // method does.
 export const STALE_SESSION_TURN_OFF =
   'Turning two-factor off needs a recent sign-in. Sign out and sign back in, then turn it off.';
-
-interface Enrolment {
-  totpURI: string;
-  backupCodes: string[];
-}
-
-interface Refusal {
-  alert?: string;
-  password?: string;
-  code?: string;
-}
 
 function refusal(failure: AuthFailure): Refusal {
   if (failure.code === 'PASSWORD_SIGN_IN_PAUSED') return { alert: PASSWORD_SIGN_IN_PAUSED_MESSAGE };
@@ -65,7 +56,6 @@ function groupedKey(key: string): string {
   return key.replace(/(.{4})(?=.)/g, '$1 ');
 }
 
-type Warning = { title: string; yes: string; no: string; go: () => void };
 const LEAVE_WARNING = { title: 'Leave Without Saving Your Codes?', yes: 'Leave', no: 'Stay' };
 const TURN_ON_WARNING = {
   title: 'Turn On Without Saving Your Codes?',

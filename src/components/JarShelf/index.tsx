@@ -11,6 +11,7 @@ import { pick } from './pick';
 export { pick as pickJarShape } from './pick';
 import { SHAPES, lv, wv } from './shapes';
 import type { HeldJar, JarPart, JarShelfProps, ShelfForm } from './types';
+import type { Wave, Segment } from './types';
 
 // A shelf of small drawn jars, one per form of an ingredient, showing what the coven holds of each
 // (claude-docs/components/jar-shelf.md, "Contracts").
@@ -51,14 +52,6 @@ const MAX_RISE = 2.2;
 
 /** The top band's level line is 1.2 wide and centred on its path, so the path is lifted by half of that to lie wholly above the fill. */
 const TOP_LINE_LIFT = 0.6;
-
-/**
- * One boundary between two layers, as a wave: boundary `k` (0 is the flat, undrawn base) has phase
- * `k` and an amplitude alternating 0.8, 0.65, the same every render
- * (claude-docs/components/jar-shelf.md, "Contracts").
- */
-type Wave = { start: number; end: number; amp: number; segments: readonly Segment[] };
-type Segment = { from: number; to: number; cx: number; cy: number };
 
 function waveOf(k: number): Wave {
   const amp = k % 2 === 0 ? 0.8 : 0.65;

@@ -1,15 +1,10 @@
 import { FormProvider, useForm } from 'react-hook-form';
 import { SpellSteps } from '@/components/SpellBuilder/steps';
 import { stepValueOf } from '@/components/SpellBuilder/steps/values';
-import type { SpellBuilderSpell, SpellBuilderValues } from '@/components/SpellBuilder/types';
+import type { SpellBuilderSpell } from '@/components/SpellBuilder/types';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
-
-// The builder's steps field alone in a form of its own, for a test that proves one step's behaviour.
-// It has no resolver: a refusal said on Save, and the unit rule, are the builder's, so their
-// tests render the whole builder.
-
-type HarnessValues = Pick<SpellBuilderValues, 'steps' | 'categoryIds'>;
+import type { HarnessValues } from './types';
 
 export function renderSpellSteps({
   steps = [],

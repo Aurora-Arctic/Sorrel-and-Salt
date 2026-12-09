@@ -1,16 +1,12 @@
 'use client';
 
-import { type ReactElement, type ReactNode, useId } from 'react';
+import { type ReactElement, useId } from 'react';
 import DateField from '../DateField';
-import type { DateFieldProps } from '../DateField/types';
+
 import { fieldDescription } from './description';
 import { FieldShell } from './shell';
-import type { FieldDescription, FieldProps } from './types';
-
-type DateShellProps = FieldProps &
-  Pick<DateFieldProps, 'value' | 'onChange' | 'min' | 'max' | 'disabled'> & {
-    action?: ReactNode;
-  };
+import type { FieldDescription } from './types';
+import type { DateShellProps } from './types';
 
 /** A labelled day picker over a field description the caller already built, as a react-hook-form field's is. */
 export function DateFieldShell({

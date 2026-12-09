@@ -1,38 +1,14 @@
 'use client';
 
-import type { FormEvent, ReactElement, ReactNode } from 'react';
-import type { Failure } from '../../lib/types';
+import type { ReactElement } from 'react';
+
 import { MESSAGE_MAX_LENGTH } from '../../modules/support/validation/limits';
 import BusyButton from '../BusyButton';
 import { PlainTextField } from '../Field/plain-text-field';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import { fieldMessage } from '../../lib/graphql-failure';
-
-interface SupportReplyShellProps {
-  body: string;
-  onBody: (next: string) => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  busy: boolean;
-  /** The box and button are closed, as for a sender who is timed out. */
-  shut?: boolean;
-  failure: Failure;
-  label: string;
-  placeholder: string;
-  /** The field's tip. */
-  hint?: string;
-  required?: boolean;
-  submitLabel: string;
-  busyLabel: string;
-  /** Before the box. */
-  above?: ReactNode;
-  /** Between the box and the buttons. */
-  below?: ReactNode;
-  /** Beside the submit button. */
-  actions?: ReactNode;
-  /** Questions the form may ask, shown after the discard question. */
-  questions?: ReactNode;
-}
+import type { SupportReplyShellProps } from './types';
 
 /** The box, error notice, submit button and discard question every support message form shares. */
 const SupportReplyShell = ({

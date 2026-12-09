@@ -9,6 +9,7 @@ import type { SecretLink } from '@/modules/identity';
 import { makeWorkspace, workspaceColumns } from '../support/fixtures';
 import { useTestDatabase } from '../support/db/database';
 import { MAILPIT_URL, ORIGIN } from '../support/constants';
+import type { Stamps } from './types';
 
 // Each attempt of the step gives the invitation a fresh token and mails that, so a link from a refused attempt names nothing. A printed card never goes this way.
 
@@ -84,12 +85,6 @@ beforeEach(() => {
 });
 
 let made = 0;
-type Stamps = {
-  accepted_at?: Date;
-  accepted_by?: string;
-  revoked_at?: Date;
-  expires_at?: Date;
-};
 
 /** A coven invitation as A's createInvitation leaves it: a stored hash of a token nobody was told. */
 async function covenInvitation(stamps: Stamps = {}): Promise<{ id: string; email: string }> {

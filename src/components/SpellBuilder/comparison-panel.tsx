@@ -5,25 +5,17 @@ import { type ReactElement, useId, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useCategoryIndex } from '../CategoryPicker/categories';
 import CategoryChips, { type CardCategory } from '../CategoryChips';
-import type { GroupColors } from '../../lib/types';
+
 import type { SpellBuilderValues } from './types';
 import { compareSpellCategories } from '@/modules/grimoire/validation/categories/compare';
 import { summarizeSpellCategories } from '@/modules/grimoire/validation/categories/summarize';
 import type { SpellStepValue, StepCategory } from './steps/types';
 import { stepNameOf } from './steps/values';
 import { CATEGORY_MATCH_TITLE } from '../SpellRecipe/sections';
+import type { ComparisonPanelProps } from './types';
 
 // Category Match: the assigned categories set against the jar's, as Carried, Missing and Extra rows (empty rows left out), read from the builder's current state
 // (claude-docs/components/spell-builder.md, "The comparison panel").
-
-export interface ComparisonPanelProps {
-  intended: readonly StepCategory[];
-  steps: readonly SpellStepValue[];
-  /** Each category's group colours by id, so a chip is drawn as the site draws one; a category not in it is left out. */
-  groups: ReadonlyMap<string, GroupColors>;
-  heading?: 'h2' | 'h4';
-  id?: string;
-}
 
 // Carried and Missing draw every chip; Extra has no bound, so it draws its first `EXTRA_CHIP_LIMIT`
 // and folds the rest behind CategoryChips' own +N.

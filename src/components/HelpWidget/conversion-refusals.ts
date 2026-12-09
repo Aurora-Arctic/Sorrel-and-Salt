@@ -1,6 +1,4 @@
-import type { unitConvert } from '@/modules/ingredients/validation/unit-convert';
-
-export type ConversionRefusal = Extract<ReturnType<typeof unitConvert>, { ok: false }>['reason'];
+import type { ConversionRefusal } from './types';
 
 /** What the converter says for each refusal `unitConvert` returns; the refusal itself is the app's. */
 export const CONVERSION_REFUSALS: Readonly<Record<ConversionRefusal, string>> = {

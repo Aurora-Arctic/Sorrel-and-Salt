@@ -12,6 +12,7 @@ import { useNameField } from '../Field/use-name-field';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import { covenPath } from '@/lib/coven-path';
+import type { RenameWorkspaceFormProps } from './types';
 
 // A plain controlled input, as CreateWorkspaceForm is: every refusal is the server's (claude-docs/components/rename-workspace-form.md).
 
@@ -24,12 +25,6 @@ const RenameWorkspaceDocument = graphql(`
     }
   }
 `);
-
-interface RenameWorkspaceFormProps {
-  workspaceId: string;
-  /** The coven's saved name. */
-  name: string;
-}
 
 const RenameWorkspaceForm = ({ workspaceId, name }: RenameWorkspaceFormProps): ReactElement => {
   const { navigate, refresh } = usePendingNavigation();

@@ -5,7 +5,8 @@ import { usePendingNavigation } from '../../lib/navigation';
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { changePassword, requestPasswordReset, useSession } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
 import { readGraphqlFailure } from '../../lib/graphql-failure';
@@ -17,6 +18,7 @@ import Notice from '../Notice';
 import PasswordField from '../PasswordField';
 import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
+import type { Refusal } from './types';
 
 // The account page's Password section: change through Better Auth's client, or set a first password through
 // `setPassword`, as its endpoint for that answers only on the server (claude-docs/components/password-section.md).
@@ -29,12 +31,6 @@ const SetPasswordDocument = graphql(`
     setPassword(newPassword: $newPassword)
   }
 `);
-
-interface Refusal {
-  alert?: string;
-  current?: string;
-  chosen?: string;
-}
 
 function changeRefusal(failure: AuthFailure): Refusal {
   const chosen = newPasswordRefusal(failure);

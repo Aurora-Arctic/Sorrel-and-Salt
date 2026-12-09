@@ -11,7 +11,7 @@ import { isAtPath } from '../../lib/at-path';
 import { FacetCount } from '../FacetPanel/facet-count';
 import { ChevronIcon } from '../IconTip/icons';
 import SectionIcon from './icons';
-import type { SectionNavItem, SectionNavProps } from './types';
+import type { Natural, SectionNavItem, SectionNavProps } from './types';
 
 // The nav itself, the one client part: `usePathname()`, the More button and the on-screen keyboard are browser state.
 // The list is the server's, passed as plain data (claude-docs/components/section-nav.md).
@@ -19,14 +19,6 @@ import type { SectionNavItem, SectionNavProps } from './types';
 // How many sections stay in view on a phone, and what the server and first client render show; the stylesheet's
 // `--extra` class hides the rest, so the number lives here once.
 const VISIBLE = 4;
-
-type Natural = {
-  widths: number[];
-  // The first tab's own width, kept to tell a change of text size from a change of the row's width.
-  first: number;
-  gap: number;
-  more: number;
-};
 
 const FIRST_TAB = ':scope > .section-nav__item:not(.section-nav__more)';
 

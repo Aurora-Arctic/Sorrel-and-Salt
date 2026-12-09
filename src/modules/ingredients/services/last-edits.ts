@@ -1,15 +1,14 @@
 import 'server-only';
 import { findCupboardEntriesOf, findStockOfIngredients } from '../../../db/repository';
 import type { Session } from '../../../lib/session';
-import type { IngredientRow, LastEdit } from '../types';
+import type { LastEdit } from '../types';
 import { assertMembership } from '@/modules/coven';
 import { displayNamesOf } from '@/modules/identity';
+import type { LastEditEntry } from '../types';
 
 // The "last edited by" of a coven's Ingredients cards. The editor shown is the coven's: a stock
 // row's, the coven's own ingredient's, or its cupboard row of a compendium entry (its annotation),
 // never the compendium entry's own, whose editor is a keeper or curator.
-
-type LastEditEntry = Pick<IngredientRow, 'id' | 'workspaceId' | 'updatedBy' | 'updatedAt'>;
 
 /**
  * The latest edit to each entry, in the order given: the newest of the coven's

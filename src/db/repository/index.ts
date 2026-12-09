@@ -220,7 +220,7 @@ export {
   findLastHelpPosition,
   findAllHelpOrdered,
 } from './help';
-export type { HelpArticleRow } from './help';
+export type { HelpArticleRow } from './types';
 export {
   findStandingUserAccessPause,
   findStandingUserAccessPausesFor,

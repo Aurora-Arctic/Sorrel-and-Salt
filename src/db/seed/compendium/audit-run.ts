@@ -1,16 +1,12 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { AuditReport } from '../types';
+
 import { auditCompendium, flaggedCandidates, wikiKey } from './audit';
 import { applyAudit } from './audit-apply';
-import {
-  applyResolutions,
-  resolveCitations,
-  type PageLookup,
-  type Resolution,
-  type ResolveReport,
-} from './audit-resolve';
+import { applyResolutions, resolveCitations } from './audit-resolve';
+import type { Resolution } from './types';
 import { loadCompendium } from './load';
+import type { AuditRunOptions, AuditRunResult, ResolveRunOptions, ResolveRunResult } from './types';
 
 // The attribution audit's reading and writing: the fetched Wikipedia
 // pages from disk, the compendium through the seed's own loader, and, on
@@ -47,21 +43,6 @@ export function shardWikiDirs(base: string): string[] {
     .filter((dir) => existsSync(dir));
 }
 
-export interface AuditRunOptions {
-  root: string;
-  wiki: ReadonlyMap<string, string>;
-  mode: 'report' | 'apply';
-  /** On `apply`, write the candidates that name no other formal name too. */
-  includeUnnamed?: boolean;
-}
-
-export interface AuditRunResult {
-  report: AuditReport;
-  changed: string[];
-  /** Why a file could not be read or written; the loader's issues stop the run. */
-  issues: string[];
-}
-
 /** The audit over the files under `root`, and on `apply` the flagged files written back. */
 export function runAudit(options: AuditRunOptions): AuditRunResult {
   const loaded = loadCompendium(options.root);
@@ -92,19 +73,6 @@ export function runAudit(options: AuditRunOptions): AuditRunResult {
     }
   }
   return { report, changed, issues };
-}
-
-export interface ResolveRunOptions {
-  root: string;
-  lookup: PageLookup;
-  /** The fetched Wikipedia pages, read for a taxobox naming an entry's own article. */
-  wiki?: ReadonlyMap<string, string>;
-  dryRun?: boolean;
-}
-
-export interface ResolveRunResult extends ResolveReport {
-  changed: string[];
-  issues: string[];
 }
 
 /** `--resolve` over the files under `root`: each resolvable citation written back as `resolved`. */

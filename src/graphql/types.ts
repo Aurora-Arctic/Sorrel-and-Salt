@@ -151,3 +151,8 @@ export type Suggest<Node> = (
   query: string,
   page: PageRequest,
 ) => Promise<PageEntry<Node>[]>;
+
+export interface OperationParams {
+  query?: string;
+  operationName?: string | null;
+}

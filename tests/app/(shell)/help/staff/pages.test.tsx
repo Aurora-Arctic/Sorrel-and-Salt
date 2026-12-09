@@ -11,6 +11,7 @@ import {
   requireSession,
   sessionIsVerified,
 } from '../../../../support/request-session';
+import type { Kind, Audience, Mod } from './types';
 
 // The staff help pages sit in the shell and each runs the curation guard itself, which a curator and a keeper pass
 // and which renders the styled not-authorized page (forbidden()) for anyone else. They read the staff finders with
@@ -47,9 +48,6 @@ vi.mock('@/modules/help', () => ({
   readHelpArticle,
   searchHelp,
 }));
-
-type Kind = 'faq' | 'article' | 'guide' | 'term';
-type Audience = 'public' | 'staff' | 'keeper';
 
 let next = 0;
 function row(
@@ -95,11 +93,6 @@ const CURATOR: Session = {
 } as Session;
 const KEEPER: Session = { ...CURATOR, role: 'admin' } as Session;
 const REFUSED = new Error('NEXT_HTTP_ERROR_FALLBACK;403');
-
-type Mod = { default: (props?: unknown) => Promise<unknown> } & {
-  metadata?: Metadata;
-  generateMetadata?: (props: unknown) => Promise<Metadata>;
-};
 
 async function metadataOf(mod: Mod, props?: unknown): Promise<Metadata> {
   if (mod.generateMetadata) return mod.generateMetadata(props);

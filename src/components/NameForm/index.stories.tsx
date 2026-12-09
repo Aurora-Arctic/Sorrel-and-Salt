@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import PageNav from '../PageNav';
 import NameForm from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Account / Name Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Section = ({ name }: { name: string }) => (
   <ShellFrame area="none" open="/account">

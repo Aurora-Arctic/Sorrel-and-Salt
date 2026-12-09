@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { auth } from '@/lib/auth';
 import { BREACHED_CHECK_PATHS } from '@/lib/breached-password';
 import { HELD_PASSWORD_FIELDS } from '@/lib/held-password-paths';
+import type { Endpoint } from './types';
 
 // An endpoint a Better Auth upgrade or plugin adds that takes a password and is on no list below would take it unchecked (claude-docs/auth/passwords.md).
 
@@ -24,11 +25,6 @@ const NO_BODY_SCHEMA: Record<string, string> = {
   '/get-access-token': 'a provider token',
   '/two-factor/send-otp': 'whether to trust the device; a mailed code, which is not configured',
 };
-
-interface Endpoint {
-  path?: string;
-  options?: { body?: { shape?: Record<string, unknown> } };
-}
 
 const endpoints = Object.entries(auth.api as unknown as Record<string, Endpoint>);
 

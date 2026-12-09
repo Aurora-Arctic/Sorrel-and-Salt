@@ -11,12 +11,11 @@ import { choicesFor } from '../MenuButton/sections';
 import type { MenuButtonItem } from '../MenuButton/types';
 import Notice from '../Notice';
 import type { CardMoreProps } from './types';
+import type { Asking } from './types';
 
 // A held compendium entry's More menu on a coven card: Make It Ours, and Remove beside it. Delete and a
 // lone Remove are not on the card, since the Edit Ingredient and Annotate dialogs hold them
 // (claude-docs/components/coven-cards.md, "Contracts").
-
-type Asking = 'makeOurs' | 'remove';
 
 export default function CardMore({
   id,

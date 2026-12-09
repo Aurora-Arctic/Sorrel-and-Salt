@@ -13,7 +13,8 @@ import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { CalendarPanel, dayBounds, useDayPopover } from '../DateField/popover';
 import { preloadOnIntent } from '../../lib/use-lazy-module';
 import { RangeEnds } from './range-ends';
-import { type TwoMonthAlign, useRoomForTwoMonths } from './use-room-for-two-months';
+import { useRoomForTwoMonths } from './use-room-for-two-months';
+import type { TwoMonthAlign } from './types';
 import type { DateRangeFieldProps, DayRange } from './types';
 
 // A day-range field: a button showing the range in short words, opening a two-month calendar with quick picks. The

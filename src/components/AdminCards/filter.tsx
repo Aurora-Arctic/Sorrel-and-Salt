@@ -14,6 +14,7 @@ import { FacetShell } from '../FacetPanel/shell';
 import { BATCH_STATUSES, STATUS_LABEL } from './batches';
 import { CARDS_PATH, cardsHref } from './href';
 import type { CardsFilter, CardsFilterProps } from './types';
+import type { Held } from './types';
 
 // The Cards tab's filter: a batch search in the row and a Filters (n) drawer applied in one navigation when it shuts.
 // A range field has no name, so two hidden inputs carry it for the native submit before hydration
@@ -23,8 +24,6 @@ const STATUS_OPTIONS: { value: CardsFilter['status']; label: string }[] = [
   { value: '', label: 'Any' },
   ...BATCH_STATUSES.map((value) => ({ value, label: STATUS_LABEL[value] })),
 ];
-
-type Held = Omit<CardsFilter, 'batch'>;
 
 const heldOf = ({ status, mintedFrom, mintedTo, expiresFrom, expiresTo }: CardsFilter): Held => ({
   status,

@@ -1,5 +1,5 @@
 import { compendiumEntryPath } from '@/lib/compendium-path';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 import { compendiumHref } from '../CompendiumList/href';
@@ -9,12 +9,12 @@ import type { CompendiumCardEntry, CompendiumCardsProps } from './types';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import { FIXTURE_COVEN } from '../../../.storybook/fixtures';
 import { NO_COUNTS, NO_FILTER } from '../../../.storybook/compendium-fixtures';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Compendium Cards',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const entry = (
   name: string,

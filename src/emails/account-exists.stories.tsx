@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import EmailPreview, { WORKSHOP_ORIGIN } from '../../.storybook/EmailPreview';
 import { accountExistsMessage } from './account-exists';
 import type { ProviderId } from '../lib/types';
+import type { StateStory as Story } from './types';
 
 const meta = {
   title: 'Emails / Account Exists',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const URL = 'https://sorrelandsalt.com/sign-in';
 

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { assertNoAccessibilityViolations } from '../axe';
 import { DESKTOP_WIDTH, PHONE_WIDTH } from '../breakpoints';
+import type { Box, Frame, Piece } from './types';
 
 // Layout facts (claude-docs/components/click-feedback.md) measured in its Storybook stories; what it says and where the focus goes are tests/components/ClickFeedback's.
 
@@ -36,13 +37,6 @@ async function openStory(page: Page, story: string, theme: string, width: number
 const callout = (page: Page) => page.getByRole('alert');
 const badge = (page: Page, name: string) =>
   page.getByRole('button', { name: `Show the error for ${name}` });
-
-interface Box {
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-}
 
 const box = async (locator: Locator): Promise<Box> =>
   locator.evaluate((node) => {
@@ -203,14 +197,6 @@ for (const width of WIDTHS) {
   }
 }
 
-interface Frame {
-  present: boolean;
-  visible: boolean;
-  opacity: number;
-  running: boolean;
-}
-
-type Piece = 'callout' | 'badge';
 const PIECES: Record<Piece, string> = {
   callout: '.click-feedback__callout',
   badge: '.click-feedback__badge',

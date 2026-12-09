@@ -5,6 +5,7 @@ import {
   readSignInFailure,
   recordSignInFailure,
 } from '../../../db/repository';
+import type { NewLock } from '../types';
 
 // The per-account lock on password sign-in (claude-docs/auth/passwords.md, "Lockout"). Provider and passkey sign-in
 // never read it. Written outside `withAudit`: a failed sign-in has no session to audit (CLAUDE.md rule 3).
@@ -21,12 +22,6 @@ export const LOCK_LENGTHS = [MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE] as co
 export async function isPasswordSignInLocked(userId: string, now = new Date()): Promise<boolean> {
   const row = await readSignInFailure(userId);
   return row?.lockedUntil != null && row.lockedUntil > now;
-}
-
-export interface NewLock {
-  length: number;
-  /** Whether it opens a series: no earlier lock ended within the quiet period. Only the first of a series is mailed. */
-  firstOfSeries: boolean;
 }
 
 export async function recordFailedPasswordSignIn(

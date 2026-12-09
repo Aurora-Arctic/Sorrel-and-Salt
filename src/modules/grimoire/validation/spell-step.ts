@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { type FieldFormat, trimEnds } from '../../../lib/formats';
+import { trimEnds } from '../../../lib/formats';
+import type { FieldFormat } from '../../../lib/types';
 import { quantity, requiredRowId, requiredText } from '../../../lib/validation';
 import { UNITS } from '../../ingredients/schema/units';
 

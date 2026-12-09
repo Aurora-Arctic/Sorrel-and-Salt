@@ -1,4 +1,4 @@
-import type { HelpTermSource } from '../../lib/help-marks';
+import type { HelpTermSource } from '../../lib/types';
 import type { HelpSubpageLink } from '../HelpArticleView/types';
 
 interface HelpFaqEntry {

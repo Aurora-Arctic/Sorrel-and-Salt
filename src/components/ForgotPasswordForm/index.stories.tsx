@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import ForgotPasswordForm from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Sign In / Forgot Password Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const defaultNode = (
   <main className="page-frame page-frame--narrow">

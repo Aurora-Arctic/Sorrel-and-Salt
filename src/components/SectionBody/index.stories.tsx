@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { Route } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { Navigating } from '../../../.storybook/navigating';
 import { PendingLink } from '../../lib/navigation';
 import SectionBody from '.';
 import { route } from '../../../.storybook/route';
+import type { StateStory as Story } from '../types';
 
 // Render-only; behaviour is asserted in tests/components/SectionBody. At rest it
 // shows its page; the skeleton shows only while a navigation to a page of the section
@@ -13,7 +14,6 @@ const meta = {
   title: 'Shell / Section Body',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Resting = (
   <SectionBody region="coven" className="coven-layout">

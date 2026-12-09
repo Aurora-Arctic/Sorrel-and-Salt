@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { insertHelpArticle } from '../support/db/insert-help-article';
 import { GRIP_NAME } from '../support/grip-name';
 import { test, expect } from './fixtures';
+import type { SortableRow } from './types';
 import { assertNoAccessibilityViolations } from './axe';
 import { PHONE_TOUCH } from './breakpoints';
 import { recreateE2eDatabase, withE2eSql } from './database';
@@ -18,13 +19,6 @@ import { hydrated } from './waits';
 test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
-
-interface SortableRow {
-  row: Locator;
-  grip: Locator;
-  up: Locator;
-  down: Locator;
-}
 
 /** A row of `within` by its grip's item name, with its own Move buttons; `role` is what the row is drawn as. */
 function sortableRow(within: Locator, role: 'row' | 'listitem', item: string): SortableRow {

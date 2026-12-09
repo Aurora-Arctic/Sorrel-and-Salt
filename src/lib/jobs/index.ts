@@ -2,11 +2,10 @@ import 'server-only';
 // oxlint-disable-next-line no-restricted-imports
 import { getHookByToken, start } from 'workflow/api';
 import { assertRunArguments } from './run-arguments';
+import type { Job } from './types';
 
 // The site's one door to the Workflow SDK from server code; nothing else imports it at runtime
 // (tests/guards/lint-job-boundary.test.ts).
-
-export type Job<Args extends unknown[], Result> = (...args: Args) => Promise<Result>;
 
 /**
  * The SDK keeps `args` in the job's event log, so they must pass the allow-list in ./run-arguments.

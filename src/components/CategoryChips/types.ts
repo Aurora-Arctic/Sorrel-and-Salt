@@ -23,3 +23,9 @@ export interface KnownCategory {
   name: string;
   group: GroupColors;
 }
+
+export interface CategoryMoreProps {
+  categories: readonly CardCategory[];
+  label: string;
+  tipOf?: CategoryChipsProps['tipOf'];
+}

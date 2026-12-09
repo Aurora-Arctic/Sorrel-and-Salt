@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import type { EntryKind } from '../EntryMarks/types';
+
 import type { SafetyVariant } from '../SafetyNote/types';
-import type { NomenclatureKind } from '@/modules/ingredients/schema/ingredient-enums';
+
 import JarLines from '../JarLines';
 import type { CardCategory } from '../IngredientCard/types';
+import type { FixtureEntry } from './types';
 
 // Story-only data for the grid stories (index.stories.tsx). Invented
 // names; one set of entries, so a current grid and its compact twin differ in
@@ -43,27 +44,6 @@ const form = (
   extra: Partial<SafetyVariant> = {},
   choice: SafetyVariant['formChoice'] = null,
 ): SafetyVariant => ({ form: name, formChoice: choice, safetyNotes: '', ...extra });
-
-interface Jar {
-  form: string;
-  quantity: number;
-  threshold: number;
-  unit: string;
-}
-
-export interface FixtureEntry {
-  slug: string;
-  label: string;
-  formalName?: string;
-  nomenclature?: NomenclatureKind;
-  categories: CardCategory[];
-  variants: SafetyVariant[];
-  toxic?: boolean;
-  safetyNotes?: string;
-  kind: EntryKind;
-  retired?: boolean;
-  jars: Jar[];
-}
 
 export const ENTRIES: FixtureEntry[] = [
   {

@@ -1,3 +1,7 @@
+import type { SpellStepInput } from './validation/spell-step';
+
+import type { CategoryRow } from '@/modules/vocabulary';
+
 import type { Unit } from '../ingredients/schema/units';
 import type {
   IngredientRow,
@@ -5,7 +9,7 @@ import type {
   WorkingParticipantRow,
   WorkingRow,
 } from '@/db/repository';
-import type { NotDeductedReason } from './plan-deductions';
+import type { NotDeductedReason } from './plan-deductions-types';
 import type { DeityDetail, IngredientVariantRow } from '@/modules/ingredients';
 import type { spellSteps } from './schema/spell-steps';
 import type { spells } from './schema/spells';
@@ -102,3 +106,7 @@ export interface CorrespondenceStep {
   lists: readonly CorrespondenceLists[];
   deities: readonly { deityId: string | null; detail: DeityDetail }[];
 }
+
+export type CategoryGaps = { intendedNotPresent: CategoryRow[]; presentNotIntended: CategoryRow[] };
+
+export type ParsedStep = z.output<typeof SpellStepInput>;

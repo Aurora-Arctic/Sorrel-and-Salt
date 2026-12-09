@@ -3,12 +3,11 @@ import { compile as compileFile, compileString } from 'sass';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from '@/lib/contrast';
 import { fromRoot } from '../support/paths';
+import type { Theme } from './types';
 
 // Control marks at 3:1 (WCAG 1.4.11), text and button labels at 4.5:1, in both themes (claude-docs/styling.md, "Brand colours"); how it looks is the workshop's and the axe scan's (claude-docs/testing/layer-ownership.md, "What a test may assert", rule 4).
 
 const SCSS_DIR = fromRoot('src/scss');
-
-type Theme = 'dark' | 'light';
 
 function compile(source: string): string {
   return compileString(source, { style: 'expanded', loadPaths: [SCSS_DIR] }).css;

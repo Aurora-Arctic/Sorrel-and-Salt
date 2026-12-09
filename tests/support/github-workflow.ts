@@ -8,71 +8,23 @@ import picomatch from 'picomatch';
 import { parse } from 'yaml';
 
 import { fromRoot } from './paths';
-
-// The workflows under .github/, read as GitHub Actions reads them: `${{ }}` expressions evaluated against
-// the contexts a test sets up, a matrix expanded into its jobs, an `if:` with its implicit `success()`,
-// and a `run:` script executed by bash with stub commands on PATH. Paths under /app, where every job
-// checks the repository out, are rewritten to a directory the test owns.
-
-export type Value = unknown;
-export type Context = Record<string, Value>;
-
-/** The job's or the step's state that the status functions read. */
-export interface Status {
-  success: boolean;
-  failure: boolean;
-  cancelled?: boolean;
-}
-
-export interface Step {
-  id?: string;
-  name?: string;
-  if?: string | boolean;
-  uses?: string;
-  run?: string;
-  with?: Record<string, Value>;
-  env?: Record<string, Value>;
-  shell?: string;
-  'continue-on-error'?: Value;
-}
-
-export interface Job {
-  name?: string;
-  if?: string | boolean;
-  needs?: string | string[];
-  uses?: string;
-  with?: Record<string, Value>;
-  strategy?: { matrix?: Record<string, Value> | string; 'fail-fast'?: Value };
-  outputs?: Record<string, string>;
-  env?: Record<string, Value>;
-  defaults?: { run?: { shell?: string; 'working-directory'?: string } };
-  'continue-on-error'?: Value;
-  permissions?: Record<string, string>;
-  steps?: Step[];
-}
-
-export interface Input {
-  type?: string;
-  default?: Value;
-  required?: boolean;
-}
-
-export interface Workflow {
-  on: {
-    workflow_call?: {
-      inputs?: Record<string, Input>;
-      outputs?: Record<string, { value: string }>;
-    };
-  };
-  permissions?: Record<string, string>;
-  jobs: Record<string, Job>;
-}
-
-export interface Action {
-  inputs?: Record<string, Input>;
-  outputs?: Record<string, { value: string }>;
-  runs: { steps: Step[] };
-}
+import type {
+  Value,
+  Context,
+  Status,
+  Step,
+  Job,
+  Input,
+  Workflow,
+  Action,
+  MatrixRun,
+  ScriptRun,
+  Upload,
+  Download,
+  StepRecord,
+  RunOptions,
+  JobResult,
+} from './types';
 
 export function loadWorkflow(file: string): Workflow {
   return parse(readFileSync(fromRoot('.github/workflows', file), 'utf8')) as Workflow;
@@ -229,11 +181,6 @@ export function callWith(caller: Job, called: Workflow, context: Context): Recor
   return inputsFor(called.on.workflow_call?.inputs, evaluateMap(caller.with, context));
 }
 
-export interface MatrixRun {
-  matrix: Record<string, Value>;
-  strategy: Record<string, Value>;
-}
-
 function matches(
   combination: Record<string, Value>,
   filter: Record<string, Value>,
@@ -310,12 +257,6 @@ export function parseStepOutputs(text: string): Record<string, string> {
   return outputs;
 }
 
-export interface ScriptRun {
-  status: number | null;
-  log: string;
-  outputs: Record<string, string>;
-}
-
 /**
  * Runs a `run:` script as GitHub does, under `bash -e`, after its expressions are evaluated, with
  * /app moved under `root`; `shell: 'bash'`, named in the workflow, adds `-o pipefail` as GitHub does.
@@ -386,16 +327,6 @@ export const RECORDING_STUB = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_CALLS"
 `;
 
-// ---------------------------------------------------------------------------
-// Artifacts.
-
-export interface Upload {
-  /** The step that uploads, inside a local composite action when one wraps it. */
-  step: Step;
-  name: string;
-  path: string;
-}
-
 /**
  * The artifacts a job's steps upload, names and paths evaluated against `context`, looking inside the
  * local composite actions the job uses with the inputs it passes them.
@@ -413,14 +344,6 @@ export function uploadsOf(steps: Step[] | undefined, context: Context): Upload[]
     }
     return [];
   });
-}
-
-export interface Download {
-  step: Step;
-  name: string;
-  pattern: string;
-  path: string;
-  mergeMultiple: boolean;
 }
 
 export function downloadsOf(steps: Step[] | undefined, context: Context): Download[] {
@@ -487,37 +410,6 @@ export function actionEnv(step: Step, context: Context): Record<string, string> 
   );
 }
 
-// ---------------------------------------------------------------------------
-// Running a job, and a called workflow, step by step.
-
-export interface StepRecord {
-  outcome: string;
-  conclusion: string;
-  outputs: Record<string, string>;
-}
-
-/**
- * What a `uses:` step does in a test: its outcome and outputs, or undefined to let the model run it,
- * which runs a local composite action's own steps and passes any other action.
- */
-export type UsesHandler = (
-  step: Step,
-  context: Context,
-  root: string,
-) =>
-  | Promise<{ outcome: 'success' | 'failure'; outputs?: Record<string, string> } | undefined>
-  | { outcome: 'success' | 'failure'; outputs?: Record<string, string> }
-  | undefined;
-
-interface RunOptions {
-  context: Context;
-  root: string;
-  stubs?: Record<string, string>;
-  /** The process environment every script sees, beneath its job's and its step's. */
-  env?: Record<string, string>;
-  uses?: UsesHandler;
-}
-
 async function runSteps(
   steps: Step[],
   { context, root, stubs, env = {}, uses, shell }: RunOptions & { shell?: string },
@@ -577,16 +469,6 @@ async function runSteps(
     if (conclusion === 'failure') failed = true;
   }
   return { failed, records, log };
-}
-
-export interface JobResult {
-  /** The job's own result, its check's: failure when a step concluded failure. */
-  result: 'success' | 'failure' | 'skipped';
-  /** The job's `continue-on-error`, which keeps its failure from failing the workflow run. */
-  continues: boolean;
-  outputs: Record<string, string>;
-  steps: Record<string, StepRecord>;
-  log: string;
 }
 
 /**

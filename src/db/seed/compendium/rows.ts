@@ -6,37 +6,36 @@ import { citationText } from '../../../lib/citation';
 import { ingredientSlug, slugify } from '../../../lib/slugify';
 import { ingredients } from '../../../modules/ingredients/schema/ingredients';
 import { ingredientVariants } from '../../../modules/ingredients/schema/ingredient-variants';
-import { ingredientSubstitutes } from '../../../modules/ingredients/schema/ingredient-substitutes';
+
 import { categories } from '../../../modules/vocabulary/schema/categories';
 import { deities } from '../../../modules/vocabulary/schema/deities';
 import { ingredientForms } from '../../../modules/vocabulary/schema/ingredient-forms';
 import { celestialBodies, zodiacSigns } from '../../../modules/vocabulary/schema/astrology';
-import type { ingredientCategories } from '../../../modules/ingredients/schema/ingredient-categories';
-import type { ingredientDeities } from '../../../modules/ingredients/schema/ingredient-deities';
-import type { ingredientFolkNames } from '../../../modules/ingredients/schema/ingredient-folk-names';
+
 import type {
   SeedCitation,
   SeedCompendiumEntry,
-  SeedCompendiumVariant,
   SeedSubstitute,
   SeedTransaction,
   SeedWork,
 } from '../types';
+import type {
+  CuratedPick,
+  Picks,
+  EntryColumns,
+  PickedVariant,
+  VariantColumns,
+  FolkNameRow,
+  DeityRow,
+  CategoryRow,
+  SubstituteTarget,
+  SubstituteRow,
+  LinkOwner,
+  Citing,
+} from './types';
 
 // The rows a compendium entry becomes: pure builders over an entry and its curated picks, shared by the insert and the update so they cannot drift.
 // Not `writeChildren`, a service writer needing a `withAudit` session, which the seed lacks.
-
-/** A curated row a literal names, by the key its seed gave it: its id and current spelling, or `null` once retired. */
-export type CuratedPick = { id: string; name: string } | null;
-
-/** The five curated vocabularies an entry picks from, each by seed key. */
-export interface Picks {
-  forms: Map<string, CuratedPick>;
-  categories: Map<string, CuratedPick>;
-  deities: Map<string, CuratedPick>;
-  celestialBodies: Map<string, CuratedPick>;
-  zodiacSigns: Map<string, CuratedPick>;
-}
 
 /** A curated table's seeded rows by `seed_key`: the id and current name, or `null` when retired. */
 async function picksBySeedKey(
@@ -94,22 +93,6 @@ function spelled(
   return names.length > 0 ? names : null;
 }
 
-/** An `ingredients` row's content columns: what an update may change, before the tier, key and stamps. */
-export type EntryColumns = Pick<
-  typeof ingredients.$inferInsert,
-  | 'name'
-  | 'canonicalName'
-  | 'nomenclature'
-  | 'slug'
-  | 'description'
-  | 'elements'
-  | 'celestialBodies'
-  | 'zodiacSigns'
-  | 'colors'
-  | 'safetyNotes'
-  | 'toxic'
->;
-
 /** The columns `entry` fills, under the curated spellings. */
 export function entryColumns(entry: SeedCompendiumEntry, picks: Picks): EntryColumns {
   return {
@@ -150,12 +133,6 @@ export function namesCategory(entry: SeedCompendiumEntry): boolean {
   );
 }
 
-/** A form the entry names whose curated pick is live, with that pick. */
-export interface PickedVariant {
-  variant: SeedCompendiumVariant;
-  form: NonNullable<CuratedPick>;
-}
-
 /** Each form whose curated pick is live; a retired pick drops the form with all it carries. */
 export function pickedVariants(entry: SeedCompendiumEntry, picks: Picks): PickedVariant[] {
   return entry.variants.flatMap((variant) => {
@@ -163,20 +140,6 @@ export function pickedVariants(entry: SeedCompendiumEntry, picks: Picks): Picked
     return form === null ? [] : [{ variant, form }];
   });
 }
-
-/** An `ingredient_variants` row's content columns, under the pick's current spelling. */
-export type VariantColumns = Pick<
-  typeof ingredientVariants.$inferInsert,
-  | 'form'
-  | 'formId'
-  | 'description'
-  | 'safetyNotes'
-  | 'toxic'
-  | 'elements'
-  | 'celestialBodies'
-  | 'zodiacSigns'
-  | 'colors'
->;
 
 export function variantColumns({ variant, form }: PickedVariant, picks: Picks): VariantColumns {
   return {
@@ -192,16 +155,9 @@ export function variantColumns({ variant, form }: PickedVariant, picks: Picks): 
   };
 }
 
-export type FolkNameRow = Pick<typeof ingredientFolkNames.$inferInsert, 'ingredientId' | 'name'>;
-
 export function folkNameRows(entry: SeedCompendiumEntry, ingredientId: string): FolkNameRow[] {
   return (entry.folkNames ?? []).map((name) => ({ ingredientId, name }));
 }
-
-export type DeityRow = Pick<
-  typeof ingredientDeities.$inferInsert,
-  'ingredientId' | 'deityId' | 'name' | 'position'
->;
 
 /**
  * The entry's deities in its order, each linked to the curated row under its current name; a retired pick is left off. A name may be a deity's other
@@ -220,11 +176,6 @@ export function deityRows(
     .map((deity, position) => ({ ingredientId, deityId: deity.id, name: deity.name, position }));
 }
 
-export type CategoryRow = Pick<
-  typeof ingredientCategories.$inferInsert,
-  'ingredientId' | 'variantId' | 'categoryId'
->;
-
 /** The category links of one owner: the entry (`variantId` null) or one of its forms. */
 export function categoryRows(
   names: readonly string[] | undefined,
@@ -236,12 +187,6 @@ export function categoryRows(
     const category = pick(picks, 'categories', name);
     return category === null ? [] : [{ ingredientId, variantId, categoryId: category.id }];
   });
-}
-
-/** A substitute's possible targets: each live compendium entry by seed key and by identity, with its live forms. */
-export interface SubstituteTarget {
-  id: string;
-  variants: Map<string, string>;
 }
 
 export async function substituteTargets(
@@ -279,12 +224,6 @@ export async function substituteTargets(
   return targets;
 }
 
-/** An `ingredient_substitutes` row before its stamps. */
-export type SubstituteRow = Pick<
-  typeof ingredientSubstitutes.$inferInsert,
-  'ingredientId' | 'variantId' | 'substituteId' | 'substituteVariantId' | 'name'
->;
-
 /**
  * The rows a list of substitutes writes: a typed name as it is; a link to
  * the entry its identity names, and to the form when that form is live. A
@@ -316,17 +255,6 @@ export function substituteRows(
         : (target.variants.get(slugify(substitute.form)) ?? null);
     return [{ ingredientId, variantId, substituteId: target.id, substituteVariantId, name: null }];
   });
-}
-
-/** The row a citation links: the entry, or one of its forms. */
-export type LinkOwner = { ingredientId: string } | { ingredientVariantId: string };
-
-/** A citation with the work it names, resolved, and the row it links. */
-export interface Citing {
-  citation: SeedCitation<string>;
-  fields: SeedWork;
-  text: string;
-  owner: LinkOwner;
 }
 
 /** A citation's own columns on its link: where in the work, how it names the entry, and the fields it backs. */

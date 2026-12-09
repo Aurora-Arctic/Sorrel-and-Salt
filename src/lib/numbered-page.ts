@@ -10,12 +10,11 @@ import type {
   PageRequest,
   PagerCursor,
 } from './types';
+import type { PageKeys } from './types';
 
 // Shared by the admin tabs and the members page's pending list: each
 // reads its cursors off its own query keys, since the members page already
 // spends `?after` and `?before` on its roll.
-
-export type PageKeys = { after: string; before: string };
 
 const DEFAULT_PAGE_KEYS: PageKeys = { after: 'after', before: 'before' };
 

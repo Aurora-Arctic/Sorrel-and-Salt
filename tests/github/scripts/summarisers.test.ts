@@ -12,6 +12,7 @@ import {
   runScript,
 } from '../../support/github-scripts';
 import { fromRoot } from '../../support/paths';
+import type { Spec } from './types';
 
 // The summarisers are scripts, so each runs as its own process against fixture
 // files, and what it hands GitHub Actions is read back out of GITHUB_OUTPUT.
@@ -54,8 +55,6 @@ const runVitestPart = (data: unknown) =>
     VITEST_RESULTS: write('vitest.json', data),
   });
 
-// Playwright's JSON reporter: a file's outermost suite, one spec per test.
-type Spec = { title: string; ok: boolean; status: string; message?: string; tags?: string[] };
 const playwrightReport = (file: string, specs: Spec[], stats = {}) => ({
   stats,
   suites: [

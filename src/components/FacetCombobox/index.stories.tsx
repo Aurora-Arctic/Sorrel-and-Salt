@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import type { ComboboxChoice } from '../Combobox/types';
 import FormIcon from '../FormIcon';
 import FacetCombobox from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Forms / Facet Combobox',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const ELEMENTS: ComboboxChoice[] = [
   { value: 'air', label: 'Testair', count: 3 },
