@@ -118,7 +118,7 @@ A good result: every required check is green on the top layer. Read a layer when
 
 The gate on a stack:
 
-- The top layer runs every job the whole stack's diff needs.
+- The top layer runs every job the whole stack's diff needs. Its base is the layer below it, a `feature/*` branch, so the gate's trigger in `.github/workflows/pr-gate.yml` lists `feature/**` beside `main`, `staging`, and `release/**`.
 - A layer below the top runs only format, lint, and types, so a green lower layer means only those passed. A failure is placed by the failing test's name.
 - A pull request over 400 changed lines gets the `oversized` label, which is a sign to ask for a stack. The label never fails a pull request.
 
