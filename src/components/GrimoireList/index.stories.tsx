@@ -49,6 +49,10 @@ const FACETS: GrimoireFacets = {
     { value: 'user-a', label: 'Testa Owner', count: 4 },
     { value: 'user-b', label: 'Mocka Member', count: 2 },
   ],
+  correspondences: [
+    { value: 'element:fire', label: 'Element: Fire', count: 2 },
+    { value: 'deity:Testmars', label: 'Deity: Testmars', count: 1 },
+  ],
 };
 
 const spell = (

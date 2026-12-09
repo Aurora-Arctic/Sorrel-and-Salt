@@ -1,4 +1,5 @@
 import { covenPath } from '@/lib/coven-path';
+import { correspondencePickKey, correspondencePickLabel } from '@/lib/correspondence-picks';
 import type { Route } from 'next';
 import { lookHrefOf } from '@/components/GrimoireList/recipe-href';
 import type { ReactElement } from 'react';
@@ -36,9 +37,23 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
 /**
- * The four facets' choices from their counts. A picked moon phase or day no spell holds is still
+ * The five facets' choices from their counts. A picked moon phase or day no spell holds is still
  * offered at 0 and keeps its chip; Visibility is the fixed pair, always shown.
  */
+/** Each correspondence by its row ("Element: Fire"); a pick the counts lack is offered at 0, compared trimmed and ignoring capitals. */
+function correspondenceChoices(
+  picked: readonly string[],
+  found: readonly { value: string; count: number }[],
+) {
+  const held = new Set(found.map(({ value }) => correspondencePickKey(value)));
+  return [
+    ...found.map(({ value, count }) => ({ value, label: correspondencePickLabel(value), count })),
+    ...picked
+      .filter((value) => !held.has(correspondencePickKey(value)))
+      .map((value) => ({ value, label: correspondencePickLabel(value), count: 0 })),
+  ];
+}
+
 function facetsOf(
   filter: GrimoireListFilter,
   counts: Awaited<ReturnType<typeof readGrimoireFacetCounts>>,
@@ -61,6 +76,8 @@ function facetsOf(
       label: VISIBILITY_LABELS[value],
       count: visible.get(value) ?? 0,
     })),
+    // A pick no spell holds under the other filters stays offered at 0, so its chip stays.
+    correspondences: correspondenceChoices(filter.correspondences, counts.correspondences),
     makers: counts.makers,
   };
 }

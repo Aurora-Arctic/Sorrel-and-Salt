@@ -1,6 +1,7 @@
 import { COMPENDIUM_PARAMS } from '../CompendiumList/params';
 import { isRowId } from '../../lib/validation';
 import { list } from '../../lib/search-params';
+import { readCorrespondencePicks } from '../../lib/correspondence-picks';
 import {
   defineSearchParams,
   choiceParam,
@@ -10,7 +11,8 @@ import {
 
 // The grimoire's search parameters: the compendium's text and category filter with the match mode (claude-docs/components/ingredient-search.md,
 // "The parameter table"), no status, plus Moon Phases and Days of the Week (free text), Visibility (a fixed
-// pair) and Coven Members (makers' ids, each checked, repeats dropped).
+// pair), Coven Members (makers' ids, each checked, repeats dropped) and Correspondences (`<kind>:<value>` picks, an
+// unknown kind, a blank value and a repeat dropped).
 const { query, categories, categoryMode } = COMPENDIUM_PARAMS.entries;
 
 export const VISIBILITIES = ['private', 'workspace'] as const;
@@ -36,6 +38,13 @@ export const GRIMOIRE_PARAMS = defineSearchParams({
     name: 'maker',
     variable: 'makerIds',
     read: (raw) => [...new Set(list(raw).filter(isRowId))],
+    write: (value) => value,
+    toVariable: (value) => (value.length > 0 ? value : undefined),
+  }),
+  correspondences: searchParam<string[]>({
+    name: 'correspondence',
+    variable: 'correspondences',
+    read: (raw) => readCorrespondencePicks(list(raw)),
     write: (value) => value,
     toVariable: (value) => (value.length > 0 ? value : undefined),
   }),

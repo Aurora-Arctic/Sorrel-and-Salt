@@ -38,7 +38,7 @@ export function readCorrespondencePicks(picks: readonly string[]): string[] {
   for (const pick of picks) {
     const parsed = parseCorrespondencePick(pick);
     if (!parsed) continue;
-    const key = `${parsed.kind}:${fold(parsed.value)}`;
+    const key = correspondencePickKey(pick);
     if (seen.has(key)) continue;
     seen.add(key);
     kept.push(`${parsed.kind}:${parsed.value}`);
@@ -50,4 +50,10 @@ export function readCorrespondencePicks(picks: readonly string[]): string[] {
 export function correspondencePickLabel(pick: string): string {
   const parsed = parseCorrespondencePick(pick);
   return parsed ? `${KIND_LABELS[parsed.kind]}: ${capitalise(parsed.value)}` : pick;
+}
+
+/** What two picks of one value share, however each is spaced or capitalised. */
+export function correspondencePickKey(pick: string): string {
+  const parsed = parseCorrespondencePick(pick);
+  return parsed ? `${parsed.kind}:${fold(parsed.value)}` : fold(pick);
 }
