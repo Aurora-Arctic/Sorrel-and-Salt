@@ -38,7 +38,8 @@ import { SetCompendiumEntryReviewedDocument } from '../IngredientEntry/review-ma
 import { COMPENDIUM_EDIT_NOTICE } from './compendium-notice';
 import { NAMELESS_KIND, UNSETTLED_KIND } from '@/modules/ingredients/schema/ingredient-enums';
 import { CategoryField } from './categories';
-import { NameField, useDuplicateWarning } from './duplicates';
+import { NameField } from './duplicates';
+import { useDuplicateWarning } from './use-duplicate-warning';
 import { ReferencesField } from './references';
 import { CollapsibleSection, FoldAll } from '../CollapsibleSection';
 import type { SectionFold } from '../CollapsibleSection/types';
