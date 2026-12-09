@@ -323,4 +323,3 @@ export function marginText(
     text: `Batch ${batch}, sheet ${sheet} of ${sheets}, ${face === 'front' ? 'fronts' : 'backs'}`,
   };
 }
-export type { FontKey, CardFonts, TextItem, PictureItem, QrItem } from './types';

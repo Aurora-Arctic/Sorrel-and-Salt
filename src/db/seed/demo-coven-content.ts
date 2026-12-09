@@ -377,4 +377,3 @@ export async function seedDemoCovenContent(
   await insertMissingWorkings(tx, workings);
   return report;
 }
-export type { DemoCovenContent, DemoCovenContentReport } from './types';

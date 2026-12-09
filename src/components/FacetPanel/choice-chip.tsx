@@ -255,4 +255,3 @@ export function ChoiceChip<T extends string>({
     </div>
   );
 }
-export type { ChoiceChipProps } from './types';

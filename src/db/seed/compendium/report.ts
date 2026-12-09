@@ -60,4 +60,3 @@ export function keptLines(kept: readonly KeptCitation[]): string[] {
     `  differs: ${differs.join(', ')}`,
   ]);
 }
-export type { KeptCitation, SeedCompendiumReport } from './types';

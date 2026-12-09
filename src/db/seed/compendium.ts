@@ -336,4 +336,3 @@ async function presentRows(
     );
   };
 }
-export type { SeedCompendiumOptions } from './types';

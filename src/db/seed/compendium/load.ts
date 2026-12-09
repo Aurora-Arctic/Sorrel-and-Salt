@@ -167,4 +167,3 @@ export function readConversionManifest(
   if (!existsSync(path)) return null;
   return manifestSchema.parse(JSON.parse(readFileSync(path, 'utf8')));
 }
-export type { LoadedCompendium } from './types';

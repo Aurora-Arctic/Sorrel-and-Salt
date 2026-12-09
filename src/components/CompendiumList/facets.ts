@@ -110,4 +110,3 @@ export function facetChoices(
     ? covenFacetCounts(counts, vocabularies)
     : compendiumFacetCounts(counts, vocabularies);
 }
-export type { FacetVocabularies } from './types';

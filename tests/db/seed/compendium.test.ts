@@ -12,11 +12,8 @@ import { makeWorkspace, workspaceColumns } from '../../support/fixtures';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { seedAstrology } from '@/db/seed/astrology';
 import { seedCategories } from '@/db/seed/categories';
-import {
-  seedCompendium,
-  seedCompendiumContent,
-  type SeedCompendiumOptions,
-} from '@/db/seed/compendium';
+import { seedCompendium, seedCompendiumContent } from '@/db/seed/compendium';
+import type { SeedCompendiumOptions } from '@/db/seed/types';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
 import { emptyReport, hasRefusals } from '@/db/seed/compendium/report';
 

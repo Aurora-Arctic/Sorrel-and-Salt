@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { ChoiceChip, type ChoiceChipProps } from '@/components/FacetPanel/choice-chip';
+import { ChoiceChip } from '@/components/FacetPanel/choice-chip';
+import type { ChoiceChipProps } from '@/components/FacetPanel/types';
 import type { Reach } from './types';
 
 const OPTIONS: ChoiceChipProps<Reach>['options'] = [

@@ -8,13 +8,12 @@ import {
   BACK_PICTURE,
   backText,
   COLUMN,
-  type CardFonts,
   FRONT_QR,
   frontCode,
   frontText,
   PX_PER_INCH,
-  type TextItem,
 } from '@/lib/invitation-cards/layout';
+import type { CardFonts, TextItem } from '@/lib/invitation-cards/types';
 import { decodePng, GROUND_INK, PICTURE_LIGHT_INK, tintPicture } from '@/lib/invitation-cards/inks';
 import { textWidth } from '@/lib/invitation-cards/text';
 import type { Box } from './types';

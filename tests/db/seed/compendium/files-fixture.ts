@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { stringify } from 'yaml';
-import type { LoadedCompendium } from '@/db/seed/compendium/load';
+import type { LoadedCompendium } from '@/db/seed/compendium/types';
 import { entryFilePath, parseEntryFile } from '@/db/seed/compendium/parse-entry';
 import { renderEntryFile } from '../../../support/seed/render-entry';
 import { FIXTURE_SHARD } from '../compendium-fixture';

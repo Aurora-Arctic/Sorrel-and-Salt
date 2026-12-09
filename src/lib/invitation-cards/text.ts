@@ -90,4 +90,3 @@ export function inkExtent(
     below: -Math.min(...boxes.map((box) => box.minY)) * scale,
   };
 }
-export type { TextStyle, GlyphAdvance } from './types';

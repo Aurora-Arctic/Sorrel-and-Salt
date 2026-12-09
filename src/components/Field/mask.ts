@@ -86,4 +86,3 @@ export function useMask(mask: FieldMask | undefined) {
     },
   };
 }
-export type { Deletion, MaskEdit, MaskedText } from './types';

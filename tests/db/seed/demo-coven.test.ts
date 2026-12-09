@@ -11,8 +11,8 @@ import {
   DEMO_COVEN_EXCEPTIONS,
   formatContentReport,
   seedDemoCovenContent,
-  type DemoCovenContent,
 } from '@/db/seed/demo-coven-content';
+import type { DemoCovenContent } from '@/db/seed/types';
 import { seedReferenceData } from '@/db/seed/reference-data';
 import { loadCompendium } from '@/db/seed/compendium/load';
 import { identityOf } from '@/db/seed/coven-content';

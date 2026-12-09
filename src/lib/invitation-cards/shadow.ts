@@ -273,4 +273,3 @@ function boxPass(
     }
   }
 }
-export type { CodeShadows } from './types';

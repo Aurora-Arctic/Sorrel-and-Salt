@@ -78,4 +78,3 @@ export function covenCardActions(
     </>
   );
 }
-export type { CovenCardActionsEntry } from './types';
