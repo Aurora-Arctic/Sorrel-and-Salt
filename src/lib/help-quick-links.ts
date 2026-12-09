@@ -1,7 +1,8 @@
 import { NotFound } from './errors';
 import { linkTo } from './help-pages';
-import type { HelpAddressed } from './help-paths';
+
 import { slugify } from './slugify';
+import type { QuickLinkRow } from './help-quick-links-types';
 
 /** The articles the help front page links beside its search box, by their shipped titles, which its skeleton draws; each is read at its slug, and the finder answers the title and address shown. */
 export const HELP_QUICK_LINKS: readonly string[] = [
@@ -11,8 +12,6 @@ export const HELP_QUICK_LINKS: readonly string[] = [
   'Build a Spell',
   'I Cannot Sign In',
 ];
-
-type QuickLinkRow = HelpAddressed & { title: string; summary: string | null };
 
 /** The link to each title's slug the reader answers as a public article, in order; a slug it no longer holds drops out. */
 export async function quickLinks(

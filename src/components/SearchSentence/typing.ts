@@ -1,17 +1,6 @@
+import type { Goal, Line } from './types';
 // The editing the loading animation does. Nothing fades: the line is edited like text in a box, in three regions
 // (count, search term, clauses) so an edit to one leaves the others as they are.
-
-type Region = 'lead' | 'term' | 'clauses';
-
-export interface Goal {
-  lead: string;
-  term: string;
-  clauses: string;
-}
-
-export interface Line extends Goal {
-  caret: Region;
-}
 
 export const TICK_MS = 16;
 export const WIPE_MS = 500;

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -7,12 +7,12 @@ import { FIXTURE_EDIT, GROUP_NAMES } from '../../../.storybook/fixtures';
 import GroupList from '.';
 import { slugify } from '../../lib/slugify';
 import { groupsHref } from './href';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Group List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const CATEGORY_GROUPS = [
   { name: 'Fixture Mending', colorDark: '#559c54', colorLight: '#326d31' },

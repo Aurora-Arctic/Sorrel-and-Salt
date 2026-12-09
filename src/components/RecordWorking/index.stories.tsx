@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { RequestHandler } from 'msw';
 import type { ReactElement, ReactNode } from 'react';
 import {
@@ -17,10 +17,10 @@ import { isoDay, dayWords, today } from '../DateField/day';
 import EditWorkingAction from '../SpellWorkings/edit-working';
 import RecordWorkingButton, { CompleteWorkingAction } from '.';
 import type { EditableWorking, WorkingStep } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = { title: 'Grimoire / Record Working' } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const WORKSPACE = '00000000-0000-4000-8000-000000000001';
 const SPELL = '00000000-0000-4000-8000-000000000002';

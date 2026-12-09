@@ -1,3 +1,6 @@
+import type { StoryObj } from '@storybook/nextjs-vite';
+import type { ReactNode } from 'react';
+
 import type { ProviderId } from '../lib/types';
 import type { Part } from './parts/types';
 
@@ -140,3 +143,8 @@ export interface DocumentUpdatedProps extends BaseEmailProps {
   /** One of the documents is one an account agrees to, so each is asked to agree again at its next visit. */
   asksAgreement: boolean;
 }
+
+export type Story = StoryObj;
+
+/** A story whose `state` arg picks one of its preview states. */
+export type StateStory = StoryObj<{ state?: ReactNode }>;

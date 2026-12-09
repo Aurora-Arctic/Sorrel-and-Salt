@@ -1,6 +1,6 @@
 import type postgres from 'postgres';
 import { beforeAll } from 'vitest';
-import type { createCompendiumEntry } from '@/modules/ingredients';
+
 import {
   type IngredientFixture,
   type Overrides,
@@ -8,8 +8,7 @@ import {
   makeVariant,
   variantInput,
 } from '../fixtures';
-
-type CompendiumEntryInput = Parameters<typeof createCompendiumEntry>[1];
+import type { CompendiumEntryInput } from './types';
 
 // Every form is a pick: `entry` picks the row each form's text names unless the test states `formId`, as the keeper's autofill would.
 export function useCompendiumEntryInput(sql: () => postgres.Sql) {

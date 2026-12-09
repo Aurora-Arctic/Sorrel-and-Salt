@@ -1,3 +1,5 @@
+import type { withAudit } from '@/db/repository';
+
 import type { OriginNotifier } from '../../lib/types';
 export type DocumentKey = 'privacy' | 'about' | 'disclaimer' | 'code-of-ethics' | 'terms';
 
@@ -80,3 +82,11 @@ export type DocumentMailingOverview = {
 };
 
 export type DocumentMailingNotifier = OriginNotifier;
+
+export type BatchResult = 'more' | 'sent' | 'replaced' | 'paused' | 'queued' | 'tomorrow';
+
+export type Write = Parameters<Parameters<typeof withAudit>[1]>[0];
+
+/** How a run ended: `sent` all of it, `replaced` by a newer mailing, `paused` on the monthly quota, `tomorrow` for the day, `queued` behind an older mailing, `duplicate` of a run still going, or `failed` every attempt. */
+export type DocumentMailingResult =
+  'sent' | 'replaced' | 'paused' | 'tomorrow' | 'queued' | 'duplicate' | 'failed';

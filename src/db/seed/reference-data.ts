@@ -1,30 +1,22 @@
 import { seedAstrologyVocabularies } from './astrology';
 import { seedCategoryVocabulary } from './categories';
-import {
-  assertCompendiumValid,
-  seedCompendiumContent,
-  type SeedCompendiumOptions,
-} from './compendium';
-import { loadCompendium, readConversionManifest, type LoadedCompendium } from './compendium/load';
-import type { SeedCompendiumReport } from './compendium/report';
+import { assertCompendiumValid, seedCompendiumContent } from './compendium';
+
+import { loadCompendium, readConversionManifest } from './compendium/load';
+
+import type { SeedCompendiumReport } from './compendium/types';
 import { seedDemoCovenSeats } from './demo-coven';
-import { seedDemoCovenContent, type DemoCovenContentReport } from './demo-coven-content';
+import { seedDemoCovenContent } from './demo-coven-content';
+import type { DemoCovenContentReport } from './types';
 import { seedDeityVocabulary } from './deities';
 import { seedFormVocabulary } from './forms';
 import { beginSeedTransaction } from './idempotent';
 import { seedVocabularySources } from './sources';
 import type { SeedDatabase } from './types';
+import type { SeedReferenceDataOptions } from './types';
 
 // The seven reference seeds in migrate.yml's order in one transaction, for the hand-started seed workflow: a dry run rolls back, so run apart each would read the
 // database without what the earlier seeds would write. migrate.yml still runs the seven apart, each committing alone.
-
-export interface SeedReferenceDataOptions extends Pick<
-  SeedCompendiumOptions,
-  'manifest' | 'dryRun' | 'force'
-> {
-  /** The compendium files, by default those under `compendium/`. */
-  compendium?: LoadedCompendium;
-}
 
 /**
  * Checks the compendium files, then runs the seven seeds in one transaction and

@@ -5,6 +5,7 @@ import { A, B, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { CARDS_PER_SHEET, MAX_SHEETS_PER_BATCH } from '@/lib/invitation-cards/limits';
 import { run } from '../../../support/graphql/run';
+import type { Minted } from './types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -38,10 +39,6 @@ const filteredCsv = (batchId: string) =>
   `query { cardArrivalsCsv(query: "${batchId.slice(0, 4)}") }`;
 
 const nextWeek = () => new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
-
-interface Minted {
-  createInvitationCards: { batchId: string; expiresAt: string; tokens: string[] };
-}
 
 beforeEach(async () => {
   await sql`truncate card_invitation_attempts, invitations`;

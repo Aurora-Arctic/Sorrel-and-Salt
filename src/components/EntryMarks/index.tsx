@@ -4,14 +4,7 @@ import { reviewDay } from '../IngredientEntry/review-date';
 import type { EntryMarksProps } from './types';
 import RecencyMark from './recency-mark';
 import TipMark from './tip-mark';
-
-type Tone = 'green' | 'neutral' | 'red';
-
-interface Mark {
-  key: string;
-  tone: Tone;
-  node: ReactNode;
-}
+import type { Tone, Mark } from './types';
 
 const TONES: readonly Tone[] = ['green', 'neutral', 'red'];
 

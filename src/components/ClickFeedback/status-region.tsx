@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { repeatable } from '@/lib/repeat-announcement';
-import type { Announce, ClaimSlot } from './types';
+import type { Announce, ClaimSlot, Said } from './types';
 
 // The page's one polite status region, an `<output>` mounted with the page so a screen reader is
 // already listening when the first sentence arrives. Controls speak through `announce`
@@ -16,11 +16,6 @@ const NOTHING: Announce = () => undefined;
 const StatusRegionContext = createContext<Announce>(NOTHING);
 
 const SlotContext = createContext<ClaimSlot>(() => () => undefined);
-
-interface Said {
-  text: string;
-  count: number;
-}
 
 export function StatusRegionProvider({ children }: { children: ReactNode }): ReactElement {
   const [said, setSaid] = useState<Said>({ text: '', count: 0 });

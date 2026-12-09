@@ -1,19 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
-
-// Each document page's sections and sources as the reader meets them (claude-docs/design-decisions/support.md, "A keeper editor for the site's documents").
-
-interface Section {
-  heading: string;
-  parts?: readonly string[];
-}
-
-interface DocumentShape {
-  path: string;
-  sections: readonly Section[];
-  cites: readonly number[];
-}
+import type { DocumentShape } from './types';
 
 const DOCUMENTS: readonly DocumentShape[] = [
   {

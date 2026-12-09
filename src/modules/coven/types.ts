@@ -46,3 +46,5 @@ export type MemberPauseMail = {
   pauseId: string;
   origin: string;
 };
+
+export type LastOwnerRemedy = 'promote' | 'delete';

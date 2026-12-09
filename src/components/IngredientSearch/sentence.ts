@@ -3,10 +3,10 @@ import { plural } from '@/lib/text';
 import type {
   SearchSentence,
   SearchSentenceFacet,
-  SearchSentenceFragment,
   SearchSentenceInput,
   SearchSentenceLabelFacet,
 } from './types';
+import type { Part } from './types';
 
 // Builds the sentence above a list that says what it is searching for, as typed fragments the
 // component turns into links. Clauses come in a fixed order, whatever order the address holds
@@ -18,8 +18,6 @@ const OR = new Intl.ListFormat('en-US', { type: 'disjunction' });
 const AND = new Intl.ListFormat('en-US', { type: 'conjunction' });
 
 const WITH_THE = new Set(['sun', 'moon']);
-
-type Part = SearchSentenceFragment;
 
 const text = (t: string): Part => ({ kind: 'text', text: t });
 

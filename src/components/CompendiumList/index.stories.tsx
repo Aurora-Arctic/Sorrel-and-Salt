@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import { NO_FILTER } from '../../../.storybook/compendium-fixtures';
 import { FIXTURE_EDIT } from '../../../.storybook/fixtures';
@@ -21,12 +21,12 @@ import {
   INGREDIENT_ELEMENTS,
   type NomenclatureKind,
 } from '@/modules/ingredients/schema/ingredient-enums';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Compendium List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = ({ children }: { children: ReactNode }): ReactElement => (
   <AdminFrame open={COMPENDIUM_PATH}>

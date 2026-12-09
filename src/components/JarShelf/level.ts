@@ -1,9 +1,5 @@
 import type { HeldJar } from './types';
-
-export interface Fill {
-  level: number;
-  mark: number | null;
-}
+import type { Fill } from './types';
 
 const STEADY = 0.7;
 

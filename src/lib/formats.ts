@@ -2,8 +2,7 @@
 // Pure and client-safe. A format changes only what it can read with certainty and leaves the rest as typed.
 
 import { QUANTITY_SCALE } from '../modules/ingredients/schema/quantities';
-
-export type FieldFormat = (text: string) => string;
+import type { FieldFormat } from './types';
 
 /** Single-line text with its ends trimmed and each run of white space made one space. Never for multiline text, whose line breaks matter. */
 export const tidy: FieldFormat = (text) => text.replace(/\s+/g, ' ').trim();
@@ -51,16 +50,6 @@ export const formatQuantity: FieldFormat = (text) => {
     Number(amount.toFixed(QUANTITY_SCALE)) === amount;
   return exact ? showQuantity(amount) : text.trim();
 };
-
-/**
- * Formatting while the person types (Field's `mask`). `format` lays out the whole text; `isSignificant`
- * says which characters the person typed, as opposed to the ones `format` adds (the brackets and
- * spaces of a phone number), so the caret can stay beside the same character.
- */
-export interface FieldMask {
-  format: FieldFormat;
-  isSignificant: (character: string) => boolean;
-}
 
 /** An authenticator-app code as typed, without the spaces people group its digits with. */
 export const codeDigits = (text: string): string => text.replace(/\s/g, '');

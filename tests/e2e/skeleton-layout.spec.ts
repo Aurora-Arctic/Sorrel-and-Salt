@@ -12,9 +12,11 @@ import {
   seedCoven,
   withSql,
 } from './stories/coven-ingredients';
-import type { Coven } from './stories/coven-ingredients';
+
 import { holdServerAnswers } from './hold-server-answers';
 import { PHONE_WIDTH, DESKTOP_WIDTH } from './breakpoints';
+import type { Navigation, Box, Dimension, Layout, Drawn } from './skeleton-layout.types';
+import type { Coven } from './stories/types';
 
 // A page's skeleton stands where the page will: every static part the skeleton draws (the header and its
 // action, the tabs, the side menu, the toolbar, the filter row, the list's frame, its first card and the table's
@@ -109,25 +111,6 @@ test.beforeAll(async ({ browser }) => {
     await context.close();
   }
 });
-
-interface Navigation {
-  /** The route's name, which `--grep` selects it by. */
-  name: string;
-  /** The coven steward, or the site keeper. */
-  as: 'steward' | 'keeper';
-  /** The page the link is clicked on. */
-  from: (slug: string) => string;
-  /** The link's address, matched on its path, or the coven switcher's Create Coven. */
-  to: (slug: string) => string | RegExp | 'switcher';
-  /** The title is content (an entry's or a spell's name), so only its position is compared. */
-  dynamicTitle?: boolean;
-  /** Parts that stack under content that varies by item at phone width: only x and width are compared. */
-  stackedParts?: string[];
-  /** The account menu draws its links only once opened, so it is opened before the link is looked for. */
-  inAccountMenu?: boolean;
-  /** Static parts of this page alone, by name: the first shown match of each selector, and the dimensions compared. */
-  parts?: Record<string, { selector: string; dimensions: Dimension[] }>;
-}
 
 // A move between two tabs of one admin page is not listed: the tab row stays mounted and swaps its own panel skeleton, so no cover is drawn (skeletonFor).
 const navigations: Navigation[] = [
@@ -274,20 +257,6 @@ const navigations: Navigation[] = [
     inAccountMenu: true,
   },
 ];
-
-type Box = { x: number; y: number; w: number; h: number };
-type Dimension = keyof Box;
-
-/** Every static part found, by name, in the skeleton or on the page, with the table's headings. */
-interface Layout {
-  parts: Record<string, Box | null>;
-  headings: string | null;
-  /** The first list item is a card or a stacked row, whose height is static; a table row's wraps. */
-  itemIsCard: boolean;
-  /** The box the table scrolls sideways in, and whether its rows overrun it; cell contents set a nowrap row's width. */
-  tableFrame: Box | null;
-  tableScrolls: boolean;
-}
 
 /** The site bar and the context row, which stay on screen across the navigation. */
 const frameOf = (page: Page) =>
@@ -448,15 +417,6 @@ function differences(
     found.push(`headings: skeleton [${skeleton.headings}], page [${arrived.headings}]`);
   }
   return found;
-}
-
-/** An element's box and the border sides it draws, or whether a list item draws a marker. */
-interface Drawn {
-  x: number;
-  y: number;
-  w: number;
-  sides: string[];
-  marker: boolean;
 }
 
 /** Every visible element in the skeleton's cover, or on the arrived page, with its drawn border sides and marker. */

@@ -1,6 +1,7 @@
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import type { SpellBuilderInput, SpellBuilderSpell } from './types';
+import type { SpellSaveTarget } from './types';
 
 // The builder's one save call, used by autosave, Save, Close and Mark Complete, and the read Reload Latest makes after a stale write
 // (claude-docs/components/spell-builder.md, "Saving", "Two people, one spell" and "The save module and its conflicts").
@@ -183,9 +184,6 @@ const SpellBuilderReloadDocument = graphql(`
     }
   }
 `);
-
-export type SpellSaveTarget =
-  { kind: 'new' } | { kind: 'spell'; id: string; revision: number | null };
 
 /**
  * Saves `input` to `target`: `createSpell` for a new spell, else `updateSpell` against the target's revision; a `null` revision overwrites

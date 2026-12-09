@@ -11,7 +11,8 @@ import { clearSpell } from '../loaders/spell-children';
 import { GRIMOIRE_ORDERS, spellStatus, spellVisibility } from '../schema/spells';
 import type { SpellRow, SpellStepView } from '../types';
 import { IngredientRef, IngredientVariantRef, InventoryUnitEnum } from '@/modules/ingredients';
-import { CategoryRef, type CategoryRow } from '@/modules/vocabulary';
+import { CategoryRef } from '@/modules/vocabulary';
+import type { CategoryGaps } from '../types';
 
 // The resolvers hold no check and no query; the grimoire service keeps a private spell its author's in SQL
 // (claude-docs/graphql/schema.md, "The grimoire").
@@ -28,8 +29,6 @@ const GrimoireOrderEnum = builder.enumType('GrimoireOrder', {
   description:
     'How a grimoire page is ordered: UPDATED_DESC, last edited first (the default); CREATED_DESC, newest first; or TITLE_ASC, by title, untitled spells last.',
 });
-
-type CategoryGaps = { intendedNotPresent: CategoryRow[]; presentNotIntended: CategoryRow[] };
 
 const CategoryComparisonRef = builder.objectRef<CategoryGaps>('CategoryComparison').implement({
   description: "A spell's assigned categories set beside its ingredients', both ways.",

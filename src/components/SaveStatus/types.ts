@@ -29,3 +29,11 @@ export interface RecoveryNoticeProps {
   onKeep: () => void;
   onDiscard: () => void;
 }
+
+export type Seen = {
+  at: number | null;
+  /** A failure or conflict since then: the next save is news. */
+  interrupted: boolean;
+  failing: boolean;
+  announced: string;
+};

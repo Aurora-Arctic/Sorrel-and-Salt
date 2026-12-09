@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { type ReactElement, useEffect, useRef } from 'react';
 import type { RequestHandler } from 'msw';
@@ -6,12 +6,12 @@ import { SaveStockDocument } from '@/gql/graphql';
 import { answerMutation, refusal, useMockHandlers } from '../../../.storybook/mock-api';
 import StockDialog from '.';
 import type { StockForm, StockJar } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Stock Dialog',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const WORKSPACE = '00000000-0000-4000-8000-000000000001';
 const INGREDIENT = '00000000-0000-4000-8000-000000000002';

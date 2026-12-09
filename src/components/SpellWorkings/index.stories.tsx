@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { WORKINGS } from '../../../.storybook/grimoire-fixtures';
 import { WorkingsSection as Section } from '../../../.storybook/grimoire-workings';
 import type { WorkingView } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = { title: 'Grimoire / Spell Workings' } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const [draft, privateWorking, complete] = WORKINGS as [WorkingView, WorkingView, WorkingView];
 

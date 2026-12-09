@@ -8,23 +8,13 @@ import { hashToken } from '../repository';
 import { insertMissingBy } from './idempotent';
 import { FIXTURE_USERS } from './standard';
 import type { SeedTransaction } from './types';
+import type { SeedCardBatch, SeedCardSignUp, SeedCardRefusal } from './types';
 
 // Fake invitation cards for the `demo` scenario, so the admin Invitation Cards and Card Sign-Ups tabs have rows to show.
 // Never in `standard` (cloned for every db test) nor in a reference seed (those run on staging and production). Tokens are
 // random and thrown away: only the hash is stored, so these cards cannot be redeemed.
 
 const DAY = 24 * 60 * 60 * 1000;
-
-type CardState = 'live' | 'revoked' | 'expired';
-
-interface SeedCardBatch {
-  /** Fixed, so a second run finds the batch; a batch has no table of its own. */
-  id: string;
-  state: CardState;
-  sheets: number;
-  /** Days from the first run: negative is in the past. */
-  expiresInDays: number;
-}
 
 const CARD_BATCHES: readonly SeedCardBatch[] = [
   { id: '7c2d41a0-5b3e-4f18-9a6d-2e8b1c4f7a01', state: 'live', sheets: 2, expiresInDays: 21 },
@@ -34,14 +24,6 @@ const CARD_BATCHES: readonly SeedCardBatch[] = [
 
 const [LIVE, REVOKED, EXPIRED] = CARD_BATCHES;
 
-interface SeedCardSignUp {
-  batchId: string;
-  position: number;
-  userId: string;
-  /** Days before the first run. */
-  daysAgo: number;
-}
-
 /** A owns W, so the Covens Owned column shows one; B and D hold seats; C accepted a card before its batch expired. */
 const CARD_SIGN_UPS: readonly SeedCardSignUp[] = [
   { batchId: LIVE.id, position: 1, userId: FIXTURE_USERS.A.id, daysAgo: 6 },
@@ -49,16 +31,6 @@ const CARD_SIGN_UPS: readonly SeedCardSignUp[] = [
   { batchId: LIVE.id, position: 12, userId: FIXTURE_USERS.D.id, daysAgo: 1 },
   { batchId: EXPIRED.id, position: 4, userId: FIXTURE_USERS.C.id, daysAgo: 20 },
 ];
-
-interface SeedCardRefusal {
-  batchId: string;
-  position: number;
-  userId: string;
-  reason: 'revoked' | 'expired' | 'accepted';
-  attempts: number;
-  /** Days before the first run; fractions give an hour of the day. */
-  daysAgo: number;
-}
 
 const CARD_REFUSALS: readonly SeedCardRefusal[] = [
   {

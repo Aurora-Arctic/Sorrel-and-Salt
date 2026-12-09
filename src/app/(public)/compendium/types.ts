@@ -5,3 +5,19 @@ export interface PublicCompendiumPageProps {
 }
 
 export type PublicCompendiumSearchParams = CompendiumSearchParams;
+
+export interface CardCoven {
+  workspaceId: string;
+  covenSlug: string;
+  name: string;
+  canAnnotate: boolean;
+  canMakeOurs: boolean;
+  canRemove: boolean;
+  canStock: boolean;
+}
+
+export interface WritableCoven {
+  id: string;
+  slug: string;
+  name: string;
+}

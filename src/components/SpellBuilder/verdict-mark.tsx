@@ -2,13 +2,12 @@ import type { ReactElement } from 'react';
 import IconTip from '../IconTip';
 import { StockIcon } from '../StockBadge';
 import { UnitsDifferIcon, NotEnoughIcon } from './supply-icon';
-import type { StepSupply } from './steps/supply';
+import type { StepSupply } from './steps/types';
+import type { VerdictKind } from './types';
 
 // The cupboard's verdict as a symbol alone in a button named by its words, whose IconTip says why;
 // it only carries the tip to focus. Used in the In the Cupboard panel and the Quick Look
 // (claude-docs/components/spell-recipe.md, "The side column").
-
-export type VerdictKind = 'out' | 'short' | 'units-differ' | 'low';
 
 const OutIcon = ({ className }: { className: string }): ReactElement => (
   <StockIcon out className={className} />

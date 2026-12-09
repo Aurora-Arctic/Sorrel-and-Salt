@@ -8,12 +8,10 @@ import type {
   CupboardEntryFormProps,
   CupboardOverrides,
 } from '@/components/CupboardEntryForm/types';
-import type {
-  AnnotateCupboardEntryMutation,
-  AnnotateCupboardEntryMutationVariables,
-} from '@/gql/graphql';
+import type { AnnotateCupboardEntryMutation } from '@/gql/graphql';
 import { press, typeIn } from '../../support/interact';
 import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import type { Variables } from './index.types';
 
 // claude-docs/components/cupboard-entry-form.md
 
@@ -36,8 +34,6 @@ const NONE: CupboardOverrides = {
   zodiacSigns: null,
   colors: null,
 };
-
-type Variables = AnnotateCupboardEntryMutationVariables;
 
 function renderForm(overrides: Partial<CupboardOverrides> = {}) {
   const onDone = vi.fn();

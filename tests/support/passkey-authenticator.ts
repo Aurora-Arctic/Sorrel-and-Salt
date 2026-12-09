@@ -1,16 +1,6 @@
-import { createHash, generateKeyPairSync, randomBytes, sign, type KeyObject } from 'node:crypto';
+import { createHash, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { isoCBOR } from '@simplewebauthn/server/helpers';
-
-// A software authenticator the plugin's own verification checks: ES256 (COSE alg -7), "none" attestation.
-
-type Options = { challenge: string; rpId?: string; rp?: { id: string } };
-
-export type SoftKey = {
-  readonly credentialId: string;
-  readonly privateKey: KeyObject;
-  readonly publicCose: Uint8Array;
-  counter: number;
-};
+import type { Options, SoftKey } from './types';
 
 export function softKey(): SoftKey {
   const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });

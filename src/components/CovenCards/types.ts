@@ -1,3 +1,5 @@
+import type { EditLinkProps } from '../IconTip/types';
+
 import type { Route } from 'next';
 import type { CompendiumListFilterProps, CompendiumListProps } from '../CompendiumList/types';
 import type { EntryKind } from '../EntryMarks/types';
@@ -67,3 +69,21 @@ export interface EmptyCupboardProps extends Pick<
   CovenCardsProps,
   'covenSlug' | 'filter' | 'canAdd'
 > {}
+
+/** What the foot's controls read of an entry, so the Quick Look window can pass the same. */
+export type CovenCardActionsEntry = Pick<
+  CovenCardEntry,
+  | 'id'
+  | 'label'
+  | 'canonicalName'
+  | 'editHref'
+  | 'editHeading'
+  | 'annotateHref'
+  | 'mayMakeOurs'
+  | 'mayRemove'
+  | 'stock'
+>;
+
+export type Asking = 'makeOurs' | 'remove';
+
+export type Props = EditLinkProps & { className?: string };

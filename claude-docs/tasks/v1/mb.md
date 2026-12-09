@@ -961,3 +961,27 @@ _Acceptance criteria:_
 - `.graphifyignore` leaves `.dependency-cruiser.cjs` out of the graph; the builder is not run with `--allow-dedup-shrink`
 - `graphify-watch` stays running after a start, and its log shows a written graph
 - `claude-docs/docker.md` says why a file named like a package is left out of the graph
+
+**MB.304 — The Full PR Gate Runs on a Stacked PR's Top Layer** · 1.5h
+
+_Story:_ As the owner, I want the full checks (build, Vitest, Playwright, and stories) to run on a stack of pull requests, so that a stacked change cannot merge without its tests having run.
+
+Found on 2026-12-09, on stack #1878 (pull requests #1874–#1876). Not a hotfix: it breaks nothing users see on `main`. Steps to reproduce:
+
+1. Link three pull requests into a native stack on `staging` with `gh stack link --base staging`
+2. Edit or push to the top pull request
+
+Actual: no `pr-gate` run starts on the top or middle pull request. The bottom one's run takes the `lower` role and runs only format, lint, and types.
+
+Expected: the top pull request's gate starts, takes the `top` role, and runs the full checks over the whole stack's diff.
+
+`.github/workflows/pr-gate.yml` starts only for a pull request whose base is `main`, `staging`, or `release/**`. In a native `gh stack` only the bottom layer has such a base, and the gate gives that layer the cheap checks. The top layer, which the gate gives the full run over the whole stack's diff, has the layer below it as its base, so the gate never starts.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix, `tests/guards/pr-gate-trigger.test.ts`: it reads `pr-gate.yml` and fails unless the `pull_request` trigger covers a `feature/**` base as well as `main`, `staging`, and `release/**`
+- `pr-gate.yml`'s `pull_request` trigger also fires for a `feature/**` base
+- A pull request into a `feature/**` branch that is not in a stack takes the role `none` and runs the gate's normal jobs for its own diff
+- After the fix merges, the top pull request of stack #1878 gets a full gate run with the `top` role, proved by the run's log, not by a test
+- The gitflow check still passes for a stacked layer into a feature branch
+- `claude-docs/review-workflow.md`, step 4, says the top layer's full run needs the trigger to cover `feature/**`, if it does not already

@@ -5,11 +5,12 @@ import type { Route } from 'next';
 import type { ReactElement } from 'react';
 import { amountOf } from '@/lib/quantity';
 import { graphql } from '@/lib/graphql-document';
-import type { DuplicateQuickLookQuery } from '../../gql/graphql';
+
 import { graphqlQuery } from '../../lib/graphql-client';
 import { headingOf } from '../IngredientEntry/details-parts';
 import { detailsHeading, detailsMarks } from '../IngredientEntry/details';
-import { type QuickLookNames, pendingHeading } from './quick-look-head';
+import { pendingHeading } from './quick-look-head';
+import type { QuickLookNames } from './types';
 import IngredientSummary from '../IngredientEntry/summary';
 import type { SummaryJar } from '../IngredientEntry/types';
 import Modal from '../Modal';
@@ -17,6 +18,7 @@ import ReadFailure from './read-failure';
 import ModalLoading from '../Modal/loading';
 import { applyCupboardEntry } from '@/modules/ingredients/validation/cupboard-merge';
 import type { IngredientDetail } from '@/modules/ingredients';
+import type { Looked } from './types';
 
 // The Quick Look a duplicate row the coven already holds opens: the entry's details modal over the
 // Add Ingredient form, read through /api/graphql so nothing typed is lost to a navigation
@@ -98,8 +100,6 @@ const DuplicateQuickLookDocument = graphql(`
     }
   }
 `);
-
-type Looked = DuplicateQuickLookQuery['ingredient'];
 
 /**
  * The answer as the entry page's own shape, so the modal's head and body are the details modal's

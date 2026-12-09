@@ -1,3 +1,7 @@
+import type { UnitDimension } from './schema/units';
+
+import type { ingredients } from './schema/ingredients';
+
 import type { COMPENDIUM_CARD_COLUMNS } from './services/compendium';
 import type { z } from 'zod';
 import type {
@@ -349,3 +353,19 @@ export interface CovenPick {
   covenIds: readonly string[];
   covensNot?: boolean;
 }
+
+/** When a rename happens, and whether it leaves the old address behind to redirect from. */
+export type SlugMove = { at: Date; moves: boolean };
+
+export interface SelfLink {
+  variantId: string | null;
+  substituteVariantId: string | null;
+}
+
+export type IngredientRecord = typeof ingredients.$inferSelect;
+
+export type NameFields = Pick<IngredientFields, 'name' | 'canonicalName'>;
+
+export type LastEditEntry = Pick<IngredientRow, 'id' | 'workspaceId' | 'updatedBy' | 'updatedAt'>;
+
+export type Convertible = Exclude<UnitDimension, 'count'>;

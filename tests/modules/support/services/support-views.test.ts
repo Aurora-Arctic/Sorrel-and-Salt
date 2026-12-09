@@ -11,6 +11,7 @@ import {
 import type { SupportView } from '@/lib/support-path';
 import { A, C, D, E, F, asUser } from '../../../support/as-user';
 import { failureOf, useTestDatabase } from '../../../support/db/database';
+import type { Seed } from './types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -25,14 +26,6 @@ beforeEach(async () => {
 const PAGE: PageRequest = { limit: 101, inverted: false };
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR);
-
-interface Seed {
-  status?: 'open' | 'waiting_on_sender' | 'resolved' | 'closed';
-  by?: string;
-  assignedTo?: string | null;
-  curatorVisible?: boolean;
-  activity?: Date;
-}
 
 async function seed(subject: string, options: Seed = {}): Promise<string> {
   const by = options.by ?? C.id;

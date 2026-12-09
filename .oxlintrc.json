@@ -91,6 +91,7 @@
     "sorrel/service-server-only": "error",
     "sorrel/route-allowlist": "error",
     "sorrel/pagination-helper": "error",
+    "sorrel/types-in-type-only-files": "error",
     "sorrel/module-boundaries": "error",
     "sorrel/no-bare-router-navigation": "error",
     "sorrel/form-shown-through-form-label": "error",

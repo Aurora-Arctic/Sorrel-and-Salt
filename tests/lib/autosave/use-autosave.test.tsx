@@ -9,11 +9,7 @@ import {
   type SaveResult,
 } from '@/lib/autosave';
 import { GraphQLClientError, StaleWriteError } from '@/lib/graphql-client-error';
-
-// What an autosaving form does and when: claude-docs/autosave.md.
-
-type Draft = { title: string };
-type Props = Partial<AutosaveOptions<Draft>> & { value: Draft };
+import type { Draft, Props } from './types';
 
 const KEY = mirrorKey({ entity: 'draft', id: null, userId: 'user-a' });
 const AT = new Date('2026-10-27T14:02:00Z');
