@@ -959,3 +959,17 @@ _Acceptance criteria:_
 - A public page keeps today's policy, and the build still lists it as static.
 - A browser test shows a script without the nonce is blocked on a signed-in page.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.63 — Types Live Only In Type-Only Files, Guarded** · 8h
+
+_Story:_ As a developer, I want every type and interface to live in a type-only file, and a guard that fails a new one in a code file, so that a code file reads as behaviour and the rule cannot be broken again unnoticed.
+
+Found in the MC.28 review on 2026-12-09. `claude-docs/modules.md`, "Where types live", sets the rule and its three exceptions, but no lint rule or guard test enforces it. A text search counts 293 code files under `src/` on staging that declare a `type` or `interface` outside a `types.ts`; some of those are allowed exceptions.
+
+_Acceptance criteria:_
+
+- A guard test under `tests/guards/` fails when a code file under `src/` declares a `type` or `interface` that "Where types live" does not except. It was seen failing once with a copy put back.
+- The guard's allowlist is empty.
+- No code file under `src/` declares a type that the rule does not except.
+- "Where types live" names the guard.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
