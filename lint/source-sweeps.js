@@ -716,7 +716,61 @@ export const rules = {
 
   // A zod array carries a .max(LIMIT), so no input list is unbounded. The seed's own schemas read files in the repository, not requests.
   'zod-arrays-have-max': {
-    create: () => ({}),
+    create: (context) => {
+      const file = fileOf(context);
+      if (
+        !isComponentFile(file, { ts: true }) ||
+        file.startsWith('src/gql/') ||
+        file.startsWith('src/db/seed/')
+      )
+        return {};
+      let zod = false;
+      const arrays = [];
+      const rootedAtZ = (expression) => {
+        let current = expression;
+        while (current.type === 'MemberExpression' || current.type === 'CallExpression') {
+          current = current.type === 'MemberExpression' ? current.object : current.callee;
+        }
+        return current.type === 'Identifier' && current.name === 'z';
+      };
+      const hasMax = (call) => {
+        let current = call;
+        for (;;) {
+          const member = current.parent;
+          if (member?.type !== 'MemberExpression' || member.object !== current) return false;
+          const outer = member.parent;
+          if (outer?.type !== 'CallExpression' || outer.callee !== member) return false;
+          if (!member.computed && member.property.name === 'max') return true;
+          current = outer;
+        }
+      };
+      return {
+        ImportDeclaration(node) {
+          if (node.source.value === 'zod') zod = true;
+        },
+        CallExpression(node) {
+          const { callee } = node;
+          if (
+            callee.type !== 'MemberExpression' ||
+            callee.computed ||
+            callee.property.name !== 'array' ||
+            !rootedAtZ(callee.object)
+          )
+            return;
+          if (!hasMax(node)) arrays.push(node);
+        },
+        'Program:exit'() {
+          if (!zod) return;
+          for (const node of arrays) {
+            context.report({
+              node,
+              message:
+                'Give a zod array a .max(LIMIT) with a named constant, so no input list is unbounded',
+            });
+          }
+        },
+      };
+    },
   },
 
   // A length limit is soft: Field's limit prop shows a count and the schema refuses past it, because a hard maxLength silently cuts

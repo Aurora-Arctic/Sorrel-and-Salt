@@ -66,7 +66,7 @@ export const trimmedText = (limit: number = TEXT_MAX_LENGTH) =>
 
 /** A list of `item` with at most `limit` entries, refused in the words the form shows (`countMessage`); `notAList` words the refusal of a value that is no list. */
 export const cappedList = <Item extends ZodType>(item: Item, limit: number, notAList?: string) =>
-  (notAList ? z.array(item, notAList) : z.array(item)).max(limit, { error: countMessage(limit) });
+  z.array(item, notAList).max(limit, { error: countMessage(limit) });
 
 /** A list of short free texts, each tidied and none longer than `LIST_ITEM_MAX_LENGTH`, at most `TEXT_LIST_LIMIT` of them. */
 export const shortTextList = () => cappedList(trimmedText(LIST_ITEM_MAX_LENGTH), TEXT_LIST_LIMIT);
