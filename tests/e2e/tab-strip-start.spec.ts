@@ -4,6 +4,7 @@ import { DESKTOP_WIDTH, PHONE_WIDTH } from './breakpoints';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
 import { hydrated } from './waits';
+import type { TabStripOpens } from './types';
 
 // A tab strip opens at its first tab; only when the current tab would then be hidden does it scroll, and only as far as
 // brings that tab fully into view at the row's right-hand edge, never to centre it (claude-docs/components/tabbed-page.md).
@@ -47,13 +48,7 @@ async function stripOf(page: Page) {
   });
 }
 
-type Opens =
-  /** The current tab fits with the row at its start. */
-  | { at: 'start' }
-  /** The current tab is hidden at the start; `pastCentre` says centring it would scroll further than the right edge does. */
-  | { at: 'end'; pastCentre: boolean };
-
-const STRIPS: [path: string, width: number, current: string, opens: Opens][] = [
+const STRIPS: [path: string, width: number, current: string, opens: TabStripOpens][] = [
   ['/keepers/support', PHONE_WIDTH, 'Needs Staff', { at: 'start' }],
   ['/keepers/invitation-cards', PHONE_WIDTH, 'Invitation Cards', { at: 'start' }],
   [
