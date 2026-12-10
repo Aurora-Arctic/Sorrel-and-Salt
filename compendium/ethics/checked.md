@@ -501,7 +501,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/bdellium
 - unknown/bezoar
 - botanical/black-cumin-nigella-sativa
-- unknown/black-stone
 - botanical/bristly-hollyhock-alcea-setosa
 - botanical/calendula-tripterocarpa-calendula-tripterocarpa
 - unknown/camel-urine
