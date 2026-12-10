@@ -16,6 +16,7 @@ references:
       - canonicalName
       - description
       - folkNames
+      - celestialBodies
   - source: wikipedia-sanguisorba-officinalis
     nameBasis: stated
     supports:

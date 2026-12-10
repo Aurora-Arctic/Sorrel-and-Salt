@@ -15,7 +15,9 @@ references:
       - description
       - folkNames
   - source: grieve-artichoke-globe
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: 'Artichoke, Globe (Botanical: Cynara Scolymus)'
+    resolvedBy: wikipedia-artichoke
     supports:
       - description
       - folkNames
@@ -34,7 +36,9 @@ variants:
           - form
           - description
       - source: grieve-artichoke-globe
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: 'Artichoke, Globe (Botanical: Cynara Scolymus)'
+        resolvedBy: wikipedia-artichoke
         supports:
           - description
 ---
