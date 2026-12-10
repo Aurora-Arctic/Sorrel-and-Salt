@@ -567,6 +567,10 @@ One row of the 60 (861 to 920) was left out, and every other one has an entry fi
 - 816 Dragon Bones: the only source is a disambiguation page whose one relevant sentence says dragon bones (long gu) are fossilised remains of prehistoric life used in traditional Chinese medicine. It names no species or formal name and is too short for a description. It needs a source that says what the fossils are.
 - 826 Hisakaki (Eurya japonica): the only source (Wikipedia, oldid 1267052140) has three sentences on the plant (size, range, ornamental use, a sacred tree in Shinto whose leaves are offerings), too short for 100 words without padding. It needs a second source on its Shinto use.
 
+## M14.20 — Southeast Asia, the Pacific and Indigenous peoples
+
+- 1009 Sea Cucumber: removed by the owner, 2026-12-10. The only source (Wikipedia, "Sea cucumber", oldid 1380796557) covers the whole class Holothuroidea, so the entry had no formal name, and it had no category. Of the 11 species the page lists as commonly found in markets, three were read on the IUCN Red List, each a global assessment made in 2025: Apostichopus japonicus is Endangered (`iucn-apostichopus-japonicus`), Isostichopus fuscus is Critically Endangered (`iucn-isostichopus-fuscus`) and Holothuria scabra is Vulnerable (`iucn-holothuria-scabra`). The other eight were not read. Its ethics file stays as the record of the page's own words on overfishing.
+
 ## M14.29 — Endangered species (owner, 2026-10-29)
 
 The owner ruled "No endangered species in the compendium please." These entries are removed because the species is globally IUCN Endangered or Critically Endangered, or is on CITES Appendix I. The full record, with the cultivated exceptions that were kept, is `compendium/ethics/endangered-removals.md`; each entry's ethics file stays as the record of why it went.
