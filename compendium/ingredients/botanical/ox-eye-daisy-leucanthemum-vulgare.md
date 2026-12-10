@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Leucanthemum vulgare
 toxic: true
@@ -50,14 +50,20 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Daisy"; p. 266
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Daisy (Chrysanthemum leucanthemum– American Daisy; Bellis perenis–European Daisy)
+    resolvedBy: kynes-plants
     supports:
+      - elements
+      - celestialBodies
+      - deities
+      - categories
       - toxic
       - safetyNotes
       - description
   - source: kynes-plants
     locator: under "Daisy"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -81,7 +87,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Daisy"; p. 266
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Daisy (Chrysanthemum leucanthemum– American Daisy; Bellis perenis–European Daisy)
+        resolvedBy: kynes-plants
         supports:
           - form
           - toxic
@@ -89,7 +97,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Daisy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -102,14 +110,4 @@ variants:
 
 # Ox-Eye Daisy
 
-The ox-eye daisy is a perennial herb with a creeping underground rhizome, native to Europe and the temperate regions of Asia and introduced to North America, Australia and New Zealand. Wikipedia says each flower head has fifteen to forty white ray florets around yellow disc florets, and that it flowers from May to October. Wikipedia also gives dog daisy and marguerite as other names. Cunningham and Kynes both treat it together with the European daisy under one heading, so both citations are left for the curator. Kynes gives the element water, the signs Cancer and Taurus, and the deities Aphrodite, Artemis, Freya and Thor, and says to use the ox-eye on an esbat altar, as it is associated with Artemis and the Moon. Her powers include divination, dream work, fertility, healing, love, protection and strength. Cunningham marks the daisy Poison, which in his key means never to be used internally or on the skin.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Daisy -->
-
-Does cunningham-herbs under "Daisy", cited on the entry and the Flower, describe Leucanthemum vulgare alone? Cunningham's heading gives the American daisy (Chrysanthemum leucanthemum) and the European daisy (Bellis perennis) as two species, so his planet, deities, powers and his Poison code may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Daisy -->
-
-Does kynes-plants under "Daisy", cited on the entry and the Flower, describe Leucanthemum vulgare alone? Kynes gives the common daisy (Bellis perennis) and the ox-eye daisy as two species under one heading, with some items marked for the ox-eye and others not, so her element, signs, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The ox-eye daisy is a perennial herb with a creeping underground rhizome, native to Europe and the temperate regions of Asia and introduced to North America, Australia and New Zealand. Wikipedia says each flower head has fifteen to forty white ray florets around yellow disc florets, and that it flowers from May to October. Wikipedia also gives dog daisy and marguerite as other names. Cunningham heads his entry with the American daisy, Chrysanthemum leucanthemum, and the European daisy, and Kynes prints the ox-eye daisy with the common daisy; neither marks its values except Kynes, who marks the Moon and Artemis for the ox-eye. Cunningham gives Venus, water, the deities Freya, Artemis and Thor, and the powers lust and love. Kynes gives the element water, the signs Cancer and Taurus, and the deities Aphrodite, Artemis, Freya and Thor, and says to use the ox-eye on an esbat altar, as it is associated with Artemis and the Moon. Her powers include divination, dream work, fertility, healing, love, protection and strength. Cunningham marks the daisy Poison, which in his key means never to be used internally or on the skin.

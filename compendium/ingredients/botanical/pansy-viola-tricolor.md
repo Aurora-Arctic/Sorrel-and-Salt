@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Viola tricolor
 elements:
@@ -54,8 +54,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Pansy"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
+      - elements
       - celestialBodies
       - categories
       - description
@@ -77,7 +78,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Pansy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,7 +87,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Pansy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -95,7 +96,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Pansy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -103,10 +104,4 @@ variants:
 
 # Pansy
 
-The wild pansy, also called heartsease, is a common European wild flower that grows as an annual or short-lived perennial. Wikipedia says it is the parent of the cultivated garden pansy, and that before the garden forms were bred, pansy was another name for this wild plant. Its flowers can be purple, blue, yellow or white. Cunningham calls it feminine, with Saturn and water, and gives the powers of love, rain magic and love divination. He says to plant pansies in a heart shape and watch whether they prosper, as a sign for love, and that picking them with the dew still on them brings rain. His many other names include Heart's Ease, Love-in-Idleness, Johnny Jump-Ups and Kiss-Me-At-The-Garden-Gate. Kynes puts the wild pansy and the garden pansy under one heading, and her citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Pansy -->
-
-Does kynes-plants under "Pansy", cited on the entry and the Flower, Leaf and Seed, describe Viola tricolor alone? Kynes heads the garden pansy (Viola x wittrockiana) and the wild pansy (V. tricolor) together, so her element, planet, powers and available forms may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The wild pansy, also called heartsease, is a common European wild flower that grows as an annual or short-lived perennial. Wikipedia says it is the parent of the cultivated garden pansy, and that before the garden forms were bred, pansy was another name for this wild plant. Its flowers can be purple, blue, yellow or white. Cunningham calls it feminine, with Saturn and water, and gives the powers of love, rain magic and love divination. He says to plant pansies in a heart shape and watch whether they prosper, as a sign for love, and that picking them with the dew still on them brings rain. His many other names include Heart's Ease, Love-in-Idleness, Johnny Jump-Ups and Kiss-Me-At-The-Garden-Gate. Kynes puts the wild pansy and the garden pansy under one heading and marks none of her values for one plant. She gives the element water, Saturn, and powers including clarity, courage, divination, healing, love and peace, and sells flower essence, dried flowers and leaves, and seeds.

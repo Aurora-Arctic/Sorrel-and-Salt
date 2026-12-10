@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Gratiola officinalis
 toxic: true
@@ -29,7 +29,9 @@ references:
       - folkNames
   - source: culpeper-herbal
     locator: under "HEDGE HYSSOP"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: HEDGE HYSSOP
+    resolvedBy: grieve-hyssop-hedge
     supports:
       - celestialBodies
       - safetyNotes
@@ -63,7 +65,3 @@ variants:
 # Hedge Hyssop
 
 Hedge hyssop is a rhizomatous perennial native to Europe, which Wikipedia lists with the names gratiole, grace of God and herb of grace. Grieve says it grows in meadows and moist grounds in the south of Europe, from a creeping, scaly rhizome to six to twelve inches, with opposite, stalkless, lance-shaped leaves and whitish or reddish flowers. She says it has no smell and a bitter, nauseous, somewhat acrid taste, and that it was formerly an official drug. Its active constituent is the bitter glucoside gratiolin. She calls it a drastic cathartic and emetic, also diuretic, and says that in large doses it is said to be poisonous. Culpeper makes it a herb of Mars and a violent purge.
-
-#### Questions for the Curator
-
-Culpeper prints only the English heading "HEDGE HYSSOP" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Gratiola officinalis_; no authority I read maps Culpeper's heading to that formal name. He gives the planet: "herbs of Mars". His page covers several sorts, "an Italian by birth" and two wild ones, with no Latin name. Do you accept Culpeper's "HEDGE HYSSOP" as _Gratiola officinalis_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.

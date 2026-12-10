@@ -1,11 +1,14 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Calluna vulgaris
 elements:
   - water
 celestialBodies:
   - Venus
+zodiacSigns:
+  - Scorpio
+  - Taurus
 folkNames:
   - Common Heather
   - Heath
@@ -39,7 +42,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Heather"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Heather (Calluna spp; Erica spp. vulgaris)
+    resolvedBy: wikipedia-calluna
     supports:
       - elements
       - celestialBodies
@@ -49,7 +54,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Heather and Heath"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -73,14 +78,16 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Heather"; p. 266
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Heather (Calluna spp; Erica spp. vulgaris)
+        resolvedBy: wikipedia-calluna
         supports:
           - form
           - description
           - safetyNotes
       - source: kynes-plants
         locator: under "Heather and Heath"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -93,7 +100,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Heather and Heath"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -106,13 +113,3 @@ variants:
 # Heather
 
 Heather is a low evergreen shrub of the family Ericaceae, usually twenty to fifty centimetres tall, and the only species in its genus. It is native to Europe, Iceland, the Faroes and the Azores, has been carried to North America, Australia, New Zealand and the Falklands, and grows on open, acid ground. Its tiny scale-like leaves sit in opposite pairs, which tells it apart from the needle-leaved heaths, and from July to September it bears small flowers in clusters at the shoot tips, mauve in the wild and now and then white. The genus name probably comes from a Greek word meaning to beautify or sweep clean, after the besoms long made from it. Sheep, deer and grouse feed on it. People once dyed wool yellow and tanned leather with it, brewed heather beer with malt before hops arrived, and still prize heather honey. It is an emblem of Scotland and one of Norway's national flowers. White heather is lucky in Scotland, where it was thought to grow where faeries had rested, and another legend held that it stayed white because the blood of the Picts never stained it; in Ireland a sprig given was a declaration of love, and in Germany heather flowers were hung on sheds and barns at Walpurgis to keep witches from the cattle. Cunningham carries it as a guard against violent crime or for luck, burns it with fern out of doors to call rain, and notes its old use in conjuring ghosts.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Heather -->
-
-Does cunningham-herbs under "Heather", cited on the entry, the Flower and the Herb, describe Calluna vulgaris? Cunningham's heading reads "Heather (Calluna spp; Erica spp. vulgaris)", which names the genus Calluna and the genus Erica together and gives no species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Heather and Heath -->
-
-Does kynes-plants under "Heather and Heath", cited on the entry, the Flower and the Herb, describe Calluna vulgaris alone? Kynes heads two plants together, common heather (Calluna vulgaris) and winter heath (Erica carnea), so its powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.

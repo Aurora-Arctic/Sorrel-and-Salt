@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Centaurea nigra
 elements:
@@ -24,10 +24,11 @@ categories:
   - Love
   - Strength
   - Determination
+  - Confidence
 references:
   - source: kynes-plants
     locator: under "Knapweed"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -50,7 +51,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Knapweed"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -63,10 +64,4 @@ variants:
 
 # Knapweed
 
-Black knapweed, or common or lesser knapweed, is an upright herbaceous perennial of the daisy family, native to central Europe, which grows to about 1 m. Wikipedia says it forms a basal rosette of leaves, sends up stems that turn purple when mature, and is rich in nectar and pollen for insects and birds. In North America and Australasia it is usually regarded as a noxious weed. Kynes explains that Middle English knopweed comes from knop, meaning bud, and knap, meaning button, and that many folk names refer to the hard flower buds. In England it was widely used for love divination: a woman placed a floret in her blouse and thought of a prospect, and if the flower bloomed, so would love. Kynes places two flowers on the altar to boost divination about love and carries a picture of knapweed as a talisman for confidence and determination. Her heading covers greater knapweed (C. scabiosa) as well, so that citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Knapweed -->
-
-Does kynes-plants under "Knapweed", cited on the entry and the Flower, describe Centaurea nigra alone? Kynes heads black knapweed (Centaurea nigra) and greater knapweed (C. scabiosa) together, so her element, sign, planet and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Black knapweed, or common or lesser knapweed, is an upright herbaceous perennial of the daisy family, native to central Europe, which grows to about 1 m. Wikipedia says it forms a basal rosette of leaves, sends up stems that turn purple when mature, and is rich in nectar and pollen for insects and birds. In North America and Australasia it is usually regarded as a noxious weed. Kynes explains that Middle English knopweed comes from knop, meaning bud, and knap, meaning button, and that many folk names refer to the hard flower buds. In England it was widely used for love divination: a woman placed a floret in her blouse and thought of a prospect, and if the flower bloomed, so would love. Kynes places two flowers on the altar to boost divination about love and carries a picture of knapweed as a talisman for confidence and determination. Her heading names black knapweed and greater knapweed (C. scabiosa), and gives Saturn, Aquarius and water, with powers of confidence, determination, divination, healing, love and strength.

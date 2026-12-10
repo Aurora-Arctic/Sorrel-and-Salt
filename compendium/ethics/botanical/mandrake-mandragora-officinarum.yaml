@@ -1,6 +1,6 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/mandrake-mandragora-officinarum
-status: needs-review
+status: approved
 listings:
   - list: iucn
     name: IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox

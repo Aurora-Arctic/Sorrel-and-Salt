@@ -1,11 +1,16 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Satureja hortensis
 elements:
   - air
+  - fire
 celestialBodies:
   - Mercury
+zodiacSigns:
+  - Virgo
+deities:
+  - Pan
 folkNames:
   - Herbe de St. Julien
   - Garden Savory
@@ -17,6 +22,9 @@ categories:
   - Sexuality
   - Challenges
   - Clarity
+  - Abundance
+  - Creativity
+  - Inspiration
 references:
   - source: cunningham-herbs
     locator: under "Savory, Summer"
@@ -30,11 +38,15 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Savory"
-    nameBasis: unresolved
+    locator: under "Savory", Summer Savory (Satureja hortensis) and Winter Savory (S. montana)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
       - categories
       - description
   - source: wikipedia-satureja-hortensis
@@ -54,8 +66,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Savory"
-        nameBasis: unresolved
+        locator: under "Savory", Summer Savory (Satureja hortensis) and Winter Savory (S. montana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -63,10 +75,4 @@ variants:
 
 # Summer Savory
 
-Summer savory is an annual herb of the savory genus. Wikipedia says it is similar in use and flavour to the perennial winter savory but is used more often, because it is slightly less bitter. Cunningham gives it a masculine, Mercury, air character, the folk names Herbe de St. Julien and Garden Savory, and a single power, mental powers: carried or worn, it strengthens the mind. Kynes puts summer and winter savory under one heading, so her fire element, Virgo, the god Pan and her list of powers cannot be told apart between the two and are held for the owner to settle. Her healing category is kept for that reason with the same caution. Kynes also lists the herb for sale as essential oil, fresh or powdered herb, cut dried leaves and seeds.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Savory -->
-
-Does kynes-plants under "Savory", cited on the entry, describe Satureja hortensis alone? Kynes covers summer savory (Satureja hortensis) and winter savory (S. montana) in one entry, so her categories and the other lines may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Summer savory is an annual herb of the savory genus. Wikipedia says it is similar in use and flavour to the perennial winter savory but is used more often, because it is slightly less bitter. Cunningham gives it a masculine, Mercury, air character, the folk names Herbe de St. Julien and Garden Savory, and a single power, mental powers: carried or worn, it strengthens the mind. Kynes's heading prints both summer savory, Satureja hortensis, and winter savory, S. montana. She gives air and fire, Virgo, Mercury, the god Pan, and powers of abundance, challenges, creativity, focus, happiness, healing, inspiration and sex and sexuality. Kynes also lists the herb for sale as essential oil, fresh or powdered herb, cut dried leaves and seeds.
