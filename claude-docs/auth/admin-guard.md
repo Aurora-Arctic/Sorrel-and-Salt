@@ -45,16 +45,17 @@ section describes. Both answer in the same three ways, all from the server:
   run. React would create them in the browser inert, and warn, so
   `src/app/pre-paint-scripts.tsx` renders them only while hydrating the
   server's HTML; the stored theme is therefore not applied on such a page,
-  which shows the system's.
+  which shows the system's. `JsMark` in the same file sets `data-js` once the
+  page is running, so a panel hidden under that mark stays reachable.
 - **That is Next's behaviour for every thrown error page, kept on purpose.**
   Its `not-found`, `forbidden` and `error` files are browser-side error
   boundaries, and React runs none while rendering on the server, so a thrown
   `notFound()` and a thrown error's 500 are drawn by the browser too; a
   `<Suspense>` above the throw only turns the status into a 200
   ([vercel/next.js#62228](https://github.com/vercel/next.js/issues/62228),
-  open since 2024). An unmatched URL throws nothing and is the one
-  server-rendered 404 — a missing page under either area included, which never
-  reaches the guard. A proxy rewrite to a page with `{ status: 403 }` would
+  open since 2024). An unmatched URL is no exception: the catch-all
+  page under `src/app/(unmatched)/` calls `notFound()`, so its 404 is the same
+  error shell, drawn by the browser. A proxy rewrite to a page with `{ status: 403 }` would
   server-render the refusal, and was turned down so that every error page
   works one way; it can still go in front of this guard later without
   changing it.

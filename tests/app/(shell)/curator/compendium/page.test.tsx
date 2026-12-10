@@ -10,6 +10,7 @@ import { entryDetail } from '../../../../support/entry-detail';
 import { router } from '../../../../support/next-navigation';
 import { renderWithQuery } from '../../../../support/render-with-query';
 import { getSession, requireCuratorSession } from '../../../../support/request-session';
+import { itCutsALongSearch, queriesIn } from '../../../../support/search-cap';
 
 // The form loads on first use; loading it once up front keeps each test off a cold import.
 beforeAll(async () => {
@@ -311,6 +312,14 @@ describe('the /curator/compendium page', () => {
     ).toHaveAttribute('href', `/curator/compendium?edit=${TESTWORT.slug}`);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(resolveCompendiumSlug).not.toHaveBeenCalled();
+  });
+});
+
+describe('the /curator/compendium search', () => {
+  itCutsALongSearch({
+    open: (query) => renderPage({ query }),
+    searched: queriesIn(listCompendium, countCompendium, compendiumFacets),
+    box: () => screen.getByRole('combobox', { name: 'Name' }),
   });
 });
 

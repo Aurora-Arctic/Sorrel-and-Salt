@@ -27,6 +27,7 @@ import { ingredients, mapCorrespondences, type CorrespondenceKey } from '../sche
 import { inventoryItems } from '../schema/inventory-items';
 import { workspaceCompendiumEntries } from '../schema/workspace-compendium-entries';
 import { CupboardEntryInput, type CupboardEntryValues } from '../validation/cupboard-entry';
+import { DuplicateSearch } from '../validation/service-arguments';
 import { applyCupboardEntry } from '../validation/cupboard-merge';
 import { LocalIngredientInput } from '../validation/ingredient';
 import type { SubstituteFields } from '../validation/types';
@@ -147,7 +148,7 @@ export async function findCompendiumMatches(
   page: PageRequest,
 ): Promise<PageEntry<IngredientRow, {}>[]> {
   await assertMembership(session, workspaceId, { ingredient: ['read'] });
-  const trimmed = trimmedOrUndefined(name);
+  const trimmed = trimmedOrUndefined(parseInput(DuplicateSearch, { name }).name);
   if (!trimmed) return [];
   return findCompendiumMatchPage(trimmed, page);
 }

@@ -537,7 +537,7 @@ What the owner changed from the draft:
 
 - **SEC-1 and SEC-21 share one research task, MC.44.** The draft had a 2h task that replaced the secret. The owner asked for the rotation and the handling of the production copies to be researched and scoped first, because separate secrets stop a copy decrypting the rows written under production's secret. MC.44 builds nothing.
 - **SEC-2 is deferred as ND.4.** The audit names its trigger: a second person, or an automation that can push, gains write access to the repository.
-- **SEC-11 is the nonce on signed-in pages only**, 4h in place of 6h. The public pages keep today's policy and their caching.
+- **SEC-11 is the nonce on every page except the workshop**, 4h. Every page is rendered per request, by the owner's decision.
 - **SEC-8 allows a test run and a local run**, and no longer says a Keeper can impersonate a Keeper.
 - **SEC-13 leaves `npm audit` as it is**, by design.
 
@@ -721,18 +721,7 @@ Estimate based on: MB.82 (4h) and MB.289 (6.5h). The figure is an estimate; the 
 
 ### MC.55 Rate-Limit The GraphQL Route And Public Searches · 5h
 
-_Story:_ As the site owner, I want a per-client limit on GraphQL and the public searches, so that a flood cannot load the database.
-
-From SEC-10.
-
-_Acceptance criteria:_
-
-- The public searches and the GraphQL route answer a client over a set rate with a limit error.
-- Keeper invitation sends are limited.
-- The owner has read the Vercel firewall rules, and `claude-docs/auth/rate-limiting.md` says which kinds of client they already limit.
-- A test fails with the limit removed.
-- `claude-docs/auth/rate-limiting.md` lists the new limits.
-- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+From SEC-10. The story and acceptance criteria are in the task entry, `claude-docs/tasks/v1/mc.md`: a per-client limit on the GraphQL route, the compendium page and the help search page, and a keeper invitation limit.
 
 Estimate based on: MB.82 (4h) and MB.289 (6.5h). The figure is an estimate.
 
@@ -796,19 +785,9 @@ _Acceptance criteria:_
 
 Estimate based on: MB.80 (2h), scaled down. The figure is an estimate.
 
-### MC.60 Refuse Inline Scripts On Signed-In Pages With A Nonce · 4h
+### MC.60 Refuse Inline Scripts On Every Page With A Nonce · 4h
 
-_Story:_ As the site owner, I want the signed-in pages to refuse inline scripts, so that an injected script would not run on a screen that holds coven data.
-
-From SEC-11.
-
-_Acceptance criteria:_
-
-- A signed-in page serves a `script-src` with a nonce and no `'unsafe-inline'`.
-- The pre-paint scripts a signed-in page uses run under the nonce set in `src/proxy.ts`.
-- A public page keeps today's policy, and the build still lists it as static.
-- A browser test shows a script without the nonce is blocked on a signed-in page.
-- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+From SEC-11. The story and acceptance criteria are in the task entry, `claude-docs/tasks/v1/mc.md`: every page except the workshop takes the nonce, and every page is rendered per request.
 
 Estimate based on: MB.82 (4h). The figure is an estimate.
 

@@ -3,6 +3,8 @@ import { type SimilarityScore, findSimilarIngredients } from '../../../db/reposi
 import type { IngredientRow } from '../types';
 import type { Session } from '../../../lib/session';
 import { trimmedOrUndefined } from '../../../lib/text';
+import { parseInput } from '../../../lib/validation';
+import { DuplicateSearch } from '../validation/service-arguments';
 import { readersOf } from '@/modules/coven';
 import type { PageEntry, PageRequest } from '../../../lib/types';
 
@@ -23,7 +25,7 @@ export async function findPossibleDuplicates(
 ): Promise<PageEntry<IngredientRow, SimilarityScore>[]> {
   const memberships = await readersOf(session, workspaceId, { ingredient: ['read'] });
 
-  const trimmed = trimmedOrUndefined(name);
+  const trimmed = trimmedOrUndefined(parseInput(DuplicateSearch, { name }).name);
   if (!trimmed) return [];
 
   return findSimilarIngredients(memberships, trimmed, page);

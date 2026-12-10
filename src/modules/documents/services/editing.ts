@@ -19,7 +19,7 @@ import type {
   DocumentForEditing,
   PublishedDocumentVersion,
 } from '../types';
-import { DocumentInput } from '../validation/documents';
+import { DocumentDraftBody, DocumentInput } from '../validation/documents';
 
 // The keeper's editing of the site's documents. Every call is a keeper's alone: a curator curates the compendium and reaches none of it.
 
@@ -72,7 +72,8 @@ export async function saveDocumentDraft(
   input: { body: string; expectedRevision: number | null },
 ): Promise<DocumentDraft> {
   const admin = assertSiteAdmin(session);
-  const { body, expectedRevision } = input;
+  const { expectedRevision } = input;
+  const { body } = parseInput(DocumentDraftBody, { body: input.body });
   if (expectedRevision === null) {
     const [opened] = await withAudit(session, (write) =>
       write.openDocumentDraft(admin, documentId, body),

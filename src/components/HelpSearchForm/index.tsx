@@ -1,12 +1,13 @@
 'use client';
 
 import { hasText } from '@/lib/text';
-import { type FormEvent, type ReactElement, useRef } from 'react';
+import { type FormEvent, type ReactElement, useId, useRef } from 'react';
 import { useFollowShown } from '@/lib/use-draft';
 import { usePathname } from 'next/navigation';
 import { useNavigationState, usePendingNavigation } from '../../lib/navigation';
 import { helpHomeOf, leavesStaffHelp } from '../../lib/navigation/staff-help';
 import { useShutRow } from '@/lib/use-shut-row';
+import { useSearchCutNote } from '../Field/search-cut';
 import { SEARCH_INPUT_ATTRIBUTES, SearchSubmit } from '../Field/search-submit';
 import type { HelpSearchFormProps } from './types';
 
@@ -16,6 +17,7 @@ import type { HelpSearchFormProps } from './types';
 // blank box goes back to the help index, or nowhere on it; with no script the server sends a blank search there too.
 const HelpSearchForm = ({ query = '', size }: HelpSearchFormProps): ReactElement => {
   const hero = size === 'hero';
+  const cut = useSearchCutNote(useId());
   const { pending, navigate } = usePendingNavigation();
   const pathname = usePathname();
   const { busy, href } = useNavigationState();
@@ -46,26 +48,30 @@ const HelpSearchForm = ({ query = '', size }: HelpSearchFormProps): ReactElement
     navigate(`/help/search?${new URLSearchParams({ q: value.trim() })}`);
   };
   return (
-    <form
-      ref={row}
-      className={hero ? 'help-search help-search--hero' : 'help-search'}
-      role="search"
-      action="/help/search"
-      method="get"
-      onSubmit={submit}
-    >
-      <SearchSubmit className="help-search__submit" busy={pending} />
-      <input
-        className="input"
-        {...SEARCH_INPUT_ATTRIBUTES}
-        name="q"
-        ref={box}
-        defaultValue={query}
-        aria-label="Search Help"
-        placeholder="Search Help"
-        autoComplete="off"
-      />
-    </form>
+    <>
+      <form
+        ref={row}
+        className={hero ? 'help-search help-search--hero' : 'help-search'}
+        role="search"
+        action="/help/search"
+        method="get"
+        onSubmit={submit}
+      >
+        <SearchSubmit className="help-search__submit" busy={pending} />
+        <input
+          className="input"
+          {...SEARCH_INPUT_ATTRIBUTES}
+          name="q"
+          ref={box}
+          defaultValue={query}
+          aria-label="Search Help"
+          placeholder="Search Help"
+          autoComplete="off"
+          aria-describedby={cut.describedBy}
+        />
+      </form>
+      {cut.note}
+    </>
   );
 };
 

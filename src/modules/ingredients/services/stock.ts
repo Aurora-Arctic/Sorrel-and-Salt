@@ -20,6 +20,7 @@ import { INVENTORY_ITEMS_VARIANT_UNIQUE, inventoryItems } from '../schema/invent
 import { workspaceCompendiumEntries } from '../schema/workspace-compendium-entries';
 import { dimensionOf } from '../schema/units';
 import { defaultThreshold } from '../validation/default-threshold';
+import { StockBatchCaps } from '../validation/service-arguments';
 import { StockInput } from '../validation/stock';
 import { heldCompendiumEntry } from './cupboard-entries';
 import { variantsOf } from './ingredient-children';
@@ -139,6 +140,7 @@ export async function saveStock(
   batch: SaveStockValues,
 ): Promise<StockRow[]> {
   const membership = await assertMembership(session, workspaceId, { inventory: ['update'] });
+  parseInput(StockBatchCaps, batch);
   if (batch.create.length + batch.update.length + batch.delete.length === 0) {
     return isRowId(ingredientId) ? findStockOfIngredients(membership, [ingredientId]) : [];
   }

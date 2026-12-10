@@ -16,6 +16,7 @@ export { RadioGroupField } from './radio-group-field';
 export { SwitchField } from './switch-field';
 export { VisibilitySwitch } from './visibility-switch';
 export { SearchField } from './search-field';
+export { SearchCutProvider, useSearchCutNote } from './search-cut';
 export { SuggestField } from './suggest-field';
 export { FilterSelectField } from './filter-select-field';
 export { errorShown, useField } from './use-field';

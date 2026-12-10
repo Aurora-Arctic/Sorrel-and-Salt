@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { MIN_QUERY_LENGTH } from './query-length';
-import { RowId, optionalText } from '../../../lib/validation';
+import { SEARCH_TEXT_MAX_LENGTH } from '../../../lib/text-limits';
+import { RowId, cappedList, optionalText } from '../../../lib/validation';
+import { FILTER_LIST_LIMIT } from './limits';
 import {
   CATEGORY_MODES,
   COMPENDIUM_LISTINGS,
@@ -18,11 +20,12 @@ import {
  * Optional text as a filter takes it: blank, null or missing is no filter, so
  * undefined, where a column's optional text keeps null for the absence it stores.
  */
-const filterText = optionalText().transform((value) => value ?? undefined);
+const filterText = optionalText(undefined, SEARCH_TEXT_MAX_LENGTH).transform(
+  (value) => value ?? undefined,
+);
 
 /** A list of text values as a filter takes it: each trimmed, blanks dropped, and an empty, null or missing list is no filter. Any one value matches. */
-const filterTexts = z
-  .array(z.string())
+const filterTexts = cappedList(z.string(), FILTER_LIST_LIMIT)
   .nullish()
   .transform((values) => {
     const kept = (values ?? []).map((value) => value.trim()).filter((value) => value !== '');
@@ -30,9 +33,8 @@ const filterTexts = z
   });
 
 /** A list of `item` as a filter takes it: an empty, null or missing list is no filter. */
-const listOrNone = <Item extends z.ZodType>(item: Item) =>
-  z
-    .array(item)
+const listOrNone = <Item extends z.ZodType>(item: Item, limit: number = FILTER_LIST_LIMIT) =>
+  cappedList(item, limit)
     .nullish()
     .transform((list) => (list && list.length > 0 ? list : undefined));
 
@@ -56,7 +58,7 @@ const onlyTrue = z
 const filterIds = listOrNone(RowId);
 
 /** A list of elements as a filter takes it: a value that is none of the five is refused rather than matched to nothing. */
-const filterElements = listOrNone(z.enum(INGREDIENT_ELEMENTS));
+const filterElements = listOrNone(z.enum(INGREDIENT_ELEMENTS), INGREDIENT_ELEMENTS.length);
 
 export const CompendiumFilter = z.object({
   // Counted in composed code points, so `ñ` is one character however it was typed.

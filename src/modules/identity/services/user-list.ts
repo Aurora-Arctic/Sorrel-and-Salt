@@ -11,6 +11,7 @@ import { assertSiteAdmin } from './site-admin';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
 import { trimmedOrUndefined } from '../../../lib/text';
+import { assertSearchText } from '../../../lib/validation';
 import type { UserFilter, UserRow } from '../types';
 
 // A read, so the mutation sweep does not reach it: the check is here, by direct call, and the page confers no workspace access (claude-docs/auth/admin-users.md, "The user list").
@@ -42,6 +43,7 @@ export async function countUsers(
 }
 
 function trimmedFilter(filter: UserFilter): UserFilter {
+  assertSearchText(filter.query);
   return { ...filter, query: trimmedOrUndefined(filter.query) };
 }
 

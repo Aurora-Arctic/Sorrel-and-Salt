@@ -19,7 +19,7 @@ import { NotFound } from '@/lib/errors';
 import type { Session } from '@/lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '@/lib/types';
 import { trimmedOrUndefined } from '@/lib/text';
-import { isRowId } from '@/lib/validation';
+import { assertSearchText, isRowId } from '@/lib/validation';
 import { assertCurator, assertSiteAdmin } from '@/modules/identity';
 import { helpArticles } from '../schema/help-articles';
 import type {
@@ -168,6 +168,7 @@ export async function searchHelp(
   query: string,
   page: PageRequest,
 ): Promise<PageEntry<HelpArticle, { score: number }>[]> {
+  assertSearchText(query);
   const text = trimmedOrUndefined(query);
   if (text === undefined) return [];
   const reach = reachOf(session);
@@ -188,6 +189,7 @@ export async function countHelpSearch(
   query: string,
   start: Cursor | undefined,
 ): Promise<PageCount> {
+  assertSearchText(query);
   const text = trimmedOrUndefined(query);
   if (text === undefined) return { totalCount: 0, countBefore: null };
   return findHelpArticleSearchCount(reachOf(session), text, start);
@@ -204,6 +206,7 @@ export async function listKeeperHelpArticles(
   page: PageRequest,
 ): Promise<PageEntry<HelpArticle>[]> {
   assertSiteAdmin(session);
+  assertSearchText(filter.query);
   return mapPage(await findHelpArticleKeeperPage(filter, page), 'keeper');
 }
 

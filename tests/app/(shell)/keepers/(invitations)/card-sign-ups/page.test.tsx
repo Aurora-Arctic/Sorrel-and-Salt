@@ -4,6 +4,7 @@ import { encodeCursor } from '@/lib/pagination';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { requireAdminSession } from '../../../../../support/request-session';
 import { router } from '../../../../../support/next-navigation';
+import { itCutsALongSearch, queriesIn } from '../../../../../support/search-cap';
 
 // The `/keepers/card-sign-ups` page: one row per accepted card, kept when the account behind it can no longer be read.
 
@@ -52,6 +53,21 @@ beforeEach(() => {
   adminRoleChangePauseState.mockResolvedValue({ paused: false, canToggle: false });
   listedOnUserList.mockReturnValue(true);
   providersOf.mockResolvedValue([[]]);
+});
+
+describe("/keepers/card-sign-ups' search", () => {
+  beforeEach(() => {
+    listCardArrivals.mockResolvedValue([]);
+    countCardArrivals.mockResolvedValue({ total: 0, before: 0 });
+    usersForAdmin.mockResolvedValue([]);
+    membershipsOf.mockResolvedValue([]);
+  });
+
+  itCutsALongSearch({
+    open: async (query) => render(await ArrivalsPage({ searchParams: Promise.resolve({ query }) })),
+    searched: queriesIn(listCardArrivals, countCardArrivals),
+    box: () => screen.getByRole('searchbox', { name: 'Name, Email or Batch' }),
+  });
 });
 
 describe('/keepers/card-sign-ups', () => {
