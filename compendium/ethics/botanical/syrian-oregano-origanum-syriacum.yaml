@@ -1,15 +1,16 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/syrian-oregano-origanum-syriacum
-status: needs-review
+status: approved
 listings:
   - list: other
-    name: Israeli law (as described by Wikipedia; statute not named)
-    value: protected under Israeli law as endangered plants (the page says "Wild hyssop and sage")
-    listedAs: wild hyssop
+    name: "Israel's declaration of protected natural assets, 2005, as transcribed on Hebrew Wikisource"
+    value: 'protected natural asset ("ערך טבע מוגן") in the whole country; a cultivated plant is excepted'
+    listedAs: Origanum syriacum L.
     scope: Israel
     nameBasis: stated
-    source: wikipedia-origanum-syriacum
-    locator: Distribution
+    source: israel-protected-natural-assets-declaration-2005
+    locator: 'Second Schedule, Part A ("חלק א׳: צומח", flora), the row "אזוב מצוי | Origanum syriacum L.", whose third column, "האזור המוגן" (the protected area), is empty. Section 2 declares the natural assets of the Second Schedule protected natural assets in the whole country unless noted otherwise beside them; section 3 excepts a cultivated plant. The English is the lane''s translation.'
 questions:
-  - 'Wikipedia (Origanum syriacum) says "Wild hyssop and sage are protected under Israeli law as endangered plants, but no major studies on their status have been conducted since 1977. Foraging for za''atar is illegal under Israeli law" but names no statute or assessor. Find the assessment, or drop the row? Recommendation: find the Israeli nature-protection regulation and cite it, because "wild hyssop" is not tied to this species by the page.'
-  - 'Owner decision 2026-12-10: wait until the newspaper article the page cites for the protection ("A Mixup Over a Biblical Herb", Haaretz, 2001) is read, then decide this row again with what the article says. Neither Wikipedia sentence prints Origanum syriacum or names a law, and the page says za''atar may refer to one of several plants.'
+  - 'Approved by the owner 2026-12-10: the row is recorded from the declaration, which prints the entry''s formal name, and not from Wikipedia''s sentence ("Wild hyssop and sage are protected under Israeli law as endangered plants"), which names no law and no species.'
+  - 'The declaration does not print the word "endangered"; that word is Wikipedia''s. A national protection never removes an entry.'
+  - 'The newspaper article Wikipedia cites for its sentence ("A Mixup Over a Biblical Herb", Haaretz, 2001) was not read: the page shows only its first paragraph, which has no formal name and names no law. Section 4 of the declaration repeals the declaration of 1979, whose text was not read.'
