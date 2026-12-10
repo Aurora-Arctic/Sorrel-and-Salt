@@ -1075,7 +1075,7 @@ _Starts after:_ MC.26 and MC.54 have both merged.
 
 _Story:_ As a developer, I want a validation file, which browser code imports, to import no file that defines database tables, so that table definitions and the database library stay out of browser code.
 
-The help article form (`src/components/HelpArticleForm/form.tsx`) runs in the browser and imports its checking rules, `HelpArticleInput`, from `src/modules/help/validation/help.ts`. That file imports two lists, `helpArticleKind` and `helpAudience`, from `src/modules/help/schema/help-articles.ts`, which defines the `help_articles` table with `drizzle-orm` and imports the `users` table file for its audit columns. Found on 2026-12-10 during the design sync (M17.20): the component library built for the sync holds both table definitions (`pgTable("help_articles"` and `pgTable("users"`). Whether the app's own browser build carries them was not measured; the task's first step measures it.
+The help article form (`src/components/HelpArticleForm/form.tsx`) runs in the browser and imports its checking rules, `HelpArticleInput`, from `src/modules/help/validation/help.ts`. That file imports two lists, `helpArticleKind` and `helpAudience`, from `src/modules/help/schema/help-articles.ts`, which defines the `help_articles` table with `drizzle-orm` and imports the `users` table file for its audit columns. Found on 2026-12-10 during the design sync (M17.20): the component library built for the sync holds both table definitions (`pgTable("help_articles"` and `pgTable("users"`). The app's own browser build carried the `help_articles` table definition as well, in one script file.
 
 The other modules already keep such a list in a file that imports nothing, so browser code reaches it without the database library: `src/modules/ingredients/schema/ingredient-enums.ts`, `src/modules/ingredients/schema/units.ts`, and `src/modules/vocabulary/schema/form-group-icons.ts`. `src/modules/support/validation/support.ts` has the same import as the help file (`supportRequestAbout` from `../schema/support-requests`); no component imports that file today, because the support components import `validation/limits`, so it is the same fault waiting for its first browser import.
 
@@ -1085,7 +1085,8 @@ _Acceptance criteria:_
 - The same holds for `supportRequestAbout` and `src/modules/support/schema/support-requests.ts`.
 - `src/modules/help/validation/help.ts` and `src/modules/support/validation/support.ts` import no file that imports `drizzle-orm`, directly or through other files.
 - A guard test under `tests/guards/` fails when `src/lib/validation.ts` or a file under `src/modules/*/validation/` imports, at runtime, a file that imports `drizzle-orm`, directly or through other files. It has no allowlist, and it is seen failing once with the old import put back.
-- After `npm run build:components`, no file in `dist/` holds a `pgTable(` call.
-- The task's PR body says whether the app's browser build carried a table definition before the change, and how that was measured.
+- After `npm run build`, no browser file of the app (the files under the build folder's `static/chunks`) holds the string `help_articles`, `help_article_kind`, or `support_request_about`. The task's PR body gives the count of files before and after the change, and how it was measured.
 - `claude-docs/modules.md` says that a list a validation file needs lives in a schema file that imports nothing.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the component library build (`npm run build:components`). It still holds table definitions, because it bundles two help widget files that the app runs only on the server (`src/components/HelpWidget/role-permission-table.tsx` and `invitation-refusals.tsx`), and those import from the coven and identity modules as a server component should.
