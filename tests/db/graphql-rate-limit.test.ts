@@ -24,6 +24,8 @@ let POST: (typeof import('@/app/api/graphql/route'))['POST'];
 
 beforeAll(async () => {
   vi.stubEnv('NODE_ENV', 'production');
+  // Production mode requires the secret the count keys are hashed under; no real one is read.
+  vi.stubEnv('BETTER_AUTH_SECRET', 'production-test-secret-at-least-32-characters-long');
   ({ POST } = await import('@/app/api/graphql/route'));
 }, WARM_IMPORT_TIMEOUT);
 afterAll(() => vi.unstubAllEnvs());
