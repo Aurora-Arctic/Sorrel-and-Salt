@@ -12,6 +12,8 @@ variants:
       - source: wikipedia-beauty-and-cosmetics-in-ancient-egypt
         supports:
           - form
+seedUpdate: eb087ebe0638ead7dd617db89ebf101fb51a10c1084779e4d1b98589417af14d
+overwriteEditor: true
 ---
 
 # Beeswax
