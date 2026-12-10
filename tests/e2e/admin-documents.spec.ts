@@ -53,6 +53,8 @@ test('an admin edits the disclaimer, saves a draft no reader sees, then publishe
   page,
   browser,
 }) => {
+  // Three browser contexts and four accessibility scans in one flow: at or past the default 30 seconds on CI.
+  test.setTimeout(60_000);
   await signInAs(page, 'an-admin@admin-documents.test', ['discord'], 'admin');
   const reader = await (await browser.newContext()).newPage();
   const ADDITION = ' Fixturewort sentence from the editor.';
