@@ -127,6 +127,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: acd445d50f015961de6f47fbcc54da84a394f35d748c2267846bff5f04346930
 ---
 
 # Gum Arabic

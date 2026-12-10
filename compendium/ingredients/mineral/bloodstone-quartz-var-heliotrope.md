@@ -97,6 +97,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 1c41ea4a4296d75cf4f940f93292327a01c857d34cc3c8f5671ed9c418c65e17
 ---
 
 # Bloodstone

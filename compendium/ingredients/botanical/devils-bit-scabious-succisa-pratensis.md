@@ -96,6 +96,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 500897fb841d5f42c10adb16b13101189012b5d0970cb25b14d207f227d4c6a1
 ---
 
 # Devil's-Bit Scabious

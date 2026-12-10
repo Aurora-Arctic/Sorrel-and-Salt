@@ -64,6 +64,7 @@ variants:
         supports:
           - form
           - colours
+seedUpdate: ea25c075be35edf0ef82bcee2bb0a15a9d10919116a83fcc5f8307d785f3ce60
 ---
 
 # Tolu Balsam

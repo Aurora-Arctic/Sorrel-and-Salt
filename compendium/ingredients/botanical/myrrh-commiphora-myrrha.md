@@ -150,6 +150,7 @@ variants:
         nameBasis: unaudited
         supports:
           - description
+seedUpdate: fa7558787c5e89ec7c5de3710fe3555e34ee6d0f8c78db4a9bcda3e7c724065b
 ---
 
 # Myrrh
