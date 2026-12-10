@@ -675,7 +675,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - mineral/soapstone-soapstone
 - mineral/stibnite-stibnite
 - unknown/beeswax
-- unknown/dracaena
 - unknown/holy-water
 - unknown/letsoku
 - unknown/palm-wine
