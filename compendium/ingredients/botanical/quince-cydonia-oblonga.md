@@ -2,6 +2,7 @@
 status: needs-review
 nomenclature: botanical
 canonicalName: Cydonia oblonga
+toxic: true
 safetyNotes: Kynes says quince seeds contain trace amounts of cyanide and can be toxic in large amounts. Wikipedia says the seeds contain nitriles that the stomach turns into toxic hydrogen cyanide, and that the seeds are toxic only if eaten in large quantities.
 elements:
   - earth
@@ -55,6 +56,7 @@ references:
       - categories
       - folkNames
       - safetyNotes
+      - toxic
       - description
   - source: wikipedia-cydonia-oblonga
     nameBasis: stated
@@ -62,6 +64,7 @@ references:
       - canonicalName
       - nomenclature
       - safetyNotes
+      - toxic
       - description
 variants:
   - form: Fruit
