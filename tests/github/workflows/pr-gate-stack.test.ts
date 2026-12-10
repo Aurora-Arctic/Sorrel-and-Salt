@@ -219,6 +219,15 @@ describe('the gate on a stacked pull request whose event carries no stack', () =
     expect(found.status).not.toBe(0);
     expect(found.outputs.role).toBeUndefined();
   });
+
+  it('fails the step, deciding no role, when the API answers with part of a stack', () => {
+    const part = {
+      stack: { base: { ref: 'staging', sha: 'apibasesha' }, position: 3, size: null },
+    } as unknown as PullAnswer;
+    const { found } = findPlace(null, part);
+    expect(found.status).not.toBe(0);
+    expect(found.outputs.role).toBeUndefined();
+  });
 });
 
 describe('the gate on a pull request whose event carries its stack', () => {
