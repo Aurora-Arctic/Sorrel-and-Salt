@@ -68,6 +68,4 @@ Rosebay willowherb is a tall perennial of the willow-herb family, Onagraceae, ca
 
 #### Questions for the Curator
 
-Grieve heads the plant "Epilobium angustifolium (LINN.)", on a page titled for another species, Epilobium hirsutum ("Codlins and Cream"), and I used only her "Willow-Herb, Rose Bay" section. The cited Wikipedia revision is titled _Chamaenerion angustifolium_ and lists _Epilobium angustifolium_ L. under "Synonyms", so I cite Grieve as `resolved` through Wikipedia, which is not one of the authorities I treat as settling a name alone. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Epilobium%20angustifolium gives not checked beyond the accepted name Chamaenerion angustifolium (L.) Scop., ACCEPTED. Do you accept the Grieve citation as _Chamaenerion angustifolium_? My recommendation: yes.
-
 The roster cites Culpeper under "Loosestrife Or Willow-Herb". The text under that heading describes common yellow loosestrife, with yellow flowers, and gives no planet, so it is not this plant and I did not cite it. Do you want a Culpeper source for this entry? My recommendation: no.
