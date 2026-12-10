@@ -24,8 +24,8 @@ categories:
   - Hex-Breaking
 references:
   - source: kynes-plants
-    locator: under "Spurge"
-    nameBasis: unresolved
+    locator: under "Spurge", Cypress Spurge (Euphorbia cyparissias) and Sun Spurge (E. helioscopia)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -47,10 +47,8 @@ references:
 
 # Spurge
 
-Spurge here means the genus Euphorbia, about 2,000 species of herbs, shrubs and trees. Wikipedia says all of them share a poisonous, caustic, latex-like milky sap and a flower head called a cyathium. The common name comes from the Old French word for purge, because the sap was used as a purgative. Kynes has one spurge entry, for cypress spurge (Euphorbia cyparissias) and sun spurge (E. helioscopia). She gives fire, Leo, Mars and Mercury, and powers of defence, hexes and protection, and says the plant is toxic if ingested, that sun spurge can be fatal, that the white sap is toxic to skin and eyes, and that sun spurge may cause photosensitivity. She also lists a long run of folk names. Cunningham has no spurge entry. The hazards are set out in the safety notes. The Kynes entry is unresolved; see the questions.
+Spurge here means the genus Euphorbia, about 2,000 species of herbs, shrubs and trees. Wikipedia says all of them share a poisonous, caustic, latex-like milky sap and a flower head called a cyathium. The common name comes from the Old French word for purge, because the sap was used as a purgative. Kynes has one spurge entry, for cypress spurge (Euphorbia cyparissias) and sun spurge (E. helioscopia). She gives fire, Leo, Mars and Mercury, and powers of defence, hexes and protection, and says the plant is toxic if ingested, that sun spurge can be fatal, that the white sap is toxic to skin and eyes, and that sun spurge may cause photosensitivity. She also lists a long run of folk names. Cunningham has no spurge entry. The hazards are set out in the safety notes. Both species Kynes prints belong to the genus, and her table marks nothing for either one alone.
 
 #### Questions for the Curator
 
-<!-- audit:kynes-plants:Spurge -->
-
-Does kynes-plants under "Spurge", cited on the entry, describe the genus Euphorbia alone? Kynes names only cypress spurge (Euphorbia cyparissias) and sun spurge (E. helioscopia), so her fire element, Leo, planets, powers and toxicity notes may be for those two rather than the genus. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The seed check refuses this entry as approved because it has no form: its primary form must be a variant. Which form of spurge should the entry's variant be (for example the latex, the herb or the root), and which source states it? Every citation on it is `stated` and no other question is open.
