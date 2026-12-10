@@ -486,7 +486,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/ghee
 - unknown/kala-namak
 - unknown/kumkuma
-- unknown/sindoor
+- none/sindoor
 - unknown/tabasheer
 - zoological/chank-turbinella-pyrum
 
