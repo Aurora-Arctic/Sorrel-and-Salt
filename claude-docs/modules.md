@@ -399,6 +399,13 @@ new file is picked up by `npm run db:generate` with no registration step. A
 `*.test.ts` file must never sit in `schema/`: the glob would hand it to
 drizzle-kit, which cannot load Vitest.
 
+A list of values that a validation file needs, such as the values of a
+database enum, lives in a schema file that imports nothing (for example
+`ingredient-enums.ts` or `help-enums.ts`), and the table file builds its
+`pgEnum` from it. Browser forms import the validation files, so a validation
+file that reaches a table file carries the database library into the browser.
+`tests/guards/validation-imports.test.ts` fails when one does.
+
 ## Library helpers
 
 Behaviour of four helpers in `src/lib` that the source cites.

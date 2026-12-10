@@ -3,10 +3,10 @@ import { tidy, trimEnds } from '@/lib/formats';
 import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { RowId, cappedList, optionalText, requiredText } from '@/lib/validation';
 import { HELP_BODY_MAX_LENGTH, HELP_ID_LIST_LIMIT } from './limits';
-import { helpArticleKind, helpAudience } from '../schema/help-articles';
+import { HELP_ARTICLE_KINDS, HELP_AUDIENCES } from '../schema/help-enums';
 
-const Kind = z.enum(helpArticleKind.enumValues);
-const Audience = z.enum(helpAudience.enumValues);
+const Kind = z.enum(HELP_ARTICLE_KINDS);
+const Audience = z.enum(HELP_AUDIENCES);
 const Position = z
   .number()
   .int('Give the position as a whole number')
