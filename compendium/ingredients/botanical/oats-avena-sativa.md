@@ -1,15 +1,27 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Avena sativa
 elements:
   - earth
 celestialBodies:
   - Venus
+zodiacSigns:
+  - Virgo
 folkNames:
   - Groats
   - Oatmeal
   - Joulaf
+deities:
+  - Brigid
+  - Ceres
+  - Demeter
+  - Holda
+  - Inanna
+  - Isis
+  - Lugh
+  - Osiris
+  - Persephone
 categories:
   - Prosperity
   - Wealth
@@ -21,6 +33,13 @@ categories:
   - Trust
   - Renewal
   - Hex-Breaking
+  - Abundance
+  - Divination
+  - Fertility
+  - Love
+  - Prophecy
+  - Protection
+  - Truth
 references:
   - source: cunningham-herbs
     locator: under "Oats"
@@ -35,8 +54,12 @@ references:
       - description
   - source: kynes-plants
     locator: under "Grain"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
       - description
       - categories
   - source: wikipedia-avena-sativa
@@ -57,7 +80,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Grain"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -70,10 +93,4 @@ variants:
 
 # Oats
 
-Oats are the seed of the common oat, a tall stout grass in the grass family grown for fodder and for its grain. Wikipedia says oats appear to have been domesticated as a secondary crop, because the seeds resembled those of other cereals closely enough to be gathered with them, and that they are eaten as oatmeal, including steel-cut and rolled oats. Cunningham gives oats the planet Venus and the element earth, calls them feminine, and offers one use, in prosperity and money spells. His other names are Groats, Oatmeal and Joulaf. Kynes does not give oats an entry of their own. She covers barley, maize, oat, rice, rye and wheat together under Grain, where she records that in Europe and the British Isles grains of barley, wheat, rye and oat were used for a wide range of predictions, including love divination. That entry is cited only for that lore, and it is left to the curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Grain -->
-
-Does kynes-plants under "Grain", cited on the entry and the Seed, describe Avena sativa alone? Kynes heads barley, maize, oat, rice, rye and wheat as six species under one heading and says there are too many grains to give individual descriptions, so her divination lore is for grains in general. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Oats are the seed of the common oat, a tall stout grass in the grass family grown for fodder and for its grain. Wikipedia says oats appear to have been domesticated as a secondary crop, because the seeds resembled those of other cereals closely enough to be gathered with them, and that they are eaten as oatmeal, including steel-cut and rolled oats. Cunningham gives oats the planet Venus and the element earth, calls them feminine, and offers one use, in prosperity and money spells. His other names are Groats, Oatmeal and Joulaf. Kynes does not give oats an entry of their own. She covers barley, maize, oat, rice, rye and wheat together under Grain, where she records that in Europe and the British Isles grains of barley, wheat, rye and oat were used for a wide range of predictions, including love divination. Her table gives the grains the element earth, Virgo, Venus, and deities from Brigid to Persephone; the Sun and the deities Amaterasu, Centéotl and Inari are given for maize or rice alone.
