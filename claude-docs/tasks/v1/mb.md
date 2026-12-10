@@ -1013,3 +1013,20 @@ _Acceptance criteria:_
 - No layer is left with a head commit that no gate run has checked
 - On the scratch repository, a stand-in workflow holding the gate's trigger types, its concurrency group, and its "Find this pull request's place in its stack" step shows, on three layers opened with `gh stack submit --auto`, the roles `lower`, `lower`, and `top` on each layer's last run, and on two pull requests stacked after they were opened, a run each with the roles `lower` and `top`; the PR body links the runs
 - `claude-docs/ci/aggregating-workflows.md` and `claude-docs/review-poc/stacks.md` say what starts a run when a pull request joins a stack, that the event that opens a pull request may carry no stack, and that taking a stack apart starts no run, so a pull request removed from a stack keeps its last result until its next push
+
+**MB.306 — The Slow Documents Test and the Flaky Header Fold Test Run Reliably** · 3h
+
+_Story:_ As a developer opening a pull request, I want the gate's browser tests to fail only when my change is at fault, so that a failed or flaky run tells me something.
+
+Found on 2026-12-10, on the gate runs of MC.54 and MC.60. Not a hotfix: nothing on `main` is known to be broken for a visitor. Not yet reproduced on a developer machine.
+
+Two browser tests gave false signals on the gate. The disclaimer flow test in `tests/e2e/admin-documents.spec.ts` (three browser contexts and four accessibility scans in one test) runs at about the 30-second default limit on CI: 29.1 seconds on a run that passed, and over the limit twice on a run that failed. It has had a 60-second limit of its own since MC.54. The "keeps the bar to one line" test in `tests/e2e/header-fold.spec.ts` fails and then passes on retry for the compendium pages at a 200% root font, reporting controls of the bar that end past the window; the same cases for a coven page and the help page passed.
+
+_Acceptance criteria:_
+
+- The cause of the header test's failure is written in this entry, with what showed it, before any fix
+- If the cause is in the app (the bar is drawn before it has folded), the fix is in the app, and a regression test fails before it. If the cause is in the test, the test waits for the state it asserts. Either way: no fixed wait, no raised retry count, and no assertion removed
+- The compendium cases of "keeps the bar to one line" pass 20 runs in a row on a developer machine with retries off
+- The disclaimer flow is split along what it proves, and every assertion the one test made, the four accessibility scans included, is still made by one of the resulting tests
+- No test in `tests/e2e/admin-documents.spec.ts` sets a time limit of its own; the 60-second line is gone
+- The Playwright configuration's time limit and retry count are unchanged
