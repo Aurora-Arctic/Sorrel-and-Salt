@@ -160,7 +160,6 @@ ingredients/botanical/mallow-malva-sylvestris.md
 ingredients/botanical/marigold-calendula-officinalis.md
 ingredients/botanical/marjoram-origanum-majorana.md
 ingredients/botanical/marshmallow-althaea-officinalis.md
-ingredients/botanical/masterwort-peucedanum-ostruthium.md
 ingredients/botanical/mastic-pistacia-lentiscus.md
 ingredients/botanical/mayapple-podophyllum-peltatum.md
 ingredients/botanical/meadowsweet-filipendula-ulmaria.md
