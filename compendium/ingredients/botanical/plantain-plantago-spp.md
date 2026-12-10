@@ -42,8 +42,8 @@ categories:
   - Snake Repelling
 references:
   - source: cunningham-herbs
-    locator: under "Plantain"
-    nameBasis: unresolved
+    locator: under "Plantain (Plantago spp. lanceolata, P. major, P. media)"
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -53,8 +53,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Plantain"
-    nameBasis: unresolved
+    locator: under "Plantain", Plantago major and P. lanceolata
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -71,14 +71,14 @@ variants:
     description: Cunningham has the leaf bound to the head with red wool for headaches, placed under the feet against weariness, and hung in the car. Kynes sells cut, dried leaves and puts a leaf in each cardinal direction on the altar for success.
     references:
       - source: cunningham-herbs
-        locator: under "Plantain"
-        nameBasis: unresolved
+        locator: under "Plantain (Plantago spp. lanceolata, P. major, P. media)"
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Plantain"
-        nameBasis: unresolved
+        locator: under "Plantain", Plantago major and P. lanceolata
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,14 +86,14 @@ variants:
     description: Cunningham has a piece of root carried in the pocket against snakebite. Kynes has a dried piece of root carried in a pouch as a protection amulet.
     references:
       - source: cunningham-herbs
-        locator: under "Plantain"
-        nameBasis: unresolved
+        locator: under "Plantain (Plantago spp. lanceolata, P. major, P. media)"
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Plantain"
-        nameBasis: unresolved
+        locator: under "Plantain", Plantago major and P. lanceolata
+        nameBasis: stated
         supports:
           - form
           - description
@@ -101,14 +101,8 @@ variants:
 
 # Plantain
 
-Plantains are the herbs of the genus Plantago, about 200 species of mostly herbaceous flowering plants found worldwide, many of them weeds of roadsides and wet ground. Wikipedia says the common name is shared with the unrelated cooking plantain. Cunningham names Plantago lanceolata, P. major and P. media, calls the plant feminine, with Venus and earth, and gives the powers of healing, strength, protection and snake repelling. He has the leaf bound to the head with red wool for headaches, hung in the car against evil spirits, and a piece of root carried against snakebite. His other names include Waybread, Snakeweed and Englishman's Foot. Kynes names greater plantain and ribwort and adds uses for dreams and success. Both headings cover more than one species, so each citation is left for the curator.
+Plantains are the herbs of the genus Plantago, about 200 species of mostly herbaceous flowering plants found worldwide, many of them weeds of roadsides and wet ground. Wikipedia says the common name is shared with the unrelated cooking plantain. Cunningham names Plantago lanceolata, P. major and P. media, calls the plant feminine, with Venus and earth, and gives the powers of healing, strength, protection and snake repelling. He has the leaf bound to the head with red wool for headaches, hung in the car against evil spirits, and a piece of root carried against snakebite. His other names include Waybread, Snakeweed and Englishman's Foot. Kynes names greater plantain and ribwort, adds uses for dreams and success, and says ribwort flower stalks help to keep bad dreams at bay.
 
 #### Questions for the Curator
 
-<!-- audit:cunningham-herbs:Plantain -->
-
-Does cunningham-herbs under "Plantain", cited on the entry and the Leaf and Root, describe Plantago spp. alone? Cunningham's heading reads "Plantain (Plantago spp. lanceolata, P. major, P. media)", so his planet, element, powers and uses may belong to particular species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Plantain -->
-
-Does kynes-plants under "Plantain", cited on the entry and the Leaf, describe Plantago spp. alone? Kynes gives greater plantain (Plantago major) and ribwort plantain (P. lanceolata) under one heading, so her element, planet and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The seed check refuses this entry as approved because its formal name "Plantago spp." is not a taxon's shape. Should the entry's formal name be "Plantago", the genus, or should it be split into species entries? Every citation on it is `stated` and no other question is open.
