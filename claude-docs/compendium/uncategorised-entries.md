@@ -314,7 +314,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Musk Thistle             | _Carduus nutans_           | botanical    | approved     |
 | Oleaster                 | _Elaeagnus angustifolia_   | botanical    | needs-review |
 | Onycha                   | —                          | unknown      | needs-review |
-| Ox-Tongue                | _Anchusa strigosa_         | botanical    | needs-review |
+| Strigose Bugloss         | _Anchusa strigosa_         | botanical    | needs-review |
 | Reichardia tingitana     | _Reichardia tingitana_     | botanical    | approved     |
 | Salammoniac              | _Salammoniac_              | mineral      | approved     |
 | Shittah Wood             | —                          | unknown      | needs-review |

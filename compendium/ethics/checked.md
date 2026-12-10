@@ -525,7 +525,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/maaleh-ashan
 - botanical/malva-parviflora-malva-parviflora
 - botanical/musk-thistle-carduus-nutans
-- botanical/ox-tongue-anchusa-strigosa
+- botanical/strigose-bugloss-anchusa-strigosa
 - botanical/reichardia-tingitana-reichardia-tingitana
 - mineral/salammoniac-salammoniac
 - unknown/shittah-wood
