@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Lathyrus oleraceus
 elements:
@@ -35,8 +35,11 @@ references:
       - description
   - source: kynes-plants
     locator: under "Pea"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Garden Pea (Pisum sativum)
+    resolvedBy: wikipedia-lathyrus-oleraceus
     supports:
+      - elements
       - celestialBodies
       - deities
       - categories
@@ -61,7 +64,9 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Pea"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Garden Pea (Pisum sativum)
+        resolvedBy: wikipedia-lathyrus-oleraceus
         supports:
           - form
           - description
@@ -78,7 +83,9 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Pea"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Garden Pea (Pisum sativum)
+        resolvedBy: wikipedia-lathyrus-oleraceus
         supports:
           - form
           - description
@@ -86,10 +93,4 @@ variants:
 
 # Pea
 
-The pea is a pulse or fodder crop, and the word often means the seed or the pod of the plant. Wikipedia says it is native to the Mediterranean region and south-west Asia, and that some sources still treat it as Pisum sativum. Cunningham files it under Pisum sativum, calls it feminine, with Venus and earth, and gives the powers of money and love. He says shelling peas brings fortune and business profits, and that a woman who finds a pod with exactly nine peas should hang it over the door, so that the first eligible man to walk under it becomes her husband. Kynes heads the garden pea, the snow pea and the sugar snap pea together, and her citation is left for the curator. She adds Thor and dwarfs as associations.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Pea -->
-
-Does kynes-plants under "Pea", cited on the entry, the Seed and the Pod, describe Lathyrus oleraceus alone? Kynes heads the garden pea (Pisum sativum) with the snow pea (P. sativum var. saccharatum) and the sugar snap pea (var. macrocarpon), so her element, planets, deity and powers may belong to any of the three. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The pea is a pulse or fodder crop, and the word often means the seed or the pod of the plant. Wikipedia says it is native to the Mediterranean region and south-west Asia, and that some sources still treat it as Pisum sativum. Cunningham files it under Pisum sativum, calls it feminine, with Venus and earth, and gives the powers of money and love. He says shelling peas brings fortune and business profits, and that a woman who finds a pod with exactly nine peas should hang it over the door, so that the first eligible man to walk under it becomes her husband. Kynes heads the garden pea, Pisum sativum, with its snow pea and sugar snap varieties, and marks none of her values for one of them. She gives earth, Jupiter and Venus, the deity Thor and dwarfs as an association.
