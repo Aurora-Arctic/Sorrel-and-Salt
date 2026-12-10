@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Rhamnus cathartica
 toxic: true
@@ -31,7 +31,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Buckthorn"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: BUCKTHORN (Rhamnus catharticus, R. frangula, R. spp.)
+    resolvedBy: wikipedia-rhamnus-cathartica
     supports:
       - canonicalName
       - nomenclature
@@ -42,7 +44,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Buckthorn"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -76,7 +78,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Buckthorn"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -89,7 +91,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Buckthorn"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -106,13 +108,15 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Buckthorn"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: BUCKTHORN (Rhamnus catharticus, R. frangula, R. spp.)
+        resolvedBy: wikipedia-rhamnus-cathartica
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Buckthorn"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,14 +124,4 @@ variants:
 
 # Buckthorn
 
-Common buckthorn is a thorny shrub or small tree, called purging buckthorn on Wikipedia because its seeds and leaves are mildly poisonous and have a laxative effect. Kynes describes common buckthorn as having oval, toothed, inward-curling leaves, yellow-green four-petalled flowers and black berry-like fruit, and groups it with alder buckthorn under one heading. Cunningham calls buckthorn feminine, with Saturn and water, and lists protection, exorcism, wishes and legal matters. He says branches near doors and windows drive away enchantments and sorceries, and that buckthorn is carried or worn to court. Kynes adds fire, Libra, Mars and Samhain. She says that in ancient Athens branches were placed at entrances to keep the walking dead out, and that a necklace of the bark was believed to prevent possession. She has powdered bark cast away in a banishing ritual or when counteracting a hex. Both Cunningham and Kynes cover more than one species, so both citations are open questions for a curator.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Buckthorn -->
-
-Does cunningham-herbs under "Buckthorn", cited on the entry, describe Rhamnus cathartica alone? The heading reads "Rhamnus catharticus, R. frangula, R. spp.", which pools at least two species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Buckthorn -->
-
-Does kynes-plants under "Buckthorn", cited on the entry, describe Rhamnus cathartica alone? The heading groups alder buckthorn (Frangula alnus) with common buckthorn, and the powers listed are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Common buckthorn is a thorny shrub or small tree, called purging buckthorn on Wikipedia because its seeds and leaves are mildly poisonous and have a laxative effect. Kynes describes common buckthorn as having oval, toothed, inward-curling leaves, yellow-green four-petalled flowers and black berry-like fruit, and groups it with alder buckthorn under one heading. Cunningham calls buckthorn feminine, with Saturn and water, and lists protection, exorcism, wishes and legal matters. He says branches near doors and windows drive away enchantments and sorceries, and that buckthorn is carried or worn to court. Kynes adds fire, Libra, Mars and Samhain. She says that in ancient Athens branches were placed at entrances to keep the walking dead out, and that a necklace of the bark was believed to prevent possession. She has powdered bark cast away in a banishing ritual or when counteracting a hex. Both Cunningham and Kynes head more than one species; the details taken here are the ones neither marks for another plant.

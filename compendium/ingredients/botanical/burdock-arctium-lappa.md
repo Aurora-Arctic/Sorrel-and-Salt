@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Arctium lappa
 safetyNotes: The American Herbal Products Association reports atropine poisoning in people drinking tea labelled burdock root, where the atropine came from contamination and is not a burdock constituent. It also reports an anaphylactic reaction to cooked burdock root and allergic contact dermatitis from root plasters. Kynes warns that burdock looks somewhat like common cocklebur, which is toxic. Wikipedia warns that burdock could be confused with rhubarb, whose leaves are toxic.
@@ -49,7 +49,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Burdock"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -87,7 +87,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Burdock"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -108,7 +108,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Burdock"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,14 +120,9 @@ variants:
         nameBasis: stated
         supports:
           - form
+          - description
 ---
 
 # Burdock
 
-Greater burdock is a Eurasian biennial of the daisy family, with large wavy-edged heart-shaped leaves and a fleshy taproot that is cultivated as a vegetable. Wikipedia says it is also an invasive weed of nitrogen-rich soils in North America and Australia. Cunningham calls it feminine, with Venus and water, and lists protection and healing. He has it cast around the home to ward off negativity, and the roots, gathered in the waning Moon, dried, cut and strung on red thread, worn against evil. Kynes covers greater and lesser burdock together, and adds Libra, Sagittarius and Taurus, faeries and pixies. She says the Burry Man of an English village tradition wore a costume of burrs to catch evil, and that burdock leaves were used in Albanian exorcism rites. She has burrs rolled between the hands, broken up and tossed to the wind to remove something unwanted. Her heading pools two species, so her citation is an open question for a curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Burdock -->
-
-Does kynes-plants under "Burdock", cited on the entry, describe Arctium lappa alone? The heading groups greater burdock (Arctium lappa) with lesser burdock (A. minus), and the powers and lore are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Greater burdock is a Eurasian biennial of the daisy family, with large wavy-edged heart-shaped leaves and a fleshy taproot that is cultivated as a vegetable. Wikipedia says it is also an invasive weed of nitrogen-rich soils in North America and Australia. Cunningham calls it feminine, with Venus and water, and lists protection and healing. He has it cast around the home to ward off negativity, and the roots, gathered in the waning Moon, dried, cut and strung on red thread, worn against evil. Kynes covers greater and lesser burdock together, and adds Libra, Sagittarius and Taurus, faeries and pixies. She says the Burry Man of an English village tradition wore a costume of burrs to catch evil, and that burdock leaves were used in Albanian exorcism rites. She has burrs rolled between the hands, broken up and tossed to the wind to remove something unwanted. Her heading pools two species; the details taken here are the ones she does not mark for lesser burdock.

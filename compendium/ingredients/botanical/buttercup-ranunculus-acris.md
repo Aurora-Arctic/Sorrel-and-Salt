@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Ranunculus acris
 toxic: true
@@ -35,7 +35,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Buttercup"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -62,7 +62,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Buttercup"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -71,10 +71,4 @@ variants:
 
 # Buttercup
 
-The meadow buttercup, also called tall or common buttercup, is a herbaceous perennial found across Europe and temperate Eurasia, with glossy yellow flowers about 25 mm across, five overlapping petals and finely cut, hairy leaves. Kynes covers it with creeping buttercup under one heading. She gives water, Aries and Mars, faeries, and a long list of powers including abundance, divination, love, truth and wisdom. She says that in the English Midlands the smell of the meadow buttercup was believed to cause madness, and that on Midsummer's Eve garlands of buttercups were put on cows to bless the milk. The flowers were placed on doorsteps and windowsills on May Eve to guard against faery mischief. To deepen spiritual commitment she has a bowl of the flowers placed on the altar during meditation. Her heading pools two species, so her citation is an open question for a curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Buttercup -->
-
-Does kynes-plants under "Buttercup", cited on the entry and its Flower variant, describe Ranunculus acris alone? The heading groups meadow buttercup (R. acris) with creeping buttercup (R. repens), and the powers and lore are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The meadow buttercup, also called tall or common buttercup, is a herbaceous perennial found across Europe and temperate Eurasia, with glossy yellow flowers about 25 mm across, five overlapping petals and finely cut, hairy leaves. Kynes covers it with creeping buttercup under one heading. She gives water, Aries and Mars, faeries, and a long list of powers including abundance, divination, love, truth and wisdom. She says that in the English Midlands the smell of the meadow buttercup was believed to cause madness, and that on Midsummer's Eve garlands of buttercups were put on cows to bless the milk. The flowers were placed on doorsteps and windowsills on May Eve to guard against faery mischief. To deepen spiritual commitment she has a bowl of the flowers placed on the altar during meditation. Her heading pools two species; the details taken here are the ones she does not mark for creeping buttercup.

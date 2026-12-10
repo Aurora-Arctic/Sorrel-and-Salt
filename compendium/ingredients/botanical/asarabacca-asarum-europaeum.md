@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Asarum europaeum
 toxic: true
@@ -21,7 +21,9 @@ references:
       - folkNames
   - source: culpeper-herbal
     locator: under "ASARABACCA"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: ASARABACCA
+    resolvedBy: wikipedia-asarum-europaeum
     supports:
       - celestialBodies
   - source: wikipedia-asarum-europaeum
@@ -52,7 +54,3 @@ variants:
 # Asarabacca
 
 Asarabacca is a creeping evergreen perennial of temperate Europe, and the only British member of the birthwort family, though possibly not native there. A very short fleshy stem carries two large, dark green, glossy, kidney-shaped leaves, and a single dull purplish-green flower hangs hidden beneath them in May. Its roots smell of ginger, but it is not closely related to the culinary ginger. It grows in woods, is rare in Britain, and is also grown in gardens. Grieve gives the root and herb as the parts used; the dried leaves were powdered into snuffs for headaches and weak eyes, and the herb was taken to clear mucus from the airways. Culpeper placed it under Mars and found it strong enough to provoke vomiting and purging.
-
-#### Questions for the Curator
-
-Culpeper prints only the English heading "ASARABACCA" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Asarum europaeum_; no authority I read maps Culpeper's heading to that formal name. The heading is also the plain common name Wikipedia gives for this species. Do you accept Culpeper's "ASARABACCA" as _Asarum europaeum_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.

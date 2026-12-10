@@ -1,30 +1,27 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Trifolium pratense
-safetyNotes: Cunningham marks red clover with the code B, meaning take care with blood-thinning medications.
+safetyNotes: Cunningham marks red clover with the codes P and B, meaning it should not be taken internally if pregnant or if using blood-thinning medications.
 elements:
   - air
   - earth
 celestialBodies:
   - Mercury
 zodiacSigns:
-  - Gemini
   - Sagittarius
 folkNames:
   - Shamrock
-  - Trefoil
-  - Honeystalks
-  - Three-Leaved Grass
   - Broad Clover
   - Purple Trefoil
+deities:
+  - Gwydion
 categories:
   - Protection
   - Prosperity
   - Love
   - Fidelity
   - Success
-  - Psychic Work
   - Peace
   - Wealth
   - Banishing
@@ -32,20 +29,17 @@ categories:
   - Hex-Breaking
 references:
   - source: cunningham-herbs
-    locator: under "Clover"; p. 266
-    nameBasis: unresolved
+    locator: under "Clover", sub-heading "RED CLOVER"; p. 266
+    nameBasis: resolved
+    headedAs: RED CLOVER
+    resolvedBy: wikipedia-trifolium-pratense
     supports:
-      - canonicalName
-      - nomenclature
-      - elements
-      - celestialBodies
       - categories
-      - folkNames
       - safetyNotes
       - description
   - source: kynes-plants
     locator: under "Clover"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -54,36 +48,30 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+      - deities
       - description
   - source: wikipedia-trifolium-pratense
     nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - description
 variants:
   - form: Flower
-    description: Cunningham adds red clover to the bath and uses it in lust potions. Kynes sells cut dried red clover flowers and a flower essence, and makes a crown of flowers to wear.
-    safetyNotes: Cunningham marks red clover with the code B, meaning take care with blood-thinning medications.
+    description: Kynes sells cut dried red clover flowers and a flower essence, and makes a crown of flowers to wear to attract love.
     references:
-      - source: cunningham-herbs
-        locator: under "Clover"; p. 266
-        nameBasis: unresolved
-        supports:
-          - form
-          - safetyNotes
-          - description
       - source: kynes-plants
         locator: under "Clover"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
   - form: Leaf
-    description: Cunningham wears a four-leaved clover, and puts clover in the shoe against evil.
+    description: In England, wearing a sprig of red clover leaves reputedly brought good luck and provided protection from witches.
     references:
-      - source: cunningham-herbs
-        locator: under "Clover"
-        nameBasis: unresolved
+      - source: kynes-plants
+        locator: under "Clover", History and Lore
+        nameBasis: stated
         supports:
           - form
           - description
@@ -92,7 +80,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Clover"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -100,18 +88,10 @@ variants:
 
 # Clover
 
-Clover here is red clover, a herbaceous short-lived plant of the bean family, with dark pink flowers and leaves of three leaflets marked with a pale crescent. Cunningham heads the entry Trifolium spp. and Kynes groups red and white clover, so the lore may not belong to red clover alone. Cunningham calls it masculine, with Mercury and air. A two-leaved clover leads to a lover, a three-leaved one is a protective amulet, and a four-leaved one worn is said to ward off madness and strengthen psychic powers. Red clover in the bath is for financial dealings, and white clover is worn or scattered against hexes. Kynes makes a crown of flowers to attract love.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Clover -->
-
-Does cunningham-herbs under "Clover", cited on the entry, describe Trifolium pratense alone? The heading reads "Trifolium spp.", a genus, and covers two-, three-, four- and five-leaved clovers and white and red clover. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Clover -->
-
-Does kynes-plants under "Clover", cited on the entry, describe Trifolium pratense alone? The heading groups red clover (Trifolium pratense) with white clover (T. repens), and the powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Clover here is red clover, a herbaceous, short-lived perennial of the bean family. It is native to the Old World, and has been planted and naturalised in many other regions. Its flowers are dark pink with a paler base, clustered into a dome, and its leaves have three leaflets with a V-shaped mark in the centre. It is widely grown as a fodder crop and as a green manure, because it fixes nitrogen and so improves the soil. In England, wearing a sprig of its leaves reputedly brought good luck and protection from witches. Kynes ties it to air and earth, Sagittarius and Mercury, to elves, faeries and Gwydion, and to love, loyalty, luck, peace, prosperity, protection, success and breaking hexes. Cunningham says red clover added to the bath water aids dealings in financial arrangements of every kind, that it is used in lust potions, and that its infusion is sprinkled to remove negative spirits. To attract love, Kynes ties picked flowers end to end into a crown to wear.
 
 #### Edit Notes for Claude
 
 Deity gap: Rowen (Cunningham, under "Clover"), not in the vocabulary after M14.15: Rowen is a village, which is what its Wikipedia page says; it is not a deity.
+
+Dropped because they rest only on Cunningham's genus-level "Clover" entry (not his "RED CLOVER" lines): folk names Honeystalks, Three-Leaved Grass and Trefoil (Kynes prints trefoil for white clover only); category Psychic Work; deity Rowen; the Leaf variant's four-leaved and shoe lore; the Flower variant's Cunningham citation and safety note (the code sits on the entry).

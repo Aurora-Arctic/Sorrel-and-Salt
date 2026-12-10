@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Typha
 safetyNotes: Wikipedia says some species accumulate toxins and need treating before they are eaten, and that plants grown in polluted water accumulate lead and pesticide residues in the rhizomes.
@@ -53,7 +53,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Cat Tail"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -64,7 +64,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Cattail"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -88,13 +88,13 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Cat Tail"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Cattail"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -103,7 +103,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cattail"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,13 +112,3 @@ variants:
 # Cattail
 
 Cattail is a tall wetland plant, known also as bulrush and reedmace, whose brown flower spike gives it its name. Wikipedia describes a genus of about 30 species. Cunningham's heading names Typha capensis and other species, and Kynes names the common cattail, Typha latifolia, so the entry here stands for the genus. Cunningham calls it masculine, with Mars and fire, and gives lust: a woman who wishes to enjoy sex carries cat tail with her. Kynes gives water, Mars, Saturn and several gods, and lists abundance, ancestor work, confidence, home blessing, healing, inspiration, fidelity, protection and lust. She sprinkles the pollen in the four directions to consecrate an altar. Plants in polluted water take up lead and pesticide residues in the rhizomes.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Cat Tail -->
-
-Does cunningham-herbs under "Cat Tail", cited on the entry, describe Typha alone? The heading reads "Typha capensis, T. spp.", which pools several species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Cattail -->
-
-Does kynes-plants under "Cattail", cited on the entry, describe Typha alone? The heading names one species, the common cattail (Typha latifolia), while the entry is the genus. Settle it as `stated` or `resolved` from the source, or replace the citation.

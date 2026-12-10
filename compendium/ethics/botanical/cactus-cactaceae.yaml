@@ -1,5 +1,16 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/cactus-cactaceae
-status: needs-review
+status: approved
+listings:
+  - list: cites
+    name: CITES Appendices I, II and III, valid from 5 March 2026
+    value: Appendix II
+    listedAs: CACTACEAE spp.
+    scope: global
+    nameBasis: stated
+    source: cites-appendices
+    locator: 'p. 64, Appendix II column: "CACTACEAE spp. (Except the species included in Appendix I and ...)", with footnote P1 and annotation #4, which exempts "d) fruits, and parts and derivatives thereof, of naturalized or artificially propagated plants of ... the family Cactaceae;"'
 questions:
-  - 'The CITES Appendices (valid from 5 March 2026) list the whole family: p. 64, Appendix II column, "CACTACEAE spp. (Except the species included in Appendix I and ...)", annotation #4, which exempts "d) fruits, and parts and derivatives thereof, of naturalized or artificially propagated plants of ... the family Cactaceae;". The entry is the family, so the formal name is printed, but the listing has exceptions and annotations. Owner: say whether to record it. Recommendation: yes, as list: cites with nameBasis: stated.'
+  - 'Decided by the owner 2026-12-10: the family listing is recorded and the entry is kept. The Appendices put some cactus species in Appendix I; the entry is the family, and it is not removed for them, as the genus entry Fir was kept on 2026-10-29.'
+  - 'The two quotes in the locator are from the read of 2026-10-29, and the dots are where that read stopped. On 2026-12-10 the owner''s signed-in browser session read pages 64 and 65 again and restated the rest without quoting it (I could not open the document: the site answered HTTP 403). As restated: the bracket after "CACTACEAE spp." has two exceptions, the species included in Appendix I, and Pereskia spp., Pereskiopsis spp. and Quiabentia spp., which are not included in the Appendices. Annotation #4 opens "All parts and derivatives, except:" and lists seven exemptions, a) to g); d) covers fruits of naturalized or artificially propagated plants of the genus Vanilla and the family Cactaceae, and e) covers stems and flowers of such plants of Opuntia subgenus Opuntia and Selenicereus. Footnote P1 says artificially propagated specimens of named hybrids and cultivars are not subject to the Convention, among them Schlumbergera and Hatiora hybrids and Opuntia microdasys cultivars. The first page prints "valid from 5 March 2026".'
+  - 'The Appendix I column for the family has 39 entries, as the browser session reported them, names exactly as printed. Page 64: Ariocarpus spp.; Astrophytum asterias; Aztekium ritteri; Coryphantha werdermannii; Discocactus spp.; Echinocereus ferreiranus ssp. lindsayorum; Echinocereus schmollii; Escobaria minima; Escobaria sneedii; Mammillaria pectinifera {Includes ssp. solisioides}; Melocactus conoideus; Melocactus deinacanthus. Page 65: Melocactus glaucescens; Melocactus paucispinus; Obregonia denegrii; Pachycereus militaris; Pediocactus bradyi; Pediocactus knowltonii; Pediocactus paradinei; Pediocactus peeblesianus; Pediocactus sileri; Pelecyphora spp.; Sclerocactus blainei; Sclerocactus brevihamatus ssp. tobuschii; Sclerocactus brevispinus; Sclerocactus cloverae; Sclerocactus erectocentrus; Sclerocactus glaucus; Sclerocactus mariposensis; Sclerocactus mesae-verdae; Sclerocactus nyensis; Sclerocactus papyracanthus; Sclerocactus pubispinus; Sclerocactus sileri; Sclerocactus wetlandicus; Sclerocactus wrightiae; Strombocactus spp.; Turbinicarpus spp.; Uebelmannia spp. The Appendix III column is empty for this family.'
