@@ -48,8 +48,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 360
-    nameBasis: unresolved
+    locator: p. 360, under "Eutrochium spp."
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -73,8 +73,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 360
-        nameBasis: unresolved
+        locator: p. 360, under "Eutrochium spp."
+        nameBasis: stated
         supports:
           - form
           - description
@@ -104,7 +104,3 @@ Joe-Pye weed, or sweet Joe Pye weed, is a clump-forming herbaceous perennial of 
 <!-- audit:cunningham-herbs:Joe-Pye Weed -->
 
 Does cunningham-herbs under "Joe-Pye Weed", cited on the entry and the Leaf, describe Eutrochium purpureum alone? Cunningham's heading reads "Joe-Pye Weed (Eupatorium spp. purpureum)", which names the genus as well as the species, so his powers and uses may belong to any Joe Pye weed. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Eutrochium spp. -->
-
-Does ahpa-safety at p. 360, cited on the entry, describe Eutrochium purpureum alone? The handbook's heading is "Eutrochium spp." and lists Eutrochium fistulosum, E. maculatum, E. purpureum, so its safety text is written for the genus or the group, not for Eutrochium purpureum alone. Settle it as `stated` or `resolved` from the source, or replace the citation.
