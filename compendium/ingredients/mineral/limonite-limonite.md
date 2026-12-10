@@ -28,4 +28,3 @@ Limonite is an iron ore made of a mixture of hydrated iron(III) oxide-hydroxides
 #### Questions for the Curator
 
 - The roster ties this row to Daoist bigu (grain avoidance). The Wikipedia page "Bigu (grain avoidance)" (oldid 1332961933) never says limonite: it quotes a text in which people "took pills of brown hematite twice a day". The Limonite page says its brown form "is sometimes called brown hematite", but hematite is a separate ore on that page. I did not write any bigu use into the entry. Should brown hematite in the bigu text be taken to mean limonite? I recommend not, and keeping this entry to what the Limonite page says, unless a source such as Mindat equates them.
-- Wikipedia says limonite is "now recognized as a field term for a mixture of related hydrated iron oxide minerals", not a single mineral. Should the entry be kept, since it has no single mineral formal name? I recommend keeping it with the canonical name Limonite.
