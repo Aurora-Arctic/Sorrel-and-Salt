@@ -294,6 +294,7 @@ export interface Workflow {
       outputs?: Record<string, { value: string }>;
     };
   };
+  concurrency?: { group?: string; 'cancel-in-progress'?: Value };
   permissions?: Record<string, string>;
   jobs: Record<string, Job>;
 }

@@ -985,3 +985,31 @@ _Acceptance criteria:_
 - After the fix merges, the top pull request of stack #1878 gets a full gate run with the `top` role, proved by the run's log, not by a test
 - The gitflow check still passes for a stacked layer into a feature branch
 - `claude-docs/review-workflow.md`, step 4, says the top layer's full run needs the trigger to cover `feature/**`, if it does not already
+
+**MB.305 — A New Stack's First Gate Runs Ignore the Stack** · 3h
+
+_Story:_ As the owner whose CI queue every gate run joins, I want each layer of a stack to be gated by its place in the stack, however soon after it was opened it joined the stack, so that a lower layer runs only the cheap checks and the top layer's run tests the whole stack.
+
+Found on 2026-12-09, on `staging`, on the stacks for MC.51, MC.61, and MC.54. Not a hotfix: it breaks nothing users see on `main`. Steps to reproduce:
+
+1. Make a task branch with three layers, with `gh stack init --base staging`
+2. Open the pull requests with `gh stack submit --auto`
+3. Open each layer's first PR Gate run, job `changes`, step "Find this pull request's place in its stack"
+
+Actual: GitHub adds a pull request to its stack a second or more after it opens it, and the event that opened it usually carries no `stack`. On such a run the step prints `POSITION` and `SIZE` empty and decides the role `none`. A lower layer then runs the full gate (62 and 69 job-minutes measured, where a job-minute is one minute of one job's run time). A top layer is checked against its own files only: the top layer of MC.54, a docs layer, ran 11 jobs and ended green with none of the stack's code tested. Two pull requests opened by hand and stacked afterwards get no gate run from the stacking at all.
+
+Expected: a lower layer gets the role `lower` and runs only the cheap checks (about 9 job-minutes). The top layer gets the role `top` and is checked against the whole stack's diff.
+
+The gate reads a layer's place in its stack from the `stack` field of the pull request event (`.github/workflows/pr-gate.yml`, step "Find this pull request's place in its stack"), and that field is fixed when the event is made. GitHub sends a second `pull_request` event, with the action `stacked`, when a pull request joins a stack, and that event carries the stack. The gate does not listen for it.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix: for a pull request whose event carries no `stack`, but which GitHub's API reports as layer 2 of 3, the role decided is `lower`; as layer 3 of 3 it is `top`, with the stack's base commit taken from the API's answer; for a pull request the API reports in no stack it stays `none`
+- When the event does carry `stack`, the role comes from the event as it does today
+- When GitHub's API cannot be read, the `changes` job fails; it never decides `none` on a doubt, since `none` on a top layer tests one layer and ends green
+- `pr-gate.yml`'s `pull_request` trigger lists the `stacked` type, and `tests/guards/pr-gate-trigger.test.ts` fails without it
+- A `stacked` run is in the pull request's concurrency group and cancels a run in flight, as a push's run does; it never stands down while the pull request is open
+- A pull request that is in no stack runs the same jobs as it does today
+- No layer is left with a head commit that no gate run has checked
+- On the scratch repository, a stand-in workflow holding the gate's trigger types, its concurrency group, and its "Find this pull request's place in its stack" step shows, on three layers opened with `gh stack submit --auto`, the roles `lower`, `lower`, and `top` on each layer's last run, and on two pull requests stacked after they were opened, a run each with the roles `lower` and `top`; the PR body links the runs
+- `claude-docs/ci/aggregating-workflows.md` and `claude-docs/review-poc/stacks.md` say what starts a run when a pull request joins a stack, that the event that opens a pull request may carry no stack, and that taking a stack apart starts no run, so a pull request removed from a stack keeps its last result until its next push
