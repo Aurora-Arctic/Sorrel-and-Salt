@@ -1,7 +1,7 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
-canonicalName: Plantago spp.
+canonicalName: Plantago
 elements:
   - earth
 celestialBodies:
@@ -102,7 +102,3 @@ variants:
 # Plantain
 
 Plantains are the herbs of the genus Plantago, about 200 species of mostly herbaceous flowering plants found worldwide, many of them weeds of roadsides and wet ground. Wikipedia says the common name is shared with the unrelated cooking plantain. Cunningham names Plantago lanceolata, P. major and P. media, calls the plant feminine, with Venus and earth, and gives the powers of healing, strength, protection and snake repelling. He has the leaf bound to the head with red wool for headaches, hung in the car against evil spirits, and a piece of root carried against snakebite. His other names include Waybread, Snakeweed and Englishman's Foot. Kynes names greater plantain and ribwort, adds uses for dreams and success, and says ribwort flower stalks help to keep bad dreams at bay.
-
-#### Questions for the Curator
-
-The seed check refuses this entry as approved because its formal name "Plantago spp." is not a taxon's shape. Should the entry's formal name be "Plantago", the genus, or should it be split into species entries? Every citation on it is `stated` and no other question is open.

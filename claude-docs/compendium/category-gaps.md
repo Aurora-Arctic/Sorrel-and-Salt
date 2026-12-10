@@ -541,7 +541,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony"
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint"
 - `persimmon-diospyros-virginiana`: cunningham-herbs, under "Persimmon"
-- `plantain-plantago-spp`: kynes-plants, under "Plantain"
+- `plantain-plantago`: kynes-plants, under "Plantain"
 - `ploughmans-spikenard-pentanema-squarrosum`: kynes-plants, under "Spikenard"
 - `pomegranate-punica-granatum`: cunningham-herbs, under "Pomegranate"; p. 266; kynes-plants, under "Pomegranate"; cunningham-herbs, under "Pomegranate"
 - `purslane-portulaca-oleracea`: cunningham-herbs, under "Purslane"
@@ -1381,7 +1381,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `mimosa-acacia-dealbata`: kynes-plants, under "Mimosa"
 - `oak-quercus`: kynes-plants, under "Oak"
 - `orris-iris-germanica`: kynes-plants, under "Iris"
-- `plantain-plantago-spp`: kynes-plants, under "Plantain"
+- `plantain-plantago`: kynes-plants, under "Plantain"
 - `snowdrop-galanthus-nivalis`: kynes-plants, under "Snowdrop"
 - `sunflower-helianthus-annuus`: kynes-plants, under "Sunflower"
 - `thistle-carduus`: kynes-plants, under "Thistle"
@@ -1393,7 +1393,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 1 entry.
 
-- `plantain-plantago-spp`: cunningham-herbs, under "Plantain"
+- `plantain-plantago`: cunningham-herbs, under "Plantain"
 
 ### Changing Sex
 
