@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Ailanthus altissima
 safetyNotes: Grieve says the vapours of the evaporating extract and the emanations from the blossoms have a prostrating effect, and that the powder or extract is disagreeable and nauseating.
@@ -44,7 +44,3 @@ variants:
 # Tree of Heaven
 
 Tree of heaven is a fast-growing deciduous tree native to China and Taiwan, widely planted elsewhere as a shade and street tree and now naturalised in many regions. Wikipedia lists Ailanthus glandulosa among its synonyms and notes it is sometimes called Chinese sumac, though that name is also applied to other species. Grieve describes a large, handsome tree of rapid growth with leaves one to two feet long and greenish flowers of a disagreeable odour, introduced to England in 1751. She says it is cultivated in France to feed the ailanthus silk moth, calls the bark antispasmodic, cardiac depressant and astringent, and notes its use in China for dysentery.
-
-#### Questions for the Curator
-
-Grieve heads her page "Ailanthus glandulosa (DESF.)". The cited Wikipedia revision is titled _Ailanthus altissima_ and lists _Ailanthus glandulosa_ among its synonyms, so I cite Grieve as `resolved` through Wikipedia, which is not one of the authorities I treat as settling a name alone. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Ailanthus%20glandulosa gives _Ailanthus glandulosa_ Desf., SYNONYM, accepted key 3190653, which is _Ailanthus altissima_ (Mill.) Swingle (ACCEPTED). Do you accept the Grieve citation as _Ailanthus altissima_? My recommendation: yes.

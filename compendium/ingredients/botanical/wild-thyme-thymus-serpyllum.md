@@ -1,7 +1,17 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Thymus serpyllum
+elements:
+  - air
+  - water
+celestialBodies:
+  - Venus
+zodiacSigns:
+  - Aries
+  - Capricorn
+  - Libra
+  - Taurus
 folkNames:
   - Breckland Thyme
   - Creeping Thyme
@@ -18,6 +28,15 @@ categories:
   - Adaptability
   - Leadership
   - Nightmare Protection
+  - Courage
+  - Divination
+  - Dream Work
+  - Healing
+  - Love
+  - Peace
+  - Protection
+  - Psychic Work
+  - Purification
 references:
   - source: grieve-thyme-wild
     nameBasis: stated
@@ -27,10 +46,13 @@ references:
       - description
   - source: kynes-plants
     locator: under "Thyme"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - elements
+      - celestialBodies
+      - zodiacSigns
       - folkNames
       - description
       - categories
@@ -41,14 +63,18 @@ references:
       - nomenclature
       - folkNames
       - description
+variants:
+  - form: Leaf
+    description: Kynes lists dried leaves for sale under her Thyme heading.
+    references:
+      - source: kynes-plants
+        locator: under "Thyme"
+        nameBasis: stated
+        supports:
+          - form
+          - description
 ---
 
 # Wild Thyme
 
-Wild thyme is a low, usually creeping subshrub of the mint family, with stems up to about 10 centimetres tall, small oval evergreen leaves and strongly scented lilac to magenta flowers in clusters. Wikipedia gives it the names Breckland thyme, creeping thyme and elfin thyme. Grieve, who uses the herb as the part, says it is found on dry downs and in barren soil, small and forming dense cushions, and that bees are fond of its blossoms. She adds that it was looked on as one of the fairies' flowers, tufts of thyme being a favourite playground of theirs. Kynes covers common thyme and wild thyme together and calls wild thyme a ground cover 2 to 4 inches tall, also known as mother-thyme and shepherd's thyme; the entry is flagged for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:Kynes:Thyme -->
-
-Does Kynes under "Thyme", cited on Wild Thyme, describe Thymus serpyllum alone? The heading covers common thyme (Thymus vulgaris) and wild thyme; only the names and the height given for wild thyme are taken. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Wild thyme is a low, usually creeping subshrub of the mint family, with stems up to about 10 centimetres tall, small oval evergreen leaves and strongly scented lilac to magenta flowers in clusters. Wikipedia gives it the names Breckland thyme, creeping thyme and elfin thyme. Grieve, who uses the herb as the part, says it is found on dry downs and in barren soil, small and forming dense cushions, and that bees are fond of its blossoms. She adds that it was looked on as one of the fairies' flowers, tufts of thyme being a favourite playground of theirs. Kynes covers common thyme and wild thyme together and calls wild thyme a ground cover 2 to 4 inches tall, also known as mother-thyme and shepherd's thyme. Her table gives air, water, Venus, four zodiac signs, and powers including courage, divination, healing, love and protection, and gives them for the whole heading, with none for common thyme alone.

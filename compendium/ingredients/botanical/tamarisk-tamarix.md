@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Tamarix
 elements:
@@ -27,8 +27,8 @@ categories:
   - Ancestor Work
 references:
   - source: cunningham-herbs
-    locator: under "Tamarisk"
-    nameBasis: unresolved
+    locator: under "Tamarisk", headed "Tamarix spp."
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -37,11 +37,13 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Tamarisk"
-    nameBasis: unresolved
+    locator: under "Tamarisk", which prints Tamarix aphylla and T. gallica
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - elements
+      - celestialBodies
       - deities
       - categories
       - description
@@ -57,8 +59,8 @@ variants:
     description: Cunningham has a branch held, best cut with a gold axe and a silver pruning knife, for exorcism and protection.
     references:
       - source: cunningham-herbs
-        locator: under "Tamarisk"
-        nameBasis: unresolved
+        locator: under "Tamarisk", headed "Tamarix spp."
+        nameBasis: stated
         supports:
           - form
           - description
@@ -66,14 +68,14 @@ variants:
     description: Cunningham has the leaves scattered in exorcisms, and Kynes burns them in a banishing spell.
     references:
       - source: cunningham-herbs
-        locator: under "Tamarisk"
-        nameBasis: unresolved
+        locator: under "Tamarisk", headed "Tamarix spp."
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Tamarisk"
-        nameBasis: unresolved
+        locator: under "Tamarisk", which prints Tamarix aphylla and T. gallica
+        nameBasis: stated
         supports:
           - form
           - description
@@ -81,17 +83,7 @@ variants:
 
 # Tamarisk
 
-Tamarisk is the common name for the genus Tamarix, about 50 to 60 species of evergreen or deciduous shrubs and trees of drier Eurasia and Africa, also called salt cedar and taray. Wikipedia says they grow on saline soils, with slender branches, grey-green scale-like leaves and pink to white flowers. Cunningham gives a feminine, Saturn, water character and the powers exorcism and protection: a branch is held or its leaves scattered, the smoke drives away snakes, and the Chaldeans divined with it. Kynes adds Aphrodite, Apollo, Cernunnos, Osiris and Pan, Samhain, and powers including banishing, divination, prophecy and protection. Both put several tamarisks under one heading, so those lines are held for the owner to settle. Anu, Wepwawet and Yama are not in the deity list.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Tamarisk -->
-
-Does cunningham-herbs under "Tamarisk", cited on the entry, describe the genus Tamarix alone? The heading reads "Tamarix spp.", which names several species and does not print the genus alone. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Tamarisk -->
-
-Does kynes-plants under "Tamarisk", cited on the entry, describe the genus Tamarix alone? Kynes covers Tamarix aphylla (syn. T. articulata) and T. gallica in one entry, so it does not print the genus alone. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Tamarisk is the common name for the genus Tamarix, about 50 to 60 species of evergreen or deciduous shrubs and trees of drier Eurasia and Africa, also called salt cedar and taray. Wikipedia says they grow on saline soils, with slender branches, grey-green scale-like leaves and pink to white flowers. Cunningham gives a feminine, Saturn, water character and the powers exorcism and protection: a branch is held or its leaves scattered, the smoke drives away snakes, and the Chaldeans divined with it. Kynes adds Aphrodite, Apollo, Cernunnos, Osiris and Pan, Samhain, and powers including banishing, divination, prophecy and protection. Both books head the genus, Cunningham as Tamarix spp. and Kynes with Athel and French tamarisk, and give their values for the whole heading. Anu, Wepwawet and Yama are not in the deity list.
 
 #### Edit Notes for Claude
 

@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Brassica oleracea
 elements:
@@ -30,7 +30,7 @@ references:
       - categories
   - source: kynes-plants
     locator: under "Cabbage"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -57,7 +57,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Cabbage"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -66,7 +66,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cabbage"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -74,10 +74,4 @@ variants:
 
 # Cabbage
 
-Wild cabbage is a Eurasian plant whose cultivated forms include cabbage, broccoli and kale, according to Wikipedia. Cunningham calls cabbage feminine, with the Moon and water, and gives luck as its power. He has it planted in the garden right after a marriage, for luck in the marriage and in the garden. Kynes adds Cancer and Scorpio for green cabbage, Jupiter for red, and faeries, and lists fertility and luck. In her fertility spell a paper is wrapped in cabbage leaves, and an odd number of seeds is carried as a luck amulet. She records French newlyweds eating cabbage soup, Samhain love divination, and Anglo-Saxon medicinal use. Her folk names are colewort, purple cabbage and Dutch cabbage. Kynes groups several varieties under one heading, so the file asks a curator whether her entry describes the species alone.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Cabbage -->
-
-Does kynes-plants under "Cabbage", cited on the entry, describe Brassica oleracea alone? The heading groups var. capitata, f. rubra and f. alba, and the planets and powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Wild cabbage is a Eurasian plant whose cultivated forms include cabbage, broccoli and kale, according to Wikipedia. Cunningham calls cabbage feminine, with the Moon and water, and gives luck as its power. He has it planted in the garden right after a marriage, for luck in the marriage and in the garden. Kynes adds Cancer and Scorpio for green cabbage, Jupiter for red, and faeries, and lists fertility and luck. In her fertility spell a paper is wrapped in cabbage leaves, and an odd number of seeds is carried as a luck amulet. She records French newlyweds eating cabbage soup, Samhain love divination, and Anglo-Saxon medicinal use. Her folk names are colewort, purple cabbage and Dutch cabbage. Kynes groups three cultivar groups of the species under one heading, and her details are taken for the species.

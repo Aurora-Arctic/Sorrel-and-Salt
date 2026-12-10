@@ -3,13 +3,21 @@ entry: botanical/water-dropwort-oenanthe-aquatica
 status: needs-review
 listings:
   - list: iucn
-    name: "IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox"
-    value: 'LC'
+    name: IUCN Red List of Threatened Species
+    value: Least Concern
     listedAs: Oenanthe aquatica
-    scope: 'global'
+    scope: global
     nameBasis: stated
-    source: wikipedia-iucn-oenanthe-aquatica
-    locator: 'Taxobox: status = LC, status_system = IUCN3.1; its reference prints only "IUCN Red List", with no assessor or assessment id'
+    source: iucn-oenanthe-aquatica
+    locator: 'Species page: "Oenanthe aquatica (L.) Poir.", Least Concern, scope Global, assessed 6 March 2013; the page lists one regional assessment, Europe'
+  - list: iucn
+    name: IUCN Red List of Threatened Species, Europe assessment
+    value: Least Concern
+    listedAs: Oenanthe aquatica
+    scope: Europe
+    nameBasis: stated
+    source: iucn-oenanthe-aquatica-europe
+    locator: 'Species page, Europe assessment: Least Concern, scope Europe, assessed 26 January 2023'
   - list: other
     name: 'French regional status printed in Wikipedia prose, no assessor named'
     value: 'VU in Corsica; EN in Midi-Pyrénées and Provence-Alpes-Côte d’Azur'
@@ -19,4 +27,4 @@ listings:
     source: wikipedia-iucn-oenanthe-aquatica
     locator: 'prose: "in Corsica it is considered to be VU (Vulnerable) and in two départements (Midi-Pyrénées and Provence-Alpes-Côte d’Azur) it is classified as EN (Endangered)"'
 questions:
-  - 'The taxobox prints Least Concern (IUCN 3.1) but its reference names no assessor or id, and the French regional statuses are prose with no named assessor. I could not find the assessments. Find the assessments, or drop the listings? Recommendation: keep the global LC as the taxobox states, and drop the French prose unless the owner wants regional notes.'
+  - 'The French regional statuses are prose with no named assessor. I could not find the assessments. Find the assessments, or drop the listing? Recommendation: drop the French prose unless the owner wants regional notes.'

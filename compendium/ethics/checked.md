@@ -293,7 +293,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - chemical/saltpetre-potassium-nitrate
 - chemical/silver-silver
 - chemical/sugar-sucrose
-- chemical/sulphur-sulphur
+- chemical/sulfur-sulfur
 - chemical/tin-tin
 - fungal/beard-lichen-usnea
 - fungal/fairy-ring-mushroom-marasmius-oreades
@@ -362,7 +362,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - mineral/magnesite-magnesite
 - mineral/malachite-malachite
 - mineral/marble-marble
-- mineral/mica-muscovite
+- mineral/mica-mica
 - mineral/moldavite-moldavite
 - mineral/moonstone-feldspar-var-moonstone
 - mineral/moss-agate-quartz-var-moss-agate
@@ -455,7 +455,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/guduchi-tinospora-cordifolia
 - botanical/gymnema-gymnema-sylvestre
 - botanical/haritaki-terminalia-chebula
-- botanical/heartleaf-bergenia-bergenia-ciliata
 - botanical/himalayan-barberry-berberis-aristata
 - botanical/indian-copperleaf-acalypha-indica
 - botanical/indian-valerian-valeriana-jatamansi
@@ -477,6 +476,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/veldt-grape-cissus-quadrangularis
 - botanical/velvet-bean-mucuna-pruriens
 - botanical/vidanga-embelia-ribes
+- botanical/winter-begonia-bergenia-ciliata
 - botanical/yellow-nailwort-barleria-prionitis
 - unknown/ashtadhatu
 - unknown/banalinga
@@ -486,7 +486,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/ghee
 - unknown/kala-namak
 - unknown/kumkuma
-- unknown/sindoor
+- none/sindoor
 - unknown/tabasheer
 - zoological/chank-turbinella-pyrum
 
@@ -501,12 +501,9 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/bdellium
 - unknown/bezoar
 - botanical/black-cumin-nigella-sativa
-- unknown/black-stone
 - botanical/bristly-hollyhock-alcea-setosa
 - botanical/calendula-tripterocarpa-calendula-tripterocarpa
-- unknown/camel-urine
 - botanical/camelthorn-alhagi-maurorum
-- unknown/carbuncle
 - botanical/chinese-lantern-alkekengi-officinarum
 - botanical/colocynth-citrullus-colocynthis
 - botanical/commiphora-kua-commiphora-kua
@@ -533,7 +530,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/sticky-fleabane-dittrichia-viscosa
 - botanical/syrian-rue-peganum-harmala
 - botanical/tephrosia-purpurea-tephrosia-purpurea
-- unknown/turbah
+- none/turbah
 - botanical/white-wormwood-artemisia-herba-alba
 - botanical/zygophyllum-simplex-zygophyllum-simplex
 
@@ -543,6 +540,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - Checked for everything, CITES included: matched against the CITES Appendices valid from 5 March 2026 (`cites-appendices`) by formal name; the entries that needed an owner decision have an ethics file.
 - botanical/aconitum-carmichaelii-aconitum-carmichaelii
 - botanical/amur-cork-tree-phellodendron-amurense
+- botanical/asiatic-cornelian-cherry-cornus-officinalis
 - botanical/atractylodes-atractylodes-macrocephala
 - botanical/baikal-skullcap-scutellaria-baicalensis
 - botanical/capillary-wormwood-artemisia-capillaris
@@ -551,12 +549,11 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/chinese-foxglove-rehmannia-glutinosa
 - botanical/chinese-goldthread-coptis-chinensis
 - botanical/chinese-liquorice-glycyrrhiza-uralensis
-- botanical/chinese-motherwort-leonurus-japonicus
+- botanical/chinese-motherwort-paraleonurus-japonicus
 - botanical/chinese-mugwort-artemisia-argyi
 - botanical/chinese-quince-pseudocydonia-sinensis
 - botanical/chinese-yam-dioscorea-polystachya
 - botanical/codonopsis-codonopsis-pilosula
-- botanical/cornelian-cherry-cornus-officinalis
 - botanical/cynomorium-cynomorium
 - botanical/daidai-citrus-daidai
 - botanical/danshen-salvia-miltiorrhiza
@@ -577,7 +574,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/salvia-nubicola-salvia-nubicola
 - botanical/shiwei-pyrrosia-lingua
 - botanical/star-jasmine-trachelospermum-jasminoides
-- botanical/szechuan-lovage-ligusticum-striatum
 - chemical/arsenic-trioxide-arsenic-trioxide
 - chemical/red-lead-leadiiiv-oxide
 - fungal/cordyceps-militaris-cordyceps-militaris
@@ -586,9 +582,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - fungal/snow-fungus-tremella-fuciformis
 - mineral/limonite-limonite
 - mineral/mirabilite-mirabilite
-- unknown/bamboo-salt
-- unknown/cattle-gallstone
-- unknown/cicada-shells
+- none/bamboo-salt
 - zoological/silkworm-droppings-bombyx-mori
 
 ## M14.20
@@ -633,7 +627,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/sambong-blumea-balsamifera
 - botanical/sola-pith-aeschynomene-aspera
 - botanical/white-champaca-magnolia-alba
-- botanical/wild-rice-zizania-palustris
 - botanical/zacatechichi-calea-ternifolia
 - fungal/psilocybe-mushrooms-psilocybe
 - zoological/spondylus-spondylus
@@ -682,8 +675,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - mineral/steatite-steatite
 - mineral/stibnite-stibnite
 - unknown/beeswax
-- unknown/bitumen
-- unknown/dracaena
 - unknown/holy-water
 - unknown/letsoku
 - unknown/palm-wine
@@ -710,7 +701,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/babys-breath-gypsophila-paniculata
 - botanical/black-bryony-dioscorea-communis
 - botanical/brooklime-veronica-beccabunga
-- botanical/bush-basil-ocimum-minimum
+- botanical/bush-basil-ocimum-basilicum-var-minimum
 - botanical/butchers-broom-ruscus-aculeatus
 - botanical/butterbur-petasites-hybridus
 - botanical/calamint-clinopodium-nepeta
@@ -721,7 +712,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/crosswort-cruciata-laevipes
 - botanical/cudweed-gnaphalium-uliginosum
 - botanical/dogs-mercury-mercurialis-perennis
-- botanical/frostwort-helianthemum-canadense
+- botanical/frostwort-crocanthemum-canadense
 - botanical/garden-arrach-atriplex-hortensis
 - botanical/globe-amaranth-gomphrena-globosa
 - botanical/globe-artichoke-cynara-cardunculus-var-scolymus

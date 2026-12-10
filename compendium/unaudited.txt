@@ -13,7 +13,6 @@ ingredients/botanical/allspice-pimenta-dioica.md
 ingredients/botanical/almond-prunus-amygdalus.md
 ingredients/botanical/aloe-aloe-vera.md
 ingredients/botanical/amaranth-amaranthus-hypochondriacus.md
-ingredients/botanical/american-bittersweet-celastrus-scandens.md
 ingredients/botanical/american-ginseng-panax-quinquefolius.md
 ingredients/botanical/angelica-angelica-archangelica.md
 ingredients/botanical/anise-pimpinella-anisum.md
@@ -24,7 +23,6 @@ ingredients/botanical/ash-fraxinus-excelsior.md
 ingredients/botanical/asian-ginseng-panax-ginseng.md
 ingredients/botanical/aster-callistephus-chinensis.md
 ingredients/botanical/avens-geum-urbanum.md
-ingredients/botanical/balm-of-gilead-commiphora-gileadensis.md
 ingredients/botanical/bamboo-bambusa-vulgaris.md
 ingredients/botanical/banyan-ficus-benghalensis.md
 ingredients/botanical/barberry-berberis-vulgaris.md
@@ -34,14 +32,10 @@ ingredients/botanical/bay-laurel-laurus-nobilis.md
 ingredients/botanical/be-still-cascabela-thevetia.md
 ingredients/botanical/bean-phaseolus-vulgaris.md
 ingredients/botanical/bearberry-arctostaphylos-uva-ursi.md
-ingredients/botanical/bee-balm-monarda-didyma.md
 ingredients/botanical/beech-fagus-sylvatica.md
 ingredients/botanical/beet-beta-vulgaris.md
 ingredients/botanical/belladonna-atropa-bella-donna.md
-ingredients/botanical/benzoin-styrax-benzoin.md
-ingredients/botanical/bergamot-orange-citrus-bergamia.md
 ingredients/botanical/bilberry-vaccinium-myrtillus.md
-ingredients/botanical/bindweed-convolvulus-arvensis.md
 ingredients/botanical/birch-betula-pendula.md
 ingredients/botanical/bistort-bistorta-officinalis.md
 ingredients/botanical/bitter-orange-citrus-aurantium.md
@@ -52,13 +46,11 @@ ingredients/botanical/black-locust-robinia-pseudoacacia.md
 ingredients/botanical/black-mustard-rhamphospermum-nigrum.md
 ingredients/botanical/black-nightshade-solanum-nigrum.md
 ingredients/botanical/black-pepper-piper-nigrum.md
-ingredients/botanical/black-snakeroot-sanicula-marilandica.md
 ingredients/botanical/black-walnut-juglans-nigra.md
 ingredients/botanical/blackberry-rubus-subg-rubus.md
 ingredients/botanical/blackthorn-prunus-spinosa.md
 ingredients/botanical/bladderwrack-fucus-vesiculosus.md
 ingredients/botanical/blessed-thistle-centaurea-benedicta.md
-ingredients/botanical/borneol-camphor-dryobalanops-aromatica.md
 ingredients/botanical/camphor-camphora-officinarum.md
 ingredients/botanical/cedar-cedrus-libani.md
 ingredients/botanical/cinnamon-cinnamomum-verum.md
@@ -69,7 +61,6 @@ ingredients/botanical/comfrey-symphytum-officinale.md
 ingredients/botanical/copal-bursera-fagaroides.md
 ingredients/botanical/coriander-coriandrum-sativum.md
 ingredients/botanical/corn-poppy-papaver-rhoeas.md
-ingredients/botanical/cornflower-centaurea-cyanus.md
 ingredients/botanical/cotton-gossypium-barbadense.md
 ingredients/botanical/couch-grass-elymus-repens.md
 ingredients/botanical/cowslip-primula-veris.md
@@ -84,7 +75,6 @@ ingredients/botanical/damiana-turnera-diffusa.md
 ingredients/botanical/dandelion-taraxacum-officinale.md
 ingredients/botanical/date-palm-phoenix-dactylifera.md
 ingredients/botanical/deers-tongue-carphephorus-odoratissimus.md
-ingredients/botanical/devils-bit-scabious-succisa-pratensis.md
 ingredients/botanical/dill-anethum-graveolens.md
 ingredients/botanical/dittany-of-crete-origanum-dictamnus.md
 ingredients/botanical/dock-rumex.md
@@ -100,7 +90,6 @@ ingredients/botanical/elm-ulmus-glabra.md
 ingredients/botanical/endive-cichorium-endivia.md
 ingredients/botanical/eucalyptus-eucalyptus-globulus.md
 ingredients/botanical/evening-primrose-oenothera-biennis.md
-ingredients/botanical/eyebright-euphrasia-officinalis.md
 ingredients/botanical/fairy-wand-chamaelirium-luteum.md
 ingredients/botanical/fennel-foeniculum-vulgare.md
 ingredients/botanical/fenugreek-trigonella-foenum-graecum.md
@@ -116,7 +105,6 @@ ingredients/botanical/frangipani-plumeria-rubra.md
 ingredients/botanical/frankincense-boswellia-sacra.md
 ingredients/botanical/fumitory-fumaria-officinalis.md
 ingredients/botanical/galangal-alpinia-officinarum.md
-ingredients/botanical/galbanum-ferula-gummosa.md
 ingredients/botanical/gardenia-gardenia-jasminoides.md
 ingredients/botanical/garlic-allium-sativum.md
 ingredients/botanical/gentian-gentiana-lutea.md
@@ -124,9 +112,6 @@ ingredients/botanical/geranium-pelargonium.md
 ingredients/botanical/german-chamomile-matricaria-chamomilla.md
 ingredients/botanical/ginger-zingiber-officinale.md
 ingredients/botanical/globeflower-trollius-europaeus.md
-ingredients/botanical/golden-frankincense-boswellia-papyrifera.md
-ingredients/botanical/guggul-commiphora-wightii.md
-ingredients/botanical/gum-arabic-senegalia-senegal.md
 ingredients/botanical/ladys-bedstraw-galium-verum.md
 ingredients/botanical/ladys-mantle-alchemilla-vulgaris.md
 ingredients/botanical/ladys-slipper-cypripedium-parviflorum.md
@@ -227,7 +212,6 @@ ingredients/mineral/aquamarine-beryl-var-aquamarine.md
 ingredients/mineral/aventurine-aventurine.md
 ingredients/mineral/beryl-beryl.md
 ingredients/mineral/black-tourmaline-schorl.md
-ingredients/mineral/bloodstone-quartz-var-heliotrope.md
 ingredients/mineral/blue-lace-agate-quartz-var-blue-lace-agate.md
 ingredients/mineral/carnelian-quartz-var-carnelian.md
 ingredients/mineral/cats-eye-chrysoberyl-var-cymophane.md
@@ -243,7 +227,6 @@ ingredients/mineral/fire-agate-quartz-var-fire-agate.md
 ingredients/mineral/flint-flint.md
 ingredients/mineral/garnet-garnet.md
 ingredients/mineral/hematite-hematite.md
-ingredients/mineral/jasper-quartz-var-jasper.md
 ingredients/mineral/marble-marble.md
 ingredients/mineral/moss-agate-quartz-var-moss-agate.md
 ingredients/mineral/onyx-quartz-var-onyx.md
@@ -256,9 +239,7 @@ ingredients/mineral/sapphire-corundum-var-sapphire.md
 ingredients/mineral/sard-quartz-var-sard.md
 ingredients/mineral/sardonyx-quartz-var-sardonyx.md
 ingredients/mineral/smoky-quartz-quartz-var-smoky-quartz.md
-ingredients/mineral/snow-quartz-quartz-var-milky-quartz.md
 ingredients/mineral/spinel-spinel.md
-ingredients/mineral/tigers-eye-quartz-var-tigers-eye.md
 ingredients/mineral/topaz-topaz.md
 ingredients/mineral/tourmaline-tourmaline.md
 ingredients/mineral/zircon-zircon.md

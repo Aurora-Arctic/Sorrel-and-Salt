@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Oenanthe aquatica
 toxic: true
@@ -45,7 +45,3 @@ variants:
 # Water Dropwort
 
 Water dropwort, or fine-leaved water dropwort, is a biennial of the carrot family growing in ditches and by the sides of ponds in Europe and western Asia. Wikipedia says it has stems up to two metres long, finely divided leaves that are thread-like under water, and compound umbels of white flowers from June to September in northern Europe. It says the plant can be confused with more deadly species and is not widely used because of the danger of poisoning. Grieve heads her page with a poison warning, says it is less poisonous than Oenanthe crocata but that both produce ill effects if eaten, and records old use of the fruit for chest complaints.
-
-#### Questions for the Curator
-
-Grieve heads her page "Oenanthe phellandrium (LANK.)" and lists _Phellandrium aquaticum_ (Linn.) as a synonym. The cited Wikipedia revision is titled _Oenanthe aquatica_ and names _Phellandrium aquaticum_ as its basionym, but does not print _Oenanthe phellandrium_, so I cite Grieve as `resolved` through Wikipedia on the strength of the synonym she prints, which is not one of the authorities I treat as settling a name alone. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Phellandrium%20aquaticum gives _Phellandrium aquaticum_ L., SYNONYM, accepted key 5371888, which is _Oenanthe aquatica_ (L.) Poir. (ACCEPTED). A match on _Oenanthe phellandrium_ itself returns only the genus _Oenanthe_. Do you accept the Grieve citation as _Oenanthe aquatica_? My recommendation: yes.

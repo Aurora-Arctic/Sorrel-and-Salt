@@ -29,12 +29,22 @@
     "Sign In / Sign-In Methods": "SignInMethods",
     "Forms / Field": null,
     "Feedback / Skeleton Fade": null,
-    "Surfaces / Click Feedback": null
+    "Surfaces / Click Feedback": null,
+    "Admin / Invitation Cards": "AdminCards",
+    "Layout / Page Frames": "PageFrame",
+    "Coven / Rename Coven Form": "RenameWorkspaceForm",
+    "Sign In / Dialog": "SignInDialog",
+    "Navigation / Back Link": "BackTo",
+    "Pages / Error Screens": "ErrorScreen",
+    "Help / Help Chrome": "HelpFrame",
+    "Feedback / Skeleton Frame": "SkeletonContextRow",
+    "Pages / Help / HelpWidget": "UnitConverter",
+    "Support / Signed-Out Support Form": "SignedOutSupportForm"
   },
   "libOverrides": {
     "source-storybook.mjs": "titleMap keys may be whole story titles (Admin / Nav and Coven / Nav share a last segment); the decorator bundle takes the story loaders so .storybook/preview.tsx can import .scss",
     "story-imports.mjs": "previews compile msw/browser to a fetch-wrapping fake and msw to the real core, so .storybook/mock-api.ts answers a story's requests in a preview page (the bundled stub makes msw inert); _ds_bundle.js unaffected",
-    "preview-gen-storybook.mjs": "a preview of a story module that imports mock-api starts the fake worker and runs the story's beforeEach before render; compose() never does"
+    "preview-gen-storybook.mjs": "a preview of a story module that imports mock-api starts the fake worker, applies parameters.msw.handlers and runs the story's beforeEach before render, and one that sets parameters.nextjs.navigation gets its pathname and query as next/navigation contexts; compose() does neither"
   },
   "storyImports": {
     "loaders": {
@@ -50,7 +60,9 @@
       "node_modules/@tanstack/react-query/",
       "next/dist/client/components/navigation",
       "shared/lib/hooks-client-context.shared-runtime",
-      "shared/lib/app-router-context.shared-runtime"
+      "shared/lib/app-router-context.shared-runtime",
+      "src/lib/sortable/move",
+      "IngredientCard/category-vocabulary"
     ]
   },
   "cssEntry": "sorrel-and-salt.css",
@@ -117,7 +129,7 @@
     },
     "CompendiumList": {
       "cardMode": "column",
-      "viewport": "900x713"
+      "viewport": "900x800"
     },
     "CovenCards": {
       "cardMode": "column"
@@ -183,7 +195,8 @@
     },
     "Welcome": {
       "cardMode": "single",
-      "primaryStory": "States"
+      "primaryStory": "States",
+      "viewport": "900x830"
     },
     "AppShell": {
       "cardMode": "column"
@@ -260,7 +273,98 @@
     },
     "StepRow": {
       "viewport": "900x1300"
+    },
+    "Passkeys": {
+      "cardMode": "single",
+      "primaryStory": "States"
+    },
+    "PasswordSection": {
+      "cardMode": "column"
+    },
+    "AdminCards": {
+      "cardMode": "single",
+      "primaryStory": "Default",
+      "skip": ["admin-invitation-cards--minted", "admin-invitation-cards--refused-opens-dialog"]
+    },
+    "SupportRequests": {
+      "cardMode": "single",
+      "primaryStory": "List"
+    },
+    "CovenHome": {
+      "cardMode": "column",
+      "viewport": "900x1110"
+    },
+    "MemberDetail": {
+      "cardMode": "single",
+      "primaryStory": "States"
+    },
+    "DateRangeField": {
+      "cardMode": "single",
+      "primaryStory": "States"
+    },
+    "SignInDialog": {
+      "cardMode": "single",
+      "primaryStory": "SignInFromTheBar"
+    },
+    "ConfirmDialog": {
+      "cardMode": "single",
+      "primaryStory": "States"
+    },
+    "SupportDialog": {
+      "cardMode": "single",
+      "primaryStory": "Open"
+    },
+    "HelpArticleView": {
+      "viewport": "900x1060"
+    },
+    "EmptyState": {
+      "viewport": "900x900"
+    },
+    "DocumentEditor": {
+      "viewport": "900x840"
+    },
+    "HelpArticleForm": {
+      "viewport": "900x1230"
+    },
+    "HelpOutline": {
+      "viewport": "900x1180"
+    },
+    "HelpIndex": {
+      "viewport": "900x830"
+    },
+    "UnitConverter": {
+      "viewport": "900x1130"
+    },
+    "CompendiumEntryForm": {
+      "viewport": "900x2000"
+    },
+    "DocumentPage": {
+      "viewport": "900x1190"
+    },
+    "SupportForm": {
+      "viewport": "900x1210"
+    },
+    "SupportPanel": {
+      "viewport": "900x1180"
+    },
+    "SupportRequestByLink": {
+      "viewport": "900x870"
+    },
+    "SupportSenderRequest": {
+      "viewport": "900x800"
+    },
+    "SignedOutSupportForm": {
+      "viewport": "900x1060"
+    },
+    "HelpScreenshot": {
+      "viewport": "900x2000"
     }
   },
-  "readmeHeader": ".design-sync/conventions.md"
+  "readmeHeader": ".design-sync/conventions.md",
+  "extraFonts": [
+    "../node_modules/@fontsource-variable/lexend/wght.css",
+    "../node_modules/@fontsource/cormorant-unicase/latin-500.css",
+    "../node_modules/@fontsource/cormorant-unicase/latin-600.css",
+    "../node_modules/@fontsource/cormorant-unicase/latin-700.css"
+  ]
 }
