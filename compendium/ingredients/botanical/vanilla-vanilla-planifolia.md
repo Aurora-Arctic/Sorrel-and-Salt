@@ -78,8 +78,17 @@ variants:
         supports:
           - form
           - description
-  - form: Concoction
-    description: Kynes sells an absolute and an extract of vanilla.
+  - form: Oil
+    description: Kynes sells an absolute of vanilla, and dabs a little behind the ears before meditation.
+    references:
+      - source: kynes-plants
+        locator: under "Vanilla"
+        nameBasis: stated
+        supports:
+          - form
+          - description
+  - form: Liquid
+    description: Kynes sells vanilla extract, and stirs a drop into warm milk with honey.
     references:
       - source: kynes-plants
         locator: under "Vanilla"

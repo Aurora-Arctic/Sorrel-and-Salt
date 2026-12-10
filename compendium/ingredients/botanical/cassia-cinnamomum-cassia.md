@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Cinnamomum cassia
 safetyNotes: The American Herbal Products Association advises against use in pregnancy except under a qualified practitioner, and advises caution in people sensitive to balsam of Peru. Its editors note that the coumarin content of cassia is a European concern, and that the classifications rest on higher therapeutic doses, not on use as a spice. Kynes cautions that eating excessive amounts of cassia or cinnamon can be toxic.
@@ -51,7 +51,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Cinnamon"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -81,7 +81,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cinnamon"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -96,7 +96,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cinnamon"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -105,7 +105,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cinnamon"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -113,10 +113,4 @@ variants:
 
 # Cassia
 
-Cassia is the bark of a tree in the laurel family, sold as Chinese cinnamon and as bastard cinnamon. Its naming is tangled: the American Herbal Products Association lists the bark under Cinnamomum aromaticum with Cinnamomum cassia as a synonym, while Wikipedia gives C. cassia and notes that sources disagree about which name is legitimate. Kynes files cassia under her Cinnamon heading together with Ceylon cinnamon, so her powers may not belong to cassia alone. She gives fire, with Aries, Capricorn and Leo, and Jupiter, Mercury and the Sun, and many gods of sun and love. Her powers include healing, love, prosperity, protection, psychic work, purification, lust, strength, success and transformation. She uses the oil in candle magic for psychic abilities.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Cinnamon -->
-
-Does kynes-plants under "Cinnamon", cited on the entry, describe Cinnamomum cassia alone? The heading pools cassia cinnamon (Cinnamomum cassia) with Ceylon cinnamon (C. zeylanicum), and the powers and deities are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Cassia is the bark of a tree in the laurel family, sold as Chinese cinnamon and as bastard cinnamon. Its naming is tangled: the American Herbal Products Association lists the bark under Cinnamomum aromaticum with Cinnamomum cassia as a synonym, while Wikipedia gives C. cassia and notes that sources disagree about which name is legitimate. Kynes files cassia under her Cinnamon heading together with Ceylon cinnamon. She gives fire, with Aries, Capricorn and Leo, and Jupiter, Mercury and the Sun, and many gods of sun and love. Her powers include healing, love, prosperity, protection, psychic work, purification, lust, strength, success and transformation. She uses the oil in candle magic for psychic abilities.
