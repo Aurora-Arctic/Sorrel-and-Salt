@@ -1,7 +1,7 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
-canonicalName: Pinus spp.
+canonicalName: Pinus
 elements:
   - air
   - earth
@@ -145,7 +145,3 @@ variants:
 # Pine
 
 Pines are conifers of the genus Pinus, trees or shrubs with needles in bunches of usually two to five and seeds carried on woody cones. Wikipedia says they grow across the Northern Hemisphere and are the source of timber, pine nuts and resin. Cunningham calls pine masculine, with Mars and air, and lists healing, fertility, protection, exorcism and money, with deities including Cybele, Pan, Attis, Dionysus and Astarte. He has cones carried for fertility, needles burned to purify a house and to reverse spells, and a branch over the door in Japan to keep joy in the home. Kynes names Scots pine and white pine, and adds Ishtar, Isis, Osiris and many others. Cunningham heads the entry "Pine (Pinus spp.)" and gives his health code for the bark of P. strobus alone. Kynes gives Scots pine and white pine under one heading, with no value marked for either.
-
-#### Questions for the Curator
-
-Both citations are now `stated`, but the entry's formal name "Pinus spp." is not a taxon's shape, so the approval check refuses it. Should the entry be named for the genus alone, Pinus? My recommendation: yes.

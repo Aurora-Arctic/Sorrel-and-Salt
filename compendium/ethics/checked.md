@@ -214,7 +214,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/peppermint-mentha-piperita
 - botanical/periwinkle-vinca-minor
 - botanical/persimmon-diospyros-virginiana
-- botanical/pine-pinus-spp
+- botanical/pine-pinus
 - botanical/plantain-plantago-spp
 - botanical/ploughmans-spikenard-pentanema-squarrosum
 - botanical/pokeweed-phytolacca-americana

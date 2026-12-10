@@ -368,7 +368,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony" [prints "prosperity/money"]
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint" [prints "prosperity/money"]
 - `periwinkle-vinca-minor`: cunningham-herbs, under "Periwinkle"; p. 266; kynes-plants, under "Periwinkle" [prints "prosperity/money"]
-- `pine-pinus-spp`: cunningham-herbs, under "Pine"; kynes-plants, under "Pine" [prints "prosperity/money"]
+- `pine-pinus`: cunningham-herbs, under "Pine"; kynes-plants, under "Pine" [prints "prosperity/money"]
 - `pipsissewa-chimaphila-umbellata`: cunningham-herbs, under "Pipsissewa"
 - `pomegranate-punica-granatum`: kynes-plants, under "Pomegranate" [prints "prosperity/money"]
 - `poplar-populus-nigra`: kynes-plants, under "Poplar" [prints "prosperity/money"]
@@ -1070,7 +1070,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `pansy-viola-tricolor`: kynes-plants, under "Pansy"
 - `parsley-petroselinum-crispum`: kynes-plants, under "Parsley"
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint"
-- `pine-pinus-spp`: kynes-plants, under "Pine"
+- `pine-pinus`: kynes-plants, under "Pine"
 - `ploughmans-spikenard-pentanema-squarrosum`: kynes-plants, under "Spikenard"
 - `primrose-primula-vulgaris`: kynes-plants, under "Primrose"
 - `rosemary-salvia-rosmarinus`: kynes-plants, under "Rosemary"
@@ -1144,7 +1144,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `parsley-petroselinum-crispum`: kynes-plants, under "Parsley"
 - `peach-prunus-persica`: kynes-plants, under "Peach and Nectarine"
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony"
-- `pine-pinus-spp`: kynes-plants, under "Pine"
+- `pine-pinus`: kynes-plants, under "Pine"
 - `puffball-lycoperdon-perlatum`: kynes-plants, under "Mushroom"
 - `purslane-portulaca-oleracea`: cunningham-herbs, under "Purslane"
 - `quince-cydonia-oblonga`: cunningham-herbs, under "Quince"
@@ -1601,7 +1601,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `onion-allium-cepa`: cunningham-herbs, under "Onion"
 - `peach-prunus-persica`: cunningham-herbs, under "Peach"; p. 266; cunningham-herbs, under "Peach"
 - `peony-paeonia-officinalis`: cunningham-herbs, under "Peony"
-- `pine-pinus-spp`: cunningham-herbs, under "Pine"
+- `pine-pinus`: cunningham-herbs, under "Pine"
 - `rosemary-salvia-rosmarinus`: cunningham-herbs, under "Rosemary"; p. 266; cunningham-herbs, under "Rosemary"
 - `rue-ruta-graveolens`: cunningham-herbs, under "Rue"; p. 266; cunningham-herbs, under "Rue"
 - `sandalwood-santalum-album`: cunningham-herbs, under "Sandalwood, White"
