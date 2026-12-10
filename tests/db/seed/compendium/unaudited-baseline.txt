@@ -197,7 +197,6 @@ ingredients/botanical/snapdragon-antirrhinum-majus.md
 ingredients/botanical/snowdrop-galanthus-nivalis.md
 ingredients/botanical/solomons-seal-polygonatum-multiflorum.md
 ingredients/botanical/southernwood-artemisia-abrotanum.md
-ingredients/botanical/sweet-gum-liquidambar-styraciflua.md
 ingredients/botanical/sweetgrass-hierochloe-odorata.md
 ingredients/botanical/tolu-balsam-myroxylon-balsamum-var-balsamum.md
 ingredients/botanical/tragacanth-astragalus.md
