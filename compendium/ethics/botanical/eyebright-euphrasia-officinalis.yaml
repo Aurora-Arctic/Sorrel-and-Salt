@@ -2,14 +2,6 @@
 entry: botanical/eyebright-euphrasia-officinalis
 status: needs-review
 listings:
-  - list: other
-    name: United Plant Savers Species At-Risk List
-    value: In Review
-    listedAs: Euphrasia spp.
-    scope: global
-    nameBasis: stated
-    source: ups-species-at-risk
-    locator: under the heading "In Review", entry for Eyebright
   - list: iucn
     name: IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox
     value: LC
@@ -19,4 +11,5 @@ listings:
     source: wikipedia-iucn-euphrasia-officinalis
     locator: 'Taxobox: status = LC, status_system = IUCN3.1; its status_ref reads: "Euphrasia rostkoviana (Europe assessment)", Chadburn, H., 2026, 10.2305/IUCN.UK.2026-1.RLTS.T203371A209209053.en'
 questions:
-  - "The list prints a genus-level entry (spp.) and states its purpose as a list of wild medicinals of North America. I did not check where this species grows. Does the genus listing cover it? Recommendation: keep the listing but show it as the list's genus-level statement, or drop it; owner to decide."
+  - 'Decided by the owner 2026-12-10: the United Plant Savers row is dropped. The list prints the genus only, "Eyebright – Euphrasia spp.", on a list of wild medicinals of North America, and does not print Euphrasia officinalis. (Read on 2026-12-10 the page prints it under "At-Risk"; the row dropped here recorded "In Review".)'
+  - 'The assessment Wikipedia cites is titled "Euphrasia rostkoviana (Europe assessment)", not Euphrasia officinalis. Is Euphrasia rostkoviana a synonym of exactly Euphrasia officinalis? The owner is checking Plants of the World Online and the Red List page. Recommendation: keep the row as resolved only if an authority maps the name to this entry alone; otherwise drop it.'
