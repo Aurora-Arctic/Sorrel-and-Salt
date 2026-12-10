@@ -362,7 +362,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `patchouli-pogostemon-cablin`: cunningham-herbs, under "Patchouly"; kynes-plants, under "Patchouli" [prints "prosperity/money"]
 - `pea-lathyrus-oleraceus`: cunningham-herbs, under "Pea"; kynes-plants, under "Pea" [prints "prosperity/money"]
 - `pear-pyrus-communis`: kynes-plants, under "Pear" [prints "prosperity/money"]
-- `pearl-pearl`: cunningham-crystals, under "Pearl"; pp. 122–124, 190
+- `pearl`: cunningham-crystals, under "Pearl"; pp. 122–124, 190
 - `pecan-carya-illinoinensis`: cunningham-herbs, under "Pecan"; kynes-plants, under "Hickory and Pecan" [prints "prosperity/money"]
 - `pennyroyal-mentha-pulegium`: kynes-plants, under "Pennyroyal" [prints "prosperity/money"]
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony" [prints "prosperity/money"]
@@ -537,7 +537,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `pea-lathyrus-oleraceus`: kynes-plants, under "Pea"
 - `peach-prunus-persica`: kynes-plants, under "Peach and Nectarine"
 - `pear-pyrus-communis`: kynes-plants, under "Pear"
-- `pearl-pearl`: cunningham-crystals, under "Pearl"; pp. 122–124, 190
+- `pearl`: cunningham-crystals, under "Pearl"; pp. 122–124, 190
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony"
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint"
 - `persimmon-diospyros-virginiana`: cunningham-herbs, under "Persimmon"
