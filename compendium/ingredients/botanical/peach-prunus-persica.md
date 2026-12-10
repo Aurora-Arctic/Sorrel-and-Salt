@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Prunus persica
 toxic: true
@@ -46,7 +46,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Peach and Nectarine"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - celestialBodies
       - deities
@@ -74,7 +74,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peach and Nectarine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -92,7 +92,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peach and Nectarine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -119,7 +119,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peach and Nectarine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -130,7 +130,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Peach and Nectarine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -145,7 +145,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peach and Nectarine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -153,10 +153,4 @@ variants:
 
 # Peach
 
-The peach is a deciduous tree with edible, juicy fruit, first domesticated in China in the Neolithic period. Wikipedia says the glossy-skinned kind is called a nectarine and is the same species. Cunningham calls it feminine, with Venus and water, and gives the powers of love, exorcism, longevity, fertility and wishes. He says the fruit eaten induces love, branches drive off evil spirits in China, and children there wear a peach pit about the neck against demons. Carrying a bit of peach wood is said to lengthen life. Kynes heads the peach and the nectarine together, and her citation is left for the curator. She gives the deities Aphrodite, Asherah, Gaia, Harpocrates, Hera, Isis and Venus. Hazards of the seed and leaf are set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Peach and Nectarine -->
-
-Does kynes-plants under "Peach and Nectarine", cited on the entry and every variant, describe Prunus persica alone? Kynes heads the common peach with the nectarine (P. persica var. nucipersica), so her element, planets, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The peach is a deciduous tree with edible, juicy fruit, first domesticated in China in the Neolithic period. Wikipedia says the glossy-skinned kind is called a nectarine and is the same species. Cunningham calls it feminine, with Venus and water, and gives the powers of love, exorcism, longevity, fertility and wishes. He says the fruit eaten induces love, branches drive off evil spirits in China, and children there wear a peach pit about the neck against demons. Carrying a bit of peach wood is said to lengthen life. Kynes heads the peach and the nectarine together. She gives the deities Aphrodite, Asherah, Gaia, Harpocrates, Hera, Isis and Venus. Hazards of the seed and leaf are set out in the safety notes.
