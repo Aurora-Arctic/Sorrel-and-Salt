@@ -115,6 +115,8 @@ variants:
         supports:
           - form
           - safetyNotes
+seedUpdate: 75cedb74b7f6ef2cbb410f5d79b86e0cb8024b0c4898556c52b17f89173ab554
+overwriteEditor: true
 ---
 
 # Thyme

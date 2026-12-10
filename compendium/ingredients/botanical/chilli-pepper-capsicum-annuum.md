@@ -78,6 +78,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: c76c32f7c845beb40ae75d602809dc89289d611457eb6619028c0f7ea526e3bc
+overwriteEditor: true
 ---
 
 # Chilli Pepper

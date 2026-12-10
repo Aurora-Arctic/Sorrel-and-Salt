@@ -110,6 +110,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 9de98c4f5cf97495ed2771bac5e4d1c5b1c4f58f46e3075a306caaf0482d4d95
+overwriteEditor: true
 ---
 
 # Star Anise

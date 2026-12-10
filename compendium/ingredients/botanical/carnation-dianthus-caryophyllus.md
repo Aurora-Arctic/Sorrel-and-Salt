@@ -124,6 +124,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 9244fde409d151483ee2553d0bda3ddc43426656d38d0e0c6a037afa2123e88d
+overwriteEditor: true
 ---
 
 # Carnation

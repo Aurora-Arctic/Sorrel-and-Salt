@@ -105,6 +105,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 8d3c4cd49fe47afeba3577d2bd308ed020cb6b4307800be9ac9ec3c0cf5e6453
+overwriteEditor: true
 ---
 
 # Chrysanthemum

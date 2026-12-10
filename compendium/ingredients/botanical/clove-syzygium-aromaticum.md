@@ -113,6 +113,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: eb07cf481c6f1e3f6d063e5084934de241c9cf22e9f2d9a29c96bb8ef5cdee85
+overwriteEditor: true
 ---
 
 # Clove

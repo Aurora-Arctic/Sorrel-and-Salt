@@ -103,6 +103,8 @@ variants:
           - form
           - safetyNotes
           - description
+seedUpdate: e7601fdeacbbff4a60047924ee829f6ba4876436ca38e50dc5de01a58cf255db
+overwriteEditor: true
 ---
 
 # Peppermint

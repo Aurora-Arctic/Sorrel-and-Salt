@@ -119,6 +119,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: ffd7e45ea9ea743095b6a0d006c5fb64c0f59e39f484684114b75c8299c68d67
+overwriteEditor: true
 ---
 
 # Orange

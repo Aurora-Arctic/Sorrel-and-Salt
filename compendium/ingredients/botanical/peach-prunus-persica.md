@@ -149,6 +149,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 76236e20e04be104cc67686963625ce8b6e3fd72eef6fa43479e34060b8c6ab2
+overwriteEditor: true
 ---
 
 # Peach

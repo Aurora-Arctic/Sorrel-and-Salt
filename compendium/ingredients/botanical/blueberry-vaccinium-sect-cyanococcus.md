@@ -38,6 +38,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 98db117b256e1dd1f50f8e0cd8aa1a9deca473300b12514032c4dd41228d949b
+overwriteEditor: true
 ---
 
 # Blueberry

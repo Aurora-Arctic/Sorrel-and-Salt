@@ -126,6 +126,8 @@ variants:
         resolvedBy: wikipedia-key-lime
         supports:
           - safetyNotes
+seedUpdate: b66d5ba4ba91292abee62992b8a19ba315838742c5b98e6fa0dbe4a611a49248
+overwriteEditor: true
 ---
 
 # Lime

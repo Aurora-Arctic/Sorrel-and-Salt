@@ -70,6 +70,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: faa58c8fabc8beb576d9a105d29d6499ffec1bcf33416de91709cebf199f1704
+overwriteEditor: true
 ---
 
 # Tulip

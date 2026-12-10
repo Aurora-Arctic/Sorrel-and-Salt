@@ -49,6 +49,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: bc3a1fb5f8b679196eb3a4baafc3f19b559d17ce41c7a04f92dce4c6120d4fe0
+overwriteEditor: true
 ---
 
 # Mint

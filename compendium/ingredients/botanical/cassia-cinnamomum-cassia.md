@@ -109,6 +109,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: c7a4a8458869d60ffe12928268f494c9077233bf65dce1aef004ce240fa83c4f
+overwriteEditor: true
 ---
 
 # Cassia

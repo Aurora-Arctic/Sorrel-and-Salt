@@ -156,6 +156,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: b1c0da2d60169eff84d34ec61861c58922b1f9c34f4b5552ae2865dc8fcfbea4
+overwriteEditor: true
 ---
 
 # Cherry

@@ -96,6 +96,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 07728426604c0b79110f8947b807dfb58b4ed1d8acf9d84f43bbcc1f4c33fe4b
+overwriteEditor: true
 ---
 
 # Vanilla

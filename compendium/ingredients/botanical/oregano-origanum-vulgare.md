@@ -81,6 +81,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: fcc216e72e427c93c0a3420c35d3d45a25f5779ad8886bbacb1c9e2cea726cb9
+overwriteEditor: true
 ---
 
 # Oregano

@@ -126,6 +126,8 @@ variants:
           - form
           - toxic
           - safetyNotes
+seedUpdate: 5d9ff3486fd9fad57f96f6383e9222ee2345a326fb63e6c6f1150044e1b0c54d
+overwriteEditor: true
 ---
 
 # Blue Flag

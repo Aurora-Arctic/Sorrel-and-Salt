@@ -129,6 +129,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: dc397af2ca3c1d792aa13469a851f7df863177b2e5d4c89ee3ea76418f4a8a76
+overwriteEditor: true
 ---
 
 # Grape

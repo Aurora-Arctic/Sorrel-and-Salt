@@ -122,6 +122,8 @@ variants:
           - toxic
           - safetyNotes
           - description
+seedUpdate: d67832cdeda91dfdf44bb4b4d534bf20bb338b21283b2309ce68f10dfa68b7ff
+overwriteEditor: true
 ---
 
 # Peony

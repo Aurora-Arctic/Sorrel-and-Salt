@@ -43,6 +43,8 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
+seedUpdate: 2540101e18793e04a9e0f94d9ecfe1bc2133356f5c66dfe613c7782dba6674b3
+overwriteEditor: true
 ---
 
 # White Mustard
