@@ -583,7 +583,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - mineral/limonite-limonite
 - mineral/mirabilite-mirabilite
 - none/bamboo-salt
-- unknown/cicada-shells
 - zoological/silkworm-droppings-bombyx-mori
 
 ## M14.20

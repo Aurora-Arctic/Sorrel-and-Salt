@@ -571,6 +571,7 @@ Three rows of the 60 (861 to 920) were left out, and every other one has an entr
 ## M14.18 — East Asia
 
 - 795 Cattle Gallstone: removed by the owner, 2026-12-10. The only source (Wikipedia, "Calculus bovis", oldid 1379496097) says these are "dried gallstones of cattle used in Chinese herbology" and gives only medical uses. It gives no ritual or magical use, so the entry had no category. "Calculus bovis" is a drug name, and the page prints an animal's name only for the steers slaughtered for the stones.
+- 807 Cicada Shells: removed by the owner, 2026-12-10. The only source (Wikipedia, "Cicada", oldid 1374922032) covers all cicadas and says one thing about the shells: "Shells of cicadas are employed in traditional Chinese medicines, claiming that they possess anti-convulsive, sedative, and hypothermic effects". It names no species for them and gives no ritual or magical use, so the entry had no formal name and no category.
 - 816 Dragon Bones: the only source is a disambiguation page whose one relevant sentence says dragon bones (long gu) are fossilised remains of prehistoric life used in traditional Chinese medicine. It names no species or formal name and is too short for a description. It needs a source that says what the fossils are.
 - 826 Hisakaki (Eurya japonica): the only source (Wikipedia, oldid 1267052140) has three sentences on the plant (size, range, ornamental use, a sacred tree in Shinto whose leaves are offerings), too short for 100 words without padding. It needs a second source on its Shinto use.
 
