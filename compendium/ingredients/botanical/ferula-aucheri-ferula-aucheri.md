@@ -35,6 +35,4 @@ Ferula aucheri, a synonym of Dorema aucheri, is a plant that grows in the mounta
 
 #### Questions for the Curator
 
-Toxic flag: the page says only that an extract injected into mice was hepatotoxic. It does not say the plant is poisonous to people who eat it as a vegetable. I set toxic: true because the source calls the extract hepatotoxic, and the rule is that a toxic note carries the flag. I recommend the owner decide whether a mouse injection study should set the flag.
-
 Wikipedia (Ferula aucheri, oldid 1306008749) says 'endangered in local provinces' but names no assessor. Find the assessment, or drop the row? It is recorded in the ethics file as list: other.
