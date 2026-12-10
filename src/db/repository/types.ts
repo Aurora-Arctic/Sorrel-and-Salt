@@ -652,8 +652,8 @@ export interface AuditWriter {
     now: Date,
     windowSeconds: number,
   ): Promise<{ address: number; client: number }>;
-  /** Counts one read of a mailed link against the client key alone, in its own row, and returns the count for the window ending at `now`. */
-  countSignedOutView(clientKey: string, now: Date, windowSeconds: number): Promise<number>;
+  /** Counts one request against a client key alone, in its own row (a mailed-link read, a route or page load), and returns the count for the window ending at `now`. */
+  countClientRequest(clientKey: string, now: Date, windowSeconds: number): Promise<number>;
   /**
    * Moves a support request from one of `from` to `values.status` in a single guarded update, and returns the row, or none when
    * its status is no longer one of `from` (or, given `ownerId`, it is not that sender's): the guard is in the `where`, so two

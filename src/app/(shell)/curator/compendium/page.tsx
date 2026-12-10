@@ -39,6 +39,7 @@ import {
 import AddAction from '@/app/(shell)/_admin/add-action';
 import { pagerHrefs } from '@/lib/list-href';
 import { orMissing } from '@/lib/or-not-found';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { readEditPlace, readListPlace } from '@/app/(shell)/_admin/list-page';
 import MissingNotice from '@/app/(shell)/_admin/missing-notice';
 import CompendiumDialog from './compendium-dialog';
@@ -54,7 +55,7 @@ export default async function AdminCompendiumPage({ searchParams }: AdminCompend
   const session = await requireCuratorSession();
   const params: CompendiumSearchParams = await searchParams;
   const place = readListPlace(params, NEW_COMPENDIUM_ENTRY);
-  const { after, before, adding } = place;
+  const { after, before, adding, queryCut } = place;
   const filter: CompendiumListFilter = COMPENDIUM_PARAMS.read(params);
 
   const [categories, deities] = await Promise.all([readCategories(), readDeities()]);
@@ -139,17 +140,19 @@ export default async function AdminCompendiumPage({ searchParams }: AdminCompend
         }
       />
       {(missing || (entrySlug && !shown)) && <MissingNotice noun="compendium entry" />}
-      <CompendiumList
-        entries={entries}
-        filter={filter}
-        counts={counts}
-        categories={categories}
-        vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
-        position={page.position}
-        total={page.totalCount}
-        cursor={{ after, before }}
-        {...pagerHrefs(page.pageInfo, (cursor) => compendiumHref({ ...filter, ...cursor }))}
-      />
+      <SearchCutProvider cut={queryCut}>
+        <CompendiumList
+          entries={entries}
+          filter={filter}
+          counts={counts}
+          categories={categories}
+          vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
+          position={page.position}
+          total={page.totalCount}
+          cursor={{ after, before }}
+          {...pagerHrefs(page.pageInfo, (cursor) => compendiumHref({ ...filter, ...cursor }))}
+        />
+      </SearchCutProvider>
       {/* The details a Quick Look opens, in their own place beneath the edit modal's,
           so an Edit pressed in them opens over them. */}
       <DetailsDialog

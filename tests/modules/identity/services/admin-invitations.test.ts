@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type postgres from 'postgres';
 import { invitationSender } from '@/lib/invitation-mail';
 import { SYSTEM_ACTOR_ID } from '@/lib/system-actor';
-import { Forbidden, NotFound, ValidationError } from '@/lib/errors';
+import { Forbidden, NotFound, RateLimited, ValidationError } from '@/lib/errors';
 import { decodeCursor, resolvePage } from '@/lib/pagination';
 import { ADMIN_CHANGES_PAUSED_REFUSAL as PAUSED_REFUSAL } from '@/lib/primary-admin';
 import type { Message, PageRequest } from '@/lib/types';
@@ -21,6 +21,7 @@ import { useTestDatabase } from '../../../support/db/database';
 import { asManualFix } from '../../../support/db/privileges';
 import type { InvitationStateRow } from './types';
 import { ORIGIN } from '../../../support/constants';
+import { failureOf } from '../../../support/failure-of';
 import { send } from '../../../support/mail';
 
 // A keeper invites an address to become a keeper. The token is `crypto.randomBytes` output that only the mail carries; the row holds its hash.
@@ -605,5 +606,88 @@ describe('while keeper changes are paused', () => {
     await createAdminInvitation(asUser(AS_PRIMARY), INVITED, 'admin', undefined, sender());
 
     expect(await pending()).toHaveLength(1);
+  });
+});
+
+describe('the keeper invitation limit', () => {
+  // The agreed limit: 20 sends per keeper in 60 minutes (claude-docs/auth/rate-limiting.md).
+  const LIMIT = 20;
+  const WINDOW_MS = 60 * 60_000;
+  const START = new Date('2026-12-09T12:00:00Z');
+
+  const addressFor = (n: number) => `keeper${n}${DOMAIN}`;
+
+  /** Sends `count` invitations from `keeper`, each to its own address, numbered from `from`. */
+  async function inviteMany(keeper: Parameters<typeof asUser>[0], count: number, from = 0) {
+    for (let n = from; n < from + count; n += 1) {
+      await createAdminInvitation(asUser(keeper), addressFor(n), 'admin', undefined, sender());
+    }
+  }
+
+  beforeEach(async () => {
+    await sql`truncate support_send_counts`;
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(START);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('sends every invitation up to the limit', async () => {
+    await inviteMany(E, LIMIT);
+
+    expect(await invitations()).toHaveLength(LIMIT);
+    expect(send).toHaveBeenCalledTimes(LIMIT);
+  });
+
+  it('refuses the keeper’s invitation over the limit with the limit error, writing and mailing nothing', async () => {
+    await inviteMany(E, LIMIT);
+    send.mockClear();
+
+    const refusal = await failureOf(
+      createAdminInvitation(asUser(E), addressFor(LIMIT), 'admin', undefined, sender()),
+    );
+
+    expect(refusal).toBeInstanceOf(RateLimited);
+    expect((refusal as RateLimited).retryAfterSeconds).toBeGreaterThan(0);
+    expect((refusal as RateLimited).retryAfterSeconds).toBeLessThanOrEqual(WINDOW_MS / 1000);
+    expect(await invitations()).toHaveLength(LIMIT);
+    expect((await invitations()).map((row) => row.email)).not.toContain(addressFor(LIMIT));
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('lets the keeper send again once the 60 minutes have passed', async () => {
+    await inviteMany(E, LIMIT);
+    // Why it could have been refused: the keeper is over the limit inside the window.
+    expect(
+      await failureOf(
+        createAdminInvitation(asUser(E), addressFor(LIMIT), 'admin', undefined, sender()),
+      ),
+    ).toBeInstanceOf(RateLimited);
+
+    vi.setSystemTime(START.getTime() + WINDOW_MS + 1);
+
+    await createAdminInvitation(asUser(E), addressFor(LIMIT), 'admin', undefined, sender());
+    expect((await invitations()).map((row) => row.email)).toContain(addressFor(LIMIT));
+  });
+
+  it('counts each keeper on their own', async () => {
+    await inviteMany(E, LIMIT);
+
+    await createAdminInvitation(
+      asUser(AS_PRIMARY),
+      addressFor(LIMIT),
+      'admin',
+      undefined,
+      sender(),
+    );
+
+    expect((await invitations()).map((row) => row.created_by)).toContain(PRIMARY);
+    // Why the other keeper sending proves the split: this one is still over.
+    expect(
+      await failureOf(
+        createAdminInvitation(asUser(E), addressFor(LIMIT + 1), 'admin', undefined, sender()),
+      ),
+    ).toBeInstanceOf(RateLimited);
   });
 });

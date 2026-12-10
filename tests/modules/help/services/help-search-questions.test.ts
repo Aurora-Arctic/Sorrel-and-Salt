@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
 import type { Session } from '@/lib/session';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import type { PageRequest } from '@/lib/types';
 import { searchHelp } from '@/modules/help';
 import { assertCurator } from '@/modules/identity';
@@ -368,5 +369,38 @@ describe('the reader scope on every arm', () => {
     expect(await holds('testwort-cindermos', 'cindermoss')).toBe(false);
 
     expect(await slugsFor(null, 'cindermoss')).toEqual(['testwort-cindermos']);
+  });
+});
+
+describe('a question longer than twenty words', () => {
+  // Twenty different words no row can hold, as the dictionary drops each; the search reads a question's first twenty.
+  const NOISE = 'the a an and or of to in on at by for with from is it as be was this'.split(' ');
+
+  beforeEach(async () => {
+    await insertHelpArticle(
+      sql,
+      {
+        title: 'Testwort Ledger',
+        slug: 'testwort-ledger',
+        body: 'Where the fixture keeps its zorblequant.',
+      },
+      E.id,
+    );
+  });
+
+  it('reads the first twenty words and drops the rest, under the search text cap', async () => {
+    // Preconditions: twenty different words, none of them a search word, and the row holds the last word asked.
+    expect(new Set(NOISE).size).toBe(20);
+    const [{ empty }] = await sql`
+      select bool_and(numnode(plainto_tsquery('english', word)) = 0) as empty
+      from unnest(${NOISE}::text[]) as word`;
+    expect(empty).toBe(true);
+    expect(await holds('testwort-ledger', 'zorblequant')).toBe(true);
+    const twentieth = [...NOISE.slice(0, 19), 'zorblequant'].join(' ');
+    const twentyFirst = [...NOISE, 'zorblequant'].join(' ');
+    expect(twentyFirst.length).toBeLessThan(SEARCH_TEXT_MAX_LENGTH);
+
+    expect(await slugsFor(null, twentieth)).toEqual(['testwort-ledger']);
+    expect(await slugsFor(null, twentyFirst)).toEqual([]);
   });
 });

@@ -905,11 +905,13 @@ Minted from the security audit (M17.34). Finding: SEC-10; it is in `claude-docs/
 
 _Acceptance criteria:_
 
-- The public searches and the GraphQL route answer a client over a set rate with a limit error.
-- Keeper invitation sends are limited.
-- The owner has read the Vercel firewall rules, and `claude-docs/auth/rate-limiting.md` says which kinds of client they already limit.
-- A test fails with the limit removed.
-- `claude-docs/auth/rate-limiting.md` lists the new limits.
+- A client address that sends more than 100 requests to the GraphQL route in 10 seconds is answered with status 429 and a `Retry-After` header. A request under the limit is answered as before.
+- A client address that loads the compendium page more than 30 times in 10 seconds, or the help search page more than 30 times in 10 seconds, is answered with status 429. Each page has its own count. Compendium entry pages are not counted.
+- A keeper who sends more than 20 keeper invitations in 60 minutes is refused with the limit error.
+- A request with no client address (the dev server, a test run) is not counted.
+- The counts are kept in the support module's count table, through a writer whose name is no longer specific to support, and the signed-out support limits still pass their tests.
+- A test fails with each limit removed.
+- `claude-docs/auth/rate-limiting.md` lists the new limits and says which kinds of client the Vercel firewall rules limit.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.56 — Harden The Supply Chain In CI** · 5h
@@ -964,19 +966,25 @@ _Acceptance criteria:_
 - A browser test shows the key is gone after sign-out.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.60 — Refuse Inline Scripts On Signed-In Pages With A Nonce** · 4h
+**MC.60 — Refuse Inline Scripts On Every Page With A Nonce** · 4h
 
-_Story:_ As the site owner, I want the signed-in pages to refuse inline scripts, so that an injected script would not run on a screen that holds coven data.
+_Story:_ As the site owner, I want every page to refuse inline scripts, so that an injected script would not run on any screen of the site.
 
-Minted from the security audit (M17.34). Finding: SEC-11; it is in `claude-docs/audits/security.md`. The Content-Security-Policy allows any inline script (`src/lib/security-headers.ts`). A nonce, a random value made per request that marks the scripts a page may run, needs the page rendered per request. The signed-in pages already are, so they take the nonce; the public pages keep today's policy and their caching, by the owner's decision.
+Minted from the security audit (M17.34). Finding: SEC-11; it is in `claude-docs/audits/security.md`. The Content-Security-Policy allows any inline script (`src/lib/security-headers.ts`). A nonce, a random value made per request that marks the scripts a page may run, needs the page rendered per request. Every page except the workshop takes the nonce, so the public pages are rendered per request too, by the owner's decision.
 
 _Acceptance criteria:_
 
-- A signed-in page serves a `script-src` with a nonce and no `'unsafe-inline'`.
-- The pre-paint scripts a signed-in page uses run under the nonce set in `src/proxy.ts`.
-- A public page keeps today's policy, and the build still lists it as static.
-- A browser test shows a script without the nonce is blocked on a signed-in page.
-- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+1. Every page except the workshop is served a `script-src` that carries a nonce and no `'unsafe-inline'`, and two requests get different nonces.
+2. The four scripts that run before first paint, and Next's own inline scripts, run under that nonce: a browser test on the home page, the compendium, and a signed-in page shows `data-js` set on the page and no policy violation.
+3. A browser test, on a public page and on a signed-in page, shows that an inline script without the nonce is blocked, and that the same script with the nonce runs.
+4. An address that no page matches loads its not-found page with no policy violation.
+5. Each page is sent one `Content-Security-Policy` header, not two.
+6. The workshop keeps its own policy, and `/api/*` keeps the policy MC.51 gives it.
+7. In development the policy still allows `'unsafe-eval'`, which React's debugging tools need.
+8. `claude-docs/security-headers.md` and the sentence in `claude-docs/design-decisions/ui.md` are corrected: public pages are rendered per request, and there is a nonce.
+9. The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ `style-src` keeps `'unsafe-inline'`, because React `style` attributes cannot carry a nonce.
 
 **MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
 
@@ -1028,3 +1036,37 @@ _Acceptance criteria:_
 - No code file under `src/`, `scripts/` or `tests/` declares a type that the rule does not except.
 - "Where types live" names the rule.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.64 — Show Character Counts On Capped Form Fields** · 4h
+
+_Story:_ As a person filling in a form, I want to see how close a field is to its limit as I type, so that I am not first told on Save.
+
+MC.54 gives every text field of a form's schema a length cap, held in the constants of `src/lib/text-limits.ts` (`TITLE_MAX_LENGTH`, `TEXT_MAX_LENGTH`, `LIST_ITEM_MAX_LENGTH`) and `src/modules/<name>/validation/limits.ts`. A field shows its count only when its form passes the cap as the field's `limit` setting (`src/components/Field/character-count.tsx`, shown from 75% of the limit), and none of the forms below does yet.
+
+The forms and fields below are read from the schemas on MC.54's branch; the task's first step confirms them against the schemas as merged. A line marked "to confirm" was not traced to its form field.
+
+- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`):
+  - Name and Canonical Name: `TITLE_MAX_LENGTH`.
+  - Description and Safety Notes: `TEXT_MAX_LENGTH`.
+  - A substitute's name and a deity's name: `TITLE_MAX_LENGTH`.
+  - The entries of the folk names, celestial bodies, zodiac signs and colours lists: `LIST_ITEM_MAX_LENGTH` (to confirm that the form's entry box takes a `limit`).
+- Its forms (each variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the same substitute name and list entries as above.
+- Its references: each link's Locator, `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`). The source form (`ReferenceInput`, `src/modules/ingredients/validation/reference.ts`): Title `TITLE_MAX_LENGTH`, and its other text fields `TEXT_MAX_LENGTH` (to confirm which of them the form shows).
+- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax Colour and Note `TEXT_MAX_LENGTH` (to confirm which of these the builder shows).
+- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
+- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
+- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
+- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
+- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
+
+_Acceptance criteria:_
+
+- Every text field of a form whose schema carries a length cap passes that cap's named constant to its field's `limit` setting, so the count appears from 75% of the limit.
+- The forms covered are the ones listed above, each with its fields; the task's first step confirms that list against the schemas.
+- No field gets a `maxLength`.
+- Each form has a component test that the count appears for one capped field, and the test fails with the `limit` setting removed.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ a count for lists (for example the number of steps). A list over its cap is refused on Save with the limit message, which MC.54 already does.
+
+_Starts after:_ MC.26 and MC.54 have both merged.

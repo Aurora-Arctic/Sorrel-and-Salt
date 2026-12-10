@@ -33,7 +33,7 @@ import { isNotFuture } from '../../../lib/pause-message';
 import { isoDayInUtc, isRealCalendarDay } from '../../../lib/utc';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
-import { RowId, parseInput } from '../../../lib/validation';
+import { RowId, assertSearchText, parseInput } from '../../../lib/validation';
 import { users } from '../schema/users';
 import { assertSiteAdmin } from './site-admin';
 import { trimmedOrNull, trimmedOrUndefined } from '../../../lib/text';
@@ -44,6 +44,7 @@ import type { OwnedCovenLookup } from '../types';
 
 // A blank text part is no filter, and a day is checked here: the database would refuse a malformed one with an error.
 function parsedBatchFilter(filter: CardBatchFilter): CardBatchFilter {
+  assertSearchText(filter.batch, 'batch');
   const day = (value: string | undefined) => {
     if (!value) return undefined;
     if (!isRealCalendarDay(value)) throw fieldRefusal('day', 'A day is written YYYY-MM-DD');
@@ -60,6 +61,7 @@ function parsedBatchFilter(filter: CardBatchFilter): CardBatchFilter {
 }
 
 function parsedArrivalFilter(filter: CardArrivalFilter): CardArrivalFilter {
+  assertSearchText(filter.query);
   return { query: trimmedOrUndefined(filter.query) };
 }
 

@@ -108,6 +108,13 @@ site-tier service calls the repository's named writes and finders under the
 The two tables it replaced, `workspace_invitations` and `admin_invitations`,
 were undeclared by MB.202 and dropped by MB.203.
 
+**`identity`'s keeper invitation limit counts in `support`'s table.**
+`createAdminInvitation` calls the repository's named count writer
+(`countClientRequest`) on the `withAudit` write object, so the count lands in
+`support_send_counts`, which stays `support`'s. It imports nothing of
+`support`'s: `support` imports `identity`, so the reverse edge would be a cycle.
+The count key comes from `src/lib/send-count-key.ts`, which both modules import.
+
 ## The public surface
 
 A module offers three things to the rest of the tree, and nothing else:

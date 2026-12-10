@@ -452,6 +452,41 @@ tester.run('schema-limits-are-named', rules['schema-limits-are-named'], {
   ],
 });
 
+const zodIn = (file: string, schema: string) => ({
+  filename: at(file),
+  cwd: REPO_ROOT,
+  code: `import { z } from 'zod';\nexport const S = ${schema};`,
+});
+const INPUT_SCHEMA = 'src/modules/ingredients/validation/ingredient.ts';
+
+tester.run('zod-arrays-have-max', rules['zod-arrays-have-max'], {
+  valid: [
+    zodIn(INPUT_SCHEMA, 'z.array(z.string()).max(TEXT_LIST_LIMIT)'),
+    zodIn(INPUT_SCHEMA, 'z.array(z.string()).max(TEXT_LIST_LIMIT).nullish()'),
+    zodIn(INPUT_SCHEMA, 'z.array(z.string()).min(1).max(TEXT_LIST_LIMIT).transform(tidyAll)'),
+    zodIn(INPUT_SCHEMA, 'z.string().array().max(TEXT_LIST_LIMIT)'),
+    zodIn('src/components/SpellForm/schema.ts', 'z.array(z.string()).max(SPELL_STEP_LIMIT)'),
+    zodIn('src/db/seed/compendium.ts', 'z.array(z.string())'),
+    zodIn(INPUT_SCHEMA, 'RowId.array().max(TEXT_LIST_LIMIT)'),
+    {
+      filename: at('src/modules/support/services/rows.ts'),
+      cwd: REPO_ROOT,
+      code: 'export const ids = rows.array();',
+    },
+  ],
+  invalid: [
+    { ...zodIn(INPUT_SCHEMA, 'z.array(z.string())'), errors: 1 },
+    { ...zodIn(INPUT_SCHEMA, 'z.array(z.string()).nullish()'), errors: 1 },
+    { ...zodIn(INPUT_SCHEMA, 'z.array(z.string()).min(1)'), errors: 1 },
+    { ...zodIn(INPUT_SCHEMA, 'z.string().array()'), errors: 1 },
+    // A schema constant's `.array()` in a file that imports zod is a zod array too.
+    { ...zodIn(INPUT_SCHEMA, 'RowId.array()'), errors: 1 },
+    { ...zodIn(INPUT_SCHEMA, 'z.array(z.array(z.string()).max(TEXT_LIST_LIMIT))'), errors: 1 },
+    { ...zodIn('src/components/SpellForm/schema.ts', 'z.array(z.string())'), errors: 1 },
+    { ...zodIn('src/lib/validation.ts', 'z.object({ ids: z.array(z.uuid()) })'), errors: 1 },
+  ],
+});
+
 tester.run('no-max-length-attribute', rules['no-max-length-attribute'], {
   valid: [
     {

@@ -14,7 +14,10 @@ test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
 
+// Until the bar's script has measured it once (its end block carries `data-fit`), the bar is the server's unfolded
+// one and nothing refits it on a font change, so a check made then reads controls that hydration would fold away.
 async function rootFont(page: Page, size: string) {
+  await expect(page.getByRole('banner').locator('[data-fit]')).toHaveCount(1);
   await page.evaluate(
     (fontSize) =>
       new Promise<void>((done) => {
@@ -25,35 +28,44 @@ async function rootFont(page: Page, size: string) {
   );
 }
 
+// The bar refits from a ResizeObserver callback whose state update React runs as a later task, so a check after a
+// font or width change retries until the refit lands, rather than reading the bar once, maybe before it. The limit is
+// expect's own, so a bar that never fits fails with the check's message, not the test's time limit.
+const REFIT = { timeout: 5_000 };
+
 /** The bar's height is one line's: the bar height token at the current root font, its foot rule inside it. */
 async function expectOneLine(page: Page) {
-  const { height, line } = await page.getByRole('banner').evaluate((bar) => {
-    const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-    return { height: bar.getBoundingClientRect().height, line: root * 3.25 };
-  });
-  expect(
-    Math.abs(height - line),
-    `the bar is ${height}px tall, one line is ${line}px`,
-  ).toBeLessThan(1);
+  await expect(async () => {
+    const { height, line } = await page.getByRole('banner').evaluate((bar) => {
+      const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      return { height: bar.getBoundingClientRect().height, line: root * 3.25 };
+    });
+    expect(
+      Math.abs(height - line),
+      `the bar is ${height}px tall, one line is ${line}px`,
+    ).toBeLessThan(1);
+  }).toPass(REFIT);
 }
 
 /** Every control in the bar ends inside the window, the end block's own controls included. */
 async function expectBarInWindow(page: Page) {
-  const { scanned, past } = await page.getByRole('banner').evaluate((bar) => {
-    const edge = document.documentElement.clientWidth + 0.5;
-    const inner = bar.firstElementChild;
-    const end = inner?.lastElementChild;
-    const controls = [...(inner?.children ?? []), ...(end?.children ?? [])];
-    return {
-      scanned: controls.length,
-      past: controls
-        .filter((control) => control.getBoundingClientRect().right > edge)
-        .map((control) => control.className),
-    };
-  });
-  // The brand, the nav and the end block, and the account button and the disc inside it at least.
-  expect(scanned).toBeGreaterThanOrEqual(5);
-  expect(past, 'controls of the bar that end past the window').toEqual([]);
+  await expect(async () => {
+    const { scanned, past } = await page.getByRole('banner').evaluate((bar) => {
+      const edge = document.documentElement.clientWidth + 0.5;
+      const inner = bar.firstElementChild;
+      const end = inner?.lastElementChild;
+      const controls = [...(inner?.children ?? []), ...(end?.children ?? [])];
+      return {
+        scanned: controls.length,
+        past: controls
+          .filter((control) => control.getBoundingClientRect().right > edge)
+          .map((control) => control.className),
+      };
+    });
+    // The brand, the nav and the end block, and the account button and the disc inside it at least.
+    expect(scanned).toBeGreaterThanOrEqual(5);
+    expect(past, 'controls of the bar that end past the window').toEqual([]);
+  }).toPass(REFIT);
 }
 
 /** How many lines one word of the element's text is drawn across: one when it sits whole, more when it breaks. */

@@ -11,7 +11,10 @@ import type { IngredientFormValues } from '@/components/IngredientForm/types';
 import { EMPTY_VALUES } from '@/components/IngredientForm/values';
 import { DEBOUNCE_MS } from '@/lib/debounce';
 import { ADDED_HOLD_MS } from '@/components/AddIcon';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { duplicateHref } from '../../support/ingredient-form';
+import { textOf } from '../../support/input-caps';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { renderWithQuery } from '../../support/render-with-query';
 import { Navigating } from '../../support/navigating';
 import { press, typeIn, expectBefore } from '../../support/interact';
@@ -154,6 +157,22 @@ describe('NameField, with useDuplicateWarning', () => {
     settle();
     await waitFor(() => expect(calls).toHaveLength(1));
     expect(calls[0]).toEqual({ workspaceId: WORKSPACE_ID, name: 'Cats Claw', first: 3 });
+  });
+
+  it('asks with the first characters up to the cap of a longer name, saying nothing about the cut', async () => {
+    renderName();
+    const calls = offerDuplicates([]);
+    const kept = textOf(TITLE_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(name);
+
+    typeName(`${kept}${'b'.repeat(50)}`);
+    settle();
+    await waitFor(() => expect(calls).toHaveLength(1));
+
+    expect(calls.map((variables) => variables.name)).toEqual([kept]);
+    expect(name()).toHaveValue(`${kept}${'b'.repeat(50)}`);
+    describedAsBefore();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('marks the name busy while its answer is out, and no longer once it lands', async () => {

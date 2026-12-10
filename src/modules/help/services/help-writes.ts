@@ -22,6 +22,7 @@ import type { HelpArticle, HelpArticleInput, HelpArticleKind, HelpArticlePatch }
 import {
   HelpArticleInput as InputSchema,
   HelpArticlePatch as PatchSchema,
+  OrderedIds,
 } from '../validation/help';
 import { pingHelpPages } from './help-ping';
 import { requireHelpArticle } from './help-reads';
@@ -393,6 +394,7 @@ async function placeAll(
   ids: readonly string[],
 ): Promise<HelpArticle[]> {
   assertSiteAdmin(session);
+  parseInput(OrderedIds, { ids });
   const name = ORDERED_NAMES[list];
   const live = await findAllHelpOrdered(list);
   const liveIds = new Set(live.map((row) => row.id));

@@ -26,7 +26,8 @@
 - **One concurrency group per PR, and every job in it cancellable.**
   `pr-gate.yml`'s workflow-level group is `PR Gate-<pr number>` with
   `cancel-in-progress: ${{ github.event.action != 'edited' }}`, so a push, a
-  reopen or a close cancels the PR's run in flight, whole, and an edit waits
+  reopen, a close, or a `stacked` event cancels the PR's run in flight, whole,
+  and an edit waits
   (below). The check jobs and `gitflow` also carry job-level groups that cancel
   in progress; the workflow's group already covers them, and they are left
   alone. **The three image builds are cancellable too**, with no job-level group
@@ -110,15 +111,33 @@
   repo-wide `migrate` lock, so two merges never migrate at once.
 - **Stacked pull requests: the top layer carries the gate.** A stack is a chain
   of pull requests where each layer targets the one below. GitHub starts the
-  gate on every layer with `github.base_ref` equal to `staging`, so the trigger
-  is unchanged; `changes` reads `github.event.pull_request.stack`, which is
-  present only on a pull request in a stack, and its `stack` step sets
-  `stack-role` to `none`, `top` or `lower`.
+  gate on every layer with `github.base_ref` equal to `staging`; `changes`
+  reads the pull request's `stack` and its `stack` step sets `stack-role` to
+  `none`, `top` or `lower`.
+  - **Where the step reads the stack.** GitHub adds a pull request to its stack
+    after it opens it, so the event that opens one may carry no `stack` (a
+    race: sometimes it does, usually not). Joining a stack sends a
+    `pull_request` event with the action `stacked`, which carries the stack and
+    starts a run for every pull request that joins, including one opened
+    earlier and stacked later with `gh stack link`. `stacked` is not in a bare
+    `on: pull_request`'s default types, so the gate lists it. Events after the
+    join (`synchronize`, `edited`, `closed`) carry the stack. When the event
+    carries none, the step asks the API (`repos/<repo>/pulls/<n>`, field
+    `stack`, readable with the job's own token and `pull-requests: read`); a
+    pull request in no stack has no `stack` field in the answer. When the API
+    cannot be read, or its answer holds only part of a stack, `changes` fails;
+    it never decides `none` on a doubt, which on a top layer would test one
+    layer and end green.
+  - **A `stacked` run** is in the pull request's concurrency group and cancels a
+    run in flight, as a push's run does.
+  - **Limits.** Taking a stack apart (`gh stack unstack`) starts no run, so a
+    pull request removed from a stack keeps its last result until its next
+    push. An edit that changes nothing (the same title) starts no run.
   - `none` (no stack): `changes` behaves as it always did, and the filters read
     the pull request's own files through the API.
-  - `top` (`stack.position` equals `stack.size`): `changes` checks out the head
+  - `top` (the stack's `position` equals its `size`): `changes` checks out the head
     with its history and gives `dorny/paths-filter` an empty token and
-    `stack.base.sha` as `base`, so the filters read the diff of the whole
+    the stack's base sha as `base`, so the filters read the diff of the whole
     stack and the top layer runs every job that diff needs. The API would list
     only the top layer's own files.
   - `lower`: the filters read the layer's own files, and `build`, `vitest`,

@@ -9,6 +9,7 @@ import { mockGraphQLQuery } from '../../../../../../support/msw/graphql';
 import { router } from '../../../../../../support/next-navigation';
 import { renderWithQuery } from '../../../../../../support/render-with-query';
 import { requireCovenMembership, requireSession } from '../../../../../../support/request-session';
+import { itCutsALongSearch, queriesIn } from '../../../../../../support/search-cap';
 
 const COVEN = {
   id: '5b8f4a10-2d6e-4c19-8a37-0e9d1c2b3a44',
@@ -163,6 +164,17 @@ const showBox = (name: string) => {
   act(() => box.focus());
   fireEvent.keyDown(box, { key: 'ArrowDown' });
 };
+
+describe.each([
+  ['Spells', SpellsPage],
+  ['Drafts', DraftsPage],
+])("the Grimoire %s tab's search", (_tab, Page) => {
+  itCutsALongSearch({
+    open: (query) => renderTab(Page, { query }),
+    searched: queriesIn(listGrimoire, countGrimoire, countGrimoireCategories, countGrimoireFacets),
+    box: () => screen.getByRole('combobox', { name: 'Title' }),
+  });
+});
 
 describe('the Grimoire tabs', () => {
   it('runs the coven guard on the slug from its own address', async () => {
