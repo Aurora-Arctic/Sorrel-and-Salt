@@ -232,7 +232,6 @@ ingredients/mineral/aquamarine-beryl-var-aquamarine.md
 ingredients/mineral/aventurine-aventurine.md
 ingredients/mineral/beryl-beryl.md
 ingredients/mineral/black-tourmaline-schorl.md
-ingredients/mineral/bloodstone-quartz-var-heliotrope.md
 ingredients/mineral/blue-lace-agate-quartz-var-blue-lace-agate.md
 ingredients/mineral/carnelian-quartz-var-carnelian.md
 ingredients/mineral/cats-eye-chrysoberyl-var-cymophane.md
@@ -248,7 +247,6 @@ ingredients/mineral/fire-agate-quartz-var-fire-agate.md
 ingredients/mineral/flint-flint.md
 ingredients/mineral/garnet-garnet.md
 ingredients/mineral/hematite-hematite.md
-ingredients/mineral/jasper-quartz-var-jasper.md
 ingredients/mineral/marble-marble.md
 ingredients/mineral/moss-agate-quartz-var-moss-agate.md
 ingredients/mineral/onyx-quartz-var-onyx.md
@@ -263,7 +261,6 @@ ingredients/mineral/sardonyx-quartz-var-sardonyx.md
 ingredients/mineral/smoky-quartz-quartz-var-smoky-quartz.md
 ingredients/mineral/snow-quartz-quartz-var-milky-quartz.md
 ingredients/mineral/spinel-spinel.md
-ingredients/mineral/tigers-eye-quartz-var-tigers-eye.md
 ingredients/mineral/topaz-topaz.md
 ingredients/mineral/tourmaline-tourmaline.md
 ingredients/mineral/zircon-zircon.md
