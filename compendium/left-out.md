@@ -581,7 +581,7 @@ The owner ruled "No endangered species in the compendium please." These entries 
 
 ## M14.42 — Common herbs, spices, fruits and flowers not picked (owner, 2026-12-10)
 
-The owner read 81 plants from the culinary herbs and spices, culinary fruits, edible flowers and cut flowers lists and picked 29. These 52 were not picked. The reasons and the 29 picks are in `claude-docs/compendium/compendium-seed/missing-common-plants.md`. Each is written as "Name (_Formal name_): reason", where the notes hold a formal name.
+81 plants with no entry were read from the culinary herbs and spices, culinary fruits, edible flowers, and cut flowers lists, and the owner picked 29. These 52 were not picked. The reasons and the 29 picks are in `claude-docs/compendium/compendium-seed/missing-common-plants.md`. Each is written as "Name (_Formal name_): reason", where the notes hold a formal name.
 
 ### No folk or ritual use found (30)
 
@@ -618,12 +618,12 @@ The owner read 81 plants from the culinary herbs and spices, culinary fruits, ed
 
 ### Thin evidence (6)
 
-- Red Currant: the evidence for a folk or ritual use is thin.
-- French Marigold: the evidence for a folk or ritual use is thin.
-- Fuchsia: the evidence for a folk or ritual use is thin.
-- Pandan Leaf: the evidence for a folk or ritual use is thin.
-- Mahleb: the evidence for a folk or ritual use is thin.
-- Asian Pear: the evidence for a folk or ritual use is thin.
+- Red Currant (_Ribes rubrum_): the uses noted are a culinary section on Wikipedia and a Grieve page that is not a registered source; both are weak.
+- French Marigold (_Tagetes patula_): Wikipedia says "Many cultures use medicinal infusions" and names no culture; Greenaway's "French Marigold: Jealousy" prints no formal name.
+- Fuchsia (genus _Fuchsia_): the name covers a genus of about 100 species; Wikipedia names no use; the only use is Greenaway's "Fuchsia, Scarlet: Taste".
+- Pandan Leaf (_Pandanus amaryllifolius_): one use, under Wikipedia's "Fragrance and traditional medicine"; weak.
+- Mahleb (_Prunus mahaleb_): Wikipedia calls it only "a likely candidate" for a tree in early Sumerian writings.
+- Asian Pear (_Pyrus pyrifolia_): the uses are a Chinese custom that rests on a play on words, and a season word in haiku.
 
 ### Borderline use (3)
 
@@ -644,5 +644,5 @@ The owner read 81 plants from the culinary herbs and spices, culinary fruits, ed
 - Lemon Basil: the article's taxon is _Ocimum_ × _africanum_, not the list's _Ocimum_ × _citriodorum_; no folk use on record.
 - Lemon Thyme (_Thymus citriodorus_): the article says the plant's correct name and origin have been confused.
 - Tangerine: the article gives three treatments of the name; no folk use on record.
-- Kumquat: the article's taxon is a group and its taxonomy is disputed; no folk use found.
+- Kumquat: the article's taxon is a group and its taxonomy is disputed; the article's "Uses" section was not read.
 - Boysenberry: the article's taxobox names two parents and its text names four; no folk use on record.

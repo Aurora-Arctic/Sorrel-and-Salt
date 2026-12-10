@@ -42,7 +42,7 @@ Caution for the owner: Vanilla's and Sweet pea's sentences say the plant is a cu
 
 ### Added by M14.42: Ginkgo (picked, entry not yet written)
 
-Approved by the owner 2026-12-10, outside the five above. The pick is `Ginkgo biloba`. Wikipedia's "Ginkgo" article (revision 1389437066) prints IUCN Endangered in its taxobox. The owner approved the cultivated exception on the article's statements that the tree is widely cultivated. The exact words of that statement are not recorded. The pick is listed in `claude-docs/compendium/compendium-seed/missing-common-plants.md`.
+Approved by the owner 2026-12-10, outside the five above. The pick is `Ginkgo biloba`. Wikipedia's "Ginkgo biloba" article (revision 1389437066) prints Endangered (IUCN 3.1) in its status box. No CITES statement was read. The owner approved the cultivated exception on the ground that the tree is widely cultivated. The article's words on cultivation were not written down; the task that writes the entry quotes them here. The pick is listed in `claude-docs/compendium/compendium-seed/missing-common-plants.md`.
 
 ## Uncertain (4), plus Costus above and Fir kept
 
