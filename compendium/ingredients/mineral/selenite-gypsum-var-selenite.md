@@ -72,8 +72,6 @@ Selenite is the clear, see-through variety of gypsum, a calcium sulphate mineral
 
 #### Questions for the Curator
 
-Neither book prints 'Gypsum var. selenite'. Wikipedia (Selenite (gypsum), line 36) says selenite is a 'variety of the sulfate mineral gypsum', which supports the roster name.
-
 Hall's heading SELENITE says 'also known as satin spar, desert rose' and describes coloured and fishtail sorts under it; Wikipedia (lines 36-38) treats satin spar and desert rose as other gypsum varieties.
 
 Selene is included as a deity because Cunningham says the stone is 'Named for Selene'; he has no Deity line for it. The curator may drop it.
