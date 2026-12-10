@@ -13,10 +13,10 @@ import {
 } from 'drizzle-orm/pg-core';
 import { idColumn, liveUnique, seedKeyColumn, seedKeyUnique } from '../../../db/schema-parts';
 import { auditColumns } from '../../identity/schema/users';
+import { HELP_ARTICLE_KINDS, HELP_AUDIENCES } from './help-enums';
 
-export const helpArticleKind = pgEnum('help_article_kind', ['faq', 'article', 'guide', 'term']);
-// Who may read a row: anyone, site keepers and curators, or site keepers alone.
-export const helpAudience = pgEnum('help_audience', ['public', 'staff', 'keeper']);
+export const helpArticleKind = pgEnum('help_article_kind', HELP_ARTICLE_KINDS);
+export const helpAudience = pgEnum('help_audience', HELP_AUDIENCES);
 
 const tsvector = customType<{ data: string }>({ dataType: () => 'tsvector' });
 
