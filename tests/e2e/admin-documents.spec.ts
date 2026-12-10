@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { assertNoAccessibilityViolations } from './axe';
-import { recreateE2eDatabase } from './database';
+import { insertDocumentVersion } from '../support/db/insert-document';
+import { recreateE2eDatabase, withE2eSql } from './database';
 import { signInAs } from './session';
 import { hydrated, requiredDelay, runClockUntil } from './waits';
 
@@ -49,19 +50,8 @@ async function selectBack(page: Page, text: string): Promise<void> {
     .toBe(text);
 }
 
-test('an admin edits the disclaimer, saves a draft no reader sees, then publishes it', async ({
-  page,
-  browser,
-}) => {
-  // Three browser contexts and four accessibility scans in one flow: at or past the default 30 seconds on CI.
-  test.setTimeout(60_000);
+test('an admin reaches each document’s editor from the Documents tab row', async ({ page }) => {
   await signInAs(page, 'an-admin@admin-documents.test', ['discord'], 'admin');
-  const reader = await (await browser.newContext()).newPage();
-  const ADDITION = ' Fixturewort sentence from the editor.';
-  const member = await (await browser.newContext()).newPage();
-  await signInAs(member, 'disclaimer-reader@admin-documents.test');
-  await member.goto('/account');
-  await expect(member).not.toHaveURL(/\/account\/terms/);
 
   await page.goto('/keepers');
   await page
@@ -90,10 +80,6 @@ test('an admin edits the disclaimer, saves a draft no reader sees, then publishe
   // Sweep gap: the document editor with its toolbar
   await assertNoAccessibilityViolations(page);
 
-  await reader.goto('/disclaimer');
-  await expect(reader.getByRole('main')).not.toContainText('Fixturewort');
-  await expect(reader.getByRole('region', { name: 'Earlier Versions' })).toHaveCount(0);
-
   await main
     .getByRole('navigation', { name: 'Documents' })
     .getByRole('link', { name: 'Disclaimer', exact: true })
@@ -103,13 +89,33 @@ test('an admin edits the disclaimer, saves a draft no reader sees, then publishe
   await expect(editorOf(page)).toContainText('agreeing to the terms is agreeing to it');
   const save = main.getByRole('button', { name: 'Save Draft' });
   await expect(save).toBeDisabled();
-  // Sweep gap: the editor after a draft save
-  await assertNoAccessibilityViolations(page);
+});
+
+test('an admin saves a disclaimer draft no reader sees, then publishes it with its history', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'a-publishing-admin@admin-documents.test', ['discord'], 'admin');
+  const reader = await (await browser.newContext()).newPage();
+  const ADDITION = ' Fixturewort sentence from the editor.';
+
+  await reader.goto('/disclaimer');
+  await expect(reader.getByRole('main')).not.toContainText('Fixturewort');
+  await expect(reader.getByRole('region', { name: 'Earlier Versions' })).toHaveCount(0);
+
+  await page.goto('/keepers/documents/disclaimer');
+  await hydrated(page, EDITOR_TOOLBAR_BUTTON);
+  const main = page.getByRole('main');
+  const save = main.getByRole('button', { name: 'Save Draft' });
+  // Precondition: no draft is pending, so the enabled button below is this edit's.
+  await expect(save).toBeDisabled();
 
   await appendTo(page, 'agreeing to the terms is agreeing to it', ADDITION);
   await expect(save).toBeEnabled();
   await save.click();
   await expect(save).toBeDisabled();
+  // Sweep gap: the editor after a draft save
+  await assertNoAccessibilityViolations(page);
   await page.reload();
   await expect(editorOf(page)).toContainText(ADDITION.trim());
 
@@ -132,17 +138,44 @@ test('an admin edits the disclaimer, saves a draft no reader sees, then publishe
   await reader.goto('/disclaimer/versions/1');
   await expect(reader.getByRole('main')).not.toContainText('Fixturewort');
   await reader.context().close();
+});
 
-  await member.goto('/account');
-  await expect(member).toHaveURL(/\/account\/terms\?next=%2Faccount$/);
-  const changed = member.getByRole('main').getByRole('list').getByRole('link');
-  await expect(changed).toHaveCount(1);
-  await expect(changed).toHaveAttribute('href', '/disclaimer');
-  // Sweep gap: a published change in the version list
-  await assertNoAccessibilityViolations(member);
-  await member.getByRole('button', { name: 'Agree & Continue' }).click();
-  await expect(member).toHaveURL(/\/account$/);
-  await member.context().close();
+test('a member who has agreed is sent to agree again once a newer disclaimer is published', async ({
+  page,
+}) => {
+  const { userId } = await signInAs(page, 'disclaimer-reader@admin-documents.test');
+  await page.goto('/account');
+  await expect(page).not.toHaveURL(/\/account\/terms/);
+
+  // Published straight into the database, since the editor's publish is the test above's. The slot servers cache no
+  // document read (claude-docs/db/compendium-cache.md, "In tests"), so the gate sees it at once. The row is deleted
+  // after, because the test above counts the disclaimer's earlier versions and may run next on this worker's database.
+  const versionId = await withE2eSql(async (sql) => {
+    const [disclaimer] = await sql`
+      select d.id, coalesce(max(v.number), 0) + 1 as next
+      from documents d left join document_versions v on v.document_id = d.id and v.deleted_at is null
+      where d.key = 'disclaimer' and d.deleted_at is null
+      group by d.id`;
+    return insertDocumentVersion(
+      sql,
+      disclaimer.id as string,
+      { number: Number(disclaimer.next) },
+      userId,
+    );
+  });
+  try {
+    await page.goto('/account');
+    await expect(page).toHaveURL(/\/account\/terms\?next=%2Faccount$/);
+    const changed = page.getByRole('main').getByRole('list').getByRole('link');
+    await expect(changed).toHaveCount(1);
+    await expect(changed).toHaveAttribute('href', '/disclaimer');
+    // Sweep gap: a published change in the version list
+    await assertNoAccessibilityViolations(page);
+    await page.getByRole('button', { name: 'Agree & Continue' }).click();
+    await expect(page).toHaveURL(/\/account$/);
+  } finally {
+    await withE2eSql((sql) => sql`delete from document_versions where id = ${versionId}`);
+  }
 });
 
 test('publishing the terms warns that every account will agree again, and sends an agreed account to agree', async ({
