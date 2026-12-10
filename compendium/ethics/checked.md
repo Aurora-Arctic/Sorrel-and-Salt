@@ -632,7 +632,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/sambong-blumea-balsamifera
 - botanical/sola-pith-aeschynomene-aspera
 - botanical/white-champaca-magnolia-alba
-- botanical/wild-rice-zizania-palustris
 - botanical/zacatechichi-calea-ternifolia
 - fungal/psilocybe-mushrooms-psilocybe
 - zoological/spondylus-spondylus
