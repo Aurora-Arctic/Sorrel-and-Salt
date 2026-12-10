@@ -19,4 +19,4 @@ Phaleria nisidai is a species of Phaleria, a genus of about 25 flowering plants 
 
 #### Questions for the Curator
 
-The only cited page is the genus page "Phaleria", which prints "Phaleria nisidai" once, in the Uses section. It gives no description of the species, so this entry is short and has no variants. Is the genus page enough, or should the row wait for a species source?
+The owner chose to approve this entry as it stands, but an approved entry must have a form and this one has none: the only cited passage, on the genus page "Phaleria", says the plant "is used as a panacea by Palauans" and names no part or preparation. Does the entry take the form Herb, meaning the plant with its part unnamed, or does it wait for a source about the species?
