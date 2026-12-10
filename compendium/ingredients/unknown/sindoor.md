@@ -36,4 +36,4 @@ Sindoor is a traditional vermilion-red or orange-red cosmetic powder used by mar
 
 #### Edit Notes for Claude
 
-Deity gap: Radha, named by Wikipedia (Sindoor, oldid 1380064545) at Culture.
+Deity gap: Radha, named by Wikipedia (Sindoor, oldid 1380064545) at History, Hindu scripture.
