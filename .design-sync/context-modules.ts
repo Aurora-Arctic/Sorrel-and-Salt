@@ -4,10 +4,19 @@
 // global, and config storyImports.shim points the stories' imports of these at it.
 export * from '../src/lib/navigation';
 export * from '../src/lib/navigation/timing';
+// The shim's "src/lib/navigation" also catches this file, which skeleton-for.ts imports story-side.
+export { isPublicHelp } from '../src/lib/navigation/staff-help';
 export * from '../src/components/Modal/route-modal-provider';
 export * from '../src/components/ClickFeedback/status-region';
 export * from '../src/components/CovenSwitchTargets/context';
 export { TabSwitchContext } from '../src/components/TabbedPage/tab-switch';
+// GripHandle reads it; GripHandle's story provides it through src/lib/sortable/column, compiled from source.
+export { SortableMoveContext } from '../src/lib/sortable/move';
+// IngredientCard reads the category names from it; the card stories provide it, compiled from source.
+export {
+  CardCategoryVocabulary,
+  useNamedCategories,
+} from '../src/components/IngredientCard/category-vocabulary';
 export * from 'react-hook-form';
 export * from '@tanstack/react-query';
 export * from 'next/navigation';
@@ -27,6 +36,8 @@ import '../.storybook/story-frame.scss';
 import '../.storybook/typography.scss';
 import '../.storybook/layout.scss';
 import '../.storybook/primitives.scss';
+// Every component sheet; no component imports its own, and preview.tsx loads this aggregate after the four above.
+import '../src/scss/components.scss';
 import './preview-host.scss';
 // Story-side sheets two stories lay their grid out with; the converter would compile them as empty.
 import '../src/components/MoonPhaseIcon/index.stories.scss';

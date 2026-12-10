@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { BookIcon, CauldronIcon, StockIcon } from '../IconTip';
+import { BookIcon, CauldronIcon } from '../IconTip';
+// From its own file, not the index: the design sync's library carries StockBadge's StockIcon
+// under this name.
+import { StockIcon } from '../IconTip/icons';
 import AboutPillars from '.';
 
 const meta = { title: 'Pages / About Pillars', component: AboutPillars } satisfies Meta<
