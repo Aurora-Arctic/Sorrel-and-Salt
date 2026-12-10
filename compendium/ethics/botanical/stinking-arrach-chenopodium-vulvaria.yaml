@@ -3,13 +3,23 @@ entry: botanical/stinking-arrach-chenopodium-vulvaria
 status: needs-review
 listings:
   - list: other
-    name: 'French regional status printed in Wikipedia prose, no assessor named'
-    value: 'CR in Picardy; VU in Brittany; EN in Alsace and Lower Normandy; generally LC in the Mediterranean départements'
-    listedAs: Chenopodium vulvaria
-    scope: 'France (regions named in the quote)'
+    name: 'French regional Red Lists of vascular flora, as printed on the Préservons la Nature species page'
+    value: 'CR in Franche-Comté (2014), Lorraine (2015), Picardie (2012) and Nord-Pas-de-Calais (2016); EN in Alsace (2014) and Basse-Normandie (2015); VU in Bretagne (2015); NT in Aquitaine (2018), Bourgogne (2015), Pays de la Loire (2015) and Île-de-France (2014); LC in Auvergne (2013), Corse (2015), Poitou-Charentes (2018), Rhône-Alpes (2015) and Centre-Val de Loire (2013); DD in Midi-Pyrénées (2013) and Limousin (2013)'
+    listedAs: Chenopodium vulvaria L.
+    scope: 'France (18 regional lists)'
     nameBasis: stated
-    source: wikipedia-iucn-chenopodium-vulvaria
-    locator: 'prose: "Stinking goosefoot has not yet been assessed for its global status, but in France Chénopode fétide is common in the south and generally has the status LC (least concern) in the Mediterranean départements, while in the north it is much rarer: in Picardy it is classified as CR (critically endangered), while it is VU (vulnerable) in Brittany, EN (endangered) in Alsace and Lower Normandy" (sentence continues; my copy of the page is cut off there)'
+    source: preservons-la-nature-chenopodium-vulvaria
+    locator: 'under "Protection(s)", 18 rows, each a category and a list named "Liste rouge de la flore vasculaire" of a region with its year in brackets, for example "CR Liste rouge de la flore vasculaire de Picardie (2012)"'
+  - list: other
+    name: 'Liste Rouge UICN de la Flore menacée de France, as printed by Florealpes'
+    value: 'LC ("Préoccupation mineure")'
+    listedAs: Chenopodium vulvaria
+    scope: France
+    nameBasis: stated
+    source: florealpes-chenopodium-vulvaria
+    locator: 'under "Statuts de protection et de conservation": "Liste Rouge UICN de la Flore menacée de France : LC UICN(Fr) : Préoccupation mineure"'
 questions:
-  - 'Wikipedia says the species "has not yet been assessed for its global status" and gives French regional statuses without naming an assessor or list. Find the assessment, or drop the row? Recommendation: keep the entry (regional listings never remove a row) and drop the listing unless the French list is found.'
-  - 'Owner decision 2026-12-10: wait until the two pages behind Wikipedia''s sentences are read in a browser, then record the rows from what they print. The file stays in review until then. The French sentence does carry a footnote: the species page of the Inventaire National du Patrimoine Naturel (INPN), which refused the fetch (HTTP 403). It ends "and considered to be extinct in Upper Normandy". The same page revision also prints a British status this file does not record yet: "its status has been changed to EN (endangered)", footnoted to the Plant Atlas 2020 page for the species (Akeroyd and Martin), which loads its text by script and was not read.'
+  - "Owner decision 2026-12-10: the French statuses are recorded from the two sites that could be read, because the species page of the Inventaire National du Patrimoine Naturel (INPN), which Wikipedia footnotes, did not load. Neither site made the assessments; each reports them. They replace the row taken from Wikipedia's sentence, and they agree with it on the four regions both name (Picardy CR, Brittany VU, Alsace EN, Lower Normandy EN)."
+  - 'Two parts of Wikipedia''s sentence (Chenopodium vulvaria, oldid 1329273869) are not confirmed by either site and are not recorded: "considered to be extinct in Upper Normandy" (the page has no Red List row for Haute-Normandie) and "generally has the status LC (least concern) in the Mediterranean départements" (the page has a row for Corse and none for Languedoc-Roussillon or Provence-Alpes-Côte d''Azur).'
+  - 'Wikipedia says the species "has not yet been assessed for its global status". The owner''s browser session found no result for it on the IUCN Red List site at global, Europe or Mediterranean scope on 2026-12-10. Regional and national statuses never remove an entry.'
+  - 'Still open: the same Wikipedia revision prints a British status this file does not record yet, "its status has been changed to EN (endangered)", footnoted to the Plant Atlas 2020 page for the species (Akeroyd and Martin), which loads its text by script and was not read. Owner decision 2026-12-10: wait until that page is read in a browser, then record the row from what it prints. The file stays in review until then.'
