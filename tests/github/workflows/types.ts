@@ -2,6 +2,22 @@ import type { Workflow, TimedTest } from '../../support/types';
 
 export type Stack = { position: number; size: number; base: { sha: string } } | null;
 
+/**
+ * GitHub's answer to `gh api repos/<repo>/pulls/<n>`: the pull request, with `stack` only when it is
+ * in one. `unreachable` stands for an API that cannot be read.
+ */
+export type PullAnswer =
+  | {
+      stack?: {
+        base: { ref: string; sha: string };
+        id: number;
+        number: number;
+        position: number;
+        size: number;
+      };
+    }
+  | 'unreachable';
+
 export type Need = { result: string; outputs?: Record<string, string> };
 
 /** One shard job's call of its suite: the npm script, the arguments it hands Playwright, and its environment. */
