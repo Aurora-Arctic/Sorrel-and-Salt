@@ -390,7 +390,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Octopus Bush             | _Heliotropium arboreum_      | botanical    | approved     |
 | Ōhia Lehua               | _Metrosideros polymorpha_    | botanical    | approved     |
 | Osha                     | _Ligusticum porteri_         | botanical    | approved     |
-| Pacific Yam              | _Dioscorea alata_            | botanical    | needs-review |
+| Purple Yam               | _Dioscorea alata_            | botanical    | needs-review |
 | Palygorskite             | _Palygorskite_               | mineral      | approved     |
 | Partridgeberry           | _Mitchella repens_           | botanical    | approved     |
 | Pau d'Arco               | _Handroanthus impetiginosus_ | botanical    | approved     |

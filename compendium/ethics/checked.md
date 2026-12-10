@@ -620,7 +620,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/manuka-leptospermum-scoparium
 - botanical/muna-minthostachys-mollis
 - botanical/ololiuqui-ipomoea-corymbosa
-- botanical/pacific-yam-dioscorea-alata
+- botanical/purple-yam-dioscorea-alata
 - mineral/ammolite-ammolite
 - mineral/ochre-ochre
 - mineral/palygorskite-palygorskite
