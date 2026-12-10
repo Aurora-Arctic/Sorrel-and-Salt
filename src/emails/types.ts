@@ -83,7 +83,7 @@ export interface SupportReplyNoticeProps extends BaseEmailProps {
   requestSubject: string;
 }
 
-interface SupportStatusProps extends BaseEmailProps {
+export interface SupportStatusProps extends BaseEmailProps {
   requestSubject: string;
   /** True for a sender with no account: `url` is then the support page, which asks for no sign-in. */
   signedOut?: boolean;

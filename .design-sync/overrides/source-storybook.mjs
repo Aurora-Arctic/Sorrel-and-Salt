@@ -1,3 +1,4 @@
+// Fork of lib/source-storybook.mjs (reason in .design-sync/config.json libOverrides; changed lines marked "fork").
 // Storybook source adapter. Builds (or copies) storybook-static, parses
 // index.json into the component list, resolves each component's story SOURCE
 // file, and pairs index story names to the module's export keys - the inputs
@@ -7,7 +8,7 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { delimiter, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { IIFE_IMPORT_META_DEFINE, titleParts } from '../../.ds-sync/lib/common.mjs';
 import { findStorybookDirs } from '../../.ds-sync/lib/detect.mjs';
 import { storybookStubPlugin, STORY_LOADERS } from '../../.ds-sync/lib/story-imports.mjs';
@@ -51,6 +52,32 @@ function pickStorybookDir({ INPUTS, PKG, SB_CONFIG_DIR }) {
   return (
     found[0] ?? (existsSync(join(INPUTS, '.storybook')) ? join(INPUTS, '.storybook') : undefined)
   );
+}
+
+const realOf = (p) => {
+  try {
+    return realpathSync(p);
+  } catch {
+    return p;
+  }
+};
+
+// The storybook installed for a config folder: the nearest node_modules/storybook
+// on the way up, where Node itself would find it. Returns its program. Undefined
+// where there is none, as in a Yarn PnP repo, or where its package.json names no
+// program.
+function installedStorybook(from) {
+  for (let dir = from; ; dir = dirname(dir)) {
+    const manifest = join(dir, 'node_modules', 'storybook', 'package.json');
+    try {
+      const { bin } = JSON.parse(readFileSync(manifest, 'utf8'));
+      const program = typeof bin === 'string' ? bin : (bin?.storybook ?? bin?.sb);
+      return typeof program === 'string' ? join(dirname(manifest), program) : undefined;
+    } catch (error) {
+      if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') return undefined;
+    }
+    if (dirname(dir) === dir) return undefined;
+  }
 }
 
 // Storybook derives a story's display name from its export key (startCase);
@@ -175,22 +202,53 @@ export async function resolveStorybook(ctx) {
   // self-contained from the bundle. Built into a dot-prefixed dir so it's
   // never uploaded.
   if (!sbStatic && sbDir) {
-    sbStatic = resolve(OUT, '.sb-static');
-    console.error(`  running: npx storybook build -c ${sbDir} -o ${sbStatic}`);
-    const { spawnSync } = await import('node:child_process');
-    const r = spawnSync('npx', ['storybook', 'build', '-c', sbDir, '-o', sbStatic, '--quiet'], {
-      cwd: dirname(sbDir),
-      stdio: ['ignore', 'pipe', 'pipe'],
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      timeout: 600_000,
-      shell: process.platform === 'win32',
-    });
-    if (r.error || r.signal || r.status !== 0 || !existsSync(join(sbStatic, 'index.json'))) {
+    // Absolute: the child starts in the config folder's parent, and would read a relative path from there.
+    const configDir = resolve(sbDir);
+    const program = installedStorybook(dirname(configDir));
+    if (!program) {
       console.error(
-        `[SB_BUILD_FAIL] storybook build exited ${r.status ?? r.signal ?? r.error?.code}:\n${(r.stderr || r.stdout || '').slice(-2000)}`,
+        `[SB_BUILD_FAIL] no storybook that can be started is installed for ${JSON.stringify(configDir)} (no usable node_modules/storybook in its parent folder or any folder above that). ` +
+          `Install the repo's dependencies with its own package manager, or build the reference storybook as the setup steps in SKILL.md say and pass --storybook-static <dir>.`,
       );
-      sbStatic = null;
+    } else {
+      sbStatic = resolve(OUT, '.sb-static');
+      console.error(
+        `  running: node ${JSON.stringify(program)} build -c ${JSON.stringify(configDir)} -o ${JSON.stringify(sbStatic)}`,
+      );
+      const { spawnSync } = await import('node:child_process');
+      // pnpm's own launcher puts its hoisted packages on NODE_PATH, which some storybook configs lean on. Those packages are in
+      // node_modules/.pnpm/node_modules at the workspace's root, found from the program's real path, since the link may sit in a
+      // sub-package. A bin that names a missing file has no real path, and the start below reports it.
+      const store = /^(.*[\\/]node_modules[\\/]\.pnpm)[\\/]/.exec(realOf(program))?.[1];
+      const env = store
+        ? {
+            ...process.env,
+            NODE_PATH: [join(store, 'node_modules'), process.env.NODE_PATH]
+              .filter(Boolean)
+              .join(delimiter),
+          }
+        : process.env;
+      // The installed program, started by node itself. Not npx, which with no terminal to ask on downloads whatever the
+      // registry serves under the name and runs it. And no shell, on Windows either: these paths come from the repo, and
+      // cmd.exe would act on an "&" or a "%" in them.
+      const r = spawnSync(
+        process.execPath,
+        [program, 'build', '-c', configDir, '-o', sbStatic, '--quiet'],
+        {
+          cwd: dirname(configDir),
+          env,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          encoding: 'utf8',
+          maxBuffer: 64 * 1024 * 1024,
+          timeout: 600_000,
+        },
+      );
+      if (r.error || r.signal || r.status !== 0 || !existsSync(join(sbStatic, 'index.json'))) {
+        console.error(
+          `[SB_BUILD_FAIL] storybook build exited ${r.status ?? r.signal ?? r.error?.code}:\n${(r.stderr || r.stdout || '').slice(-2000)}`,
+        );
+        sbStatic = null;
+      }
     }
   }
   const csfComponents = [];
@@ -204,13 +262,6 @@ export async function resolveStorybook(ctx) {
     // startsWith is case-sensitive (win32 drive-letter casing makes it
     // silently inert) and raw resolve() misses pnpm-style symlinked package
     // dirs. A wrong isOwn lets a sibling package's same-named stories win.
-    const realOf = (p) => {
-      try {
-        return realpathSync(p);
-      } catch {
-        return p;
-      }
-    };
     const pkgReal = realOf(resolve(PKG_DIR));
     // Memoized per importPath: the sort comparator below calls isOwn
     // O(n log n) times, and a comparator's view of an entry must not
@@ -227,12 +278,12 @@ export async function resolveStorybook(ctx) {
     const idxEntries = Object.values(idx.entries ?? {}).sort((a, b) => isOwn(b) - isOwn(a));
     const byComp = new Map();
     for (const e of idxEntries) {
-      if (e.type === 'docs') continue;
+      if (e.type === 'docs' || e.subtype === 'test') continue; // a story's .test() is listed too, and has no export of its own
       // Skip stories the DS marks deprecated/hidden so v1-API stories don't
       // render the v2 export with wrong props.
       if ((e.tags ?? []).includes('!dev') || (e.tags ?? []).includes('deprecated')) continue;
       if (/deprecated/i.test(e.importPath ?? '')) continue;
-      // Fork: a titleMap key that is a whole story title wins over the last-segment keys, because
+      // fork: a titleMap key that is a whole story title wins over the last-segment keys, because
       // "Admin / Nav" and "Coven / Nav" share the segment "Nav" and map to different exports.
       const wholeTitle = Object.prototype.hasOwnProperty.call(titleMap, e.title);
       const { name: compName, group } = wholeTitle
@@ -257,7 +308,7 @@ export async function resolveStorybook(ctx) {
       `  storybook-static: ${Object.keys(idx.entries ?? {}).length} entries \u2192 ${csfComponents.length} components`,
     );
     await resolveStorySources(csfComponents, sbDir, sbStatic);
-  } else {
+  } else if (!sbDir) {
     console.error(
       `[SB_BUILD_FAIL] no storybook-static and no .storybook/ dir found \u2014 pass --storybook-static <dir> or run from a repo with .storybook/.`,
     );
@@ -365,8 +416,6 @@ window.__dsDecorate = !ds.length ? null : function(el){
   // throws in-browser); manager-api gets functional no-ops. One definition,
   // shared with preview compilation, lives in story-imports.mjs.
   const stubEmpty = storybookStubPlugin();
-  // fork: next/navigation's hooks throw without a mounted App Router, and a design
-  // preview has none. The decorator bundle (src/app/providers) gets inert ones.
   // fork: .storybook/preview wraps stories in src/app/providers; the copy that shares
   // context with the components is the one the library build exports as __providers.
   const providersShim = {
@@ -392,13 +441,15 @@ window.__dsDecorate = !ds.length ? null : function(el){
       }));
     },
   };
+  // fork: next/navigation's hooks throw without a mounted App Router, and a design preview has none;
+  // the decorator bundle gets the library's stub hooks, which read the shared contexts.
   const nextNav = {
     name: 'next-navigation-stub',
     setup(b) {
       b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: 'nn', namespace: 'nn-stub' }));
       b.onLoad({ filter: /^nn$/, namespace: 'nn-stub' }, () => ({
         loader: 'js',
-        contents: `module.exports=window.${GLOBAL};`, // fork: the library's hooks, which read the shared contexts
+        contents: `module.exports=window.${GLOBAL};`,
       }));
     },
   };
@@ -415,8 +466,8 @@ window.__dsDecorate = !ds.length ? null : function(el){
         path: a.path.startsWith('react-dom') ? 'rd' : 'r',
         namespace: 'rg',
       }));
-      // No own Fragment key: the proxy then answers it from window.React, so a decorator's
-      // <Fragment> is the page's. An own undefined key answered undefined (an invalid element type).
+      // fork: no own Fragment key, so the proxy answers it from window.React; an own undefined key
+      // answered undefined (an invalid element type for a decorator's <Fragment>).
       // ownKeys + getOwnPropertyDescriptor so esbuild's __toESM/__copyProps
       // (which enumerate via getOwnPropertyNames) see every React export -
       // otherwise `import {useState} from 'react'` is undefined.
