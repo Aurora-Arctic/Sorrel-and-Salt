@@ -6,9 +6,6 @@ elements:
   - air
 celestialBodies:
   - Sun
-colours:
-  - white
-  - yellow
 folkNames:
   - Acacia Gum
   - Arabic Gum
@@ -81,10 +78,12 @@ references:
     supports:
       - description
   - source: grieve-acacia-gum
-    nameBasis: unaudited
+    locator: 'passage "Most works state that both the Kordofan and Senegal Gums are products of A. Senegal (Willd.)"; image caption "Gum Arabic (Acacia senegal) Powder"'
+    nameBasis: resolved
+    headedAs: Acacia senegal
+    resolvedBy: wikipedia-senegalia-senegal
     supports:
       - description
-      - colours
 variants:
   - form: Resin
     safetyNotes: Large doses, of 30 grams or more a day, give some people flatulence. It slows the absorption of some medicines from the gut, amoxicillin among them.
@@ -102,7 +101,10 @@ variants:
         supports:
           - form
       - source: grieve-acacia-gum
-        nameBasis: unaudited
+        locator: 'passage "Most works state that both the Kordofan and Senegal Gums are products of A. Senegal (Willd.)"; image caption "Gum Arabic (Acacia senegal) Powder"'
+        nameBasis: resolved
+        headedAs: Acacia senegal
+        resolvedBy: wikipedia-senegalia-senegal
         supports:
           - form
   - form: Wood

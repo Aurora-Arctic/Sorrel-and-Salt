@@ -31,8 +31,6 @@ Ammodaucus leucotrichus is a flowering plant in the carrot family, Apiaceae, and
 
 #### Questions for the Curator
 
-Identity: the roster flags this row because the Wikipedia page is titled for the genus Ammodaucus, which holds this one species. The page prints the formal name Ammodaucus leucotrichus in its first sentence, but I did not cite a species page. I recommend the owner confirm that the genus page may be cited for the species, or find a species source.
-
 The Wikipedia page is short, so the description is only 67 words and cannot reach the 100-word minimum without adding facts the page does not give. I recommend the owner either find a second source or accept a short description.
 
 The page does not say which part of the plant goes into the teas and compresses. I recorded the form Herb as the plant itself; I recommend the owner confirm or change it once a source names the part.

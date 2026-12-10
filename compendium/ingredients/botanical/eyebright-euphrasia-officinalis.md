@@ -59,7 +59,7 @@ references:
       - deities
   - source: ahpa-safety
     locator: pp. 356–357; p. xxii
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: grieve-eyebright
@@ -93,7 +93,7 @@ variants:
           - description
       - source: ahpa-safety
         locator: p. 356
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: grieve-eyebright
@@ -121,7 +121,5 @@ variants:
 Eyebright is a small annual native to Europe, western Siberia, Turkey and the Transcaucasus, from a couple of inches to about ten inches tall, with deeply toothed leaves and white to lilac flowers striped with purple and marked with a yellow patch on the lower lip. It is a partial parasite: above ground it looks like any green plant, but its roots tap those of the grasses around it, which is why it will hardly grow in a garden. Its genus is named after Euphrosyne, the Grace of joy and mirth, perhaps for the gladness it was thought to bring to failing eyes; another story credits the linnet with first using the leaf to clear its young ones' sight. Grieve suspects the belief came from the doctrine of signatures, the purple and yellow streaks recalling bloodshot, diseased eyes. From the fourteenth century it was prized as an eye remedy, Elizabethan England drank eyebright ale, and Milton has the archangel Michael clear Adam's sight with it and rue. Kynes records that the Irish thought it beyond the reach of anything natural or supernatural and used it against fairy stroke and the evil eye, that in the late Middle Ages it was believed to give second sight, and that in Scotland a sprig in the pocket made people tell the truth. Cunningham drinks it as a tea to clear the mind and help the memory.
 
 #### Questions for the Curator
-
-The AHPA handbook heads its entry "Euphrasia spp." and prints two species: "Euphrasia rostkoviana F. Hayne" and "Euphrasia stricta J.P. Wolff ex J.F. Lehm.", the second with "syn: Euphrasia officinalis L.". Kynes prints "Euphrasia officinalis syn. E. rostkoviana", and the cited Wikipedia page lists E. rostkoviana as a synonym of E. officinalis, so the sources disagree on which of AHPA's two species this entry is. The AHPA citation supports the safety notes and is `unaudited`. Keep it as a citation for this entry, or drop it?
 
 Northcote (p. 135, p. 193) prints only the common name: "(Euphrasie is Eyebright.)" and "linnets and some other birds turn to eyebright". No registered source gives "eyebright" to one formal name alone: AHPA gives it to both of its species. The citation supports the description only and is `unaudited`. Keep it, or drop it?

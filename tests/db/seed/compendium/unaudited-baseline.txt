@@ -22,7 +22,6 @@ ingredients/botanical/ash-fraxinus-excelsior.md
 ingredients/botanical/asian-ginseng-panax-ginseng.md
 ingredients/botanical/aster-callistephus-chinensis.md
 ingredients/botanical/avens-geum-urbanum.md
-ingredients/botanical/balm-of-gilead-commiphora-gileadensis.md
 ingredients/botanical/bamboo-bambusa-vulgaris.md
 ingredients/botanical/banyan-ficus-benghalensis.md
 ingredients/botanical/barberry-berberis-vulgaris.md
@@ -47,13 +46,11 @@ ingredients/botanical/black-locust-robinia-pseudoacacia.md
 ingredients/botanical/black-mustard-rhamphospermum-nigrum.md
 ingredients/botanical/black-nightshade-solanum-nigrum.md
 ingredients/botanical/black-pepper-piper-nigrum.md
-ingredients/botanical/black-snakeroot-sanicula-marilandica.md
 ingredients/botanical/black-walnut-juglans-nigra.md
 ingredients/botanical/blackberry-rubus-subg-rubus.md
 ingredients/botanical/blackthorn-prunus-spinosa.md
 ingredients/botanical/bladderwrack-fucus-vesiculosus.md
 ingredients/botanical/blessed-thistle-centaurea-benedicta.md
-ingredients/botanical/borneol-camphor-dryobalanops-aromatica.md
 ingredients/botanical/camphor-camphora-officinarum.md
 ingredients/botanical/cedar-cedrus-libani.md
 ingredients/botanical/cinnamon-cinnamomum-verum.md
