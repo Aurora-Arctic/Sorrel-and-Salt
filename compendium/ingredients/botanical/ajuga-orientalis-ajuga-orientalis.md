@@ -25,4 +25,4 @@ Ajuga orientalis, called oriental bugle or eastern bugle, is a herbaceous flower
 
 #### Questions for the Curator
 
-The page prints too little to reach the 100-word floor for an approved entry without padding. I wrote only what it says. Recommendation: keep it needs-review until a second source is added, or leave the row out (862).
+Held for a second source. The owner decided to keep this entry in needs-review until a second source is added: its only source is the Wikipedia page, which names no preparation or ailment (roster row 862).

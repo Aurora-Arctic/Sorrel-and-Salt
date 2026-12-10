@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Galium aparine
 elements:
@@ -32,7 +32,7 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 386
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -54,7 +54,7 @@ variants:
           - description
       - source: ahpa-safety
         locator: p. 386
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
 ---
@@ -62,9 +62,3 @@ variants:
 # Cleavers
 
 Cleavers is an annual herb of the madder family, also called bedstraw, goosegrass, sticky willy and velcro plant, whose stems cling to cloth and fur. Cunningham calls it feminine, with Saturn and fire, and gives protection. Because the plant cleaves to fabric, he says it can be used in binding spells. The American Herbal Products Association heads its entry with the genus, Galium spp., and covers cleavers together with lady's bedstraw. Kynes has no entry for cleavers. Wikipedia lists a long run of English names for it, among them catchweed, grip grass, hitchhikers, stickyback and sweetheart, most of them for the way it sticks to passers-by.
-
-#### Questions for the Curator
-
-<!-- audit:ahpa-safety:Galium spp. -->
-
-Does ahpa-safety under "Galium spp.", cited on the entry, describe Galium aparine alone? The heading is the genus "Galium spp." and covers cleavers (Galium aparine) together with lady's bedstraw (G. verum). Settle it as `stated` or `resolved` from the source, or replace the citation.

@@ -33,4 +33,4 @@ Anabasis articulata is a salt-tolerant desert plant of the Syrian Desert, a xero
 
 #### Questions for the Curator
 
-The page prints too little to reach the 100-word floor for an approved entry without padding. I wrote only what it says. Recommendation: keep it needs-review until a second source is added, or leave the row out (864).
+Held for a second source. The owner decided to keep this entry in needs-review until a second source is added: its only source is the Wikipedia page, and the description it supports is under the 100-word floor (roster row 864).

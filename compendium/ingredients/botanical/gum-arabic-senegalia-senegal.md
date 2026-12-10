@@ -45,7 +45,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Acacia"; under "Arabic, Gum"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Acacia (Acacia senegal); Arabic, Gum (Acacia senegal, A. vera)
+    resolvedBy: wikipedia-senegalia-senegal
     supports:
       - canonicalName
       - description
@@ -62,13 +64,15 @@ references:
       - description
       - folkNames
   - source: wikipedia-gum-arabic
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
   - source: wikipedia-list-of-plants-used-in-herbalism
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Acacia senegal
+    resolvedBy: wikipedia-senegalia-senegal
     supports:
       - canonicalName
       - description
@@ -86,13 +90,15 @@ variants:
     safetyNotes: Large doses, of 30 grams or more a day, give some people flatulence. It slows the absorption of some medicines from the gut, amoxicillin among them.
     references:
       - source: wikipedia-gum-arabic
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: cunningham-herbs
         locator: under "Arabic, Gum"; p. 266
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Arabic, Gum (Acacia senegal, A. vera)
+        resolvedBy: wikipedia-senegalia-senegal
         supports:
           - form
       - source: grieve-acacia-gum
@@ -104,7 +110,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Acacia"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Acacia (Acacia senegal)
+        resolvedBy: wikipedia-senegalia-senegal
         supports:
           - form
           - description
@@ -117,7 +125,7 @@ variants:
     description: Gum arabic is sold in pieces and as a powder. For painting, one part of the powdered gum is dissolved in four parts of distilled water to make a liquid that can be added to pigments.
     references:
       - source: wikipedia-gum-arabic
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description

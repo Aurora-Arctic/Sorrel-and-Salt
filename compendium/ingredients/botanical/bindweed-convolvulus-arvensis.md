@@ -34,7 +34,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Bindweed"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -62,7 +62,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bindweed"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-convolvulus-arvensis
@@ -77,7 +77,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bindweed"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -96,6 +96,4 @@ Field bindweed is a twining perennial of the morning-glory family, Convolvulacea
 
 #### Questions for the Curator
 
-<!-- audit:kynes-plants:Bindweed -->
-
-Does kynes-plants under "Bindweed", cited on the entry, the Stem, the Flower, describe Convolvulus arvensis? It may mean Ipomoea instead. The audit found: "Bindweed" is the folk name of ingredients/botanical/morning-glory-ipomoea.md (Ipomoea). "Bindweed" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Grieve's page is headed "Bindweeds" and prints no formal name for the field bindweed. Its closing lines say "There are three kinds of Convolvulus or Bindweed in our native flora: the Field, Hedge, and the Sea Convolvulus". It is cited on the entry for the description only, as `unaudited`. Keep the citation, or drop it and the description text that rests on it?

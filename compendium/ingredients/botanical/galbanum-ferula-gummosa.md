@@ -18,7 +18,7 @@ references:
       - nomenclature
       - description
   - source: wikipedia-galbanum
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -35,7 +35,9 @@ references:
       - description
       - colours
   - source: grieve-galbanum
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Galbanum (Ferula galbaniflua BOISS. ET BUHSE)
+    resolvedBy: wikipedia-galbanum
     supports:
       - description
       - folkNames
@@ -50,23 +52,27 @@ variants:
   - form: Resin
     references:
       - source: wikipedia-galbanum
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: grieve-galbanum
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Galbanum (Ferula galbaniflua BOISS. ET BUHSE)
+        resolvedBy: wikipedia-galbanum
         supports:
           - form
   - form: Oil
     description: Distilled with water, the gum yields an essential oil, about six drachms to the pound by Grieve's figure, with a pine-like top note that is fainter in the resinoid. Dry distillation gives instead a thick, bluish oil. The oil is often adulterated with pine oil.
     references:
       - source: wikipedia-galbanum
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-galbanum
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Galbanum (Ferula galbaniflua BOISS. ET BUHSE)
+        resolvedBy: wikipedia-galbanum
         supports:
           - form
           - description

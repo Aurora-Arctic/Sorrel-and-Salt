@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Bryonia
 toxic: true
@@ -31,7 +31,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Bryony"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -59,7 +59,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bryony"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -77,7 +77,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bryony"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -87,10 +87,4 @@ variants:
 
 # Bryony
 
-Bryonia is a genus of tendril-climbing herbs of the gourd family, native to western Eurasia and nearby regions, with palmately lobed leaves and smooth, globular berries. Bryony is its best-known common name. Kynes writes about it under one Bryony heading, which covers red and white bryony of this genus and also black bryony, which is in another genus, so her details are left for the curator to settle. She says white and red bryony were tied to witchcraft in England and Europe and were thought unlucky indoors, and that medieval herbalists sold their roots as substitutes for mandrake. A necklace of white bryony root beads was worn against the evil eye, and in Cambridgeshire a dried root kept with money in an old stocking increased savings. Her spells use a pouch of root with financial papers, a polished root worn as a talisman, and a root buried under the front steps for protection. Cunningham has no bryony entry. Kynes and Wikipedia record hazards, set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Bryony -->
-
-Does kynes-plants under "Bryony", cited on the entry, describe the genus Bryonia alone? Kynes heads red bryony (Bryonia dioica), white bryony (B. alba) and black bryony (Tamus communis, a different genus) together, so her element, signs, planets, powers, folk names and available forms may belong to any of the three. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Bryonia is a genus of tendril-climbing herbs of the gourd family, native to western Eurasia and nearby regions, with palmately lobed leaves and smooth, globular berries. Bryony is its best-known common name. Kynes writes about it under one Bryony heading, which covers red and white bryony of this genus and also black bryony, which is in another genus; the details taken here are the ones she leaves unmarked or marks for the red and white species. She says white and red bryony were tied to witchcraft in England and Europe and were thought unlucky indoors, and that medieval herbalists sold their roots as substitutes for mandrake. A necklace of white bryony root beads was worn against the evil eye, and in Cambridgeshire a dried root kept with money in an old stocking increased savings. Her spells use a pouch of root with financial papers, a polished root worn as a talisman, and a root buried under the front steps for protection. Cunningham has no bryony entry. Kynes and Wikipedia record hazards, set out in the safety notes.

@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Camellia japonica
 elements:
@@ -40,12 +40,13 @@ references:
       - description
   - source: kynes-plants
     locator: under "Camellia"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - elements
       - celestialBodies
+      - zodiacSigns
       - deities
       - categories
       - description
@@ -66,7 +67,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Camellia"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,7 +76,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Camellia"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -84,7 +85,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Camellia"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -92,10 +93,4 @@ variants:
 
 # Camellia
 
-Common camellia is an evergreen shrub of the tea family, native to China and Japan, and Wikipedia says it is widely grown for its showy flowers. Cunningham calls it feminine, with the Moon and water, and gives riches as its power: fresh blossoms stand in water vessels on the altar during money and prosperity rituals. Kynes adds fire, Scorpio and Venus, the deities Kuan Yin and Parvati, and lists abundance, confidence, courage, love, manifestation, prosperity, strength and truth. She sells a flower essence, camellia (tsubaki) oil, green tea seed oil, teas and seeds. Her lore includes samurai graves marked with red camellias, a Victorian romance emblem, a cup of tea for confidence, a red flower in love spells and a white flower on the altar at esbats. Kynes groups Camellia sinensis with this species, so the file asks a curator to confirm the reading.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Camellia -->
-
-Does kynes-plants under "Camellia", cited on the entry, describe Camellia japonica alone? The heading groups Camellia sinensis (tea) with C. japonica, and the powers and products are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Common camellia is an evergreen shrub of the tea family, native to China and Japan, and Wikipedia says it is widely grown for its showy flowers. Cunningham calls it feminine, with the Moon and water, and gives riches as its power: fresh blossoms stand in water vessels on the altar during money and prosperity rituals. Kynes adds fire, Scorpio and Venus, the deities Kuan Yin and Parvati, and lists abundance, confidence, courage, love, manifestation, prosperity, strength and truth. She sells a flower essence, camellia (tsubaki) oil, green tea seed oil, teas and seeds. Her lore includes samurai graves marked with red camellias, a Victorian romance emblem, a cup of tea for confidence, a red flower in love spells and a white flower on the altar at esbats. Kynes heads her entry with both Camellia sinensis and C. japonica and splits nothing between them.

@@ -45,6 +45,4 @@ Crosswort is a perennial, sprawling plant of meadows, road verges, riverbanks an
 
 #### Questions for the Curator
 
-Grieve heads the page "Galium cruciata, Scopoli", not the roster name. The cited Wikipedia page for _Cruciata laevipes_ lists _Galium cruciata_ (L.) Scop. as a synonym, so I cite Grieve as `resolved` via Wikipedia. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Galium%20cruciata gives _Galium cruciata_ (L.) Scop., SYNONYM, accepted key 5338920, which is _Cruciata laevipes_ Opiz (ACCEPTED). Wikipedia is not a nomenclatural authority such as POWO. Do you accept the mapping? My recommendation: yes.
-
 Culpeper prints only the English heading "CROSSWORT" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Cruciata laevipes_; no authority I read maps Culpeper's heading to that formal name. He gives the planet: "under the dominion of Saturn". His page names no Latin binomial. Do you accept Culpeper's "CROSSWORT" as _Cruciata laevipes_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.

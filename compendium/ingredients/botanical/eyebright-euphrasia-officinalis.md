@@ -35,7 +35,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Eyebright"; p. 266
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -46,7 +46,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Eyebright"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -63,7 +63,7 @@ references:
     supports:
       - safetyNotes
   - source: grieve-eyebright
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -87,7 +87,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Eyebright"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -97,7 +97,7 @@ variants:
         supports:
           - form
       - source: grieve-eyebright
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -110,7 +110,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Eyebright"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -122,14 +122,6 @@ Eyebright is a small annual native to Europe, western Siberia, Turkey and the Tr
 
 #### Questions for the Curator
 
-<!-- audit:cunningham-herbs:Eyebright -->
+The AHPA handbook heads its entry "Euphrasia spp." and prints two species: "Euphrasia rostkoviana F. Hayne" and "Euphrasia stricta J.P. Wolff ex J.F. Lehm.", the second with "syn: Euphrasia officinalis L.". Kynes prints "Euphrasia officinalis syn. E. rostkoviana", and the cited Wikipedia page lists E. rostkoviana as a synonym of E. officinalis, so the sources disagree on which of AHPA's two species this entry is. The AHPA citation supports the safety notes and is `unaudited`. Keep it as a citation for this entry, or drop it?
 
-Does cunningham-herbs under "Eyebright", cited on the entry, the Herb, describe Euphrasia officinalis? It may mean Lobelia inflata instead. The audit found: "Eyebright" is the folk name of ingredients/botanical/lobelia-lobelia-inflata.md (Lobelia inflata). "Eyebright" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:grieve-eyebright:Eyebright -->
-
-Does grieve-eyebright under "Eyebright", cited on the entry, the Herb, describe Euphrasia officinalis? It may mean Lobelia inflata instead. The audit found: "Eyebright" is the folk name of ingredients/botanical/lobelia-lobelia-inflata.md (Lobelia inflata). "Eyebright" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Eyebright -->
-
-Does kynes-plants under "Eyebright", cited on the entry, the Flower, describe Euphrasia officinalis? It may mean Lobelia inflata instead. The audit found: "Eyebright" is the folk name of ingredients/botanical/lobelia-lobelia-inflata.md (Lobelia inflata). "Eyebright" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Northcote (p. 135, p. 193) prints only the common name: "(Euphrasie is Eyebright.)" and "linnets and some other birds turn to eyebright". No registered source gives "eyebright" to one formal name alone: AHPA gives it to both of its species. The citation supports the description only and is `unaudited`. Keep it, or drop it?

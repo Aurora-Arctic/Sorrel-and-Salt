@@ -13,7 +13,6 @@ ingredients/botanical/allspice-pimenta-dioica.md
 ingredients/botanical/almond-prunus-amygdalus.md
 ingredients/botanical/aloe-aloe-vera.md
 ingredients/botanical/amaranth-amaranthus-hypochondriacus.md
-ingredients/botanical/american-bittersweet-celastrus-scandens.md
 ingredients/botanical/american-ginseng-panax-quinquefolius.md
 ingredients/botanical/angelica-angelica-archangelica.md
 ingredients/botanical/anise-pimpinella-anisum.md
@@ -34,12 +33,9 @@ ingredients/botanical/bay-laurel-laurus-nobilis.md
 ingredients/botanical/be-still-cascabela-thevetia.md
 ingredients/botanical/bean-phaseolus-vulgaris.md
 ingredients/botanical/bearberry-arctostaphylos-uva-ursi.md
-ingredients/botanical/bee-balm-monarda-didyma.md
 ingredients/botanical/beech-fagus-sylvatica.md
 ingredients/botanical/beet-beta-vulgaris.md
 ingredients/botanical/belladonna-atropa-bella-donna.md
-ingredients/botanical/benzoin-styrax-benzoin.md
-ingredients/botanical/bergamot-orange-citrus-bergamia.md
 ingredients/botanical/bilberry-vaccinium-myrtillus.md
 ingredients/botanical/bindweed-convolvulus-arvensis.md
 ingredients/botanical/birch-betula-pendula.md
@@ -69,7 +65,6 @@ ingredients/botanical/comfrey-symphytum-officinale.md
 ingredients/botanical/copal-bursera-fagaroides.md
 ingredients/botanical/coriander-coriandrum-sativum.md
 ingredients/botanical/corn-poppy-papaver-rhoeas.md
-ingredients/botanical/cornflower-centaurea-cyanus.md
 ingredients/botanical/cotton-gossypium-barbadense.md
 ingredients/botanical/couch-grass-elymus-repens.md
 ingredients/botanical/cowslip-primula-veris.md
@@ -84,7 +79,6 @@ ingredients/botanical/damiana-turnera-diffusa.md
 ingredients/botanical/dandelion-taraxacum-officinale.md
 ingredients/botanical/date-palm-phoenix-dactylifera.md
 ingredients/botanical/deers-tongue-carphephorus-odoratissimus.md
-ingredients/botanical/devils-bit-scabious-succisa-pratensis.md
 ingredients/botanical/dill-anethum-graveolens.md
 ingredients/botanical/dittany-of-crete-origanum-dictamnus.md
 ingredients/botanical/dock-rumex.md
@@ -124,7 +118,6 @@ ingredients/botanical/geranium-pelargonium.md
 ingredients/botanical/german-chamomile-matricaria-chamomilla.md
 ingredients/botanical/ginger-zingiber-officinale.md
 ingredients/botanical/globeflower-trollius-europaeus.md
-ingredients/botanical/golden-frankincense-boswellia-papyrifera.md
 ingredients/botanical/guggul-commiphora-wightii.md
 ingredients/botanical/gum-arabic-senegalia-senegal.md
 ingredients/botanical/kauri-gum-agathis-australis.md

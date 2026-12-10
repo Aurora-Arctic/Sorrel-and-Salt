@@ -23,7 +23,7 @@ references:
       - folkNames
   - source: ahpa-safety
     locator: p. 257
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -33,7 +33,7 @@ references:
       - description
       - folkNames
   - source: wikipedia-incense
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -43,7 +43,7 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 257
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -60,7 +60,7 @@ variants:
           - form
           - description
       - source: wikipedia-incense
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
 ---
@@ -74,7 +74,3 @@ Guggul is the fragrant gum resin of Commiphora wightii, the Indian bdellium tree
 <!-- audit:grieve-myrrh:Myrrh -->
 
 Does grieve-myrrh under "Myrrh", cited on the entry, describe Commiphora wightii? It may mean Commiphora myrrha instead. The audit found: "Myrrh" is the name of ingredients/botanical/myrrh-commiphora-myrrha.md (Commiphora myrrha). "Myrrh" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:wikipedia-incense:Incense -->
-
-Does wikipedia-incense under "Incense", cited on the entry, the Incense, describe Commiphora wightii? It may mean Boswellia sacra instead. The audit found: "Incense" is the folk name of ingredients/botanical/frankincense-boswellia-sacra.md (Boswellia sacra). "Incense" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.

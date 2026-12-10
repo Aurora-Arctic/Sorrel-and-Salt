@@ -16,7 +16,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Snakeroot, Black"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -49,6 +49,4 @@ Black snakeroot, also called Maryland sanicle, is Sanicula marilandica, a low No
 
 #### Questions for the Curator
 
-<!-- audit:cunningham-herbs:Snakeroot, Black -->
-
-Does cunningham-herbs under "Snakeroot, Black", cited on the entry, describe Sanicula marilandica? It may mean Actaea racemosa instead. The audit found: "Snakeroot, Black" is the folk name of ingredients/botanical/black-cohosh-actaea-racemosa.md (Actaea racemosa). "Snakeroot, Black" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Grieve's page is headed "Sanicle, Wood", "Botanical: Sanicula Europaea (LINN.)", another species. It names this plant in one sentence: "The root of an American species, Sanicula marilandica, contains resin and volatile oil, and has been used with alleged success in intermittent fever and in chorea". It is cited on the entry and on the Root variant, as `unaudited`. Does a sentence that prints the formal name under another species' heading count as `stated`, for that sentence only?

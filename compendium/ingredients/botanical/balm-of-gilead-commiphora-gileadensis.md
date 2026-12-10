@@ -21,7 +21,9 @@ references:
       - description
       - folkNames
   - source: grieve-balsam-of-gilead
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Balsam of Gilead (Botanical: Commiphora Opobalsamum)'
+    resolvedBy: wikipedia-commiphora-gileadensis
     supports:
       - canonicalName
       - description
@@ -34,7 +36,9 @@ variants:
   - form: Resin
     references:
       - source: grieve-balsam-of-gilead
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Balsam of Gilead (Botanical: Commiphora Opobalsamum)'
+        resolvedBy: wikipedia-commiphora-gileadensis
         supports:
           - form
       - source: wikipedia-commiphora-gileadensis
@@ -45,7 +49,9 @@ variants:
     description: Grieve records that the oil was separated from the collected juice in secret and kept under guard in the ruler's stores, yielding roughly a tenth of the juice by quantity, and that a lesser oil was probably made by boiling the leaves and wood in water.
     references:
       - source: grieve-balsam-of-gilead
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Balsam of Gilead (Botanical: Commiphora Opobalsamum)'
+        resolvedBy: wikipedia-commiphora-gileadensis
         supports:
           - form
           - description
@@ -53,7 +59,9 @@ variants:
     description: The dried twigs were known as xylobalsamum. Grieve notes that the wood reached commerce in small pieces of several kinds, and that it soon loses its scent.
     references:
       - source: grieve-balsam-of-gilead
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Balsam of Gilead (Botanical: Commiphora Opobalsamum)'
+        resolvedBy: wikipedia-commiphora-gileadensis
         supports:
           - form
           - description

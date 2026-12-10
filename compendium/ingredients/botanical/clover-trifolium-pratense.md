@@ -9,7 +9,6 @@ elements:
 celestialBodies:
   - Mercury
 zodiacSigns:
-  - Gemini
   - Sagittarius
 folkNames:
   - Shamrock
@@ -18,6 +17,8 @@ folkNames:
   - Three-Leaved Grass
   - Broad Clover
   - Purple Trefoil
+deities:
+  - Gwydion
 categories:
   - Protection
   - Prosperity
@@ -45,7 +46,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Clover"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -54,6 +55,7 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+      - deities
       - description
   - source: wikipedia-trifolium-pratense
     nameBasis: stated
@@ -74,7 +76,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Clover"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -92,7 +94,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Clover"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -107,10 +109,6 @@ Clover here is red clover, a herbaceous short-lived plant of the bean family, wi
 <!-- audit:cunningham-herbs:Clover -->
 
 Does cunningham-herbs under "Clover", cited on the entry, describe Trifolium pratense alone? The heading reads "Trifolium spp.", a genus, and covers two-, three-, four- and five-leaved clovers and white and red clover. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Clover -->
-
-Does kynes-plants under "Clover", cited on the entry, describe Trifolium pratense alone? The heading groups red clover (Trifolium pratense) with white clover (T. repens), and the powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
 
 #### Edit Notes for Claude
 

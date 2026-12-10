@@ -25,7 +25,7 @@ references:
       - description
       - folkNames
   - source: wikipedia-incense
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -34,7 +34,7 @@ variants:
     safetyNotes: Wikipedia's article on borneol, the compound named after this camphor, says it may irritate the eyes, skin and airways and is harmful if swallowed. Short exposure may bring headache, nausea, vomiting, dizziness, light-headedness and fainting; heavier or longer exposure may cause restlessness, poor concentration, irritability and seizures. At the doses used in fine fragrance it barely irritates the skin, but skin contact can sensitise, so that later contact even with small amounts brings an allergic reaction.
     references:
       - source: wikipedia-incense
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: grieve-camphor
@@ -64,7 +64,3 @@ Borneol camphor, or Borneo camphor, is the camphor of Dryobalanops aromatica, a 
 <!-- audit:grieve-camphor:Camphor -->
 
 Does grieve-camphor under "Camphor", cited on the entry, the Resin, the Oil, describe Dryobalanops aromatica? It may mean Camphora officinarum instead. The audit found: "Camphor" is the name of ingredients/botanical/camphor-camphora-officinarum.md (Camphora officinarum). "Camphor" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:wikipedia-incense:Incense -->
-
-Does wikipedia-incense under "Incense", cited on the entry, the Resin, describe Dryobalanops aromatica? It may mean Boswellia sacra instead. The audit found: "Incense" is the folk name of ingredients/botanical/frankincense-boswellia-sacra.md (Boswellia sacra). "Incense" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
