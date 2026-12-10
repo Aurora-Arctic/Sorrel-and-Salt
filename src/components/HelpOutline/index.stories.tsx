@@ -1,4 +1,5 @@
 import type { Meta } from '@storybook/nextjs-vite';
+import type { Route } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import type { RequestHandler } from 'msw';
 import {
@@ -6,6 +7,7 @@ import {
   OrderHelpSubPagesDocument,
   SetHelpArticleShownDocument,
 } from '@/gql/graphql';
+import { keeperHelpEditPath } from '@/lib/help-paths';
 import {
   answerMutation,
   hangOperation,
@@ -29,7 +31,7 @@ const row = (id: string, title: string, over = {}) => ({
   audience: 'public' as const,
   position: 1,
   shown: true,
-  editHref: `/keepers/help/${id}` as const,
+  editHref: keeperHelpEditPath(id) as Route,
   ...over,
 });
 
