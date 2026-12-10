@@ -720,7 +720,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/crosswort-cruciata-laevipes
 - botanical/cudweed-gnaphalium-uliginosum
 - botanical/dogs-mercury-mercurialis-perennis
-- botanical/frostwort-helianthemum-canadense
+- botanical/frostwort-crocanthemum-canadense
 - botanical/garden-arrach-atriplex-hortensis
 - botanical/globe-amaranth-gomphrena-globosa
 - botanical/globe-artichoke-cynara-cardunculus-var-scolymus
