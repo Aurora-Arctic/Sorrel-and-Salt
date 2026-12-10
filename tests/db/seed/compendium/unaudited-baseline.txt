@@ -126,7 +126,6 @@ ingredients/botanical/globeflower-trollius-europaeus.md
 ingredients/botanical/golden-frankincense-boswellia-papyrifera.md
 ingredients/botanical/guggul-commiphora-wightii.md
 ingredients/botanical/gum-arabic-senegalia-senegal.md
-ingredients/botanical/labdanum-cistus-ladanifer.md
 ingredients/botanical/ladys-bedstraw-galium-verum.md
 ingredients/botanical/ladys-mantle-alchemilla-vulgaris.md
 ingredients/botanical/ladys-slipper-cypripedium-parviflorum.md
