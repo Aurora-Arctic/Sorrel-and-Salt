@@ -530,7 +530,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/sticky-fleabane-dittrichia-viscosa
 - botanical/syrian-rue-peganum-harmala
 - botanical/tephrosia-purpurea-tephrosia-purpurea
-- unknown/turbah
+- none/turbah
 - botanical/white-wormwood-artemisia-herba-alba
 - botanical/zygophyllum-simplex-zygophyllum-simplex
 
