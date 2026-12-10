@@ -39,6 +39,4 @@ Orthilia secunda is a low evergreen herb of the heather family with a circumbore
 
 #### Questions for the Curator
 
-Grieve heads the plant "Pyrola secunda" within a page on the Pyrolas, and gives it no medicinal use. The cited Wikipedia revision is titled "Orthilia", the genus page, says the genus has the single species _Orthilia secunda_, and lists _Pyrola secunda_ under "Synonyms". I cite Grieve as `resolved` through that page. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Pyrola%20secunda gives Pyrola secunda L., SYNONYM, accepted key 2888310, which is Orthilia secunda (L.) House (ACCEPTED). Do you accept the Grieve citation as _Orthilia secunda_? My recommendation: yes.
-
 The common name "Pyrola" on this row is a genus name that Grieve applies to several species (_P. rotundifolia_, _P. uniflora_, _P. media_, _P. minor_). I used only the _P. secunda_ paragraph. Do you want the entry named "Pyrola"? My recommendation: yes, as you listed it, with the formal name kept as _Orthilia secunda_.
