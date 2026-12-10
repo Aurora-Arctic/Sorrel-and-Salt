@@ -543,6 +543,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - Checked for everything, CITES included: matched against the CITES Appendices valid from 5 March 2026 (`cites-appendices`) by formal name; the entries that needed an owner decision have an ethics file.
 - botanical/aconitum-carmichaelii-aconitum-carmichaelii
 - botanical/amur-cork-tree-phellodendron-amurense
+- botanical/asiatic-cornelian-cherry-cornus-officinalis
 - botanical/atractylodes-atractylodes-macrocephala
 - botanical/baikal-skullcap-scutellaria-baicalensis
 - botanical/capillary-wormwood-artemisia-capillaris
@@ -556,7 +557,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/chinese-quince-pseudocydonia-sinensis
 - botanical/chinese-yam-dioscorea-polystachya
 - botanical/codonopsis-codonopsis-pilosula
-- botanical/cornelian-cherry-cornus-officinalis
 - botanical/cynomorium-cynomorium
 - botanical/daidai-citrus-daidai
 - botanical/danshen-salvia-miltiorrhiza
