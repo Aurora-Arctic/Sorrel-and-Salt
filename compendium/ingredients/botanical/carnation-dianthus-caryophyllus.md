@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Dianthus caryophyllus
 safetyNotes: Cunningham's health codes for carnation mark it as possibly causing severe skin allergies or dermatitis, and as possibly disturbing the digestive system if used internally.
@@ -48,7 +48,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Carnation"; p. 266
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Carnation (Dianthus carophyllus)
+    resolvedBy: wikipedia-dianthus-caryophyllus
     supports:
       - canonicalName
       - nomenclature
@@ -61,7 +63,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Carnation"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Carnation (Dianthus carophyllus syn. D. coronaries)
+    resolvedBy: wikipedia-dianthus-caryophyllus
     supports:
       - canonicalName
       - nomenclature
@@ -84,13 +88,17 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Carnation"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Carnation (Dianthus carophyllus)
+        resolvedBy: wikipedia-dianthus-caryophyllus
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Carnation"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Carnation (Dianthus carophyllus syn. D. coronaries)
+        resolvedBy: wikipedia-dianthus-caryophyllus
         supports:
           - form
           - description
@@ -99,7 +107,9 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Carnation"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Carnation (Dianthus carophyllus syn. D. coronaries)
+        resolvedBy: wikipedia-dianthus-caryophyllus
         supports:
           - form
           - description
@@ -108,22 +118,16 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Carnation"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Carnation (Dianthus carophyllus syn. D. coronaries)
+        resolvedBy: wikipedia-dianthus-caryophyllus
         supports:
           - form
           - description
+seedUpdate: 9244fde409d151483ee2553d0bda3ddc43426656d38d0e0c6a037afa2123e88d
+overwriteEditor: true
 ---
 
 # Carnation
 
 The carnation, or clove pink, is a Dianthus species native to the Mediterranean region and long cultivated for its fringed, spicy-scented flowers, according to Wikipedia. Cunningham calls it masculine, with the Sun and fire, and lists protection, strength and healing. Worn in Elizabethan times to prevent an untimely death on the scaffold, it serves in protective spells, and red blossoms go on the altar in healing rituals and into sachets and incenses. Kynes adds Jupiter and Saturn, Aries, Capricorn and Sagittarius, and lists confidence, fertility, healing, love, nightmares, peace, truth and more. A few seeds carried help confidence when job hunting, a carnation worn stimulates love interest, and a white carnation held in meditation helps in seeking truth. Both authors print the epithet as carophyllus, and Kynes groups other pinks under the same heading.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Carnation -->
-
-Does cunningham-herbs under "Carnation", cited on the entry, describe Dianthus caryophyllus alone? The heading prints the epithet as "carophyllus", not "caryophyllus". Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Carnation -->
-
-Does kynes-plants under "Carnation", cited on the entry, describe Dianthus caryophyllus alone? The heading prints the epithet as "carophyllus" and groups common pink (D. plumarius) and sweet William (D. barbatus) with it, and the powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.

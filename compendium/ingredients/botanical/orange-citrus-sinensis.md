@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Citrus × sinensis
 elements:
@@ -56,7 +56,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Orange"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -76,7 +76,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Orange"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,7 +98,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Orange"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -115,18 +115,14 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Orange"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
+seedUpdate: ffd7e45ea9ea743095b6a0d006c5fb64c0f59e39f484684114b75c8299c68d67
+overwriteEditor: true
 ---
 
 # Orange
 
-The orange, or sweet orange, is the fruit of a tree in the citrus family. Wikipedia says it is a hybrid of the pomelo and the mandarin, that it originated in southern China, north-east India and Myanmar, and that the earliest mention is in Chinese literature of 314 BC. Cunningham heads his entry with the spelling Citrus sinesis, and gives the Sun and fire, a masculine nature, the other name Love Fruit, and powers of love, divination, luck and money. He uses the peel, seeds and flowers, and orange-flower water. Kynes lists bitter orange and sweet orange under one heading, so her citation is left for the curator. She gives all four elements, the signs Aries, Leo and Sagittarius, the Sun, and deities including Fortuna, Gaia, Hera and Juno. She puts an orange on the altar at the summer solstice, burns a piece of dried peel to boost a spell, and sells fresh and dried oranges, juice, peel, flower essence and essential oil.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Orange -->
-
-Does kynes-plants under "Orange", cited on the entry and the Fruit, Peel and Flower, describe Citrus × sinensis alone? Kynes gives bitter orange (Citrus aurantium) and sweet orange (Citrus × sinensis) under one heading, so her elements, signs, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The orange, or sweet orange, is the fruit of a tree in the citrus family. Wikipedia says it is a hybrid of the pomelo and the mandarin, that it originated in southern China, north-east India and Myanmar, and that the earliest mention is in Chinese literature of 314 BC. Cunningham heads his entry with the spelling Citrus sinesis, and gives the Sun and fire, a masculine nature, the other name Love Fruit, and powers of love, divination, luck and money. He uses the peel, seeds and flowers, and orange-flower water. Kynes lists bitter orange and sweet orange under one heading. She gives all four elements, the signs Aries, Leo and Sagittarius, the Sun, and deities including Fortuna, Gaia, Hera and Juno. She puts an orange on the altar at the summer solstice, burns a piece of dried peel to boost a spell, and sells fresh and dried oranges, juice, peel, flower essence and essential oil.

@@ -31,7 +31,7 @@ The long form of the domain invariants in `CLAUDE.md`. `CLAUDE.md` carries each 
 ## What the compendium says, it sources
 
 - **Every compendium entry and every curated row drawn from somewhere records where**, as `references` rows linked from every row it supports (DESIGN.md §5). An unsourced entry still saves and sits on the keeper's to-do list. A seed list compiled by hand records its sources in its seed doc the same way; without them it is not done.
-- **A formal name is a unique identifier and a common name never is.** A source is cited on an entry only when it prints that formal name, or when its common name maps to exactly one formal name by a cited authority, recorded as `nameBasis: resolved`. Doubt goes to `needs-review` for the owner, never into an `approved` file.
+- **A formal name is a unique identifier and a common name never is.** A source is cited on an entry only when it prints that formal name, or when the name it prints (a common name, a misspelling, or an older synonym) maps to exactly one formal name by a cited authority, recorded as `nameBasis: resolved`. Doubt goes to `needs-review` for the owner, never into an `approved` file.
 - **Seed entries are markdown files under `compendium/`.** The seed updates a landed entry only when its file is marked for update (`seedUpdate`) and no curator or editor has touched the row.
 
 ## An ingredient's identity

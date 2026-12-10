@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Prunus avium
 toxic: true
@@ -64,7 +64,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Cherry"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -97,7 +97,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Cherry"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -116,7 +116,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Cherry"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -132,10 +132,11 @@ variants:
         nameBasis: stated
         supports:
           - form
+          - description
           - safetyNotes
       - source: kynes-plants
         locator: under "Cherry"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -151,18 +152,14 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Cherry"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
+seedUpdate: b1c0da2d60169eff84d34ec61861c58922b1f9c34f4b5552ae2865dc8fcfbea4
+overwriteEditor: true
 ---
 
 # Cherry
 
-Cherry here is the sweet cherry, a tree of the rose family native to western Eurasia, which Wikipedia also calls wild cherry or gean. Cunningham calls it feminine, with Venus and water, and gives love and divination. He ties a strand of hair to a blossoming cherry tree to find love, and threads cherry stones on a red or pink thread for a husband or wife. Kynes groups the sweet cherry with the black cherry and the European bird cherry, so her powers may not belong to one tree alone. She adds fire, Mercury, Artemis, Flora, Pan and Persephone, and lists abundance, creativity, divination, fertility, love, peace, wisdom and transformation. She uses two cherrystones as a charm for romance. Wikipedia says all parts but the ripe fruit are slightly toxic, from cyanogenic glycosides.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Cherry -->
-
-Does kynes-plants under "Cherry", cited on the entry, describe Prunus avium alone? The heading pools the black cherry (Prunus serotina), the European bird cherry (P. padus) and the sweet cherry (P. avium), and the powers and deities are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Cherry here is the sweet cherry, a tree of the rose family native to western Eurasia, which Wikipedia also calls wild cherry or gean. Cunningham calls it feminine, with Venus and water, and gives love and divination. He ties a strand of hair to a blossoming cherry tree to find love, and threads cherry stones on a red or pink thread for a husband or wife. Kynes groups the sweet cherry with the black cherry and the European bird cherry. She adds fire, Mercury, Artemis, Flora, Pan and Persephone, and lists abundance, creativity, divination, fertility, love, peace, wisdom and transformation. She uses two cherrystones as a charm for romance. Wikipedia says all parts but the ripe fruit are slightly toxic, from cyanogenic glycosides.

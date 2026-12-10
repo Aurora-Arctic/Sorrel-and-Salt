@@ -1,13 +1,17 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Iris versicolor
 toxic: true
-safetyNotes: Cunningham marks blue flag Poison, which in his key means never to be used internally or on the skin. Wikipedia says both the leaves and roots are poisonous and can cause stomach and intestinal inflammation, that the rhizomes contain a purgative irritant, and that the sap can cause dermatitis in susceptible people. Kynes says iris is toxic if ingested and that the sap can cause skin irritation. The American Herbal Products Association says plants of the genus are not for use in pregnancy except under the supervision of a qualified healthcare practitioner, that the dose should not be exceeded, and that they may cause nausea or vomiting.
+safetyNotes: Cunningham marks blue flag Poison, which in his key means never to be used internally or on the skin. Wikipedia says both the leaves and roots are poisonous and can cause stomach and intestinal inflammation, that the rhizomes contain a purgative irritant, and that the sap can cause dermatitis in susceptible people. Kynes says iris is toxic if ingested and that the sap can cause skin irritation. The American Herbal Products Association says blue flag is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, that the dose should not be exceeded, and that it may cause nausea or vomiting.
 elements:
   - water
 celestialBodies:
   - Venus
+  - Moon
+zodiacSigns:
+  - Aquarius
+  - Gemini
 folkNames:
   - Flag Lily
   - Fleur-de-Lys
@@ -22,6 +26,12 @@ folkNames:
   - Northern Blue Flag
   - Purple Iris
   - Wild Iris
+deities:
+  - Hera
+  - Horus
+  - Iris
+  - Isis
+  - Juno
 categories:
   - Prosperity
   - Wealth
@@ -32,6 +42,15 @@ categories:
   - Family
   - Home Blessing
   - Adaptability
+  - Communication
+  - Healing
+  - Inspiration
+  - Knowledge
+  - Love
+  - Purification
+  - Release
+  - Success
+  - Wisdom
 references:
   - source: cunningham-herbs
     locator: under "Blue Flag"
@@ -48,18 +67,22 @@ references:
       - description
   - source: kynes-plants
     locator: under "Iris"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
       - folkNames
       - toxic
       - safetyNotes
       - description
       - categories
   - source: ahpa-safety
-    locator: p. 480
-    nameBasis: unresolved
+    locator: p. 480, under "Iris spp."
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-iris-versicolor
@@ -87,13 +110,13 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Iris"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 480
-        nameBasis: unresolved
+        locator: p. 480, under "Iris spp."
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -103,18 +126,10 @@ variants:
           - form
           - toxic
           - safetyNotes
+seedUpdate: 5d9ff3486fd9fad57f96f6383e9222ee2345a326fb63e6c6f1150044e1b0c54d
+overwriteEditor: true
 ---
 
 # Blue Flag
 
-Blue flag is a North American iris of sedge meadows, marshes and streambanks in the eastern United States and Canada. Wikipedia lists harlequin blueflag, larger blue flag, northern blue flag and poison flag among its common names, and purple iris in Great Britain and Ireland. Cunningham calls it feminine, with Venus and water, and lists money. He has the root carried for financial gain and placed in cash registers to increase business. Kynes names blue flag within her Iris heading, which also covers the common flag iris and the yellow iris, and gives prosperity and money for blue flag alone. Her other powers, her deities and her water element belong to the whole heading, so the curator has been asked to settle them. Cunningham, Kynes, Wikipedia and the American Herbal Products Association all record hazards, set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Iris -->
-
-Does kynes-plants under "Iris", cited on the entry, describe Iris versicolor alone? Kynes heads blue flag, the common flag iris (Iris germanica) and the yellow iris (I. pseudacorus) together, so her water element, signs, planets, deities and powers may belong to any of them. Only her prosperity and money power is marked as blue flag's. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Iris spp. -->
-
-Does ahpa-safety under "Iris spp.", cited on the safety notes, describe Iris versicolor alone? The monograph covers Iris versicolor and Iris virginica together under a genus heading. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Blue flag is a North American iris of sedge meadows, marshes and streambanks in the eastern United States and Canada. Wikipedia lists harlequin blueflag, larger blue flag, northern blue flag and poison flag among its common names, and purple iris in Great Britain and Ireland. Cunningham calls it feminine, with Venus and water, and lists money. He has the root carried for financial gain and placed in cash registers to increase business. Kynes names blue flag within her Iris heading, which also covers the common flag iris and the yellow iris, and gives prosperity and money for blue flag alone. Her other powers, her signs, her deities and her water element are given for the whole heading. Cunningham, Kynes, Wikipedia and the American Herbal Products Association all record hazards, set out in the safety notes.

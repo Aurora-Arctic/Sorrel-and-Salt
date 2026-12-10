@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Syzygium aromaticum
 safetyNotes: The American Herbal Products Association says not to exceed the recommended dose, and notes that this concern rests on the higher doses used as medicine.
@@ -47,7 +47,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Clove"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -88,7 +88,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Clove"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -113,14 +113,10 @@ variants:
         supports:
           - form
           - description
+seedUpdate: eb07cf481c6f1e3f6d063e5084934de241c9cf22e9f2d9a29c96bb8ef5cdee85
+overwriteEditor: true
 ---
 
 # Clove
 
 Clove is the dried, unopened flower bud of an evergreen tree of the myrtle family, native to Indonesia. Its name comes from the Latin for nail. Cunningham calls it masculine, with Jupiter and fire, and gives protection, exorcism, love and money. Burned as incense, cloves are meant to attract riches, drive off hostile forces, purify the area and stop others gossiping about you. Worn or carried, they draw the opposite sex and comfort the bereaved. Kynes adds air and earth, Apollo, Horus, Osiris and Ra, and says cloves were worn on children in northern India against evil and illness. She uses clove to purify sacred space and, in candle magic, to remove negativity.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Clove -->
-
-Does cunningham-herbs under "Clove", cited on the entry, describe Syzygium aromaticum alone? The heading prints the formal name as "Eugenia carophyllus", a misspelling, and lists two other names for the same tree. Settle it as `stated` or `resolved` from the source, or replace the citation.

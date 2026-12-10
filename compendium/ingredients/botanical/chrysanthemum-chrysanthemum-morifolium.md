@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Chrysanthemum morifolium
 toxic: true
@@ -37,7 +37,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Chrysanthemum"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Chrysanthemum (Chrysanthemum sinense, C. spp.)
+    resolvedBy: ahpa-safety
     supports:
       - canonicalName
       - nomenclature
@@ -50,7 +52,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Chrysanthemum"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -76,13 +78,15 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Chrysanthemum"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Chrysanthemum (Chrysanthemum sinense, C. spp.)
+        resolvedBy: ahpa-safety
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Chrysanthemum"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -97,22 +101,14 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chrysanthemum"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
+seedUpdate: 8d3c4cd49fe47afeba3577d2bd308ed020cb6b4307800be9ac9ec3c0cf5e6453
+overwriteEditor: true
 ---
 
 # Chrysanthemum
 
 Chrysanthemum here is the florist's chrysanthemum, a late-season flower of the daisy family that Wikipedia's genus page says blooms in autumn and is native mainly to East Asia. Cunningham marks it Poison and calls it masculine, with the Sun and fire. He gives protection: wearing the flowers guards against the wrath of the gods, and grown in the garden they guard it from evil spirits. Kynes groups the common chrysanthemum with the garland chrysanthemum (Glebionis coronaria) and lists Leo, Mercury, Amaterasu, Apollo, Athena, Hecate and Medea. She adds home, grief, inspiration, love, release and truth. She places a white chrysanthemum on the altar for truth, and sets petals on water to let go.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Chrysanthemum -->
-
-Does cunningham-herbs under "Chrysanthemum", cited on the entry, describe Chrysanthemum morifolium alone? The heading reads "Chrysanthemum sinense, C. spp.", which includes a species-group label. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Chrysanthemum -->
-
-Does kynes-plants under "Chrysanthemum", cited on the entry, describe Chrysanthemum morifolium alone? The heading pools the common chrysanthemum (C. morifolium) with the garland chrysanthemum (Glebionis coronaria), and the powers and deities are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.

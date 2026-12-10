@@ -145,7 +145,6 @@ ingredients/botanical/life-everlasting-pseudognaphalium-obtusifolium.md
 ingredients/botanical/lilac-syringa-vulgaris.md
 ingredients/botanical/lily-lilium.md
 ingredients/botanical/lily-of-the-valley-convallaria-majalis.md
-ingredients/botanical/lime-citrus-aurantiifolia.md
 ingredients/botanical/linden-tilia-europaea.md
 ingredients/botanical/liquorice-glycyrrhiza-glabra.md
 ingredients/botanical/liverwort-anemone-hepatica.md

@@ -1,8 +1,8 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Origanum vulgare
-safetyNotes: The AHPA handbook says allergic sensitivity to oregano has been reported.
+safetyNotes: The AHPA handbook, in its entry for Origanum vulgare ssp. hirtum, says allergic sensitivity to oregano has been reported.
 elements:
   - air
   - fire
@@ -37,7 +37,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Oregano and Marjoram"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -46,8 +46,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 610
-    nameBasis: unresolved
+    locator: p. 610, in the entry for Origanum vulgare ssp. hirtum
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-origanum-vulgare
@@ -62,13 +62,13 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Oregano and Marjoram"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 610
-        nameBasis: unresolved
+        locator: p. 610, in the entry for Origanum vulgare ssp. hirtum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -77,25 +77,17 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Oregano and Marjoram"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
+seedUpdate: fcc216e72e427c93c0a3420c35d3d45a25f5779ad8886bbacb1c9e2cea726cb9
+overwriteEditor: true
 ---
 
 # Oregano
 
-Oregano, sometimes called wild marjoram, is a woody perennial of the mint family, native to the Mediterranean region and naturalised across the temperate Northern Hemisphere. Wikipedia says its flowers can be white, pink or light purple, and that it is widely used as a culinary herb. Cunningham has no entry for it. Kynes treats oregano and sweet marjoram under one heading, so her citation is left for the curator. She gives the elements air and fire, with Mars for oregano and Mercury, the signs Aries, Gemini, Libra and Virgo, and the deities Aphrodite and Venus. Her powers include healing, love, peace, prosperity, protection, psychic abilities, purification and release. She places either herb on a Samhain altar when a loved one dies, to comfort them on the journey through the afterlife, and sells essential oil, fresh leaves and stems, and cut dried leaves. The AHPA handbook records that allergic sensitivity to oregano has been reported.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Oregano and Marjoram -->
-
-Does kynes-plants under "Oregano and Marjoram", cited on the entry, the Leaf and the Oil, describe Origanum vulgare alone? Kynes gives oregano and sweet marjoram (Origanum majorana) under one heading, so her elements, signs, planets and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Origanum vulgare ssp. hirtum -->
-
-Does ahpa-safety under "Origanum vulgare ssp. hirtum", cited on the entry and the Leaf, describe Origanum vulgare alone? The AHPA monograph is headed with the subspecies hirtum, so its allergy note may belong to that subspecies rather than to the species as a whole. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Oregano, sometimes called wild marjoram, is a woody perennial of the mint family, native to the Mediterranean region and naturalised across the temperate Northern Hemisphere. Wikipedia says its flowers can be white, pink or light purple, and that it is widely used as a culinary herb. Cunningham has no entry for it. Kynes treats oregano and sweet marjoram under one heading. She gives the elements air and fire, with Mars for oregano and Mercury, the signs Aries, Gemini, Libra and Virgo, and the deities Aphrodite and Venus. Her powers include healing, love, peace, prosperity, protection, psychic abilities, purification and release. She places either herb on a Samhain altar when a loved one dies, to comfort them on the journey through the afterlife, and sells essential oil, fresh leaves and stems, and cut dried leaves. The AHPA handbook records that allergic sensitivity to oregano has been reported.
 
 #### Edit Notes for Claude
 
