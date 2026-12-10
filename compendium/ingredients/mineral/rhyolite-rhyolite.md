@@ -48,5 +48,3 @@ Rhyolite is a volcanic rock, formed when silica-rich lava cools quickly at the s
 #### Questions for the Curator
 
 Rhyolite is a volcanic rock, not a mineral species (Wikipedia lead, line 14). The roster gives nomenclature 'mineral', which follows the repo's marble precedent; the curator should confirm.
-
-Hall is the only book read for correspondences; Cunningham has no entry.

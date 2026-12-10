@@ -293,7 +293,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - chemical/saltpetre-potassium-nitrate
 - chemical/silver-silver
 - chemical/sugar-sucrose
-- chemical/sulphur-sulphur
+- chemical/sulfur-sulfur
 - chemical/tin-tin
 - fungal/beard-lichen-usnea
 - fungal/fairy-ring-mushroom-marasmius-oreades
