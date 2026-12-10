@@ -709,7 +709,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/babys-breath-gypsophila-paniculata
 - botanical/black-bryony-dioscorea-communis
 - botanical/brooklime-veronica-beccabunga
-- botanical/bush-basil-ocimum-minimum
+- botanical/bush-basil-ocimum-basilicum-var-minimum
 - botanical/butchers-broom-ruscus-aculeatus
 - botanical/butterbur-petasites-hybridus
 - botanical/calamint-clinopodium-nepeta

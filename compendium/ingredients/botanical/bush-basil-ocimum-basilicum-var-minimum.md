@@ -1,20 +1,25 @@
 ---
 status: approved
 nomenclature: botanical
-canonicalName: Ocimum minimum
+canonicalName: Ocimum basilicum var. minimum
 folkNames:
   - Manjerico
 references:
-  - source: grieve-basil-bush
-    nameBasis: resolved
-    headedAs: Ocymum minumum
-    resolvedBy: wikipedia-ocimum-minimum
-    supports:
-      - description
-  - source: wikipedia-ocimum-minimum
+  - source: powo-ocimum-minimum
     nameBasis: stated
     supports:
       - canonicalName
+  - source: grieve-basil-bush
+    nameBasis: resolved
+    headedAs: Ocymum minumum
+    resolvedBy: powo-ocimum-minimum
+    supports:
+      - description
+  - source: wikipedia-ocimum-minimum
+    nameBasis: resolved
+    headedAs: Ocimum minimum
+    resolvedBy: powo-ocimum-minimum
+    supports:
       - description
       - folkNames
 variants:
@@ -24,7 +29,7 @@ variants:
       - source: grieve-basil-bush
         nameBasis: resolved
         headedAs: Ocymum minumum
-        resolvedBy: wikipedia-ocimum-minimum
+        resolvedBy: powo-ocimum-minimum
         supports:
           - form
           - description
