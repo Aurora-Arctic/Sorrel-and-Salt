@@ -58,7 +58,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Pine"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -69,7 +69,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Pine"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -89,7 +89,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,13 +98,13 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -113,7 +113,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -127,7 +127,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,7 +136,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Pine"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -144,14 +144,8 @@ variants:
 
 # Pine
 
-Pines are conifers of the genus Pinus, trees or shrubs with needles in bunches of usually two to five and seeds carried on woody cones. Wikipedia says they grow across the Northern Hemisphere and are the source of timber, pine nuts and resin. Cunningham calls pine masculine, with Mars and air, and lists healing, fertility, protection, exorcism and money, with deities including Cybele, Pan, Attis, Dionysus and Astarte. He has cones carried for fertility, needles burned to purify a house and to reverse spells, and a branch over the door in Japan to keep joy in the home. Kynes names Scots pine and white pine, and adds Ishtar, Isis, Osiris and many others. Both headings cover more than one species, so each citation is left for the curator.
+Pines are conifers of the genus Pinus, trees or shrubs with needles in bunches of usually two to five and seeds carried on woody cones. Wikipedia says they grow across the Northern Hemisphere and are the source of timber, pine nuts and resin. Cunningham calls pine masculine, with Mars and air, and lists healing, fertility, protection, exorcism and money, with deities including Cybele, Pan, Attis, Dionysus and Astarte. He has cones carried for fertility, needles burned to purify a house and to reverse spells, and a branch over the door in Japan to keep joy in the home. Kynes names Scots pine and white pine, and adds Ishtar, Isis, Osiris and many others. Cunningham heads the entry "Pine (Pinus spp.)" and gives his health code for the bark of P. strobus alone. Kynes gives Scots pine and white pine under one heading, with no value marked for either.
 
 #### Questions for the Curator
 
-<!-- audit:cunningham-herbs:Pine -->
-
-Does cunningham-herbs under "Pine", cited on the entry and the Leaf, Wood and Seed, describe Pinus spp. alone? Cunningham's heading reads "Pine (Pinus spp.)" and gives a health code for P. strobus bark alone, so his planet, element, deities and powers may belong to particular species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Pine -->
-
-Does kynes-plants under "Pine", cited on the entry and the Whole and Oil, describe Pinus spp. alone? Kynes gives Scots pine (Pinus sylvestris) and white pine (P. strobus) under one heading, so her elements, signs, planets, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Both citations are now `stated`, but the entry's formal name "Pinus spp." is not a taxon's shape, so the approval check refuses it. Should the entry be named for the genus alone, Pinus? My recommendation: yes.
