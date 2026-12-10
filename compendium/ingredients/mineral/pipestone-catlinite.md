@@ -44,6 +44,8 @@ variants:
         nameBasis: unaudited
         supports:
           - form
+seedUpdate: 20fa79a3676edaaa4ac1f84f984e64852eb01d39a962040d4b153a3a54e7ffdd
+overwriteEditor: true
 ---
 
 # Pipestone

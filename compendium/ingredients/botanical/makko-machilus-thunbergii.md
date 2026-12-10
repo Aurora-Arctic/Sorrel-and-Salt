@@ -33,6 +33,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 2543ec4b95bb30c9493738e9fe063dccff9b97cd2aca85ec3c704ceeb5ad2b1d
+overwriteEditor: true
 ---
 
 # Makko
