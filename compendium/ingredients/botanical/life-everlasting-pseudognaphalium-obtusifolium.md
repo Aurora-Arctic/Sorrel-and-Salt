@@ -63,6 +63,7 @@ variants:
           - form
           - description
 seedUpdate: 6cb2ca1e3372e0d10055d1dcb5278cea39ba9c13f51133ea9419168ba3731dcd
+overwriteEditor: true
 ---
 
 # Life Everlasting

@@ -82,6 +82,7 @@ variants:
           - description
           - safetyNotes
 seedUpdate: 41b134e8d9f89371e44b9cf1d8fa9422c01ff89e666538774b6f1defbf988c7a
+overwriteEditor: true
 ---
 
 # Beet

@@ -57,6 +57,7 @@ variants:
           - form
           - description
 seedUpdate: a12d5d820e92656d146e19ad2e5a836ff9383de7a5d962487fac8dd74e6d41dc
+overwriteEditor: true
 ---
 
 # Charcoal
