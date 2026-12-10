@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Centaurium erythraea
 safetyNotes: The American Herbal Products Association reports an animal study indicating diuretic effects after several days of giving centaury.
@@ -41,7 +41,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Centaury"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Centaury (Erythraea centaurium, Centaurium spp. erythraea)
+    resolvedBy: wikipedia-centaurium-erythraea
     supports:
       - canonicalName
       - nomenclature
@@ -81,7 +83,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Centaury"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Centaury (Erythraea centaurium, Centaurium spp. erythraea)
+        resolvedBy: wikipedia-centaurium-erythraea
         supports:
           - form
           - description
@@ -111,9 +115,3 @@ variants:
 # Centaury
 
 Centaury is a small bitter herb with pink flowers, known as common or European centaury. Cunningham calls it masculine, with the Sun and fire, and says its smoke drives off snakes, though his heading groups several species. Kynes names Centaurium erythraea, with the synonyms C. minus and Erythraea centaurium, and gives fire, Leo, Sagittarius, Jupiter, Saturn and the Sun, with Adonis, Apollo, Horus and Ra. She lists banishing, healing, intuition, knowledge, protection, psychic work and strength. She places three flowering sprigs on the altar and keeps a jar of the powdered herb in the workspace while developing a skill. She tells how the centaur Chiron healed himself with it, and says it is strongest picked on Beltane.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Centaury -->
-
-Does cunningham-herbs under "Centaury", cited on the entry, describe Centaurium erythraea alone? The heading reads "Erythraea centaurium, Centaurium spp. erythraea", which pools species. Settle it as `stated` or `resolved` from the source, or replace the citation.

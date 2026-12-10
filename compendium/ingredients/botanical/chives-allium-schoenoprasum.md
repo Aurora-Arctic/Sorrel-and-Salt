@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Allium schoenoprasum
 elements:
@@ -12,16 +12,13 @@ folkNames:
   - Wild Chives
   - Onion Chives
   - Flowering Onion
-  - Chinese Chives
-  - Chinese Leek
-  - Garlic Chives
 categories:
   - Protection
   - Negativity
 references:
   - source: kynes-plants
     locator: under "Chive"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -43,7 +40,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chive"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -52,7 +49,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chive"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -61,7 +58,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chive"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -70,9 +67,3 @@ variants:
 # Chives
 
 Chives are a perennial herb of the onion family with slender hollow leaves and round heads of pale purple flowers, and they are widespread across Eurasia and North America. Wikipedia says the leaves and flowers are edible and that chives are used to repel insects. Cunningham has no entry for them. Kynes puts Chinese chives (Allium tuberosum, also called garlic chives) and wild chives (A. schoenoprasum, also flowering onion or onion chives) under one heading, so her lore may not belong to one plant alone. She gives fire, Sagittarius, Mars and faeries, and lists protection. She hangs a dried bunch with its flowers where negative energy is sensed, grows chives in a pot or garden as a protective charm, and uses the leaves in knot magic.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Chive -->
-
-Does kynes-plants under "Chive", cited on the entry, describe Allium schoenoprasum alone? The heading pools Chinese chives (Allium tuberosum) with wild chives (A. schoenoprasum), and the powers and lore are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.

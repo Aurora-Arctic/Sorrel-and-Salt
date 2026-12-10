@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Ricinus communis
 toxic: true
@@ -17,7 +17,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Castor"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Castor (Ricinus communes)
+    resolvedBy: ahpa-safety
     supports:
       - canonicalName
       - nomenclature
@@ -48,7 +50,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Castor"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Castor (Ricinus communes)
+        resolvedBy: ahpa-safety
         supports:
           - form
           - toxic
@@ -68,7 +72,7 @@ variants:
           - toxic
           - safetyNotes
   - form: Oil
-    description: The pressed oil is the form sold in shops. The American Herbal Products Association notes that ricin is removed in extracting it.
+    description: The American Herbal Products Association names the seed oil as the part used, and notes that ricin is removed in extracting it.
     safetyNotes: The American Herbal Products Association lists the oil as a stimulant laxative, not for use in pregnancy or with intestinal conditions, and not for more than 8 consecutive days.
     references:
       - source: ahpa-safety
@@ -76,15 +80,10 @@ variants:
         nameBasis: stated
         supports:
           - form
+          - description
           - safetyNotes
 ---
 
 # Castor
 
 Castor is a tall plant of the spurge family, grown for its mottled seeds, from which castor oil is pressed. Cunningham, who prints the species name as Ricinus communes, marks it Poison and gives it one power, protection. He says castor beans guard against the evil eye and all negativity, and that they absorb evil. His folk names include Palma Christi, Mamona and Makula Kula. The seeds contain ricin and are highly poisonous, and ricin is present in lower amounts through the rest of the plant. The American Herbal Products Association notes that ricin is removed in extracting the oil.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Castor -->
-
-Does cunningham-herbs under "Castor", cited on the entry, describe Ricinus communis alone? The heading prints the epithet as "communes", not "communis". Settle it as `stated` or `resolved` from the source, or replace the citation.

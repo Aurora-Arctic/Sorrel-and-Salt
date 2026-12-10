@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Citrus medica
 elements:
@@ -16,7 +16,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Citron"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Citron (Citnus medica)
+    resolvedBy: wikipedia-citron
     supports:
       - canonicalName
       - nomenclature
@@ -37,7 +39,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Citron"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Citron (Citnus medica)
+        resolvedBy: wikipedia-citron
         supports:
           - form
           - description
@@ -46,9 +50,3 @@ variants:
 # Citron
 
 Citron is a large fragrant citrus fruit with a thick, coarse rind, resembling a lemon but larger. Wikipedia says it is one of the original citrus fruits from which the other kinds developed, and that it is used in cooking, traditional medicine, perfume and religious offerings. Cunningham, who misprints the genus as Citnus, calls it masculine, with the Sun and air, and gives psychic powers and healing. He says that eating the citron increases psychic powers, and that it is used in healing spells and incenses. He lists the folk names sukake, forbidden fruit and rough lemon. Kynes has no entry for citron.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Citron -->
-
-Does cunningham-herbs under "Citron", cited on the entry, describe Citrus medica alone? The heading prints the formal name as "Citnus medica", a misspelling of the genus. Settle it as `stated` or `resolved` from the source, or replace the citation.

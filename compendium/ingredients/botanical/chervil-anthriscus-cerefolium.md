@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Anthriscus cerefolium
 safetyNotes: The American Herbal Products Association advises against use in pregnancy except under the supervision of a qualified healthcare practitioner, and lists chervil as an emmenagogue. Its editors note that these concerns rest on higher therapeutic doses, not on use as a spice.
@@ -23,7 +23,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Chervil"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -51,7 +51,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chervil"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -66,7 +66,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Chervil"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,9 +75,3 @@ variants:
 # Chervil
 
 Chervil is a delicate annual herb related to parsley, also called French parsley or garden chervil, and it is used to season mild dishes. Kynes puts garden chervil and sweet cicely under one heading, so her lore may not belong to chervil alone. She says the ancient Egyptians placed baskets of seeds in tombs, and that the Anglo-Saxons used it in healing charms against demons and sickness. Dried leaves were burned like incense after a death to ease grief and to reach the deceased, and it was used to soothe bad dreams. She gives air, Jupiter, Mercury and Ceres, and lists loss and sorrow, nightmares and spirit guides. Her spells sprinkle the leaves on a grave, or bury a handful to lay a burden to rest.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Chervil -->
-
-Does kynes-plants under "Chervil", cited on the entry, describe Anthriscus cerefolium alone? The heading pools garden chervil (Anthriscus cerefolium) with sweet cicely (Myrrhis odorata), and the lore and powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.

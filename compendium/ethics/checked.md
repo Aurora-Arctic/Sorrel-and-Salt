@@ -455,7 +455,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/guduchi-tinospora-cordifolia
 - botanical/gymnema-gymnema-sylvestre
 - botanical/haritaki-terminalia-chebula
-- botanical/heartleaf-bergenia-bergenia-ciliata
 - botanical/himalayan-barberry-berberis-aristata
 - botanical/indian-copperleaf-acalypha-indica
 - botanical/indian-valerian-valeriana-jatamansi
@@ -477,6 +476,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/veldt-grape-cissus-quadrangularis
 - botanical/velvet-bean-mucuna-pruriens
 - botanical/vidanga-embelia-ribes
+- botanical/winter-begonia-bergenia-ciliata
 - botanical/yellow-nailwort-barleria-prionitis
 - unknown/ashtadhatu
 - unknown/banalinga
@@ -540,6 +540,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - Checked for everything, CITES included: matched against the CITES Appendices valid from 5 March 2026 (`cites-appendices`) by formal name; the entries that needed an owner decision have an ethics file.
 - botanical/aconitum-carmichaelii-aconitum-carmichaelii
 - botanical/amur-cork-tree-phellodendron-amurense
+- botanical/asiatic-cornelian-cherry-cornus-officinalis
 - botanical/atractylodes-atractylodes-macrocephala
 - botanical/baikal-skullcap-scutellaria-baicalensis
 - botanical/capillary-wormwood-artemisia-capillaris
@@ -548,12 +549,11 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/chinese-foxglove-rehmannia-glutinosa
 - botanical/chinese-goldthread-coptis-chinensis
 - botanical/chinese-liquorice-glycyrrhiza-uralensis
-- botanical/chinese-motherwort-leonurus-japonicus
+- botanical/chinese-motherwort-paraleonurus-japonicus
 - botanical/chinese-mugwort-artemisia-argyi
 - botanical/chinese-quince-pseudocydonia-sinensis
 - botanical/chinese-yam-dioscorea-polystachya
 - botanical/codonopsis-codonopsis-pilosula
-- botanical/cornelian-cherry-cornus-officinalis
 - botanical/cynomorium-cynomorium
 - botanical/daidai-citrus-daidai
 - botanical/danshen-salvia-miltiorrhiza
@@ -700,7 +700,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/babys-breath-gypsophila-paniculata
 - botanical/black-bryony-dioscorea-communis
 - botanical/brooklime-veronica-beccabunga
-- botanical/bush-basil-ocimum-minimum
+- botanical/bush-basil-ocimum-basilicum-var-minimum
 - botanical/butchers-broom-ruscus-aculeatus
 - botanical/butterbur-petasites-hybridus
 - botanical/calamint-clinopodium-nepeta
@@ -711,7 +711,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/crosswort-cruciata-laevipes
 - botanical/cudweed-gnaphalium-uliginosum
 - botanical/dogs-mercury-mercurialis-perennis
-- botanical/frostwort-helianthemum-canadense
+- botanical/frostwort-crocanthemum-canadense
 - botanical/garden-arrach-atriplex-hortensis
 - botanical/globe-amaranth-gomphrena-globosa
 - botanical/globe-artichoke-cynara-cardunculus-var-scolymus

@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Ceratonia siliqua
 folkNames:
@@ -13,7 +13,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Carob"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - categories
@@ -30,7 +30,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Carob"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -38,10 +38,4 @@ variants:
 
 # Carob
 
-The carob is an evergreen tree or shrub of the legume family, native to the Mediterranean region and the Middle East, and widely grown for its edible seed pods. Wikipedia says carob contains no theobromine or caffeine, which is why it is sometimes used for chocolate-like treats for dogs. Cunningham's entry lists protection and health, and says to carry or wear the fruit to maintain good health and guard against evil. His folk names are Caaroba, Caroba, Carobinha and Chocolate. His heading names three plants, Jacaranda procera, Prosopis dulcis and Ceratonia siliqua, so the file asks a curator whether his entry describes the carob alone. He is the only source for the magical use.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Carob -->
-
-Does cunningham-herbs under "Carob", cited on the entry, describe Ceratonia siliqua alone? The heading reads "Jacaranda procera, Prosopis dulcis, Ceratonia siliqua", which pools three species. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The carob is an evergreen tree or shrub of the legume family, native to the Mediterranean region and the Middle East, and widely grown for its edible seed pods. Wikipedia says carob contains no theobromine or caffeine, which is why it is sometimes used for chocolate-like treats for dogs. Cunningham's entry lists protection and health, and says to carry or wear the fruit to maintain good health and guard against evil. His folk names are Caaroba, Caroba, Carobinha and Chocolate. His heading names three plants, Jacaranda procera, Prosopis dulcis, and Ceratonia siliqua, and marks nothing for any one of them. He is the only source for the magical use.

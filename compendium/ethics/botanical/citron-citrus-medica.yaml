@@ -1,14 +1,14 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/citron-citrus-medica
-status: needs-review
+status: approved
 listings:
   - list: iucn
-    name: IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox
-    value: LC
+    name: IUCN Red List of Threatened Species
+    value: Least Concern
     listedAs: Citrus medica
     scope: global
     nameBasis: stated
-    source: wikipedia-iucn-citrus-medica
-    locator: 'Taxobox: status = LC, status_system = IUCN3.1; its status_ref reads: (no assessment named)'
+    source: iucn-citrus-medica
+    locator: 'Assessment e.T62041221A62041228, headed "Citron" with Citrus medica beneath it: Least Concern, scope Global, assessed 23 April 2020, published 2021'
 questions:
-  - 'The assessment Wikipedia names for Citrus medica is not identified by title (the cited assessment is titled "null"). Raw status_ref: Plummer, J. 2021. Citrus medica. The IUCN Red List of Threatened Species 2021: e.T62041221A62041228. Downloaded on 6 September 2021.. Recommendation: do not list until the assessment is read for Citrus medica.'
+  - "Checked 2026-12-10: the owner's signed-in browser session read the assessment page on iucnredlist.org and reported the values recorded above. I did not read the site myself. The page lists no regional and no previous assessments. The row replaces one copied from Wikipedia's taxobox (source wikipedia-iucn-citrus-medica, status LC), whose cited assessment could not be read by title; the category is the same."
