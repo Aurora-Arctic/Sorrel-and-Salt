@@ -50,6 +50,4 @@ Ipecacuanha is a slow-growing, small shrubby plant of the madder family, which W
 
 #### Questions for the Curator
 
-Grieve prints the botanical heading "Psychotria Ipecacuanha (STOKES)", with the caption "Cephaelis Ipecacuanha". The cited Wikipedia page for _Carapichea ipecacuanha_ lists _Psychotria ipecacuanha_ and _Cephaelis ipecacuanha_ as synonyms, so I cite Grieve as `resolved` via Wikipedia, which is not a nomenclatural authority such as POWO. Do you accept? My recommendation: yes. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Psychotria%20ipecacuanha gives _Psychotria ipecacuanha_ (Brot.) Standl., SYNONYM, accepted key 2921359, which is _Carapichea ipecacuanha_ (Brot.) L.Andersson (ACCEPTED).
-
 I set `toxic: true` on the entry and the Root form because Grieve writes "Toxic doses cause gastro-enteritis, cardiac failure" and "The toxic action of Emetine on the heart must be watched". Do you accept the flag? My recommendation: yes.
