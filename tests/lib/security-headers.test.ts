@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { contentSecurityPolicy, securityHeaders } from '@/lib/security-headers';
 import { COMPENDIUM_REVALIDATE_SECONDS } from '@/lib/compendium-revalidate';
 import { nextConfig } from '../../next.config';
+import { sourcesOf } from '../support/content-security-policy';
 
 // Next reads a `source` as path-to-regexp; the rules here are one regex group, which a RegExp
 // reads too. Without `rules`, the config's own, which the test run reads as production.
@@ -49,6 +50,31 @@ function directivesOf(policy: string | undefined): Set<string> {
   return new Set((policy ?? '').split(';').map((directive) => directive.trim()));
 }
 
+/** An invented nonce; the proxy makes a random one per request. */
+const NONCE = 'VGVzdHdvcnROb25jZQ==';
+
+/** Pages, public and signed-in, and an address no page matches, which the site's not-found page answers. */
+const PAGE_PATHS = [
+  '/',
+  '/compendium',
+  '/coven/some-coven',
+  '/keepers/people',
+  '/support/request',
+  '/testwort-no-such-page',
+];
+
+/** How many of the rules that match a path set a Content-Security-Policy. */
+function policyRulesFor(
+  path: string,
+  rules: { source: string; headers: { key: string; value: string }[] }[],
+): number {
+  return rules.filter(
+    (rule) =>
+      new RegExp(`^${rule.source}$`).test(path) &&
+      rule.headers.some(({ key }) => key.toLowerCase() === 'content-security-policy'),
+  ).length;
+}
+
 /** The feature names a Permissions-Policy value sets, mapped to their allow lists. */
 function permissionsNamed(policy: string | undefined): Map<string, string> {
   const named = new Map<string, string>();
@@ -78,14 +104,13 @@ describe('security headers', () => {
     '%s carries the page headers',
     async (path) => {
       const headers = await headersFor(path);
-      expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
       expect(headers['x-content-type-options']).toBe('nosniff');
       expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     },
   );
 
   it('names its sources and allows neither a blanket source nor eval in production', () => {
-    const policy = contentSecurityPolicy(false);
+    const policy = contentSecurityPolicy(false, NONCE);
     expect(policy).toContain("default-src 'self'");
     expect(policy).toContain("object-src 'none'");
     expect(policy).toContain("base-uri 'self'");
@@ -94,7 +119,63 @@ describe('security headers', () => {
   });
 
   it('allows eval only in development', () => {
-    expect(contentSecurityPolicy(true)).toContain('unsafe-eval');
+    expect(contentSecurityPolicy(true, NONCE)).toContain('unsafe-eval');
+  });
+
+  // An injected inline script runs only if it carries the nonce the page was sent.
+  it.each([false, true])(
+    'lets scripts run by the nonce it is given, not as any inline script (development: %s)',
+    (development) => {
+      const scripts = sourcesOf(contentSecurityPolicy(development, NONCE), 'script-src');
+      expect(scripts).toContain(`'nonce-${NONCE}'`);
+      expect(scripts).not.toContain("'unsafe-inline'");
+    },
+  );
+
+  it('names a different nonce for a different request', () => {
+    const other = 'T3RoZXJUZXN0d29ydA==';
+    expect(sourcesOf(contentSecurityPolicy(false, other), 'script-src')).toContain(
+      `'nonce-${other}'`,
+    );
+    expect(sourcesOf(contentSecurityPolicy(false, other), 'script-src')).not.toContain(
+      `'nonce-${NONCE}'`,
+    );
+  });
+
+  // React debugging tools in development need eval, beside the nonce.
+  it('keeps eval in development under the nonce policy', () => {
+    const scripts = sourcesOf(contentSecurityPolicy(true, NONCE), 'script-src');
+    expect(scripts).toContain(`'nonce-${NONCE}'`);
+    expect(scripts).toContain("'unsafe-eval'");
+    expect(sourcesOf(contentSecurityPolicy(false, NONCE), 'script-src')).not.toContain(
+      "'unsafe-eval'",
+    );
+  });
+
+  // React `style` attributes cannot carry a nonce.
+  it('keeps inline styles allowed', () => {
+    expect(sourcesOf(contentSecurityPolicy(false, NONCE), 'style-src')).toContain(
+      "'unsafe-inline'",
+    );
+  });
+
+  // The proxy sends a page its policy with a fresh nonce; a static rule here would be a second header, without it.
+  it.each([false, true])(
+    'gives no page a static policy from the config (development: %s)',
+    (development) => {
+      const rules = securityHeaders(development);
+      // Precondition: the counter finds a policy rule where one is set.
+      if (!development) expect(policyRulesFor('/api/graphql', rules)).toBe(1);
+      for (const path of PAGE_PATHS) expect(policyRulesFor(path, rules)).toBe(0);
+    },
+  );
+
+  it.each(API_ROUTE_PATHS)('sends %s exactly one policy, the strict one', async (path) => {
+    const rules = (await nextConfig.headers?.()) ?? [];
+    expect(policyRulesFor(path, rules)).toBe(1);
+    expect((await headersFor(path))['content-security-policy']).toBe(
+      API_POLICY_DIRECTIVES.join('; '),
+    );
   });
 
   it('leaves HSTS to Vercel, which already sends it on the production domain', async () => {
@@ -173,7 +254,6 @@ describe('security headers', () => {
     const view = await headersFor('/support/request');
     expect(view['cache-control']).toContain('no-store');
     expect(view['referrer-policy']).toBe('no-referrer');
-    expect(view['content-security-policy']).toContain("frame-ancestors 'none'");
 
     expect((await headersFor('/support'))['cache-control']).toBeUndefined();
   });

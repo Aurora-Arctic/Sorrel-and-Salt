@@ -13,6 +13,12 @@ vi.mock('@/lib/auth-client', () => ({
 // next/font is a build-time transform Vitest does not run.
 vi.mock('@/app/fonts', () => ({ body: { variable: '' }, display: { variable: '' } }));
 
+// The layout reads its nonce from the request's policy, and a test has no request.
+vi.mock('next/headers', () => ({
+  headers: async () =>
+    new Headers({ 'content-security-policy': "script-src 'nonce-VGVzdHdvcnQ='" }),
+}));
+
 const { default: ImpersonationBannerSlot } = await import('@/app/impersonation-banner');
 
 const session = (impersonatedBy: string | null) => ({
@@ -84,7 +90,7 @@ describe('the root layout', () => {
       vi.stubEnv('VERCEL_ENV', target);
       const { default: RootLayout } = await import('@/app/layout');
 
-      expect(contains(RootLayout({ children: null }), ImpersonationBannerSlot)).toBe(mounted);
+      expect(contains(await RootLayout({ children: null }), ImpersonationBannerSlot)).toBe(mounted);
     },
   );
 });

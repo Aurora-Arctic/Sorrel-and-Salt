@@ -964,19 +964,25 @@ _Acceptance criteria:_
 - A browser test shows the key is gone after sign-out.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.60 — Refuse Inline Scripts On Signed-In Pages With A Nonce** · 4h
+**MC.60 — Refuse Inline Scripts On Every Page With A Nonce** · 4h
 
-_Story:_ As the site owner, I want the signed-in pages to refuse inline scripts, so that an injected script would not run on a screen that holds coven data.
+_Story:_ As the site owner, I want every page to refuse inline scripts, so that an injected script would not run on any screen of the site.
 
-Minted from the security audit (M17.34). Finding: SEC-11; it is in `claude-docs/audits/security.md`. The Content-Security-Policy allows any inline script (`src/lib/security-headers.ts`). A nonce, a random value made per request that marks the scripts a page may run, needs the page rendered per request. The signed-in pages already are, so they take the nonce; the public pages keep today's policy and their caching, by the owner's decision.
+Minted from the security audit (M17.34). Finding: SEC-11; it is in `claude-docs/audits/security.md`. The Content-Security-Policy allows any inline script (`src/lib/security-headers.ts`). A nonce, a random value made per request that marks the scripts a page may run, needs the page rendered per request. Every page except the workshop takes the nonce, so the public pages are rendered per request too, by the owner's decision.
 
 _Acceptance criteria:_
 
-- A signed-in page serves a `script-src` with a nonce and no `'unsafe-inline'`.
-- The pre-paint scripts a signed-in page uses run under the nonce set in `src/proxy.ts`.
-- A public page keeps today's policy, and the build still lists it as static.
-- A browser test shows a script without the nonce is blocked on a signed-in page.
-- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+1. Every page except the workshop is served a `script-src` that carries a nonce and no `'unsafe-inline'`, and two requests get different nonces.
+2. The four scripts that run before first paint, and Next's own inline scripts, run under that nonce: a browser test on the home page, the compendium, and a signed-in page shows `data-js` set on the page and no policy violation.
+3. A browser test, on a public page and on a signed-in page, shows that an inline script without the nonce is blocked, and that the same script with the nonce runs.
+4. An address that no page matches loads its not-found page with no policy violation.
+5. Each page is sent one `Content-Security-Policy` header, not two.
+6. The workshop keeps its own policy, and `/api/*` keeps the policy MC.51 gives it.
+7. In development the policy still allows `'unsafe-eval'`, which React's debugging tools need.
+8. `claude-docs/security-headers.md` and the sentence in `claude-docs/design-decisions/ui.md` are corrected: public pages are rendered per request, and there is a nonce.
+9. The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ `style-src` keeps `'unsafe-inline'`, because React `style` attributes cannot carry a nonce.
 
 **MC.61 — Hash Ordinary Password-Reset Tokens** · 3h
 

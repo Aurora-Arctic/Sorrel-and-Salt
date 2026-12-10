@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 // Runs before first paint, so a stored choice never flashes the wrong theme. With nothing stored it
 // sets nothing: globals.scss resolves an absent data-theme through prefers-color-scheme, and stamping
@@ -25,9 +25,10 @@ const subscribeToNothing = () => () => {};
 
 /**
  * The root layout's four pre-paint scripts. Next answers `forbidden()` or `notFound()` with an
- * empty error shell, where a script React creates never runs, so they live in the server's HTML.
+ * empty error shell, where a script React creates never runs, so they live in the server's HTML. Each carries the
+ * request's nonce, which the page policy needs to run an inline script.
  */
-export default function PrePaintScripts() {
+export default function PrePaintScripts({ nonce }: { nonce?: string }) {
   const fromServerHtml = useSyncExternalStore(
     subscribeToNothing,
     () => false,
@@ -37,10 +38,21 @@ export default function PrePaintScripts() {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      <script dangerouslySetInnerHTML={{ __html: STRIP_FACEBOOK_HASH_SCRIPT }} />
-      <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
-      <script dangerouslySetInnerHTML={{ __html: CARD_DENSITY_SCRIPT }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: STRIP_FACEBOOK_HASH_SCRIPT }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: CARD_DENSITY_SCRIPT }} />
     </>
   );
+}
+
+/**
+ * Sets the same mark once the page is running. A page the browser draws itself (the error shell)
+ * never runs the server-HTML scripts above, and a panel hidden under the mark must still be reachable.
+ */
+export function JsMark() {
+  useEffect(() => {
+    document.documentElement.setAttribute('data-js', '');
+  }, []);
+  return null;
 }

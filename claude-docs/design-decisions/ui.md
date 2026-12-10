@@ -947,7 +947,7 @@ Option C's risks were each drawn two ways, and the owner picked one for each.
 
 ### The Decisions Every Option Shared
 
-1. **A route group, `src/app/(shell)/`,** wraps `account/`, `coven/` and `admin/`. URLs do not change. The root layout stays free of the session, so public pages stay static. The group's layout checks the session and reads the viewer and their memberships (both cached per request).
+1. **A route group, `src/app/(shell)/`,** wraps `account/`, `coven/` and `admin/`. URLs do not change. The root layout stays free of the session. It does read the request's nonce, so every page is rendered per request, public pages included (`claude-docs/security-headers.md`, "The nonce"). The group's layout checks the session and reads the viewer and their memberships (both cached per request).
 2. **The chrome takes plain props** (`viewer`, `workspaces`), with no fetching inside, so MB.83's client island can draw the same chrome from `me`.
 3. **An unverified account** gets the brand as plain text, no site links, no Add Ingredient, no switcher, and an account menu with Sign Out only. Every link would only send it back to `/account/email`.
 4. **The 403 renders inside the shell.** A signed-in non-keeper sees the chrome, without a Keeper entry, around the not-authorised page.
