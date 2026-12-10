@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Spigelia marilandica
 toxic: true
@@ -65,7 +65,3 @@ variants:
 # Pink Root
 
 Pink root, or Indian pink, is an upright herbaceous perennial of the south-eastern and midwestern United States, 30 to 60 cm tall, with red tubular flowers that are yellow inside. Wikipedia says it is also a popular ornamental in Britain and Europe. Grieve says the dried rhizome and rootlets were used as a vermifuge, known to the Indians before the discovery of America, and warns of a poisonous alkaloid, spigeline. She says large doses have caused convulsions and death in children, and that the drug is often adulterated. Wikipedia says the roots are toxic and a narcotic hallucinogen, followed in use by a saline aperient to expel the root with the worms.
-
-#### Questions for the Curator
-
-Wikipedia calls the root "toxic" and Grieve calls the alkaloid "poisonous", so I set `toxic: true` on the entry and the Root. Do you accept? My recommendation: yes.
