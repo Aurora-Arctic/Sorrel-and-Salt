@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
 import { cache } from 'react';
+import { SearchCutProvider } from '@/components/Field/search-cut';
+import { searchOf } from '@/lib/search-params';
 import AdminInvitations from '@/components/AdminInvitations';
 import { invitationsHref } from '@/components/AdminInvitations/href';
 import { requireAdminSession } from '@/lib/request-session';
@@ -56,14 +58,16 @@ export default async function AdminInvitationsPage({ searchParams }: AdminInvita
   ]);
 
   return (
-    <AdminInvitations
-      invitations={invitations}
-      filter={filter}
-      cursor={cursor}
-      position={position}
-      {...pagerHrefs(pageInfo, (turn) => invitationsHref(filter, turn))}
-      locked={locked}
-      inviting={!locked && params.invite !== undefined}
-    />
+    <SearchCutProvider cut={searchOf(params.email).cut}>
+      <AdminInvitations
+        invitations={invitations}
+        filter={filter}
+        cursor={cursor}
+        position={position}
+        {...pagerHrefs(pageInfo, (turn) => invitationsHref(filter, turn))}
+        locked={locked}
+        inviting={!locked && params.invite !== undefined}
+      />
+    </SearchCutProvider>
   );
 }

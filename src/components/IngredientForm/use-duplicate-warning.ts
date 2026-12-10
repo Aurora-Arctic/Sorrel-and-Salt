@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDebouncedValue } from '../../lib/debounce';
 import { graphqlQuery } from '../../lib/graphql-client';
+import { cutText } from '../../lib/search-cut';
+import { TITLE_MAX_LENGTH } from '../../lib/text-limits';
 import { PossibleDuplicatesDocument, CompendiumMatchesDocument } from './documents';
 import type { Duplicate, DuplicateWarning } from './types';
 
@@ -31,6 +33,7 @@ export function useDuplicateWarning(
 ): DuplicateWarning {
   const client = useQueryClient();
   const typed = text.trim();
+  const asked = cutText(typed, TITLE_MAX_LENGTH).text;
   // Typed in since the form opened: set during render, as React allows for a
   // component's own state, so the first keystroke already asks. A save moving
   // `opened` on to the name typed keeps it, so a list showing stays showing.
@@ -42,7 +45,7 @@ export function useDuplicateWarning(
     setEdited(true);
   }
   const untouched = !edited && typed === opened.trim();
-  const name = useDebouncedValue(untouched || typed.length < MIN_ASKED ? '' : typed);
+  const name = useDebouncedValue(untouched || typed.length < MIN_ASKED ? '' : asked);
   const { data, isFetching } = useQuery({
     ...lookup(workspaceId, name),
     enabled: name !== '',

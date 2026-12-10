@@ -1034,3 +1034,37 @@ _Acceptance criteria:_
 - No code file under `src/`, `scripts/` or `tests/` declares a type that the rule does not except.
 - "Where types live" names the rule.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.64 — Show Character Counts On Capped Form Fields** · 4h
+
+_Story:_ As a person filling in a form, I want to see how close a field is to its limit as I type, so that I am not first told on Save.
+
+MC.54 gives every text field of a form's schema a length cap, held in the constants of `src/lib/text-limits.ts` (`TITLE_MAX_LENGTH`, `TEXT_MAX_LENGTH`, `LIST_ITEM_MAX_LENGTH`) and `src/modules/<name>/validation/limits.ts`. A field shows its count only when its form passes the cap as the field's `limit` setting (`src/components/Field/character-count.tsx`, shown from 75% of the limit), and none of the forms below does yet.
+
+The forms and fields below are read from the schemas on MC.54's branch; the task's first step confirms them against the schemas as merged. A line marked "to confirm" was not traced to its form field.
+
+- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`):
+  - Name and Canonical Name: `TITLE_MAX_LENGTH`.
+  - Description and Safety Notes: `TEXT_MAX_LENGTH`.
+  - A substitute's name and a deity's name: `TITLE_MAX_LENGTH`.
+  - The entries of the folk names, celestial bodies, zodiac signs and colours lists: `LIST_ITEM_MAX_LENGTH` (to confirm that the form's entry box takes a `limit`).
+- Its forms (each variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the same substitute name and list entries as above.
+- Its references: each link's Locator, `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`). The source form (`ReferenceInput`, `src/modules/ingredients/validation/reference.ts`): Title `TITLE_MAX_LENGTH`, and its other text fields `TEXT_MAX_LENGTH` (to confirm which of them the form shows).
+- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax Colour and Note `TEXT_MAX_LENGTH` (to confirm which of these the builder shows).
+- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
+- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
+- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
+- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
+- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
+
+_Acceptance criteria:_
+
+- Every text field of a form whose schema carries a length cap passes that cap's named constant to its field's `limit` setting, so the count appears from 75% of the limit.
+- The forms covered are the ones listed above, each with its fields; the task's first step confirms that list against the schemas.
+- No field gets a `maxLength`.
+- Each form has a component test that the count appears for one capped field, and the test fails with the `limit` setting removed.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ a count for lists (for example the number of steps). A list over its cap is refused on Save with the limit message, which MC.54 already does.
+
+_Starts after:_ MC.26 and MC.54 have both merged.

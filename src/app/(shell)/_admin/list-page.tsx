@@ -1,7 +1,7 @@
 import 'server-only';
 import { orMissing } from '@/lib/or-not-found';
 import { readPageCursors } from '@/lib/numbered-page';
-import { single, trimmed } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
 import type { ListPlace, ListSearchParams } from './types';
 
 // What every admin list page reads off its address and builds back into one: the cursor read and
@@ -11,8 +11,10 @@ import type { ListPlace, ListSearchParams } from './types';
 export function readListPlace(params: ListSearchParams, own?: string): ListPlace {
   const { after, before } = readPageCursors(params);
   const value = params.new === undefined ? undefined : (single(params.new) ?? '');
+  const { text, cut } = searchOf(params.query);
   return {
-    query: trimmed(params.query),
+    query: text,
+    queryCut: cut,
     after,
     before,
     // Any `?new` holds an edit back, the shell's Add Ingredient's included, so one dialog

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { ISO_DAY } from '../../../lib/citation';
+import { limitMessage } from '../../../lib/formats';
+import { TITLE_MAX_LENGTH } from '../../../lib/text-limits';
 import { CalendarDay, optionalText } from '../../../lib/validation';
 import { REFERENCE_KINDS } from '../schema/ingredient-enums';
 import {
@@ -50,7 +52,12 @@ export const ReferenceInput = z
     title: z
       .string({ error: 'Give the source its title' })
       .transform(FORMAT_OF.title)
-      .pipe(z.string().min(1, { error: 'Give the source its title' })),
+      .pipe(
+        z
+          .string()
+          .min(1, { error: 'Give the source its title' })
+          .max(TITLE_MAX_LENGTH, { error: limitMessage(TITLE_MAX_LENGTH) }),
+      ),
     url,
     modified: optionalDay('modified'),
     accessed: optionalDay('accessed'),

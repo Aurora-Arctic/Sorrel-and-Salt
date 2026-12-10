@@ -1,5 +1,7 @@
 import { InvalidCursor } from './errors';
 import { decodeCursor } from './cursor';
+import { cutSearch } from './search-cut';
+import type { SearchCut } from './types';
 
 // Next hands a repeated parameter over as a list, and a hand-edited cursor as whatever was typed.
 
@@ -43,4 +45,9 @@ export function someOf<T extends string>(values: readonly T[], raw: readonly str
 
 export function trimmed(value: string | readonly string[] | undefined): string {
   return single(value)?.trim() ?? '';
+}
+
+/** A search read off an address: trimmed, then cut to the search cap, with whether it was cut. */
+export function searchOf(value: string | readonly string[] | undefined): SearchCut {
+  return cutSearch(trimmed(value));
 }

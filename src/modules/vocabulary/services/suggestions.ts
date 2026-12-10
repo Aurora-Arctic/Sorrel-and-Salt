@@ -7,6 +7,7 @@ import {
   findVocabularySuggestions,
 } from '../../../db/repository';
 import type { Session } from '../../../lib/session';
+import { assertSearchText } from '../../../lib/validation';
 import { readersOf } from '@/modules/coven';
 import { celestialBodies, zodiacSigns } from '../schema/astrology';
 import { deities } from '../schema/deities';
@@ -25,7 +26,9 @@ async function suggest<T>(
   query: string,
   find: (readers: Awaited<ReturnType<typeof readersOf>>, trimmed: string) => Promise<T>,
 ): Promise<T> {
-  return find(await readersOf(session, workspaceId, READ), query.trim());
+  const readers = await readersOf(session, workspaceId, READ);
+  assertSearchText(query);
+  return find(readers, query.trim());
 }
 
 /**

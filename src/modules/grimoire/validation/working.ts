@@ -1,6 +1,14 @@
 import { z } from 'zod';
-import { trimEnds } from '../../../lib/formats';
-import { CalendarDay, RowId, optionalText, requiredText } from '../../../lib/validation';
+import { tidy, trimEnds } from '../../../lib/formats';
+import { TITLE_MAX_LENGTH } from '../../../lib/text-limits';
+import {
+  CalendarDay,
+  RowId,
+  cappedList,
+  optionalText,
+  requiredText,
+} from '../../../lib/validation';
+import { WORKING_PARTICIPANT_LIMIT } from './limits';
 import { VISIBILITIES, VISIBILITY_MESSAGE } from './visibility';
 
 // Pure, like `spell.ts`. It mirrors spell_workings' and spell_working_participants' CHECKs and unique indexes.
@@ -10,7 +18,7 @@ import { VISIBILITIES, VISIBILITY_MESSAGE } from './visibility';
 const Participant = z
   .object({
     userId: RowId.nullish(),
-    name: requiredText('Write a name, or remove it').nullish(),
+    name: requiredText('Write a name, or remove it', tidy, TITLE_MAX_LENGTH).nullish(),
   })
   .superRefine((participant, context) => {
     if ((participant.userId != null) === (participant.name != null)) {
@@ -51,7 +59,7 @@ export const WorkingInput = z
     workedOn: CalendarDay,
     note: optionalText(trimEnds),
     // In order. Left out: on record, the recorder alone; on update, unchanged.
-    participants: z.array(Participant).optional(),
+    participants: cappedList(Participant, WORKING_PARTICIPANT_LIMIT).optional(),
     // Left out: the column's default on record (workspace, capped at the spell's), unchanged on update.
     visibility: z.enum(VISIBILITIES, { error: VISIBILITY_MESSAGE }).optional(),
   })

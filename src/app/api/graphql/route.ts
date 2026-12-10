@@ -4,6 +4,7 @@ import { protections } from '@/graphql/armor';
 import { refuseCrossSite } from '@/graphql/csrf';
 import { createContext } from '@/graphql/context';
 import { maskedErrors } from '@/graphql/errors';
+import { REQUEST_BODY_MAX_BYTES } from '@/graphql/limits';
 import { schema } from '@/graphql/schema';
 
 // Every deploy, staging included, runs at NODE_ENV=production; local
@@ -23,6 +24,7 @@ const yoga = createYoga({
   // Yoga's default reflects any Origin and allows credentials. The client is
   // same-origin, so no other origin gets a grant, a sibling preview included.
   cors: false,
+  maxRequestBodySize: REQUEST_BODY_MAX_BYTES,
 });
 
 // The route has no params, so Yoga is handed no server context of Next's.

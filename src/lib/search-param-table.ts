@@ -1,5 +1,5 @@
 import { listHref } from './list-href';
-import { list, oneOf, single, someOf, trimmed } from './search-params';
+import { list, oneOf, searchOf, single, someOf, trimmed } from './search-params';
 import type { ListHrefParams } from './types';
 import type { Route } from 'next';
 import type {
@@ -22,6 +22,12 @@ export const textParam = (name: string, variable: string): SearchParam<string> =
   read: trimmed,
   write: (value) => value,
   toVariable: (value) => value || undefined,
+});
+
+/** The search text, cut to the search cap: a longer address searches with its first part. */
+export const searchTextParam = (name: string, variable: string): SearchParam<string> => ({
+  ...textParam(name, variable),
+  read: (raw) => searchOf(raw).text,
 });
 
 export const choiceParam = <T extends string>(

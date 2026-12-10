@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MAX_PAGE_SIZE, decodeCursor, encodeCursor } from '@/lib/cursor';
 import { NotFound } from '@/lib/errors';
 import type { Session } from '@/lib/session';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import type { Cursor, PageRequest } from '@/lib/types';
 import { hrefs } from '../../../support/links';
 import { getSession, sessionIsVerified } from '../../../support/request-session';
@@ -483,6 +484,26 @@ describe('/help/search', () => {
 
     expect(searchHelp).toHaveBeenCalledWith(CURATOR, 'vocabularies', expect.anything());
     expect(linkHrefs()).toContain('/help/staff/testwort-vocabularies');
+  });
+
+  it('searches with the first characters up to the cap of a longer q, and draws the results', async () => {
+    searchHelp.mockResolvedValue(
+      [row('testwort-stock-levels')].map((node) => ({ node, cursor: searchCursor(0), score: 1 })),
+    );
+    const kept = 'a'.repeat(SEARCH_TEXT_MAX_LENGTH);
+    const { default: Page } = await load();
+
+    render((await Page(search(`${kept}${'b'.repeat(50)}`))) as React.ReactElement);
+
+    expect(searchHelp).toHaveBeenCalled();
+    expect(countHelpSearch).toHaveBeenCalled();
+    expect(searchHelp.mock.calls.map((call) => call[1])).toEqual(
+      searchHelp.mock.calls.map(() => kept),
+    );
+    expect(countHelpSearch.mock.calls.map((call) => call[1])).toEqual(
+      countHelpSearch.mock.calls.map(() => kept),
+    );
+    expect(linkHrefs()).toContain('/help/testwort-stock-levels');
   });
 
   it('shows no results for no q at all', async () => {

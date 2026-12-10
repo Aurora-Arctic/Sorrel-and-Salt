@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { trimEnds } from '../../../lib/formats';
+import { tidy, trimEnds } from '../../../lib/formats';
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '../../../lib/text-limits';
 import type { FieldFormat } from '../../../lib/types';
 import { quantity, requiredRowId, requiredText } from '../../../lib/validation';
 import { UNITS } from '../../ingredients/schema/units';
@@ -10,7 +11,8 @@ import { UNITS } from '../../ingredients/schema/units';
 // A present-but-blank field is refused (the *_not_blank CHECKs), unlike
 // `optionalText`, which reads blank as absent: a step with a blank
 // instruction is a mistake, not an empty field.
-const present = (message: string, format?: FieldFormat) => requiredText(message, format).nullish();
+const present = (message: string, format: FieldFormat = tidy, limit: number = TEXT_MAX_LENGTH) =>
+  requiredText(message, format, limit).nullish();
 
 export const SpellStepInput = z
   .object({
@@ -21,8 +23,8 @@ export const SpellStepInput = z
     body: present('Write the instruction, or remove it', trimEnds),
     ingredientId: requiredRowId('Choose an ingredient from the list').nullish(),
     variantId: requiredRowId('Choose a form from the list').nullish(),
-    name: present('Give the ingredient a name'),
-    form: present('Give the form a name, or remove it'),
+    name: present('Give the ingredient a name', tidy, TITLE_MAX_LENGTH),
+    form: present('Give the form a name, or remove it', tidy, TITLE_MAX_LENGTH),
     quantity: quantity('Quantity').nullish(),
     // The units module's list, never a second one here.
     unit: z.enum(UNITS, { error: 'Choose a unit from the list' }).nullish(),

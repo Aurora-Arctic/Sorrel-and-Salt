@@ -16,6 +16,7 @@ import type {
   CelestialBodySuggestionsQuery,
   ZodiacSuggestionsQuery,
 } from '../../gql/graphql';
+import { cutSearch } from '@/lib/search-cut';
 import { useDebouncedValue } from '../../lib/debounce';
 import { graphqlQuery } from '../../lib/graphql-client';
 import type { VariablesArg } from '../../lib/types';
@@ -202,7 +203,8 @@ export function useLookup<TResult, TScope extends object, O extends ComboboxOpti
   active: boolean,
   shape: (data: TResult) => O[],
 ): Suggestions<O> {
-  const query = useDebouncedValue(text.trim());
+  const typed = cutSearch(text.trim()).text;
+  const query = useDebouncedValue(typed);
   const { data, isFetching } = useQuery({
     // Spread as the tuple `graphqlQuery` takes: its conditional type over the
     // variables cannot resolve while the scope is generic.
@@ -211,12 +213,12 @@ export function useLookup<TResult, TScope extends object, O extends ComboboxOpti
       ...([{ ...scope, query, first: SUGGESTION_ROWS }] as VariablesArg<TScope & LookupText>),
     ),
     // Only the settled text is asked for: a caller that switches on a render before `query` catches up would otherwise send the stale one.
-    enabled: active && text.trim() === query,
+    enabled: active && typed === query,
     placeholderData: keepPreviousData,
     throwOnError: false,
   });
   const options = useMemo(() => (data === undefined ? [] : shape(data)), [data, shape]);
-  return { options, pending: text.trim() !== query || isFetching };
+  return { options, pending: typed !== query || isFetching };
 }
 
 const formOptions = (data: FormSuggestionsQuery): FormOption[] =>

@@ -31,6 +31,8 @@ import {
 } from '@/modules/vocabulary/validation/astrology-value';
 import { CategoryInput } from '@/modules/vocabulary/validation/category';
 import { DeityInput } from '@/modules/vocabulary/validation/deity';
+import { cappedList } from '@/lib/validation';
+import { TEXT_LIST_LIMIT } from '@/lib/text-limits';
 import { IngredientFormValueInput } from '@/modules/vocabulary/validation/ingredient-form-value';
 import type {
   GroupedValueFormKind,
@@ -268,7 +270,7 @@ const KINDS: Record<GroupedValueKind, GroupedValueFormKind> = {
     inputKeys: { groupId: 'traditionId' },
     schema: DeityInput.omit({ traditionId: true, otherNames: true }).extend({
       groupId: DeityInput.shape.traditionId,
-      folkNames: z.array(z.object({ value: z.string().trim() })),
+      folkNames: cappedList(z.object({ value: z.string().trim() }), TEXT_LIST_LIMIT),
     }),
     toInput: ({ name, description, groupId, folkNames }) => ({
       name,
