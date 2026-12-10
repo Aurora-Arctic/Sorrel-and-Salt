@@ -2,6 +2,7 @@
 status: needs-review
 nomenclature: botanical
 canonicalName: Alisma orientale
+toxic: true
 safetyNotes: The page says the rhizome used in traditional Chinese medicine may have serious side effects or toxic effects such as hepatotoxicity.
 folkNames:
   - Asian Water Plantain
@@ -14,13 +15,16 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - toxic
 variants:
   - form: Root
+    toxic: true
     references:
       - source: wikipedia-alisma-orientale
         nameBasis: stated
         supports:
           - form
+          - toxic
 ---
 
 # Oriental Water Plantain
