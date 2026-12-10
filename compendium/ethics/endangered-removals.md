@@ -40,6 +40,10 @@ The owner approves each under M14.13. Each is listed EN or CR globally, and its 
 
 Caution for the owner: Vanilla's and Sweet pea's sentences say the plant is a cultivated crop, not in so many words that the trade supply is cultivated. Coffee's says it is the dominant cultivar. I judged all five to meet the exception; say if you disagree with any.
 
+### Added by M14.42: Ginkgo (picked, entry not yet written)
+
+Approved by the owner 2026-12-10, outside the five above. The pick is `Ginkgo biloba`. Wikipedia's "Ginkgo" article (revision 1389437066) prints IUCN Endangered in its taxobox. The owner approved the cultivated exception on the article's statements that the tree is widely cultivated. The exact words of that statement are not recorded. The pick is listed in `claude-docs/compendium/compendium-seed/missing-common-plants.md`.
+
 ## Uncertain (4), plus Costus above and Fir kept
 
 - `botanical/costus-dolomiaea-costus` (**approved by the owner 2026-10-29, removed**; the listing is now recorded as `nameBasis: resolved`): CITES Appendix I, but under the name "Saussurea costus" (p. 66, Appendix I column, source `cites-appendices`). The Appendices do not print Dolomiaea costus. The entry's own cited page (`wikipedia-dolomiaea-costus`, in `compendium/sources/`) says the plant is "formerly Saussurea costus" and "has been placed on Appendix I of CITES". Recommendation: treat that page as the authority mapping the two names, record the listing as `nameBasis: resolved`, and remove the entry. The entry's own description says costus is "grown as a medicinal crop" in Himachal Pradesh and Kashmir; if you count that as a cultivated supply, it moves to the cultivated exception instead.
