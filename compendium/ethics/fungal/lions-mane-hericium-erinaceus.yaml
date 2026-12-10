@@ -2,6 +2,14 @@
 entry: fungal/lions-mane-hericium-erinaceus
 status: approved
 listings:
+  - list: iucn
+    name: IUCN Red List of Threatened Species
+    value: Least Concern
+    listedAs: Hericium erinaceus
+    scope: global
+    nameBasis: stated
+    source: iucn-hericium-erinaceus
+    locator: 'Species page: "Hericium erinaceus (Bull.) Pers.", Least Concern, scope Global, assessed 17 March 2019; no regional assessment'
   - list: other
     name: Red lists of several European countries; the page cites the 2019 IUCN Red List assessment of the species
     value: red listed
