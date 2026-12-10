@@ -462,7 +462,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Guarana               | _Paullinia cupana_                 | botanical    | needs-review |
 | Hedge Hyssop          | _Gratiola officinalis_             | botanical    | needs-review |
 | Hemp Agrimony         | _Eupatorium cannabinum_            | botanical    | needs-review |
-| Hog's Fennel          | _Peucedanum palustre_              | botanical    | needs-review |
+| Hog's Fennel          | _Peucedanum officinale_            | botanical    | needs-review |
 | Indian Physic         | _Gillenia trifoliata_              | botanical    | approved     |
 | Ipecacuanha           | _Carapichea ipecacuanha_           | botanical    | needs-review |
 | Jaborandi             | _Pilocarpus jaborandi_             | botanical    | needs-review |

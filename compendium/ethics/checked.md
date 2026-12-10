@@ -728,7 +728,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/green-hellebore-veratrum-viride
 - botanical/guarana-paullinia-cupana
 - botanical/hemp-agrimony-eupatorium-cannabinum
-- botanical/hogs-fennel-peucedanum-palustre
+- botanical/hogs-fennel-peucedanum-officinale
 - botanical/indian-physic-gillenia-trifoliata
 - botanical/ipecacuanha-carapichea-ipecacuanha
 - botanical/jaborandi-pilocarpus-jaborandi
