@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Citrus × aurantiifolia
 elements:
@@ -30,7 +30,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Lime"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Lime (Citrus aurantifolia or L. Limetta)
+    resolvedBy: wikipedia-key-lime
     supports:
       - elements
       - celestialBodies
@@ -39,7 +41,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Lime"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Key Lime (Citrus aurantifolia)
+    resolvedBy: wikipedia-key-lime
     supports:
       - elements
       - celestialBodies
@@ -60,14 +64,18 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 227; p. xxii
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Citrus × aurantifolia
+        resolvedBy: wikipedia-key-lime
         supports:
           - form
           - description
           - safetyNotes
       - source: cunningham-herbs
         locator: under "Lime"; p. 266
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Lime (Citrus aurantifolia or L. Limetta)
+        resolvedBy: wikipedia-key-lime
         supports:
           - form
           - description
@@ -79,13 +87,17 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Lime"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Lime (Citrus aurantifolia or L. Limetta)
+        resolvedBy: wikipedia-key-lime
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Lime"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Key Lime (Citrus aurantifolia)
+        resolvedBy: wikipedia-key-lime
         supports:
           - form
           - description
@@ -101,27 +113,21 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Lime"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Key Lime (Citrus aurantifolia)
+        resolvedBy: wikipedia-key-lime
         supports:
           - form
           - description
       - source: ahpa-safety
         locator: p. 227
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Citrus × aurantifolia
+        resolvedBy: wikipedia-key-lime
         supports:
           - safetyNotes
 ---
 
 # Lime
 
-The Key lime, also called the West Indian or Mexican lime, is a thorny, shrubby tree up to about five metres tall that arose as a natural cross between a wild papeda, Citrus micrantha, and the citron. Its round fruit, three to six centimetres across, has a thin peel and very sour, juicy, fragrant flesh; it is usually picked green and turns yellow as it ripens. Native to South-east Asia, it travelled by way of the Middle East and North Africa to Sicily and Andalusia, and with Spanish explorers to the West Indies and the Florida Keys, which gave it its name and the pie it is best known for. Boiled in brine and dried, it becomes the black lime used as a seasoning across the Middle East. Kynes records limes used in Sumatra and elsewhere in South-east Asia to cleanse and consecrate, cut open in ceremony to drive out demons, and strung with red chillies in India to keep evil from houses and shops. In magical practice a fresh lime stuck with old nails and pins and thrown into a deep hole is said to carry off ills and hexes, the peel goes into love mixtures and incenses, twigs are carried against the evil eye, and the fruit purifies ritual space and consecrates tools.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Lime -->
-
-Does cunningham-herbs under "Lime", cited on the entry, the Peel, the Fruit, describe Citrus × aurantiifolia? It may mean Tilia × europaea instead. The audit found: "Lime" is the folk name of ingredients/botanical/linden-tilia-europaea.md (Tilia × europaea). "Lime" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Lime -->
-
-Does kynes-plants under "Lime", cited on the entry, the Fruit, the Oil, describe Citrus × aurantiifolia? It may mean Tilia × europaea instead. The audit found: "Lime" is the folk name of ingredients/botanical/linden-tilia-europaea.md (Tilia × europaea). "Lime" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The Key lime, also called the West Indian or Mexican lime, is a thorny, shrubby tree up to about five metres tall that arose as a natural cross between a wild papeda, Citrus micrantha, and the citron. Its round fruit, three to six centimetres across, has a thin peel and very sour, juicy, fragrant flesh; it is usually picked green and turns yellow as it ripens. Native to South-east Asia, it travelled by way of the Middle East and North Africa to Sicily and Andalusia, and with Spanish explorers to the West Indies and the Florida Keys, which gave it its name and the pie it is best known for. Boiled in brine and dried, it becomes the black lime used as a seasoning across the Middle East. Kynes records limes used in Sumatra and elsewhere in South-east Asia to cleanse and consecrate, cut open in ceremony to drive out demons, and strung with red chillies in India to keep evil from houses and shops. In magical practice a fresh lime stuck with old nails and pins and thrown into a deep hole is said to carry off ills and hexes, the peel goes into love mixtures and incenses, and the fruit purifies ritual space and consecrates tools.
