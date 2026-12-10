@@ -362,7 +362,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - mineral/magnesite-magnesite
 - mineral/malachite-malachite
 - mineral/marble-marble
-- mineral/mica-muscovite
+- mineral/mica-mica
 - mineral/moldavite-moldavite
 - mineral/moonstone-feldspar-var-moonstone
 - mineral/moss-agate-quartz-var-moss-agate
