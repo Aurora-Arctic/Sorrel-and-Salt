@@ -506,7 +506,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/calendula-tripterocarpa-calendula-tripterocarpa
 - unknown/camel-urine
 - botanical/camelthorn-alhagi-maurorum
-- unknown/carbuncle
 - botanical/chinese-lantern-alkekengi-officinarum
 - botanical/colocynth-citrullus-colocynthis
 - botanical/commiphora-kua-commiphora-kua

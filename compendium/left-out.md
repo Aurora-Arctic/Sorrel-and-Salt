@@ -558,7 +558,9 @@ A tradition is a people or a religion. These are medical systems, practices, reg
 
 ## M14.19 — West Asia and North Africa
 
-No row of the 60 (861 to 920) was left out; every one has an entry file. Thirty-two are `needs-review`, each with its questions in the file. Rows whose Wikipedia page is only a genus page, a common-name page or a short stub were written as `needs-review` with a "too thin" or identity question rather than cited for a formal name the page does not print.
+One row of the 60 (861 to 920) was left out, and every other one has an entry file. Thirty-two are `needs-review`, each with its questions in the file. Rows whose Wikipedia page is only a genus page, a common-name page or a short stub were written as `needs-review` with a "too thin" or identity question rather than cited for a formal name the page does not print.
+
+- 876 Carbuncle: removed by the owner, 2026-12-10. The only source (Wikipedia, "Carbuncle (gemstone)", oldid 1380724174) says the term "referred to any red gemstone, most often a red garnet", so it names no single mineral. Garnet and Ruby carry "Carbuncle" as a folk name. The medieval lore the page gives the name (the stone that lights a dark room, Prester John's letter, the Bible translations of nopekh) is on no entry.
 
 ## M14.18 — East Asia
 

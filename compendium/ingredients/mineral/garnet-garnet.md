@@ -15,6 +15,8 @@ colours:
   - brown
   - black
   - blue
+folkNames:
+  - Carbuncle
 categories:
   - Healing
   - Protection
@@ -55,6 +57,11 @@ references:
       - nomenclature
       - colours
       - description
+  - source: wikipedia-carbuncle-gemstone
+    locator: 'lead: "Traditionally, the term referred to any red gemstone, most often a red garnet"'
+    nameBasis: stated
+    supports:
+      - folkNames
 variants:
   - form: Crystal
     description: Hall describes garnet as see-through or semi-clear crystals, usually small cut stones, or as bigger opaque lumps. She advises wearing it touching the skin, at the earlobe, on a finger or over the heart, and passes on the claim that square-cut garnets bring success in business.
