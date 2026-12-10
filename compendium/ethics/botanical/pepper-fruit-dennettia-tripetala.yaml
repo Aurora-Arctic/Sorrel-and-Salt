@@ -1,14 +1,16 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/pepper-fruit-dennettia-tripetala
-status: needs-review
+status: approved
 listings:
   - list: iucn
     name: IUCN Red List of Threatened Species
-    value: Least Concern (IUCN 3.1)
-    listedAs: Dennettia tripetala
+    value: Least Concern
+    listedAs: Uvariopsis tripetala
     scope: global
-    nameBasis: stated
-    source: wikipedia-dennettia
-    locator: 'taxobox, "Conservation status": "Least Concern (IUCN 3.1)"'
+    nameBasis: resolved
+    resolvedBy: powo-dennettia-tripetala
+    source: iucn-uvariopsis-tripetala
+    locator: 'The assessment is published under "Uvariopsis tripetala", criteria version 3.1, and gives Dennettia tripetala as a synonym. Plants of the World Online accepts Dennettia tripetala Baker f. and lists Uvariopsis tripetala (Baker f.) G.E.Schatz as its only synonym.'
 questions:
-  - The IUCN listing rests on the assessment of the synonym Uvariopsis tripetala, and the same article says the species is threatened by habitat loss.
+  - "Approved by the owner 2026-12-10: the assessment of Uvariopsis tripetala is recorded as this entry's listing (nameBasis resolved, through Plants of the World Online). Both pages were read in the owner's browser."
+  - 'The entry''s Wikipedia page (Dennettia, oldid 1369502812) also says "It is threatened by habitat loss". No list backs that sentence, so nothing is recorded for it.'
