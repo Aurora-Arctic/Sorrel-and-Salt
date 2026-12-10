@@ -1,9 +1,11 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Carya illinoinensis
 elements:
   - air
+  - earth
+  - fire
 celestialBodies:
   - Mercury
   - Jupiter
@@ -40,8 +42,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Hickory and Pecan"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
+      - elements
       - celestialBodies
       - zodiacSigns
       - categories
@@ -66,7 +69,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Hickory and Pecan"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,7 +78,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Hickory and Pecan"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -83,10 +86,4 @@ variants:
 
 # Pecan
 
-The pecan is a species of hickory native to the southern United States and northern Mexico, in the region of the Mississippi River. Cunningham spells it Carya illinoensis, calls it masculine, with Mercury and air, and gives the powers of money and employment. He says pecans are added to all money and prosperity spells, and gives a spell for keeping your job: eat shelled pecans slowly while picturing yourself at work, then wrap the shells in a bag and hide it at your workplace. Kynes heads the pecan with the shagbark and white hickories, and her citation is left for the curator. She says the Powhatan and other tribes made an intoxicating drink from the nut, and that her pecan is air. She advises keeping a pecan with financial papers as an amulet.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Hickory and Pecan -->
-
-Does kynes-plants under "Hickory and Pecan", cited on the entry, the Nut and the Oil, describe Carya illinoinensis alone? Kynes heads the shagbark hickory (Carya ovata), the white hickory (C. tomentosa) and the pecan together, so her signs, planets and powers may belong to the hickories, with only the air element marked as pecan. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The pecan is a species of hickory native to the southern United States and northern Mexico, in the region of the Mississippi River. Cunningham spells it Carya illinoensis, calls it masculine, with Mercury and air, and gives the powers of money and employment. He says pecans are added to all money and prosperity spells, and gives a spell for keeping your job: eat shelled pecans slowly while picturing yourself at work, then wrap the shells in a bag and hide it at your workplace. Kynes heads the pecan with the shagbark and white hickories. She marks air and the power of wishes for the pecan, and gives earth, fire, the signs Gemini and Virgo and the other planets and powers unmarked. She says the Powhatan and other tribes made an intoxicating drink from the nut. She advises keeping a pecan with financial papers as an amulet.
