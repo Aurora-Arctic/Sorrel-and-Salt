@@ -28,4 +28,3 @@ Leonurus japonicus, called oriental motherwort or Chinese motherwort, is a herba
 #### Questions for the Curator
 
 - The roster calls this row "Chinese Skullcap Teasel", which is not a name the Wikipedia page prints; the page calls the plant oriental motherwort or Chinese motherwort. I named the entry Chinese Motherwort. Should the roster name be kept instead? I recommend Chinese Motherwort.
-- The Wikipedia page opens with "Paraleonurus japonicus, synonym: Leonurus japonicus", so it treats Paraleonurus japonicus as the accepted name, while GBIF (evidence only) lists Leonurus japonicus as accepted. Which formal name should the entry carry? I recommend keeping Leonurus japonicus until an authority such as POWO is checked by someone who can reach it.
