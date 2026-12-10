@@ -578,3 +578,71 @@ The owner ruled "No endangered species in the compendium please." These entries 
 - pepper-bark-tree-warburgia-salutaris: IUCN Endangered (IUCN 2.3), scope global, listed as Warburgia salutaris, source `wikipedia-warburgia-salutaris`.
 - costus-dolomiaea-costus: CITES Appendix I, scope global, listed as Saussurea costus, source `cites-appendices`.
 - grey-parrot-psittacus-erithacus: IUCN Endangered (IUCN 3.1), scope global, listed as Psittacus erithacus, source `wikipedia-grey-parrot`; CITES Appendix I, scope global, listed as Psittacus erithacus, source `cites-appendices`.
+
+## M14.42 — Common herbs, spices, fruits and flowers not picked (owner, 2026-12-10)
+
+81 plants with no entry were read from the culinary herbs and spices, culinary fruits, edible flowers, and cut flowers lists, and the owner picked 29. These 52 were not picked. The reasons and the 29 picks are in `claude-docs/compendium/compendium-seed/missing-common-plants.md`. Each is written as "Name (_Formal name_): reason", where the notes hold a formal name.
+
+### No folk or ritual use found (30)
+
+- Grape Hyacinth: no folk or ritual use found.
+- Kokum: no folk or ritual use found.
+- Clementine: no folk or ritual use found.
+- Meyer Lemon: no folk or ritual use found.
+- Tangelo: no folk or ritual use found.
+- Lychee: no folk or ritual use found.
+- Dragon Fruit: no folk or ritual use found.
+- Açaí: no folk or ritual use found.
+- Cape Gooseberry: no folk or ritual use found.
+- Lisianthus: no folk or ritual use found; the list spells the species "russelliana" and the accepted spelling is "russellianum".
+- Moth Orchid: no folk or ritual use found; its CITES status was not read.
+- Corsage Orchid: no folk or ritual use found; its CITES status was not read.
+- Bird of Paradise: no folk or ritual use found.
+- Flamingo Lily: no folk or ritual use found.
+- Cosmos: no folk or ritual use found.
+- Dutch Iris: no folk or ritual use found.
+- Busy Lizzie: no folk or ritual use found.
+- Tuberous Begonia: no folk or ritual use found.
+- Panicled Hydrangea: no folk or ritual use found.
+- Strawflower: no folk or ritual use found.
+- Pincushion Flower: no folk or ritual use found; the name means _Leucospermum_ or _Scabiosa_.
+- Scarlet Runner Bean: no folk or ritual use found.
+- Sour Cherry: no folk or ritual use found.
+- Cherry Plum: no folk or ritual use found.
+- Loganberry: no folk or ritual use found.
+- Chokeberry: no folk or ritual use found.
+- Staghorn Sumac: no folk or ritual use found.
+- Freesia: no folk or ritual use found.
+- Inca Lily: no folk or ritual use found.
+- Persian Buttercup: no folk or ritual use found.
+
+### Thin evidence (6)
+
+- Red Currant (_Ribes rubrum_): the uses noted are a culinary section on Wikipedia and a Grieve page that is not a registered source; both are weak.
+- French Marigold (_Tagetes patula_): Wikipedia says "Many cultures use medicinal infusions" and names no culture; Greenaway's "French Marigold: Jealousy" prints no formal name.
+- Fuchsia (genus _Fuchsia_): the name covers a genus of about 100 species; Wikipedia names no use; the only use is Greenaway's "Fuchsia, Scarlet: Taste".
+- Pandan Leaf (_Pandanus amaryllifolius_): one use, under Wikipedia's "Fragrance and traditional medicine"; weak.
+- Mahleb (_Prunus mahaleb_): Wikipedia calls it only "a likely candidate" for a tree in early Sumerian writings.
+- Asian Pear (_Pyrus pyrifolia_): the uses are a Chinese custom that rests on a play on words, and a season word in haiku.
+
+### Borderline use (3)
+
+- Daylily: the use rests on "traditional oriental medicine" without a named people.
+- Cloudberry: only a food or commercial use was found.
+- Saskatoon: only a food or commercial use was found.
+
+### Formal name in doubt (13)
+
+- Gamboge: the list's name, _Garcinia morella_, is a synonym of _Garcinia cambogioides_.
+- Pumpkin and Squash: the name covers several _Cucurbita_ species, and the article names five.
+- Rocket (_Eruca vesicaria_): the article does not use the word "rocket", and some botanists treat it as one species with _E. sativa_.
+- Cranberry: the article's taxon is the subgenus _Vaccinium_ subg. _Oxycoccus_, and the name means different species in Britain and North America.
+- Cockscomb (_Celosia argentea_): the article says "plumed cockscomb", and the cultivar var. _cristata_ is also called cockscomb.
+- Sorb: the list's name, _Sorbus domestica_, is a synonym of _Cormus domestica_.
+- Wild Fig (_Ficus palmata_): "wild fig" is not in the article, which gives "Punjab fig" and "Bedu".
+- Szechuan Pepper: the list prints "_Zanthoxylum_ spp." and the article names three species.
+- Lemon Basil: the article's taxon is _Ocimum_ × _africanum_, not the list's _Ocimum_ × _citriodorum_; no folk use on record.
+- Lemon Thyme (_Thymus citriodorus_): the article says the plant's correct name and origin have been confused.
+- Tangerine: the article gives three treatments of the name; no folk use on record.
+- Kumquat: the article's taxon is a group and its taxonomy is disputed; the article's "Uses" section was not read.
+- Boysenberry: the article's taxobox names two parents and its text names four; no folk use on record.
