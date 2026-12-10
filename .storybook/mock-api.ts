@@ -139,6 +139,21 @@ export function hangAuth(): RequestHandler {
   return http.all(apiPath('/api/auth/*'), () => delay('infinite'));
 }
 
+/** Serves every file under `pattern` (for example `/invitation-cards/*`) as one empty byte, for a component that fetches files the workshop does not hold. */
+export function serveFiles(pattern: string): RequestHandler {
+  return http.get(pattern, () => new HttpResponse(new Uint8Array([0])));
+}
+
+/** Answers every file under `pattern` with a 404, for a story that shows the files failing to load. */
+export function missingFiles(pattern: string): RequestHandler {
+  return http.get(pattern, () => new HttpResponse(null, { status: 404 }));
+}
+
+/** Never answers a request for a file under `pattern`, for a story that shows the files still loading. */
+export function hangFiles(pattern: string): RequestHandler {
+  return http.get(pattern, () => delay('infinite'));
+}
+
 /** Refuses a sign-in service call as for an unreachable account: HTTP 403, Better Auth's error shape. */
 export function refuseAuth(message = 'The sign-in service refused the request'): RequestHandler {
   return http.post(apiPath('/api/auth/*'), () =>
