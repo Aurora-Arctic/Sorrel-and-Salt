@@ -1,14 +1,12 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: fungal/lungwort-lobaria-pulmonaria
-status: needs-review
+status: approved
 listings:
   - list: other
-    name: Conservation claim in Wikipedia prose, no named assessor
-    value: rare or threatened in many parts of the world
+    name: Conservation statement on the Wikipedia page, which cites the Red Lists of Germany (1996) and Switzerland (2002)
+    value: rare or threatened
     listedAs: Lobaria pulmonaria
-    scope: not stated
+    scope: many parts of the world, especially in lowland areas of Europe
     nameBasis: stated
     source: wikipedia-lobaria-pulmonaria
-    locator: 'Section "Distribution and habitat": "L. pulmonaria is considered to be rare or threatened in many parts of the world, especially in lowland areas of Europe."'
-questions:
-  - 'Wikipedia says lungwort is "considered to be rare or threatened in many parts of the world" and names no assessor or list. Find the assessment, or drop the row? Recommendation: drop the row unless an assessment is found.'
+    locator: 'Section "Distribution and habitat": "Due to declining population, L. pulmonaria is considered to be rare or threatened in many parts of the world, especially in lowland areas of Europe."'
