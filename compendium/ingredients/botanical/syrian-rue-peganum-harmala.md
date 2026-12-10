@@ -1,9 +1,9 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Peganum harmala
 toxic: true
-safetyNotes: The page says the leaves and seeds are considered poisonous because of their beta-carboline alkaloids, and that the plant is so toxic to livestock. Side effects after ingestion can include hallucinations, neurosensory syndromes, a slow heartbeat, nausea and vomiting. The page also records that possession or sale of the plant or its alkaloids is illegal or controlled in several countries.
+safetyNotes: The page says the leaves and seeds are considered poisonous because of their beta-carboline alkaloids, and that the plant often poisons livestock. Side effects after ingestion can include hallucinations, neurosensory syndromes, a slow heartbeat, nausea and vomiting. The page also records that possession or sale of the plant or its alkaloids is illegal or controlled in several countries.
 folkNames:
   - wild rue
   - African rue
@@ -16,7 +16,7 @@ categories:
   - Banishing
 references:
   - source: wikipedia-peganum-harmala
-    locator: lead
+    locator: lead; Traditional medicine and superstitions
     nameBasis: stated
     supports:
       - name
@@ -26,10 +26,6 @@ references:
       - folkNames
       - safetyNotes
       - toxic
-  - source: wikipedia-peganum-harmala
-    locator: Traditional medicine and superstitions
-    nameBasis: stated
-    supports:
       - categories
   - source: westermarck-ritual-belief-morocco-v1
     locator: p. 111; p. 308; p. 430; p. 431
@@ -59,7 +55,3 @@ variants:
 # Syrian Rue
 
 Peganum harmala, called wild rue, Syrian rue, African rue, esfand, espand or harmel, is a perennial herb with a woody underground rootstock, usually growing in saline soils in temperate desert and Mediterranean regions. It has deep roots, a strong smell, finely divided leaves, white flowers and small capsules with many dark, oily seeds that hold a high concentration of beta-carboline alkaloids. It is native across North Africa, southern and eastern Europe, the Middle East, Central Asia and parts of South and East Asia. Its English name comes from a resemblance to rue, to which it is not related. The seeds are used as a dye, as incense and in traditional medicine: the page says esfand is burnt at Persian and Kashmiri weddings to ward off the evil eye and negative energies, and that it is widely used for protection against Djinn in Morocco. Some scholars have associated the plant with soma or haoma, the sacred plant of ancient Indo-Iranian texts.
-
-#### Questions for the Curator
-
-Toxic flag: set from the page's statement that the leaves and seeds are considered poisonous. The page does not say to whom beyond livestock and the effects listed. I recommend the owner confirm the safety note.
