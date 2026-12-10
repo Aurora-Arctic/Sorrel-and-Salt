@@ -26,5 +26,4 @@ Swertia is a genus in the gentian family whose plants are sometimes called felwo
 
 #### Questions for the Curator
 
-- The Wikipedia page 'Swertia' (oldid 1375881973) is about the genus, with 165 species by Plants of the World Online. The roster names Tibetan folk medicine and Ayurveda, but the page marks that sentence '[full citation needed]', so I did not write it as a use. Should the entry stay at genus level, and should the Tibetan and Ayurvedic uses wait for a source? I recommend yes to both.
 - The page says of Swertia 'It is also one of the most widely used medicinal plants of Sikkim, and is considered Vulnerable based on IUCN CAMP Criteria.' It names no species and no assessment. Is this the genus, or one species? Find the assessment, or drop the row?
