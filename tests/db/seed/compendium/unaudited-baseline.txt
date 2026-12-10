@@ -169,7 +169,6 @@ ingredients/botanical/moonwort-botrychium.md
 ingredients/botanical/morning-glory-ipomoea.md
 ingredients/botanical/mugwort-artemisia-vulgaris.md
 ingredients/botanical/myrrh-commiphora-myrrha.md
-ingredients/botanical/opoponax-commiphora-guidottii.md
 ingredients/botanical/ragwort-jacobaea-vulgaris.md
 ingredients/botanical/raspberry-rubus-idaeus.md
 ingredients/botanical/rhubarb-rheum-palmatum.md
