@@ -50,6 +50,7 @@ variants:
         supports:
           - form
 seedUpdate: 7c606f673c14584903ddb7d17149ffebc0b0e8c6d70de0f74e1e1997d72d7a69
+overwriteEditor: true
 ---
 
 # Snow Quartz

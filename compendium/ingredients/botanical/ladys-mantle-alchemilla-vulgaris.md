@@ -113,6 +113,7 @@ variants:
           - form
           - description
 seedUpdate: af613574a1c3a1a07a1fdd6a5b936fe1e8714941c0a1336337927bd950bf2d44
+overwriteEditor: true
 ---
 
 # Lady's Mantle

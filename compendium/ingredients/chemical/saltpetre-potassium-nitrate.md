@@ -42,6 +42,7 @@ variants:
         supports:
           - form
 seedUpdate: 5d6ca0fb2cb5298672834ff4d3ec575f38f2729ad5cac34c0193fdd7dadcbc13
+overwriteEditor: true
 ---
 
 # Saltpetre

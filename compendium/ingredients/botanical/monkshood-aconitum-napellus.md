@@ -109,6 +109,7 @@ variants:
           - description
           - toxic
 seedUpdate: e92c85b59125ed4dee2535920a972d54c3cb9bdc18c8276b4582156db5f990c1
+overwriteEditor: true
 ---
 
 # Monkshood

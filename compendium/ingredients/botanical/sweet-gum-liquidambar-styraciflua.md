@@ -123,6 +123,7 @@ variants:
           - form
           - description
 seedUpdate: 7ee067f52d160f75800d10d208f4e0bcae3bbc1131160a9a3b07db31df1a5acc
+overwriteEditor: true
 ---
 
 # Sweet Gum

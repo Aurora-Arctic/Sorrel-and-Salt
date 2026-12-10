@@ -51,6 +51,7 @@ variants:
         supports:
           - form
 seedUpdate: a2db6790d71933e7663aa27757be8f499df473148d36803dd37f9334c0c49770
+overwriteEditor: true
 ---
 
 # Fire Agate

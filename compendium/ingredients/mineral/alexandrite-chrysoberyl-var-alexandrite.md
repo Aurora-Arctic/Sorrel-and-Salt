@@ -51,6 +51,7 @@ variants:
         supports:
           - form
 seedUpdate: 618bdc70634f469ec6e8591aca50152c95199d6ccd2b8e4e4b2561be91e2c02b
+overwriteEditor: true
 ---
 
 # Alexandrite

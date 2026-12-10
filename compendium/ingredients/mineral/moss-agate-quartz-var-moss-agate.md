@@ -65,6 +65,7 @@ variants:
           - form
           - description
 seedUpdate: 411d5d74ab42a4eef60ddf2b7d7b2290d5ad36fa9244e2a1f57ba3d6392f58ac
+overwriteEditor: true
 ---
 
 # Moss Agate

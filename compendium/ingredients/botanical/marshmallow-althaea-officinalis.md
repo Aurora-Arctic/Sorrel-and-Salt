@@ -144,6 +144,7 @@ variants:
           - description
           - colours
 seedUpdate: 3edf304231ffa7f1da11c3cfab93a27537c4686d7c5f8df0c7cc80a53cf88cee
+overwriteEditor: true
 ---
 
 # Marshmallow

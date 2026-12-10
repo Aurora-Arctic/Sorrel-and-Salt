@@ -78,6 +78,7 @@ variants:
           - form
           - description
 seedUpdate: 4fda5e90a823b962ce4c8d27c9e5c10e48aa57ca0f80494cf9f5efc2270e5c78
+overwriteEditor: true
 ---
 
 # Aquamarine

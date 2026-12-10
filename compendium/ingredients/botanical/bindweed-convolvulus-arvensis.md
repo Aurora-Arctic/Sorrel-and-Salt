@@ -85,6 +85,7 @@ variants:
           - description
           - colours
 seedUpdate: d38c19b21a7b64d4087e30e21cf52b9f309cf0df102c4df9cb4748e19967c3ba
+overwriteEditor: true
 ---
 
 # Bindweed

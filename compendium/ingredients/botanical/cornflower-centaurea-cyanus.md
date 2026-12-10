@@ -120,6 +120,7 @@ variants:
         supports:
           - form
 seedUpdate: 60cfe742edb67d62c8abdafd62de6db0cfd2a31d83a003000cec00bafc0dc7a8
+overwriteEditor: true
 ---
 
 # Cornflower

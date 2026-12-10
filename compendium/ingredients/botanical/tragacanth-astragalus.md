@@ -81,6 +81,7 @@ variants:
           - form
           - description
 seedUpdate: 60cce95b2a5cc60ca43bbe2a18da43a229a8b19335024a245bb4c1658c5cbec4
+overwriteEditor: true
 ---
 
 # Tragacanth

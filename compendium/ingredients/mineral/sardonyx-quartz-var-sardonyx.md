@@ -89,6 +89,7 @@ variants:
           - form
           - description
 seedUpdate: 1c15b42745d0347b3184f0d67560cdb9391c3fc00d2a99a1c658c0ac39354d8e
+overwriteEditor: true
 ---
 
 # Sardonyx

@@ -81,6 +81,7 @@ variants:
           - form
           - toxic
 seedUpdate: eb002919bbdb023822cbb7d7be69928ecefad95189dfdea4d7b1fd9d409c16f7
+overwriteEditor: true
 ---
 
 # American Bittersweet

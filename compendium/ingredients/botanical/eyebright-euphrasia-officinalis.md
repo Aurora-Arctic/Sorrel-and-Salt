@@ -110,6 +110,7 @@ variants:
           - form
           - description
 seedUpdate: 55fea74a57493368af1e96ef169a93b4f2aee8aef8d5a5cb47b0ea471746cd1f
+overwriteEditor: true
 ---
 
 # Eyebright

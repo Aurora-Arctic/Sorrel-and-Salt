@@ -157,6 +157,7 @@ variants:
           - safetyNotes
           - toxic
 seedUpdate: a15f306fa6c29763b7d4ae6da987751a796731ff5c105abfebb13bb06a68de66
+overwriteEditor: true
 ---
 
 # Mandrake

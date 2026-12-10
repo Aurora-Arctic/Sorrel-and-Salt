@@ -65,6 +65,7 @@ variants:
           - form
           - description
 seedUpdate: 1f779d67e973093106fff866207e934816ec47845040e8eb37c563d2af2ba151
+overwriteEditor: true
 ---
 
 # Tourmaline

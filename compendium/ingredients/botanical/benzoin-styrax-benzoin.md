@@ -116,6 +116,7 @@ variants:
         supports:
           - form
 seedUpdate: 56be745340b3fb265ad8da1e306d42ef17397bad18687f4702004849d3249f09
+overwriteEditor: true
 ---
 
 # Benzoin

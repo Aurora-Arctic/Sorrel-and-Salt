@@ -58,6 +58,7 @@ variants:
         supports:
           - form
 seedUpdate: a13aa29c7a1f8ff9ff7dfc7740c03db9251b5756d5e7ee63f74df02b4a5a2683
+overwriteEditor: true
 ---
 
 # Guggul

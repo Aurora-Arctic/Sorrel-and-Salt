@@ -66,6 +66,7 @@ variants:
           - form
           - description
 seedUpdate: d662a3960c353ad1d7d4cd7a628843c3f0bdabca44ea1015c8c9b53b4c854536
+overwriteEditor: true
 ---
 
 # Black Tourmaline

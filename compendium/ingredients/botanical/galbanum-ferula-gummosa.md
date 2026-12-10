@@ -74,6 +74,7 @@ variants:
           - form
           - description
 seedUpdate: 4a90871bc1a673758eb1de0906a02ade2e40de226e68fc2024a167fcbd114fbe
+overwriteEditor: true
 ---
 
 # Galbanum

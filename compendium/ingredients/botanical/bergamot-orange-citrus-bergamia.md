@@ -92,6 +92,7 @@ variants:
           - form
           - description
 seedUpdate: 75b747777107069f2a4140c9f31fd19e4805df5b702646b5538d858e22ceba2d
+overwriteEditor: true
 ---
 
 # Bergamot Orange

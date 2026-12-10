@@ -59,6 +59,7 @@ variants:
         supports:
           - form
 seedUpdate: 3f9e5140ffeff9b23659decd5e7d3110e0b3b5f1b8d58e551aedcb78989e78bb
+overwriteEditor: true
 ---
 
 # Cat's Eye

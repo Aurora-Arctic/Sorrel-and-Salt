@@ -70,6 +70,7 @@ variants:
           - form
           - description
 seedUpdate: 4628d23f34f7b46d3f23138ce2408db8cf7767caa965d8beffe9b1f299952c5b
+overwriteEditor: true
 ---
 
 # Sard
