@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: fungal
 canonicalName: Evernia prunastri
 toxic: true
@@ -28,7 +28,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Lichen"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -37,7 +37,7 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 361
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - toxic
       - safetyNotes
@@ -56,13 +56,13 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Lichen"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
         locator: p. 361
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -77,14 +77,4 @@ variants:
 
 # Oakmoss
 
-Oakmoss is a lichen, a partnership of a fungus and an alga, that grows mostly on the trunks and branches of oak trees in mountainous temperate forests across the Northern Hemisphere. Wikipedia says its flat, strap-like, branching thalli form bushy clumps, green to greenish-white when dry and darker when wet, and that it is harvested in south-central Europe and sent to Grasse in France for perfume, where its absolute is used as a fixative. Kynes treats it under the heading Lichen, together with Florida beard lichen, and records that baskets of oakmoss were found in royal tombs of Egypt and that in fifteenth-century Europe it scented hair. She places it at Samhain, ties it to luck, prosperity, psychic abilities and spirit guides, and has you hold a branch for clairvoyance. The AHPA handbook records that the hot alcohol extract is toxic and not for internal use, and that allergic reactions to it as a fragrance have been reported.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Lichen -->
-
-Does kynes-plants under "Lichen", cited on the entry and the Thallus, describe Evernia prunastri alone? Kynes heads Florida beard lichen (Usnea florida) and oakmoss as two species under one heading, so her element, planets, entities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Evernia spp. -->
-
-Does ahpa-safety under "Evernia spp.", cited on the entry and the Thallus, describe Evernia prunastri alone? The AHPA monograph is headed "Evernia spp." and lists E. furfuracea and E. prunastri, so the hot-alcohol-extract warning and the fragrance allergy note may apply to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Oakmoss is a lichen, a partnership of a fungus and an alga, that grows mostly on the trunks and branches of oak trees in mountainous temperate forests across the Northern Hemisphere. Wikipedia says its flat, strap-like, branching thalli form bushy clumps, green to greenish-white when dry and darker when wet, and that it is harvested in south-central Europe and sent to Grasse in France for perfume, where its absolute is used as a fixative. Kynes treats it under the heading Lichen, together with Florida beard lichen, and records that baskets of oakmoss were found in royal tombs of Egypt and that in fifteenth-century Europe it scented hair. She places it at Samhain, ties it to luck, prosperity, psychic abilities and spirit guides, and has you hold a branch for clairvoyance. Her table gives every value for the whole Lichen heading, and none for Florida beard lichen alone. The AHPA monograph is headed Evernia spp., lists Evernia furfuracea and Evernia prunastri, and records that the hot alcohol extract is toxic and not for internal use, and that allergic reactions to oak moss as a fragrance have been reported.

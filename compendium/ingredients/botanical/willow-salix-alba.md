@@ -1,12 +1,19 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Salix alba
 safetyNotes: AHPA, in a monograph covering several Salix species, says use in people with sensitivity to aspirin or other salicylate-containing drugs is cautioned, and so is use in people with G6PD deficiency.
 elements:
   - water
+  - fire
 celestialBodies:
   - Moon
+  - Venus
+zodiacSigns:
+  - Aries
+  - Capricorn
+  - Pisces
+  - Taurus
 folkNames:
   - Osier
   - Pussy Willow
@@ -27,6 +34,25 @@ deities:
   - Hera
   - Mercury
   - Belili
+  - Athena
+  - Belenus
+  - Brigid
+  - Cerridwen
+  - Circe
+  - Danu
+  - Demeter
+  - Diana
+  - Hermes
+  - Ishtar
+  - Juno
+  - Loki
+  - Luna
+  - Morrigan
+  - Osiris
+  - Poseidon
+  - Rhiannon
+  - Saturn
+  - Zeus
 categories:
   - Love
   - Protection
@@ -37,6 +63,13 @@ categories:
   - Adaptability
   - Spirit Work
   - Divination
+  - Binding
+  - Fertility
+  - Inspiration
+  - Intuition
+  - Knowledge
+  - Prophecy
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Willow"
@@ -59,16 +92,20 @@ references:
       - description
   - source: kynes-plants
     locator: under "Willow"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
       - folkNames
       - description
       - categories
   - source: ahpa-safety
     locator: p. 765
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-salix-alba
@@ -109,17 +146,7 @@ variants:
 
 # Willow
 
-Willow here is the white willow, a large deciduous tree of Europe and western and central Asia whose leaves are whitish beneath. Cunningham gives it the Moon and water and a feminine gender, and lists its powers as love, love divination, protection and healing. He says willow leaves are carried or used in mixtures to attract love, the wood is made into wands for Moon magic, and all parts guard against evil. Crushed bark with sandalwood is said to conjure spirits. Grieve names the bark as the part used and calls it tonic, antiperiodic and astringent. Kynes joins three willows under one heading and the American Herbal Products Association covers several Salix species together, so both are flagged. Wikipedia notes that its stems, called withies, are used for baskets.
-
-#### Questions for the Curator
-
-<!-- audit:Kynes:Willow -->
-
-Does Kynes under "Willow", cited on Willow, describe Salix alba alone? The heading covers European willow (Salix alba), pussy willow (S. discolor) and weeping willow (S. babylonica); only the names tied to S. alba are taken. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:AHPA:Salix spp. -->
-
-Does AHPA under "Salix spp.", cited on Willow, describe Salix alba alone? The monograph covers several willows, though it lists white willow (Salix alba) by name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Willow here is the white willow, a large deciduous tree of Europe and western and central Asia whose leaves are whitish beneath. Cunningham gives it the Moon and water and a feminine gender, and lists its powers as love, love divination, protection and healing. He says willow leaves are carried or used in mixtures to attract love, the wood is made into wands for Moon magic, and all parts guard against evil. Crushed bark with sandalwood is said to conjure spirits. Grieve names the bark as the part used and calls it tonic, antiperiodic and astringent. Kynes joins three willows under one heading and prints Salix alba among them. Her table gives the sorrow power for the weeping willow alone, and gives fire, Venus, four zodiac signs, further deities and powers for the whole heading. The American Herbal Products Association covers several Salix species in one monograph that lists white willow by name. Wikipedia notes that its stems, called withies, are used for baskets.
 
 #### Edit Notes for Claude
 

@@ -38,7 +38,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Carduus spp."
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -72,7 +72,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Carduus spp."
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -95,13 +95,9 @@ variants:
 
 # Thistle
 
-Thistle here is the genus Carduus, the plumeless thistles, 82 accepted species of prickly plants of the daisy family. Wikipedia says an unusually high share of them are noxious weeds. Cunningham, under the heading Carduus spp., calls thistle masculine, with Mars and fire, and gives Thor and Minerva as its deities. He lists strength, protection, healing, exorcism and hex-breaking: a bowl of thistles strengthens the spirits, a potted thistle by the door guards the house against evil, a thistle-fibre shirt breaks spells, and a blossom carried guards the bearer. Kynes heads her Thistle entry with the blessed, milk and cotton thistles, which she gives as Cnicus, Silybum and Onopordum, with Carduus only as a synonym of each. She adds Pan and Tyr among the deities, and the powers banish, clarity, courage, release, strength and truth. Neither heading names the genus alone, so both are marked unresolved.
+Thistle here is the genus Carduus, the plumeless thistles, 82 accepted species of prickly plants of the daisy family. Wikipedia says an unusually high share of them are noxious weeds. Cunningham, under the heading Carduus spp., calls thistle masculine, with Mars and fire, and gives Thor and Minerva as its deities. He lists strength, protection, healing, exorcism and hex-breaking: a bowl of thistles strengthens the spirits, a potted thistle by the door guards the house against evil, a thistle-fibre shirt breaks spells, and a blossom carried guards the bearer. Kynes heads her Thistle entry with the blessed, milk and cotton thistles, which she gives as Cnicus, Silybum and Onopordum, with Carduus only as a synonym of each. She adds Pan and Tyr among the deities, and the powers banish, clarity, courage, release, strength and truth. Cunningham's heading covers the genus as Carduus spp. Kynes prints no Carduus species, only Carduus as an older name of each of the three plants, and gives her values for the whole heading.
 
 #### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Carduus spp. -->
-
-Does cunningham-herbs under "Carduus spp.", cited on the entry, describe the genus Carduus alone? The heading reads "Carduus spp.", which names several species and does not print the genus alone. Settle it as `stated` or `resolved` from the source, or replace the citation.
 
 <!-- audit:kynes-plants:Thistle -->
 

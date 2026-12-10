@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Iris pseudacorus
 toxic: true
@@ -12,6 +12,12 @@ celestialBodies:
 zodiacSigns:
   - Aquarius
   - Gemini
+deities:
+  - Hera
+  - Horus
+  - Iris
+  - Isis
+  - Juno
 folkNames:
   - Yellow Iris
   - Water Flag
@@ -37,13 +43,14 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Iris"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
       - categories
       - folkNames
       - safetyNotes
@@ -65,7 +72,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Iris"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -80,7 +87,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Iris"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -93,10 +100,4 @@ variants:
 
 # Yellow Flag
 
-Yellow flag is a wetland iris of the family Iridaceae, native to Europe, western Asia and north-west Africa, with bright yellow flowers and sword-like leaves. Wikipedia says its species name means false acorus, after the likeness of its leaves to sweet flag, and that the plant spreads fast by rhizome and by seed carried on water. It is reported as invasive in many American states. Wikipedia says the roots and leaves are toxic, noted in the safety notes. Kynes heads blue flag, common flag and yellow iris together under Iris, which she links to water, Aquarius, Gemini, the Moon, Venus and faeries. Her powers there include communication, healing, protection, purification and wisdom, with a flower essence and dried cut root on sale. The questions note that her heading covers several irises.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Iris -->
-
-Does kynes-plants under "Iris", cited on the entry, describe Iris pseudacorus alone? Kynes heads blue flag, common flag and yellow iris (I. pseudacorus) together, so her elements, signs, planets and powers may belong to any of them; the prosperity and money power is marked as blue flag only and is not recorded here. Her deities (Hera, Horus, Iris, Isis, Juno) are not recorded here for the same reason. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Yellow flag is a wetland iris of the family Iridaceae, native to Europe, western Asia and north-west Africa, with bright yellow flowers and sword-like leaves. Wikipedia says its species name means false acorus, after the likeness of its leaves to sweet flag, and that the plant spreads fast by rhizome and by seed carried on water. It is reported as invasive in many American states. Wikipedia says the roots and leaves are toxic, noted in the safety notes. Kynes heads blue flag, common flag and yellow iris together under Iris, which she links to water, Aquarius, Gemini, the Moon, Venus, the deities Hera, Horus, Iris, Isis and Juno, and faeries. Her powers there include communication, healing, protection, purification and wisdom, with a flower essence and dried cut root on sale. Her heading prints Iris pseudacorus in abbreviated form, and she gives prosperity and money for blue flag alone.

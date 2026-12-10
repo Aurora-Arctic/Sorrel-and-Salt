@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Hamamelis virginiana
 safetyNotes: The American Herbal Products Association says witch hazel may cause stomach irritation in sensitive people, and that allergic contact dermatitis has been reported.
@@ -44,7 +44,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Witch Hazel"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Witch Hazel (Hamamelis virginiea)
+    resolvedBy: wikipedia-hamamelis-virginiana
     supports:
       - canonicalName
       - nomenclature
@@ -91,7 +93,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Witch Hazel"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Witch Hazel (Hamamelis virginiea)
+        resolvedBy: wikipedia-hamamelis-virginiana
         supports:
           - form
           - description
@@ -156,10 +160,4 @@ variants:
 
 # Witch Hazel
 
-Witch hazel is a shrub or small tree native to eastern North America, whose pale yellow flowers open in autumn. Wikipedia says its forked twigs are favoured as divining rods, and that Native Americans used the bark and leaves for external inflammations and boiled the stems into a decoction. Grieve names the bark and leaves as the parts used, and a distilled extract for external use as an astringent. Kynes gives it earth, fire and water, Libra, Saturn and the Sun, and a long list of powers including protection, healing, divination, release and peace. She has witch hazel water sprinkled to clear energy and a twig kept on the altar for focus. Cunningham adds that the bark and twigs protect against evil and that a carried piece is said to mend a broken heart. The American Herbal Products Association records hazards, set out in the safety notes. The questions note a misspelling in Cunningham's heading.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Witch Hazel -->
-
-Does cunningham-herbs under "Witch Hazel", cited on the entry, describe Hamamelis virginiana alone? Cunningham prints the heading as "Hamamelis virginiea", a misspelling of the formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Witch hazel is a shrub or small tree native to eastern North America, whose pale yellow flowers open in autumn. Wikipedia says its forked twigs are favoured as divining rods, and that Native Americans used the bark and leaves for external inflammations and boiled the stems into a decoction. Grieve names the bark and leaves as the parts used, and a distilled extract for external use as an astringent. Kynes gives it earth, fire and water, Libra, Saturn and the Sun, and a long list of powers including protection, healing, divination, release and peace. She has witch hazel water sprinkled to clear energy and a twig kept on the altar for focus. Cunningham adds that the bark and twigs protect against evil and that a carried piece is said to mend a broken heart. The American Herbal Products Association records hazards, set out in the safety notes. Cunningham prints the plant's formal name as Hamamelis virginiea, a misspelling of Hamamelis virginiana.

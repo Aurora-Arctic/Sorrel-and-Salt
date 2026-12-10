@@ -1,7 +1,21 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Nymphaea alba
+elements:
+  - water
+celestialBodies:
+  - Moon
+  - Sun
+zodiacSigns:
+  - Cancer
+deities:
+  - Hathor
+  - Horus
+  - Isis
+  - Osiris
+  - Ra
+  - Shiva
 folkNames:
   - White Water Lily
   - European White Water Lily
@@ -11,15 +25,29 @@ categories:
   - Luck
   - Joy
   - Growth
+  - Clarity
+  - Communication
+  - Courage
+  - Inspiration
+  - Love
+  - Manifestation
+  - Peace
+  - Protection
+  - Psychic Work
+  - Purification
 references:
   - source: kynes-plants
     locator: under "Water Lily"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - folkNames
       - description
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
       - categories
   - source: wikipedia-nymphaea-alba
     nameBasis: stated
@@ -41,10 +69,4 @@ variants:
 
 # Water Lily
 
-Water Lily here means the white water lily, an aquatic plant of ponds, ditches, lakes and canals with still or slow water, native to North Africa, Europe and temperate Asia. Its round dark green leaves and white flowers float on the surface, and the flowers open by day in summer. Kynes names it white lotus and records that the ancient Egyptians called it the bride of the Nile and set fresh flowers in graves as a sign of the pharaohs' spiritual power. In India it stood for the moon and was linked to Shiva, and in German lore water faeries called nixies hid beneath it. Scottish legend has faeries using water lilies to strengthen spells. Kynes treats several water lilies under one heading, so the entry is flagged for the curator to settle. Wikipedia gives the botanical description and the common names.
-
-#### Questions for the Curator
-
-<!-- audit:Kynes:Water Lily -->
-
-Does Kynes under "Water Lily", cited on Water Lily, describe Nymphaea alba alone? The heading covers the American white water lily, the white water lily and the yellow pond lily (Nuphar lutea), which Kynes says is toxic if ingested; only the white lotus name and the lore of the white water lily are taken. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Water Lily here means the white water lily, an aquatic plant of ponds, ditches, lakes and canals with still or slow water, native to North Africa, Europe and temperate Asia. Its round dark green leaves and white flowers float on the surface, and the flowers open by day in summer. Kynes names it white lotus and records that the ancient Egyptians called it the bride of the Nile and set fresh flowers in graves as a sign of the pharaohs' spiritual power. In India it stood for the moon and was linked to Shiva, and in German lore water faeries called nixies hid beneath it. Scottish legend has faeries using water lilies to strengthen spells. Kynes also gives it water, the Moon, the Sun and Cancer, six Egyptian and Hindu deities, and powers including clarity, courage, love, luck and protection. Her heading covers three plants, and the only value she gives for one plant alone is the yellow pond lily's toxicity; the rest is given for the whole heading. Wikipedia gives the botanical description and the common names.

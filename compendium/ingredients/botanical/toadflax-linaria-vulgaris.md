@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Linaria vulgaris
 toxic: true
@@ -33,7 +33,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Toadflax"; p. 266
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Toadflax (Linatia vulgaris)
+    resolvedBy: grieve-toadflax
     supports:
       - canonicalName
       - nomenclature
@@ -95,10 +97,4 @@ variants:
 
 # Toadflax
 
-Toadflax is a perennial of the plantain family, Plantaginaceae, native to Europe and northern Asia, with pale yellow snapdragon-like flowers. Wikipedia says it may be mildly toxic to livestock. Kynes names it yellow toadflax, giving the elements earth and fire, the planets Mars and Pluto, and the powers defence, hexes and protection. She has three seeds tied in white linen with black thread as an amulet, and dried leaves burned to break a hex, and says it is mildly toxic if ingested. Cunningham calls it masculine, with Mars and fire, lists protection and hex-breaking, and has it carried as an amulet against evil. His heading misspells the name as Linatia vulgaris, so it is marked unresolved. Grieve prints Linaria vulgaris and lists many folk names, and says its acrid oil is reputed to be poisonous though no harm from it has ever been recorded.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Toadflax -->
-
-Does cunningham-herbs under "Toadflax", cited on the entry, describe Linaria vulgaris alone? The heading prints the name as "Linatia vulgaris", which is not the name of any plant cited, and no cited authority maps that spelling to Linaria vulgaris. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Toadflax is a perennial of the plantain family, Plantaginaceae, native to Europe and northern Asia, with pale yellow snapdragon-like flowers. Wikipedia says it may be mildly toxic to livestock. Kynes names it yellow toadflax, giving the elements earth and fire, the planets Mars and Pluto, and the powers defence, hexes and protection. She has three seeds tied in white linen with black thread as an amulet, and dried leaves burned to break a hex, and says it is mildly toxic if ingested. Cunningham calls it masculine, with Mars and fire, lists protection and hex-breaking, and has it carried as an amulet against evil. Cunningham prints the name as Linatia vulgaris, a misspelling of Linaria vulgaris. Grieve prints Linaria vulgaris and lists many folk names, and says its acrid oil is reputed to be poisonous though no harm from it has ever been recorded.
