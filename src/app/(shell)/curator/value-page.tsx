@@ -1,5 +1,5 @@
 import { formLabel } from '@/modules/ingredients/validation/form-label';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import type { ReactElement } from 'react';
 import { cache } from 'react';
 import type { GroupedValueKind } from '@/components/GroupedValueForm/types';

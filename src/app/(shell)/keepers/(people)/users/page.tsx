@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import UserList from '@/components/UserList';
 import { USER_MODAL_ORIGINS, userListHref } from '@/components/UserList/href';
 import { ROLES } from '@/components/UserList/roles';

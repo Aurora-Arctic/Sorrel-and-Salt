@@ -2,7 +2,7 @@ import { covenAccessOf } from '@/lib/coven-access';
 import { covenPath } from '@/lib/coven-path';
 import { amountOf } from '@/lib/quantity';
 import { searchOf, single } from '@/lib/search-params';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import type { Metadata, Route } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
 import CovenCards from '@/components/CovenCards';

@@ -14,7 +14,7 @@ import { GRIMOIRE_PARAMS, VISIBILITIES, VISIBILITY_LABELS } from '@/components/G
 import type { GrimoireFacets, GrimoireListFilter } from '@/components/GrimoireList/types';
 import { NEW, opensNewSpell } from '@/components/AppShell/add-href';
 import { searchOf, single } from '@/lib/search-params';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { capitalise, titleCase } from '@/lib/text';
 import { typedPickName } from '@/lib/typed-deity';
 import { pagerHrefs, withParam } from '@/lib/list-href';

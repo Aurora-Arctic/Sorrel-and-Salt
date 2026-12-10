@@ -24,7 +24,7 @@ import { pagerHrefs } from '@/lib/list-href';
 import { readPageCursors } from '@/lib/numbered-page';
 import { CARD_PAGE_SIZE } from '@/lib/pagination';
 import { searchOf, single } from '@/lib/search-params';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import PageHeader from '@/components/PageHeader';
 import ReviewMark from '@/components/IngredientEntry/review-mark';
 import { getSession } from '@/lib/request-session';

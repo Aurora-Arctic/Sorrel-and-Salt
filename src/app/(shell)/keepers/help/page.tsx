@@ -21,7 +21,7 @@ import { readCursorPage, readPageCursors } from '@/lib/numbered-page';
 import { allPages } from '@/lib/pagination';
 import { requireAdminSession } from '@/lib/request-session';
 import { searchOf, single } from '@/lib/search-params';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import type { Session } from '@/lib/session';
 import {
   type HelpArticle,

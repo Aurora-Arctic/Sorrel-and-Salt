@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import AdminArrivals from '@/components/AdminCards/arrivals';
 import { readArrivalsFilter } from '@/components/AdminCards/filter-params';
 import { arrivalsHref } from '@/components/AdminCards/href';

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/page-metadata';
 import { cache } from 'react';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { searchOf } from '@/lib/search-params';
 import AdminInvitations from '@/components/AdminInvitations';
 import { invitationsHref } from '@/components/AdminInvitations/href';

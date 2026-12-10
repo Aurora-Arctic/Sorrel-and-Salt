@@ -39,7 +39,7 @@ import {
 import AddAction from '@/app/(shell)/_admin/add-action';
 import { pagerHrefs } from '@/lib/list-href';
 import { orMissing } from '@/lib/or-not-found';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { readEditPlace, readListPlace } from '@/app/(shell)/_admin/list-page';
 import MissingNotice from '@/app/(shell)/_admin/missing-notice';
 import CompendiumDialog from './compendium-dialog';

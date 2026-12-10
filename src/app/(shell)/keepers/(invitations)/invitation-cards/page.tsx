@@ -10,7 +10,7 @@ import { requireAdminSession } from '@/lib/request-session';
 import type { Session } from '@/lib/session';
 import { readNumberedPage } from '@/lib/numbered-page';
 import { cardBatchTotals, countCardBatches, listCardBatches } from '@/modules/identity';
-import { SearchCutProvider } from '@/components/Field';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { searchOf } from '@/lib/search-params';
 import { readListPlace } from '@/app/(shell)/_admin/list-page';
 import type { CardsPageProps } from './types';
