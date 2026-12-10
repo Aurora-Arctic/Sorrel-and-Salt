@@ -556,6 +556,10 @@ These are also unwritten, for the reasons given:
 
 A tradition is a people or a religion. These are medical systems, practices, regions or nationalities: Ayurveda, Siddha, Unani, Sinhala folk medicine, Traditional Chinese medicine, Tibetan medicine, Traditional Mongolian medicine, Kampo, Traditional Korean medicine, Japanese incense, Chinese incense, African traditional medicine, Zimbabwean traditional medicine, West African and Central African traditional medicine, South African traditional medicine, Central African ordeal practice, East African animist practice, the Middle Eastern, Arabian, Arabic, Iranian, Iraqi, Jordanian, Lebanese, Moroccan, Saudi, Turkish, Yemeni, Omani and Emirati medicine and culinary entries, and the nationalities and regions Filipino, Vietnamese, Cambodian, Thai, Malaysian, Indonesian, Southeast Asian and Pacific Islander.
 
+## M14.16 — Africa and the African diaspora
+
+- 625 Bitumen: removed by the owner, 2026-12-10. The only source (Wikipedia, "Beauty and cosmetics in ancient Egypt", oldid 1371082101) is not about bitumen. It names it in three sentences, each saying that during mummification bitumen, resins and beeswax were used to seal, protect or reshape the body. It gives no other use, so the entry had no category. Mumia is the one entry that covers bitumen.
+
 ## M14.19 — West Asia and North Africa
 
 One row of the 60 (861 to 920) was left out, and every other one has an entry file. Thirty-two are `needs-review`, each with its questions in the file. Rows whose Wikipedia page is only a genus page, a common-name page or a short stub were written as `needs-review` with a "too thin" or identity question rather than cited for a formal name the page does not print.
