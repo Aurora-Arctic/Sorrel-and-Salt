@@ -157,7 +157,6 @@ ingredients/botanical/maize-zea-mays.md
 ingredients/botanical/makko-machilus-thunbergii.md
 ingredients/botanical/male-fern-dryopteris-filix-mas.md
 ingredients/botanical/mallow-malva-sylvestris.md
-ingredients/botanical/mandrake-mandragora-officinarum.md
 ingredients/botanical/marigold-calendula-officinalis.md
 ingredients/botanical/marjoram-origanum-majorana.md
 ingredients/botanical/marshmallow-althaea-officinalis.md
