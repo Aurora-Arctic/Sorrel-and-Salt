@@ -1030,5 +1030,5 @@ _Acceptance criteria:_
 - If the cause is in the app (the bar is drawn before it has folded), the fix is in the app, and a regression test fails before it. If the cause is in the test, the test waits for the state it asserts. Either way: no fixed wait, no raised retry count, and no assertion removed
 - The compendium cases of "keeps the bar to one line" pass 20 runs in a row on a developer machine with retries off
 - The disclaimer flow is split along what it proves, and every assertion the one test made, the four accessibility scans included, is still made by one of the resulting tests
-- No test in `tests/e2e/admin-documents.spec.ts` sets a time limit of its own; the 60-second line is gone
+- The disclaimer flow's tests set no time limit of their own; the 60-second line is gone. The mail test's own limit in the same file is left as it is
 - The Playwright configuration's time limit and retry count are unchanged

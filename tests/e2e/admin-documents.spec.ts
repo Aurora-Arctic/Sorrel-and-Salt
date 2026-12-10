@@ -89,8 +89,6 @@ test('an admin reaches each document’s editor from the Documents tab row', asy
   await expect(editorOf(page)).toContainText('agreeing to the terms is agreeing to it');
   const save = main.getByRole('button', { name: 'Save Draft' });
   await expect(save).toBeDisabled();
-  // Sweep gap: the editor after a draft save
-  await assertNoAccessibilityViolations(page);
 });
 
 test('an admin saves a disclaimer draft no reader sees, then publishes it with its history', async ({
@@ -116,6 +114,8 @@ test('an admin saves a disclaimer draft no reader sees, then publishes it with i
   await expect(save).toBeEnabled();
   await save.click();
   await expect(save).toBeDisabled();
+  // Sweep gap: the editor after a draft save
+  await assertNoAccessibilityViolations(page);
   await page.reload();
   await expect(editorOf(page)).toContainText(ADDITION.trim());
 
