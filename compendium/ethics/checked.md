@@ -455,7 +455,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/guduchi-tinospora-cordifolia
 - botanical/gymnema-gymnema-sylvestre
 - botanical/haritaki-terminalia-chebula
-- botanical/heartleaf-bergenia-bergenia-ciliata
 - botanical/himalayan-barberry-berberis-aristata
 - botanical/indian-copperleaf-acalypha-indica
 - botanical/indian-valerian-valeriana-jatamansi
@@ -477,6 +476,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/veldt-grape-cissus-quadrangularis
 - botanical/velvet-bean-mucuna-pruriens
 - botanical/vidanga-embelia-ribes
+- botanical/winter-begonia-bergenia-ciliata
 - botanical/yellow-nailwort-barleria-prionitis
 - unknown/ashtadhatu
 - unknown/banalinga
