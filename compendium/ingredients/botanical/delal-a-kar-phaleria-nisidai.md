@@ -19,4 +19,4 @@ Phaleria nisidai is a species of Phaleria, a genus of about 25 flowering plants 
 
 #### Questions for the Curator
 
-The owner chose to approve this entry as it stands, but an approved entry must have a form and this one has none: the only cited passage, on the genus page "Phaleria", says the plant "is used as a panacea by Palauans" and names no part or preparation. Does the entry take the form Herb, meaning the plant with its part unnamed, or does it wait for a source about the species?
+Held by the owner's decision until a source about the species is added. The only cited passage, on the genus page "Phaleria", says the plant "is used as a panacea by Palauans" and names no part or preparation, so the entry has no form, and an approved entry must have one. The description is long enough only because one sentence says the page gives no more; that sentence goes once a species source supplies the facts. Which source describes Phaleria nisidai itself?

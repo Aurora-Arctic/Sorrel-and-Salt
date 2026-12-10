@@ -2,8 +2,12 @@
 status: needs-review
 nomenclature: botanical
 canonicalName: Betula pubescens
+elements:
+  - water
 celestialBodies:
   - Venus
+deities:
+  - Thor
 folkNames:
   - White Birch
   - Downy Birch
@@ -47,6 +51,9 @@ references:
     nameBasis: stated
     supports:
       - categories
+      - elements
+      - celestialBodies
+      - deities
 variants:
   - form: Bark
     description: Grieve names the bark and leaves as the parts used. The white outer layer separates into thin sheets, and distilling it yields birch tar oil. AHPA gives bark and leaf as the parts.
