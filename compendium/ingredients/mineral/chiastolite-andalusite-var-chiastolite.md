@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: mineral
 canonicalName: Andalusite var. chiastolite
 colours:
@@ -10,12 +10,14 @@ folkNames:
   - Cross Stone
   - Lapis Crucifer
   - Lapis Cruciatur
+  - Fairy Crosses
 categories:
   - Protection
   - Harmony
   - Creativity
   - Healing
   - Release
+  - Luck
 references:
   - source: hall-crystal-bible
     locator: under "Chiastolite"
@@ -34,6 +36,15 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: cunningham-crystals
+    locator: under "Cross Stone"; pp. 86–87
+    nameBasis: resolved
+    headedAs: CROSS STONE
+    resolvedBy: wikipedia-chiastolite
+    supports:
+      - description
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Hall describes chiastolite as small pieces, often tumbled, each showing a distinct cross at its centre. Wikipedia explains the cross as graphite inclusions in andalusite.
@@ -54,10 +65,8 @@ variants:
 
 # Chiastolite
 
-Chiastolite is a kind of andalusite, an aluminium silicate. Its mark is a dark cross, made by graphite inclusions, which shows when a crystal is cut across. Wikipedia records that from the sixteenth century pilgrims who had visited Santiago de Compostela carried it as an amulet or souvenir, and that it was once called the cross stone. Hall describes pieces that are usually small and often tumbled, in browns, greys, reddish-browns and olive green, found in Chile, Russia and Spain. Hall calls it a strongly protective stone, used against ill wishing and curses, and links it to turning dissension into harmony and to creativity. She also associates it with dissolving illusions, easing fears and guilt, and releasing worn-out patterns, and with easing rheumatism and gout. These are Hall's claims, not established medicine.
+Chiastolite is a kind of andalusite, an aluminium silicate. Its mark is a dark cross, made by graphite inclusions, which shows when a crystal is cut across. Wikipedia records that from the sixteenth century pilgrims who had visited Santiago de Compostela carried it as an amulet or souvenir, and that it was once called the cross stone. Hall describes pieces that are usually small and often tumbled, in browns, greys, reddish-browns and olive green, found in Chile, Russia and Spain. Hall calls it a strongly protective stone, used against ill wishing and curses, and links it to turning dissension into harmony and to creativity. She also associates it with dissolving illusions, easing fears and guilt, and releasing worn-out patterns, and with easing rheumatism and gout. These are Hall's claims, not established medicine. Cunningham, who heads it Cross Stone and calls it apparently a form of andalusite, says it is worn or carried by those practising elemental magic and by those wishing to balance the four elements within themselves.
 
-#### Questions for the Curator
+#### Edit Notes for Claude
 
-The roster lists Cunningham as a source for Chiastolite, but Cunningham has no entry for it, so only Hall and Wikipedia are cited.
-
-Wikipedia calls chiastolite a variety of andalusite, which supports the formal name. Hall does not print 'var.'; her heading is CHIASTOLITE, also known as Cross Stone and Andalusite.
+- Cunningham prints "Powers: Elemental Magic, Elemental Power, Luck". Luck is a category. Elemental Magic and Elemental Power have none and are left off (claude-docs/compendium/category-gaps.md).
