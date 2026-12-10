@@ -24,7 +24,9 @@ references:
       - toxic
   - source: culpeper-herbal
     locator: under "WHITE LILIES"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: WHITE LILIES
+    resolvedBy: grieve-lily-madonna
     supports:
       - celestialBodies
 variants:
@@ -52,5 +54,3 @@ The Madonna lily is a bulbous lily of the Mediterranean, long grown in European 
 #### Questions for the Curator
 
 Wikipedia's "Toxicity in pets" section says "Cats are extremely sensitive to the toxicity of the plant and ingestion is often fatal." It names cats only. I set `toxic: true` on the entry and on the Bulb form because the source calls the plant toxic. Do you accept the flag on a cats-only statement? My recommendation: yes, because the source says "the toxicity of the plant" without limiting it to one part. Note that the Bulb form is the one Grieve uses and she says nothing about toxicity.
-
-Culpeper prints only the English heading "WHITE LILIES" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Lilium candidum_; no authority I read maps Culpeper's heading to that formal name. He says "They are under the dominion of the Moon." The heading is plural and he says it is "so commonly known in every one's garden" without describing it. Do you accept Culpeper's "WHITE LILIES" as _Lilium candidum_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.
