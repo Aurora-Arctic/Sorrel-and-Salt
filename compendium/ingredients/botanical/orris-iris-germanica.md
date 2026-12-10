@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Iris × germanica
 toxic: true
@@ -32,7 +32,6 @@ categories:
   - Healing
   - Inspiration
   - Knowledge
-  - Prosperity
   - Purification
   - Release
   - Success
@@ -45,7 +44,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Orris"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Orris (Iris germanica var. florentina)
+    resolvedBy: wikipedia-iris-germanica
     supports:
       - elements
       - celestialBodies
@@ -55,7 +56,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Iris"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Common Flag Iris (I. germanica)
+    resolvedBy: wikipedia-iris-germanica
     supports:
       - elements
       - celestialBodies
@@ -66,8 +69,10 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: p. 479
-    nameBasis: unresolved
+    locator: pp. 478-479, under "Iris spp."
+    nameBasis: resolved
+    headedAs: Iris germanica L. var. florentina Dykes
+    resolvedBy: wikipedia-iris-germanica
     supports:
       - safetyNotes
   - source: wikipedia-iris-germanica
@@ -84,21 +89,27 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Orris"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Orris (Iris germanica var. florentina)
+        resolvedBy: wikipedia-iris-germanica
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Iris"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Common Flag Iris (I. germanica)
+        resolvedBy: wikipedia-iris-germanica
         supports:
           - form
           - toxic
           - safetyNotes
           - description
       - source: ahpa-safety
-        locator: p. 479
-        nameBasis: unresolved
+        locator: pp. 478-479, under "Iris spp."
+        nameBasis: resolved
+        headedAs: Iris germanica L. var. florentina Dykes
+        resolvedBy: wikipedia-iris-germanica
         supports:
           - form
           - safetyNotes
@@ -108,7 +119,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Orris"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Orris (Iris germanica var. florentina)
+        resolvedBy: wikipedia-iris-germanica
         supports:
           - form
           - description
@@ -116,18 +129,4 @@ variants:
 
 # Orris
 
-Orris is the root of the bearded iris, a flowering plant of hybrid origin in the iris family. Wikipedia says it is commonly called the bearded iris or the German bearded iris. Cunningham's heading names the variety Iris germanica var. florentina, and Kynes treats three irises under one heading and the AHPA handbook the genus, so all three citations are left for the curator. Cunningham calls it feminine, with Venus and water, and gives the deities Aphrodite, Isis, Osiris, Hera and Iris and powers of love, protection and divination. He carries the whole root, adds the powder to sachets and sprinkles it, and records its use in Japan against evil spirits. His other names are Florentine Iris and Queen Elizabeth Root. Kynes adds the signs Aquarius and Gemini, with powers of communication, healing, inspiration, knowledge, love, protection, purification, release, success and wisdom, and sells dried cut root. Both Kynes and the AHPA handbook record hazards.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Orris -->
-
-Does cunningham-herbs under "Orris", cited on the entry, the Root and the Powder, describe Iris × germanica alone? Cunningham's heading reads "Orris (Iris germanica var. florentina)", which names a variety, so his planet, element, deities and powers may belong to that variety rather than to the species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Iris -->
-
-Does kynes-plants under "Iris", cited on the entry and the Root, describe Iris × germanica alone? Kynes gives blue flag, common flag and yellow iris as three species under one heading, so her element, signs, planets, deities, powers and the toxicity caution may belong to any of them. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Iris spp. -->
-
-Does ahpa-safety under "Iris spp.", cited on the entry and the Root, describe Iris × germanica alone? The AHPA monograph is headed Iris spp., so its gastrointestinal caution may apply to any species of iris. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Orris is the root of the bearded iris, a flowering plant of hybrid origin in the iris family. Wikipedia says it is commonly called the bearded iris or the German bearded iris. Cunningham's heading names the variety Iris germanica var. florentina, Kynes lists Common Flag Iris (I. germanica) beside two other irises, and the AHPA handbook lists Iris germanica var. florentina and Iris pallida. Wikipedia says Linnaeus published the plant as Iris germanica. Kynes gives prosperity and money for blue flag alone. Cunningham calls it feminine, with Venus and water, and gives the deities Aphrodite, Isis, Osiris, Hera and Iris and powers of love, protection and divination. He carries the whole root, adds the powder to sachets and sprinkles it, and records its use in Japan against evil spirits. His other names are Florentine Iris and Queen Elizabeth Root. Kynes adds the signs Aquarius and Gemini, with powers of communication, healing, inspiration, knowledge, love, protection, purification, release, success and wisdom, and sells dried cut root. Both Kynes and the AHPA handbook record hazards.

@@ -1,5 +1,15 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/spurge-euphorbia
-status: needs-review
+status: approved
+listings:
+  - list: cites
+    name: CITES Appendices I, II and III, valid from 5 March 2026
+    value: Appendix II (succulent species only)
+    listedAs: Euphorbia spp.
+    scope: global
+    nameBasis: stated
+    source: cites-appendices
+    locator: 'p. 68, Appendix II column, family EUPHORBIACEAE: "Euphorbia spp. (Succulent species only, except the species included in Appendix I and Euphorbia misera which is not included in the Appendices)"'
 questions:
-  - 'The CITES Appendices (valid from 5 March 2026) list part of the genus: p. 68, Appendix II column, "Euphorbia spp. (Succulent species only, except the species included in Appendix I and Euphorbia misera ...)". The entry is the genus Euphorbia, but the listing covers succulent species only and the entry does not say which species it means. Owner: say whether to record it. Recommendation: no listing row; keep this question.'
+  - 'Approved by the owner 2026-12-10: the entry stays, as the genus Euphorbia, and the Appendix II row is recorded. The listing covers part of the genus only: the succulent species. The Appendices do not say which species are succulent.'
+  - "The same page prints eleven species in the Appendix I column: Euphorbia ambovombensis, E. bupleurifolia, E. capsaintemariensis, E. cremersii, E. cylindrifolia, E. decaryi, E. francoisii, E. moratii, E. parvicyathophora, E. quartziticola and E. tulearensis. None is a species the entry's sources name (Euphorbia cyparissias and E. helioscopia in Kynes; E. pilulifera and E. hirta in Cunningham), so no Appendix I row is recorded for the genus entry."

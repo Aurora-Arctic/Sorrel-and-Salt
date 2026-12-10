@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Ilex aquifolium
 toxic: true
@@ -64,7 +64,7 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Holly"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -73,7 +73,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Holly"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -99,13 +99,13 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Holly"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Holly"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -126,13 +126,3 @@ variants:
 # Holly
 
 Holly, here the English or European holly, is an evergreen tree or shrub native to western and southern Europe, north-west Africa and south-west Asia. Its glossy, prickly leaves and bright red berries, which only the female plant bears, are long associated with Christmas and with the Roman festival of Saturnalia. Cunningham calls it a protective herb above all: it guards against lightning, poison and evil spirits, and planted around a home it shields the household from sorcerers. Holly water is sprinkled on newborn babies, and men carry holly for luck. After midnight on a Friday, nine smooth leaves wrapped in white cloth with nine knots and put under the pillow are said to make dreams come true. Kynes records that Romans decorated their homes with it at Saturnalia, and that in the Middle Ages branches were placed on houses and barns against lightning and witchcraft. In the Scottish Highlands it hung over the cowshed door, and in Ireland it was a faery tree. A flaming holly branch was carried through towns in north-west England on Twelfth Night.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Holly -->
-
-Does cunningham-herbs under "Holly", cited on the entry and the Leaf, describe Ilex aquifolium alone? Cunningham's heading reads "Holly (Ilex aquifolium or I. opaca)", which names two species, so its powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Holly -->
-
-Does kynes-plants under "Holly", cited on the entry and the Leaf, describe Ilex aquifolium alone? Kynes heads American holly (Ilex opaca) and English holly (I. aquifolium) together, so its elements, signs, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.

@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Vinca minor
 toxic: true
@@ -54,8 +54,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Periwinkle"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
+      - elements
       - celestialBodies
       - deities
       - categories
@@ -95,7 +96,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Periwinkle"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -110,7 +111,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Periwinkle"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -119,7 +120,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Periwinkle"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -127,10 +128,4 @@ variants:
 
 # Periwinkle
 
-Lesser periwinkle is a trailing evergreen subshrub of the dogbane family, native to central and southern Europe, with violet-purple flowers. Wikipedia says it spreads along the ground and roots along its stems. Cunningham calls it feminine, with Venus and water, and lists love, lust, mental powers, money and protection. He says the Pseudo-Apuleius gave strict rules for gathering it, and that the plant is then carried for grace, money, and protection against snakes, poison, wild beasts, the evil eye and spirits. Kynes places it under the Roman festival of Bacchanalia and adds Aphrodite and Bacchus. The American Herbal Products Association notes that lesser periwinkle contains small amounts of the compound vincamine. Cunningham marks periwinkle Poison, set out in the safety notes. Kynes puts greater and lesser periwinkle under one heading, so her citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Periwinkle -->
-
-Does kynes-plants under "Periwinkle", cited on the entry and the Leaf, Flower and Seed, describe Vinca minor alone? Kynes heads greater periwinkle (Vinca major) and lesser periwinkle (V. minor) together, so her element, planets, deities, powers and available forms may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Lesser periwinkle is a trailing evergreen subshrub of the dogbane family, native to central and southern Europe, with violet-purple flowers. Wikipedia says it spreads along the ground and roots along its stems. Cunningham calls it feminine, with Venus and water, and lists love, lust, mental powers, money and protection. He says the Pseudo-Apuleius gave strict rules for gathering it, and that the plant is then carried for grace, money, and protection against snakes, poison, wild beasts, the evil eye and spirits. Kynes places it under the Roman festival of Bacchanalia and adds Aphrodite and Bacchus. The American Herbal Products Association notes that lesser periwinkle contains small amounts of the compound vincamine. Cunningham marks periwinkle Poison, set out in the safety notes. Kynes puts greater and lesser periwinkle under one heading and gives water, Mercury and Venus, and her powers, without marking either plant.

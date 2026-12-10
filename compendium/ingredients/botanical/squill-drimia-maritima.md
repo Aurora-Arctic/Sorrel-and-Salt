@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Drimia maritima
 toxic: true
@@ -21,7 +21,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Squill"; p. 266
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Squill (Urginea scilla, U. maritima, Scilla maritima)
+    resolvedBy: wikipedia-drimia-maritima
     supports:
       - canonicalName
       - nomenclature
@@ -58,10 +60,4 @@ variants:
 
 # Squill
 
-Squill, also called sea squill, sea onion or maritime squill, is a plant of the Asparagaceae that grows from a large bulb up to 20 centimetres wide, native to southern Europe, western Asia and northern Africa. Wikipedia says the leaves come in spring and a tall raceme of white flowers in autumn, and that the bulb has long been used both as a medicine and, because of its toxic cardiac glycosides, as a rat poison. Cunningham heads his entry with three names, Urginea scilla, U. maritima and Scilla maritima, and marks it Poison. He calls it masculine, with Mars and fire, and lists money, protection and hex-breaking. It is hung over a window to protect the home, kept in a jar with silver coins to draw money, and carried by a hexed person to break the spell. Wikipedia lists Urginea maritima and Scilla maritima as synonyms but not Urginea scilla, so the match is unresolved; see the questions. The hazards are set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Squill -->
-
-Does cunningham-herbs under "Squill", cited on the entry, describe Drimia maritima alone? Cunningham lists Urginea scilla, U. maritima and Scilla maritima. Wikipedia lists Urginea maritima and Scilla maritima as synonyms of Drimia maritima, but not Urginea scilla, and Cunningham also names a white squill and a red squill. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Squill, also called sea squill, sea onion or maritime squill, is a plant of the Asparagaceae that grows from a large bulb up to 20 centimetres wide, native to southern Europe, western Asia and northern Africa. Wikipedia says the leaves come in spring and a tall raceme of white flowers in autumn, and that the bulb has long been used both as a medicine and, because of its toxic cardiac glycosides, as a rat poison. Cunningham heads his entry with three names, Urginea scilla, U. maritima and Scilla maritima, and marks it Poison. He calls it masculine, with Mars and fire, and lists money, protection and hex-breaking. It is hung over a window to protect the home, kept in a jar with silver coins to draw money, and carried by a hexed person to break the spell. Wikipedia lists Urginea maritima and Scilla maritima as synonyms of Drimia maritima. The hazards are set out in the safety notes.

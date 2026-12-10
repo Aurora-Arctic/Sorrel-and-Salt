@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Portulaca oleracea
 safetyNotes: The American Herbal Products Association says purslane is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and is to be used with caution by people with a history of kidney stones. It says purslane is a diuretic, and that animal studies show it may modify glucose regulation, so people with diabetes are advised to monitor their blood sugar closely. Wikipedia says purslane leaves are very high in oxalates. Kynes warns that purslane looks like various spurges (Euphorbia), which are poisonous, and that spurge leaves and stems exude white sap if broken and purslane does not.
@@ -41,8 +41,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Purslane"
-    nameBasis: unresolved
+    locator: under "Purslane", Portulaca oleracea and P. sativa
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -81,8 +81,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Purslane"
-        nameBasis: unresolved
+        locator: under "Purslane", Portulaca oleracea and P. sativa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -97,8 +97,8 @@ variants:
     description: Kynes sells seeds, hangs a sachet of them on a bedpost against bad dreams, and says medieval magicians used them to make smoke for magical rites.
     references:
       - source: kynes-plants
-        locator: under "Purslane"
-        nameBasis: unresolved
+        locator: under "Purslane", Portulaca oleracea and P. sativa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -106,10 +106,4 @@ variants:
 
 # Purslane
 
-Common purslane, also called little hogweed or pursley, is a succulent plant of the Portulacaceae family whose stems mostly lie along the ground. Wikipedia says all parts of the plant are edible raw or cooked, and that the leaves are very high in oxalates. Cunningham calls it feminine, with the Moon and water, and lists sleep, love and protection. He says it laid on the bed keeps nightmares away, carried it draws love and keeps evil afar, and soldiers carried it for protection in battle. Kynes adds Cancer, Libra and Pisces, and says medieval Europeans held it an aphrodisiac and a protection against nightmares and evil spirits. She has a sachet of seeds hung on the bedpost and dried leaves burned to purify outdoor ritual space. Her heading covers the common and golden purslane, so her citation is left for the curator. The American Herbal Products Association records cautions, set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Purslane -->
-
-Does kynes-plants under "Purslane", cited on the entry, the Herb and the Seed, describe Portulaca oleracea alone? Kynes heads common purslane (Portulaca oleracea) and golden purslane (P. sativa, synonym P. oleracea var. sativa) together and her sign, element and planet may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Common purslane, also called little hogweed or pursley, is a succulent plant of the Portulacaceae family whose stems mostly lie along the ground. Wikipedia says all parts of the plant are edible raw or cooked, and that the leaves are very high in oxalates. Cunningham calls it feminine, with the Moon and water, and lists sleep, love and protection. He says it laid on the bed keeps nightmares away, carried it draws love and keeps evil afar, and soldiers carried it for protection in battle. Kynes adds Cancer, Libra and Pisces, and says medieval Europeans held it an aphrodisiac and a protection against nightmares and evil spirits. She has a sachet of seeds hung on the bedpost and dried leaves burned to purify outdoor ritual space. Her heading prints common purslane, Portulaca oleracea, and golden purslane, P. sativa, and marks nothing in her table for either. The American Herbal Products Association records cautions, set out in the safety notes.

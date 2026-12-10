@@ -214,8 +214,8 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/peppermint-mentha-piperita
 - botanical/periwinkle-vinca-minor
 - botanical/persimmon-diospyros-virginiana
-- botanical/pine-pinus-spp
-- botanical/plantain-plantago-spp
+- botanical/pine-pinus
+- botanical/plantain-plantago
 - botanical/ploughmans-spikenard-pentanema-squarrosum
 - botanical/pokeweed-phytolacca-americana
 - botanical/potato-solanum-tuberosum
@@ -522,7 +522,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - unknown/maaleh-ashan
 - botanical/malva-parviflora-malva-parviflora
 - botanical/musk-thistle-carduus-nutans
-- botanical/ox-tongue-anchusa-strigosa
+- botanical/strigose-bugloss-anchusa-strigosa
 - botanical/reichardia-tingitana-reichardia-tingitana
 - mineral/salammoniac-salammoniac
 - unknown/shittah-wood
@@ -568,7 +568,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/kudzu-pueraria-montana
 - botanical/meconopsis-aculeata-meconopsis-aculeata
 - botanical/monk-fruit-siraitia-grosvenorii
-- botanical/oriental-water-plantain-alisma-orientale
+- botanical/oriental-water-plantain-alisma-plantago-aquatica-subsp-orientale
 - botanical/pinellia-pinellia-ternata
 - botanical/safflower-carthamus-tinctorius
 - botanical/salvia-nubicola-salvia-nubicola
@@ -614,7 +614,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/manuka-leptospermum-scoparium
 - botanical/muna-minthostachys-mollis
 - botanical/ololiuqui-ipomoea-corymbosa
-- botanical/pacific-yam-dioscorea-alata
+- botanical/purple-yam-dioscorea-alata
 - mineral/ammolite-ammolite
 - mineral/ochre-ochre
 - mineral/palygorskite-palygorskite
@@ -684,6 +684,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 ## M14.21
 
 - Checked against: IUCN Red List via Wikipedia, and United Plant Savers Species At-Risk list. Checked for everything except CITES.
+- CITES, checked during M14.13 for the 19 entries of this section that M14.13's part 2 reviewed: each genus was matched against the plant section of the Appendices valid from 5 March 2026 (`cites-appendices`), and none is printed there. The 19: sage-leaved-germander, shepherds-purse, silverweed, stinking-gladwyn, hemp-agrimony, hogs-fennel, ipecacuanha, jaborandi, kidneywort, lavender-cotton, madder, madonna-lily, mayweed, melilot, mouse-ear-hawkweed, parsley-piert, parsnip, qingfeng-vine and rosebay-willowherb.
 - botanical/sage-leaved-germander-teucrium-scorodonia
 - botanical/shepherds-purse-capsella-bursa-pastoris
 - botanical/silverweed-argentina-anserina
@@ -719,7 +720,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/green-hellebore-veratrum-viride
 - botanical/guarana-paullinia-cupana
 - botanical/hemp-agrimony-eupatorium-cannabinum
-- botanical/hogs-fennel-peucedanum-palustre
+- botanical/hogs-fennel-peucedanum-officinale
 - botanical/indian-physic-gillenia-trifoliata
 - botanical/ipecacuanha-carapichea-ipecacuanha
 - botanical/jaborandi-pilocarpus-jaborandi
@@ -735,4 +736,4 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/parsley-piert-alchemilla-arvensis
 - botanical/parsnip-pastinaca-sativa
 - botanical/qingfeng-vine-sinomenium-acutum
-- botanical/rosebay-willowherb-chamaenerion-angustifolium
+- botanical/rosebay-willowherb-epilobium-angustifolium

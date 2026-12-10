@@ -111,8 +111,6 @@ ingredients/botanical/geranium-pelargonium.md
 ingredients/botanical/german-chamomile-matricaria-chamomilla.md
 ingredients/botanical/ginger-zingiber-officinale.md
 ingredients/botanical/globeflower-trollius-europaeus.md
-ingredients/botanical/kauri-gum-agathis-australis.md
-ingredients/botanical/labdanum-cistus-ladanifer.md
 ingredients/botanical/ladys-bedstraw-galium-verum.md
 ingredients/botanical/ladys-mantle-alchemilla-vulgaris.md
 ingredients/botanical/ladys-slipper-cypripedium-parviflorum.md
@@ -141,11 +139,9 @@ ingredients/botanical/maize-zea-mays.md
 ingredients/botanical/makko-machilus-thunbergii.md
 ingredients/botanical/male-fern-dryopteris-filix-mas.md
 ingredients/botanical/mallow-malva-sylvestris.md
-ingredients/botanical/mandrake-mandragora-officinarum.md
 ingredients/botanical/marigold-calendula-officinalis.md
 ingredients/botanical/marjoram-origanum-majorana.md
 ingredients/botanical/marshmallow-althaea-officinalis.md
-ingredients/botanical/masterwort-peucedanum-ostruthium.md
 ingredients/botanical/mastic-pistacia-lentiscus.md
 ingredients/botanical/mayapple-podophyllum-peltatum.md
 ingredients/botanical/meadowsweet-filipendula-ulmaria.md
@@ -158,7 +154,6 @@ ingredients/botanical/moonwort-botrychium.md
 ingredients/botanical/morning-glory-ipomoea.md
 ingredients/botanical/mugwort-artemisia-vulgaris.md
 ingredients/botanical/myrrh-commiphora-myrrha.md
-ingredients/botanical/opoponax-commiphora-guidottii.md
 ingredients/botanical/ragwort-jacobaea-vulgaris.md
 ingredients/botanical/raspberry-rubus-idaeus.md
 ingredients/botanical/rhubarb-rheum-palmatum.md
@@ -187,7 +182,6 @@ ingredients/botanical/snapdragon-antirrhinum-majus.md
 ingredients/botanical/snowdrop-galanthus-nivalis.md
 ingredients/botanical/solomons-seal-polygonatum-multiflorum.md
 ingredients/botanical/southernwood-artemisia-abrotanum.md
-ingredients/botanical/sweet-gum-liquidambar-styraciflua.md
 ingredients/botanical/sweetgrass-hierochloe-odorata.md
 ingredients/botanical/tolu-balsam-myroxylon-balsamum-var-balsamum.md
 ingredients/botanical/tragacanth-astragalus.md

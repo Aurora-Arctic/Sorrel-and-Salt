@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Rubia tinctorum
 celestialBodies:
@@ -23,7 +23,9 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "MADDER"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: MADDER
+    resolvedBy: grieve-madder
     supports:
       - celestialBodies
 variants:
@@ -45,7 +47,3 @@ variants:
 # Madder
 
 Madder is a perennial climbing herb of southern Europe and the Mediterranean, grown since ancient times for a red dye. Wikipedia says it grows to about 1.5 metres, with evergreen leaves in whorls of four to seven, small flowers, and small berries that ripen red to black, while the roots can be over a metre long. Grieve says the stalks are weak, prickly and often lie along the ground, with yellow starry flowers in the second or third year, and the thick fleshy roots are dried and powdered. She says coal-tar products have displaced the natural dye, that the root is not generally used medicinally, and that it has been reputed useful in amenorrhoea, dropsy and jaundice. Culpeper calls it an herb of Mars.
-
-#### Questions for the Curator
-
-Culpeper prints only the English heading "MADDER" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Rubia tinctorum_; no authority I read maps Culpeper's heading to that formal name. He says "It is an herb of Mars." His description is of "Garden Madder". Do you accept Culpeper's "MADDER" as _Rubia tinctorum_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.

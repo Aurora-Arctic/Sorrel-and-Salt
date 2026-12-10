@@ -1,8 +1,8 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Papaver somniferum
-safetyNotes: Cunningham's code for the illegal species of poppy is X, not recommended for internal use. Kynes says only processed poppy seeds are edible and that they can cause a positive drug test.
+safetyNotes: Kynes says only processed poppy seeds are edible and that they can cause a positive drug test.
 elements:
   - fire
   - water
@@ -11,13 +11,7 @@ celestialBodies:
 zodiacSigns:
   - Cancer
   - Capricorn
-folkNames:
-  - Blind Buff
-  - Blindeyes
-  - Headaches
-  - Head Waak
 deities:
-  - Hypnos
   - Demeter
   - Aphrodite
   - Artemis
@@ -34,33 +28,20 @@ deities:
 categories:
   - Fertility
   - Love
-  - Sleep
   - Prosperity
   - Dream Work
   - Protection
   - Wisdom
   - Wealth
   - Luck
-  - Invisibility
   - Funeral Rites
   - Renewal
   - Relationships
   - Challenges
 references:
-  - source: cunningham-herbs
-    locator: under "Poppy"; p. 266
-    nameBasis: unresolved
-    supports:
-      - elements
-      - celestialBodies
-      - deities
-      - categories
-      - folkNames
-      - safetyNotes
-      - description
   - source: kynes-plants
     locator: under "Poppy"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -82,7 +63,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Poppy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -97,7 +78,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Poppy"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -110,14 +91,4 @@ variants:
 
 # Opium Poppy
 
-The opium poppy, also called the breadseed poppy, is an annual herb that Wikipedia names as the species from which both opium and poppy seeds come. It is native to the western Mediterranean and now grown across much of the world. Cunningham's entry is headed with Papaver spp., not this species alone, and Kynes treats the common poppy and the opium poppy under one heading, so both citations are left for the curator. Cunningham calls it feminine, with the Moon and water, and gives the deities Hypnos and Demeter and powers of fertility, love, sleep, money, luck and invisibility. Kynes adds fire, the signs Cancer and Capricorn, many deities, and powers including dream work and protection. She sells dried seedpods, whole or ground seeds and seed oil. Both sources record hazards, set out in the safety notes.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Poppy -->
-
-Does cunningham-herbs under "Poppy", cited on the entry, the Seed and the Pod, describe Papaver somniferum alone? Cunningham's heading reads "Poppy (Papaver spp.)" and his health code separates the poppies commonly available from the illegal ones, so his planet, deities, powers and code may belong to other species. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Poppy -->
-
-Does kynes-plants under "Poppy", cited on the entry, the Seed and the Pod, describe Papaver somniferum alone? Kynes gives the common poppy (Papaver rhoeas) and the opium poppy as two sub-headings, so her element, signs, deities and powers may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The opium poppy, also called the breadseed poppy, is an annual herb that Wikipedia names as the species from which both opium and poppy seeds come. It is native to the western Mediterranean and now grown across much of the world. Kynes heads her entry "Poppy" and names the opium poppy, Papaver somniferum, beside the common poppy; her table marks none of its values for one species. It gives the elements fire and water, the Moon, the signs Cancer and Capricorn, deities including Demeter, Persephone and Morpheus, and powers including dream work, fertility, love, luck, protection and wisdom. She sells dried seedpods, whole or ground seeds and seed oil, and says only processed seeds are edible.

@@ -368,7 +368,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony" [prints "prosperity/money"]
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint" [prints "prosperity/money"]
 - `periwinkle-vinca-minor`: cunningham-herbs, under "Periwinkle"; p. 266; kynes-plants, under "Periwinkle" [prints "prosperity/money"]
-- `pine-pinus-spp`: cunningham-herbs, under "Pine"; kynes-plants, under "Pine" [prints "prosperity/money"]
+- `pine-pinus`: cunningham-herbs, under "Pine"; kynes-plants, under "Pine" [prints "prosperity/money"]
 - `pipsissewa-chimaphila-umbellata`: cunningham-herbs, under "Pipsissewa"
 - `pomegranate-punica-granatum`: kynes-plants, under "Pomegranate" [prints "prosperity/money"]
 - `poplar-populus-nigra`: kynes-plants, under "Poplar" [prints "prosperity/money"]
@@ -541,7 +541,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony"
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint"
 - `persimmon-diospyros-virginiana`: cunningham-herbs, under "Persimmon"
-- `plantain-plantago-spp`: kynes-plants, under "Plantain"
+- `plantain-plantago`: kynes-plants, under "Plantain"
 - `ploughmans-spikenard-pentanema-squarrosum`: kynes-plants, under "Spikenard"
 - `pomegranate-punica-granatum`: cunningham-herbs, under "Pomegranate"; p. 266; kynes-plants, under "Pomegranate"; cunningham-herbs, under "Pomegranate"
 - `purslane-portulaca-oleracea`: cunningham-herbs, under "Purslane"
@@ -638,7 +638,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Spirituality
 
-66 entries.
+65 entries.
 
 - `adders-tongue-erythronium-americanum`: kynes-plants, under "Adder's Tongue"
 - `african-violet-streptocarpus-ionanthus`: cunningham-herbs, under "African Violet"; p. 266; kynes-plants, under "African Violet"; cunningham-herbs, under "African Violet"
@@ -689,7 +689,6 @@ None. Every proposed new category fits one of the eight existing groups.
 - `marshmallow-althaea-officinalis`: kynes-plants, under "Mallow"
 - `myrrh-commiphora-myrrha`: cunningham-herbs, under "Myrrh"; kynes-plants, under "Myrrh"; cunningham-herbs, under "Myrrh"; p. 266
 - `olive-olea-europaea`: kynes-plants, under "Olive"
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh"
 - `passionflower-passiflora-incarnata`: kynes-plants, under "Passionflower"
 - `patchouli-pogostemon-cablin`: kynes-plants, under "Patchouli"
 - `poplar-populus-nigra`: kynes-plants, under "Poplar"
@@ -770,7 +769,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Death/Funeral
 
-65 entries.
+64 entries.
 
 - `alder-alnus-glutinosa`: kynes-plants, under "Alder" [prints "death/funeral practices"]
 - `aloe-aloe-vera`: kynes-plants, under "Aloe" [prints "death/funeral practices"]
@@ -818,7 +817,6 @@ None. Every proposed new category fits one of the eight existing groups.
 - `olive-olea-europaea`: kynes-plants, under "Olive" [prints "death/funeral practices"]
 - `onion-allium-cepa`: kynes-plants, under "Onion" [prints "death/funeral practices"]
 - `opium-poppy-papaver-somniferum`: kynes-plants, under "Poppy" [prints "death/funeral practices"]
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh" [prints "death/funeral practices"]
 - `oregano-origanum-vulgare`: kynes-plants, under "Oregano and Marjoram" [prints "death/funeral practices"]
 - `parsley-petroselinum-crispum`: kynes-plants, under "Parsley" [prints "death/funeral practices"]
 - `pea-lathyrus-oleraceus`: kynes-plants, under "Pea" [prints "death/funeral practices"]
@@ -840,7 +838,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Consecrate/Bless
 
-78 entries.
+77 entries.
 
 - `african-violet-streptocarpus-ionanthus`: kynes-plants, under "African Violet"
 - `allspice-pimenta-dioica`: kynes-plants, under "Allspice"
@@ -894,7 +892,6 @@ None. Every proposed new category fits one of the eight existing groups.
 - `oak-quercus`: kynes-plants, under "Oak"
 - `oats-avena-sativa`: kynes-plants, under "Grain"
 - `olive-olea-europaea`: kynes-plants, under "Olive"
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh"
 - `ox-eye-daisy-leucanthemum-vulgare`: kynes-plants, under "Daisy"
 - `patchouli-pogostemon-cablin`: kynes-plants, under "Patchouli"
 - `pear-pyrus-communis`: kynes-plants, under "Pear"
@@ -1034,7 +1031,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Focus
 
-49 entries.
+48 entries.
 
 - `ash-fraxinus-excelsior`: kynes-plants, under "Ash"
 - `basil-ocimum-basilicum`: kynes-plants, under "Basil"
@@ -1067,14 +1064,13 @@ None. Every proposed new category fits one of the eight existing groups.
 - `moonwort-botrychium`: kynes-plants, under "Moonwort"
 - `myrrh-commiphora-myrrha`: kynes-plants, under "Myrrh"
 - `nutmeg-myristica-fragrans`: kynes-plants, under "Nutmeg"
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh"
 - `orange-citrus-sinensis`: kynes-plants, under "Orange"
 - `oregano-origanum-vulgare`: kynes-plants, under "Oregano and Marjoram"
 - `orris-iris-germanica`: kynes-plants, under "Iris"
 - `pansy-viola-tricolor`: kynes-plants, under "Pansy"
 - `parsley-petroselinum-crispum`: kynes-plants, under "Parsley"
 - `peppermint-mentha-piperita`: kynes-plants, under "Mint"
-- `pine-pinus-spp`: kynes-plants, under "Pine"
+- `pine-pinus`: kynes-plants, under "Pine"
 - `ploughmans-spikenard-pentanema-squarrosum`: kynes-plants, under "Spikenard"
 - `primrose-primula-vulgaris`: kynes-plants, under "Primrose"
 - `rosemary-salvia-rosmarinus`: kynes-plants, under "Rosemary"
@@ -1148,7 +1144,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `parsley-petroselinum-crispum`: kynes-plants, under "Parsley"
 - `peach-prunus-persica`: kynes-plants, under "Peach and Nectarine"
 - `peony-paeonia-officinalis`: kynes-plants, under "Peony"
-- `pine-pinus-spp`: kynes-plants, under "Pine"
+- `pine-pinus`: kynes-plants, under "Pine"
 - `puffball-lycoperdon-perlatum`: kynes-plants, under "Mushroom"
 - `purslane-portulaca-oleracea`: cunningham-herbs, under "Purslane"
 - `quince-cydonia-oblonga`: cunningham-herbs, under "Quince"
@@ -1292,7 +1288,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Awareness
 
-58 entries.
+57 entries.
 
 - `almond-prunus-amygdalus`: kynes-plants, under "Almond"
 - `anise-pimpinella-anisum`: kynes-plants, under "Anise"
@@ -1342,7 +1338,6 @@ None. Every proposed new category fits one of the eight existing groups.
 - `myrrh-commiphora-myrrha`: kynes-plants, under "Myrrh"
 - `nutmeg-myristica-fragrans`: kynes-plants, under "Nutmeg"
 - `oak-quercus`: kynes-plants, under "Oak"
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh"
 - `ox-eye-daisy-leucanthemum-vulgare`: kynes-plants, under "Daisy"
 - `periwinkle-vinca-minor`: kynes-plants, under "Periwinkle"
 - `puffball-lycoperdon-perlatum`: kynes-plants, under "Mushroom"
@@ -1386,7 +1381,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `mimosa-acacia-dealbata`: kynes-plants, under "Mimosa"
 - `oak-quercus`: kynes-plants, under "Oak"
 - `orris-iris-germanica`: kynes-plants, under "Iris"
-- `plantain-plantago-spp`: kynes-plants, under "Plantain"
+- `plantain-plantago`: kynes-plants, under "Plantain"
 - `snowdrop-galanthus-nivalis`: kynes-plants, under "Snowdrop"
 - `sunflower-helianthus-annuus`: kynes-plants, under "Sunflower"
 - `thistle-carduus`: kynes-plants, under "Thistle"
@@ -1398,7 +1393,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 1 entry.
 
-- `plantain-plantago-spp`: cunningham-herbs, under "Plantain"
+- `plantain-plantago`: cunningham-herbs, under "Plantain"
 
 ### Changing Sex
 
@@ -1420,7 +1415,7 @@ None. Every proposed new category fits one of the eight existing groups.
 
 ### Past-Life Work
 
-12 entries.
+11 entries.
 
 - `camphor-camphora-officinarum`: kynes-plants, under "Camphor"
 - `cyclamen-cyclamen`: kynes-plants, under "Cyclamen"
@@ -1431,7 +1426,6 @@ None. Every proposed new category fits one of the eight existing groups.
 - `lemon-balm-melissa-officinalis`: kynes-plants, under "Lemon Balm"
 - `lilac-syringa-vulgaris`: kynes-plants, under "Lilac"
 - `myrrh-commiphora-myrrha`: kynes-plants, under "Myrrh"
-- `opoponax-commiphora-guidottii`: kynes-plants, under "Myrrh"
 - `poplar-populus-nigra`: kynes-plants, under "Poplar"
 - `sandalwood-santalum-album`: kynes-plants, under "Sandalwood"
 
@@ -1607,7 +1601,7 @@ None. Every proposed new category fits one of the eight existing groups.
 - `onion-allium-cepa`: cunningham-herbs, under "Onion"
 - `peach-prunus-persica`: cunningham-herbs, under "Peach"; p. 266; cunningham-herbs, under "Peach"
 - `peony-paeonia-officinalis`: cunningham-herbs, under "Peony"
-- `pine-pinus-spp`: cunningham-herbs, under "Pine"
+- `pine-pinus`: cunningham-herbs, under "Pine"
 - `rosemary-salvia-rosmarinus`: cunningham-herbs, under "Rosemary"; p. 266; cunningham-herbs, under "Rosemary"
 - `rue-ruta-graveolens`: cunningham-herbs, under "Rue"; p. 266; cunningham-herbs, under "Rue"
 - `sandalwood-santalum-album`: cunningham-herbs, under "Sandalwood, White"

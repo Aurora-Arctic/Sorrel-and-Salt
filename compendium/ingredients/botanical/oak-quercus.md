@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Quercus
 safetyNotes: Cunningham's cautions on external use of the bark are that it may cause severe skin allergies or dermatitis, that it is not to be used on broken skin, and that it is not for people with febrile or infectious disorders or with cardiac insufficiency stages III and IV. The AHPA handbook says oak bark is to be used with caution in extensive eczema or skin damage.
@@ -67,8 +67,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Oak"; p. 266
-    nameBasis: unresolved
+    locator: under "Oak" (Quercus alba); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -78,8 +78,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Oak"
-    nameBasis: unresolved
+    locator: under "Oak" (Quercus velutina, Q. robur and Q. alba)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -88,8 +88,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 724
-    nameBasis: unresolved
+    locator: p. 724, under "Quercus spp."
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-oak
@@ -103,20 +103,20 @@ variants:
     description: Kynes sells oak bark pieces. The AHPA handbook lists bark as the part it covers.
     references:
       - source: cunningham-herbs
-        locator: under "Oak"
-        nameBasis: unresolved
+        locator: under "Oak" (Quercus alba)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Oak"
-        nameBasis: unresolved
+        locator: under "Oak" (Quercus velutina, Q. robur and Q. alba)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 724
-        nameBasis: unresolved
+        locator: p. 724, under "Quercus spp."
+        nameBasis: stated
         supports:
           - form
           - description
@@ -124,21 +124,7 @@ variants:
 
 # Oak
 
-Oak here means the genus Quercus, the trees and shrubs of the beech family that bear acorns. Cunningham heads his entry with white oak and Kynes with three species, black, English and white, and the AHPA handbook with the genus and the species white oak, sessile oak and English oak, so all three citations are left for the curator. Cunningham gives the planet as the Sun and the element as fire, with powers of protection, healing, fertility, luck and money, and names White Oak, Duir and Jove's Nuts as other names. Kynes ties oak to Jupiter, Thor, Zeus, Odin, Perun and Pan among others, and to the Ogham letter Dair, and sells oak bark pieces and a flower essence. Cunningham's cautions on external use of the bark are recorded as hazards. Wikipedia describes the genus and says oaks are widespread across the Northern Hemisphere.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Oak -->
-
-Does cunningham-herbs under "Oak", cited on the entry and the Bark, describe Quercus alone? Cunningham's heading reads "Oak (Quercus alba)", which names white oak only, so his planet, element, deities and powers may belong to that species rather than to the genus. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:kynes-plants:Oak -->
-
-Does kynes-plants under "Oak", cited on the entry, the Bark and the Flower essence, describe Quercus alone? Kynes heads black oak, English oak and white oak as three sub-headings, so her element, planets, signs, deities and powers may belong to any of them. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Quercus spp. -->
-
-Does ahpa-safety under "Quercus spp.", cited on the entry and the Bark, describe Quercus alone? The AHPA monograph is headed "Quercus spp." and names white oak, sessile oak and English oak, so its safety class and the skin caution may apply to any of them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Oak here means the genus Quercus, the trees and shrubs of the beech family that bear acorns. Cunningham heads his entry with white oak and Kynes with three species, black, English and white, and the AHPA handbook with the genus and the species white oak, sessile oak and English oak. Cunningham gives the planet as the Sun and the element as fire, with powers of protection, healing, fertility, luck and money, and names White Oak, Duir and Jove's Nuts as other names. Kynes ties oak to Jupiter, Thor, Zeus, Odin, Perun and Pan among others, and to the Ogham letter Dair, and sells oak bark pieces and a flower essence. Cunningham's cautions on external use of the bark are recorded as hazards. Wikipedia describes the genus and says oaks are widespread across the Northern Hemisphere.
 
 #### Edit Notes for Claude
 
