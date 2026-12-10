@@ -552,7 +552,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/chinese-foxglove-rehmannia-glutinosa
 - botanical/chinese-goldthread-coptis-chinensis
 - botanical/chinese-liquorice-glycyrrhiza-uralensis
-- botanical/chinese-motherwort-leonurus-japonicus
+- botanical/chinese-motherwort-paraleonurus-japonicus
 - botanical/chinese-mugwort-artemisia-argyi
 - botanical/chinese-quince-pseudocydonia-sinensis
 - botanical/chinese-yam-dioscorea-polystachya
