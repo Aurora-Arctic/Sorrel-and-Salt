@@ -693,6 +693,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 ## M14.21
 
 - Checked against: IUCN Red List via Wikipedia, and United Plant Savers Species At-Risk list. Checked for everything except CITES.
+- CITES, checked during M14.13 for the 19 entries of this section that M14.13's part 2 reviewed: each genus was matched against the plant section of the Appendices valid from 5 March 2026 (`cites-appendices`), and none is printed there. The 19: sage-leaved-germander, shepherds-purse, silverweed, stinking-gladwyn, hemp-agrimony, hogs-fennel, ipecacuanha, jaborandi, kidneywort, lavender-cotton, madder, madonna-lily, mayweed, melilot, mouse-ear-hawkweed, parsley-piert, parsnip, qingfeng-vine and rosebay-willowherb.
 - botanical/sage-leaved-germander-teucrium-scorodonia
 - botanical/shepherds-purse-capsella-bursa-pastoris
 - botanical/silverweed-argentina-anserina
