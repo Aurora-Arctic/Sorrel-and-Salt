@@ -46,6 +46,4 @@ Mouse-ear hawkweed is a low, hairy, yellow-flowered perennial of the daisy famil
 
 #### Questions for the Curator
 
-Grieve heads her page "Hieracium Pilosella (LINN.)". The cited Wikipedia revision names this plant _Pilosella officinarum_ and lists _Hieracium pilosella_ L. among its synonyms, so I cite Grieve as `resolved` through Wikipedia. Wikipedia is not on the list of authorities I treat as settling a name by themselves. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Hieracium%20pilosella gives Hieracium pilosella L., SYNONYM, accepted key 9458333, which is Pilosella officinarum Vaill. (ACCEPTED). Do you accept the Grieve citation as _Pilosella officinarum_? My recommendation: yes.
-
 Culpeper prints only the English heading "MOUSE-EAR" and no Latin name, so his page is cited with `nameBasis: unresolved`. The roster ties it to _Pilosella officinarum_; no authority I read maps Culpeper's heading to that formal name. He says "The Moon owns this herb also". Do you accept Culpeper's "MOUSE-EAR" as _Pilosella officinarum_? My recommendation: accept it only if you are content to rest the Culpeper-sourced fields on the common name; otherwise drop the Culpeper citation and the fields that rest on it.
