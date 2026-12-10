@@ -577,7 +577,6 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/salvia-nubicola-salvia-nubicola
 - botanical/shiwei-pyrrosia-lingua
 - botanical/star-jasmine-trachelospermum-jasminoides
-- botanical/oreocome-striata-oreocome-striata
 - chemical/arsenic-trioxide-arsenic-trioxide
 - chemical/red-lead-leadiiiv-oxide
 - fungal/cordyceps-militaris-cordyceps-militaris
