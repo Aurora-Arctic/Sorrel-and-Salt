@@ -1,12 +1,11 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Populus nigra
 elements:
   - water
 celestialBodies:
   - Saturn
-  - Moon
 folkNames:
   - Italian Poplar
   - Lombardy Poplar
@@ -38,7 +37,7 @@ categories:
 references:
   - source: kynes-plants
     locator: under "Poplar"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -60,7 +59,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Poplar"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -69,7 +68,7 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Poplar"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - description
@@ -77,10 +76,4 @@ variants:
 
 # Poplar
 
-The black poplar is a large deciduous tree of the willow family, native to Europe, south-west and central Asia and north-west Africa, with diamond-shaped leaves, rapid growth and a liking for low, moist ground. Wikipedia says the trees are dioecious and pollinated by wind. Kynes names it as the Italian or Lombardy poplar and puts it under one poplar heading with the white poplar. She records the Greek belief that black poplars lined the path to the underworld, a Sumerian grave crown of white poplar, and the English name devil's fingers for a profusion of catkins taken as a sign of misfortune. Her powers include ancestor work, divination, prophecy and prosperity, and she sells dried bark and dried buds. Her heading covers two species, so her citation is left for the curator. Cunningham's poplar is a different species and is not cited.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Poplar -->
-
-Does kynes-plants under "Poplar", cited on the entry and the Bark and Bud, describe Populus nigra alone? Kynes heads black poplar (Populus nigra) and white poplar (P. alba) together, and labels a few powers and the Moon for one tree only, so her element, planets, deities, powers, lore and available forms may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The black poplar is a large deciduous tree of the willow family, native to Europe, south-west and central Asia and north-west Africa, with diamond-shaped leaves, rapid growth and a liking for low, moist ground. Wikipedia says the trees are dioecious and pollinated by wind. Kynes names it as the Italian or Lombardy poplar and puts it under one poplar heading with the white poplar. She records the Greek belief that black poplars lined the path to the underworld, a Sumerian grave crown of white poplar, and the English name devil's fingers for a profusion of catkins taken as a sign of misfortune. Her powers include ancestor work, divination, prophecy and prosperity, and she sells dried bark and dried buds. Her heading covers two species, and she gives the Moon, hope and renewal for the white poplar alone. Cunningham's poplar is a different species and is not cited.
