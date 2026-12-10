@@ -1,7 +1,7 @@
 ---
 status: approved
 nomenclature: botanical
-canonicalName: Alisma orientale
+canonicalName: Alisma plantago-aquatica subsp. orientale
 toxic: true
 safetyNotes: The page says the rhizome used in traditional Chinese medicine may have serious side effects or toxic effects such as hepatotoxicity.
 folkNames:
@@ -9,7 +9,9 @@ folkNames:
   - Ze Xie
 references:
   - source: wikipedia-alisma-orientale
-    nameBasis: stated
+    nameBasis: resolved
+    headedAs: Alisma orientale
+    resolvedBy: powo-alisma-orientale
     supports:
       - canonicalName
       - description
@@ -21,7 +23,9 @@ variants:
     toxic: true
     references:
       - source: wikipedia-alisma-orientale
-        nameBasis: stated
+        nameBasis: resolved
+        headedAs: Alisma orientale
+        resolvedBy: powo-alisma-orientale
         supports:
           - form
           - toxic

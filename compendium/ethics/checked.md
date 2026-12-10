@@ -571,7 +571,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/kudzu-pueraria-montana
 - botanical/meconopsis-aculeata-meconopsis-aculeata
 - botanical/monk-fruit-siraitia-grosvenorii
-- botanical/oriental-water-plantain-alisma-orientale
+- botanical/oriental-water-plantain-alisma-plantago-aquatica-subsp-orientale
 - botanical/pinellia-pinellia-ternata
 - botanical/safflower-carthamus-tinctorius
 - botanical/salvia-nubicola-salvia-nubicola
