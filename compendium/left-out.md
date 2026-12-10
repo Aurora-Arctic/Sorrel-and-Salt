@@ -559,6 +559,7 @@ A tradition is a people or a religion. These are medical systems, practices, reg
 ## M14.16 — Africa and the African diaspora
 
 - 625 Bitumen: removed by the owner, 2026-12-10. The only source (Wikipedia, "Beauty and cosmetics in ancient Egypt", oldid 1371082101) is not about bitumen. It names it in three sentences, each saying that during mummification bitumen, resins and beeswax were used to seal, protect or reshape the body. It gives no other use, so the entry had no category. Mumia is the one entry that covers bitumen.
+- 641 Central African Rock Python: removed by the owner, 2026-12-10. The only source (Wikipedia, "Pythonidae", oldid 1378682149) prints Python sebae only as a snake that eats antelope and is sold as bushmeat in Cameroon. Its two uses name no species: the Yoruba line says "the African Python" and is marked "citation needed" by Wikipedia, and the Benin line says "pythons". The page names two African pythons, so neither line could be cited on the entry.
 - 650 Dracaena: removed by the owner, 2026-12-10. The only source (Wikipedia, "Chagga religion", oldid 1321675902) no longer exists: Wikipedia deleted the page on 2026-11-01, and its deletion log gives the reason as "Presumptive removal of LLM-generated content". Nothing the entry said can be checked. Wikipedia, "Dracaena fragrans" (revision 1386513291), says only that the plant "is known as "masale" to the Chagga people of Tanzania, who regard it as holy"; no entry was written from it.
 
 ## M14.19 — West Asia and North Africa
