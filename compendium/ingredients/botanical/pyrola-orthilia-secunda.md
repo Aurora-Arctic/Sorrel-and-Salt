@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Orthilia secunda
 folkNames:
@@ -36,7 +36,3 @@ variants:
 # Pyrola
 
 Orthilia secunda is a low evergreen herb of the heather family with a circumboreal range, found across much of the Northern Hemisphere, and the only species of its genus. Wikipedia lists the common names sidebells wintergreen, one-sided wintergreen and serrated-wintergreen, and says it is a mixotroph, taking about half its carbon from mycorrhizal fungi. Grieve's page on the Pyrolas names it Pyrola secunda, explains the name Yevering Bells from its drooping bell-shaped flowers, and calls it very local in Britain, found in Monmouthshire and from Yorkshire northward. Wikipedia records a strong decoction of the root, used by the Southern Carrier of British Columbia as an eyewash.
-
-#### Questions for the Curator
-
-The common name "Pyrola" on this row is a genus name that Grieve applies to several species (_P. rotundifolia_, _P. uniflora_, _P. media_, _P. minor_). I used only the _P. secunda_ paragraph. Do you want the entry named "Pyrola"? My recommendation: yes, as you listed it, with the formal name kept as _Orthilia secunda_.
