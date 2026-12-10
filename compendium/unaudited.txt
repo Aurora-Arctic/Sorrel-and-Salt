@@ -260,7 +260,6 @@ ingredients/mineral/sapphire-corundum-var-sapphire.md
 ingredients/mineral/sard-quartz-var-sard.md
 ingredients/mineral/sardonyx-quartz-var-sardonyx.md
 ingredients/mineral/smoky-quartz-quartz-var-smoky-quartz.md
-ingredients/mineral/snow-quartz-quartz-var-milky-quartz.md
 ingredients/mineral/spinel-spinel.md
 ingredients/mineral/topaz-topaz.md
 ingredients/mineral/tourmaline-tourmaline.md
