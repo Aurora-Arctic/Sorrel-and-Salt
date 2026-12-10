@@ -1,8 +1,7 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Lactuca virosa
-toxic: true
 safetyNotes: Grieve says the milky juice is narcotic, that her species name virosa means poisonous, and that moderate doses given to lower animals act as a narcotic poison, with an injection having caused death. AHPA reports a case series of nine patients who ate the plant with mydriasis, dizziness, anxiety, urinary retention and sympathetic overactivity, and intravenous use of an extract with fevers, chills, abdominal and back pain and abnormal liver function.
 folkNames:
   - Bitter Lettuce
@@ -22,7 +21,6 @@ references:
       - canonicalName
       - description
       - folkNames
-      - toxic
       - safetyNotes
   - source: wikipedia-lactuca-virosa
     nameBasis: stated
@@ -58,8 +56,4 @@ variants:
 
 # Wild Lettuce
 
-Wild lettuce, also called bitter lettuce or opium lettuce, is a tall biennial of the daisy family found on banks and waste places in western and southern Europe, including coastal Britain. Grieve describes an erect, pale green stem up to six feet high, large leaves clasping the stem, pale yellow strap-shaped florets and a rough black fruit with a white beak, and says the whole plant is rich in a bitter, narcotic-smelling milky juice. When dried this hardens into lactucarium, which she says was used as a feeble substitute for opium. Wikipedia says it is ingested for mild analgesic and sedative effects. Both sources record hazards, set out in the safety note.
-
-#### Questions for the Curator
-
-Toxic flag: Grieve says the species name _virosa_ means "poisonous" and that moderate doses given to lower animals "act as a narcotic poison". No source I read says the plant is poisonous to people, and AHPA gives it safety class 1 with no contraindications. I set `toxic: true` on the strength of Grieve. Do you accept the flag? My recommendation: yes, because her statement is about the plant's juice and the flag errs towards caution.
+Wild lettuce, also called bitter lettuce or opium lettuce, is a tall biennial of the daisy family found on banks and waste places in western and southern Europe, including coastal Britain. Grieve describes an erect, pale green stem up to six feet high, large leaves clasping the stem, pale yellow strap-shaped florets and a rough black fruit with a white beak, and says the whole plant is rich in a bitter, narcotic-smelling milky juice. When dried this hardens into lactucarium, which she says was used as a feeble substitute for opium. Wikipedia says it is ingested for mild analgesic and sedative effects. Grieve and the AHPA handbook both record hazards.

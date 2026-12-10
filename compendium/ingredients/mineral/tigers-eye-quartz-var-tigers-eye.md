@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: mineral
 canonicalName: Quartz var. tiger's eye
 safetyNotes: Wikipedia reports a 2003 study finding that the original crocidolite fibres, an asbestos mineral, survive inside tiger's eye sealed in quartz, so grinding or cutting the stone could release small amounts of crocidolite into the air.
@@ -35,7 +35,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 75; pp. 140–141; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: "TIGER'S-EYE"
+    resolvedBy: wikipedia-tigers-eye
     supports:
       - elements
       - celestialBodies
@@ -45,13 +47,15 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Tiger's Eye"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: "TIGER'S EYE"
+    resolvedBy: wikipedia-tigers-eye
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-tigers-eye
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -64,11 +68,13 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Tiger's Eye"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: "TIGER'S EYE"
+        resolvedBy: wikipedia-tigers-eye
         supports:
           - form
       - source: wikipedia-tigers-eye
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
   - form: Charm
@@ -76,13 +82,17 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 140
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: "TIGER'S-EYE"
+        resolvedBy: wikipedia-tigers-eye
         supports:
           - form
           - description
       - source: hall-crystal-bible
         locator: under "Tiger's Eye"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: "TIGER'S EYE"
+        resolvedBy: wikipedia-tigers-eye
         supports:
           - form
           - description
@@ -91,7 +101,3 @@ variants:
 # Tiger's Eye
 
 Tiger's eye is a gemstone of the quartz group with a silky, shifting sheen, known as chatoyancy, and colours running from gold to reddish brown. Wikipedia explains that the sheen comes from quartz grown in parallel with altered amphibole fibres, most of them turned to limonite, and that the stone is chiefly silicon dioxide tinted by iron oxide; Cunningham, in his entry on asbestos, says that fibrous mineral, polished together with quartz, is what is called tiger's eye. Its sources include South Africa, Namibia, India, Australia, Myanmar and the United States, among others, and is generally shaped as a domed cabochon to show off its sheen. Wikipedia records a belief that it wards off the evil eye, and that Roman soldiers wore it engraved to keep them safe in battle, a story Cunningham also tells. Cunningham places it under the Sun and the element of fire and uses it in money spells, to guard against danger, and to build courage, confidence and firm conviction; he also suggests gazing into its flashes in sunlight to look into the future. Hall describes a banded, slightly shiny stone, usually small and tumbled, and associates it with grounding spiritual energy, psychic abilities, protection against ill wishing and curses, clarity of intention and manifesting the will.
-
-#### Questions for the Curator
-
-Does wikipedia-tigers-eye (and the Cunningham and Hall citations) describe Quartz var. tiger's eye? The audit found that the cited page says otherwise than the entry's formal name "Quartz var. tiger's eye" (a variety of quartz), so the citation may mean something else. Settle it as `stated` or `resolved` from the source, or replace the citation. The sources cited on the entry are unaudited (`nameBasis: unaudited`).

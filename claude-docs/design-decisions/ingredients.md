@@ -2680,7 +2680,7 @@ The 15 files, all under `compendium/ethics/`, with the statement each holds:
 
 | File                                                  | Part                     | Statement (source)                                                                                                                     | Status                  |
 | ----------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `mineral/pearl-pearl`                                 | pearls                   | UK pearling banned in 1998 as river mussels are endangered; many oysters or mussels are killed to find one (`wikipedia-pearl`)         | needs-review            |
+| `unknown/pearl`                                       | pearls                   | UK pearling banned in 1998 as river mussels are endangered; many oysters or mussels are killed to find one (`wikipedia-pearl`)         | needs-review            |
 | `zoological/central-african-rock-python-python-sebae` | body, blood              | Used in African traditional medicine (`wikipedia-pythonidae`)                                                                          | needs-review            |
 | `zoological/grey-parrot-psittacus-erithacus`          | feathers                 | Used in shrines (`wikipedia-west-african-vodun`)                                                                                       | approved, entry removed |
 | `zoological/honey-apis-mellifera`                     | honey                    | Jain prohibition on honey, a religious prohibition and not a conservation listing (`wikipedia-honey`)                                  | needs-review            |
@@ -2915,7 +2915,7 @@ Group H covers honey, mumia, musk, sacred ash and shilajit. Group I covers peyot
 
 - `compendium/ethics/unknown/mumia.yaml`
 - `compendium/ethics/unknown/musk.yaml`
-- `compendium/ethics/unknown/sacred-ash.yaml`
+- `compendium/ethics/none/sacred-ash.yaml`
 - `compendium/ethics/unknown/shilajit.yaml`
 - `compendium/ethics/zoological/honey-apis-mellifera.yaml`
 
@@ -2950,7 +2950,7 @@ Group H covers honey, mumia, musk, sacred ash and shilajit. Group I covers peyot
 - `compendium/ethics/botanical/oregano-origanum-vulgare.yaml`
 - `compendium/ethics/botanical/rudraksha-elaeocarpus-angustifolius.yaml`
 - `compendium/ethics/botanical/sumac-rhus-coriaria.yaml`
-- `compendium/ethics/mineral/pearl-pearl.yaml`
+- `compendium/ethics/unknown/pearl.yaml`
 - `compendium/ethics/zoological/murex-snail-hexaplex-trunculus.yaml`
 
 ### The build tasks
