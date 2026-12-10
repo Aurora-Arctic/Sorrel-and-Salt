@@ -43,6 +43,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: a0b9f3e09a1025a1c634467be504b30c6576abc4f47fb3715e4ad094285f2d24
+overwriteEditor: true
 ---
 
 # Black Snakeroot

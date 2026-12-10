@@ -36,6 +36,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 22a3001bd6a61b3288cfcab277d14842bf33f6daf1c5acdabca22f957aa3290b
+overwriteEditor: true
 ---
 
 # Curry Leaf

@@ -31,6 +31,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 91712fe415183dd2336636dbfb6a3fe854715ba1e94de475a249bfe6d8d7b91c
+overwriteEditor: true
 ---
 
 # Opoponax

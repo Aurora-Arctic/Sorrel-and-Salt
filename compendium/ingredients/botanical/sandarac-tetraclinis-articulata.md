@@ -61,6 +61,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 9adec5b2bd9c4bd028cdf53b0e59736276b271de3b5095e82f1322a37a76b338
+overwriteEditor: true
 ---
 
 # Sandarac

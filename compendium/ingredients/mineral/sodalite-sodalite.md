@@ -63,6 +63,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 1b80f12b510cedb3b06f5c57a3742834797de1343b514a0f39b586f1af0cf758
+overwriteEditor: true
 ---
 
 # Sodalite

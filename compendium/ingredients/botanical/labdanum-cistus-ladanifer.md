@@ -46,6 +46,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 0cda06c6a9a4de1891e943c9c50b79fd2afa63bfb79195e6ea9ae5bc1120e246
+overwriteEditor: true
 ---
 
 # Labdanum

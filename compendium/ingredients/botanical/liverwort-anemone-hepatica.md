@@ -51,6 +51,8 @@ variants:
         nameBasis: unaudited
         supports:
           - form
+seedUpdate: f92ca7d0b4b811b6ffb7e2262c424c8e3f8a6038c1176481dfc87ee46f6296be
+overwriteEditor: true
 ---
 
 # Liverwort

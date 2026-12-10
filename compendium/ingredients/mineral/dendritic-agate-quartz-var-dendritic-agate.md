@@ -37,6 +37,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: c86efc4db5ccc20b2af9c2f1627b7872d4d80cbe8366ad869757de2ec35e2753
+overwriteEditor: true
 ---
 
 # Dendritic Agate

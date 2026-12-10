@@ -50,6 +50,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 2dfeeb62b4240b2a0034f91da5a73f9d5144c93b858781d419bc68e17d41d617
+overwriteEditor: true
 ---
 
 # Borneol Camphor

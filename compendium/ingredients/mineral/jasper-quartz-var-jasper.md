@@ -71,6 +71,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 5f09eda050e1bba6747f473223cd66abc7a3fbd84ac1b0121edbc791ac312bbb
+overwriteEditor: true
 ---
 
 # Jasper

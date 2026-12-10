@@ -96,6 +96,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 9aae1e422086f6c8bc8f6e3cfa6107bdde1662f042d2f2080180db3b88b7da52
+overwriteEditor: true
 ---
 
 # Tiger's Eye

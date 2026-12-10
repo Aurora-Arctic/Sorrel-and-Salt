@@ -43,6 +43,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 0de6e319c57f70cac1fd424131f39b7bf18c023495b601e169d8a65a733c8d08
+overwriteEditor: true
 ---
 
 # Golden Frankincense
