@@ -129,7 +129,7 @@
     },
     "CompendiumList": {
       "cardMode": "column",
-      "viewport": "900x713"
+      "viewport": "900x800"
     },
     "CovenCards": {
       "cardMode": "column"
@@ -195,7 +195,8 @@
     },
     "Welcome": {
       "cardMode": "single",
-      "primaryStory": "States"
+      "primaryStory": "States",
+      "viewport": "900x830"
     },
     "AppShell": {
       "cardMode": "column"
@@ -282,14 +283,16 @@
     },
     "AdminCards": {
       "cardMode": "single",
-      "primaryStory": "Default"
+      "primaryStory": "Default",
+      "skip": ["admin-invitation-cards--minted", "admin-invitation-cards--refused-opens-dialog"]
     },
     "SupportRequests": {
       "cardMode": "single",
       "primaryStory": "List"
     },
     "CovenHome": {
-      "cardMode": "column"
+      "cardMode": "column",
+      "viewport": "900x1110"
     },
     "MemberDetail": {
       "cardMode": "single",
@@ -313,6 +316,48 @@
     },
     "HelpArticleView": {
       "viewport": "900x1060"
+    },
+    "EmptyState": {
+      "viewport": "900x900"
+    },
+    "DocumentEditor": {
+      "viewport": "900x840"
+    },
+    "HelpArticleForm": {
+      "viewport": "900x1230"
+    },
+    "HelpOutline": {
+      "viewport": "900x1180"
+    },
+    "HelpIndex": {
+      "viewport": "900x830"
+    },
+    "UnitConverter": {
+      "viewport": "900x1130"
+    },
+    "CompendiumEntryForm": {
+      "viewport": "900x2000"
+    },
+    "DocumentPage": {
+      "viewport": "900x1190"
+    },
+    "SupportForm": {
+      "viewport": "900x1210"
+    },
+    "SupportPanel": {
+      "viewport": "900x1180"
+    },
+    "SupportRequestByLink": {
+      "viewport": "900x870"
+    },
+    "SupportSenderRequest": {
+      "viewport": "900x800"
+    },
+    "SignedOutSupportForm": {
+      "viewport": "900x1060"
+    },
+    "HelpScreenshot": {
+      "viewport": "900x2000"
     }
   },
   "readmeHeader": ".design-sync/conventions.md",
