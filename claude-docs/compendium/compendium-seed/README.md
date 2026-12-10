@@ -221,6 +221,15 @@ The database enforces the pairing: `nomenclature = 'unknown' or (nomenclature = 
 
 A common name alone is never a match. Where doubt remains, the citation is `unresolved`, the doubt goes under `#### Questions for the Curator`, and the file is `status: needs-review` for the owner. It is never `approved` while a citation is `unresolved`, and only `approved` files are seeded. `nameBasis` is required on every citation of an entry that has a `canonicalName`; an entry with none is exempt.
 
+Four kinds of heading are settled by rule, with no question for the owner:
+
+- **A shared heading.** A heading that names several plants and prints this entry's formal name among them is `stated`. Every statement the source does not mark for another plant counts for the entry. A statement the source marks for another plant is never taken.
+- **Values under a shared heading.** An entry takes every unmarked value under a shared heading that is in the closed lists. None is held back because the heading is shared.
+- **A heading at another rank.** It is `stated` when every plant it prints belongs to the entry: a subspecies, a variety, or a "spp." heading that prints the entry's species; or, for a genus entry, "spp." or species of that genus. The locator carries the heading or the plants it names. A heading that prints only the genus is not a citation for a species entry.
+- **A misspelt or older name.** When the source prints a misspelling of the formal name, or only an older synonym, the citation is `resolved`, never `stated`. `headedAs` quotes the heading as printed, and `resolvedBy` names a registered source that gives that name, or the heading's common name, to this formal name alone.
+
+These four settle a citation. A conservation listing keeps its own, stricter rule ("Conservation and closed-practice files").
+
 ### How an entry is sourced
 
 These are the lane brief's hard rules, repeated in every content task:
