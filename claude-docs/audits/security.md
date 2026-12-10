@@ -721,18 +721,7 @@ Estimate based on: MB.82 (4h) and MB.289 (6.5h). The figure is an estimate; the 
 
 ### MC.55 Rate-Limit The GraphQL Route And Public Searches · 5h
 
-_Story:_ As the site owner, I want a per-client limit on GraphQL and the public searches, so that a flood cannot load the database.
-
-From SEC-10.
-
-_Acceptance criteria:_
-
-- The public searches and the GraphQL route answer a client over a set rate with a limit error.
-- Keeper invitation sends are limited.
-- The owner has read the Vercel firewall rules, and `claude-docs/auth/rate-limiting.md` says which kinds of client they already limit.
-- A test fails with the limit removed.
-- `claude-docs/auth/rate-limiting.md` lists the new limits.
-- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+From SEC-10. The story and acceptance criteria are in the task entry, `claude-docs/tasks/v1/mc.md`: a per-client limit on the GraphQL route, the compendium page and the help search page, and a keeper invitation limit.
 
 Estimate based on: MB.82 (4h) and MB.289 (6.5h). The figure is an estimate.
 

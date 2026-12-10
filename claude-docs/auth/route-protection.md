@@ -56,9 +56,12 @@ answer.
   to. It also covers what a page check would not: a layout does not re-run on
   client-side navigation (Next's authentication guide, "Layouts and auth
   checks"), and a route that forgets to call `requireSession()` still
-  redirects. It never touches the database, since Next runs it on every page
-  request, prefetches included, so its cost is a cookie read per navigation.
-  **The one exception is `/workshop`**: the staging component workshop is static
+  redirects. It touches the database on only three paths, since Next runs it on
+  every page request, prefetches included, so its cost is a cookie read per
+  navigation. **`/compendium` and `/help/search`** write a per-client-address
+  count (`assertUnderClientLimit`, imported only on those paths) and answer 429
+  over the limit; a count that fails lets the page load.
+  **The third is `/workshop`**: the staging component workshop is static
   files under `public/`, with no page to run the secure check, so the proxy runs
   it there itself (`sessionFromHeaders()`, imported only on that branch) and
   applies the admin-only service rule. [`workshop.md`](../workshop.md), "On

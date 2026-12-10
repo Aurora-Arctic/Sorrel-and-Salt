@@ -1,7 +1,9 @@
 ## Rate limiting
 
-Better Auth's limiter covers `/api/auth/*` and nothing else; GraphQL's
-protections are graphql-armor's. MB.74 chose it over leaving the
+Better Auth's limiter covers `/api/auth/*`. The app's own limits cover the
+GraphQL route, two public pages and keeper invitations
+(["The app's own per-client limits"](#the-apps-own-per-client-limits)); GraphQL's
+query protections are graphql-armor's. MB.74 chose Better Auth's limiter over leaving the
 shipped defaults ([`auth.md`, "Better Auth's plugin roster: what lands before launch, what waits"](../design-decisions/auth.md#better-auths-plugin-roster-what-lands-before-launch-what-waits)).
 
 - **On wherever `NODE_ENV` is `production`**, which is every deploy (staging and
@@ -70,3 +72,66 @@ starts over after 24 hours with no failure, and nothing disables it for good
 account after repeated wrong codes (10 failures for 900 seconds by default,
 `accountLockout` in its options), and that lock, not M16.5's count, governs
 wrong codes ([`two-factor.md`](two-factor.md), "Wrong codes").
+
+## The app's own per-client limits
+
+Four limits are the app's, not Better Auth's. Each counts requests in a fixed
+window: the first request starts the window, and the count starts again once the
+window has passed.
+
+| Limit                | Counts                                                 | Figure                                                                          | A refused caller gets                                                                         |
+| -------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| The GraphQL route    | Each request to `/api/graphql` that carries an address | 100 per 10 seconds (`CLIENT_LIMITS.graphql`)                                    | HTTP 429, `Retry-After`, and `RATE_LIMITED` in the error body                                 |
+| The compendium page  | Each load of exactly `/compendium`, any query string   | 30 per 10 seconds (`CLIENT_LIMITS.compendium`)                                  | HTTP 429 and `Retry-After`, from the proxy                                                    |
+| The help search page | Each load of exactly `/help/search`, any query string  | 30 per 10 seconds (`CLIENT_LIMITS['help-search']`)                              | HTTP 429 and `Retry-After`, from the proxy                                                    |
+| Keeper invitations   | Each invitation a keeper sends, counted per keeper     | 20 per 60 minutes (`ADMIN_INVITATION_LIMIT`, `ADMIN_INVITATION_WINDOW_SECONDS`) | The `RATE_LIMITED` error (HTTP 429 over GraphQL), with no invitation written and no mail sent |
+
+- **The address** is read only from `x-vercel-forwarded-for`
+  (`clientAddress`, `src/lib/client-address.ts`), for the reasons given above. A
+  request with no address is not counted, so a local `next start` is never
+  limited. The keeper limit counts the keeper's account, not an address.
+- **The counts sit in `support_send_counts`**, the `support` module's table,
+  under an HMAC of the limit's name and the address or account, so the table
+  holds no address. `assertUnderClientLimit`
+  (`src/modules/support/services/client-limits.ts`) counts the first three
+  limits. `createAdminInvitation` calls the same repository writer for the
+  fourth, because `identity` may not import `support`
+  ([`modules.md`](../modules.md), "Ownership").
+- **The page limits run in the proxy**, since a page cannot answer 429. They
+  count every request the proxy sees for the path, prefetches included. A
+  compendium entry page and every other path are not counted. A count that
+  fails for a reason other than the limit (the database is unreachable, for
+  example) lets the page load and is logged with `console.error`.
+- **The cost** is one count write (a transaction that takes a lock and updates
+  one row) for every GraphQL request that carries an address. It is not
+  measured.
+
+### Prefetch and the compendium page's count
+
+Each Quick Look eye on the compendium list links to
+`/compendium?...&entry=<id>`, which is the counted path with a query string, so
+a prefetch of it would count toward the page's 30. Nothing prefetches it today.
+Next skips prefetching a link to a dynamic page unless the page has a `loading.*`
+file, and none exists under `src/app`. A list shows 24 cards (`CARD_PAGE_SIZE`),
+so adding a `loading.*` file to the compendium page would let each page view
+prefetch up to 24 counted addresses. A card's own link goes to an entry page,
+which is not counted. The proxy's `matcher` can exclude prefetch requests. That
+is not done, because the header that marks a prefetch is set by the client.
+
+## What the Vercel firewall does
+
+- **Bot Protection** challenges requests from non-browser clients, except
+  verified bots. That is what answers a script with a 429 challenge.
+- **One custom rule** denies three search-optimisation crawlers by user agent:
+  AhrefsBot, SemrushBot and SERanking.
+- **One custom rule** counts requests to `/sign-in` and `/compendium` per
+  address and only logs them. The firewall refuses no client by rate, so the
+  app's limits above are the only ones that do.
+- **The AI Crawlers and AI Assistants rulesets** only log. BotID is not
+  installed.
+
+## Auditing the site past the challenge
+
+An audit request sends the header `x-bot-bypass`, with the value kept in
+`.env.local` under the name `BOT_BYPASS`. The firewall rule that matches the
+header, with the action Bypass, is added in the dashboard by the owner.
