@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Verbascum thapsus
 toxic: true
@@ -87,8 +87,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: p. 918
-    nameBasis: unresolved
+    locator: p. 918, under "Verbascum spp."
+    nameBasis: stated
     supports:
       - folkNames
       - safetyNotes
@@ -110,8 +110,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 918
-        nameBasis: unresolved
+        locator: p. 918, under "Verbascum spp."
+        nameBasis: stated
         supports:
           - form
           - description
@@ -138,8 +138,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 918
-        nameBasis: unresolved
+        locator: p. 918, under "Verbascum spp."
+        nameBasis: stated
         supports:
           - form
           - description
@@ -160,10 +160,4 @@ variants:
 
 # Mullein
 
-Great mullein is a hairy biennial native to Europe, North Africa and Asia, which grows from a large rosette of leaves in its first year to a tall, pole-like stem, often two metres or more, ending in a dense spike of small yellow flowers. Wikipedia says all of it is covered in star-shaped hairs, thickest on the leaves, which look silvery. Kynes records that the Romans dipped the dried flower stalks in tallow for torches, that in Ireland carrying a piece protected against enchantment and witchcraft, and that the Anglo-Saxons used a stem as a charm against wild beasts and evil. Cunningham says it is worn when hiking in untamed areas to keep wild animals away, and that it instils courage. He adds that in India it is regarded as the most potent safeguard against evil spirits and magic, and that witches and magicians once used its downy leaves and stems as lamp wicks. Kynes uses the top of a stalk as a wand in banishing spells and holds a leaf between her palms to heighten awareness before divination. The AHPA handbook heads its monograph with the genus, so that citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:ahpa-safety:Verbascum spp. -->
-
-Does ahpa-safety under "Verbascum spp.", cited on the entry, the Flower and the Leaf, describe Verbascum thapsus alone? The AHPA monograph is headed "Verbascum spp." and lists V. densiflorum, V. phlomoides and V. thapsus together, so its safety class and the leaf-hair note may apply to any of them. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Great mullein is a hairy biennial native to Europe, North Africa and Asia, which grows from a large rosette of leaves in its first year to a tall, pole-like stem, often two metres or more, ending in a dense spike of small yellow flowers. Wikipedia says all of it is covered in star-shaped hairs, thickest on the leaves, which look silvery. Kynes records that the Romans dipped the dried flower stalks in tallow for torches, that in Ireland carrying a piece protected against enchantment and witchcraft, and that the Anglo-Saxons used a stem as a charm against wild beasts and evil. Cunningham says it is worn when hiking in untamed areas to keep wild animals away, and that it instils courage. He adds that in India it is regarded as the most potent safeguard against evil spirits and magic, and that witches and magicians once used its downy leaves and stems as lamp wicks. Kynes uses the top of a stalk as a wand in banishing spells and holds a leaf between her palms to heighten awareness before divination. The AHPA handbook covers Verbascum densiflorum, V. phlomoides and V. thapsus in one monograph, and gives flower and leaf as the parts covered.
