@@ -52,7 +52,7 @@ references:
       - categories
   - source: cunningham-herbs
     locator: under "Liquidamber"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -95,7 +95,7 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Liquidamber"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
