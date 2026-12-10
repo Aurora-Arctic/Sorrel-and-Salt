@@ -677,7 +677,7 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - fungal/veiled-lady-phallus-indusiatus
 - mineral/kaolin-kaolinite
 - mineral/natron-natron
-- mineral/steatite-steatite
+- mineral/soapstone-soapstone
 - mineral/stibnite-stibnite
 - unknown/beeswax
 - unknown/bitumen
