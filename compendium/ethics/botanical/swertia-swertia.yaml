@@ -1,16 +1,16 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/swertia-swertia
-status: needs-review
+status: approved
 listings:
   - list: other
-    name: IUCN CAMP Criteria, as printed by Wikipedia (species and assessment not named)
-    value: Vulnerable
-    listedAs: Swertia
-    scope: unknown
+    name: "Government of Sikkim status, as printed in Additional file 3 of O'Neill and others 2017"
+    value: 'VU (the sheet does not define its abbreviations)'
+    listedAs: Swertia chirayita
+    scope: Sikkim
     nameBasis: stated
-    source: wikipedia-swertia
-    locator: Wikipedia, Swertia, oldid 1375881973, Traditional medicine
+    source: oneill-2017-eastern-himalayas
+    locator: 'Additional file 3, "Some threatened species in the Sikkim Eastern Himalaya", row 39: "Swertia chirayita (Roxb.) Buch.-Ham. ex C. B. Clarke | Gentianaceae | NA | VU", under the column headings "Linnean Classification", "Taxonomic Family", "IUCN REDD+ Status" and "Government of Sikkim Status". The article says of these rows: "An additional 25 species have recommended conservation statuses by the Government of Sikkim based on IUCN-CAMP criteria"'
 questions:
-  - Wikipedia says Swertia 'is considered Vulnerable based on IUCN CAMP Criteria' in a sentence about Sikkim, without naming a species or an assessment. Find the assessment, or drop the row?
-  - 'The source does not say where the status "Vulnerable" (IUCN CAMP Criteria, as printed by Wikipedia (species and assessment not named)) applies, so its scope is recorded as unknown. Owner: say whether it is global or for one place, and whether to keep the row. Recommendation: keep it as unknown and do not remove the entry on it.'
-  - 'Owner decision 2026-12-10: wait for the paper''s Additional file 3, then record this row from the paper. The paper Wikipedia cites (O''Neill and others, Integrating ethnobiological knowledge into biodiversity conservation in the Eastern Himalayas, Journal of Ethnobiology and Ethnomedicine 13, 2017, article 21, doi 10.1186/s13002-017-0148-9) names one species, not the genus: "An additional 25 species have recommended conservation statuses by the Government of Sikkim based on IUCN-CAMP criteria" and "These species include exploited medicinal plants such as Swertia chirayita". The status word is in Additional file 3, which was not read. When it is read, the row becomes listed as Swertia chirayita, scope Sikkim, with the paper registered as its source.'
+  - 'Approved by the owner 2026-12-10: the row is recorded from the paper Wikipedia cites, not from Wikipedia''s sentence ("is considered Vulnerable based on IUCN CAMP Criteria"), which names no species and no assessor. The sheet was read in the owner''s browser on 2026-12-10.'
+  - "The listing is one species', Swertia chirayita, and the entry is the genus Swertia. Swertia chirayita is the only Swertia in the sheet, and the genus alone is not listed. The row is kept on the genus entry by the owner's decision; `stated` here means the sheet prints a plant that belongs to the entry, as the third formal-name rule allows for a source at another rank."
+  - 'The sheet prints "NA" for this species under "IUCN REDD+ Status". A status for Sikkim is regional and never removes an entry.'
