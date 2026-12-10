@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Eutrochium purpureum
 safetyNotes: For external use only. The AHPA handbook (Safety Classes 2a, 2b and 2c), whose text is written for the genus Eutrochium (spp.) and not for Eutrochium purpureum alone, says it is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. Its editors say the plant has not been fully investigated for pyrrolizidine alkaloids, which some Eupatorium species contain and some of which may cause liver toxicity, and that the trade requires products containing such alkaloids to be labelled for external use only.
@@ -31,7 +31,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Joe-Pye Weed"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Joe-Pye Weed (Eupatorium spp. purpureum)
+    resolvedBy: kynes-plants
     supports:
       - categories
       - folkNames
@@ -83,7 +85,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Joe-Pye Weed"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Joe-Pye Weed (Eupatorium spp. purpureum)
+        resolvedBy: kynes-plants
         supports:
           - form
           - description
@@ -97,10 +101,4 @@ variants:
 
 # Joe-Pye Weed
 
-Joe-Pye weed, or sweet Joe Pye weed, is a clump-forming herbaceous perennial of the daisy family, native to eastern and central North America. Wikipedia says it has thick purple stems with whorls of leaves, large loose domed clusters of purplish flowers in mid to late summer, and that many butterflies, moths and bees visit it. Kynes says the only folklore about it concerns its name, which may come from a Native American medicine man called Joe Pye or from the word jopi, possibly Algonquin for typhoid fever, since it was a fever remedy. Cunningham has leaves placed in the mouth when making love advances, and carried to be looked on with respect and favour. Kynes carries a piece of dried root for luck and makes a sachet of leaves and flowers for a bath before an interview. The AHPA handbook (Safety Classes 2a, 2b and 2c) says it is for external use only and not for use in pregnancy or lactation. Cunningham's heading names the genus as well as the species, so that citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Joe-Pye Weed -->
-
-Does cunningham-herbs under "Joe-Pye Weed", cited on the entry and the Leaf, describe Eutrochium purpureum alone? Cunningham's heading reads "Joe-Pye Weed (Eupatorium spp. purpureum)", which names the genus as well as the species, so his powers and uses may belong to any Joe Pye weed. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Joe-Pye weed, or sweet Joe Pye weed, is a clump-forming herbaceous perennial of the daisy family, native to eastern and central North America. Wikipedia says it has thick purple stems with whorls of leaves, large loose domed clusters of purplish flowers in mid to late summer, and that many butterflies, moths and bees visit it. Kynes says the only folklore about it concerns its name, which may come from a Native American medicine man called Joe Pye or from the word jopi, possibly Algonquin for typhoid fever, since it was a fever remedy. Cunningham has leaves placed in the mouth when making love advances, and carried to be looked on with respect and favour. Kynes carries a piece of dried root for luck and makes a sachet of leaves and flowers for a bath before an interview. The AHPA handbook (Safety Classes 2a, 2b and 2c) says it is for external use only and not for use in pregnancy or lactation.
