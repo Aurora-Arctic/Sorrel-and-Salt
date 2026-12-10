@@ -63,6 +63,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 7bbd2b975cd76ec8495da1b513f3965c1812dfc06741418f7e3cbd60aabaed80
 ---
 
 # Endive
