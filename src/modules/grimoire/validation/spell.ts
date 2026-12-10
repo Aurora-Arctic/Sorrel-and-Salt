@@ -1,6 +1,8 @@
 import { z } from 'zod';
-import { trimEnds } from '../../../lib/formats';
-import { isRowId, optionalText } from '../../../lib/validation';
+import { tidy, trimEnds } from '../../../lib/formats';
+import { CATEGORY_ID_LIMIT, TITLE_MAX_LENGTH } from '../../../lib/text-limits';
+import { cappedList, isRowId, optionalText } from '../../../lib/validation';
+import { SPELL_STEP_LIMIT } from './limits';
 import type { SpellStatus } from '../types';
 import { SpellStepInput } from './spell-step';
 import { STATUSES, VISIBILITIES, VISIBILITY_MESSAGE } from './visibility';
@@ -10,11 +12,13 @@ import type { StepIdentity } from './types';
 // server-only module, so the form runs the same schema the service does
 // (claude-docs/validation.md).
 
+const spellSteps = cappedList(SpellStepInput, SPELL_STEP_LIMIT);
+
 // Kept apart from the rule below because Zod will not extend a schema that
 // already carries a refinement, and the update input extends this one.
 const SpellFields = z.object({
   // Required once the spell is complete (see `titleRule`).
-  title: optionalText(),
+  title: optionalText(tidy, TITLE_MAX_LENGTH),
   intent: optionalText(trimEnds),
   jarDescription: optionalText(trimEnds),
   sealWaxColor: optionalText(),
@@ -25,9 +29,9 @@ const SpellFields = z.object({
   // Left out means the column's default on create, and unchanged on update.
   status: z.enum(STATUSES, { error: 'Choose draft or complete' }).optional(),
   note: optionalText(trimEnds),
-  steps: z.array(SpellStepInput).default([]),
+  steps: spellSteps.default([]),
   // The assigned categories, never the derived ones. The whole set when given; left out, unchanged on update and none on create.
-  categoryIds: z.array(z.string().trim()).optional(),
+  categoryIds: cappedList(z.string().trim(), CATEGORY_ID_LIMIT).optional(),
 });
 
 // Each category is an id. A repeat is not refused: a category is a chip, on
@@ -89,7 +93,7 @@ export const SpellInput = SpellFields.superRefine(titleRule)
 // An update names the revision it was written against so a save over someone else's change is caught; null overwrites.
 // A field left out is unchanged and a null clears it; steps are the whole recipe when given (claude-docs/db/grimoire.md, "Saving a recipe").
 export const UpdateSpellInput = SpellFields.extend({
-  steps: z.array(SpellStepInput).optional(),
+  steps: spellSteps.optional(),
   expectedRevision: z
     .number({ error: 'Expected revision must be a number or null' })
     .int({ error: 'Expected revision must be a whole number' })

@@ -10,6 +10,8 @@ import {
 import { Forbidden } from '../../../lib/errors';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
+import { parseInput } from '../../../lib/validation';
+import { HeldInCovens } from '../validation/service-arguments';
 import type { CompendiumFilterInput } from '../validation/compendium-filter';
 import { compendiumFilterFor, seesReview } from './compendium-filter';
 import { countCompendium, listCompendium } from './compendium';
@@ -57,6 +59,7 @@ async function covenScope(
   session: Session | null,
   { covenIds, covensNot }: CovenPick,
 ): Promise<Pick<IngredientFilter, 'heldIn' | 'notHeldIn'> | undefined> {
+  parseInput(HeldInCovens, { covenIds });
   if (!session) return undefined;
   if (covensNot) {
     const proofs =

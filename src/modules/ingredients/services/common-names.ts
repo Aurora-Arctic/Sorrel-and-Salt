@@ -1,6 +1,7 @@
 import 'server-only';
 import { type CommonNameSuggestion, findCommonNameSuggestions } from '../../../db/repository';
 import type { Session } from '../../../lib/session';
+import { assertSearchText } from '../../../lib/validation';
 import { readersOf } from '@/modules/coven';
 import type { PageEntry, PageRequest } from '../../../lib/types';
 
@@ -22,5 +23,6 @@ export async function suggestCommonNames(
   page: PageRequest,
 ): Promise<PageEntry<CommonNameSuggestion>[]> {
   const memberships = await readersOf(session, workspaceId, { ingredient: ['read'] });
+  assertSearchText(query);
   return findCommonNameSuggestions(memberships, query.trim(), page);
 }

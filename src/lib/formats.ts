@@ -24,6 +24,10 @@ export const trimEnds: FieldFormat = (text) => text.trim();
 export const limitMessage = (limit: number): string =>
   `Keep this to ${limit.toLocaleString('en-US')} characters or fewer`;
 
+/** What a list says when it holds more entries than it may; the schema's `.max` carries the same words. */
+export const countMessage = (limit: number): string =>
+  `Keep this to ${limit.toLocaleString('en-US')} entries or fewer`;
+
 const AMOUNT = /^-?(\d+\.?\d*|\.\d+)$/;
 
 /** An amount typed as digits with at most one point, commas dropped as thousands separators ("2,5" reads as 25): its number, null for blank, NaN for anything else (letters, two points, an exponent), which the quantity rule refuses. */

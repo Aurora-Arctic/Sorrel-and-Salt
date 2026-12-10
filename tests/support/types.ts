@@ -482,3 +482,16 @@ export type SoftKey = {
 export type Level = 'error' | 'warn';
 
 export type Declaration = { level: Level; pattern: RegExp; matched: boolean };
+
+/** A `vi.fn()` read whose calls a search-cap test inspects (`search-cap.ts`). */
+export type MockedRead = { mock: { calls: readonly (readonly unknown[])[] } };
+
+/** A page that reads a search from its address, as `itCutsALongSearch` drives it. */
+export interface PageSearch {
+  /** Renders the page with `text` as the search in its address. */
+  open: (text: string) => Promise<unknown>;
+  /** The search text of every read the page made that searched. */
+  searched: () => readonly unknown[];
+  /** The page's search box. */
+  box: () => HTMLElement;
+}

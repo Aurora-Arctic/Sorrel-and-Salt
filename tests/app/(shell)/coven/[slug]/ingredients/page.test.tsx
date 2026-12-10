@@ -7,6 +7,7 @@ import { entryDetail } from '../../../../../support/entry-detail';
 import { router } from '../../../../../support/next-navigation';
 import { renderWithQuery } from '../../../../../support/render-with-query';
 import { waitOutLoading } from '../../../../../support/click-feedback';
+import { itCutsALongSearch, queriesIn } from '../../../../../support/search-cap';
 import {
   getSession,
   requireCovenMembership,
@@ -73,7 +74,16 @@ vi.mock('@/components/IngredientForm', () => ({
   ),
 }));
 
-vi.mock('@/components/CompendiumList/filter', () => ({ default: () => null }));
+// The filter row is drawn only where a test reads its search box.
+const filterRow = vi.hoisted(() => ({ drawn: false }));
+vi.mock('@/components/CompendiumList/filter', async (importActual) => {
+  const { default: FilterRow } =
+    await importActual<typeof import('@/components/CompendiumList/filter')>();
+  return {
+    default: (props: Parameters<typeof FilterRow>[0]) =>
+      filterRow.drawn ? <FilterRow {...props} /> : null,
+  };
+});
 
 vi.mock('@/components/CupboardEntryForm', () => ({
   default: ({
@@ -180,6 +190,25 @@ beforeEach(() => {
     ...entryDetail({ id: entry.id, safetyNotes: `Fixture caution of ${entry.id}.` }),
     folkNames: [`Fixture Bane of ${entry.id}`],
   }));
+});
+
+describe("the coven Ingredients page's search", () => {
+  beforeEach(() => {
+    filterRow.drawn = true;
+    return () => {
+      filterRow.drawn = false;
+    };
+  });
+
+  itCutsALongSearch({
+    open: (query) => renderPage({ query }),
+    searched: queriesIn(
+      listWorkspaceIngredients,
+      countWorkspaceIngredients,
+      workspaceIngredientFacets,
+    ),
+    box: () => screen.getByRole('combobox', { name: 'Name' }),
+  });
 });
 
 describe('the coven Ingredients page', () => {

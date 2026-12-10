@@ -10,6 +10,7 @@ import { parseInput } from '../../../lib/validation';
 import { assertMembership } from '@/modules/coven';
 import type { PageEntry, PageRequest } from '../../../lib/types';
 import { CompendiumFilter } from '../validation/compendium-filter';
+import { FormSuggestion } from '../validation/service-arguments';
 
 /**
  * Two groups, the coven's cupboard then the rest of the compendium, each best match first and cut at a limit.
@@ -28,6 +29,7 @@ export async function suggestIngredients(
   categoryIds?: readonly string[],
 ): Promise<PageEntry<IngredientRow, CompendiumScore & SuggestionGroupTag>[]> {
   const membership = await assertMembership(session, workspaceId, { ingredient: ['read'] });
+  parseInput(FormSuggestion, { form });
   const filter = parseInput(CompendiumFilter, {
     query,
     categoryIds: categoryIds ? [...categoryIds] : undefined,
