@@ -484,7 +484,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Pomelo                | _Citrus maxima_                    | botanical    | needs-review |
 | Pyrola                | _Orthilia secunda_                 | botanical    | needs-review |
 | Qingfeng Vine         | _Sinomenium acutum_                | botanical    | needs-review |
-| Rosebay Willowherb    | _Chamaenerion angustifolium_       | botanical    | needs-review |
+| Rosebay Willowherb    | _Epilobium angustifolium_          | botanical    | needs-review |
 | Sage-Leaved Germander | _Teucrium scorodonia_              | botanical    | needs-review |
 | Samphire              | _Crithmum maritimum_               | botanical    | needs-review |
 | Shepherd's Purse      | _Capsella bursa-pastoris_          | botanical    | needs-review |

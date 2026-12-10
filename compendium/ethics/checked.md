@@ -745,4 +745,4 @@ One line per entry: `<nomenclature>/<entry-file-slug>`. An entry with an ethics 
 - botanical/parsley-piert-alchemilla-arvensis
 - botanical/parsnip-pastinaca-sativa
 - botanical/qingfeng-vine-sinomenium-acutum
-- botanical/rosebay-willowherb-chamaenerion-angustifolium
+- botanical/rosebay-willowherb-epilobium-angustifolium

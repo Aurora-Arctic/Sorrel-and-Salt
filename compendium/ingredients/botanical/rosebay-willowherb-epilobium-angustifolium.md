@@ -1,7 +1,7 @@
 ---
 status: approved
 nomenclature: botanical
-canonicalName: Chamaenerion angustifolium
+canonicalName: Epilobium angustifolium
 safetyNotes: Grieve quotes Green (Universal Herbal, 1832) that an infusion of the plant produces a stupifying effect.
 folkNames:
   - Fireweed
@@ -19,15 +19,16 @@ folkNames:
 references:
   - source: grieve-codlins-and-cream-willow-herbs
     locator: under "WILLOW-HERB, ROSE BAY"
-    nameBasis: resolved
-    headedAs: Epilobium angustifolium (LINN.)
-    resolvedBy: wikipedia-chamaenerion-angustifolium
+    nameBasis: stated
     supports:
+      - canonicalName
       - description
       - folkNames
       - safetyNotes
   - source: wikipedia-chamaenerion-angustifolium
-    nameBasis: stated
+    nameBasis: resolved
+    headedAs: Chamaenerion angustifolium
+    resolvedBy: ahpa-safety
     supports:
       - canonicalName
       - description
@@ -43,9 +44,7 @@ variants:
     references:
       - source: grieve-codlins-and-cream-willow-herbs
         locator: under "WILLOW-HERB, ROSE BAY"
-        nameBasis: resolved
-        headedAs: Epilobium angustifolium (LINN.)
-        resolvedBy: wikipedia-chamaenerion-angustifolium
+        nameBasis: stated
         supports:
           - form
           - description
@@ -54,9 +53,7 @@ variants:
     references:
       - source: grieve-codlins-and-cream-willow-herbs
         locator: under "WILLOW-HERB, ROSE BAY"
-        nameBasis: resolved
-        headedAs: Epilobium angustifolium (LINN.)
-        resolvedBy: wikipedia-chamaenerion-angustifolium
+        nameBasis: stated
         supports:
           - form
           - description
