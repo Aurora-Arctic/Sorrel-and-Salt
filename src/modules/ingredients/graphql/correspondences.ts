@@ -22,7 +22,13 @@ export function exposeCorrespondences<Parent extends Correspondences>(
     PothosSchemaTypes.ExtendDefaultTypes<SchemaTypes>,
     Parent
   >,
-) {
+): {
+  [K in keyof Correspondences]: PothosSchemaTypes.FieldRef<
+    PothosSchemaTypes.ExtendDefaultTypes<SchemaTypes>,
+    Correspondences[K] | undefined,
+    'Object'
+  >;
+} {
   const t = builderOfParent as unknown as PothosSchemaTypes.ObjectFieldBuilder<
     PothosSchemaTypes.ExtendDefaultTypes<SchemaTypes>,
     Correspondences
