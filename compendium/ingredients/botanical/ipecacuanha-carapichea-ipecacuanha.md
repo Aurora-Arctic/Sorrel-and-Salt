@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Carapichea ipecacuanha
 toxic: true
@@ -47,7 +47,3 @@ variants:
 # Ipecacuanha
 
 Ipecacuanha is a slow-growing, small shrubby plant of the madder family, which Wikipedia says is native to Costa Rica, Nicaragua, Panama, Colombia and Brazil. Grieve describes a plant about a foot high growing in clumps in moist, shady Brazilian woods, with a slender stem partly underground and rootlets whose thickened bark is collected by the Indians in January and February. Its common name comes from a Tupi word, and Wikipedia says the roots were used to make syrup of ipecac, a powerful emetic, no longer approved for medical use in the West for lack of evidence of safety and efficacy. Grieve names emetine as the chief active alkaloid and says the root is emetic in large doses, and that emetine was used for amoebic dysentery. She also gives a hazard: toxic doses can cause cardiac failure.
-
-#### Questions for the Curator
-
-I set `toxic: true` on the entry and the Root form because Grieve writes "Toxic doses cause gastro-enteritis, cardiac failure" and "The toxic action of Emetine on the heart must be watched". Do you accept the flag? My recommendation: yes.
