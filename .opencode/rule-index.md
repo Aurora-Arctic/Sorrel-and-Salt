@@ -59,6 +59,18 @@ OpenCode reads no `paths:` frontmatter. Before your first edit in an area, read 
 - `vitest*.mts`
 - `playwright.config.ts`
 
+## [voice.md](../.claude/rules/voice.md)
+
+- `src/components/**`
+- `src/app/**/*.tsx`
+- `src/emails/**`
+- `src/lib/invitation-cards/**`
+- `src/lib/site.ts`
+- `src/lib/text.ts`
+- `src/db/seed/help-content/**`
+- `documents/**`
+- `compendium/**`
+
 ## [writing.md](../.claude/rules/writing.md)
 
 - `claude-docs/**/*.md`
