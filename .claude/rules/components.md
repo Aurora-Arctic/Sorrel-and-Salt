@@ -67,6 +67,9 @@ Each job below has one shared piece, and a component or page uses it, never a co
 - **Headings are title case too** — every `h1`–`h6`, dialog title and table column heading: "Sign In", "Add Category", "Sign-In Methods" (DESIGN.md §9), and a page's tab title with its heading. One exception: an FAQ question is a question, so it is sentence case wherever it shows (claude-docs/components/help-pages.md).
 - **Field labels are title case** too — "Email Address", "Name or Email" (DESIGN.md §9).
 - **The three nouns are fixed**: compendium, ingredients, grimoire — never "catalog" (`CLAUDE.md`'s Vocabulary). A URL and the screens say _coven_; code and docs say workspace.
+- **A control's name is bold, not in quotation marks,** where prose names a button, a field, or a section: "Choose **Create Coven**". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
+- **Role names take a capital wherever a person reads them**: Steward, Practitioner, Observer, Keeper, Curator.
+- **An FAQ question is written as the reader would ask it and may use a contraction.** Its answer uses none.
 
 ## Form inputs
 

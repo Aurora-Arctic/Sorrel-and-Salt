@@ -270,6 +270,106 @@ The columns are When, User, Privilege, Change (Granted or Revoked), How (Seeded,
   'keeper',
 );
 
+const voice = guide(
+  22,
+  'Writing for Sorrel & Salt',
+  'How the site sounds, and the rules its writing follows.',
+  `Sorrel & Salt has one voice. It is plain, sourced, welcoming, craft-grounded, and a little whimsical. This guide is for [[Curator|Curators]] and [[Keeper|Keepers]]. Curators and Keepers write the [[Compendium]], and Keepers write the help and the site's documents.
+
+## Plain
+
+Say what a thing is and what happens, in everyday words. Keep a sentence under 25 words, with one idea in it. Use British spelling: practise as a verb, sceptical, centre, recognised.
+
+## Sourced
+
+Name the source and report what it says. Never promise an outcome in the site's own voice. Here an ingredient or a spell does not "bring", "cure", or "guarantee" anything.
+
+## Welcoming
+
+"You" is the reader, and "we" is the people who run the site. Assume nothing about the reader's faith, tradition, gender, or experience. Write "members", not "fellow witches". Use no exclamation marks.
+
+## Craft-Grounded
+
+The theme lives in the nouns: jar, cupboard, shelf, salt, kettle, threshold. Do not write mock-archaic lines. Do not use "witchy", "magical", or "enchanting" to sell the site.
+
+## A Little Whimsical
+
+Let a little play in where the reader has room for it, such as an empty list or a printed card. Whimsy sits beside the plain sentence and never replaces it. Keep it out of a refusal, a safety note, and a legal page.`,
+  'staff',
+);
+
+const voicePages = [
+  subPage(
+    voice,
+    1,
+    'Names and Capitals',
+    'The fixed words, and which of them take a capital.',
+    `Three nouns are fixed, and each means one thing. The Compendium is the shared reference. Ingredients is what a coven has. The Grimoire is what a coven makes. Never write "catalog".
+
+- Give each of the three a capital when it names a part of the site: "the Compendium is open to all".
+- Write a coven's own ingredients and grimoire, as things it holds, in lower case. Write "coven" in lower case too.
+- Give every role name a capital: Steward, Practitioner, Observer, Keeper, Curator.
+- Write the name as "Sorrel & Salt", with the ampersand.
+- Set the name of a button, a field, or a section in bold, as in **Save Draft**. Keep quotation marks for words a page says.
+- Name a tradition by its people or its religion, never by a region: Irish or Welsh, not Celtic.
+- In a list of three or more, put a comma before the last "and" or "or". This holds in a Compendium description too.
+- Write "%", not "per cent".`,
+  ),
+  subPage(
+    voice,
+    2,
+    'Write a Compendium Description',
+    'How an entry reports what its sources say.',
+    `A description is written fresh, in British spelling, in 100 to 250 words. It reports what the sources record. It never says what an ingredient will do.
+
+- Open with one plain sentence on what the sources mostly record the ingredient for.
+- From the second sentence, make the author the subject, with a plain verb: gives, calls, says, describes, adds, records, lists. The entry on tin writes "Cunningham gives tin to Jupiter and air and calls it projective".
+- Name the author in every sentence that states an effect. An author named in the sentence before is not enough.
+- Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
+- Use no contractions.
+- In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
+- Describe a closed practice in its own people's words.
+
+## Safety Notes
+
+A safety note records a hazard only. Name the source and state the hazard in one sentence: "Kynes cautions that the bulbs are poisonous if eaten."
+
+Never write that an ingredient is safe, non-toxic, or free of known hazards. If no source records a hazard, leave the note empty. Never soften a hazard a source records.`,
+  ),
+  subPage(
+    voice,
+    3,
+    'Write Help and Documents',
+    "Rules for help entries and the site's documents.",
+    `## Help
+
+Write help to the reader as "you", and say what to do. Set each button and field name in bold. Use no contractions in an article or an answer.
+
+Write an FAQ question as the reader would ask it. A question may use a contraction, and it takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+
+## Documents
+
+The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks and no contractions.
+
+A new version of a document can ask every account to agree again. So correct a capital or a comma in a document only when it is getting a new version for another reason.`,
+  ),
+  subPage(
+    voice,
+    4,
+    'Before and After',
+    'Common mistakes, each with the line that replaces it.',
+    `None of the "before" lines is from the site. Each shows a mistake that is easy to make.
+
+- Before: "Mugwort will open your third eye and bring prophetic dreams." After: the source's name, then "links mugwort with dreams and divination." The author is the subject, and the line promises nothing.
+- Before: "Burn rosemary at your door to keep bad energy out." After: the source's name, then "records rosemary hung at a door as a ward." Record what a source says. Do not instruct.
+- Before: "WARNING!!! Foxglove is extremely dangerous, never go near it!" After: the source's name, then "says every part of the plant is poisonous if swallowed." One sentence holds the source and the hazard.
+- Before: "Lavender is completely safe to use." After: leave the safety note empty.
+- Before: "Click "Create Coven" to begin." After: "Choose **Create Coven**." A control's name is bold.
+- Before: "Ask one of our curators." After: "Ask one of our Curators." A role name takes a capital.
+- Before: "Welcome, fellow witches, to our Celtic herb library!" After: "Welcome to the Compendium. It covers ingredients from many traditions, each named by its own people or religion."`,
+  ),
+];
+
 export const STAFF_ARTICLES = [
   curating,
   ...curatingPages,
@@ -288,4 +388,6 @@ export const STAFF_ARTICLES = [
   ...writingHelpPages,
   pauseUser,
   ledger,
+  voice,
+  ...voicePages,
 ];
