@@ -19,4 +19,5 @@ export const SEARCH_TERMS: Record<string, string> = {
   'faq/who-can-see-my-spells': 'write written author share visible visibility',
   'article/curating-a-compendium-entry/formal-names-common-names-and-needs-review':
     'scientific latin botanical name unsure doubt',
+  'article/writing-for-sorrel-and-salt': 'voice tone style wording copy spelling capitals grammar',
 };

@@ -176,6 +176,16 @@ const SECTIONS: { title: string; audience: Audience; children: (string | Expecte
   },
   { title: "Pause a User's Access", audience: 'keeper', children: [] },
   { title: 'Read the Privilege Ledger', audience: 'keeper', children: [] },
+  {
+    title: 'Writing for Sorrel & Salt',
+    audience: 'staff',
+    children: [
+      'Names and Capitals',
+      'Write a Compendium Description',
+      'Write Help and Documents',
+      'Before and After',
+    ],
+  },
 ];
 
 const TERMS: string[] = [
