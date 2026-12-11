@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1090,3 +1090,594 @@ _Acceptance criteria:_
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ the component library build (`npm run build:components`). It still holds table definitions, because it bundles two help widget files that the app runs only on the server (`src/components/HelpWidget/role-permission-table.tsx` and `invitation-refusals.tsx`), and those import from the coven and identity modules as a server component should.
+
+**MC.66 — Write The Site's Voice Down** · 5h
+
+_Story:_ As someone who writes for Sorrel & Salt, I want the site's voice written down as rules in the repository and as a staff help guide, so that every screen, help entry, email, document, printed card, and Compendium entry sounds the same.
+
+Waits on nothing. It lands first, because MC.67 to MC.70, MC.75, and MC.76 follow the rules it writes.
+
+The owner's voice guide is a document an agent in the repository cannot read, so the approved text is copied below. It is approved as a draft: place it as written. Where a line does not fit, stop and put the problem and a recommended line to the owner. Sonnet places the approved text; a Fable agent writes any sentence the owner asks for that is not below.
+
+The paths and line numbers below were read from `staging` at commit 8e5d190. Check each before editing; if a file moved or its text differs, stop and tell the owner.
+
+1. **A line in `CLAUDE.md`**, under "Conventions", after the bullet "Write plainly":
+
+   > Copy has one voice: plain, sourced, welcoming, craft-grounded, and a little whimsical. Every string a person reads follows .claude/rules/voice.md: a screen, a help entry, an email, a document, a printed card, or a Compendium entry. The traits, the tone for each situation, and the examples are claude-docs/voice.md.
+
+2. **A new rule file, `.claude/rules/voice.md`**, with the text of Appendix A below. Check that each path in its frontmatter exists. Under "Sourced" it also gets this line: "Every sentence that states an effect names its author. A sentence before it that names the author is not enough."
+3. **A new doc, `claude-docs/voice.md`**, with the text of Appendix B below, and a row for it in the table of paths in `claude-docs/README.md`.
+4. **Three rules in `.claude/rules/components.md`, under "Copy".** `staging` already follows the first two and no rule states them:
+   - A control's name is bold, not in quotation marks, where prose names a button, a field, or a section: "Choose Create Coven". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
+   - Role names take a capital wherever a person reads them: Steward, Practitioner, Observer, Keeper, Curator.
+   - An FAQ question is written as the reader would ask it and may use a contraction. Its answer uses none.
+
+   The FAQ rule is repeated, or pointed to, in `claude-docs/components/help-pages.md` where the FAQ's question style is set out (line 58).
+
+5. **Two rules in `claude-docs/compendium/compendium-seed/README.md`**, under "An entry, field by field", beside the bullet that begins "The body is the name and the description" (line 108):
+   - "A new description, or one being edited, opens with one plain sentence on what the sources mostly record the ingredient for. The attributions follow from the second sentence. The opening sentence still names no effect as fact: it says what is recorded, not what the ingredient does."
+   - "A new description, or one being edited, uses the Oxford comma (.claude/rules/writing.md). A description already written gains it when that passage is next edited."
+6. **`.claude/rules/writing.md`**: the bullet "Use the Oxford comma" lists where the rule holds. Compendium descriptions join that list.
+7. **A staff help guide, "Writing for Sorrel & Salt"**, in `src/db/seed/help-content/staff.ts`, built with `guide()` and `subPage()` from `./build`, audience `'staff'`, position 22 (after "Read the Privilege Ledger" at 21), added with its sub pages to `STAFF_ARTICLES`. Its text is Appendix C below. The sub page "Write a Compendium Description" gets one more bullet: "Name the author in every sentence that states an effect. An author named in the sentence before is not enough." A different staff guide, "Writing Help Articles", already sits at position 19; the two stay separate.
+
+Lines that describe later work. Each is left out, or carries today's text, until the PR that makes it true:
+
+- Appendix A's line under "A failure message" (MC.68) and the empty-shelf example under "A little whimsical" (MC.67).
+- Appendix B's "Failure message" and "Empty list" rows carry today's live text ("That didn't work. Please try again." and "There are no groups yet. Add one with Add Group.") until MC.68 and MC.67 change them.
+- The lines that say existing text gains a rule "when that passage is next edited" (item 5's second rule, Appendix C's Oxford comma bullet) stay until MC.75 and MC.76 sweep that text; each sweep corrects them.
+- Appendix A's line under "Capitals" on the four legal documents is replaced by a sentence a Fable agent writes, saying that the role-name capitals reach the documents in MC.75's source edit and are published by MC.71 with the Code of Ethics and Terms of Use drafts. The owner approves that sentence in the PR.
+
+_Acceptance criteria:_
+
+- `CLAUDE.md` holds the line in item 1, under "Conventions", after "Write plainly".
+- `.claude/rules/voice.md` holds Appendix A's text with the changes listed above, and every path in its frontmatter exists.
+- `claude-docs/voice.md` holds Appendix B's text with the changes listed above, and `claude-docs/README.md`'s table lists it.
+- `.claude/rules/components.md` holds the three rules in item 4, and `claude-docs/components/help-pages.md` states or points to the FAQ rule.
+- `claude-docs/compendium/compendium-seed/README.md` holds the two rules in item 5.
+- `.claude/rules/writing.md`'s Oxford comma bullet names Compendium descriptions.
+- The staff guide and its four sub pages are seeded at position 22 with the text of Appendix C and the extra bullet, and they are in `STAFF_ARTICLES`.
+- Every `[[…]]` link in the guide names a term that exists in `src/db/seed/help-content/glossary.ts`; a link that does not is unbracketed and named to the owner.
+- `src/db/seed/help-content/search-terms.ts` has the key `article/writing-for-sorrel-salt` with the terms "voice tone style wording copy spelling capitals grammar".
+- `tests/db/seed/help-list.test.ts` lists the new guide, and `tests/lib/help-quick-links.test.ts` and any test that counts the seeded entries pass.
+- A rule worded in both the repository and the guide is worded the same in both.
+- No test or lint rule checks wording.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ any change to existing text on screens, in help, in documents, or in the Compendium. Those are MC.67, MC.69, MC.75, and MC.76.
+
+**Appendix A: the text of `.claude/rules/voice.md`**
+
+```markdown
+---
+paths:
+  - 'src/components/**'
+  - 'src/app/**/*.tsx'
+  - 'src/emails/**'
+  - 'src/lib/invitation-cards/**'
+  - 'src/lib/site.ts'
+  - 'src/lib/text.ts'
+  - 'src/db/seed/help-content/**'
+  - 'documents/**'
+  - 'compendium/**'
+---
+
+# Voice rules
+
+The long form of `CLAUDE.md`'s "Copy has one voice". `CLAUDE.md` wins over this file. These rules cover every string a person reads: a screen, a help entry, an email, a document, a printed card, and a Compendium entry. They do not cover docs, comments, or PR bodies, which follow `.claude/rules/writing.md`.
+
+The traits behind the rules, the tone for each situation, and worked examples are in `claude-docs/voice.md`.
+
+## Rules stated elsewhere
+
+Each of these has one home. Read it there.
+
+- Title case for buttons, headings, and field labels; bold control names; capital role names; the FAQ question style: `.claude/rules/components.md`, "Copy".
+- The three fixed nouns, and "coven" on screens: `CLAUDE.md`, "Vocabulary".
+- The Oxford comma, which covers screens and Compendium descriptions too, and "%": `.claude/rules/writing.md`.
+- A Compendium description's length, spelling, and first sentence, and what a safety note may say: `claude-docs/compendium/compendium-seed/README.md`.
+- A tradition is a people or a religion, never a region: `claude-docs/design/data-model.md`.
+
+## Plain
+
+- **Keep a sentence under 25 words, with one idea in it.**
+- **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
+- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
+- **Use straight quotation marks** in documents and help entries.
+
+## Sourced
+
+- **In the Compendium the author is the subject, with a plain verb**: gives, calls, says, describes, adds, records, lists.
+- **Outside the Compendium, attribute a use** to the people, place, or source that records it.
+- **Never promise an outcome in the site's own voice.** An ingredient or a spell never "will", "brings", "cures", or "guarantees".
+- **Report a source's spell in the third person.** Do not address the reader as "you" or give the steps as commands.
+- **A safety note names the source and states the hazard in one sentence**: "Kynes cautions that the bulbs are poisonous if eaten."
+
+## Welcoming
+
+- **"You" is the reader. "We" is the people who run the site.**
+- **No exclamation marks.**
+- **Assume nothing about the reader's faith, tradition, gender, or experience.** Write "members", not "fellow witches" or "sisters".
+
+## Craft-grounded
+
+- **On screens, in help, and in emails, the theme lives in the nouns only**: jar, cupboard, shelf, salt, kettle, threshold. A button says **New Spell**, not a mock-archaic line.
+- **A printed card or a social post may draw on the hearth and the threshold**, as the card headlines in `src/lib/invitation-cards/copy.ts` do. It still uses no mock-archaic words and no emoji.
+- **"Witchy", "magical", and "enchanting" are not selling words.**
+- **The name is "Sorrel & Salt" wherever a person reads it.** The browser tab title alone says "Sorrel and Salt" (`src/lib/site.ts`).
+
+## A little whimsical
+
+- **Whimsy goes where the reader has room for it**: an empty list, the home page, a printed card.
+- **It sits beside the plain sentence and never replaces it.** "The shelf is bare. Add your first jar with Add Ingredient." still says what to do.
+- **Never in a refusal, a failure message, a safety note, or a legal document.**
+
+## Capitals
+
+- **Compendium, Ingredients, and Grimoire take a capital when they name a part of the site**: "the Compendium is open to all". A coven's own ingredients and grimoire, as things it holds, are lower case, and so is "coven". The help entries are the model.
+- **The four legal documents write role names in lower case today.** Each is corrected the next time it gets a new version for another reason, never on its own, because a new version can ask every account to agree again.
+
+## How people get in
+
+- **The phrase is "by invitation"**: "Sorrel & Salt is by invitation." Not "invite-only" or "invite-gated" in anything a visitor reads.
+
+## A failure message
+
+- **Where the screen knows what the user was doing, the message names it**: "The spell was not saved. Try again." The helper in `src/lib/graphql-failure.ts` builds it.
+```
+
+**Appendix B: the text of `claude-docs/voice.md`**
+
+```markdown
+# Voice
+
+How Sorrel & Salt sounds, with the tone for each situation and worked examples. The rules are `.claude/rules/voice.md`; this doc holds what helps a writer apply them.
+
+Sorrel & Salt sounds plain, sourced, welcoming, craft-grounded, and a little whimsical. The theme lives in its nouns, and every claim about an ingredient names where it came from.
+
+## The five traits
+
+| Trait                       | What it means                                                                                                                                         | What it does not mean                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Plain, not mystical         | Say what a thing is and what happens, in everyday words.                                                                                              | Flat or cold. The fixed nouns carry the theme.                                                                    |
+| Sourced, not authoritative  | Name the source and report what it says. In the Compendium the author is the subject of the sentence: "Cunningham gives", "Kynes adds", "Hall calls". | Hedging every sentence. Say what the source says once and move on.                                                |
+| Welcoming, not gushing      | Speak to "you". Assume nothing about the reader's faith, tradition, or experience.                                                                    | Exclamation marks, hype, or flattery.                                                                             |
+| Craft-grounded, not costume | Use the concrete objects of the practice: jar, cupboard, shelf, salt, kettle, threshold.                                                              | Mock-archaic or "witchy" language.                                                                                |
+| Whimsical, not twee         | Let a little play in where the reader has room for it: a card headline such as "Knock Three Times", a line such as "They say you're expected."        | A joke in a refusal, a safety note, or a legal page. Whimsy sits beside the plain sentence and never replaces it. |
+
+## Two registers
+
+Screens, help, emails, documents, and the Compendium are plain. The nine printed invitation cards are warmer and shorter, with a headline from the hearth or the threshold, such as "The Kettle Is On" and "Salt the Threshold".
+
+## Tone by situation
+
+The voice stays the same and the tone moves with the reader's situation.
+
+| Situation               | Tone                                                                        | Example                                                                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Compendium entry        | Neutral and catalogue-like. The author is the subject.                      | "Cunningham gives tin to Jupiter and air and calls it projective, a metal of divination, luck and money." (Written before the Oxford comma covered entries.) |
+| Safety note             | Flat and exact. The source and the hazard, and nothing else.                | "Kynes cautions that the bulbs are poisonous if eaten."                                                                                                      |
+| Refusal                 | Calm. What happened, then what to change.                                   | "You cannot send a support request: you are timed out with no end date."                                                                                     |
+| Failure message         | Brief. Names what was not done.                                             | "The spell was not saved. Try again."                                                                                                                        |
+| Empty list              | The next step, with a little play where the list is the reader's own.       | "The shelf is bare. Add your first jar with Add Ingredient."                                                                                                 |
+| Email from the site     | Plain and exact, in "we".                                                   | "We will reply within 5 working days, and we will email you when we do."                                                                                     |
+| Invitation email        | Warm, brief, specific.                                                      | Heading "You Are Invited", button "Accept the Invitation".                                                                                                   |
+| Help answer             | Instructional, in the second person, with control names in bold.            | "A private spell is seen by its author alone."                                                                                                               |
+| Legal and ethics pages  | Firm and plain, with no softening.                                          | "Safety notes do not list every risk."                                                                                                                       |
+| Printed invitation card | Warm and short. A headline from the hearth or the threshold, then one line. | "The Kettle Is On", then "Pour yourself a cup."                                                                                                              |
+| Change announcement     | Direct. What changes, when, and whether the reader must act.                | "On 1 March the sign-in page changes. You do not need to do anything."                                                                                       |
+
+## Before and after
+
+Each "before" line was written to show a common mistake. None is from the site. "[Author]" stands for the entry's real source.
+
+| Before                                                                         | After                                                                                                                      | Rule it shows                                               |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Unlock the magic within and begin your enchanted journey today!                | Keep your ingredients, your spells, and your notes in one place, shared with your coven and no one else.                   | No selling words, no exclamation marks.                     |
+| Mugwort will open your third eye and bring prophetic dreams.                   | [Author] links mugwort with dreams and divination.                                                                         | The author is the subject. Promise nothing.                 |
+| Burn rosemary at your door to keep bad energy out.                             | [Author] records rosemary hung at a door as a ward.                                                                        | Record what a source says. Do not instruct.                 |
+| To keep your job, eat the pecans slowly and hide the shells at your workplace. | [Author] gives a spell for keeping a job, in which shelled pecans are eaten slowly and the shells hidden at the workplace. | Report a source's spell in the third person.                |
+| WARNING!!! Foxglove is extremely dangerous, never go near it!                  | [Author] says every part of the plant is poisonous if swallowed.                                                           | One sentence: the source and the hazard.                    |
+| Lavender is completely safe to use.                                            | Leave the safety note empty.                                                                                               | A safety note records a hazard only.                        |
+| Oops! The spirits are restless. Try again later.                               | The spell was not saved. Try again.                                                                                        | Say what happened. No joke in a failure.                    |
+| Click "Create Coven" to begin.                                                 | Choose **Create Coven**.                                                                                                   | A control name is set in bold.                              |
+| Ask one of our curators.                                                       | Ask one of our Curators.                                                                                                   | Role names take a capital.                                  |
+| Hark, seeker! Thy grimoire awaits.                                             | The pages are blank. Add your first spell with New Spell.                                                                  | No mock-archaic language. An empty list says what to do.    |
+| Welcome, fellow witches, to our Celtic herb library!                           | Welcome to the Compendium. It covers ingredients from many traditions, each named by its own people or religion.           | No assumed identity, fixed nouns, traditions named exactly. |
+```
+
+**Appendix C: the text of the staff guide.** Audience `'staff'`, position 22. Each block is one entry: title, summary, then body.
+
+The guide. Title "Writing for Sorrel & Salt". Summary "How the site sounds, and the rules its writing follows."
+
+```markdown
+Sorrel & Salt has one voice. It is plain, sourced, welcoming, craft-grounded, and a little whimsical. This guide is for [[Curator|Curators]] and [[Keeper|Keepers]], who write the [[Compendium]], the help, and the site's documents.
+
+## Plain
+
+Say what a thing is and what happens, in everyday words. Keep a sentence under 25 words, with one idea in it. Use British spelling: practise as a verb, sceptical, centre, recognised.
+
+## Sourced
+
+Name the source and report what it says. Never promise an outcome in the site's own voice. Here an ingredient or a spell does not "bring", "cure", or "guarantee" anything.
+
+## Welcoming
+
+"You" is the reader, and "we" is the people who run the site. Assume nothing about the reader's faith, tradition, gender, or experience. Write "members", not "fellow witches". Use no exclamation marks.
+
+## Craft-Grounded
+
+The theme lives in the nouns: jar, cupboard, shelf, salt, kettle, threshold. Do not write mock-archaic lines. Do not use "witchy", "magical", or "enchanting" to sell the site.
+
+## A Little Whimsical
+
+Let a little play in where the reader has room for it, such as an empty list or a printed card. Whimsy sits beside the plain sentence and never replaces it. Keep it out of a refusal, a safety note, and a legal page.
+```
+
+Sub page 1. Title "Names and Capitals". Summary "The fixed words, and which of them take a capital."
+
+```markdown
+Three nouns are fixed, and each means one thing. The Compendium is the shared reference. Ingredients is what a coven has. The Grimoire is what a coven makes. Never write "catalog".
+
+- Give each of the three a capital when it names a part of the site: "the Compendium is open to all".
+- Write a coven's own ingredients and grimoire, as things it holds, in lower case. Write "coven" in lower case too.
+- Give every role name a capital: Steward, Practitioner, Observer, Keeper, Curator.
+- Write the name as "Sorrel & Salt", with the ampersand.
+- Set the name of a button, a field, or a section in bold, as in **Save Draft**. Keep quotation marks for words a page says.
+- Name a tradition by its people or its religion, never by a region: Irish or Welsh, not Celtic.
+- In a list of three or more, put a comma before the last "and" or "or". This holds in a Compendium description too.
+- Write "%", not "per cent".
+```
+
+Sub page 2. Title "Write a Compendium Description". Summary "How an entry reports what its sources say."
+
+```markdown
+A description is written fresh, in British spelling, in 100 to 250 words. It reports what the sources record. It never says what an ingredient will do.
+
+- Open with one plain sentence on what the sources mostly record the ingredient for.
+- From the second sentence, make the author the subject, with a plain verb: gives, calls, says, describes, adds, records, lists. The entry on tin writes "Cunningham gives tin to Jupiter and air and calls it projective".
+- Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
+- Use no contractions.
+- In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
+- Describe a closed practice in its own people's words.
+
+## Safety Notes
+
+A safety note records a hazard only. Name the source and state the hazard in one sentence: "Kynes cautions that the bulbs are poisonous if eaten."
+
+Never write that an ingredient is safe, non-toxic, or free of known hazards. If no source records a hazard, leave the note empty. Never soften a hazard a source records.
+```
+
+Sub page 3. Title "Write Help and Documents". Summary "Rules for help entries and the site's documents."
+
+```markdown
+## Help
+
+Write help to the reader as "you", and say what to do. Set each button and field name in bold. Use no contractions in an article or an answer.
+
+Write an FAQ question as the reader would ask it. A question may use a contraction, and it takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+
+## Documents
+
+The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks and no contractions.
+
+A new version of a document can ask every account to agree again. So correct a capital or a comma in a document only when it is getting a new version for another reason.
+```
+
+Sub page 4. Title "Before and After". Summary "Common mistakes, each with the line that replaces it."
+
+```markdown
+None of the "before" lines is from the site. Each shows a mistake that is easy to make.
+
+- Before: "Mugwort will open your third eye and bring prophetic dreams." After: the source's name, then "links mugwort with dreams and divination." The author is the subject, and the line promises nothing.
+- Before: "Burn rosemary at your door to keep bad energy out." After: the source's name, then "records rosemary hung at a door as a ward." Record what a source says. Do not instruct.
+- Before: "WARNING!!! Foxglove is extremely dangerous, never go near it!" After: the source's name, then "says every part of the plant is poisonous if swallowed." One sentence holds the source and the hazard.
+- Before: "Lavender is completely safe to use." After: leave the safety note empty.
+- Before: "Click "Create Coven" to begin." After: "Choose **Create Coven**." A control's name is bold.
+- Before: "Ask one of our curators." After: "Ask one of our Curators." A role name takes a capital.
+- Before: "Welcome, fellow witches, to our Celtic herb library!" After: "Welcome to the Compendium. It covers ingredients from many traditions, each named by its own people or religion."
+```
+
+**MC.67 — Site And Help Wording In The Voice** · 3h
+
+_Story:_ As a visitor, I want the home page, the empty lists, and the help to say plainly how people get in and what to do next, in the site's voice.
+
+Waits on nothing. The text below is approved: Sonnet places it as written, and stops to put the problem and a recommended line to the owner where a line does not fit. Paths and line numbers were read from `staging` at commit 8e5d190; check each before editing, and stop if the text differs.
+
+**1. "By invitation" on screens.**
+
+| File                                               | Now                                                                                                                                     | New                                                                                                                                       |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/Welcome/index.tsx`, lines 13 to 14 | "Sorrel & Salt is invite-only. Signing in gives you an account, but you need an invitation from someone who already uses it to get in." | "Sorrel & Salt is by invitation. Signing in gives you an account, but you need an invitation from someone who already uses it to get in." |
+| `src/app/(shell)/coven/page.tsx`, line 39          | "Your account is ready. Sorrel & Salt is invite-only, so the next step is to join a coven."                                             | "Your account is ready. Sorrel & Salt is by invitation, so the next step is to join a coven."                                             |
+
+**2. Two new lines on the home page**, in `src/components/Welcome/index.tsx`. Top to bottom: the lede (unchanged), the sourcing line, the by-invitation paragraph, the welcome line, then the buttons. If that order does not work in the layout, stop and show the owner a recommendation.
+
+- Sourcing line: "Every entry in the Compendium shows where its lore came from."
+- Welcome line: "Come in and look round. The Compendium is open to all."
+
+**3. The site-wide search description.** Two places hold "A compendium, ingredient store and grimoire."
+
+- `src/app/layout.tsx`, line 23: the string becomes `SITE_LEDE` from `src/lib/site.ts`.
+- `package.json`, line 4: the string becomes the text of `SITE_LEDE`.
+- `claude-docs/audits/seo.md`, line 288, quotes the old description as a finding, and is corrected.
+
+**4. The empty Grimoire and empty Ingredients.** Both use `emptyList()` from `src/lib/text.ts`, which stays as it is, because many other lists use it.
+
+| File                                             | Shown when                                                                    | Now                                 | New                                                          |
+| ------------------------------------------------ | ----------------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
+| `src/components/GrimoireList/empty.tsx`, line 27 | Spells tab, no filter, and the viewer can write a spell (`canCreate` is true) | "There are no complete spells yet." | "The pages are blank. Add your first spell with New Spell."  |
+| `src/components/CovenCards/empty.tsx`, line 33   | No filter, and the viewer can add an ingredient (`canAdd` is true)            | "There are no ingredients yet."     | "The shelf is bare. Add your first jar with Add Ingredient." |
+
+- A viewer who cannot add (an Observer) sees only the first sentence ("The pages are blank." or "The shelf is bare."), with the existing detail line, because they have no such button.
+- The Drafts tab keeps "There are no drafts yet." The Compendium's own lists and the "No Matches" states keep their text.
+- The button names are plain text, not bold, as `CompendiumList` writes "Add the first with Add Ingredient."
+- If both sentences are needed in more than one file, they live in one shared place.
+
+**5. Help wording in the seed.**
+
+| File                                            | Now                               | New                               |
+| ----------------------------------------------- | --------------------------------- | --------------------------------- |
+| `src/db/seed/help-content/faq.ts`, line 12      | "The site is invite-gated."       | "Sorrel & Salt is by invitation." |
+| `src/db/seed/help-content/articles.ts`, line 7  | "Sorrel & Salt is invite-gated."  | "Sorrel & Salt is by invitation." |
+| `src/db/seed/help-content/glossary.ts`, line 6  | "kept by Keepers and curators"    | "kept by Keepers and Curators"    |
+| `src/db/seed/help-content/glossary.ts`, line 32 | "A curator has no Keeper powers." | "A Curator has no Keeper powers." |
+| `src/db/seed/help-content/glossary.ts`, line 85 | "the site's Keepers and curators" | "the site's Keepers and Curators" |
+
+The rest of each sentence stays, and no `[[…]]` glossary link is added. The seed does not overwrite a help row a person edited in the Keepers area (`src/db/seed/help.ts`), so such a row keeps its old text after the deploy; MC.71 corrects it.
+
+**6. The Privacy Policy source file.** `documents/privacy.md`, line 90, holds the one pair of curly quotation marks in the documents, around the words Anonymised support request. Both become straight quotation marks. Only the source file changes: the seed never changes a document that already has a version, and MC.71 publishes it.
+
+_Acceptance criteria:_
+
+- Each "Now" text in the tables above is replaced by its "New" text, and nothing else in those sentences changes.
+- The home page shows the lede, the sourcing line, the by-invitation paragraph, the welcome line, and the buttons, in that order.
+- `src/app/layout.tsx` uses `SITE_LEDE`, `package.json`'s description is its text, and `claude-docs/audits/seo.md` no longer quotes the old description as current.
+- An Observer's empty Grimoire and empty Ingredients show only the first sentence and the existing detail line, and name no button. A component test proves this by role queries.
+- `documents/privacy.md` holds no curly quotation mark.
+- `claude-docs/components/welcome.md`, `grimoire-list.md`, and `coven-cards.md` describe the new text; `coven-cards.md` line 35 no longer quotes "There are no ingredients here yet."
+- MC.66's lines that wait on this task (the empty-shelf example in `.claude/rules/voice.md` and the "Empty list" row in `claude-docs/voice.md`) are corrected in this PR.
+- The PR body lists every help entry this task changed and says that a row a person edited keeps its old text until MC.71.
+- No test or lint rule checks wording.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ publishing the Privacy Policy or editing any help row in the Keepers area (MC.71); "The compendium" in `src/app/page.tsx` and `SITE_TAGLINE` (MC.75).
+
+_Starts after:_ MC.66 has merged.
+
+**MC.68 — A Failure Message Names What Was Not Done** · 6h
+
+_Story:_ As a person whose action failed, I want the message to say what was not done, so that I know what to try again.
+
+Today a request that fails with no usable answer shows `GENERIC_FAILURE`, "That didn't work. Please try again.", defined in `src/lib/graphql-failure.ts`. 40 files under `src/` import that file; 12 of them use `GENERIC_FAILURE` itself.
+
+The owner approved this: where the screen knows what the user was doing, the message names it and drops "Please". The approved example is "The spell was not saved. Try again."
+
+**Waits on the owner before any code.** The first step lists every place a person can see `GENERIC_FAILURE`, the action that failed there, and a proposed sentence in the pattern "The [thing] was not [done]. Try again." A Fable agent writes the proposed sentences. The owner approves the list, and the approved list is copied into this issue, before the failing tests are written.
+
+_Acceptance criteria:_
+
+- The issue holds the owner-approved list: each place, the action, and its sentence.
+- One helper in `src/lib/graphql-failure.ts` builds the sentence, so no caller writes the pattern by hand.
+- Each place on the approved list shows its sentence when the request fails with no usable answer. A test per place, or a table test over the places, proves it and fails with the old message put back.
+- `GENERIC_FAILURE` keeps its current text for any caller that does not know the action.
+- A message the server sends (a validation issue, or a refusal with its own sentence) is shown unchanged.
+- Of `claude-docs/DESIGN.md`, `claude-docs/styling.md`, `claude-docs/components/account-menu.md`, `claude-docs/components/impersonation-banner.md`, and `claude-docs/auth/passwords.md`, each one this task makes wrong is corrected.
+- MC.66's lines that wait on this task (the line under "A failure message" in `.claude/rules/voice.md` and the "Failure message" row in `claude-docs/voice.md`) are corrected in this PR.
+- Opus writes the failing tests and Sonnet the implementation. The failing tests are the first commit, and the owner reads them before the implementation.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the wording of any message the server sends.
+
+_Starts after:_ MC.66 has merged.
+
+**MC.69 — Compendium Entries In The Voice** · 5h
+
+_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named, and to carry the Toxic mark where a source says so.
+
+The work is in three parts. **Part 1 waits on nothing. Parts 2 and 3 wait on the owner's answers before their files change.** Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+
+**Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
+
+The files: `botanical/burnet-saxifrage-pimpinella-saxifraga.md`, `botanical/caraway-carum-carvi.md`, `botanical/chinaberry-melia-azedarach.md`, `botanical/clove-syzygium-aromaticum.md`, `botanical/crocus-crocus.md`, `botanical/goldenrod-solidago.md`, `botanical/grains-of-paradise-aframomum-melegueta.md`, `botanical/harebell-campanula-rotundifolia.md`, `botanical/horseradish-armoracia-rusticana.md`, `botanical/hounds-tongue-cynoglossum-officinale.md`, `botanical/knotgrass-polygonum-aviculare.md`, `botanical/onion-allium-cepa.md`, `botanical/orchid-orchis.md`, `botanical/orpine-hylotelephium-telephium.md`, `botanical/papaya-carica-papaya.md`, `botanical/pecan-carya-illinoinensis.md`, `botanical/rye-secale-cereale.md`, `botanical/seneca-snakeroot-senega-officinalis.md`, `botanical/slippery-elm-ulmus-rubra.md`, `botanical/snapdragon-antirrhinum-majus.md`, `botanical/turnip-brassica-rapa.md`, `botanical/winters-bark-drimys-winteri.md`, `fungal/oakmoss-evernia-prunastri.md`, `mineral/onyx-quartz-var-onyx.md`, `mineral/zoisite-zoisite.md`.
+
+They were found by the words "you", "your", or "yourself" between the `# Name` heading and the first `####` heading. The task runs the same search first and tells the owner if the list differs.
+
+**Part 2: the author named in three entries.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
+
+| File                                | The sentences                                                                                                                                                                                                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `quince-cydonia-oblonga.md`         | "Quince seed carried protects against evil, harm and accidents, a quince was shared by a bridal couple in Roman times, and serving quinces to loved ones ensures fidelity."                                                              |
+| `sweet-woodruff-galium-odoratum.md` | "Carried, it brings money and prosperity and victory for athletes and warriors, and in a leather sachet it guards against harm."                                                                                                         |
+| `bamboo-bambusa-vulgaris.md`        | From "Many Asian cultures held bamboo sacred." to the end of the description. Two sentences state effects: "a clump grown by the house brings luck to all inside", and "It is carried, grown or burned as powdered wood to break hexes". |
+
+Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
+
+**Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
+
+| File                                      | What its safety note says                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `wood-anemone-anemonoides-nemorosa.md`    | "Kynes says anemones are toxic if ingested and may irritate the skin." Her heading covers anemones in general. |
+| `hounds-tongue-cynoglossum-officinale.md` | "Wikipedia says the plant contains tumorigenic pyrrolizidine alkaloids and is toxic to cows".                  |
+| `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
+| `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
+
+- [ ] D1: the owner names which of the four take the Toxic mark.
+- [ ] The owner names the source behind each sentence in Part 2.
+
+_Acceptance criteria:_
+
+- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
+- In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
+- Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
+- `toxic: true` is set on exactly the entries the owner named in D1, and nothing else in those files changes.
+- Each edited description stays between 100 and 250 words and promises nothing.
+- No frontmatter field changes other than `toxic` (Part 3), `overwriteEditor`, and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
+- Every edited file has `overwriteEditor: true`.
+- The PR body lists each sentence before and after.
+- After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- No test or lint rule checks wording.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ any other entry, and the Oxford comma in sentences this task does not rewrite (MC.76).
+
+_Starts after:_ MC.66 has merged. Parts 2 and 3 also wait on the two checklist items above.
+
+**MC.70 — List The Entries With No Category** · 2h
+
+_Story:_ As the owner, I want a list of the Compendium entries that have no category, so that I can decide what happens to them.
+
+An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. A count on `staging` at commit 8e5d190 gave 399 of the 1,089 approved entries; the script's own count replaces it.
+
+**Its last step waits on the owner (decision D2).**
+
+- [ ] D2: the owner decides what happens to the listed entries.
+
+_Acceptance criteria:_
+
+- A script under `scripts/`, new or an extension of an existing one, lists every file under `compendium/ingredients/` whose frontmatter has no categories and none of whose variants has any, and prints the count.
+- The list and the count are given to the owner.
+- No entry gains a category: a category is filed only where the source prints that word.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ acting on D2. Whatever the owner decides becomes its own task.
+
+**MC.71 — Update Staging And Production With Claude In Chrome** · 3h
+
+_Story:_ As the owner, I want the help entries and documents that the seed does not update corrected on staging and production, so that the live site matches the repository.
+
+Claude in Chrome does this task in the Keepers area of each site. It makes no pull request. **Steps 5 to 7 each wait on the owner's answer.** A publish of the Privacy Policy asks no account to agree again; a publish of the Terms of Use, the Code of Ethics, or the Disclaimer does. Publishing a document sends no email unless a Keeper chooses **Email Every Account**, and this task does not choose it.
+
+The help seed skips a row a person edited, and the document seed never changes a document that already has a version. Those rows are what this task corrects.
+
+1. On staging, after MC.67 and MC.75 are deployed there: in the Keepers help editor, open each help entry MC.67 or MC.75 changed (MC.67's are one FAQ answer, one article, and three glossary terms; MC.75's PR body lists its own). Where an entry still shows the old text, make exactly that task's change and save. Nothing else in the entry changes.
+2. On staging, publish a Privacy Policy version with straight quotation marks around the words Anonymised support request, and with MC.75's changes to it.
+3. On staging, publish the Terms of Use, the Code of Ethics, and the Disclaimer with MC.75's changes, in the same pass as steps 5 and 6, so every account agrees again once. If step 5 or 6 discards its draft, that document is still published with MC.75's changes at the same time.
+4. Repeat steps 1 to 3 on production, after the release that carries MC.67 and MC.75.
+5. D3: the owner decides whether the Code of Ethics draft saved on staging is published or discarded.
+6. D4: the owner decides whether the Terms of Use draft saved on staging is published or discarded.
+7. D5: the owner decides whether production gets the same change, section names in bold rather than in quotation marks, in the Code of Ethics and the Terms of Use.
+
+- [ ] D3 answered.
+- [ ] D4 answered.
+- [ ] D5 answered.
+
+_Acceptance criteria:_
+
+- On staging and on production, every help entry MC.67 and MC.75 changed shows the new text.
+- On staging and on production, the published Privacy Policy holds no curly quotation mark and carries MC.75's changes.
+- On staging and on production, the Terms of Use, the Code of Ethics, and the Disclaimer are published once, with MC.75's changes and the owner's answers to D3 to D5.
+- No document mailing is started.
+- An issue comment records each entry and document checked and what was changed. A comment names things and carries no values.
+
+_Not in it:_ Compendium entries, which the seed updates (MC.69, MC.76); any change the briefs do not name.
+
+_Starts after:_ MC.67 and MC.75 have been deployed to staging; the production steps after they reach production.
+
+**MC.72 — Decide The Site Wording Drafts** · 0.5h
+
+Waits on the owner's answer. No agent works on this.
+
+The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
+
+- [ ] D6: the second line under the tagline.
+- [ ] D7: approve the short and the long descriptions of the site.
+- [ ] D8: whether the next batch of printed cards carries the home page lede on the back.
+
+_Acceptance criteria:_
+
+- The owner has answered D6, D7, and D8, and each answer that needs work is filed as its own task.
+
+**MC.73 — Decide The Launch And Business Details** · 0.5h
+
+Waits on the owner's answer. No agent works on this.
+
+The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
+
+- [ ] D9: whether the price list is final, and when it goes public.
+- [ ] D10: what the public launch opens, and its date.
+- [ ] D11: which postal address goes on the practitioner email.
+- [ ] D12: whether a scholar is credited for a correction.
+- [ ] D13: the gap between a tester accepting a card and the feedback request.
+
+_Acceptance criteria:_
+
+- The owner has answered D9 to D13, and each answer that needs work is filed as its own task.
+
+**MC.74 — Decide The Brand Mark And Social Accounts** · 0.5h
+
+Waits on the owner's answer. No agent works on this.
+
+The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
+
+- [ ] D14: whether the sun and moon knotwork marks become the site's mark and favicon.
+- [ ] D15: approve the four proposed wordmark rules.
+- [ ] D16: a profile picture and a banner for social accounts.
+- [ ] D17: which social networks and handles, and how often to post.
+
+_Acceptance criteria:_
+
+- The owner has answered D14 to D17, and each answer that needs work is filed as its own task.
+
+**MC.75 — Sweep The Site's Text To The Voice Rules** · 8h
+
+_Story:_ As a reader, I want every screen, help entry, email, and document to follow the voice rules, not only the text written after them.
+
+MC.66 writes the rules. This task brings the existing text outside the Compendium to them: every string a person reads under the paths in `.claude/rules/voice.md`'s frontmatter, except `compendium/**` (MC.76).
+
+The rules it applies:
+
+- "by invitation", never "invite-only" or "invite-gated";
+- "the Compendium", "Ingredients", and "Grimoire" with a capital where they name a part of the site;
+- capital role names;
+- bold control names in help;
+- the Oxford comma;
+- no contractions where the channel allows none;
+- straight quotation marks in documents and help;
+- no exclamation marks;
+- British spelling.
+
+It also changes three things the owner noticed:
+
+- "The compendium" in `src/app/page.tsx` and `SITE_TAGLINE` in `src/lib/site.ts` becomes "The Compendium".
+- "There are no spells yet." in `src/components/EmptyState/index.stories.tsx` and `tests/components/EmptyState/index.test.tsx` becomes the real sentence the screen shows.
+- "The site is invite-gated." in `.claude/rules/domain.md` uses "by invitation".
+
+A mechanical fix is made by Sonnet. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent. The legal documents change in their source files under `documents/` only; MC.71 publishes them.
+
+_Acceptance criteria:_
+
+- A search over the covered paths finds no "invite-only" or "invite-gated", no lower-case role name, and no exclamation mark in text a person reads.
+- Every list of three or more in that text has the Oxford comma, help and documents hold no curly quotation marks, and the channels that allow no contraction hold none.
+- The three noticed items are changed as above.
+- The lines MC.66 wrote saying that existing text gains a rule "when that passage is next edited" are corrected for the text this task swept.
+- The PR body lists each help entry and document changed, for MC.71.
+- No test or lint rule checks wording.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+- If the diff is over 400 changed lines, it is written as stacked pull requests, each layer about 30 minutes of reading.
+
+_Not in it:_ Compendium entries (MC.76); publishing a document or editing a help row in the Keepers area (MC.71).
+
+_Starts after:_ MC.66, MC.67, and MC.68 have merged.
+
+**MC.76 — Sweep Compendium Descriptions To The Voice Rules** · 10h
+
+_Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
+
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/`. It changes nothing else: no fact, no author, and no frontmatter field other than `seedUpdate` and `overwriteEditor`. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
+
+**Waits on the owner before `seed:mark`.** The owner approves each pull request before the agent marks its files.
+
+_Acceptance criteria:_
+
+- Every list of three or more in a description has the Oxford comma, and no description holds a contraction or a curly quotation mark, except inside a quotation from a source.
+- No fact, author, or sentence order changes, and each description stays between 100 and 250 words.
+- Every edited file has `overwriteEditor: true`.
+- It is written as stacked pull requests by folder, botanical first, each layer under 400 changed lines.
+- After the owner approves a pull request, the agent runs `npm run seed:mark` on each file in it and commits the marks, and the seed guard passes.
+- The lines MC.66 wrote saying that an older description gains the comma "when that passage is next edited" are corrected.
+- No test or lint rule checks wording.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
+
+_Starts after:_ MC.66 and MC.69 have merged.
