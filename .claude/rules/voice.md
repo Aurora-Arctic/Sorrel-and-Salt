@@ -65,6 +65,7 @@ Each of these has one home. Read it there.
 ## Capitals
 
 - **Compendium, Ingredients, and Grimoire take a capital when they name a part of the site**: "the Compendium is open to all". A coven's own ingredients and grimoire, as things it holds, are lower case, and so is "coven". The help entries are the model.
+- **The four legal documents (Privacy Policy, Terms of Use, Code of Ethics, and Disclaimer) still write role names in lower case.** MC.75 writes the capitals into their source files, and MC.71 publishes them together with the Code of Ethics and Terms of Use drafts. Do not correct a legal document on its own, so that every account is asked to agree again only once.
 
 ## How people get in
 
