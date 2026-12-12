@@ -79,7 +79,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Knotgrass

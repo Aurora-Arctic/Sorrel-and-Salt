@@ -96,7 +96,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Onyx

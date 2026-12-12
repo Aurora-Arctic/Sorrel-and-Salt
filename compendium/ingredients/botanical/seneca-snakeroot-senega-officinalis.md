@@ -66,7 +66,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Seneca Snakeroot

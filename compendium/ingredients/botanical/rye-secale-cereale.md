@@ -76,7 +76,6 @@ variants:
         nameBasis: unaudited
         supports:
           - form
-overwriteEditor: true
 ---
 
 # Rye

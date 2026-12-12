@@ -45,7 +45,6 @@ variants:
         nameBasis: stated
         supports:
           - form
-overwriteEditor: true
 ---
 
 # Zoisite

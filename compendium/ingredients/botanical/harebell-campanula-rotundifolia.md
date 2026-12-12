@@ -105,7 +105,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Harebell

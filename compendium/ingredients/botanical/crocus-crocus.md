@@ -88,7 +88,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Crocus

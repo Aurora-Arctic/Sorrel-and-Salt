@@ -46,7 +46,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Hound's Tongue

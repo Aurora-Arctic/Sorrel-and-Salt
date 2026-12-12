@@ -75,7 +75,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Turnip
