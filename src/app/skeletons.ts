@@ -27,6 +27,7 @@ import { AccountSignInSkeleton } from './(shell)/account/(tabs)/sign-in/skeleton
 import { AccountSupportSkeleton } from './(shell)/account/(tabs)/support/skeleton';
 import { AccountEmailSkeleton } from './(shell)/account/email/skeleton';
 import { AccountTermsSkeleton } from './(shell)/account/terms/skeleton';
+import { SecondFactorRequiredSkeleton } from './(shell)/account/second-factor-required/skeleton';
 import { CovenPausedSkeleton } from './(shell)/coven-paused/[slug]/skeleton';
 import { NewCovenSkeleton } from './(shell)/coven/new/skeleton';
 import { CovenLandingSkeleton } from './(shell)/coven/skeleton';
@@ -100,6 +101,7 @@ export const skeletons: Record<string, { host: SkeletonHost; Skeleton: Component
   '/account/support': { host: 'main', Skeleton: AccountSupportSkeleton },
   '/account/email': { host: 'main', Skeleton: AccountEmailSkeleton },
   '/account/terms': { host: 'main', Skeleton: AccountTermsSkeleton },
+  '/account/second-factor-required': { host: 'main', Skeleton: SecondFactorRequiredSkeleton },
   '/coven-paused/[slug]': { host: 'main', Skeleton: CovenPausedSkeleton },
   '/coven/new': { host: 'main', Skeleton: NewCovenSkeleton },
   '/coven': { host: 'main', Skeleton: CovenLandingSkeleton },

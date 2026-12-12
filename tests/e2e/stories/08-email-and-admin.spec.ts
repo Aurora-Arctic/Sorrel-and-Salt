@@ -5,7 +5,7 @@ import { assertNoAccessibilityViolations, assertNoSidewaysScroll, scanBothThemes
 import { recreateE2eDatabase, withE2eSql } from '../database';
 import { graphqlFromPage } from '../graphql';
 import { VERIFY_LINK, latestMessageTo } from '../mailpit';
-import { PRIMARY_ADMIN_EMAIL, signInAgainAs, signInAs } from '../session';
+import { PRIMARY_ADMIN_EMAIL, setTwoFactor, signInAgainAs, signInAs } from '../session';
 import { hydrated, pauseBetweenPolls } from '../waits';
 
 // claude-docs/auth/admin-bootstrap.md, "The email page"; claude-docs/design-decisions/auth.md, "First-party email verification and email delivery".
@@ -305,6 +305,8 @@ test(
     await expect(roleCell(row)).toHaveText(/^Keeper/);
     await expect(row.getByRole('cell').nth(2)).toHaveText('Yes');
 
+    // The grant leaves two-factor alone; without it the grantee would meet the second-step gate.
+    await setTwoFactor(grantee, true);
     await signInAgainAs(page, grantee);
     await expectAdminArea(page, true);
 
@@ -751,6 +753,8 @@ test(
     await visit(page, link);
     await expect(page).toHaveURL(path);
 
+    // Without two-factor the new Keeper would meet the second-step gate instead of /keepers.
+    await setTwoFactor(invitee, true);
     const accept = page.getByRole('button', { name: 'Accept Invitation' });
     await expect(accept).toBeVisible();
     await assertNoSidewaysScroll(page, { restore: true });
@@ -797,6 +801,8 @@ test(
 
     const { userId: invitee } = await signInAs(page, invited, ['google']);
     await rename(invitee, 'Curator Fixturewort');
+    // Without two-factor the new Curator would meet the second-step gate instead of /curator.
+    await setTwoFactor(invitee, true);
     await visit(page, path);
     await page.getByRole('button', { name: 'Accept Invitation' }).click();
     await expect(page).toHaveURL(/\/curator$/);

@@ -11,5 +11,9 @@ import type { HelpViewerOffers } from './types';
 export async function helpViewerOffers(): Promise<HelpViewerOffers> {
   const session = await getSession();
   if (!session || !(await sessionIsVerified())) return { staffHelp: false, edit: false };
-  return { staffHelp: curates(session.role), edit: session.role === 'admin' };
+  // The held role keeps the staff link for an account held back.
+  return {
+    staffHelp: curates(session.awaitingSecondFactor ?? session.role),
+    edit: session.role === 'admin',
+  };
 }

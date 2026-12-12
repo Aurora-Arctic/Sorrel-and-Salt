@@ -11,6 +11,7 @@ section describes. Both answer in the same three ways, all from the server:
 | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------ |
 | Signed out                                 | 307 to `/sign-in?next=<path and query>`                 | The proxy, then `requireSession()`   |
 | Signed in, not allowed on this page        | **403**, the styled not-authorized page at the same URL | The guard's `forbidden()`            |
+| Staff without two-factor or a passkey      | 307 to `/account/second-factor-required`                | The guard, on `SecondFactorRequired` |
 | Allowed (see the guard on the page's kind) | The layout: `AdminNav` above the page                   | `src/app/(shell)/keepers/layout.tsx` |
 
 - **`requireAdminSession()`** (`src/lib/request-session.ts`) is
@@ -21,6 +22,7 @@ section describes. Both answer in the same three ways, all from the server:
   `/coven/[slug]` translates a refusal into a 404 ([coven-guard.md](coven-guard.md)). It returns the
   `Session`, not the `SiteAdmin` proof: a page reads, and a write mints its own
   proof in the service it calls.
+- **A Keeper or Curator without a second step is redirected, not refused.** The checks throw `SecondFactorRequired`, and the guard sends the account to the page that says what to add. A Curator held back at `requireAdminSession()` still gets the 403 ([`two-factor.md`](two-factor.md), "Staff need a second step").
 - **A 403 page, not a 404.** `/curator` and `/keepers` are paths everyone already knows, so
   pretending it does not exist buys no secrecy and only makes the app look
   broken (CLAUDE.md's domain invariants; ["The three errors"](service-session.md)). The page says the account cannot open it and

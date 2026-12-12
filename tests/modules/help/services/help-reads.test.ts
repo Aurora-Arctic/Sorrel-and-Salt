@@ -10,7 +10,10 @@ import {
   readHelpFaq,
   readHelpGlossary,
   readStaffHelpArticle,
+  searchHelp,
+  updateHelpArticle,
 } from '@/modules/help';
+import type { Session } from '@/lib/session';
 import { assertCurator } from '@/modules/identity';
 import { B, C, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
@@ -308,6 +311,75 @@ describe('the staff finder', () => {
 
   it('answers NotFound for a deleted row, even to a keeper', async () => {
     await expect(readStaffHelpArticle(asUser(E), 'testwort-gone-guide')).rejects.toThrow(NotFound);
+  });
+});
+
+// A staff account held back for want of a second step reads staff help, and writes nothing
+// (claude-docs/auth/two-factor.md, "Staff need a second step").
+describe('the staff finder for an account held back', () => {
+  const heldBack = (user: typeof E | typeof F, held: 'admin' | 'curator'): Session => ({
+    ...asUser(user),
+    role: 'user',
+    awaitingSecondFactor: held,
+  });
+
+  it('answers a held-back keeper a keeper article, as a keeper is', async () => {
+    const held = heldBack(E, 'admin');
+    // Preconditions: the session holds no role, only the held one, and a keeper is answered the same article.
+    expect(held).toMatchObject({ role: 'user', awaitingSecondFactor: 'admin' });
+    await expect(readStaffHelpArticle(asUser(E), 'testwort-keeper-guide')).resolves.toMatchObject({
+      audience: 'keeper',
+    });
+
+    await expect(readStaffHelpArticle(held, 'testwort-keeper-guide')).resolves.toMatchObject({
+      audience: 'keeper',
+    });
+    const listed = (await listStaffHelpArticles(held, PAGE)).map((entry) => entry.node);
+    expect(new Set(listed.map((row) => row.audience))).toEqual(
+      new Set(['public', 'staff', 'keeper']),
+    );
+  });
+
+  it('answers a held-back curator a staff article, and no keeper article', async () => {
+    const held = heldBack(F, 'curator');
+    expect(held).toMatchObject({ role: 'user', awaitingSecondFactor: 'curator' });
+    await expect(readStaffHelpArticle(asUser(F), 'testwort-staff-guide')).resolves.toMatchObject({
+      audience: 'staff',
+    });
+
+    await expect(readStaffHelpArticle(held, 'testwort-staff-guide')).resolves.toMatchObject({
+      audience: 'staff',
+    });
+    await expect(readStaffHelpArticle(held, 'testwort-keeper-guide')).rejects.toThrow(NotFound);
+    const listed = (await listStaffHelpArticles(held, PAGE)).map((entry) => entry.node);
+    expect(new Set(listed.map((row) => row.audience))).toEqual(new Set(['public', 'staff']));
+  });
+
+  it('searches staff help for a held-back reader, as for the role it holds', async () => {
+    const held = heldBack(F, 'curator');
+    const audiences = async (session: Session) =>
+      (await searchHelp(session, 'Testwort', PAGE)).map((entry) => entry.node.audience);
+    expect(await audiences(asUser(F))).toContain('staff');
+
+    expect(await audiences(held)).toContain('staff');
+  });
+
+  it('refuses a held-back keeper a write, where it answers the same reads', async () => {
+    const held = heldBack(E, 'admin');
+    await expect(readStaffHelpArticle(held, 'testwort-staff-guide')).resolves.toMatchObject({
+      id: staffGuideId,
+    });
+
+    await expect(
+      updateHelpArticle(held, staffGuideId, { title: 'Testwort Renamed' }),
+    ).rejects.toThrow(Forbidden);
+  });
+
+  it('still refuses a plain member the read', async () => {
+    expect(asUser(B).awaitingSecondFactor).toBeUndefined();
+    await expect(readStaffHelpArticle(asUser(B), 'testwort-staff-guide')).rejects.toThrow(
+      Forbidden,
+    );
   });
 });
 

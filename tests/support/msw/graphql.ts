@@ -8,6 +8,7 @@ import { HttpResponse } from 'msw/http';
 import { maskError } from '@/graphql/errors';
 import {
   AccessPaused,
+  SecondFactorRequired,
   Forbidden,
   InUse,
   NotFound,
@@ -79,6 +80,8 @@ function thrownFor({
       return new ValidationError(fieldErrors, message);
     case 'ACCESS_PAUSED':
       return new AccessPaused(pausedUntil, message);
+    case 'SECOND_FACTOR_REQUIRED':
+      return new SecondFactorRequired(message);
     case 'FORBIDDEN':
       return new Forbidden(message);
     case 'IN_USE':

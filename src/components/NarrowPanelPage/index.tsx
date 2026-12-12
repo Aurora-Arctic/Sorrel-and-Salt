@@ -12,12 +12,21 @@ const NarrowPanelPage = ({
   title,
   lede,
   className,
+  back,
+  align,
   children,
 }: NarrowPanelPageProps): ReactElement => (
   <>
     {contextRow}
     <PageFrame as={as} narrow className={frameClassName}>
-      <div className={cx('page-frame__section panel narrow-panel-page', className)}>
+      <div
+        className={cx(
+          'page-frame__section panel narrow-panel-page',
+          align === 'start' && 'narrow-panel-page--start',
+          className,
+        )}
+      >
+        {back && <p className="narrow-panel-page__back">{back}</p>}
         <PageHeader
           className="card-page-header"
           headingClassName="auth-title"

@@ -28,7 +28,7 @@ export async function promotePrimaryAdmin(
   },
 ): Promise<PrimaryAdminOutcome> {
   if (!primaryAdminEmail || !sameAddress(accountEmail, primaryAdminEmail)) return 'not-primary';
-  if (session.role === 'admin') return 'already-admin';
+  if (holdsAdmin(session)) return 'already-admin';
   if (!profile) return 'no-profile';
   if (!VOUCHING_PROVIDERS.has(profile.providerId)) return 'provider-does-not-vouch';
   if (!profile.emailVerified) return 'unverified';
@@ -50,10 +50,15 @@ export async function promotePrimaryAdminAtVerification(
   }: { accountEmail: string; primaryAdminEmail: string | undefined },
 ): Promise<Extract<PrimaryAdminOutcome, 'promoted' | 'already-admin' | 'not-primary'>> {
   if (!primaryAdminEmail || !sameAddress(accountEmail, primaryAdminEmail)) return 'not-primary';
-  if (session.role === 'admin') return 'already-admin';
+  if (holdsAdmin(session)) return 'already-admin';
 
   await grantAdmin(session);
   return 'promoted';
+}
+
+// A held-back keeper is still a keeper, so it is not promoted again.
+function holdsAdmin(session: Session): boolean {
+  return session.role === 'admin' || session.awaitingSecondFactor === 'admin';
 }
 
 // A grant sets the creation flag in the same write, since the users CHECK refuses a keeper without it.

@@ -80,6 +80,7 @@ export type ErrorCode =
   | 'FORBIDDEN'
   | 'IN_USE'
   | 'ACCESS_PAUSED'
+  | 'SECOND_FACTOR_REQUIRED'
   | 'NOT_FOUND'
   | 'STALE_WRITE'
   | 'RATE_LIMITED';

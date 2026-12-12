@@ -186,6 +186,7 @@ The agents did not find this. The owner raised it on 2026-11-19, after reading t
 - **How sure:** 8. Code.
 - **Source:** G-4, B.
 - **Recommended Fix:** decide whether Keepers and Curators must hold two-factor, or a passkey, and enforce it at the role grant.
+- **Resolved:** a Keeper or Curator uses the staff areas only while holding two-factor or a passkey. It is checked when the session is read, not at the grant (`claude-docs/auth/two-factor.md`, "Staff need a second step").
 
 ### SEC-7 Spell Update Writers Are Not Scoped To Spells The Caller May Read
 

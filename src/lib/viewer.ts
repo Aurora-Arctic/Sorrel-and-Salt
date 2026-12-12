@@ -57,7 +57,8 @@ async function viewerFor(
     viewer: {
       id: session.userId,
       name: me.name,
-      canCurate: curates(session.role),
+      // The held role keeps the link for an account held back.
+      canCurate: curates(session.awaitingSecondFactor ?? session.role),
       canCreate: me.canCreateWorkspace,
       verified: me.emailVerified,
       pendingInvitations,

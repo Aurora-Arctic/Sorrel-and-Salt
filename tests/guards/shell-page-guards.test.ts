@@ -7,7 +7,7 @@ import { REPO_ROOT } from '../support/paths';
 
 const SHELL_PAGE = /^src\/app\/\(shell\)\/.*\/page\.tsx$/;
 const GUARD =
-  /\b(requireSession|requireSignedIn|requireAdminSession|requireCuratorSession|requireCovenMembership)\(/;
+  /\b(requireSession|requireSignedIn|requireAdminSession|requireCuratorSession|requireStaffHelpSession|requireCovenMembership)\(/;
 const IMPORT = /(?:import|export)\s+(?!type\b)[^;]*?from\s+['"]([^'"]+)['"]/g;
 
 /** Slot pages that render nothing and import nothing, so they have no data to guard. */
@@ -64,14 +64,14 @@ describe('shell pages', () => {
   });
 
   // The staff help pages are in the shell, under the curation guard, and nowhere under the public help routes.
-  it('hold the staff help pages, each under the curation guard', () => {
+  it('hold the staff help pages, each under the staff help guard', () => {
     const files = inject('repoFiles');
     const staff = [
       'src/app/(shell)/help/staff/page.tsx',
       'src/app/(shell)/help/staff/[slug]/page.tsx',
       'src/app/(shell)/help/staff/[slug]/[child]/page.tsx',
     ];
-    const curation = /\brequireCuratorSession\(/;
+    const curation = /\brequireStaffHelpSession\(/;
     for (const file of staff) {
       expect(files, file).toContain(file);
       expect(SHELL_PAGE.test(file), file).toBe(true);

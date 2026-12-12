@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { requireCuratorSession } from '../../../../support/request-session';
+import { requireStaffHelpSession } from '../../../../support/request-session';
 
 // The staff help pages are linked from the Keepers nav, so they draw inside the Keepers frame: the context row
 // led by Keepers, with the Keepers nav marking Staff Help as the page you are on (claude-docs/components/app-shell.md).
@@ -22,7 +22,7 @@ const CURATOR = { userId: '6f1c2d4e-9b8a-4c3d-8e7f-0a1b2c3d4e5f', role: 'curator
 const nav = () => screen.getByRole('navigation', { name: 'Keepers' });
 
 beforeEach(() => {
-  requireCuratorSession.mockReset().mockResolvedValue(CURATOR);
+  requireStaffHelpSession.mockReset().mockResolvedValue(CURATOR);
   countSupportViews.mockReset().mockResolvedValue({ needs_staff: 0 });
 });
 
@@ -46,9 +46,21 @@ describe('the /help/staff layout', () => {
     expect(screen.getByText('The page itself')).toBeInTheDocument();
   });
 
+  it('leaves the support count out for an account held back, which the support read would refuse', async () => {
+    pathname.mockReturnValue('/help/staff');
+    const held = { userId: CURATOR.userId, role: 'user', awaitingSecondFactor: 'admin' } as const;
+    requireStaffHelpSession.mockResolvedValue(held);
+    countSupportViews.mockRejectedValue(new Error('second factor required'));
+
+    render(await StaffHelpLayout({ children: <p>The page itself</p> }));
+
+    expect(screen.getByText('The page itself')).toBeInTheDocument();
+    expect(countSupportViews).not.toHaveBeenCalled();
+  });
+
   it('renders nothing when the guard refuses', async () => {
     pathname.mockReturnValue('/help/staff');
-    requireCuratorSession.mockRejectedValue(new Error('forbidden'));
+    requireStaffHelpSession.mockRejectedValue(new Error('forbidden'));
 
     await expect(
       Promise.resolve().then(() => StaffHelpLayout({ children: <p>The page itself</p> })),
