@@ -90,7 +90,7 @@ Work that was not in the original breakdown. `MB.*` ids exist so a defect or a m
 
 **MB.248 — The compendium seed: stones and metals** · 8h
 
-**MB.249 — Close the compendium seed** · 3h
+**MB.249 — Close the compendium seed** · 17h
 
 _Story:_ As the owner, I want the seeded compendium counted against the candidate list and every entry shown to be sourced, so that I know what the 614 became and what was left out.
 
@@ -101,6 +101,12 @@ Minted on 2026-10-11 with MB.240 ([`ingredients.md`, "A researched, sourced comp
 **MB.249 may read `claude-docs/archive/compendium-seed-shards/`.** This is a one-off exception to the archive's rule that nothing reads it, which the owner granted on 2026-10-23, so that the close can count the entries the shard docs left out. No other task reads that folder.
 
 **It checks the safety notes across every shard** (the owner, 2026-10-21). Two rules hold over the whole seed, and this task shows they do. A `safetyNotes` value records a hazard only: none, on an entry or a form, says the thing is safe, generally regarded as safe (GRAS), non-toxic or free of known hazards, and where a source says only that the field is empty. A note that mixes a safe claim with a hazard ("generally regarded as safe; avoid in pregnancy") keeps the hazard and loses the safe clause. And a note and the `toxic` flag agree: an entry or form whose note says it is poisonous, toxic or fatal if swallowed is flagged. Both can be checked by a test over the full `COMPENDIUM` rather than by reading: a note that makes a safety claim fails, whether or not a hazard sits beside it, while a phrase that states a hazard ("not safe in pregnancy") is not a safety claim and passes; and a note matching poison-wording on an unflagged entry or form fails. The task chooses the patterns and names their few exceptions in the PR body. Any entry an earlier part left in breach is repaired here, by the route the staging repair below takes, since the seed writes an entry once; the repair drops the safe clause from a mixed note and keeps the hazard text, and a note that only says "safe" becomes empty.
+
+**It also deletes the adoption code and settles the `unaudited` citations** (the owner, 2026-12-12), as three stacked pull requests: the close-out, the adoption delete, and the citation audit.
+
+- **The adoption delete.** `compendium/.converted-hashes.json` and the `--adopt` flag exist to give a stored hash to a row the TypeScript seed wrote. Production's forced run of 2026-10-30 and every staging run since print `adopted 0`, so no row is left to adopt. The pull request deletes the file, the flag in `scripts/db-seed.ts`, `.github/workflows/migrate.yml` and `.github/workflows/seed-environment.yml`, the adoption branch of `src/db/seed/compendium/update.ts`, the `ADOPTED` line and the `adopted` count in `src/db/seed/compendium/report.ts`, and their tests and doc sections. A row with no stored hash is still refused as `no baseline` unless the run is forced.
+- **The citation audit.** Every citation whose `nameBasis` is `unaudited` (the files in `compendium/unaudited.txt`) is settled as `stated` or `resolved` from what its source prints, under the rule in `claude-docs/compendium/compendium-seed/README.md`, "Formal names". Nothing is guessed: a citation that cannot be settled from the source goes to the owner as a question. When none is left, `compendium/unaudited.txt` and `tests/db/seed/compendium/unaudited-baseline.txt` go, and the guard refuses `unaudited` everywhere.
+- **Six source files cited by no entry are deleted**: `de-groot-religious-system-of-china-v6`, `era-thakur-kullu`, `grieve-bindweeds`, `grieve-calamint`, `powo-alisma-orientale` and `wikipedia-mango`, under `compendium/sources/`. The seed never deletes a source's row, so no database changes.
 
 **What counts as a safety claim** (the owner, 2026-12-12). An AHPA "safety class 1" or "interaction class A" is a safety claim and comes out, with the hazard AHPA records kept. "Edible" is not a safety claim and stays, and "not edible" states a hazard. The task settles the Toxic mark for every entry or form its test finds, the owner deciding each one, the four that MC.69 once listed included.
 
@@ -133,6 +139,9 @@ _Acceptance criteria:_
 - Are `src/db/seed/coven-content.ts` and `src/lib/text.ts` on the deploy's re-seed watch list?
 - Does `claude-docs/commands.md` say that `npm run db:seed:compendium` fills a local compendium, beside `SEED_SCENARIO` and `db:reset`?
 - Does `claude-docs/ci/deploy.md` say what a refused seed leaves behind, and that a hand-started seed run can take up to an hour to show?
+- Is `compendium/.converted-hashes.json` gone, and does no file under `src/`, `scripts/` or `.github/workflows/` name `--adopt` or the manifest?
+- Does no citation under `compendium/ingredients/` have `nameBasis: unaudited`, are `compendium/unaudited.txt` and its baseline gone, and does the guard refuse `unaudited` in any file?
+- Are the six source files that no entry cites gone?
 - Per-file coverage of the touched `src/` directories not below the previous run's `.reports/coverage/coverage-summary.json`, or the exception named in the PR body
 
 **MB.250 — Retired into M14.14 on 2026-10-23.** The roster addendum it described is M14.14's work, widened by the owner from 614 to 1,111 rows. Its branch `feature/mb.250-compendium-roster-addendum` (commit 1c8ac0cbe) is superseded, and its mineral rule and notes were carried into the candidate list and `compendium/left-out.md`.
