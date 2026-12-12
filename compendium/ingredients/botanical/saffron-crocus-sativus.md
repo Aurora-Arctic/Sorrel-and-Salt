@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Crocus sativus
 safetyNotes: "AHPA: not for use in pregnancy except under the supervision of a qualified practitioner, since saffron stimulates the muscles of the womb and has been used to cause abortion; safety while nursing is not established. Overdose (the German Commission E sets 1.5 g a day as the maximum) has brought on vomiting, bleeding, vertigo, confusion and a jaundice-like yellowing of the skin; AHPA notes these concerns come from medicinal doses, not its use as a spice. Cunningham's health codes: not to be taken internally in high doses, or while pregnant. Kynes cautions that overuse can be toxic, and that saffron must not be confused with the highly toxic autumn crocus, Colchicum autumnale."
+toxic: true
 elements:
   - fire
   - water
@@ -73,6 +74,7 @@ references:
       - celestialBodies
       - zodiacSigns
       - safetyNotes
+      - toxic
       - folkNames
       - deities
       - categories
@@ -130,7 +132,7 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 663b647ad225dca8168658754bf3cba64e0ae1683529d9a1a5363ebbbb4b8ef7
+seedUpdate: 177de27f8e0ed92bc5ff2ab69603676e3de6d21460e1a8fec6b2ea703c5869f3
 overwriteEditor: true
 ---
 

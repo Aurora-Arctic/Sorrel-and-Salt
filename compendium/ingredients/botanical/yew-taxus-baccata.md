@@ -103,6 +103,7 @@ variants:
   - form: Berry
     description: Kynes suggests a sachet of dried berries by the bed against bad dreams, and berries on the altar during divination.
     safetyNotes: The red flesh of the berry is the only part of the tree that is not poisonous; the seed it encloses is.
+    toxic: true
     categories:
       - Divination
     references:
@@ -114,12 +115,15 @@ variants:
           - description
           - categories
           - safetyNotes
+          - toxic
       - source: wikipedia-taxus-baccata
         nameBasis: stated
         supports:
           - form
           - safetyNotes
-seedUpdate: 800d0f7a63dbb72f5da6d2d214aff0d13b0a8e17b53a79e52bcbbff361c8e6da
+          - toxic
+seedUpdate: 2a9d6406659dbac3d76d1e26e1712686bde5b8510fc4ba75286fef0b380e5bf6
+overwriteEditor: true
 ---
 
 # Yew

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Rehmannia glutinosa
-safetyNotes: AHPA safety class 2d (other specific use restrictions as noted) and interaction class A (no clinically relevant interactions expected), for the dried tuber, sheng di huang. Not for use in persons with diarrhea. Occasional side effects are diarrhea, abdominal pain, dizziness, fatigue and heart palpitations. Allergic reactions have been reported, including an anaphylactic reaction after a 100 g dose. Ingestion of very high doses (the standard dose is a decoction of 9–15 g) has been associated with headache, dizziness, constricted pupils and loss of pupil reflexes, blue discoloration of the lips, low blood pressure, irregular heartbeat and coma. Limited information on use in pregnancy or lactation was identified; the review found no concerns, but safety has not been conclusively established.
+safetyNotes: AHPA safety class 2d (other specific use restrictions as noted), for the dried tuber, sheng di huang. Not for use in persons with diarrhea. Occasional side effects are diarrhea, abdominal pain, dizziness, fatigue and heart palpitations. Allergic reactions have been reported, including an anaphylactic reaction after a 100 g dose. Ingestion of very high doses (the standard dose is a decoction of 9–15 g) has been associated with headache, dizziness, constricted pupils and loss of pupil reflexes, blue discoloration of the lips, low blood pressure, irregular heartbeat and coma. Limited information on use in pregnancy or lactation was identified; the review found no concerns, but safety has not been conclusively established.
 folkNames:
   - Shēng Dì Huáng
   - Gān Dì Huáng
@@ -36,6 +36,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: b53cbc199bf948d2f1a77536a7a2379df58f36ff079704bf511680478b8cf636
+overwriteEditor: true
 ---
 
 # Chinese Foxglove

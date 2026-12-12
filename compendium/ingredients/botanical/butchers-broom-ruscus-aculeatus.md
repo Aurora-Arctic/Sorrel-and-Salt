@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ruscus aculeatus
 toxic: true
-safetyNotes: AHPA safety class 1; contact allergy to butcher's broom and its extracts has been reported and confirmed by patch testing. Wikipedia reports that a poison control centre handled 107 cases of poisoning from the plant between 1995 and 2007, most of them children who had eaten the berries.
+safetyNotes: AHPA records that contact allergy to butcher's broom and its extracts has been reported and confirmed by patch testing. Wikipedia reports that a poison control centre handled 107 cases of poisoning from the plant between 1995 and 2007, most of them children who had eaten the berries.
 celestialBodies:
   - Mars
 folkNames:
@@ -64,6 +64,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: ab7cc55e322915ee19fb49827b7d2e8fe736c3597a288f17a68603568e5c89c3
+overwriteEditor: true
 ---
 
 # Butcher's Broom

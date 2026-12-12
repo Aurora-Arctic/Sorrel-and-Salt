@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Cinnamomum cassia
 safetyNotes: The American Herbal Products Association advises against use in pregnancy except under a qualified practitioner, and advises caution in people sensitive to balsam of Peru. Its editors note that the coumarin content of cassia is a European concern, and that the classifications rest on higher therapeutic doses, not on use as a spice. Kynes cautions that eating excessive amounts of cassia or cinnamon can be toxic.
+toxic: true
 elements:
   - fire
 celestialBodies:
@@ -62,6 +63,7 @@ references:
       - categories
       - folkNames
       - safetyNotes
+      - toxic
       - description
   - source: ahpa-safety
     locator: p. 210
@@ -109,7 +111,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c7a4a8458869d60ffe12928268f494c9077233bf65dce1aef004ce240fa83c4f
+seedUpdate: f24db4bf6ee54d66b8dbd8d698d1bebdf79b958bdcb8686d25bed0a73860bfc3
 overwriteEditor: true
 ---
 
