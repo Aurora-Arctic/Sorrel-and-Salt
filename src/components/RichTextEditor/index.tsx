@@ -39,7 +39,7 @@ const RichTextEditor = ({
   invalid?: boolean;
   /** The ids of the lines that describe the text box: its error, for a form's field. */
   describedBy?: string;
-  /** A soft limit on the Markdown, in characters: a count shows from three quarters of it, and typing is never stopped. */
+  /** A soft limit on the Markdown, in characters. */
   limit?: number;
 }): ReactElement => {
   const countId = useId();

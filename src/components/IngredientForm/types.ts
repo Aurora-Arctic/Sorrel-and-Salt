@@ -309,7 +309,7 @@ export interface ListFieldProps {
   action?: LegendAction;
   after?: ReactNode;
   rowAction?: (entry: AnyListEntry) => EntryAction | undefined;
-  /** A soft limit on one entry, in characters: the box shows a count from three quarters of it. */
+  /** A soft limit on one entry, in characters. */
   limit?: number;
   workspaceId?: string | null;
 }

@@ -3,12 +3,7 @@ import { expect } from 'vitest';
 import { characterCountText } from '@/components/Field/character-count';
 import { textOf } from './input-caps';
 
-/**
- * Fills `control` to nine tenths of `limit`, past the three quarters a count waits for, and expects the
- * control to be described by the count its field shows for that length under that limit. `fill` puts the
- * text in a control a change event cannot fill, such as the rich text editor; one that settles later
- * returns a promise, and so does the check.
- */
+/** Fills `control` past the three quarters a count waits for; `fill` types where a change event cannot. */
 export function expectCountNearLimit(
   control: HTMLElement,
   limit: number,

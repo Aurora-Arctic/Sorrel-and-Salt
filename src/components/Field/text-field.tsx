@@ -31,7 +31,6 @@ export function WatchedCount<V extends FieldValues>({
   name: FieldPath<V>;
   limit: number;
 }): ReactElement {
-  // Read here for the drawn count; a limited TextField also reads its own length to name the count.
   const value: unknown = useWatch<V>({ name });
   return (
     <CharacterCount id={id} length={typeof value === 'string' ? value.length : 0} limit={limit} />
@@ -69,7 +68,7 @@ export function TextField<V extends FieldValues = FieldValues>({
 }: TextFieldProps<V>): ReactElement {
   const { register, setValue, getFieldState } = useFormContext<V>();
   const countId = useId();
-  // The limit's count is named in the description only once it has text, so the length is read here too.
+  // Off without a limit, so an uncapped field does not re-render on each key.
   const typed: unknown = useWatch<V>({ name, disabled: !limit });
   const { aria, ...field } = useField<V>(
     name,

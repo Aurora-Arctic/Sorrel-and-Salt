@@ -63,10 +63,7 @@ export function browserAttributes({
   };
 }
 
-/**
- * The ids a text field is described by, joined, with its limit's count among them once it has text: an empty count
- * named here would add a blank to the field's description.
- */
+/** The count is named only once it shows text, so an empty one adds no blank to the description. */
 export const describedByWithCount = (
   describedBy: string | undefined,
   limit: number | undefined,

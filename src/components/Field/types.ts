@@ -390,7 +390,7 @@ export interface SuggestFieldProps<O extends ComboboxOption = ComboboxOption> ex
   offerTyped?: boolean;
   typedIcon?: ReactNode;
   after?: ReactNode;
-  /** A soft limit in characters, as on a text field: a count shows from three quarters of it. */
+  /** A soft limit in characters, as on a text field. */
   limit?: number;
   autoCapitalize?: AutoCapitalize;
   enterKeyHint?: EnterKeyHint;

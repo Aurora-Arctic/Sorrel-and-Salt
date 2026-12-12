@@ -44,10 +44,7 @@ export const valuesIn =
 /** Every `query` these mocked reads were called with. */
 export const queriesIn = (...reads: readonly MockedRead[]) => valuesIn('query', ...reads);
 
-/**
- * What a box's description reads: the text of every element its `aria-describedby` names, bar its character count (a
- * live region), which is about length and says nothing of a cut.
- */
+/** What a box's description reads, bar its character count, which says nothing of a cut. */
 const descriptionOf = (element: HTMLElement) =>
   (element.getAttribute('aria-describedby') ?? '')
     .split(/\s+/)
