@@ -30,6 +30,11 @@ function fileEntry(entry: SeedCompendiumEntry): SeedCompendiumEntry {
   };
 }
 
+/** Marks `citation` as the old audit's unchecked basis, through a cast: the seed's citation type need not admit the value for a file to carry it. */
+export function markUnaudited(citation: SeedCitation<string>): void {
+  (citation as { nameBasis?: string }).nameBasis = 'unaudited';
+}
+
 const FILE_ENTRIES: readonly SeedCompendiumEntry[] = FIXTURE_SHARD.entries.map(fileEntry);
 export const [TESTWORT, SAMPLEWORT] = FILE_ENTRIES;
 
