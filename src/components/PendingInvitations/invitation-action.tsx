@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import type { InvitationActionProps } from './types';
 
@@ -31,6 +32,7 @@ const InvitationAction = ({
         : `Revoke the invitation to ${invitation.email}`
     }
     openClass="btn btn--quiet btn--small"
+    fallback={notDone('The invitation', declined ? 'removed' : 'revoked')}
     title={declined ? 'Remove Invitation' : 'Revoke Invitation'}
     question={
       declined ? (

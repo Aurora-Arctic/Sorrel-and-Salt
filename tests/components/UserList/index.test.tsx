@@ -11,7 +11,12 @@ import type { RouteModalOpener } from '@/components/Modal/types';
 import { FILTER_ROWS, drawnOnServer, filterForm } from '../../support/filter-form';
 import { useNavigationState } from '@/lib/navigation';
 import { Navigating } from '../../support/navigating';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import type { FilterFormSubject } from '../../support/types';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
@@ -645,6 +650,28 @@ describe('UserList keeper changes switch', () => {
     await expectRefusalUnder(resume, 'Resume Keeper Changes');
     expect(resume).not.toHaveAttribute('aria-disabled');
     expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says keeper changes were not paused when the pause got no answer', async () => {
+    mockGraphQLNoAnswer('PauseAdminRoleChanges');
+    render(<PauseControl paused={false} canToggle={true} />, { wrapper: StatusRegionProvider });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pause Keeper Changes' }));
+    fireEvent.click(within(confirming()).getByRole('button', { name: 'Pause Keeper Changes' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.keeperChangesPaused);
+  });
+
+  it('says keeper changes were not resumed when the resume got no answer', async () => {
+    mockGraphQLNoAnswer('ResumeAdminRoleChanges');
+    render(<PauseControl paused={true} canToggle={true} />);
+    const resume = screen.getByRole('button', { name: 'Resume Keeper Changes' });
+
+    act(() => resume.focus());
+    fireEvent.click(resume);
+
+    const said = await expectRefusalUnder(resume, 'Resume Keeper Changes');
+    expect(said).toContain(NOT_DONE.keeperChangesResumed);
   });
 
   // Only the primary keeper may pause, so another keeper is shown no switch at all.

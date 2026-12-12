@@ -4,6 +4,7 @@ import PendingInvitations from '@/components/PendingInvitations';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -123,8 +124,8 @@ describe('PendingInvitations', () => {
     expect(announced()).toContain('moss@fixture.test');
   });
 
-  it('says why under the control when the service refuses, and does not read the page again', async () => {
-    graphqlRequest.mockRejectedValue(new Error('Forbidden'));
+  it('says the invitation was not revoked under Revoke when the revoke got no answer, and does not read the page again', async () => {
+    graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
     show();
     fireEvent.click(
       screen.getByRole('button', { name: 'Revoke the invitation to fern@fixture.test' }),
@@ -133,7 +134,21 @@ describe('PendingInvitations', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Revoke' }));
 
     const name = 'Revoke the invitation to fern@fixture.test';
-    await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(said).toContain(NOT_DONE.invitationRevoked);
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not removed under Remove when the removal got no answer', async () => {
+    graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
+    show();
+    const name = 'Remove the declined invitation to sage@fixture.test';
+    fireEvent.click(screen.getByRole('button', { name }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }));
+
+    const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(said).toContain(NOT_DONE.invitationRemoved);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

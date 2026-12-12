@@ -5,6 +5,7 @@ import { type ReactElement, useContext, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { ConfirmQuestion } from '../Modal';
 import { DiscardAskingContext } from './remove-question';
 import type { PromotedIngredient, PromoteFolkNameQuestionProps, Step } from './types';
@@ -122,6 +123,7 @@ export function PromoteFolkNameQuestion({
       }
       onKeep={onKeep}
       onRefused={onRefused}
+      fallback={notDone('The folk name', 'made the display name')}
     />
   );
 }

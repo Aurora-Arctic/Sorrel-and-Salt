@@ -40,6 +40,8 @@ export interface ConfirmedActionProps {
    * GraphQL error.
    */
   refusal?: string | ((error: unknown) => string);
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
   /**
    * Said in the page's status region after a success, for a screen reader:
    * the result the page then shows, in words. Absent for a control whose

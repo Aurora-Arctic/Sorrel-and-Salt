@@ -55,4 +55,15 @@ describe('useFormSend', () => {
     });
     expect(result.current.failure.field).toEqual({ name: 'email', message: 'Enter an address.' });
   });
+
+  it('keeps the sentence the send names when the write got no usable answer', async () => {
+    const { result } = renderHook(() => useFormSend());
+    await act(async () => {
+      await result.current.send(
+        () => Promise.reject(new TypeError('Failed to fetch')),
+        'The invitation was not sent. Try again.',
+      );
+    });
+    expect(result.current.failure).toEqual({ alert: 'The invitation was not sent. Try again.' });
+  });
 });

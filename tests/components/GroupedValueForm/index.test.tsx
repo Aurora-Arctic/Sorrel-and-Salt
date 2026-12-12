@@ -18,7 +18,12 @@ import type {
   UpdateIngredientFormValueMutation,
   UpdateIngredientFormValueMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { ADDING, DELETING, EDITING } from '../../support/grouped-value-form';
 import { choose, press, typeIn, undo } from '../../support/interact';
 import type { GroupedValueFormSubject } from '../../support/types';
@@ -782,6 +787,63 @@ describe.each(FLAT)('GroupedValueForm, the flat kind $kind', ({ kind, type: muta
     expect(calls).toEqual([{ id: FLAT_VALUE.id }]);
   });
 });
+
+// A save or delete with no answer names the kind's own noun; the path every kind shares is the rows above,
+// so each kind runs only the sentence it changes (claude-docs/testing/layer-ownership.md, rule 5).
+const NO_ANSWER = [
+  {
+    kind: 'category',
+    mutation: 'Category',
+    noun: 'Category',
+    value: CATEGORY,
+    groups: CATEGORY_GROUPS,
+  },
+  { kind: 'form', mutation: 'IngredientFormValue', noun: 'Form', value: FORM, groups: FORM_GROUPS },
+  { kind: 'deity', mutation: 'Deity', noun: 'Deity', value: DEITY, groups: TRADITIONS },
+  {
+    kind: 'celestialBody',
+    mutation: 'CelestialBody',
+    noun: 'Celestial Body',
+    value: FLAT_VALUE,
+    groups: undefined,
+  },
+  {
+    kind: 'zodiacSign',
+    mutation: 'ZodiacSign',
+    noun: 'Zodiac Sign',
+    value: FLAT_VALUE,
+    groups: undefined,
+  },
+] as const;
+
+describe.each(NO_ANSWER)(
+  'GroupedValueForm, a $kind with no answer',
+  ({ kind, mutation, noun, value, groups }) => {
+    it('says the value was not saved when the save got no answer', async () => {
+      mockGraphQLNoAnswer(`Update${mutation}`);
+      const onDone = renderForm({ kind, value, groups });
+
+      typeIn(description(), 'A changed description');
+      press(`Save ${noun}`);
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.groupedValueSaved[kind]);
+      expect(onDone).not.toHaveBeenCalled();
+    });
+
+    it('says the value was not deleted when the delete got no answer', async () => {
+      mockGraphQLNoAnswer(`Delete${mutation}`);
+      const onDone = renderForm({ kind, value, groups });
+
+      press(`Delete ${noun}`);
+      press('Delete');
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        NOT_DONE.groupedValueDeleted[kind],
+      );
+      expect(onDone).not.toHaveBeenCalled();
+    });
+  },
+);
 
 // Undo and redo: the hook is tested in tests/components/Field; this
 // is its wiring, and where it is switched off.

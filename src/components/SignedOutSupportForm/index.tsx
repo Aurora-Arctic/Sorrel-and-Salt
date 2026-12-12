@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, useId, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import type { SupportAbout } from '../../gql/graphql';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { emailAddressProblem, normaliseEmail } from '../../lib/email-address';
@@ -75,19 +76,21 @@ const SignedOutSupportForm = ({
     event.preventDefault();
     if (refuse(problemsOf())) return setFailure({});
     if (about === null) return;
-    const done = await send(() =>
-      graphqlRequest(SendSignedOutSupportRequestDocument, {
-        input: {
-          about,
-          email: email.trim(),
-          subject: subject.trim(),
-          message: message.trim(),
-          path,
-          ...(errorReference && { errorReference }),
-          ...(errorDetail && { errorDetail }),
-          ...(website !== '' && { website }),
-        },
-      }),
+    const done = await send(
+      () =>
+        graphqlRequest(SendSignedOutSupportRequestDocument, {
+          input: {
+            about,
+            email: email.trim(),
+            subject: subject.trim(),
+            message: message.trim(),
+            path,
+            ...(errorReference && { errorReference }),
+            ...(errorDetail && { errorDetail }),
+            ...(website !== '' && { website }),
+          },
+        }),
+      notDone('The request', 'sent'),
     );
     if (done) setSent(true);
   }

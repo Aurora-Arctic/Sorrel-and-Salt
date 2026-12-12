@@ -5,6 +5,7 @@ import { type ReactElement, useId, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { asksAgreement } from '../../lib/agreement-version';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { PlainTextField } from '../Field';
 import ConfirmedAction from '../ConfirmedAction';
 import Notice from '../Notice';
@@ -77,6 +78,7 @@ const MailingProgress = ({ mailing }: MailingProgressProps): ReactElement => {
           busy="Resuming"
           confirmClass="btn btn--primary"
           send={() => graphqlRequest(ResumeDocumentMailingDocument, { mailingId: mailing.id })}
+          fallback={notDone('The mailing', 'resumed')}
         />
       )}
     </div>
@@ -158,6 +160,7 @@ const DocumentMailingPanel = ({ overview }: DocumentMailingPanelProps): ReactEle
                 })),
               })
             }
+            fallback={notDone('The email', 'sent')}
           />
         </>
       )}

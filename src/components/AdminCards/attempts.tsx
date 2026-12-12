@@ -3,7 +3,7 @@
 import { Fragment, type ReactElement, type ReactNode, useEffect, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { cardPlace } from '../../lib/invitation-cards/limits';
 import BusyButton from '../BusyButton';
 import StackTable from '../DataTable';
@@ -114,7 +114,12 @@ const AttemptList = ({ batchId }: { batchId: string }): ReactElement => {
     };
   }, [batchId, asked]);
 
-  if (failed) return <Notice kind="error">{GENERIC_FAILURE}</Notice>;
+  if (failed)
+    return (
+      <Notice kind="error">
+        {notDone('The attempts', 'loaded', { plural: true, next: 'Reload the page.' })}
+      </Notice>
+    );
   // The first read has no rows to keep on screen, so the table's own skeleton stands in, with the
   // one "Loading" status the skeleton leaves to its host; a later page keeps its rows and busies
   // the Show More button instead (claude-docs/loading.md).

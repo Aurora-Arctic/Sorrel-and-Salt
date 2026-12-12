@@ -30,6 +30,7 @@ const ConfirmedAction = ({
   send,
   onSent,
   refusal,
+  fallback,
   announcement,
   choices,
   closeOnSent = false,
@@ -83,7 +84,11 @@ const ConfirmedAction = ({
       // No fields of its own, so the shared reader always answers an alert:
       // the service's refusal verbatim, or the one generic sentence, unless
       // the caller words the refusal itself.
-      report(typeof refusal === 'function' ? refusal(error) : (refusal ?? failureMessage(error)));
+      report(
+        typeof refusal === 'function'
+          ? refusal(error)
+          : (refusal ?? failureMessage(error, fallback)),
+      );
     }
   }
 

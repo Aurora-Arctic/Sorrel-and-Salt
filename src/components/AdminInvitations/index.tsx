@@ -4,6 +4,7 @@ import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import StackTable from '../DataTable';
+import { notDone } from '../../lib/graphql-failure';
 import { emptyList, noMatchText } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import ConfirmedAction from '../ConfirmedAction';
@@ -75,6 +76,7 @@ const Revoke = ({ invitation, locked }: RevokeInvitationProps): ReactElement => 
       confirmClass="btn btn--destructive"
       announcement={`The invitation to ${invitation.email} is revoked.`}
       send={() => graphqlRequest(RevokeAdminInvitationDocument, { id: invitation.id })}
+      fallback={notDone('The invitation', 'revoked')}
     />
   );
 };

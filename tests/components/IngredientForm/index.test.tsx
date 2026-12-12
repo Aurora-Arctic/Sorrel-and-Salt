@@ -27,7 +27,13 @@ import {
 } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { choose, press, redo, type, typeIn, undo, expectBefore } from '../../support/interact';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import {
   WORKSPACE_ID,
   acceptCreate,
@@ -464,14 +470,14 @@ describe('IngredientForm', () => {
       expect(removeButton('Mercury')).toBeInTheDocument();
     });
 
-    it('says something went wrong when the request never reached an answer', async () => {
+    it('says the ingredient was not saved when the save got no answer', async () => {
       server.use(graphqlLink.mutation('CreateWorkspaceIngredient', () => HttpResponse.error()));
       renderForm();
 
       type('Name', 'Testwort');
       saveIngredient();
 
-      expect(await screen.findByRole('alert')).toBeVisible();
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientSaved);
     });
 
     it('clears on the next submit', async () => {
@@ -1001,6 +1007,14 @@ describe('IngredientForm', () => {
         expect(plus).toHaveAccessibleName(/^Add to My Ingredients: Cat's Claw/);
         expect(onSaved).not.toHaveBeenCalled();
         expect(statusesSaying('Added to')).toHaveLength(0);
+      });
+
+      it('says the ingredient was not added when the add got no answer', async () => {
+        mockGraphQLNoAnswer('AddCupboardEntryFromForm');
+        renderInCoven();
+        await addClaw();
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientAdded);
       });
     });
   });

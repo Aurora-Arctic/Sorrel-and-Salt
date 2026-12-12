@@ -163,6 +163,8 @@ export interface ConfirmQuestionProps {
   onKeep: () => void;
   /** The refusal's first sentence, and the error for anything more it carries. */
   onRefused?: (message: string, error: unknown) => void;
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }
 
 export interface RouteModalLink {

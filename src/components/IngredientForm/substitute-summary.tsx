@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createContext, type ReactElement, type ReactNode, useContext } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlQuery } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import FormIcon from '../FormIcon';
 import Skeleton from '../Skeleton';
 import ReadFailure from './read-failure';
@@ -78,7 +79,11 @@ function SubstituteSummary({ link, variantId, workspaceId }: SubstituteSummaryPr
   if (error) {
     return (
       <div className="entry-summary__status">
-        <ReadFailure error={error} onRetry={() => void refetch()} />
+        <ReadFailure
+          error={error}
+          onRetry={() => void refetch()}
+          fallback={notDone('The ingredient', 'loaded')}
+        />
       </div>
     );
   }

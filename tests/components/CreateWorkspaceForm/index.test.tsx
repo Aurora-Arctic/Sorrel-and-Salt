@@ -6,7 +6,12 @@ import { router } from '../../support/next-navigation';
 import type { CreateWorkspaceMutation, CreateWorkspaceMutationVariables } from '@/gql/graphql';
 import { COVEN_NAME_LIMIT } from '@/modules/coven/validation/workspace-name';
 import { limitMessage } from '@/lib/formats';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const { default: CreateWorkspaceForm } = await import('@/components/CreateWorkspaceForm');
 const { NavigationProvider, usePendingNavigation } = await import('@/lib/navigation');
@@ -164,6 +169,17 @@ describe('CreateWorkspaceForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Creating a coven needs an invitation',
     );
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('says the coven was not created when the request got no answer', async () => {
+    mockGraphQLNoAnswer('CreateWorkspace');
+    renderForm();
+
+    fireEvent.change(nameField(), { target: { value: 'Fixture Coven' } });
+    submit();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.covenCreated);
     expect(router.push).not.toHaveBeenCalled();
   });
 

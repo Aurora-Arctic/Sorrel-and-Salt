@@ -10,7 +10,13 @@ import type {
   HelpGuideChoice,
   HelpSubPageChoice,
 } from '@/components/HelpArticleForm/types';
-import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { answer } from '../../support/discard-guard';
 import { byLabel, choose, press, type } from '../../support/interact';
 import { Navigating } from '../../support/navigating';
@@ -842,6 +848,18 @@ describe('HelpArticleForm, renaming', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('says the article was not saved when the check of what the rename breaks got no answer', async () => {
+    mockGraphQLNoAnswer('HelpRenameEffects');
+    const calls = captureUpdate();
+    renderForm({ article: GUIDE });
+
+    type('Title', 'Fixture Renamed Guide');
+    press('Save Guide');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleSaved);
+    expect(calls).toHaveLength(0);
+  });
+
   it('never asks when the title keeps the address', async () => {
     const asked = effects();
     captureUpdate();
@@ -1021,6 +1039,17 @@ describe('HelpArticleForm, saving and leaving', () => {
     await waitFor(left);
     expect(screen.queryByRole('button', { name: 'Discard Changes' })).toBeNull();
   });
+
+  it('says the article was not saved when the save got no answer, and stays', async () => {
+    mockGraphQLNoAnswer('UpdateHelpArticle');
+    renderForm({ article: FAQ });
+
+    type('Body', 'A changed body.');
+    press('Save FAQ Entry');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleSaved);
+    expect(router.push).not.toHaveBeenCalled();
+  });
 });
 
 describe('HelpArticleForm, deleting', () => {
@@ -1065,6 +1094,17 @@ describe('HelpArticleForm, deleting', () => {
     fireEvent.click(remove);
     expect(answer('Delete')).toBeInTheDocument();
     expect(calls).toHaveLength(0);
+  });
+
+  it('says the article was not deleted when the delete got no answer, and stays', async () => {
+    mockGraphQLNoAnswer('DeleteHelpArticle');
+    renderForm({ article: FAQ });
+
+    press('Delete FAQ Entry');
+    press(answer('Delete'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleDeleted);
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it('shows the refusal of a guide with live sub pages, and stays', async () => {

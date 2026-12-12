@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { HttpResponse } from 'msw/http';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
@@ -10,7 +11,9 @@ import type {
 } from '@/components/CupboardEntryForm/types';
 import type { AnnotateCupboardEntryMutation } from '@/gql/graphql';
 import { press, typeIn } from '../../support/interact';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { server } from '../../support/msw/server';
+import { NOT_DONE } from '../../support/failure-sentences';
 import type { Variables } from './index.types';
 
 // claude-docs/components/cupboard-entry-form.md
@@ -182,6 +185,18 @@ describe('CupboardEntryForm', () => {
       'href',
       `#${label().id}`,
     );
+  });
+
+  it('says the annotation was not saved when the save got an answer with nothing in it', async () => {
+    server.use(
+      graphqlLink.mutation('AnnotateCupboardEntry', () => new HttpResponse(null, { status: 502 })),
+    );
+    renderForm();
+
+    typeIn(label(), 'Fixture Wort');
+    await act(async () => fireEvent.click(saveAnnotation()));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.annotationSaved);
   });
 
   it('tidies a label when it is left, and keeps a description’s line breaks', () => {

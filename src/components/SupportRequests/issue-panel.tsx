@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import type { FieldFormat } from '../../lib/types';
 import { graphqlRequest } from '../../lib/graphql-client';
 import {
@@ -60,6 +61,7 @@ const IssuePanel = ({
     void run(
       () => graphqlRequest(SetIssueUrlDocument, { id: request.id, issueUrl: link }),
       link ? 'Issue address saved.' : 'Issue address removed.',
+      notDone('The issue link', 'saved'),
     );
   }
 

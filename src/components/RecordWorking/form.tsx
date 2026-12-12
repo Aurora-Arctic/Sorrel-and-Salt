@@ -6,7 +6,7 @@ import type { RecordWorkingMembersQuery, WorkingParticipantInput } from '../../g
 import { trimEnds } from '../../lib/formats';
 import { CalendarDay } from '../../lib/validation';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { readGraphqlFailure, fieldMessage } from '../../lib/graphql-failure';
+import { fieldMessage, notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { useDebouncedValue } from '../../lib/debounce';
 import { usePendingNavigation } from '../../lib/navigation';
 import type { Failure } from '../../lib/types';
@@ -229,7 +229,7 @@ export default function RecordWorkingForm({
       } else close();
     } catch (error) {
       setSubmitting(false);
-      setFailure(readGraphqlFailure(error, FIELDS));
+      setFailure(readGraphqlFailure(error, FIELDS, notDone('The working', 'saved')));
     }
   }
 
@@ -381,6 +381,7 @@ export default function RecordWorkingForm({
             close();
           }}
           onKeep={() => setDeleting(false)}
+          fallback={notDone('The working', 'deleted')}
           onRefused={(message) => {
             setDeleting(false);
             setFailure({ alert: message });

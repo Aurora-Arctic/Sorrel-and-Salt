@@ -2,6 +2,7 @@
 
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import BusyButton from '../BusyButton';
 import Notice from '../Notice';
@@ -26,7 +27,11 @@ const SupportSenderResolveButton = ({ requestId }: { requestId: string }): React
         busy={busy}
         busyLabel="Resolving"
         onClick={() =>
-          void run(() => graphqlRequest(ResolveDocument, { id: requestId }), 'Request resolved.')
+          void run(
+            () => graphqlRequest(ResolveDocument, { id: requestId }),
+            'Request resolved.',
+            notDone('The request', 'resolved'),
+          )
         }
       >
         Resolve

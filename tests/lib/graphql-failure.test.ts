@@ -3,9 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { GraphQLClientError } from '@/lib/graphql-client-error';
 import {
   GENERIC_FAILURE,
+  failureMessage,
   fieldMessage,
+  notDone,
   placeServerIssues,
+  readGraphqlFailure,
   readGraphqlFailureCode,
+  readGraphqlIssues,
 } from '@/lib/graphql-failure';
 import type { Values } from './types';
 
@@ -100,5 +104,84 @@ describe('readGraphqlFailureCode', () => {
     });
     expect(readGraphqlFailureCode(refused)).toBe('NOT_FOUND');
     expect(readGraphqlFailureCode(new Error('offline'))).toBeUndefined();
+  });
+});
+
+describe('notDone', () => {
+  it('names what was not done and says to try again', () => {
+    expect(notDone('The spell', 'saved')).toBe('The spell was not saved. Try again.');
+  });
+
+  it('says "were" for a plural thing', () => {
+    expect(notDone('The cards', 'minted', { plural: true })).toBe(
+      'The cards were not minted. Try again.',
+    );
+  });
+
+  it('ends with the step given in place of "Try again."', () => {
+    expect(notDone('The attempts', 'loaded', { plural: true, next: 'Reload the page.' })).toBe(
+      'The attempts were not loaded. Reload the page.',
+    );
+  });
+});
+
+describe('a request with no usable answer', () => {
+  const SENTENCE = 'The spell was not saved. Try again.';
+
+  // Each way a request ends without a usable answer: the fetch rejects, the body is not
+  // GraphQL (a gateway's 502 page), or the first error carries no message.
+  const unanswered: [string, unknown][] = [
+    ['a rejected fetch', new TypeError('Failed to fetch')],
+    ['a body with no errors', new GraphQLClientError({ status: 502, errors: undefined })],
+    [
+      'an error with no message',
+      new GraphQLClientError({ status: 200, errors: [{ message: '' }] }),
+    ],
+  ];
+
+  it('keeps the generic sentence for a caller that names no action', () => {
+    expect(GENERIC_FAILURE).toBe("That didn't work. Please try again.");
+    expect(failureMessage(new TypeError('Failed to fetch'))).toBe(GENERIC_FAILURE);
+  });
+
+  it.each(unanswered)("shows the caller's sentence after %s", (_kind, error) => {
+    expect(failureMessage(error, SENTENCE)).toBe(SENTENCE);
+    expect(readGraphqlFailure(error, [], SENTENCE)).toEqual({ alert: SENTENCE });
+    expect(readGraphqlIssues(error, SENTENCE)).toEqual([{ path: [], message: SENTENCE }]);
+  });
+
+  it("puts the caller's sentence in the root of a form", () => {
+    const setError = vi.fn<UseFormSetError<Values>>();
+
+    expect(placeServerIssues(new TypeError('Failed to fetch'), setError, flat, SENTENCE)).toBe(
+      true,
+    );
+    expect(setError.mock.calls).toEqual([['root', { type: 'server', message: SENTENCE }]]);
+  });
+
+  it('never replaces a refusal the server words itself', () => {
+    const refused = new GraphQLClientError({
+      status: 200,
+      errors: [{ message: 'No such spell', extensions: { code: 'NOT_FOUND' } }],
+    });
+
+    expect(failureMessage(refused, SENTENCE)).toBe('No such spell');
+    expect(readGraphqlFailure(refused, [], SENTENCE)).toEqual({ alert: 'No such spell' });
+  });
+
+  it('never replaces a validation issue the server sends', () => {
+    const setError = vi.fn<UseFormSetError<Values>>();
+    const issues = refusal([
+      { path: ['name'], message: 'NAME' },
+      { path: ['slug'], message: 'ELSEWHERE' },
+    ]);
+
+    placeServerIssues(issues, setError, flat, SENTENCE);
+
+    expect(setError.mock.calls).toEqual([
+      ['name', { type: 'server', message: 'NAME' }],
+      ['root', { type: 'server', message: 'ELSEWHERE' }],
+    ]);
+    expect(failureMessage(issues, SENTENCE)).toBe('NAME');
   });
 });

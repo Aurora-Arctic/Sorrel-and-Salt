@@ -1,6 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { ReactElement } from 'react';
-import { HttpResponse } from 'msw/http';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
 import EmailForm, {
@@ -11,8 +10,12 @@ import EmailForm, {
 } from '@/components/EmailForm';
 import type { SetEmailMutation, SetEmailMutationVariables } from '@/gql/graphql';
 import { EMAIL_FORMAT_MESSAGE, validateEmailAddress } from '@/lib/email-address';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
-import { server } from '../../support/msw/server';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { expectFocusOnError } from '../../support/error-summary';
 
 // MSW answers the mutation in /api/graphql's shape (tests/support/msw/graphql.ts), so the component reads the route's own error mapping (claude-docs/components/email-form.md).
@@ -245,13 +248,13 @@ describe('EmailForm', () => {
     expect(emailField()).not.toHaveAttribute('aria-invalid');
   });
 
-  it('says a send that never reached the server failed', async () => {
-    server.use(graphqlLink.mutation('SetEmail', () => HttpResponse.error()));
+  it('says the email address was not changed when the send got no answer', async () => {
+    mockGraphQLNoAnswer('SetEmail');
     renderForm(<EmailForm email="ada@example.test" verified={false} landing="/coven" />);
 
     fireEvent.submit(submit().closest('form') as HTMLFormElement);
 
-    expect(await screen.findByRole('alert')).toBeVisible();
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.emailChanged);
   });
 
   it('clears the last outcome when a new submit starts', async () => {

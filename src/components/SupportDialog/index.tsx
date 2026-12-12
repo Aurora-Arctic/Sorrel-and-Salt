@@ -6,7 +6,7 @@ import { Suspense, type ReactElement } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlQuery } from '../../lib/graphql-client';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { RouteModal } from '../Modal';
 import Notice from '../Notice';
 import Skeleton from '../Skeleton';
@@ -86,7 +86,9 @@ function Dialog(): ReactElement | null {
         body: (done) =>
           state === null || panelState === null ? (
             answer.isError ? (
-              <Notice kind="error">{GENERIC_FAILURE}</Notice>
+              <Notice kind="error">
+                {notDone('The support form', 'loaded', { next: 'Close this and open it again.' })}
+              </Notice>
             ) : (
               <Skeleton shape="block" count={4} />
             )

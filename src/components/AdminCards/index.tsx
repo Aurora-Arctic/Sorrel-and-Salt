@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { noMatchText } from '../../lib/text';
 import { dayInUtc, printedDateOf, shortDayInZone } from '../../lib/utc';
 import StackTable from '../DataTable';
@@ -140,6 +141,7 @@ const AdminCards = ({
                     confirmClass="btn btn--destructive"
                     announcement={`Batch ${batchName(batch.batchId)} is revoked.`}
                     send={() => graphqlRequest(RevokeCardBatchDocument, { batchId: batch.batchId })}
+                    fallback={notDone('The batch', 'revoked')}
                   />
                 ) : null,
             },

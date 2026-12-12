@@ -8,7 +8,7 @@ import { useAutosave, type SaveContext, type SaveResult } from '../../lib/autosa
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
   FormErrorSummary,
@@ -102,6 +102,8 @@ const hasDrafts = (drafts: Record<string, string>): boolean =>
 
 const LIST_BOX = ['celestialBodies', 'zodiacSigns', 'colors'] as const;
 
+const ANNOTATION_NOT_SAVED = notDone('The annotation', 'saved');
+
 const CupboardEntryForm = ({
   workspaceId,
   ingredientId,
@@ -160,8 +162,9 @@ const CupboardEntryForm = ({
         if (field === 'elements' || isTextField(field)) return field;
         return at !== undefined ? `${field}.${at}.value` : `drafts.${field}`;
       },
+      ANNOTATION_NOT_SAVED,
     );
-    if (!placed) setAlert("That didn't work. Please try again.");
+    if (!placed) setAlert(ANNOTATION_NOT_SAVED);
   };
 
   /**

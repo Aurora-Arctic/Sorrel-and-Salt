@@ -103,3 +103,12 @@ export function mockGraphQLError(operationName: string, error: MockedError) {
     graphqlLink.mutation(operationName, resolver),
   );
 }
+
+/** The operation never reaches an answer: the fetch rejects, as it does offline. */
+export function mockGraphQLNoAnswer(operationName: string) {
+  const resolver = () => HttpResponse.error();
+  server.use(
+    graphqlLink.query(operationName, resolver),
+    graphqlLink.mutation(operationName, resolver),
+  );
+}

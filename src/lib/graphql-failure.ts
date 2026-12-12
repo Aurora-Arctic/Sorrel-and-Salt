@@ -1,6 +1,6 @@
 import type { ErrorOption } from 'react-hook-form';
 import { GraphQLClientError } from './graphql-client-error';
-import type { Failure, HeldBy, ValidationIssue } from './types';
+import type { Failure, HeldBy, NotDoneOptions, ValidationIssue } from './types';
 
 // One reader for a failed GraphQL request from the browser, so no form or button unpacks the error itself. Client-safe.
 // The shape it reads is in claude-docs/graphql/errors.md, "Errors".
@@ -8,9 +8,19 @@ import type { Failure, HeldBy, ValidationIssue } from './types';
 /** The one sentence for a request that got no usable answer: a network fault, a crash, a refusal with no message. */
 export const GENERIC_FAILURE = "That didn't work. Please try again.";
 
+/** The sentence for an action that got no usable answer: "The spell was not saved. Try again." `thing` opens the sentence. */
+export function notDone(thing: string, done: string, options: NotDoneOptions = {}): string {
+  const { plural = false, next = 'Try again.' } = options;
+  return `${thing} ${plural ? 'were' : 'was'} not ${done}. ${next}`;
+}
+
 /** A VALIDATION issue whose path starts with one of `fields` is a `field`; any other failure is an `alert`. */
-export function readGraphqlFailure(error: unknown, fields: readonly string[] = []): Failure {
-  if (!(error instanceof GraphQLClientError)) return { alert: GENERIC_FAILURE };
+export function readGraphqlFailure(
+  error: unknown,
+  fields: readonly string[] = [],
+  fallback: string = GENERIC_FAILURE,
+): Failure {
+  if (!(error instanceof GraphQLClientError)) return { alert: fallback };
   const first = error.errors?.[0];
   const extensions = first?.extensions as
     { code?: string; fieldErrors?: { path: (string | number)[]; message: string }[] } | undefined;
@@ -20,7 +30,7 @@ export function readGraphqlFailure(error: unknown, fields: readonly string[] = [
     );
     if (issue) return { field: { name: String(issue.path[0]), message: issue.message } };
   }
-  return { alert: first?.message || GENERIC_FAILURE };
+  return { alert: first?.message || fallback };
 }
 
 /** The code a refused request carries (`NOT_FOUND`, `VALIDATION`, ...), or undefined for any other failure. */
@@ -30,7 +40,10 @@ export function readGraphqlFailureCode(error: unknown): string | undefined {
 }
 
 /** A VALIDATION refusal gives its own list; anything else is one issue with no path. */
-export function readGraphqlIssues(error: unknown): ValidationIssue[] {
+export function readGraphqlIssues(
+  error: unknown,
+  fallback: string = GENERIC_FAILURE,
+): ValidationIssue[] {
   if (error instanceof GraphQLClientError) {
     const extensions = error.errors?.[0]?.extensions as
       { code?: string; fieldErrors?: ValidationIssue[] } | undefined;
@@ -38,12 +51,12 @@ export function readGraphqlIssues(error: unknown): ValidationIssue[] {
       return extensions.fieldErrors;
     }
   }
-  return [{ path: [], message: readGraphqlFailure(error).alert ?? GENERIC_FAILURE }];
+  return [{ path: [], message: readGraphqlFailure(error, [], fallback).alert ?? fallback }];
 }
 
-/** The one sentence to show for a failed request: the first issue of a VALIDATION refusal, else the error's own message, else GENERIC_FAILURE. */
-export function failureMessage(error: unknown): string {
-  return readGraphqlIssues(error)[0].message;
+/** The one sentence to show for a failed request: the first issue of a VALIDATION refusal, else the error's own message, else `fallback` (default GENERIC_FAILURE). */
+export function failureMessage(error: unknown, fallback: string = GENERIC_FAILURE): string {
+  return readGraphqlIssues(error, fallback)[0].message;
 }
 
 /** The compendium list's filter an IN_USE refusal carries for the entries holding the row; `undefined` for any other failure. */
@@ -59,10 +72,11 @@ export function placeServerIssues<Name extends string>(
   error: unknown,
   setError: (name: Name | 'root', error: ErrorOption) => void,
   toField: (issue: ValidationIssue) => NoInfer<Name> | undefined | false,
+  fallback: string = GENERIC_FAILURE,
 ): boolean {
   let placed = false;
   const unplaced: string[] = [];
-  for (const issue of readGraphqlIssues(error)) {
+  for (const issue of readGraphqlIssues(error, fallback)) {
     const field = toField(issue);
     if (field === false) continue;
     if (field === undefined) {

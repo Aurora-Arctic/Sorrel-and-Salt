@@ -14,4 +14,6 @@ export interface ShownSwitchProps {
   /** A visible label beside the switch; without one, `accessibleName` names it. */
   label?: string;
   accessibleName: string;
+  /** The sentence for each position when its save got no usable answer; absent, `GENERIC_FAILURE`. */
+  failure?: (on: boolean) => string;
 }

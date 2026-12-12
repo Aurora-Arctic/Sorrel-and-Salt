@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
   beginPress,
@@ -10,6 +10,8 @@ import {
   watchLoads,
 } from '../../support/preload';
 import { renderWithQuery } from '../../support/render-with-query';
+import { mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 // The date field's calendar is kept out of the compendium's and a coven's first-load scripts, and starts
 // loading before Record a Working opens: once the page is idle, and when a person points at, focuses or
@@ -64,4 +66,19 @@ describe('Record a Working on a spell card, before its dialog opens', () => {
     await waitForLoads(loaded, expect.arrayContaining(['react-day-picker']));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+});
+
+describe('Record a Working on a spell card, once its dialog opens', () => {
+  // A read that never reached the server is asked twice more, a second and then two apart, before it fails.
+  it('says the form was not loaded when its setup got no answer', async () => {
+    mockGraphQLNoAnswer('RecordWorkingSetup');
+    const { record } = await renderRecordWorking();
+
+    fireEvent.click(record);
+
+    const dialog = screen.getByRole('dialog', { name: 'Record a Working' });
+    expect(await within(dialog).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
+      NOT_DONE.workingFormLoaded,
+    );
+  }, 10_000);
 });

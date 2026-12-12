@@ -26,9 +26,11 @@ import type {
 import {
   mockGraphQLError,
   mockGraphQLMutation,
+  mockGraphQLNoAnswer,
   mockGraphQLPendingMutation,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { choose, typeIn } from '../../support/interact';
 import { renderWithQuery } from '../../support/render-with-query';
 import { filterForm } from '../../support/filter-form';
@@ -264,6 +266,20 @@ describe('Reply', () => {
     expect(sent).toEqual([
       { requestId: 'r1', body: 'Thank you, we are looking.', waitingOnSender: false },
     ]);
+  });
+
+  it('says the reply was not sent when the reply got no answer', async () => {
+    mockGraphQLNoAnswer('ReplyToSupportRequest');
+    open(ADMIN);
+    chooseReply();
+    fireEvent.change(within(dialog()).getByRole('textbox', { name: /^Your Reply/ }), {
+      target: { value: 'Thank you, we are looking.' },
+    });
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Reply' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
+    expect(router.refresh).not.toHaveBeenCalled();
   });
 
   it('marks the reply waiting on the sender when that choice is on', async () => {
@@ -687,6 +703,18 @@ describe('Issue', () => {
       { id: 'r1', issueUrl: 'https://github.com/Aurora-Arctic/Sorrel-and-Salt/issues/12' },
     ]);
   });
+
+  it('says the issue link was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('SetSupportRequestIssueUrl');
+    open(ADMIN);
+    fireEvent.change(within(dialog()).getByRole('textbox', { name: 'GitHub Issue' }), {
+      target: { value: 'https://github.com/Aurora-Arctic/Sorrel-and-Salt/issues/12' },
+    });
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Issue' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.issueLinkSaved);
+  });
 });
 
 describe('The sender', () => {
@@ -825,6 +853,15 @@ describe('Resolve', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Resolve' }));
     fireEvent.click(within(await resolveQuestion()).getByRole('button', { name: 'Resolve' }));
     await waitFor(() => expect(sent).toHaveBeenCalledTimes(1));
+  });
+
+  it('says the request was not resolved when the resolve got no answer', async () => {
+    mockGraphQLNoAnswer('ResolveSupportRequest');
+    open(ADMIN);
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Resolve' }));
+    fireEvent.click(within(await resolveQuestion()).getByRole('button', { name: 'Resolve' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestResolved);
   });
 });
 
@@ -1389,6 +1426,18 @@ describe('The composer', () => {
     await waitFor(() => expect(dialogStatus()).toHaveTextContent('Note added.'));
   });
 
+  it('says the note was not added when the note got no answer', async () => {
+    mockGraphQLNoAnswer('AddSupportInternalNote');
+    open(ADMIN);
+    fireEvent.change(within(dialog()).getByLabelText(/^Your Note/), {
+      target: { value: 'Check the log' },
+    });
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Add Note' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.noteAdded);
+  });
+
   it('shows a note on the thread with an Internal tag and a public reply without one', () => {
     open(ADMIN, {
       replies: [
@@ -1556,6 +1605,28 @@ describe('The assignee picker', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Clear Assignee' }));
 
     await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: null }]));
+  });
+
+  it('says the request was not assigned when the assignment got no answer', async () => {
+    mockGraphQLNoAnswer('AssignSupportRequest');
+    open(ADMIN, { assignee: { ...CURTIS, paused: false } });
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Clear Assignee' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.requestAssigned);
+  });
+});
+
+describe('Shared With Curators', () => {
+  it('says the visibility was not changed when the change got no answer', async () => {
+    mockGraphQLNoAnswer('SetSupportRequestCuratorVisible');
+    open(ADMIN);
+
+    fireEvent.click(within(dialog()).getByRole('switch', { name: 'Shared With Curators' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(
+      NOT_DONE.requestVisibilityChanged,
+    );
   });
 });
 

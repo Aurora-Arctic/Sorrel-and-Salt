@@ -1,4 +1,5 @@
 import type { Route } from 'next';
+import { notDone } from './graphql-failure';
 import type { UserRole } from './session';
 
 // Pure helpers for /sign-in?next=&error=, shared by the sign-in page and route protection (src/proxy.ts,
@@ -168,6 +169,12 @@ const UNLINK_ERROR_MESSAGES: Record<string, string> = {
   SESSION_NOT_FRESH:
     'Removing a sign-in method needs a recent sign-in. Sign out and sign back in, then remove it.',
 };
+
+/** Not a `notDone` sentence, whose subject is a thing: the one for a sign-out that got no answer. */
+export const SIGN_OUT_FAILED = 'You were not signed out. Try again.';
+
+/** A removal that got no answer; a refusal with an unknown code keeps `GENERIC_UNLINK_ERROR`. */
+export const UNLINK_NOT_DONE = notDone('The sign-in method', 'removed');
 
 export const GENERIC_UNLINK_ERROR = "That sign-in method couldn't be removed. Please try again.";
 

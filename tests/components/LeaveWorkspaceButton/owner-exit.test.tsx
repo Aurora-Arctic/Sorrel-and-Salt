@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import LeaveWorkspaceButton from '@/components/LeaveWorkspaceButton';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 // The requests are mocked; what the service decides is its own tests'.
 
@@ -131,26 +132,31 @@ describe('LeaveWorkspaceButton for the only owner', () => {
     });
   });
 
-  it('stays, and says so, when the leave fails after the promotion', async () => {
-    graphqlRequest.mockResolvedValueOnce({}).mockRejectedValueOnce(new Error('Forbidden'));
+  it('stays, and says the successor is a Steward but the person did not leave, when the leave after the promotion got no answer', async () => {
+    graphqlRequest
+      .mockResolvedValueOnce({})
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'));
     const dialog = await openDialog();
     choose(dialog, 'Fixture B');
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
-    expect(await within(dialog).findByRole('alert')).toBeVisible();
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      NOT_DONE.leftAfterSuccessor('Fixture B'),
+    );
     expect(graphqlRequest).toHaveBeenCalledTimes(2);
     expect(router.replace).not.toHaveBeenCalled();
   });
 
-  it('does not leave when the promotion is refused', async () => {
-    graphqlRequest.mockRejectedValueOnce(new Error('Forbidden'));
+  it('does not leave, and says the member was not made a Steward, when the promotion got no answer', async () => {
+    graphqlRequest.mockRejectedValueOnce(new TypeError('Failed to fetch'));
     const dialog = await openDialog();
     choose(dialog, 'Fixture B');
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
     const alert = await within(dialog).findByRole('alert');
+    expect(alert).toHaveTextContent(NOT_DONE.successorMade);
     expectBefore(alert, handOver(dialog));
     expect(graphqlRequest).toHaveBeenCalledTimes(1);
     expect(router.replace).not.toHaveBeenCalled();

@@ -5,6 +5,7 @@ import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import Passkeys, { ADD_FAILED } from '@/components/Passkeys';
 import { LAST_WAY_IN } from '@/components/Passkeys/refusal';
 import type { AccountPasskey } from '@/lib/types';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const addMock = vi.fn();
 const listMock = vi.fn();
@@ -80,6 +81,17 @@ describe('Passkeys', () => {
     expect(screen.queryByRole('list', { name: 'Passkeys' })).not.toBeInTheDocument();
   });
 
+  it('says the list was not loaded when the passkey was added but the re-read got no answer', async () => {
+    addMock.mockResolvedValue({ data: {} });
+    listMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    renderOnPage(<Passkeys passkeys={[]} />);
+
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyListAfterAdd);
+    expect(listMock).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps autofill off for a passkey’s name', async () => {
     renderOnPage(<Passkeys passkeys={[LAPTOP]} />);
 
@@ -107,6 +119,21 @@ describe('Passkeys', () => {
 
     await waitFor(() => expect(listed()).toEqual(['Work Laptop']));
     expect(updateMock).toHaveBeenCalledWith({ id: 'pk-laptop', name: 'Work Laptop' });
+  });
+
+  it('says the passkey was not renamed when the rename got no answer', async () => {
+    updateMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} />);
+
+    await press(screen.getByRole('button', { name: 'Rename Laptop' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Rename Passkey' });
+    fireEvent.change(within(dialog).getByRole('textbox', { name: /Name/ }), {
+      target: { value: 'Work Laptop' },
+    });
+    await press(within(dialog).getByRole('button', { name: 'Save Name' }));
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyRenamed);
+    expect(listed()).toEqual(['Laptop']);
   });
 
   it('asks before removing, and removes nothing until the question is confirmed', async () => {
@@ -150,6 +177,18 @@ describe('Passkeys', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent(LAST_WAY_IN);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(listed()).toEqual(['Laptop']);
+  });
+
+  it('says the passkey was not removed when the removal got no answer', async () => {
+    deleteMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} />);
+
+    await press(screen.getByRole('button', { name: 'Remove Laptop' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Remove Passkey' });
+    await press(within(dialog).getByRole('button', { name: 'Remove' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyRemoved);
     expect(listed()).toEqual(['Laptop']);
   });
 });

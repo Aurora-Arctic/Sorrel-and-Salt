@@ -6,7 +6,12 @@ import type {
   SetCompendiumEntryReviewedMutationVariables,
 } from '@/gql/graphql';
 import { press } from '../../support/interact';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 
@@ -98,6 +103,15 @@ describe('ReviewMark', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('No such compendium entry');
     expect(toggle()).not.toBeChecked();
     expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the review mark was not saved when the mark got no answer', async () => {
+    mockGraphQLNoAnswer('SetCompendiumEntryReviewed');
+    renderMark(null);
+
+    press(toggle());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.reviewMarkSaved);
   });
 });
 

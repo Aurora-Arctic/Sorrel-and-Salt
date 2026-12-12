@@ -11,7 +11,13 @@ import type {
   RemoveCupboardEntryMutation,
 } from '@/gql/graphql';
 import { press, expectBefore } from '../../support/interact';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { cupboardEntryFormModule } from '@/components/IngredientEntry/lazy-forms';
@@ -457,6 +463,27 @@ describe('CupboardActions', () => {
     expect(router.push).not.toHaveBeenCalled();
     expect(button('More for Testwort')).toBeInTheDocument();
     expect(button('Show the error for More for Testwort')).toBeInTheDocument();
+  });
+
+  it('says the ingredient was not removed when the remove got no answer', async () => {
+    mockGraphQLNoAnswer('RemoveCupboardEntry');
+    renderActions({ held: true });
+
+    choose('Remove');
+    press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Remove' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientRemoved);
+  });
+
+  it("says the ingredient was not made the coven's own when Make It Ours got no answer", async () => {
+    mockGraphQLNoAnswer('MakeItOurs');
+    renderActions({ held: true });
+
+    choose('Make It Ours');
+    press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Make It Ours' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientMadeOurs);
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it('shares one callout between the writes: a later refusal replaces the first, and the next press clears it', async () => {

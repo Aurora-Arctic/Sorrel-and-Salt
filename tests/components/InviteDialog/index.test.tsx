@@ -2,7 +2,12 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { beforeEach, describe, expect, it } from 'vitest';
 import InviteDialog from '@/components/InviteDialog';
 import type { CreateInvitationMutation, CreateInvitationMutationVariables } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { expectSaidInRegionFrom, statusRegionsNow } from '../../support/click-feedback';
@@ -286,6 +291,17 @@ describe('InviteDialog', () => {
     await screen.findByRole('alert');
     expect(emailField()).toHaveValue('ada@example.test');
     expect(screen.queryByRole('status')).toBeNull();
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not sent when the send got no answer', async () => {
+    mockGraphQLNoAnswer('CreateInvitation');
+    open();
+
+    typeAddress('ada@example.test');
+    fireEvent.click(send());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.invitationSent);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

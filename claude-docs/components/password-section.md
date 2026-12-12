@@ -17,7 +17,7 @@
 ### Setting a first password
 
 - **No current password is asked for**, since there is none; the account's session is the proof.
-- **The call** is the GraphQL `setPassword` mutation, because Better Auth's `setPassword` answers only on the server. Its failure is read by the shared `readGraphqlFailure(error, ['newPassword'])`, so a refusal of the password lands under the field and anything else in the alert region.
+- **The call** is the GraphQL `setPassword` mutation, because Better Auth's `setPassword` answers only on the server. Its failure is read by the shared `readGraphqlFailure(error, ['newPassword'], notDone('The password', 'set'))`, so a refusal of the password lands under the field and anything else in the alert region.
 - **Success** switches the section to the change form.
 
 ### Forgotten password

@@ -4,6 +4,7 @@ import { TERMS_LEDE, TERMS_TITLE } from './head';
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { formatAgreementVersion } from '../../lib/agreement-version';
+import { notDone } from '../../lib/graphql-failure';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
 import type { AgreementDocumentKey } from '../../lib/types';
 import { dayInUtc } from '../../lib/utc';
@@ -48,6 +49,7 @@ const TermsAgreement = ({
       window.location.assign(destination);
     },
     onRefused: setAlert,
+    fallback: notDone('Your agreement', 'recorded'),
   });
 
   // Busy through the navigation too: the page stays up until the next one loads, and a second press would ask again.

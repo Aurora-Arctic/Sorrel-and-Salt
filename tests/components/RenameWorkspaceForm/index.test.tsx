@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { RenameWorkspaceMutation, RenameWorkspaceMutationVariables } from '@/gql/graphql';
 import { COVEN_NAME_LIMIT } from '@/modules/coven/validation/workspace-name';
 import { limitMessage } from '@/lib/formats';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
@@ -148,6 +153,17 @@ describe('RenameWorkspaceForm', () => {
     submitForm();
 
     expect(await screen.findByRole('alert')).toHaveTextContent("The demo coven can't be renamed.");
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('says the coven was not renamed when the request got no answer, and goes nowhere', async () => {
+    mockGraphQLNoAnswer('RenameWorkspace');
+    renderForm();
+
+    fireEvent.change(nameField(), { target: { value: 'Fixture Renamed' } });
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.covenRenamed);
     expect(router.push).not.toHaveBeenCalled();
   });
 });
