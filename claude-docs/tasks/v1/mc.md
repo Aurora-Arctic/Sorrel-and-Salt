@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1681,3 +1681,20 @@ _Acceptance criteria:_
 _Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
+
+**M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
+
+_Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
+
+Minted on the owner's call (2026-11-03), one of six whole-site audits (M17.6 → M17.11). The existing `npm run lighthouse:seo` runs only the SEO category. An audit writes its findings to a doc and fixes nothing; each finding becomes its own task after the owner reviews it.
+
+_Acceptance criteria:_
+
+- Lighthouse runs all four of its categories (performance, accessibility, best practices and SEO) against production, signed out and signed in, at phone and desktop sizes
+- It covers one page of each kind: `/`, `/compendium`, an entry, a document, sign-in, a coven, a spell and an admin page
+- The findings, with each page's scores, are in `audits/lighthouse.md`
+- It says whether to extend `npm run lighthouse:seo` to all four categories or replace it
+- The findings doc lists each finding with where it is, why it matters and a recommended fix, ranked from most to least serious
+- Each finding is proposed as a follow-up task with a story, criteria and an estimate, and minted only after the owner approves it
+- The audit changes no code
+- `npm run format:check` and `npm run lint` pass; no test run is needed for a prose diff
