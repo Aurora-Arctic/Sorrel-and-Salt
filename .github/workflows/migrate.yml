@@ -296,7 +296,7 @@ jobs:
         run: |
           touch seed.log
           grep -E '^(UPDATED|PENDING|REFUSED|ADOPTED|RETIRED|SKIPPED|KEPT) |^  differs: ' seed.log > seed-entries.log || true
-          totals=$(grep -E '^inserted [0-9]+, skipped [0-9]+' seed.log | tail -n 1 || true)
+          totals=$(grep -E '^inserted [0-9]+, hidden [0-9]+, skipped [0-9]+' seed.log | tail -n 1 || true)
           count=$(grep -cE '^(UPDATED|PENDING|REFUSED|ADOPTED|RETIRED|SKIPPED|KEPT) ' seed-entries.log || true)
           {
             if [ "$count" -gt 0 ]; then
