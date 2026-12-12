@@ -3149,9 +3149,9 @@ The address writers are the same kind of exception: when a coven takes an addres
 
 ## The sign-in secret and the data copies in staging and hotfix previews
 
-**Researched 2026-12-12 (MC.44, from SEC-1 and SEC-21 in `claude-docs/audits/security.md`). Nothing here is built, and the owner has not chosen an option.** Two lines below are marked **OWNER TO FILL**: the owner's reads from the Neon console and of the secret. No secret value, connection string, or dashboard address appears here, only names.
+**Researched 2026-12-12 (MC.44, from SEC-1 and SEC-21 in `claude-docs/audits/security.md`). Chosen: option B, then option C (section 7). Nothing here is built.** The owner read the Neon console, the Vercel project settings, and the secret on 2026-12-12. No secret value, connection string, or dashboard address appears here, only names.
 
-The two findings meet at one point. One value of `BETTER_AUTH_SECRET` serves production, `staging`, and every hotfix preview (`claude-docs/secrets.md`), and each of those databases is, or was, a copy of production's. A copy holds production's sign-in rows, which that shared secret can turn into working cookies. Changing the secret per environment breaks the encrypted rows on a copy. Each option below is a different answer to that trade.
+The two findings meet at one point. One value of `BETTER_AUTH_SECRET` serves production, `staging`, and every hotfix preview (`claude-docs/secrets.md`). The Neon branch behind `staging` is a copy of production's database, and so is each hotfix preview's branch once N7.1 lands. A copy holds production's sign-in rows, which that shared secret can turn into working cookies. Changing the secret per environment breaks the encrypted rows on a copy. Each option below is a different answer to that trade.
 
 ### 1. Can the encrypted rows survive a change of secret?
 
@@ -3188,16 +3188,26 @@ From Neon's documentation (`https://neon.com/docs/introduction/branching`, `http
 - It has the same Postgres roles and passwords as its parent, except when the parent is a protected branch: then new passwords are generated for the roles on the child.
 - Changes to a child do not touch the parent.
 
-Local facts (text search): `staging` is made by hand as a child of the branch Neon calls `main`, which is production (`claude-docs/design-decisions/data.md`, "Neon branch strategy"). Hotfix preview branches are made by the Neon integration today and are meant to be children of production (`claude-docs/design-decisions/ci.md`, "Hosting on Vercel Pro and Neon Launch", decision 1). N7.1 moves their creation into `deploy.yml`.
+The branch Neon's Vercel integration makes for a preview is made from the project's default branch (Neon, "Connecting with the Vercel-Managed Integration", `https://neon.com/docs/guides/vercel-managed-integration`; and "Connecting with the Neon-Managed Integration", `https://neon.com/docs/guides/neon-managed-vercel-integration`, read 2026-12-12). Neither page says in so many words whether such a branch holds the parent's data or only its schema, and neither offers a setting for it. The pages call it a copy-on-write branch, and the second says "Auth data branches with your database, so each preview has its own independent user profiles and sessions", and the general branching pages above say a branch holds its parent's data unless it is made schema only. So the docs point to a full copy, but do not state it for the integration. The console does not say either. Treat `preview/staging` as a full copy until a count of its `sessions` rows shows otherwise (owner step in the build task for option C).
 
-**OWNER TO FILL (Neon console).** Not read yet. Please record, without any address or password:
+**What the owner read in the Neon console on 2026-12-12** (no address or password recorded):
 
-1. The parent branch of the branch named `staging`.
-2. The parent branch of one current hotfix preview branch (or of the newest preview branch, if no hotfix one exists).
-3. Whether the parent of each is marked protected.
-4. Whether `staging` was made from current data or schema only, and on what date.
-5. How many preview branches exist now, and whether any is older than its pull request.
-6. Whether Vercel Deployment Protection is on for Preview deployments (SEC-21's other open question).
+- Five branches exist. `main` is the default branch, carries the "Production" badge, has no parent, and was created 2026-09-09.
+- No branch is named `staging`. The staging copy is `preview/staging`, a child of `main`, created 2026-09-11 by the Vercel integration, linked to the `staging` git branch, with the "Preview" badge. It is not "made by hand" as `claude-docs/design-decisions/data.md` says.
+- No hotfix preview branch exists, and `preview/staging` is the only `preview/` branch. So the parent of a hotfix preview branch has not been seen; the integration's docs say it is the default branch, `main`.
+- Three branches, `snapshot-bf61815`, `snapshot-0b911f4`, and `snapshot-7aa9ed8`, are children of `main`, created between 2026-11-10 and 2026-11-17, and now archived for inactivity. The console records no creator. This record does not know what made them. Each is a copy of production's data as of its date and holds it until the branch is deleted.
+- No branch is protected (checked branch by branch; Neon sets protection per branch, not for the project). So a child branch has the same Postgres roles and passwords as `main`: a connection string for `preview/staging` or a snapshot, plus production's role passwords, is a way into those copies, and the roles are the same ones production uses.
+
+**What the owner read in Vercel on 2026-12-12:** Deployment Protection has Vercel Authentication on, with "Standard Protection". Password Protection is off. Trusted IPs are off (Enterprise plan only). No Protection Bypass for Automation secret exists. Per Vercel's "Deployment Protection on Vercel" (`https://vercel.com/docs/deployment-protection`, read 2026-12-12), Standard Protection protects every deployment URL except production domains, so a visitor to the staging site or a hotfix preview needs a Vercel login with access to the project. Production is public by design.
+
+What follows from the two reads:
+
+- **`preview/staging` is, until shown otherwise, a full copy of production's data**, sessions and encrypted two-factor and provider-token rows included. Production's role passwords open it too. A person who holds production's `BETTER_AUTH_SECRET` and can read its `sessions` rows can sign cookies production accepts (section 2). The shared secret makes that real today.
+- **SEC-21's open question is answered in part.** Previews need a Vercel login, so the copy's web address is not open to the public. That does not protect the database: its connection string, the role passwords, and the code that holds `BETTER_AUTH_SECRET` are not behind that login. A stale or leaked connection string is the risk, not the preview page.
+- **The three archived snapshots are a second set of production copies** that no deploy refreshes or cleans. Option C does not reach them (it clears copies the deploy makes). They need an owner decision to delete or keep.
+- **The SEC-1 secret is 64 characters of unknown origin** (section 6), so its leak path (preview code holds production's value) matters more than its length.
+
+Local facts (text search): `deploy.yml` overrides `BETTER_AUTH_SECRET` in the pulled environment file from one GitHub secret for every target (production, `staging`, hotfix), since Vercel cannot hand a Sensitive value back to CI (`.github/workflows/deploy.yml`, step "Override what the pull could not read"). Option B has to change that step to pick one of two secrets by target. `deploy.yml` does not make or reset a Neon branch today; the integration does. N7.1 moves hotfix branch creation into `deploy.yml`, and until it lands no hotfix preview copy exists to clear.
 
 ### 4. Where sign-in rows and personal details live
 
@@ -3266,57 +3276,21 @@ Risks:
 
 ### 6. The secret itself
 
-**OWNER TO FILL (the secret).** Not read. The audit and this research did not open any env file or print a value. Please check and write here, without the value:
+**What the owner read on 2026-12-12 (no value recorded):** the current `BETTER_AUTH_SECRET` is 64 characters long. Nobody knows how it was made. It was never pasted into a chat, an issue, a log, or a file in the repository. Length is not the weakness; an unknown origin is, because nobody can say it has the entropy of a random value. So SEC-1 stays Medium (`claude-docs/audits/security.md`, SEC-1). It does not become High: that needs the secret to be typed by hand or to have been pasted somewhere public.
 
-1. The length of the current `BETTER_AUTH_SECRET` in characters.
-2. How it was made: from `openssl rand`, from a password tool, or typed by hand.
-3. Whether it was ever pasted into a chat, an issue, a log, or a file in the repository.
+What this means for the build: production's secret is replaced with a newly generated value (for example `openssl rand -base64 48`), and the old value stays in `BETTER_AUTH_SECRETS` only as long as rotation needs (section 1; `claude-docs/auth/config.md`, "Rotating the secret"). After that the old value comes out of the list.
 
-If the answer to 2 is typed by hand or to 3 is yes, SEC-1 becomes High (`claude-docs/audits/security.md`, SEC-1) and the old value goes in no list at all.
+### 7. Decision
 
-### 7. Recommendation
+**Chosen: B, then C**, by the owner on 2026-12-12.
 
-**B and C**, in that order. B (two long, random, different values) is the only option that stops preview code from holding a secret production accepts, and it makes copies' encrypted rows unreadable. C then deletes those unreadable rows and the unhashed session tokens from each copy, so the copy has no sign-in state to misread, and it adds the test Keeper. A is B's first half. D is worth building only if a copy is ever shown to someone other than the owner, and then only with C. B's production half and the one-off clean of `staging` can start now; the hotfix-preview halves wait for N7.1.
+- **B: separate, long, generated secrets** for production and for previews (staging and hotfix). It is the only option that stops preview code from holding a secret production accepts.
+- **C: clear the sign-in rows** (sessions, and the encrypted two-factor and provider-token rows production's secret wrote) on each new database copy, so a copy has no sign-in state to misread.
+- **Not chosen, A** (one long secret everywhere): it leaves preview code holding the secret production accepts. B's production half does what A would do.
+- **Not chosen, D** (replace personal details on each copy): it cannot see free text typed into a coven, so it never makes a copy safe to share, and it costs 8h on top of C. Revisit it only if a copy is shown to anyone but the owner.
 
-### 8. Draft build tasks
+B's production half and `preview/staging`'s one-off clean can start now. The hotfix-preview halves wait for N7.1.
 
-**These are drafts. None is minted, and none will be until the owner approves it.** Ids and milestones are not assigned.
+### 8. Build tasks
 
-**Draft 1: Set a long random sign-in secret for production (option A, first half of B), 2h.** No dependency.
-
-- A new value, made with `openssl rand -base64 32` or longer, is set for Production in Vercel and in CI's copy, and the owner confirms its length without the value.
-- `BETTER_AUTH_SECRETS` keeps the old value only if the owner's answer in section 6 allows; otherwise rows under it are dropped and people with two-factor on re-enrol.
-- Build logs show no Better Auth warning about length or entropy for production.
-- A password sign-in and an email-change link verify on production after the deploy.
-- `claude-docs/secrets.md` and `claude-docs/auth/config.md` describe the new state and no longer call the value short.
-
-**Draft 2: Give Preview its own sign-in secret (option B, second half), 3h.** The `staging` part has no dependency; the hotfix-preview proof needs N7.1.
-
-- Preview and `staging` hold a long random value that differs from production's, and neither environment's value appears in the other's.
-- CI picks the secret by the environment it builds, and a workflow test fails if a job could read production's value for a preview build.
-- A production-session cookie is refused by `staging`, and a `staging` cookie is refused by production.
-- A hotfix preview rehearsal (after N7.1) signs a test Keeper in with a password.
-- `claude-docs/secrets.md`'s table and its "one shared secret" notes are corrected.
-
-**Draft 3: Clear the sign-in rows on `staging` once (option C, one-off), 2h.** No dependency.
-
-- A script, run once against `staging` only, deletes `sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, and `rate_limits` rows, nulls the three token columns of `accounts`, and sets `users.two_factor_enabled` false.
-- It refuses to run when the database address is production's.
-- A test Keeper can sign in on `staging` afterwards.
-- A count query run before and after shows each table empty, and the numbers go in the PR body.
-
-**Draft 4: Clear the sign-in rows on each new hotfix copy (option C, workflow), 4h.** Depends on N7.1.
-
-- The same list drives the step in `deploy.yml` and a catalogue-introspection test that fails for a table holding a session, token, or secret that the list omits (seen failing once with a table left out).
-- The step runs between branch creation and the preview's deploy, takes its address from the branch-creation step's output, and refuses production's.
-- It adds a test Keeper with a known sign-in on the copy.
-- A hotfix rehearsal shows an empty `sessions` table and a working Keeper sign-in.
-- `claude-docs/ci/deploy.md` and `claude-docs/design-decisions/data.md` describe the step.
-
-**Draft 5: Replace personal details on each new copy (option D), 8h.** Depends on N7.1 and on Draft 4.
-
-- Every column named in section 4's "Personal details" table is replaced by an invented value on the copy, the same on a second run.
-- The copy keeps `users_email_lower_case` and every unique index, and the test Keeper still signs in.
-- The coven free-text columns are replaced or emptied, or the task says in its PR which are left and why.
-- A catalogue-introspection test fails when a new text column on a personal table is not in the list.
-- Docs name the step and what it cannot hide.
+The build tasks are drafted and wait for the owner's approval; none is minted. Once minted, their ids are in `claude-docs/tasks/v1/mc.md` and `claude-docs/TASKS.md`, and this section is not edited to list them.
