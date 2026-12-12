@@ -13,6 +13,7 @@ import {
   updateDocument,
 } from '@/modules/documents';
 import { assertCurator } from '@/modules/identity';
+import { agreementVersionInForce } from '@/lib/current-agreement-version';
 import { A, B, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../../support/db/insert-document';
@@ -328,6 +329,23 @@ describe('updateDocument', () => {
     expect((refusal as ValidationError).issues.map((issue) => issue.path)).toEqual([['title']]);
     const [row] = await sql`select title from documents where id = ${disclaimerId}`;
     expect(row?.title).toBe('Fixture Disclaimer');
+  });
+
+  // The disclaimer is one the terms include, so a new version of it would ask every account to agree again.
+  it('asks no account to agree again when an agreement document is renamed', async () => {
+    const before = await agreementVersionInForce();
+    // Precondition: the disclaimer has a published version, which the agreement in force counts.
+    expect(before.disclaimer).toBe(1);
+
+    await updateDocument(asUser(E), disclaimerId, {
+      title: 'Fixture Disclaimer Renamed',
+      lede: 'What the renamed fixture disclaims.',
+    });
+
+    expect((await sql`select title from documents where id = ${disclaimerId}`)[0]?.title).toBe(
+      'Fixture Disclaimer Renamed',
+    );
+    expect(await agreementVersionInForce()).toEqual(before);
   });
 });
 

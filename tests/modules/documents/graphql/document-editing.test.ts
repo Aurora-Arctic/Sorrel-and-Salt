@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
-import { A, E, asUser } from '../../../support/as-user';
+import { A, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../../support/db/insert-document';
 import { run } from '../../../support/graphql/run';
+import { assertCurator } from '@/modules/identity';
 
 // Transport half only: field shapes and one refusal per error code. Which roles are refused is
 // services/document-editing.test.ts's; the scope refusals are tests/db/graphql-query-scopes.test.ts's
@@ -290,5 +291,28 @@ describe('updateDocument', () => {
       input: { title: 'Fixture Forged', lede: 'Forged.' },
     });
     expect(codeOf(result)).toBe('FORBIDDEN');
+  });
+
+  // Direct id: F passes the curation check, so the refusal is the keeper check of updateDocument and nothing earlier.
+  it('answers FORBIDDEN to a Curator sending the id directly, and leaves the title and lede', async () => {
+    const forged = { title: 'Fixture Forged', lede: 'Forged.' };
+    // Preconditions: the document exists under that id, and F is a curator.
+    const [before] = await sql`select title, lede from documents where id = ${documentId}`;
+    expect(before).toEqual({ title: 'Fixture Disclaimer', lede: 'What the fixture disclaims.' });
+    expect(() => assertCurator(asUser(F))).not.toThrow();
+
+    const refused = await run(asUser(F), UPDATE, { id: documentId, input: forged });
+
+    expect(codeOf(refused)).toBe('FORBIDDEN');
+    expect(refused.data).toBeNull();
+    expect((await sql`select title, lede from documents where id = ${documentId}`)[0]).toEqual(
+      before,
+    );
+    // The same request succeeds for a keeper, so the refusal was the role and not the request.
+    const allowed = await run(asUser(E), UPDATE, { id: documentId, input: forged });
+    expect(allowed.errors).toBeUndefined();
+    expect((await sql`select title, lede from documents where id = ${documentId}`)[0]).toEqual(
+      forged,
+    );
   });
 });

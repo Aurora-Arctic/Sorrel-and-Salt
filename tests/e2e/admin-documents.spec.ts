@@ -728,3 +728,48 @@ test('Add Link before the editor has ever been clicked into still adds the addre
     'https://example.com',
   );
 });
+
+// The title and lede are on the document's row: a save changes the public page at once, with no new version to publish.
+test('a keeper changes the privacy policy’s lede, and the public page shows it at once', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'a-lede-admin@admin-documents.test', ['discord'], 'admin');
+  const reader = await (await browser.newContext()).newPage();
+  const LEDE = 'Fixturewort lede from the keepers editor.';
+  const versionsOfPrivacy = () =>
+    withE2eSql(async (sql) => {
+      const [row] = await sql`
+        select d.lede, count(v.id)::int as versions
+        from documents d left join document_versions v on v.document_id = d.id and v.deleted_at is null
+        where d.key = 'privacy' and d.deleted_at is null
+        group by d.id`;
+      return row as { lede: string; versions: number };
+    });
+  const before = await versionsOfPrivacy();
+  // Precondition: the seeded lede is another, and the public page shows it.
+  expect(before.lede).not.toBe(LEDE);
+  await reader.goto('/privacy');
+  await expect(reader.getByRole('main')).toContainText(before.lede);
+  await expect(reader.getByRole('main')).not.toContainText(LEDE);
+
+  await page.goto('/keepers/documents/privacy');
+  await hydrated(page, EDITOR_TOOLBAR_BUTTON);
+  const main = page.getByRole('main');
+  const lede = main.getByRole('textbox', { name: 'Lede' });
+  const save = main.getByRole('button', { name: 'Save Title and Lede' });
+  await expect(lede).toHaveValue(before.lede);
+  await expect(save).toBeDisabled();
+
+  await lede.fill(LEDE);
+  await expect(save).toBeEnabled();
+  await save.click();
+  await expect(save).toBeDisabled();
+
+  await reader.goto('/privacy');
+  await expect(reader.getByRole('main')).toContainText(LEDE);
+  expect(await versionsOfPrivacy()).toEqual({ lede: LEDE, versions: before.versions });
+  await page.reload();
+  await expect(main.getByRole('textbox', { name: 'Lede' })).toHaveValue(LEDE);
+  await reader.context().close();
+});
