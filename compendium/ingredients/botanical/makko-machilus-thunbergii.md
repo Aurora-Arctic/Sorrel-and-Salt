@@ -19,7 +19,8 @@ references:
     supports:
       - description
   - source: wikipedia-machilus
-    nameBasis: unaudited
+    locator: prints Machilus thunbergii
+    nameBasis: stated
     supports:
       - description
 variants:

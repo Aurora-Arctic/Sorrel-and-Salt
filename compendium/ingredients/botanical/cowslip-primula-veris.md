@@ -59,8 +59,8 @@ categories:
   - Youth
 references:
   - source: cunningham-herbs
-    locator: under "Cowslip"; p. 266
-    nameBasis: unaudited
+    locator: under "Cowslip" (Primula veris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -71,8 +71,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Cowslip"
-    nameBasis: unaudited
+    locator: under "Cowslip" (Primula veris)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -84,8 +84,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 700; p. xxii
-    nameBasis: unaudited
+    locator: p. 700, which prints Primula veris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -104,20 +104,20 @@ variants:
       - yellow
     references:
       - source: ahpa-safety
-        locator: p. 700
-        nameBasis: unaudited
+        locator: p. 700, which prints Primula veris
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Cowslip"
-        nameBasis: unaudited
+        locator: under "Cowslip" (Primula veris)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
-        locator: under "Cowslip"
-        nameBasis: unaudited
+        locator: under "Cowslip" (Primula veris)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-primula-veris
@@ -130,8 +130,8 @@ variants:
     safetyNotes: Too much of the root may cause an upset stomach, nausea, vomiting, or diarrhoea. Unlike the leaf, the underground parts contain no primin, the Primula skin sensitiser, so no skin effects are expected from taking the root by mouth.
     references:
       - source: ahpa-safety
-        locator: p. 700
-        nameBasis: unaudited
+        locator: p. 700, which prints Primula veris
+        nameBasis: stated
         supports:
           - form
           - safetyNotes

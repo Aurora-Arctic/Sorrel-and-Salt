@@ -70,14 +70,16 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 523
-    nameBasis: unaudited
+    locator: p. 523, which prints Linum usitatissimum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
   - source: northcote-herbs
     locator: p. 181
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Flax-flowers
+    resolvedBy: wikipedia-flax
     supports:
       - description
   - source: wikipedia-flax
@@ -109,8 +111,8 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 523; p. xxii
-        nameBasis: unaudited
+        locator: p. 523, which prints Linum usitatissimum; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -139,7 +141,9 @@ variants:
           - colours
       - source: northcote-herbs
         locator: p. 181
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Flax-flowers
+        resolvedBy: wikipedia-flax
         supports:
           - form
           - description

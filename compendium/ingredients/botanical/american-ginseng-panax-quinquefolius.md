@@ -29,8 +29,8 @@ categories:
   - Beauty
 references:
   - source: cunningham-herbs
-    locator: under "Ginseng, American"
-    nameBasis: unaudited
+    locator: under "Ginseng, American" (Panax quinquefolius)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -39,8 +39,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Ginseng"
-    nameBasis: unaudited
+    locator: under "Ginseng" (Panax quinquefolius)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -50,14 +50,16 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: p. 625; p. xxii
-    nameBasis: unaudited
+    locator: p. 625, which prints Panax quinquefolius; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-ginseng
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Panax quinquefolium
+    resolvedBy: wikipedia-american-ginseng
     supports:
       - folkNames
   - source: wikipedia-american-ginseng
@@ -70,22 +72,24 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 625
-        nameBasis: unaudited
+        locator: p. 625, which prints Panax quinquefolius
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Ginseng, American"
-        nameBasis: unaudited
+        locator: under "Ginseng, American" (Panax quinquefolius)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Ginseng"
-        nameBasis: unaudited
+        locator: under "Ginseng" (Panax quinquefolius)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-ginseng
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Panax quinquefolium
+        resolvedBy: wikipedia-american-ginseng
         supports:
           - form
 ---

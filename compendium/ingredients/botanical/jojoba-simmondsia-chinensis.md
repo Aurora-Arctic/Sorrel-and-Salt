@@ -2,7 +2,8 @@
 status: approved
 nomenclature: botanical
 canonicalName: Simmondsia chinensis
-safetyNotes: It is unsafe to eat. Kynes says jojoba is unsafe to ingest. Wikipedia says that in large quantities jojoba seed meal is toxic to many mammals, because of simmondsin, and that the indigestible wax acts as a laxative in humans.
+safetyNotes: It is unsafe to eat. Kynes says jojoba is unsafe to ingest. Wikipedia says that in large quantities jojoba seed meal is toxic to many mammals, because of simmondsin, and that the indigestible wax acts as a laxative in humans. Minckler and colleagues report a man who had diarrhoea, body aches, and restlessness after eating five tablespoons of homemade jojoba seed butter. They say simmondsin, found in the seed meal, has been shown to be toxic in animal studies.
+toxic: true
 elements:
   - water
 celestialBodies:
@@ -41,7 +42,14 @@ references:
       - nomenclature
       - folkNames
       - safetyNotes
+      - toxic
       - description
+  - source: minckler-2017-jojoba-butter
+    nameBasis: resolved
+    headedAs: Jojoba (Simmondsia chinenesis)
+    resolvedBy: wikipedia-simmondsia
+    supports:
+      - safetyNotes
 variants:
   - form: Seed
     description: Kynes sells jojoba seeds and seed oil, burns a candle dressed with the oil for love, and places bowls of seeds around the home.

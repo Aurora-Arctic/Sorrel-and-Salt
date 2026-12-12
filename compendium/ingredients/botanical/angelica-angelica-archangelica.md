@@ -46,8 +46,8 @@ substitutes:
   - name: American Angelica
 references:
   - source: cunningham-herbs
-    locator: under "Angelica"; p. 266
-    nameBasis: unaudited
+    locator: under "Angelica" (Angelica archangelica); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -58,8 +58,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Angelica"
-    nameBasis: unaudited
+    locator: under "Angelica" (Angelica archangelica)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -70,21 +70,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 69–70; p. xxii
-    nameBasis: unaudited
+    locator: pp. 69–70, which prints Angelica archangelica; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
-  - source: culpeper-herbal
-    locator: under "Angelica"
-    nameBasis: unaudited
-    supports:
-      - celestialBodies
-      - zodiacSigns
-      - description
   - source: grieve-angelica
-    nameBasis: unaudited
+    locator: prints Angelica Archangelica
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -92,7 +86,9 @@ references:
       - substitutes
   - source: northcote-herbs
     locator: pp. 48–50
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Angelica (Archangelica officinalis)
+    resolvedBy: wikipedia-angelica-archangelica
     supports:
       - description
   - source: wikipedia-angelica-archangelica
@@ -105,30 +101,32 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 69
-        nameBasis: unaudited
+        locator: p. 69, which prints Angelica archangelica
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Angelica"
-        nameBasis: unaudited
+        locator: under "Angelica" (Angelica archangelica)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-angelica
-        nameBasis: unaudited
+        locator: prints Angelica Archangelica
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
     description: Smoking angelica leaves is said to bring visions. Being aromatic, the dried leaves were also used to make hop bitters, and an infusion of them was drunk as a strengthening tonic.
     references:
       - source: cunningham-herbs
-        locator: under "Angelica"
-        nameBasis: unaudited
+        locator: under "Angelica" (Angelica archangelica)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-angelica
-        nameBasis: unaudited
+        locator: prints Angelica Archangelica
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,4 +134,4 @@ variants:
 
 # Angelica
 
-Angelica is a tall biennial of the carrot family, Apiaceae, growing wild through the far north of Europe, from Russia and Scandinavia to Greenland, the Faroes, and Iceland, always in damp ground near water. In its first year it makes only leaves; in its second a fluted stem rises as high as two and a half metres, carrying round heads of small greenish-yellow flowers. Grown as a vegetable and a medicine since the tenth century and taken up in Sámi cooking, it flavours gin and liqueurs such as Chartreuse and Bénédictine, and its stems are candied. It looks like several poisonous members of its family, so a wild plant must be identified with certainty. Northern European folklore held it a guard against contagion and enchantment. Grieve gives the belief that it blooms on the feast of Michael the Archangel and so keeps off evil spirits and witchcraft, and its old name, Root of the Holy Ghost. Anglo-Saxons wore the root on a string against spells, and it shielded cattle from elf shot. Lapland poets were crowned with it, and the Cherokee and Delaware used it against evil spirits. Culpeper placed it under the Sun in Leo. Cunningham says it goes into protection and exorcism incenses, is sprinkled round a house to keep evil out, and in a bath lifts curses and hexes. Burning the root breaks a hex and consecrates ritual space.
+Angelica is a tall biennial of the carrot family, Apiaceae, growing wild through the far north of Europe, from Russia and Scandinavia to Greenland, the Faroes, and Iceland, always in damp ground near water. In its first year it makes only leaves; in its second a fluted stem rises as high as two and a half metres, carrying round heads of small greenish-yellow flowers. Grown as a vegetable and a medicine since the tenth century and taken up in Sámi cooking, it flavours gin and liqueurs such as Chartreuse and Bénédictine, and its stems are candied. It looks like several poisonous members of its family, so a wild plant must be identified with certainty. Northern European folklore held it a guard against contagion and enchantment. Grieve gives the belief that it blooms on the feast of Michael the Archangel and so keeps off evil spirits and witchcraft, and its old name, Root of the Holy Ghost. Anglo-Saxons wore the root on a string against spells, and it shielded cattle from elf shot. Lapland poets were crowned with it, and the Cherokee and Delaware used it against evil spirits. Cunningham says it goes into protection and exorcism incenses, is sprinkled round a house to keep evil out, and in a bath lifts curses and hexes. Burning the root breaks a hex and consecrates ritual space.

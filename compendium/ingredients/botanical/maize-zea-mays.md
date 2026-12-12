@@ -59,8 +59,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Zea mays)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -71,8 +71,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 947–948; p. xxii
-    nameBasis: unaudited
+    locator: pp. 947–948, which prints Zea mays; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -102,8 +102,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Zea mays)
+        nameBasis: stated
         supports:
           - form
           - description

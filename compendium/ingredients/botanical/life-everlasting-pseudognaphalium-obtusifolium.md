@@ -21,8 +21,8 @@ categories:
   - Purification
 references:
   - source: kynes-plants
-    locator: under "Life Everlasting"
-    nameBasis: unaudited
+    locator: under "Life Everlasting" (Pseudognaphalium obtusifolium)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -44,8 +44,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Life Everlasting"
-        nameBasis: unaudited
+        locator: under "Life Everlasting" (Pseudognaphalium obtusifolium)
+        nameBasis: stated
         supports:
           - form
           - description

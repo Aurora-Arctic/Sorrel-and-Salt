@@ -44,8 +44,8 @@ categories:
   - Snake Repelling
 references:
   - source: cunningham-herbs
-    locator: under "Lemongrass"; p. 266
-    nameBasis: unaudited
+    locator: under "Lemongrass" (Cymbopogon citratus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -54,8 +54,8 @@ references:
       - categories
       - safetyNotes
   - source: kynes-plants
-    locator: under "Lemongrass"
-    nameBasis: unaudited
+    locator: under "Lemongrass" (C. citratus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -65,15 +65,15 @@ references:
       - categories
       - folkNames
   - source: ahpa-safety
-    locator: pp. 297–299; p. xxii
-    nameBasis: unaudited
+    locator: pp. 297–299, which prints Cymbopogon citratus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: kynes-remedies
-    locator: pp. 234–235
-    nameBasis: unaudited
+    locator: pp. 234–235, which prints Cymbopogon citratus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -89,8 +89,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 297
-        nameBasis: unaudited
+        locator: p. 297, which prints Cymbopogon citratus
+        nameBasis: stated
         supports:
           - form
   - form: Stem
@@ -102,8 +102,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lemongrass"
-        nameBasis: unaudited
+        locator: under "Lemongrass" (C. citratus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,13 +112,13 @@ variants:
     safetyNotes: In a test of fragrance-sensitive volunteers the oil caused reactions in 1.6% of them, and applied undiluted to broken rabbit skin it was moderately irritating, though a 4% dilution caused no irritation in a patch test.
     references:
       - source: ahpa-safety
-        locator: pp. 298–299
-        nameBasis: unaudited
+        locator: pp. 298–299, which prints Cymbopogon citratus
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: kynes-plants
-        locator: under "Lemongrass"
-        nameBasis: unaudited
+        locator: under "Lemongrass" (C. citratus)
+        nameBasis: stated
         supports:
           - form
           - description

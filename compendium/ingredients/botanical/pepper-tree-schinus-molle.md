@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Schinus molle
-safetyNotes: Wikipedia says the fruit and leaves of Schinus molle are potentially poisonous to poultry, pigs, and possibly calves, and that there are records of young children who vomited and had diarrhoea after eating the fruit.
+safetyNotes: Wikipedia says there are records of young children who vomited and had diarrhoea after eating the fruit.
 elements:
   - fire
 celestialBodies:

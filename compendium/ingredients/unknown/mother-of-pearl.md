@@ -19,7 +19,6 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 116
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
@@ -27,7 +26,6 @@ references:
       - celestialBodies
       - categories
   - source: wikipedia-nacre
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
@@ -38,11 +36,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 116
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-nacre
-        nameBasis: unaudited
         supports:
           - form
 ---

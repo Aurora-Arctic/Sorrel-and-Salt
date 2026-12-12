@@ -29,20 +29,25 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 66, 68
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Moss Agate
+    resolvedBy: wikipedia-agate
     supports:
       - elements
       - categories
       - description
   - source: hall-crystal-bible
     locator: 'under "Agate: Moss Agate"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Agate: Moss Agate'
+    resolvedBy: wikipedia-agate
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-moss-agate
-    nameBasis: unaudited
+    locator: prints Moss agate
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -60,7 +65,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Agate: Moss Agate"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Agate: Moss Agate'
+        resolvedBy: wikipedia-agate
         supports:
           - form
           - description

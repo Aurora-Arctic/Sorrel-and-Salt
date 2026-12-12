@@ -55,7 +55,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Daisy"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Daisy (Bellis perenis)
+    resolvedBy: wikipedia-bellis-perennis
     supports:
       - elements
       - celestialBodies
@@ -66,8 +68,8 @@ references:
       - toxic
       - description
   - source: kynes-plants
-    locator: under "Daisy"
-    nameBasis: unaudited
+    locator: under "Daisy" (Bellis perennis)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -94,13 +96,15 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Daisy"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Daisy (Bellis perenis)
+        resolvedBy: wikipedia-bellis-perennis
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Daisy"
-        nameBasis: unaudited
+        locator: under "Daisy" (Bellis perennis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -114,13 +118,15 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Daisy"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Daisy (Bellis perenis)
+        resolvedBy: wikipedia-bellis-perennis
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Daisy"
-        nameBasis: unaudited
+        locator: under "Daisy" (Bellis perennis)
+        nameBasis: stated
         supports:
           - form
           - description

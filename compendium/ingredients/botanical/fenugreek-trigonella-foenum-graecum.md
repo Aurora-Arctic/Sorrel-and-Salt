@@ -33,15 +33,17 @@ references:
       - description
       - categories
   - source: ahpa-safety
-    locator: pp. 880–881; p. xxii
-    nameBasis: unaudited
+    locator: pp. 880–881, which prints Trigonella foenum-graecum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: northcote-herbs
     locator: pp. 57–58
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fenugreek (Trigonella fcenum gracum)
+    resolvedBy: wikipedia-fenugreek
     supports:
       - description
   - source: wikipedia-fenugreek
@@ -61,8 +63,8 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 880
-        nameBasis: unaudited
+        locator: p. 880, which prints Trigonella foenum-graecum
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-fenugreek
@@ -74,7 +76,9 @@ variants:
     references:
       - source: northcote-herbs
         locator: p. 57
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Fenugreek (Trigonella fcenum gracum)
+        resolvedBy: wikipedia-fenugreek
         supports:
           - form
           - description

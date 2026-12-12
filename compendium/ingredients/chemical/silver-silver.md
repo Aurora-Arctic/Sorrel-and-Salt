@@ -26,8 +26,8 @@ categories:
   - Dream Work
 references:
   - source: cunningham-crystals
-    locator: pp. 169–171
-    nameBasis: unaudited
+    locator: pp. 169–171, which prints SILVER
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -45,8 +45,8 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: pp. 169–171
-        nameBasis: unaudited
+        locator: pp. 169–171, which prints SILVER
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-silver
@@ -57,8 +57,8 @@ variants:
     description: 'Because silver has so long been money, Cunningham uses a silver coin in money-drawing work: empowered, then set in or under a candleholder while a green candle burns. He notes that only American dimes minted before 1965 are wholly silver.'
     references:
       - source: cunningham-crystals
-        locator: pp. 170–171
-        nameBasis: unaudited
+        locator: pp. 170–171, which prints Silver
+        nameBasis: stated
         supports:
           - form
           - description
@@ -66,8 +66,8 @@ variants:
     description: Cunningham describes silver bells rung in Wiccan ritual to invoke the Goddess, the bell itself being one of her symbols and silver her metal.
     references:
       - source: cunningham-crystals
-        locator: p. 169
-        nameBasis: unaudited
+        locator: p. 169, which prints SILVER
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,8 +75,8 @@ variants:
     description: Cunningham says silver lockets guard small children in China, that French couples about to marry are protected by a silver chain, and that silver crescents, whose horns are said to turn evil back, are worn worldwide.
     references:
       - source: cunningham-crystals
-        locator: pp. 169–170
-        nameBasis: unaudited
+        locator: pp. 169–170, which prints SILVER
+        nameBasis: stated
         supports:
           - form
           - description

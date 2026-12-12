@@ -12,14 +12,12 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 171
-    nameBasis: unaudited
     supports:
       - elements
       - celestialBodies
       - categories
       - description
   - source: wikipedia-steel
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -27,11 +25,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 171
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-steel
-        nameBasis: unaudited
         supports:
           - form
   - form: Charm
@@ -39,7 +35,6 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 171
-        nameBasis: unaudited
         supports:
           - form
           - description

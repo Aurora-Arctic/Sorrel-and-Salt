@@ -37,8 +37,8 @@ categories:
   - Banishing
 references:
   - source: cunningham-herbs
-    locator: under "Lilac"; p. 266
-    nameBasis: unaudited
+    locator: under "Lilac" (Syringa vulgaris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -47,8 +47,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Lilac"
-    nameBasis: unaudited
+    locator: under "Lilac" (Syringa vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -71,14 +71,14 @@ variants:
       - purple
     references:
       - source: cunningham-herbs
-        locator: under "Lilac"
-        nameBasis: unaudited
+        locator: under "Lilac" (Syringa vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lilac"
-        nameBasis: unaudited
+        locator: under "Lilac" (Syringa vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -93,8 +93,8 @@ variants:
     description: Kynes suggests keeping a lilac twig in your workspace to encourage inspiration.
     references:
       - source: kynes-plants
-        locator: under "Lilac"
-        nameBasis: unaudited
+        locator: under "Lilac" (Syringa vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description

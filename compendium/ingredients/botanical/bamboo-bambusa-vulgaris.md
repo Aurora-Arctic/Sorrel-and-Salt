@@ -36,16 +36,16 @@ categories:
   - Adaptability
 references:
   - source: cunningham-herbs
-    locator: under "Bamboo"; p. 266
-    nameBasis: unaudited
+    locator: under "Bamboo" (Bambusa vulgaris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - categories
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Bamboo"
-    nameBasis: unaudited
+    locator: under "Bamboo" (Bambusa vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -66,13 +66,13 @@ variants:
   - form: Wood
     references:
       - source: cunningham-herbs
-        locator: under "Bamboo"
-        nameBasis: unaudited
+        locator: under "Bamboo" (Bambusa vulgaris)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Bamboo"
-        nameBasis: unaudited
+        locator: under "Bamboo" (Bambusa vulgaris)
+        nameBasis: stated
         supports:
           - form
 ---

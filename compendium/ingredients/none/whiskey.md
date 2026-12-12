@@ -8,25 +8,21 @@ folkNames:
   - Usquebaugh
 references:
   - source: wikipedia-whisky
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
       - colours
       - folkNames
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
     supports:
       - description
 variants:
   - form: Spirit
     references:
       - source: wikipedia-whisky
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
         supports:
           - form
 ---

@@ -65,15 +65,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 474; p. xxii
-    nameBasis: unaudited
+    locator: p. 474, which prints Inula helenium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 56–57
-    nameBasis: unaudited
+    locator: pp. 56–57, which prints Inula Helenium
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-elecampane
@@ -88,8 +88,8 @@ variants:
     safetyNotes: Large doses may cause vomiting, diarrhoea, cramping, and symptoms of paralysis.
     references:
       - source: ahpa-safety
-        locator: p. 474
-        nameBasis: unaudited
+        locator: p. 474, which prints Inula helenium
+        nameBasis: stated
         supports:
           - form
           - safetyNotes

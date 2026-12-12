@@ -59,8 +59,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 1; p. xxii
-    nameBasis: unaudited
+    locator: p. 1, which prints Abies balsamea (L.) Mill.; p. xxii
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-fir
@@ -82,8 +82,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 1
-        nameBasis: unaudited
+        locator: p. 1, which prints Abies balsamea (L.) Mill.
+        nameBasis: stated
         supports:
           - form
 ---

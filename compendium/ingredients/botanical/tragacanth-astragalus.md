@@ -24,21 +24,25 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Tragacanth Gum"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Tragacanth Gum
+    resolvedBy: wikipedia-tragacanth
     supports:
       - description
       - elements
       - celestialBodies
       - categories
   - source: wikipedia-tragacanth
-    nameBasis: unaudited
+    locator: prints Astragalus
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - description
       - folkNames
   - source: grieve-tragacanth
-    nameBasis: unaudited
+    locator: prints Astragalus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -55,28 +59,34 @@ variants:
   - form: Resin
     references:
       - source: wikipedia-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
       - source: grieve-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
         locator: under "Tragacanth Gum"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Tragacanth Gum
+        resolvedBy: wikipedia-tragacanth
         supports:
           - form
   - form: Powder
     description: The dried flakes can be ground to a powder, and powders built on tragacanth were once called diatragacanth. Grieve records a compound tragacanth powder in the British Pharmacopoeia.
     references:
       - source: wikipedia-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
           - description

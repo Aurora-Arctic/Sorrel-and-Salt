@@ -14,8 +14,8 @@ categories:
   - Luck
 references:
   - source: cunningham-crystals
-    locator: pp. 171–172
-    nameBasis: unaudited
+    locator: pp. 171–172, which prints TIN
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -32,8 +32,8 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: pp. 171–172
-        nameBasis: unaudited
+        locator: pp. 171–172, which prints TIN
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-tin
@@ -44,8 +44,8 @@ variants:
     description: Cunningham has tin carried as a good-luck piece, or shaped into tiny talismans, such as minutely carved images of dollar bills, to draw money.
     references:
       - source: cunningham-crystals
-        locator: p. 172
-        nameBasis: unaudited
+        locator: p. 172, which prints Tin
+        nameBasis: stated
         supports:
           - form
           - description

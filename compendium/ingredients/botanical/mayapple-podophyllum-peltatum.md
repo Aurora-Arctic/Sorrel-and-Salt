@@ -28,8 +28,8 @@ categories:
   - Negativity
 references:
   - source: cunningham-herbs
-    locator: under "May Apple"; Part II, How to Read the Entries
-    nameBasis: unaudited
+    locator: under "May Apple" (Podophyllum peltatum); Part II, How to Read the Entries
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -40,8 +40,8 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Mayapple"
-    nameBasis: unaudited
+    locator: under "Mayapple" (Podophyllum peltatum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 684–686; p. xxii
-    nameBasis: unaudited
+    locator: pp. 684–686, which prints Podophyllum peltatum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -71,15 +71,15 @@ variants:
     safetyNotes: Applying the fresh or dried root to the skin again and again may cause irritation followed by festering, and the fresh or recently dried root has been described as an irritant poison. Workers processing dried mayapple or its resin have suffered irritation of the mucous membranes, including inflamed eyes.
     references:
       - source: ahpa-safety
-        locator: pp. 684–686
-        nameBasis: unaudited
+        locator: pp. 684–686, which prints Podophyllum peltatum
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -99,8 +99,8 @@ variants:
           - toxic
           - colours
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - description
           - safetyNotes

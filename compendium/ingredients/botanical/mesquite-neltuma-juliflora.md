@@ -36,7 +36,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Mesquite"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Mesquite (Prosopis juliflora)
+    resolvedBy: wikipedia-neltuma-juliflora
     supports:
       - elements
       - celestialBodies
@@ -45,7 +47,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Mesquite"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Mesquite (Acacia juliflora)
+    resolvedBy: wikipedia-neltuma-juliflora
     supports:
       - elements
       - celestialBodies
@@ -66,13 +70,17 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Mesquite"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Mesquite (Prosopis juliflora)
+        resolvedBy: wikipedia-neltuma-juliflora
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Mesquite"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Mesquite (Acacia juliflora)
+        resolvedBy: wikipedia-neltuma-juliflora
         supports:
           - form
           - description
@@ -89,7 +97,9 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Mesquite"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Mesquite (Acacia juliflora)
+        resolvedBy: wikipedia-neltuma-juliflora
         supports:
           - form
           - description

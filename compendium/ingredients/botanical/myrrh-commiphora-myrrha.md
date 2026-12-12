@@ -58,8 +58,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Myrrh"
-    nameBasis: unaudited
+    locator: under "Myrrh" (Commiphora myrrha)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -69,8 +69,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Myrrh"
-    nameBasis: unaudited
+    locator: under "Myrrh" (Commiphora myrrha)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -88,17 +88,19 @@ references:
       - description
       - folkNames
   - source: wikipedia-myrrh
-    nameBasis: unaudited
+    locator: prints Commiphora myrrha
+    nameBasis: stated
     supports:
       - description
   - source: grieve-myrrh
-    nameBasis: unaudited
+    locator: prints Commiphora myrrha
+    nameBasis: stated
     supports:
       - canonicalName
       - description
   - source: ahpa-safety
-    locator: p. 255
-    nameBasis: unaudited
+    locator: p. 255, which prints Commiphora myrrha (Nees) Engl.
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -112,42 +114,45 @@ variants:
     safetyNotes: 'The AHPA handbook rates myrrh gum resin Safety Class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Kynes calls myrrh a potential abortifacient, and Cunningham marks it not to be taken internally in pregnancy. Doses above 2 to 4 grams may irritate the kidneys and cause diarrhoea. Contact dermatitis and wider allergic reactions have been reported, and its bitter taste may bring on nausea and vomiting in people with sensitive stomachs. Its safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
-        locator: p. 255
-        nameBasis: unaudited
+        locator: p. 255, which prints Commiphora myrrha (Nees) Engl.
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Myrrh"
-        nameBasis: unaudited
+        locator: under "Myrrh" (Commiphora myrrha)
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Myrrh"; p. 266
-        nameBasis: unaudited
+        locator: under "Myrrh" (Commiphora myrrha); p. 266
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-myrrh
-        nameBasis: unaudited
+        locator: prints Commiphora myrrha
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: Grieve describes the oil of myrrh as thick and pale yellow. Oil of myrrh appears in the Book of Esther as part of a six-month purification, and the Eastern Orthodox Church uses oil scented with myrrh for chrismation. Kynes suggests diffusing a little of the essential oil during meditation to help release emotional or spiritual blockages, opening the way to healing and transformation.
     references:
       - source: wikipedia-myrrh
-        nameBasis: unaudited
+        locator: prints Commiphora myrrha
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Myrrh"
-        nameBasis: unaudited
+        locator: under "Myrrh" (Commiphora myrrha)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-myrrh
-        nameBasis: unaudited
+        locator: prints Commiphora myrrha
+        nameBasis: stated
         supports:
           - description
 ---

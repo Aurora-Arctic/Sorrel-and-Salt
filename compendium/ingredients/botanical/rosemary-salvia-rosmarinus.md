@@ -83,12 +83,16 @@ references:
       - categories
   - source: ahpa-safety
     locator: pp. 748–749; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rosmarinus officinalis L.
+    resolvedBy: wikipedia-rosemary
     supports:
       - safetyNotes
   - source: kynes-remedies
     locator: p. 220
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rosemary (Rosmarinus officinalis)
+    resolvedBy: wikipedia-rosemary
     supports:
       - safetyNotes
       - folkNames
@@ -112,7 +116,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 748
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rosmarinus officinalis L.
+        resolvedBy: wikipedia-rosemary
         supports:
           - form
       - source: wikipedia-rosemary
@@ -169,7 +175,9 @@ variants:
           - colours
       - source: kynes-remedies
         locator: p. 220
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rosemary (Rosmarinus officinalis)
+        resolvedBy: wikipedia-rosemary
         supports:
           - form
   - form: Oil
@@ -204,7 +212,9 @@ variants:
           - categories
       - source: ahpa-safety
         locator: p. 749
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rosmarinus officinalis L.
+        resolvedBy: wikipedia-rosemary
         supports:
           - safetyNotes
   - form: Wood

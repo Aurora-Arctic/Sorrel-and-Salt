@@ -21,15 +21,13 @@ references:
       - safetyNotes
       - folkNames
   - source: wikipedia-sugar
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sugar
+    resolvedBy: wikipedia-sucrose
     supports:
       - description
       - colours
       - folkNames
-  - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
-    supports:
-      - description
 variants:
   - form: Powder
     description: Refined sucrose is sold as colourless crystals or a white powder. Milled sugars such as powdered or icing sugar are ground fine and used for dusting food and in baking and confectionery.
@@ -41,7 +39,9 @@ variants:
           - form
           - description
       - source: wikipedia-sugar
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sugar
+        resolvedBy: wikipedia-sucrose
         supports:
           - form
           - description
@@ -50,7 +50,9 @@ variants:
     description: Invert syrup, or invert sugar, is a mixture of glucose and fructose made by heating granulated sugar in water; it is used in breads, cakes, and drinks to adjust sweetness, keep them moist, and stop sugar crystallising. Molasses and treacle are the by-products left when sugar is taken out of cane or beet juice, and go into baked goods and sweets such as toffee and liquorice.
     references:
       - source: wikipedia-sugar
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sugar
+        resolvedBy: wikipedia-sucrose
         supports:
           - form
           - description
@@ -58,4 +60,4 @@ variants:
 
 # Sugar
 
-Table sugar is sucrose, a double sugar in which one unit of glucose is bound to one of fructose. Plants make it and store it in their roots, fruits, and nectar, and for food it is drawn chiefly from sugarcane, grown in the tropics, and sugar beet, grown in cooler climates. Raw cane sugar is washed, dissolved, passed over carbon to take out its colour, then boiled down under vacuum, and crystallised. Refined white sugar is more than 99.7% sucrose, and cane and beet sugar are chemically the same. The English word goes back through Latin, Arabic, and Persian to the Sanskrit śarkarā, and sugar was first made from cane in the Indian subcontinent. Arabs brought it to Sicily and Spain, Columbus took it to the Americas, and Prussia began making it from beet in 1801. By the nineteenth century it was a household staple, and its spread was closely tied to colonisation and to slavery. White was not always the ideal: in India, where sugar often has a place in religious observance, sugar used for ritual purity must not be white. In Hoodoo, sugar water is the traditional filling of the honey or sweetening jar, made to sweeten a person or a situation in the maker's favour.
+Table sugar is sucrose, a double sugar in which one unit of glucose is bound to one of fructose. Plants make it and store it in their roots, fruits, and nectar, and for food it is drawn chiefly from sugarcane, grown in the tropics, and sugar beet, grown in cooler climates. Raw cane sugar is washed, dissolved, passed over carbon to take out its colour, then boiled down under vacuum, and crystallised. Refined white sugar is more than 99.7% sucrose, and cane and beet sugar are chemically the same. The English word goes back through Latin, Arabic, and Persian to the Sanskrit śarkarā, and sugar was first made from cane in the Indian subcontinent. Arabs brought it to Sicily and Spain, Columbus took it to the Americas, and Prussia began making it from beet in 1801. By the nineteenth century it was a household staple, and its spread was closely tied to colonisation and to slavery. White was not always the ideal: in India, where sugar often has a place in religious observance, sugar used for ritual purity must not be white.

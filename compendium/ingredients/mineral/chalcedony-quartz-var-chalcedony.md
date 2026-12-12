@@ -30,7 +30,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 82
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Chalcedony
+    resolvedBy: wikipedia-chalcedony
     supports:
       - elements
       - celestialBodies
@@ -74,7 +76,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 82
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Chalcedony
+        resolvedBy: wikipedia-chalcedony
         supports:
           - form
           - description
@@ -86,7 +90,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 82
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Chalcedony
+        resolvedBy: wikipedia-chalcedony
         supports:
           - form
           - description

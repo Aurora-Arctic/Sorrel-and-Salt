@@ -30,8 +30,8 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Mushroom"
-    nameBasis: unaudited
+    locator: under "Mushroom" (Marasmius oreades)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -54,8 +54,8 @@ variants:
     description: 'The caps are the part kept: threaded on strings and dried, they store well. Kynes sets a circle of dried mushroom caps on the altar or table during divination to strengthen psychic awareness.'
     references:
       - source: kynes-plants
-        locator: under "Mushroom"
-        nameBasis: unaudited
+        locator: under "Mushroom" (Marasmius oreades)
+        nameBasis: stated
         supports:
           - form
           - description

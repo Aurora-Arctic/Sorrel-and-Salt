@@ -33,7 +33,9 @@ references:
       - categories
   - source: ahpa-safety
     locator: pp. 439–440; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Hepatica spp.
+    resolvedBy: wikipedia-anemone-hepatica
     supports:
       - description
       - safetyNotes
@@ -48,7 +50,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 439
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Hepatica spp.
+        resolvedBy: wikipedia-anemone-hepatica
         supports:
           - form
 ---

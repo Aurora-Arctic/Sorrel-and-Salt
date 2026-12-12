@@ -34,8 +34,8 @@ categories:
   - Emotions
 references:
   - source: kynes-plants
-    locator: under "Fairy Wand"
-    nameBasis: unaudited
+    locator: under "Fairy Wand" (Chamaelirium luteum)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -45,8 +45,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 193–194; p. xxii
-    nameBasis: unaudited
+    locator: pp. 193–194, which prints Chamaelirium luteum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -62,21 +62,21 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 193
-        nameBasis: unaudited
+        locator: p. 193, which prints Chamaelirium luteum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Fairy Wand"
-        nameBasis: unaudited
+        locator: under "Fairy Wand" (Chamaelirium luteum)
+        nameBasis: stated
         supports:
           - form
   - form: Powder
     description: 'Kynes sells the root powdered and uses it in a private farewell to someone who has died: a cup of the powder is held between the hands while saying goodbye, then scattered over the grave.'
     references:
       - source: kynes-plants
-        locator: under "Fairy Wand"
-        nameBasis: unaudited
+        locator: under "Fairy Wand" (Chamaelirium luteum)
+        nameBasis: stated
         supports:
           - form
           - description

@@ -7,20 +7,17 @@ categories:
   - Protection
 references:
   - source: wikipedia-goofer-dust
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
       - categories
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
     supports:
       - description
 variants:
   - form: Powder
     references:
       - source: wikipedia-goofer-dust
-        nameBasis: unaudited
         supports:
           - form
 ---

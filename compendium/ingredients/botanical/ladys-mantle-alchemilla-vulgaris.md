@@ -2,7 +2,6 @@
 status: approved
 nomenclature: botanical
 canonicalName: Alchemilla vulgaris
-safetyNotes: AHPA lists it under the name Alchemilla xanthochlora; it contains about 6 to 16% tannins. No information on its safety in pregnancy or while nursing was found, and safety in either has not been conclusively established.
 elements:
   - water
 celestialBodies:
@@ -62,11 +61,6 @@ references:
       - folkNames
       - deities
       - categories
-  - source: ahpa-safety
-    locator: pp. 35–36; p. xxii
-    nameBasis: unaudited
-    supports:
-      - safetyNotes
   - source: wikipedia-alchemilla-vulgaris
     nameBasis: stated
     supports:
@@ -76,11 +70,6 @@ references:
 variants:
   - form: Herb
     references:
-      - source: ahpa-safety
-        locator: p. 35
-        nameBasis: unaudited
-        supports:
-          - form
       - source: cunningham-herbs
         locator: under "Lady's Mantle"
         nameBasis: stated

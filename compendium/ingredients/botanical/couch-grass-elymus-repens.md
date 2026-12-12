@@ -41,15 +41,17 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Witch Grass"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Witch Grass (Agropyron repens)
+    resolvedBy: wikipedia-elymus-repens
     supports:
       - celestialBodies
       - folkNames
       - categories
       - description
   - source: kynes-plants
-    locator: under "Grass"
-    nameBasis: unaudited
+    locator: under "Grass" (Elymus repens)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -58,8 +60,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 332; p. xxii
-    nameBasis: unaudited
+    locator: p. 332, which prints Elymus repens; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -78,13 +80,15 @@ variants:
       - white
     references:
       - source: ahpa-safety
-        locator: p. 332
-        nameBasis: unaudited
+        locator: p. 332, which prints Elymus repens
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
         locator: under "Witch Grass"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Witch Grass (Agropyron repens)
+        resolvedBy: wikipedia-elymus-repens
         supports:
           - form
       - source: wikipedia-elymus-repens

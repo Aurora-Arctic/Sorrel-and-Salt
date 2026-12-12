@@ -39,7 +39,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 71–73
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Amethyst
+    resolvedBy: wikipedia-amethyst
     supports:
       - canonicalName
       - elements

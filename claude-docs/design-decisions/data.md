@@ -20,8 +20,9 @@ hand-created `staging` branch.
 
 ### Decided
 
-- **`main` and `staging` are created by hand**, `staging` as a child
-  branch of `main`. The task names the primary branch `production`; in
+- **`main` is created by hand; the staging copy is `preview/staging`**, a
+  child of `main` made by the Vercel integration (read in the Neon console on
+  2026-12-12; `auth.md`, "The sign-in secret and the data copies"). The task names the primary branch `production`; in
   practice it was created under Neon's own default name, `main`, and never
   renamed. These are permanent; nothing automated deletes them.
 - **Hotfix previews get ephemeral, automatically-created Neon branches.** The

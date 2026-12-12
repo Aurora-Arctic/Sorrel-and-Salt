@@ -50,7 +50,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Elm"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Elm (Ulmus campestris)
+    resolvedBy: wikipedia-ulmus-glabra
     supports:
       - elements
       - celestialBodies
@@ -58,8 +60,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Elm"
-    nameBasis: unaudited
+    locator: under "Elm" (U. glabra)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -85,8 +87,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Elm"
-        nameBasis: unaudited
+        locator: under "Elm" (U. glabra)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -94,8 +96,8 @@ variants:
     description: To raise healing energy, Kynes sets an elm leaf beneath a green candle and pictures a great tree spreading its branches over those who need help.
     references:
       - source: kynes-plants
-        locator: under "Elm"
-        nameBasis: unaudited
+        locator: under "Elm" (U. glabra)
+        nameBasis: stated
         supports:
           - form
           - description

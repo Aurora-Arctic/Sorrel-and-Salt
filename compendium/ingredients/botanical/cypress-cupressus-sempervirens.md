@@ -64,8 +64,8 @@ categories:
   - Growth
 references:
   - source: cunningham-herbs
-    locator: under "Cypress"; p. 266
-    nameBasis: unaudited
+    locator: under "Cypress" (Cupressus sempervirens); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -77,8 +77,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Cypress"
-    nameBasis: unaudited
+    locator: under "Cypress" (Cupressus sempervirens)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -102,14 +102,14 @@ variants:
     description: Cunningham carries the wood for long life, cuts a branch slowly over three months to make a healing wand, and tells of a cypress mallet once used to find thieves. Kynes burns a small piece to ground surplus energy after ritual. It is the traditional wood of Italian harpsichords.
     references:
       - source: cunningham-herbs
-        locator: under "Cypress"
-        nameBasis: unaudited
+        locator: under "Cypress" (Cupressus sempervirens)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cypress"
-        nameBasis: unaudited
+        locator: under "Cypress" (Cupressus sempervirens)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -121,8 +121,8 @@ variants:
     description: Kynes diffuses a little of the essential oil for comfort and healing in times of death and loss, and uses its scent to support past-life work.
     references:
       - source: kynes-plants
-        locator: under "Cypress"
-        nameBasis: unaudited
+        locator: under "Cypress" (Cupressus sempervirens)
+        nameBasis: stated
         supports:
           - form
           - description

@@ -2,7 +2,6 @@
 status: approved
 nomenclature: botanical
 canonicalName: Echium vulgare
-toxic: true
 safetyNotes: Wikipedia says the plant is toxic to horses and cattle if eaten, through pyrrolizidine alkaloids that build up in the liver.
 celestialBodies:
   - Sun
@@ -20,7 +19,6 @@ references:
     supports:
       - canonicalName
       - description
-      - toxic
       - safetyNotes
   - source: culpeper-herbal
     locator: under "VIPER'S BUGLOSS"
@@ -43,7 +41,6 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-          - toxic
 ---
 
 # Viper's Bugloss

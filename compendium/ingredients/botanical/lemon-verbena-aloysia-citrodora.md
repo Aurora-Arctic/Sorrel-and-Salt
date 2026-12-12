@@ -30,7 +30,9 @@ references:
       - folkNames
   - source: ahpa-safety
     locator: p. 50; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Aloysia citriodora Palau
+    resolvedBy: wikipedia-aloysia-citrodora
     supports:
       - safetyNotes
       - folkNames
@@ -46,7 +48,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 50
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Aloysia citriodora Palau
+        resolvedBy: wikipedia-aloysia-citrodora
         supports:
           - form
       - source: wikipedia-aloysia-citrodora

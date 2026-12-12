@@ -19,7 +19,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 96–97
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'FOSSILS: Ammonite'
+    resolvedBy: wikipedia-ammonoidea
     supports:
       - description
       - folkNames
@@ -42,7 +44,9 @@ variants:
           - form
       - source: cunningham-crystals
         locator: p. 97
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'FOSSILS: Ammonite'
+        resolvedBy: wikipedia-ammonoidea
         supports:
           - form
 ---

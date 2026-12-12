@@ -82,15 +82,17 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 90–91; p. xxii
-    nameBasis: unaudited
+    locator: pp. 90–91, which prints Artemisia abrotanum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: northcote-herbs
     locator: pp. 136–137
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Southernwood (Artemisa Abrotanuni)
+    resolvedBy: wikipedia-artemisia-abrotanum
     supports:
       - description
       - folkNames
@@ -113,8 +115,8 @@ variants:
     description: 'The whole herb is the part used, gathered in August and dried in the same way as wormwood. Grieve makes an infusion of it in a covered pot, so that the escaping steam does not carry off its virtue. Kynes sells it as cut, dried leaves and stems. Kynes says a long stem is wound round joined wrists at a handfasting or a renewal of vows, that sprigs go under the mattress for pleasure, and that a few dried leaves are burned before divination to clear the air.'
     references:
       - source: ahpa-safety
-        locator: p. 90
-        nameBasis: unaudited
+        locator: p. 90, which prints Artemisia abrotanum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-southernwood

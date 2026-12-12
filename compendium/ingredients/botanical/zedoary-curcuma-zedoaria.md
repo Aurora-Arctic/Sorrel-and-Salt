@@ -34,8 +34,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 289
-    nameBasis: unaudited
+    locator: p. 289, which prints Curcuma zedoaria
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -57,8 +57,8 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 289
-        nameBasis: unaudited
+        locator: p. 289, which prints Curcuma zedoaria
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants

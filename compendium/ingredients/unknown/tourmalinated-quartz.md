@@ -17,7 +17,6 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 92; pp. 142–143
-    nameBasis: unaudited
     supports:
       - colours
       - celestialBodies
@@ -25,18 +24,15 @@ references:
       - categories
   - source: hall-crystal-bible
     locator: 'under "Quartz: Tourmalinated Quartz"'
-    nameBasis: unaudited
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-quartz
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
   - source: wikipedia-tourmaline
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -44,12 +40,10 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Quartz: Tourmalinated Quartz"'
-        nameBasis: unaudited
         supports:
           - form
       - source: cunningham-crystals
         locator: p. 92
-        nameBasis: unaudited
         supports:
           - form
 ---

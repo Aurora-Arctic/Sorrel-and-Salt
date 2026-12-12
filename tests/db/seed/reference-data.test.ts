@@ -67,7 +67,6 @@ describe('seedReferenceData', () => {
 
     const report = await seedReferenceData(db, {
       compendium: fixtureFiles(),
-      manifest: null,
       dryRun: true,
     });
 
@@ -78,7 +77,7 @@ describe('seedReferenceData', () => {
   });
 
   it('writes all six on a real run', async () => {
-    const report = await seedReferenceData(db, { compendium: fixtureFiles(), manifest: null });
+    const report = await seedReferenceData(db, { compendium: fixtureFiles() });
 
     expect(report.inserted).toBeGreaterThan(0);
     for (const table of [
@@ -98,7 +97,7 @@ describe('seedReferenceData', () => {
 
   it('passes --force to the compendium seed, and only to it', async () => {
     const baseline = [fileOf(TESTWORT), fileOf(SAMPLEWORT)];
-    await seedReferenceData(db, { compendium: loadedOf(baseline), manifest: null });
+    await seedReferenceData(db, { compendium: loadedOf(baseline) });
     await sql`update ingredients set curator_reviewed_at = now(), curator_reviewed_by = ${BOOTSTRAP_USER_ID}
       where seed_key = ${identityOf(TESTWORT)}`;
     const edit = fileOf(TESTWORT, (draft) => {
@@ -108,12 +107,12 @@ describe('seedReferenceData', () => {
     const compendium = loadedOf([edit, fileOf(SAMPLEWORT)]);
 
     // Precondition: unforced, the reviewed entry is refused.
-    const refused = await seedReferenceData(db, { compendium, manifest: null });
+    const refused = await seedReferenceData(db, { compendium });
     expect(refused.refused).toMatchObject([
       { where: entryFilePath(TESTWORT), reason: REASONS.reviewed },
     ]);
 
-    const forced = await seedReferenceData(db, { compendium, manifest: null, force: true });
+    const forced = await seedReferenceData(db, { compendium, force: true });
 
     expect(forced.refused).toEqual([]);
     expect(forced.updated).toEqual([entryFilePath(TESTWORT)]);

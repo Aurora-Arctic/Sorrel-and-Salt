@@ -52,8 +52,8 @@ categories:
   - Challenges
 references:
   - source: cunningham-herbs
-    locator: under "Palm, Date"; p. 266
-    nameBasis: unaudited
+    locator: under "Palm, Date" (Phoenix dactylifera); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -63,8 +63,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Date"
-    nameBasis: unaudited
+    locator: under "Date" (Phoenix dactylifera)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -85,13 +85,13 @@ variants:
   - form: Fruit
     references:
       - source: kynes-plants
-        locator: under "Date"
-        nameBasis: unaudited
+        locator: under "Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Palm, Date"
-        nameBasis: unaudited
+        locator: under "Palm, Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-date-palm
@@ -104,15 +104,15 @@ variants:
       - Fertility
     references:
       - source: cunningham-herbs
-        locator: under "Palm, Date"
-        nameBasis: unaudited
+        locator: under "Palm, Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
       - source: kynes-plants
-        locator: under "Date"
-        nameBasis: unaudited
+        locator: under "Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-date-palm
@@ -127,15 +127,15 @@ variants:
       - Success
     references:
       - source: kynes-plants
-        locator: under "Date"
-        nameBasis: unaudited
+        locator: under "Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
       - source: cunningham-herbs
-        locator: under "Palm, Date"
-        nameBasis: unaudited
+        locator: under "Palm, Date" (Phoenix dactylifera)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-date-palm

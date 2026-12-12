@@ -34,7 +34,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Larkspur"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Larkspur (Delphinium consolida)
+    resolvedBy: wikipedia-consolida-regalis
     supports:
       - elements
       - celestialBodies
@@ -43,8 +45,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Larkspur"
-    nameBasis: unaudited
+    locator: under "Larkspur" (Consolida regalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -68,14 +70,16 @@ variants:
       - purple
     references:
       - source: kynes-plants
-        locator: under "Larkspur"
-        nameBasis: unaudited
+        locator: under "Larkspur" (Consolida regalis)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
         locator: under "Larkspur"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Larkspur (Delphinium consolida)
+        resolvedBy: wikipedia-consolida-regalis
         supports:
           - form
       - source: wikipedia-consolida-regalis
@@ -88,8 +92,8 @@ variants:
     safetyNotes: 'The seeds are the most poisonous part of the plant: Kynes singles them out as especially toxic, and Wikipedia records that they hold up to 1.4% alkaloids.'
     references:
       - source: kynes-plants
-        locator: under "Larkspur"
-        nameBasis: unaudited
+        locator: under "Larkspur" (Consolida regalis)
+        nameBasis: stated
         supports:
           - form
           - description

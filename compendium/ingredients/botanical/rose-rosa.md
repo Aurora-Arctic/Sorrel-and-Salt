@@ -79,8 +79,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 747; p. xxii
-    nameBasis: unaudited
+    locator: p. 747, which prints Rosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -184,8 +184,8 @@ variants:
       - Banishing
     references:
       - source: ahpa-safety
-        locator: p. 747
-        nameBasis: unaudited
+        locator: p. 747, which prints Rosa
+        nameBasis: stated
         supports:
           - form
           - safetyNotes

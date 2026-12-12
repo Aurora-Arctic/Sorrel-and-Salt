@@ -187,13 +187,15 @@ configuration parameter`. A `42704` from the probe means another client-side
   call each, so a failed seed does not read as a failed migration; a failed seed
   blocks `deploy` because it fails the job `deploy` depends on. The seed summary
   also carries the compendium seed's per-entry lines on every run: a step cuts
-  every `UPDATED`, `PENDING`, `REFUSED`, `ADOPTED`, `RETIRED` and `KEPT` line (the step
-  runs the compendium seed with `--adopt`, which prints `ADOPTED`), each with
+  every `UPDATED`, `PENDING`, `REFUSED`, `RETIRED` and `KEPT` line, each with
   its `  differs:` line, out of `seed.log` into `job-summary`'s `details` input
   as a collapsed block headed by the count and totals line (or one line saying
   there were none), so drift reported as `PENDING`, and a row kept because a person edited it on
   the site (`KEPT`), are seen without opening the raw log. When the compendium seed refuses an update it exits 1 with a
-  `REFUSED` line per entry and the fields that differ, and three fail-only steps
+  `REFUSED` line per entry and the fields that differ. The migrations have
+  already run by then (`migrate.yml` seeds after them), and `deploy` needs
+  `migrate` to succeed, so a refused seed stops the deploy with the migrations
+  applied and the new code not deployed. Three fail-only steps
   find the pull request the deploying commit came from
   (`listPullRequestsAssociatedWithCommit`), cut those lines out of `seed.log`
   and post them through `pr-comment`, which is why the workflow holds
@@ -217,8 +219,12 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   the `migrate` concurrency group, which is repository-wide: a run started
   during a migration waits, and a deploy waits for the run. The job summary says
   whether the run was dry or forced and lists every `UPDATED`, `REFUSED`,
-  `ADOPTED`, `RETIRED`, `PENDING` and `KEPT` line with the counts. It posts no pull
-  request comment.
+  `RETIRED`, `PENDING` and `KEPT` line with the counts. It posts no pull
+  request comment. A change it makes can take up to an hour to show on the
+  public pages: the compendium cache revalidates hourly
+  (`COMPENDIUM_REVALIDATE_SECONDS` in `src/lib/compendium-revalidate.ts`, used
+  by `src/lib/compendium-cache.ts`), and only the keeper and curator services
+  expire it sooner.
 - **`deploy.yml`'s `seed-changed` job** diffs `github.event.before`..`github.sha`
   over the seeds' own files (`src/db/seed/categories.ts` and the
   `category-groups.ts` data it reads, `forms.ts`, `astrology.ts`, `deities.ts`,
@@ -226,7 +232,9 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   `reference-rows.ts`, `compendium.ts` and its modules under
   `src/db/seed/compendium/`, the entry files under `compendium/`, the two
   `*-vocabulary.ts` helpers, `idempotent.ts`, `bootstrap-admin.ts`,
-  `src/lib/slugify.ts`, `scripts/db-seed.ts`) and hands `migrate` the answer —
+  `src/lib/slugify.ts`, `src/lib/text.ts`, `src/lib/support-sender.ts`,
+  `src/lib/system-actor.ts`, `src/db/seed/coven-content.ts`,
+  `scripts/db-seed.ts`) and hands `migrate` the answer —
   one gate for every vocabulary, so a change to any seed runs all seven. Every
   `db:seed:<target>` script has a line in the seed step, and its file and each
   helper a place in this list. It carries **no job-level `if:`**: a skipped

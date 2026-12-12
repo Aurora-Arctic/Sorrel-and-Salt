@@ -11,26 +11,30 @@ folkNames:
   - Balsamum Americanum
 references:
   - source: wikipedia-tolu-balsam
-    nameBasis: unaudited
+    locator: prints Myroxylon balsamum var. balsamum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - description
       - folkNames
   - source: wikipedia-myroxylon-balsamum
-    nameBasis: unaudited
+    locator: prints Myroxylon balsamum var. balsamum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
   - source: grieve-balsam-of-tolu
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Balsam of Tolu (Botanical: Myrospermum Toluiferum)'
+    resolvedBy: wikipedia-tolu-balsam
     supports:
       - description
       - folkNames
   - source: ahpa-safety
-    locator: p. 591
-    nameBasis: unaudited
+    locator: p. 591, which prints Myroxylon balsamum (L.) Harms var. balsamum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -49,18 +53,21 @@ variants:
       - brown
     references:
       - source: ahpa-safety
-        locator: p. 591; p. xxii
-        nameBasis: unaudited
+        locator: p. 591, which prints Myroxylon balsamum (L.) Harms var. balsamum; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: wikipedia-tolu-balsam
-        nameBasis: unaudited
+        locator: prints Myroxylon balsamum var. balsamum
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: grieve-balsam-of-tolu
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Balsam of Tolu (Botanical: Myrospermum Toluiferum)'
+        resolvedBy: wikipedia-tolu-balsam
         supports:
           - form
           - colours

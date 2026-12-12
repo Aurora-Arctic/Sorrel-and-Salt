@@ -28,8 +28,8 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: p. 662; p. xxii
-    nameBasis: unaudited
+    locator: p. 662, which prints Piper cubeba; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature

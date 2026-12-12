@@ -29,14 +29,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 552; p. xxii
-    nameBasis: unaudited
+    locator: p. 552, which prints Medicago sativa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-lucerne
-    nameBasis: unaudited
+    locator: prints Medicago sativa
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -52,12 +53,13 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 552
-        nameBasis: unaudited
+        locator: p. 552, which prints Medicago sativa
+        nameBasis: stated
         supports:
           - form
       - source: grieve-lucerne
-        nameBasis: unaudited
+        locator: prints Medicago sativa
+        nameBasis: stated
         supports:
           - form
   - form: Seed
@@ -65,8 +67,8 @@ variants:
     safetyNotes: Animal studies linked alfalfa seed and sprouts with the autoimmune disease lupus, though only at very large amounts (40–45% of the diet). The amino acid L-canavanine was blamed, and it is present in the seed and sprouts but not in the mature herb. Raw unsprouted seed can cause lupus-like symptoms in susceptible people, which ease when it is stopped. Sprouts can carry Salmonella or E. coli, so the elderly, pregnant women, and anyone with weakened immunity should not eat them.
     references:
       - source: ahpa-safety
-        locator: p. 552
-        nameBasis: unaudited
+        locator: p. 552, which prints Medicago sativa
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-alfalfa

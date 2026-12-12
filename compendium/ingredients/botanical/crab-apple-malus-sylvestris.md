@@ -52,8 +52,8 @@ categories:
   - Funeral Rites
 references:
   - source: kynes-plants
-    locator: under "Crabapple"
-    nameBasis: unaudited
+    locator: under "Crabapple" (M. sylvestris)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -76,8 +76,8 @@ variants:
       - red
     references:
       - source: kynes-plants
-        locator: under "Crabapple"
-        nameBasis: unaudited
+        locator: under "Crabapple" (M. sylvestris)
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -89,8 +89,8 @@ variants:
     description: Kynes suggests holding a crab apple leaf in each hand while meditating on an important decision.
     references:
       - source: kynes-plants
-        locator: under "Crabapple"
-        nameBasis: unaudited
+        locator: under "Crabapple" (M. sylvestris)
+        nameBasis: stated
         supports:
           - form
           - description

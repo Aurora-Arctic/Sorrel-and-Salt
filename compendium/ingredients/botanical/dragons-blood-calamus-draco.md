@@ -39,7 +39,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Dragon's Blood"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Dragon's Blood (Daemonorops draco)
+    resolvedBy: wikipedia-calamus-draco
     supports:
       - description
       - elements
@@ -48,7 +50,9 @@ references:
       - categories
   - source: kynes-plants
     locator: under "Dragon's Blood"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Dragon's Blood (Daemonorops draco)
+    resolvedBy: wikipedia-calamus-draco
     supports:
       - canonicalName
       - description
@@ -64,12 +68,14 @@ references:
       - nomenclature
       - description
   - source: wikipedia-dragon-s-blood
-    nameBasis: unaudited
+    locator: prints Calamus draco
+    nameBasis: stated
     supports:
       - description
       - folkNames
   - source: grieve-dragons-blood
-    nameBasis: unaudited
+    locator: prints Calamus Draco
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -82,18 +88,23 @@ variants:
     references:
       - source: ahpa-safety
         locator: pp. 307–308, xxii
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Daemonorops draco (Willd.) Blume
+        resolvedBy: wikipedia-calamus-draco
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
         locator: under "Dragon's Blood"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dragon's Blood (Daemonorops draco)
+        resolvedBy: wikipedia-calamus-draco
         supports:
           - form
           - colours
       - source: grieve-dragons-blood
-        nameBasis: unaudited
+        locator: prints Calamus Draco
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -104,23 +115,29 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Dragon's Blood"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dragon's Blood (Daemonorops draco)
+        resolvedBy: wikipedia-calamus-draco
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Dragon's Blood"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dragon's Blood (Daemonorops draco)
+        resolvedBy: wikipedia-calamus-draco
         supports:
           - form
       - source: wikipedia-dragon-s-blood
-        nameBasis: unaudited
+        locator: prints Calamus draco
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: grieve-dragons-blood
-        nameBasis: unaudited
+        locator: prints Calamus Draco
+        nameBasis: stated
         supports:
           - form
           - description

@@ -17,7 +17,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 125–126
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Pipestone
+    resolvedBy: wikipedia-catlinite
     supports:
       - elements
       - celestialBodies
@@ -26,7 +28,8 @@ references:
       - categories
       - description
   - source: wikipedia-catlinite
-    nameBasis: unaudited
+    locator: prints Catlinite
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -36,12 +39,15 @@ variants:
   - form: Stone
     references:
       - source: wikipedia-catlinite
-        nameBasis: unaudited
+        locator: prints Catlinite
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-crystals
         locator: p. 126
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Pipestone
+        resolvedBy: wikipedia-catlinite
         supports:
           - form
 ---

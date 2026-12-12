@@ -32,8 +32,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 344; p. xxii
-    nameBasis: unaudited
+    locator: p. 344, which prints Eryngium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -46,7 +46,8 @@ references:
       - description
       - folkNames
   - source: grieve-holly-sea
-    nameBasis: unaudited
+    locator: prints Eryngium
+    nameBasis: stated
     supports:
       - description
       - folkNames
@@ -55,12 +56,13 @@ variants:
     description: The root is the part used, and is sold as eryngo root from both sea holly and field eryngo. Grieve has it dug in autumn from plants at least two years old; dried, it comes in wrinkled pieces a few inches long with a small yellow centre, sweetish and mucilaginous but without smell. Candied, it was long sold as a sweetmeat and restorative, and was credited with aphrodisiac powers.
     references:
       - source: ahpa-safety
-        locator: p. 344
-        nameBasis: unaudited
+        locator: p. 344, which prints Eryngium
+        nameBasis: stated
         supports:
           - form
       - source: grieve-holly-sea
-        nameBasis: unaudited
+        locator: prints Eryngium
+        nameBasis: stated
         supports:
           - form
           - description

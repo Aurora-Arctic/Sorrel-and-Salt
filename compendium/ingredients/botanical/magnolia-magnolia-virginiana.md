@@ -40,8 +40,8 @@ categories:
   - Sexuality
 references:
   - source: cunningham-herbs
-    locator: under "Magnolia"; p. 266
-    nameBasis: unaudited
+    locator: under "Magnolia" (M. virginiana); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -50,8 +50,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Magnolia"
-    nameBasis: unaudited
+    locator: under "Magnolia" (M. virginiana)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -62,8 +62,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 542
-    nameBasis: unaudited
+    locator: p. 542, which prints Magnolia virginiana
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -81,8 +81,8 @@ variants:
       - grey
     references:
       - source: ahpa-safety
-        locator: pp. 542–543; p. xxii
-        nameBasis: unaudited
+        locator: pp. 542–543, which prints Magnolia virginiana; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,8 +98,8 @@ variants:
       - green
     references:
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,8 +120,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -138,8 +138,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -148,8 +148,8 @@ variants:
     description: Kynes diffuses magnolia essential oil while meditating, for clear thought and an honest view of oneself.
     references:
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description

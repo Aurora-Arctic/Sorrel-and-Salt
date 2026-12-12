@@ -23,7 +23,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Lady's Slipper"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Lady's Slipper (Cypripedium pubescens)
+    resolvedBy: wikipedia-cypripedium-parviflorum
     supports:
       - description
       - elements
@@ -31,8 +33,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Lady's Slipper"
-    nameBasis: unaudited
+    locator: under "Lady's Slipper" (C. parviflorum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -51,8 +53,8 @@ variants:
   - form: Whole
     references:
       - source: kynes-plants
-        locator: under "Lady's Slipper"
-        nameBasis: unaudited
+        locator: under "Lady's Slipper" (C. parviflorum)
+        nameBasis: stated
         supports:
           - form
 ---

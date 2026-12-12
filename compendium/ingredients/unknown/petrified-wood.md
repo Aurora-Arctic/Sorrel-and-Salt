@@ -9,12 +9,10 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 125
-    nameBasis: unaudited
     supports:
       - categories
       - description
   - source: wikipedia-petrified-wood
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -22,11 +20,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 125
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-petrified-wood
-        nameBasis: unaudited
         supports:
           - form
 ---

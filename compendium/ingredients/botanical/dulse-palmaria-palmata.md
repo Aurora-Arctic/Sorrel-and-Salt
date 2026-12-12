@@ -29,8 +29,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: p. 618; p. xxii
-    nameBasis: unaudited
+    locator: p. 618, which prints Palmaria palmata; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -48,8 +48,8 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 618
-        nameBasis: unaudited
+        locator: p. 618, which prints Palmaria palmata
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs

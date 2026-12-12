@@ -36,8 +36,8 @@ references:
       - folkNames
       - categories
   - source: northcote-herbs
-    locator: pp. 61–63
-    nameBasis: unaudited
+    locator: pp. 61–63, which prints Lady's-smock (Cardamine pratensis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -65,8 +65,8 @@ variants:
           - description
           - colours
       - source: northcote-herbs
-        locator: pp. 61–63
-        nameBasis: unaudited
+        locator: pp. 61–63, which prints Lady's-smock (Cardamine pratensis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,8 +75,8 @@ variants:
     description: The leaves are slightly pungent and somewhat bitter. Parkinson found it seldom eaten or used in physic and more often worn in country garlands, though he noted reports that it worked as well against scurvy as watercress. By the early nineteenth century it was eaten as an ordinary salad herb.
     references:
       - source: northcote-herbs
-        locator: p. 63
-        nameBasis: unaudited
+        locator: p. 63, which prints Lady's-smock (Cardamine pratensis)
+        nameBasis: stated
         supports:
           - form
           - description

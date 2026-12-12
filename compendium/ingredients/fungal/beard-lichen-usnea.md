@@ -36,8 +36,8 @@ references:
       - colours
       - folkNames
   - source: kynes-plants
-    locator: under "Lichen"
-    nameBasis: unaudited
+    locator: under "Lichen" (Usnea)
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -46,8 +46,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 900
-    nameBasis: unaudited
+    locator: p. 900, which prints Usnea
+    nameBasis: stated
     supports:
       - safetyNotes
       - folkNames
@@ -55,13 +55,13 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 900
-        nameBasis: unaudited
+        locator: p. 900, which prints Usnea
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Lichen"
-        nameBasis: unaudited
+        locator: under "Lichen" (Usnea)
+        nameBasis: stated
         supports:
           - form
 ---

@@ -58,8 +58,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Hordeum vulgare)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -77,8 +77,8 @@ references:
     supports:
       - celestialBodies
   - source: ahpa-safety
-    locator: pp. 445–446; p. xxii
-    nameBasis: unaudited
+    locator: pp. 445–446, which prints Hordeum vulgare; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -94,13 +94,13 @@ variants:
   - form: Seed
     references:
       - source: ahpa-safety
-        locator: p. 445
-        nameBasis: unaudited
+        locator: p. 445, which prints Hordeum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Hordeum vulgare)
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -126,8 +126,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Hordeum vulgare)
+        nameBasis: stated
         supports:
           - form
           - description

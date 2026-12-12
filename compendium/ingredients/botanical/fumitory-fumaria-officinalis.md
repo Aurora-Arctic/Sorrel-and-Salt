@@ -56,8 +56,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Fumitory"
-    nameBasis: unaudited
+    locator: under "Fumitory" (Fumaria officinalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -67,8 +67,8 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Fumitory"
-    nameBasis: unaudited
+    locator: under "Fumitory" (Fumaria officinalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -82,7 +82,8 @@ references:
       - toxic
       - description
   - source: grieve-fumitory
-    nameBasis: unaudited
+    locator: prints Fumaria officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -101,12 +102,13 @@ variants:
   - form: Herb
     references:
       - source: grieve-fumitory
-        nameBasis: unaudited
+        locator: prints Fumaria officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Fumitory"
-        nameBasis: unaudited
+        locator: under "Fumitory" (Fumaria officinalis)
+        nameBasis: stated
         supports:
           - form
 ---

@@ -47,8 +47,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Agaric"
-    nameBasis: unaudited
+    locator: under "Agaric" (Amanita muscaria)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -93,8 +93,8 @@ variants:
     toxic: true
     references:
       - source: cunningham-herbs
-        locator: under "Agaric"
-        nameBasis: unaudited
+        locator: under "Agaric" (Amanita muscaria)
+        nameBasis: stated
         supports:
           - form
           - description

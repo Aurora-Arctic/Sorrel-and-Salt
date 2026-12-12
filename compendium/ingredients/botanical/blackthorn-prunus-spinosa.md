@@ -73,12 +73,14 @@ references:
       - safetyNotes
   - source: culpeper-herbal
     locator: under "The Black Thorn, or Sloe-Bush"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE BLACK THORN, OR SLOE-BUSH
+    resolvedBy: wikipedia-prunus-spinosa
     supports:
       - folkNames
   - source: ahpa-safety
-    locator: pp. 708–709; p. xxii
-    nameBasis: unaudited
+    locator: pp. 708–709, which prints Prunus spinosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -97,8 +99,8 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 708
-        nameBasis: unaudited
+        locator: p. 708, which prints Prunus spinosa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -112,7 +114,9 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Black Thorn, or Sloe-Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BLACK THORN, OR SLOE-BUSH
+        resolvedBy: wikipedia-prunus-spinosa
         supports:
           - form
           - description
@@ -165,8 +169,8 @@ variants:
     safetyNotes: The fresh flower holds cyanogenic glycosides, and Cunningham marks fresh flowers as not for internal use.
     references:
       - source: ahpa-safety
-        locator: pp. 708–709
-        nameBasis: unaudited
+        locator: pp. 708–709, which prints Prunus spinosa
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -179,7 +183,9 @@ variants:
           - safetyNotes
       - source: culpeper-herbal
         locator: under "The Black Thorn, or Sloe-Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BLACK THORN, OR SLOE-BUSH
+        resolvedBy: wikipedia-prunus-spinosa
         supports:
           - form
           - description

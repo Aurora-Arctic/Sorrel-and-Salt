@@ -32,8 +32,8 @@ categories:
   - Transformation
 references:
   - source: kynes-plants
-    locator: under "Pimpernel"
-    nameBasis: unaudited
+    locator: under "Pimpernel" (Lysimachia arvensis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -51,7 +51,9 @@ references:
       - description
       - folkNames
   - source: grieve-pimpernel-scarlet
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Pimpernel, Scarlet (Botanical: Anagallis arvensis)'
+    resolvedBy: wikipedia-lysimachia-arvensis
     supports:
       - description
       - folkNames
@@ -62,13 +64,15 @@ variants:
       - Protection
     references:
       - source: grieve-pimpernel-scarlet
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Pimpernel, Scarlet (Botanical: Anagallis arvensis)'
+        resolvedBy: wikipedia-lysimachia-arvensis
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Pimpernel"
-        nameBasis: unaudited
+        locator: under "Pimpernel" (Lysimachia arvensis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -80,13 +84,15 @@ variants:
       - orange
     references:
       - source: grieve-pimpernel-scarlet
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Pimpernel, Scarlet (Botanical: Anagallis arvensis)'
+        resolvedBy: wikipedia-lysimachia-arvensis
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Pimpernel"
-        nameBasis: unaudited
+        locator: under "Pimpernel" (Lysimachia arvensis)
+        nameBasis: stated
         supports:
           - form
           - description

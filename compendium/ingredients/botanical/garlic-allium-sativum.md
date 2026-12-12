@@ -62,15 +62,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 40
-    nameBasis: unaudited
+    locator: p. 40, which prints Allium sativum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 214–215
-    nameBasis: unaudited
+    locator: pp. 214–215, which prints Allium sativum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -87,13 +87,13 @@ variants:
     description: Fresh peeled cloves are rubbed on an ailing part of the body and then thrown into running water, and a braid of bulbs hung where an unwanted spirit is felt encourages it to move on.
     references:
       - source: ahpa-safety
-        locator: p. 40
-        nameBasis: unaudited
+        locator: p. 40, which prints Allium sativum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-remedies
-        locator: p. 214
-        nameBasis: unaudited
+        locator: p. 214, which prints Allium sativum
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs

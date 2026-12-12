@@ -2,7 +2,8 @@
 status: approved
 nomenclature: botanical
 canonicalName: Aristolochia paucinervis
-safetyNotes: The page says plants of the family Aristolochiaceae are considered dangerous when eaten over long periods, because the roots contain aristolochic acids, which damage the kidneys and can cause cancer when taken internally; few acute poisonings of people or animals are reported for this species.
+safetyNotes: Wikipedia says plants of the family Aristolochiaceae are considered dangerous when eaten over long periods, because the roots contain aristolochic acids, which damage the kidneys and can cause cancer when taken internally. It says few acute poisonings of people or animals are reported for this species. Bourhia and colleagues, who interviewed 110 traditional healers in Greater Casablanca, call Aristolochia baetica and Aristolochia paucinervis the most toxic plants used there to treat cancer.
+toxic: true
 folkNames:
   - Barraztam
 references:
@@ -15,6 +16,11 @@ references:
       - description
       - folkNames
       - folkNames
+      - safetyNotes
+      - toxic
+  - source: bourhia-2019-casablanca-cancer-remedies
+    nameBasis: stated
+    supports:
       - safetyNotes
 variants:
   - form: Root

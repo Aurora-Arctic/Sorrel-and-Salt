@@ -21,8 +21,8 @@ categories:
   - Luck
 references:
   - source: cunningham-herbs
-    locator: under "Banyan"; p. 266
-    nameBasis: unaudited
+    locator: under "Banyan" (Ficus benghalensis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -41,15 +41,16 @@ variants:
   - form: Whole
     references:
       - source: cunningham-herbs
-        locator: under "Banyan"
-        nameBasis: unaudited
+        locator: under "Banyan" (Ficus benghalensis)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-ficus-benghalensis
         nameBasis: stated
         supports:
           - form
-seedUpdate: d943f7789c884ea549962a62ea89c46d0da3f4c226de4c8fd774dbfb9b2950bf
+seedUpdate: 1ba4de74aadfefb633cfb6dbd78c464ecf8d918efa46d47d1776a71bd81011a7
+overwriteEditor: true
 ---
 
 # Banyan

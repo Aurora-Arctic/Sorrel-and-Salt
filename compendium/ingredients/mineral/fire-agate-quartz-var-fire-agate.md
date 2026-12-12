@@ -20,14 +20,17 @@ categories:
 references:
   - source: hall-crystal-bible
     locator: 'under "Agate: Fire Agate"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Agate: Fire Agate'
+    resolvedBy: wikipedia-fire-agate
     supports:
       - elements
       - colours
       - categories
       - description
   - source: wikipedia-fire-agate
-    nameBasis: unaudited
+    locator: prints Fire agate
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -42,12 +45,15 @@ variants:
   - form: Crystal
     references:
       - source: wikipedia-fire-agate
-        nameBasis: unaudited
+        locator: prints Fire agate
+        nameBasis: stated
         supports:
           - form
       - source: hall-crystal-bible
         locator: 'under "Agate: Fire Agate"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Agate: Fire Agate'
+        resolvedBy: wikipedia-fire-agate
         supports:
           - form
 ---

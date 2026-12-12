@@ -22,7 +22,6 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 101–102
-    nameBasis: unaudited
     supports:
       - elements
       - folkNames
@@ -30,7 +29,6 @@ references:
       - categories
       - description
   - source: wikipedia-adder-stone
-    nameBasis: unaudited
     supports:
       - folkNames
       - description
@@ -39,11 +37,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 101–102
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-adder-stone
-        nameBasis: unaudited
         supports:
           - form
 ---

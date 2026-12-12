@@ -29,8 +29,8 @@ categories:
   - Luck
 references:
   - source: kynes-plants
-    locator: under "Orchid"
-    nameBasis: unaudited
+    locator: under "Orchid" (Aplectrum hyemale)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ variants:
   - form: Root
     references:
       - source: kynes-plants
-        locator: under "Orchid"
-        nameBasis: unaudited
+        locator: under "Orchid" (Aplectrum hyemale)
+        nameBasis: stated
         supports:
           - form
 ---

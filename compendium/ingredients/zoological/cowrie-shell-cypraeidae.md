@@ -17,7 +17,8 @@ categories:
   - Wealth
 references:
   - source: wikipedia-cowrie
-    nameBasis: unaudited
+    locator: prints Cypraeidae
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -26,7 +27,9 @@ references:
       - deities
       - categories
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: cowrie shells
+    resolvedBy: wikipedia-cowrie
     supports:
       - description
       - elements
@@ -35,11 +38,14 @@ variants:
   - form: Shell
     references:
       - source: wikipedia-cowrie
-        nameBasis: unaudited
+        locator: prints Cypraeidae
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: cowrie shells
+        resolvedBy: wikipedia-cowrie
         supports:
           - form
 ---

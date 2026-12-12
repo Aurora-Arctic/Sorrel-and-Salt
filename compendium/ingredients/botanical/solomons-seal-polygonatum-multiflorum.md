@@ -39,8 +39,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Solomon's Seal"
-    nameBasis: unaudited
+    locator: under "Solomon's Seal" (P. multiflorum)
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -48,8 +48,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Solomon's Seal"
-    nameBasis: unaudited
+    locator: under "Solomon's Seal" (Polygonatum multiflorum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -67,7 +67,8 @@ references:
       - description
       - folkNames
   - source: grieve-solomons-seal
-    nameBasis: unaudited
+    locator: prints Polygonatum multiflorum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -79,20 +80,21 @@ variants:
       - white
     references:
       - source: grieve-solomons-seal
-        nameBasis: unaudited
+        locator: prints Polygonatum multiflorum
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Solomon's Seal"
-        nameBasis: unaudited
+        locator: under "Solomon's Seal" (P. multiflorum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Solomon's Seal"
-        nameBasis: unaudited
+        locator: under "Solomon's Seal" (Polygonatum multiflorum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -100,13 +102,14 @@ variants:
     description: Kynes sells the root powdered and has it sprinkled around the outside of a home to keep negative energy away. Grieve says the powdered roots make an excellent poultice for bruises, piles, inflammations, and tumours.
     references:
       - source: kynes-plants
-        locator: under "Solomon's Seal"
-        nameBasis: unaudited
+        locator: under "Solomon's Seal" (Polygonatum multiflorum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-solomons-seal
-        nameBasis: unaudited
+        locator: prints Polygonatum multiflorum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -116,14 +119,15 @@ variants:
       - white
     references:
       - source: kynes-plants
-        locator: under "Solomon's Seal"
-        nameBasis: unaudited
+        locator: under "Solomon's Seal" (Polygonatum multiflorum)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: grieve-solomons-seal
-        nameBasis: unaudited
+        locator: prints Polygonatum multiflorum
+        nameBasis: stated
         supports:
           - form
           - description

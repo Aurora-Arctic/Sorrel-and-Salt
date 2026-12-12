@@ -19,8 +19,8 @@ categories:
   - Healing
 references:
   - source: hall-crystal-bible
-    locator: 'under "Beryl: Chrysoberyl"'
-    nameBasis: unaudited
+    locator: 'under "Beryl: Chrysoberyl" (CHRYSOBERYL)'
+    nameBasis: stated
     supports:
       - colours
       - categories
@@ -36,8 +36,8 @@ variants:
   - form: Crystal
     references:
       - source: hall-crystal-bible
-        locator: 'under "Beryl: Chrysoberyl"'
-        nameBasis: unaudited
+        locator: 'under "Beryl: Chrysoberyl" (CHRYSOBERYL)'
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-chrysoberyl

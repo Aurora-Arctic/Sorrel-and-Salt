@@ -61,15 +61,17 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 285–286; p. xxii
-    nameBasis: unaudited
+    locator: pp. 285–286, which prints Cuminum cyminum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: northcote-herbs
     locator: p. 180
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cumin
+    resolvedBy: wikipedia-cumin
     supports:
       - description
   - source: wikipedia-cumin
@@ -83,8 +85,8 @@ variants:
   - form: Seed
     references:
       - source: ahpa-safety
-        locator: p. 285
-        nameBasis: unaudited
+        locator: p. 285, which prints Cuminum cyminum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants

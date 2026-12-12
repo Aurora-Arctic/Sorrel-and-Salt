@@ -33,8 +33,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 319–320; p. xxii
-    nameBasis: unaudited
+    locator: pp. 319–320, which prints Dryopteris filix-mas; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -50,8 +50,8 @@ variants:
     safetyNotes: 'The rhizome is toxic: too large a dose can cause serious poisoning, blindness, and even death.'
     references:
       - source: ahpa-safety
-        locator: p. 319
-        nameBasis: unaudited
+        locator: p. 319, which prints Dryopteris filix-mas
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-dryopteris-filix-mas

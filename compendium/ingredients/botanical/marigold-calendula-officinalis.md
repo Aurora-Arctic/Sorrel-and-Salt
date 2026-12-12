@@ -59,8 +59,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Marigold"; p. 266
-    nameBasis: unaudited
+    locator: under "Marigold" (Calendula officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -69,8 +69,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Marigold"
-    nameBasis: unaudited
+    locator: under "Marigold" (Calendula officinalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -81,14 +81,14 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 151–152; p. xxii
-    nameBasis: unaudited
+    locator: pp. 151–152, which prints Calendula officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 68–70
-    nameBasis: unaudited
+    locator: pp. 68–70, which prints Calendula Officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -107,19 +107,19 @@ variants:
       - orange
     references:
       - source: ahpa-safety
-        locator: p. 151
-        nameBasis: unaudited
+        locator: p. 151, which prints Calendula officinalis L.
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-calendula-officinalis
@@ -131,8 +131,8 @@ variants:
     description: An oil made from the flowers is widely used in skin products; Kynes lists calendula infused oil among the forms sold.
     references:
       - source: kynes-plants
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - form
           - description

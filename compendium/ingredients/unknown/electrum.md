@@ -6,11 +6,9 @@ colours:
 references:
   - source: cunningham-crystals
     locator: pp. 155–156
-    nameBasis: unaudited
     supports:
       - description
   - source: wikipedia-electrum
-    nameBasis: unaudited
     supports:
       - colours
       - description
@@ -19,11 +17,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 155–156
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-electrum
-        nameBasis: unaudited
         supports:
           - form
   - form: Charm
@@ -31,7 +27,6 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 156
-        nameBasis: unaudited
         supports:
           - form
           - description

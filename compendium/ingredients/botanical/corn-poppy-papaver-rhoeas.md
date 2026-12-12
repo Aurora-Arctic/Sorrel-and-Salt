@@ -48,8 +48,8 @@ categories:
   - Challenges
 references:
   - source: kynes-plants
-    locator: under "Poppy"
-    nameBasis: unaudited
+    locator: under "Poppy" (Papaver rhoeas)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -91,16 +91,16 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Poppy"
-        nameBasis: unaudited
+        locator: under "Poppy" (Papaver rhoeas)
+        nameBasis: stated
         supports:
           - form
   - form: Pod
     description: Kynes sells poppy seedpods dried. For dream work she keeps a vase of them at the bedside; when seeking wisdom she meditates with a pod in each hand and then offers them to the deity she works with.
     references:
       - source: kynes-plants
-        locator: under "Poppy"
-        nameBasis: unaudited
+        locator: under "Poppy" (Papaver rhoeas)
+        nameBasis: stated
         supports:
           - form
           - description

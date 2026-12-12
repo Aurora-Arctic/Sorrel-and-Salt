@@ -69,15 +69,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 368–369; p. xxii
-    nameBasis: unaudited
+    locator: pp. 368–369, which prints Foeniculum vulgare; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 213–214
-    nameBasis: unaudited
+    locator: pp. 213–214, which prints Foeniculum vulgare
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -85,7 +85,9 @@ references:
       - safetyNotes
   - source: northcote-herbs
     locator: pp. 26, 150
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fennel (Faniculum vulgare)
+    resolvedBy: wikipedia-fennel
     supports:
       - description
   - source: wikipedia-fennel
@@ -102,8 +104,8 @@ variants:
       - Courage
     references:
       - source: ahpa-safety
-        locator: p. 368
-        nameBasis: unaudited
+        locator: p. 368, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -138,8 +140,8 @@ variants:
           - form
           - description
       - source: kynes-remedies
-        locator: p. 213
-        nameBasis: unaudited
+        locator: p. 213, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-fennel
@@ -158,8 +160,8 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: pp. 368–369
-        nameBasis: unaudited
+        locator: pp. 368–369, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-fennel

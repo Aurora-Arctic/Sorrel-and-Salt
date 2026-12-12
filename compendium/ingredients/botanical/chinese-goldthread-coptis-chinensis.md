@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Coptis chinensis
-safetyNotes: AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that use during lactation is not recommended. The rhizome contains berberine (4–7%), and most safety concerns are based on studies of berberine and other alkaloids, which may not apply directly to products or extracts made from coptis. Hyperbilirubinemia was reported in an infant with G6PD deficiency who was given coptis, although it may have been due to the G6PD condition. Texts on traditional Chinese medicine report diarrhoea, abdominal distention, reduction of red blood cells, heart palpitations, shortness of breath, dizziness, gastrointestinal discomfort, nausea, and vomiting, and allergic reactions.
+safetyNotes: AHPA puts it in safety class 2b (not to be used during pregnancy), and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that use during lactation is not recommended. The rhizome contains berberine (4–7%), and most safety concerns are based on studies of berberine and other alkaloids, which may not apply directly to products or extracts made from coptis. Hyperbilirubinemia was reported in an infant with G6PD deficiency who was given coptis, although it may have been due to the G6PD condition. Texts on traditional Chinese medicine report diarrhoea, abdominal distention, reduction of red blood cells, heart palpitations, shortness of breath, dizziness, gastrointestinal discomfort, nausea, and vomiting, and allergic reactions.
 folkNames:
   - Duǎn È Huánglián
   - Coptis

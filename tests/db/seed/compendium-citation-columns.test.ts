@@ -62,7 +62,7 @@ const testwort = (): RenderableEntryFile =>
     );
   });
 
-const run = (file: RenderableEntryFile) => seedCompendium(db, loadedOf([file]), { manifest: null });
+const run = (file: RenderableEntryFile) => seedCompendium(db, loadedOf([file]));
 
 const links = () => sql<LinkRow[]>`
   select l.id, r.seed_key, l.locator, v.form, l.name_basis, l.supports

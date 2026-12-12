@@ -70,8 +70,8 @@ references:
       - folkNames
       - description
   - source: northcote-herbs
-    locator: p. 199
-    nameBasis: unaudited
+    locator: p. 199, which prints Botrychium
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-botrychium

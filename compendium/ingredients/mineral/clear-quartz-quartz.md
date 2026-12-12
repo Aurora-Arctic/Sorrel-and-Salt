@@ -33,8 +33,8 @@ substitutes:
   - identity: diamond
 references:
   - source: cunningham-crystals
-    locator: pp. 87–91; p. 190
-    nameBasis: unaudited
+    locator: pp. 87–91, which prints Quartz; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -78,8 +78,8 @@ variants:
     description: Cunningham records that in the fourteenth century quartz crystals were engraved with the figure of an armoured archer and worn to guard both the wearer and the place where the stone was kept, and that across the British Isles small crystal spheres set in silver were worn as amulets against illness.
     references:
       - source: cunningham-crystals
-        locator: p. 90
-        nameBasis: unaudited
+        locator: p. 90, which prints Quartz
+        nameBasis: stated
         supports:
           - form
           - description

@@ -28,8 +28,8 @@ categories:
   - Energy
 references:
   - source: cunningham-crystals
-    locator: p. 136
-    nameBasis: unaudited
+    locator: p. 136, which prints SPINEL
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -66,8 +66,8 @@ variants:
           - form
           - description
       - source: cunningham-crystals
-        locator: p. 136
-        nameBasis: unaudited
+        locator: p. 136, which prints SPINEL
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-spinel

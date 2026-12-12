@@ -35,8 +35,8 @@ substitutes:
   - identity: beryl var. emerald
 references:
   - source: cunningham-crystals
-    locator: pp. 76–78; p. 190
-    nameBasis: unaudited
+    locator: pp. 76–78, which prints BERYL; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -79,8 +79,8 @@ variants:
     description: Cunningham records that beryl was once shaped into round, flat scrying mirrors which, like beryl spheres, were sometimes wrapped in white cloth and gazed into while the waking mind grew drowsy.
     references:
       - source: cunningham-crystals
-        locator: p. 77
-        nameBasis: unaudited
+        locator: p. 77, which prints Beryl
+        nameBasis: stated
         supports:
           - form
           - description

@@ -81,8 +81,8 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: p. 260; p. xxii
-    nameBasis: unaudited
+    locator: p. 260, which prints Convallaria majalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -97,8 +97,8 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 260
-        nameBasis: unaudited
+        locator: p. 260, which prints Convallaria majalis
+        nameBasis: stated
         supports:
           - form
   - form: Flower

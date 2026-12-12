@@ -58,15 +58,15 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 849–850; p. xxii
-    nameBasis: unaudited
+    locator: pp. 849–850, which prints Tanacetum parthenium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 231–232
-    nameBasis: unaudited
+    locator: pp. 231–232, which prints Tanacetum parthenium
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -75,7 +75,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 54
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Pyrethrum Parthenium
+    resolvedBy: wikipedia-tanacetum-parthenium
     supports:
       - description
   - source: wikipedia-tanacetum-parthenium
@@ -88,8 +90,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 849
-        nameBasis: unaudited
+        locator: p. 849, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
@@ -106,14 +108,14 @@ variants:
           - description
           - safetyNotes
       - source: kynes-remedies
-        locator: p. 232
-        nameBasis: unaudited
+        locator: p. 232, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 850
-        nameBasis: unaudited
+        locator: p. 850, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - description
           - safetyNotes

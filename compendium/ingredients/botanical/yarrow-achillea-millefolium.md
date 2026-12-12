@@ -105,8 +105,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 2–3; p. xxii
-    nameBasis: unaudited
+    locator: pp. 2–3, which prints Achillea millefolium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -121,8 +121,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 2
-        nameBasis: unaudited
+        locator: p. 2, which prints Achillea millefolium
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -143,8 +143,8 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 967; p. 2
-        nameBasis: unaudited
+        locator: p. 967, which prints Achillea millefolium; p. 2
+        nameBasis: stated
         supports:
           - safetyNotes
 ---

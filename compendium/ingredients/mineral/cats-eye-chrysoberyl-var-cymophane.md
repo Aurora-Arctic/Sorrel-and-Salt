@@ -24,7 +24,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 81; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: CAT'S-EYE
+    resolvedBy: wikipedia-chrysoberyl
     supports:
       - elements
       - celestialBodies
@@ -33,7 +35,9 @@ references:
       - description
   - source: hall-crystal-bible
     locator: 'under "Beryl: Chrysoberyl"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: "Beryl: Chrysoberyl (the page lists Cat's Eye or Cymophane)"
+    resolvedBy: wikipedia-chrysoberyl
     supports:
       - categories
       - description
@@ -50,7 +54,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Beryl: Chrysoberyl"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: "Beryl: Chrysoberyl (the page lists Cat's Eye or Cymophane)"
+        resolvedBy: wikipedia-chrysoberyl
         supports:
           - form
       - source: wikipedia-chrysoberyl
