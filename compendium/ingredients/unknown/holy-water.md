@@ -1,12 +1,18 @@
 ---
 status: approved
 nomenclature: unknown
+categories:
+  - Healing
 references:
   - source: wikipedia-list-of-substances-used-in-rituals
     locator: 'row "Holy water": "important to the Ethiopian Orthodox Tewahedo Church and regarded as healing from demonic possession and for treating sick people"'
     supports:
       - nomenclature
       - description
+  - source: jackson-enthoven-1915-folklore-notes-konkan
+    locator: about pp. 33-34
+    supports:
+      - categories
 variants:
   - form: Water
     references:
@@ -14,6 +20,8 @@ variants:
         locator: 'row "Holy water": "important to the Ethiopian Orthodox Tewahedo Church and regarded as healing from demonic possession and for treating sick people"'
         supports:
           - form
+overwriteEditor: true
+seedUpdate: bd1fa3ec6a03169f4ab20a1ca91dfdaeb777e9a495f8bfc4b17129c8b205518d
 ---
 
 # Holy Water

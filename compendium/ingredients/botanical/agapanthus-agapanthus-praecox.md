@@ -13,6 +13,11 @@ folkNames:
   - 'Bloulelie'
   - 'Isicakathi'
   - 'Ubani'
+categories:
+  - Warding
+  - Protection
+  - Love
+  - Fertility
 references:
   - source: wikipedia-agapanthus-praecox
     nameBasis: stated
@@ -28,6 +33,16 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: plantzafrica-agapanthus-praecox
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 37, entry 1046
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Whole
     references:
@@ -35,6 +50,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 5589472fd0a2e8d80f2cc496106a5d8142bdca848292a23d970b0a50154772c8
 ---
 
 # Agapanthus

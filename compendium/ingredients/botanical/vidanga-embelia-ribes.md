@@ -8,6 +8,8 @@ folkNames:
   - False Black Pepper
   - White-flowered Embelia
   - Vaividang
+categories:
+  - Protection
 references:
   - source: wikipedia-embelia-ribes
     locator: lead; Uses
@@ -17,6 +19,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: abbott-1932-keys-of-power
+    locator: p. 271
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Fruit
     references:
@@ -24,6 +31,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: e8dcb013ded33b11f07d5e21b4b64dd4d6d79d46cf1452758a00775f9ff09a79
 ---
 
 # Vidanga

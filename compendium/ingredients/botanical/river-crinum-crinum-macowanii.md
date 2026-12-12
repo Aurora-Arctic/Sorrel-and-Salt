@@ -13,6 +13,8 @@ folkNames:
 colours:
   - 'white'
   - 'pink'
+categories:
+  - Protection
 references:
   - source: wikipedia-crinum-macowanii
     nameBasis: stated
@@ -22,6 +24,16 @@ references:
       - description
       - folkNames
       - colours
+  - source: prota4u-crinum-macowanii
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: plantzafrica-crinum-macowanii
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bulb
     references:
@@ -29,6 +41,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 165a0fdc4256918b0aedc6e19ccad829d600242adce1708fc47520bfc3f0f872
 ---
 
 # River Crinum

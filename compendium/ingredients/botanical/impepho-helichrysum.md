@@ -4,6 +4,16 @@ nomenclature: botanical
 canonicalName: 'Helichrysum'
 folkNames:
   - 'Imphepho'
+categories:
+  - Banishing
+  - Protection
+  - Luck
+  - Cleansing
+  - Nightmare Protection
+  - Love
+  - Divination
+  - Ancestor Work
+  - Peace
 references:
   - source: wikipedia-impepho
     locator: 'lead: "a vernacular name for various herbs in the genus Helichrysum"'
@@ -13,6 +23,41 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: plantzafrica-helichrysum-patulum
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: pp. 318-320, entry 9006
+    nameBasis: stated
+    supports:
+      - categories
+  - source: prota4u-helichrysum-odoratissimum
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: belani-2022-impepho-opinion
+    locator: section "Cultural and Traditional Applications of Impepho"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: prota4u-helichrysum-ruandense
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: van-wyk-gericke-2000-peoples-plants
+    locator: p. 166
+    nameBasis: stated
+    supports:
+      - categories
+  - source: prota4u-helichrysum-nudifolium
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Incense
     references:
@@ -21,6 +66,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: c0cd103b78831fe236c076940d18c719ff6597d8be5a7ed600b1cc5bbb33f87f
 ---
 
 # Impepho

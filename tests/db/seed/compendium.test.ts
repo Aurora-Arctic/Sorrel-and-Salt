@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
@@ -15,7 +15,8 @@ import { seedCategories } from '@/db/seed/categories';
 import { seedCompendium, seedCompendiumContent } from '@/db/seed/compendium';
 import type { SeedCompendiumOptions } from '@/db/seed/types';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
-import { emptyReport, hasRefusals } from '@/db/seed/compendium/report';
+import { emptyReport, formatReport, hasRefusals } from '@/db/seed/compendium/report';
+import { asManualFix } from '../../support/db/privileges';
 
 import { REASONS } from '@/db/seed/compendium/update';
 import { beginSeedTransaction } from '@/db/seed/idempotent';
@@ -1082,41 +1083,121 @@ describe('the update path', () => {
       expect(after.updated_by).toBe(BOOTSTRAP_USER_ID);
     });
 
-    async function expectQuietSkip(files = [marked(), fileOf(SAMPLEWORT)]): Promise<void> {
+    async function expectKeptAsEdited(files = [marked(), fileOf(SAMPLEWORT)]): Promise<void> {
       const before = await compendiumRows();
 
       const report = await run(files);
 
-      expect(report).toEqual({ ...emptyReport(), skipped: 2 });
+      expect(report).toEqual({
+        ...emptyReport(),
+        skipped: 1,
+        edited: [{ where: PATH, differs: ['toxic'] }],
+      });
       expect(await toxicOf()).toBe(false);
       expect(await compendiumRows()).toEqual(before);
     }
 
-    it('skips a marked file quietly when a person edited the row on the site, keeping the edit', async () => {
+    it('leaves a marked file as edited when a person edited the row on the site, keeping the edit', async () => {
       await unflag();
       await editedByA();
 
-      await expectQuietSkip();
+      await expectKeptAsEdited();
       expect((await testwortRow()).updated_by).toBe(A_ID);
     });
 
-    it('skips a marked file quietly when a curator reviewed the row, keeping the review', async () => {
+    it('leaves a marked file as edited when a curator reviewed the row, keeping the review', async () => {
       await unflag();
       await reviewed();
 
-      await expectQuietSkip();
+      await expectKeptAsEdited();
       expect((await testwortRow()).curator_reviewed_at).not.toBeNull();
     });
 
-    it('skips a marked file quietly even with the overwrite flag, which was on the file when the person worked', async () => {
+    it('leaves a marked file as edited even with the overwrite flag, which was on the file when the person worked', async () => {
       await unflag();
       await editedByA();
 
-      await expectQuietSkip([marked({ overwrite: true }), fileOf(SAMPLEWORT)]);
+      await expectKeptAsEdited([marked({ overwrite: true }), fileOf(SAMPLEWORT)]);
       expect((await testwortRow()).updated_by).toBe(A_ID);
     });
 
-    // The run's --force is the one thing that goes past the quiet skip, since a person's edit stays
+    // A curator's edit on the site, with the file unchanged since the row was written: the run
+    // names the entry and what differs, counts it apart from the matching entry, and writes nothing.
+    describe('after a curator edited the row on the site, the file unchanged', () => {
+      const F = FIXTURE_USERS.F;
+      const KEPT_LINE = `KEPT ${PATH} (edited on the site)`;
+      const SAMPLEWORT_PATH = entryFilePath(SAMPLEWORT);
+
+      beforeEach(async () => {
+        await asManualFix(sql, async (tx) => {
+          await tx`
+            insert into users (id, name, email, role, can_create_workspace, created_by, updated_by)
+            values (${F.id}, 'Fixture Person F', ${`${F.id}@users.test`}, 'curator', true, ${F.id}, ${F.id})`;
+        });
+        await asTouch(sql, async (tx) => {
+          await tx`update ingredients set toxic = false, updated_by = ${F.id}
+            where seed_key = ${identityOf(TESTWORT)}`;
+        });
+        const [editor] = await sql<{ role: string }[]>`
+          select u.role from ingredients i join users u on u.id = i.updated_by
+          where i.seed_key = ${identityOf(TESTWORT)}`;
+        expect(editor.role).toBe('curator');
+        expect(TESTWORT.toxic).toBe(true);
+        expect(await toxicOf()).toBe(false);
+        expect((await testwortRow()).seed_content_hash).toBe(fileHash());
+      });
+
+      // Making F a curator writes a ledger row its trigger refuses to DELETE, which the next case's
+      // reset would try; a truncate fires no row trigger.
+      afterEach(async () => {
+        await sql`truncate user_privilege_changes`;
+      });
+
+      async function expectNamedAsEdited(options: SeedCompendiumOptions = {}): Promise<void> {
+        const before = await compendiumRows();
+
+        const report = await run(baseline(), options);
+
+        const lines = formatReport(report).split('\n');
+        const at = lines.indexOf(KEPT_LINE);
+        expect(at).toBeGreaterThanOrEqual(0);
+        expect(lines[at + 1]).toBe('  differs: toxic');
+        expect(lines.filter((line) => line === KEPT_LINE)).toHaveLength(1);
+        // Samplewort matches its file: it is counted, and named on no line.
+        expect(lines.some((line) => line.includes(SAMPLEWORT_PATH))).toBe(false);
+        expect(lines[lines.length - 1]).toBe(
+          'inserted 0, hidden 0, skipped 1, edited 1, updated 0, pending 0, retired 0, adopted 0, refused 0',
+        );
+        expect(report.edited).toEqual([{ where: PATH, differs: ['toxic'] }]);
+        expect(hasRefusals(report)).toBe(false);
+        expect(await toxicOf()).toBe(false);
+        expect((await testwortRow()).updated_by).toBe(F.id);
+        expect(await compendiumRows()).toEqual(before);
+      }
+
+      it('prints the entry as edited with what differs, counts it apart, and writes nothing', async () => {
+        await expectNamedAsEdited();
+      });
+
+      it('prints the same lines under a dry run, and writes nothing', async () => {
+        await expectNamedAsEdited({ dryRun: true });
+      });
+
+      it('updates a marked file under --force and prints it as updated, not as edited', async () => {
+        const report = await run([marked(), fileOf(SAMPLEWORT)], { force: true });
+
+        const lines = formatReport(report).split('\n');
+        expect(lines).toContain(`UPDATED ${PATH}`);
+        expect(lines).not.toContain(KEPT_LINE);
+        expect(lines[lines.length - 1]).toBe(
+          'inserted 0, hidden 0, skipped 1, edited 0, updated 1, pending 0, retired 0, adopted 0, refused 0',
+        );
+        expect(await toxicOf()).toBe(true);
+        expect((await testwortRow()).updated_by).toBe(BOOTSTRAP_USER_ID);
+      });
+    });
+
+    // The run's --force is the one thing that goes past the kept-as-edited skip, since a person's edit stays
     // until a forced refresh.
     describe('under --force', () => {
       it('applies a marked file when a person edited the row, overwriting the edit', async () => {

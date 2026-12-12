@@ -12,6 +12,9 @@ folkNames:
   - Cordofan Pea
   - Darwin Pea
   - Aparajita
+categories:
+  - Protection
+  - Luck
 references:
   - source: wikipedia-clitoria-ternatea
     locator: lead; description and chemistry paragraphs
@@ -21,6 +24,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: era-buragohain-sivasagar-2026
+    locator: p. 9, table
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -28,6 +36,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 47641ec076edf27d88b1993dff50ef1e52ba3829c0cdf8441070250ba8cf140d
 ---
 
 # Butterfly Pea

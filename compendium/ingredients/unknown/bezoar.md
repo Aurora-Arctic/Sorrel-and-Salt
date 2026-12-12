@@ -1,18 +1,27 @@
 ---
 status: approved
 nomenclature: unknown
+categories:
+  - Protection
+  - Luck
 references:
   - source: wikipedia-bezoar
     supports:
       - name
       - nomenclature
       - description
+  - source: kunz-1915-magic-of-jewels-and-charms
+    locator: pp. 208, 212, 214
+    supports:
+      - categories
 variants:
   - form: Curio
     references:
       - source: wikipedia-bezoar
         supports:
           - form
+overwriteEditor: true
+seedUpdate: cb25f506b1d07536c86bdad97c4e93ce63f29101de95b2b97366420e82c50649
 ---
 
 # Bezoar

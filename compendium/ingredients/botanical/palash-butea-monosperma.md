@@ -21,6 +21,9 @@ deities:
   - Yama
   - Agni
   - Shiva
+categories:
+  - Protection
+  - Fertility
 references:
   - source: wikipedia-butea-monosperma
     locator: lead; Description; Uses; Toxicity; Culture
@@ -33,6 +36,27 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: abbott-1932-keys-of-power
+    locator: pp. 318, 370
+    nameBasis: resolved
+    headedAs: Butea frondosa
+    resolvedBy: wikipedia-butea-monosperma
+    supports:
+      - categories
+  - source: folkard-1884-plant-lore
+    locator: Introduction, p. xiii; under "Palasa"
+    nameBasis: resolved
+    headedAs: Palasa
+    resolvedBy: wikipedia-butea-monosperma
+    supports:
+      - categories
+  - source: watt-1889-dictionary-economic-products-india-v1
+    locator: p. 555, under "Sacred and Domestic Uses"
+    nameBasis: resolved
+    headedAs: Butea frondosa
+    resolvedBy: wikipedia-butea-monosperma
+    supports:
+      - categories
 variants:
   - form: Flower
     toxic: true
@@ -62,6 +86,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 49291a6e17edd749f87b4214c1ca4b97eee0aae881a9c6bef1c925484e04b11a
 ---
 
 # Palash

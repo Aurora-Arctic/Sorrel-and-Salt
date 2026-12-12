@@ -4,6 +4,8 @@ nomenclature: botanical
 canonicalName: 'Deinbollia oblongifolia'
 folkNames:
   - 'Dune Soap-Berry'
+categories:
+  - Power
 references:
   - source: wikipedia-deinbollia-oblongifolia
     nameBasis: stated
@@ -12,6 +14,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 189, entry 4740
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     references:
@@ -19,6 +26,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: fbd48083975a5a92fb26e1c1ac900353cac7a9ba88fa786ef1c20405530ea593
 ---
 
 # Deinbollia oblongifolia

@@ -9,6 +9,8 @@ folkNames:
 colours:
   - 'grey'
   - 'black'
+categories:
+  - Healing
 references:
   - source: wikipedia-stibnite
     nameBasis: stated
@@ -20,6 +22,13 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: tremearne-ban-of-the-bori
+    locator: pp. 63, 180, 237
+    nameBasis: resolved
+    headedAs: antimony
+    resolvedBy: wikipedia-stibnite
+    supports:
+      - categories
 variants:
   - form: Powder
     references:
@@ -27,6 +36,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: e8e7dcedb470df55ff34fbe99dd486ca36a1c35788f7634751a70663b6c0d019
 ---
 
 # Stibnite

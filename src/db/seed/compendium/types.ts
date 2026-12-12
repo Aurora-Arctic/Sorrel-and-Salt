@@ -229,6 +229,8 @@ export interface SeedCompendiumReport {
   hidden: number;
   /** Entries whose stored hash equals the file's and whose row matches it: nothing to do. */
   skipped: number;
+  /** Entries whose stored hash equals the file's but whose row differs because a person worked on it on the site, with what differs: left alone. */
+  edited: EntryOutcome[];
   /** Entries whose marked update was applied. */
   updated: string[];
   /** Entries whose file and row disagree but whose file is not marked for update, or whose mark is stale, with what differs. */

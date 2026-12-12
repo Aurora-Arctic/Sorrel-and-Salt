@@ -5,6 +5,8 @@ canonicalName: 'Steatite'
 folkNames:
   - 'Soapstone'
   - 'Soaprock'
+categories:
+  - Fertility
 references:
   - source: mindat-steatite
     locator: 'page heading "Steatite", and the line beneath it: "A variety of Talc"'
@@ -18,6 +20,11 @@ references:
     supports:
       - description
       - folkNames
+  - source: kunz-1915-magic-of-jewels-and-charms
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Stone
     references:
@@ -25,6 +32,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 76ae2fbbaa037234ceafb954dd223a254e5b2c6169b53ada84ff9f966fbc687f
 ---
 
 # Steatite

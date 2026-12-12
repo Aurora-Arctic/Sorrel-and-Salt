@@ -9,6 +9,9 @@ deities:
   - Agni
   - Krishna
   - Shiva
+categories:
+  - Warding
+  - Protection
 references:
   - source: wikipedia-ghee
     locator: lead; Etymology; Religious use; Nutrition and health
@@ -18,12 +21,18 @@ references:
       - folkNames
       - deities
       - safetyNotes
+  - source: abbott-1932-keys-of-power
+    locator: p. 29; about p. 14
+    supports:
+      - categories
 variants:
   - form: Oil
     references:
       - source: wikipedia-ghee
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 30e39cc0ae6d622c3d188adbf4365c6f6bc34a076beb42569c692575a443a1d9
 ---
 
 # Ghee

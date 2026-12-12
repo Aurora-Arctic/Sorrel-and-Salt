@@ -5,6 +5,8 @@ canonicalName: 'Margaritaria discoidea'
 folkNames:
   - 'Egossa Red Pear'
   - 'Bushveld Peacock-Berry'
+categories:
+  - Love
 references:
   - source: wikipedia-margaritaria-discoidea
     nameBasis: stated
@@ -18,6 +20,11 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 163, entry 4299a
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     references:
@@ -25,6 +32,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: ea7b37d595ca2bbe9cfd0c10324d76fa1ab9db7d9e18a007657f0f85c33b9910
 ---
 
 # Pheasant-Berry

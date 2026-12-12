@@ -2,6 +2,8 @@
 status: approved
 nomenclature: botanical
 canonicalName: 'Ranunculus multifidus'
+categories:
+  - Cleansing
 references:
   - source: wikipedia-ranunculus-multifidus
     nameBasis: stated
@@ -15,6 +17,16 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: prota4u-ranunculus-multifidus
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 100, entry 2546
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Whole
     references:
@@ -22,6 +34,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 28440f0e418d23ddd73766b6d70f6b5042ac35ec38f87e5409a5c15bfed9a37c
 ---
 
 # Common Buttercup

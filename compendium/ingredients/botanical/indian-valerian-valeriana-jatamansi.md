@@ -4,6 +4,8 @@ nomenclature: botanical
 canonicalName: Valeriana jatamansi
 folkNames:
   - Tagar-Ganthoda
+categories:
+  - Banishing
 references:
   - source: wikipedia-valeriana-jatamansi
     locator: lead; Medicinal uses
@@ -12,6 +14,11 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: sushruta-samhita-bhishagratna-v3
+    locator: about pp. 380-382, Uttara-tantra, as "Bhutakesi (Jatamamsi)"; the glossary gives Jatamansi as "Valeriana Jatamansi"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     references:
@@ -19,6 +26,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 1ad7d770e75d53cee052b7616a2b7bc1048f5e2b5e52212408be224466b4250a
 ---
 
 # Indian Valerian

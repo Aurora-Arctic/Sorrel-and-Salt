@@ -6,6 +6,10 @@ folkNames:
   - 'China Clay'
 colours:
   - 'white'
+categories:
+  - Warding
+  - Spirit Work
+  - Influence
 references:
   - source: wikipedia-kaolinite
     nameBasis: stated
@@ -22,6 +26,27 @@ references:
     resolvedBy: wikipedia-kaolinite
     supports:
       - description
+  - source: thurston-1909-castes-and-tribes-v6
+    locator: about pp. 89-90
+    nameBasis: resolved
+    headedAs: chalk
+    resolvedBy: wikipedia-kaolinite
+    supports:
+      - categories
+  - source: roscoe-1911-baganda
+    locator: about pp. 321-322
+    nameBasis: resolved
+    headedAs: white clay
+    resolvedBy: wikipedia-kaolinite
+    supports:
+      - categories
+  - source: kingsley-1897-travels-in-west-africa
+    locator: about pp. 445-446
+    nameBasis: resolved
+    headedAs: chalk
+    resolvedBy: wikipedia-kaolinite
+    supports:
+      - categories
 variants:
   - form: Clay
     references:
@@ -29,6 +54,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 2af2d518a23068fe9b6f4a6672559f91bc113e32533e62d197372507fd6c5bf3
 ---
 
 # Kaolin

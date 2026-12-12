@@ -8,18 +8,26 @@ folkNames:
   - 'Tombo'
   - 'Nsámbá'
   - 'Poyo'
+categories:
+  - Protection
 references:
   - source: wikipedia-palm-wine
     supports:
       - nomenclature
       - description
       - folkNames
+  - source: gruca-van-andel-balslev-2014-palms-ritual
+    locator: Table 1, row for an unidentified palm, Liberia (Mano)
+    supports:
+      - categories
 variants:
   - form: Liquid
     references:
       - source: wikipedia-palm-wine
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 7641cf7091b023b27f8948823532d4fd048645b3867925d4370054d90aa1c02e
 ---
 
 # Palm Wine

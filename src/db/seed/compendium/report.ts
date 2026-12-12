@@ -7,6 +7,7 @@ export function emptyReport(): SeedCompendiumReport {
     inserted: 0,
     hidden: 0,
     skipped: 0,
+    edited: [],
     updated: [],
     pending: [],
     retired: [],
@@ -22,7 +23,7 @@ export function hasRefusals(report: SeedCompendiumReport): boolean {
 }
 
 /**
- * The run's lines: one per `UPDATED`, `PENDING`, `RETIRED` and `REFUSED` entry (the last two followed by the fields that differ), one per `KEPT` citation or source and a totals line.
+ * The run's lines: one per `UPDATED`, `PENDING`, `RETIRED`, `REFUSED` and edited-on-the-site `KEPT` entry (all but `UPDATED` and `RETIRED` followed by the fields that differ), one per `KEPT` citation or source and a totals line.
  * `ADOPTED` lines print only under `adopt`, which the deploy passes and `db:seed:compendium -- --adopt --dry-run` previews.
  */
 export function formatReport(
@@ -31,6 +32,10 @@ export function formatReport(
 ): string {
   const lines: string[] = [];
   for (const where of report.updated) lines.push(`UPDATED ${where}`);
+  for (const { where, differs } of report.edited) {
+    lines.push(`KEPT ${where} (edited on the site)`);
+    lines.push(`  differs: ${differs.join(', ')}`);
+  }
   for (const { where, differs } of report.pending) {
     lines.push(`PENDING ${where}`);
     if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
@@ -48,7 +53,7 @@ export function formatReport(
   }
   lines.push(...keptLines(report.kept));
   lines.push(
-    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, adopted ${report.adopted.length}, refused ${report.refused.length}`,
+    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, edited ${report.edited.length}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, adopted ${report.adopted.length}, refused ${report.refused.length}`,
   );
   return lines.join('\n');
 }

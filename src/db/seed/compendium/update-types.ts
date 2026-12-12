@@ -115,6 +115,7 @@ export interface UpdatePlan {
 /** What the run does with one present entry, the state table's rows. */
 export type Outcome =
   | { kind: 'skip' }
+  | { kind: 'edited'; differs: string[] }
   | { kind: 'retired' }
   | { kind: 'pending'; differs: string[] }
   | { kind: 'refused'; reason: string; differs: string[] }
