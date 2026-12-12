@@ -53,8 +53,8 @@ describe('the code graph', () => {
 
     // Preconditions: the scan reached dotted paths and the packages, and the ids are graphify's.
     expect(files).toEqual(expect.arrayContaining(['src/lib/slugify.ts', '.storybook/main.ts']));
-    expect(packages.get('dependency_cruiser')).toBe('dependency-cruiser');
-    expect(fileId('.dependency-cruiser.cjs')).toBe('dependency_cruiser');
+    expect(packages.get('knip')).toBe('knip');
+    expect(fileId('.knip.cjs')).toBe('knip');
 
     expect(files.filter((file) => packages.has(fileId(file)))).toEqual([]);
   });

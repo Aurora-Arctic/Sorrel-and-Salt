@@ -11,6 +11,8 @@ Turn the current branch's work into a pull request against a Gitflow-appropriate
 
 ## Steps
 
+Before step 1: confirm the owner has approved an Inbox curated review (`submit_guide`, `review: true`) of the branch's current diff. If not, send one and stop until the verdict comes back. This holds for every branch, a doc-only or removal-only change included.
+
 1. **Verify GitHub authentication.**
    - Run `gh auth status` every time.
    - Only if it reports not-logged-in or invalid credentials, run `gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --with-token <<< "$GITHUB_PERSONAL_ACCESS_TOKEN"` directly. Never the `--web` flow, and never when already authenticated.
