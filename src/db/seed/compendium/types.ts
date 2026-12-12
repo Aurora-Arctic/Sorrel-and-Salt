@@ -341,3 +341,6 @@ export interface ApiReply {
 }
 
 export type Fetcher = (url: string) => Promise<ApiReply>;
+
+/** An entry file that names no category on the entry or on any form, with its status. */
+export type UncategorisedFile = Pick<SeedCompendiumFile, 'path' | 'status'>;
