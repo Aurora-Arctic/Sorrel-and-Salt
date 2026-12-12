@@ -2,7 +2,7 @@ import { seedAstrologyVocabularies } from './astrology';
 import { seedCategoryVocabulary } from './categories';
 import { assertCompendiumValid, seedCompendiumContent } from './compendium';
 
-import { loadCompendium, readConversionManifest } from './compendium/load';
+import { loadCompendium } from './compendium/load';
 
 import type { SeedCompendiumReport } from './compendium/types';
 import { seedDemoCovenSeats } from './demo-coven';
@@ -25,12 +25,7 @@ import type { SeedReferenceDataOptions } from './types';
  */
 export async function seedReferenceData(
   db: SeedDatabase,
-  {
-    compendium = loadCompendium(),
-    manifest = readConversionManifest(),
-    dryRun = false,
-    force = false,
-  }: SeedReferenceDataOptions = {},
+  { compendium = loadCompendium(), dryRun = false, force = false }: SeedReferenceDataOptions = {},
 ): Promise<SeedCompendiumReport & { demoCovenContent: DemoCovenContentReport }> {
   assertCompendiumValid(compendium);
   return beginSeedTransaction(
@@ -41,7 +36,7 @@ export async function seedReferenceData(
       await seedAstrologyVocabularies(tx);
       await seedDeityVocabulary(tx);
       const sourcesKept = await seedVocabularySources(tx);
-      const report = await seedCompendiumContent(tx, compendium, { manifest, force });
+      const report = await seedCompendiumContent(tx, compendium, { force });
       report.kept.unshift(...sourcesKept.map((source) => ({ where: null, ...source })));
       await seedDemoCovenSeats(tx);
       const demoCovenContent = await seedDemoCovenContent(tx);

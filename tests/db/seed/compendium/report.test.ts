@@ -8,7 +8,6 @@ import type { SeedCompendiumReport } from '@/db/seed/compendium/types';
 const UPDATED = 'ingredients/botanical/updated-wort.md';
 const PENDING = 'ingredients/botanical/pending-wort.md';
 const RETIRED = 'ingredients/botanical/retired-wort.md';
-const ADOPTED = 'ingredients/botanical/adopted-wort.md';
 const REFUSED = 'ingredients/botanical/refused-wort.md';
 const KEPT = 'ingredients/botanical/kept-wort.md';
 const EDITED = 'ingredients/botanical/edited-wort.md';
@@ -23,7 +22,6 @@ function fullReport(): SeedCompendiumReport {
     updated: [UPDATED],
     pending: [{ where: PENDING, differs: ['toxic'] }],
     retired: [RETIRED],
-    adopted: [{ where: ADOPTED, differs: ['description', 'variants'] }],
     refused: [
       { where: REFUSED, reason: 'curator-reviewed', differs: ['description', 'folkNames'] },
     ],
@@ -93,7 +91,7 @@ describe('formatReport', () => {
     report.skipped = 2;
 
     expect(formatReport(report)).toBe(
-      'inserted 0, hidden 0, skipped 2, edited 0, updated 0, pending 0, retired 0, adopted 0, refused 0',
+      'inserted 0, hidden 0, skipped 2, edited 0, updated 0, pending 0, retired 0, refused 0',
     );
   });
 
@@ -110,42 +108,21 @@ describe('formatReport', () => {
     const lines = formatReport(report).split('\n');
 
     expect(lines[lines.length - 1]).toBe(
-      'inserted 0, hidden 0, skipped 1, edited 2, updated 0, pending 0, retired 0, adopted 0, refused 0',
+      'inserted 0, hidden 0, skipped 1, edited 2, updated 0, pending 0, retired 0, refused 0',
     );
-  });
-
-  it('prints the adopted entries and what differs only when asked to adopt', () => {
-    const quiet = formatReport(fullReport()).split('\n');
-    expect(quiet.some((line) => line.startsWith('ADOPTED'))).toBe(false);
-    expect(quiet).not.toContain('  differs: description, variants');
-
-    const adopting = formatReport(fullReport(), { adopt: true }).split('\n');
-    const at = adopting.indexOf(`ADOPTED ${ADOPTED}`);
-    expect(at).toBeGreaterThanOrEqual(0);
-    expect(adopting[at + 1]).toBe('  differs: description, variants');
-  });
-
-  it('prints an adopted entry with nothing that differs as its one line', () => {
-    const report = emptyReport();
-    report.adopted.push({ where: ADOPTED, differs: [] });
-
-    const lines = formatReport(report, { adopt: true }).split('\n');
-
-    expect(lines[0]).toBe(`ADOPTED ${ADOPTED}`);
-    expect(lines[1]).toMatch(/^inserted /);
   });
 
   it('ends with the counts of every outcome', () => {
     const lines = formatReport(fullReport()).split('\n');
 
     expect(lines[lines.length - 1]).toBe(
-      'inserted 3, hidden 2, skipped 4, edited 1, updated 1, pending 1, retired 1, adopted 1, refused 1',
+      'inserted 3, hidden 2, skipped 4, edited 1, updated 1, pending 1, retired 1, refused 1',
     );
   });
 
   it('prints only the counts for a run that did nothing', () => {
     expect(formatReport(emptyReport())).toBe(
-      'inserted 0, hidden 0, skipped 0, edited 0, updated 0, pending 0, retired 0, adopted 0, refused 0',
+      'inserted 0, hidden 0, skipped 0, edited 0, updated 0, pending 0, retired 0, refused 0',
     );
   });
 });
@@ -155,7 +132,7 @@ describe('hasRefusals', () => {
     expect(hasRefusals(emptyReport())).toBe(false);
   });
 
-  it('is false when the only other outcomes are updates, pending, retired, adopted, kept and entries left as edited', () => {
+  it('is false when the only other outcomes are updates, pending, retired, kept and entries left as edited', () => {
     const report = fullReport();
     report.refused = [];
     expect(report.edited).toHaveLength(1);

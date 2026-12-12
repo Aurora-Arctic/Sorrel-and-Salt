@@ -3,7 +3,7 @@ import { beginSeedTransaction, insertStamped, requireFrom } from './idempotent';
 import { insertMissingReferences, restateWorks } from './reference-rows';
 import { identityOf } from './coven-content';
 import { checkCompendiumFiles } from './compendium/guard';
-import { loadCompendium, readConversionManifest } from './compendium/load';
+import { loadCompendium } from './compendium/load';
 import type { LoadedCompendium } from './compendium/types';
 import { emptyReport } from './compendium/report';
 import type { SeedCompendiumReport } from './compendium/types';
@@ -23,7 +23,6 @@ import {
 } from './compendium/rows';
 import type { Citing } from './compendium/types';
 import {
-  adoptHash,
   applyUpdate,
   decide,
   linkAttributes,
@@ -88,14 +87,10 @@ function seedItems(input: LoadedCompendium): SeedItem[] {
 export async function seedCompendium(
   db: SeedDatabase,
   input: LoadedCompendium = loadCompendium(),
-  {
-    manifest = readConversionManifest(),
-    dryRun = false,
-    force = false,
-  }: SeedCompendiumOptions = {},
+  { dryRun = false, force = false }: SeedCompendiumOptions = {},
 ): Promise<SeedCompendiumReport> {
   assertCompendiumValid(input);
-  return beginSeedTransaction(db, (tx) => seedCompendiumContent(tx, input, { manifest, force }), {
+  return beginSeedTransaction(db, (tx) => seedCompendiumContent(tx, input, { force }), {
     dryRun,
   });
 }
@@ -108,7 +103,7 @@ export async function seedCompendium(
 export async function seedCompendiumContent(
   tx: SeedTransaction,
   input: LoadedCompendium,
-  { manifest = null, force = false }: Pick<SeedCompendiumOptions, 'manifest' | 'force'> = {},
+  { force = false }: Pick<SeedCompendiumOptions, 'force'> = {},
 ): Promise<SeedCompendiumReport> {
   const report = emptyReport();
   const items = seedItems(input);
@@ -141,22 +136,17 @@ export async function seedCompendiumContent(
     targets: await substituteTargets(tx),
     referenceTexts: await readReferenceTexts(tx),
     inUse,
-    manifest,
     force,
   };
 
   for (const { item, id } of met) {
     const state = requireFrom(states, id, () => `${item.where} was present and then not.`);
-    const { adopt, outcome } = decide(item, state, ctx);
+    const { outcome } = decide(item, state, ctx);
     // An update restates the attributes with everything else; any other outcome but a retired row still takes them, link by link.
     if (outcome.kind !== 'update' && outcome.kind !== 'retired') {
       const { write, kept } = linkAttributes(item, state, ctx);
       await writeLinkAttributes(tx, write);
       report.kept.push(...kept.map((link) => ({ where: item.where, ...link })));
-    }
-    if (adopt) {
-      await adoptHash(tx, id, adopt.hash);
-      report.adopted.push({ where: item.where, differs: adopt.differs });
     }
     switch (outcome.kind) {
       case 'skip':

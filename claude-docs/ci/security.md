@@ -11,7 +11,7 @@ Each job sets its own `permissions:`; the workflow's default is none. Every acti
 
 ## Allowing a false positive
 
-A full-history scan found five matches, none a secret: a made-up token in a test, the alphabet a printed-card token is drawn from, two SHA-256 content hashes in `compendium/.converted-hashes.json`, a file to be deleted once production has adopted them, and an Asana project id in a one-off script. Each is allowed by fingerprint (`commit:file:rule:line`) in `.gitleaksignore`, under a comment saying why. `.gitleaks.toml` holds no path allowlist: it only extends the scanner's default rules.
+A full-history scan found five matches, none a secret: a made-up token in a test, the alphabet a printed-card token is drawn from, two SHA-256 content hashes in `compendium/.converted-hashes.json`, a deleted file that the full-history scan still reads, and an Asana project id in a one-off script. Each is allowed by fingerprint (`commit:file:rule:line`) in `.gitleaksignore`, under a comment saying why. `.gitleaks.toml` holds no path allowlist: it only extends the scanner's default rules.
 
 Add an entry only for a match that is not a secret. A real secret is revoked first and removed from history second; an allowlist entry never stands in for either.
 
