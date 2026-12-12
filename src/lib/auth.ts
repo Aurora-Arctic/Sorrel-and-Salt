@@ -200,6 +200,16 @@ async function refuseUnfitTarget(ctx: HookContext) {
   // Only a keeper is told: this hook runs before the plugin's own check, and anyone else's 403 would mark the id as deleted.
   const session = await sessionOf(ctx);
   if (session?.user.role !== 'admin') return;
+  // The plugin trusts the stored role, so the staff second-step gate is applied here (claude-docs/auth/two-factor.md, "Staff need a second step").
+  const caller = await sessionOfAccount({
+    id: session.user.id,
+    role: session.user.role,
+    twoFactorEnabled: Reflect.get(session.user, 'twoFactorEnabled'),
+  });
+  if (caller.awaitingSecondFactor)
+    throw new APIError('FORBIDDEN', {
+      message: 'Add a second step to your account before you impersonate anyone',
+    });
   const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
   if (typeof userId !== 'string') return;
   const target = await ctx.context.internalAdapter.findUserById(userId);
