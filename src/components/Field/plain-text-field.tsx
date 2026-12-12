@@ -78,7 +78,7 @@ export function PlainTextField({
     id,
     hint,
     note,
-    describedBy: describedByWithCount(describedBy, limit, countId),
+    describedBy: describedByWithCount(describedBy, limit, countId, value.length),
     error: drawn,
     invalid,
   });

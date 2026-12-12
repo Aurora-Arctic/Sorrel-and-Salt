@@ -22,7 +22,7 @@ import {
 import type { TextFieldProps } from './types';
 import { useField } from './use-field';
 
-function WatchedCount<V extends FieldValues>({
+export function WatchedCount<V extends FieldValues>({
   id,
   name,
   limit,
@@ -31,7 +31,7 @@ function WatchedCount<V extends FieldValues>({
   name: FieldPath<V>;
   limit: number;
 }): ReactElement {
-  // Read here, not in TextField, so only a limited field re-renders on each keystroke.
+  // Read here for the drawn count; a limited TextField also reads its own length to name the count.
   const value: unknown = useWatch<V>({ name });
   return (
     <CharacterCount id={id} length={typeof value === 'string' ? value.length : 0} limit={limit} />
@@ -69,11 +69,13 @@ export function TextField<V extends FieldValues = FieldValues>({
 }: TextFieldProps<V>): ReactElement {
   const { register, setValue, getFieldState } = useFormContext<V>();
   const countId = useId();
+  // The limit's count is named in the description only once it has text, so the length is read here too.
+  const typed: unknown = useWatch<V>({ name, disabled: !limit });
   const { aria, ...field } = useField<V>(
     name,
     hint,
     note,
-    describedByWithCount(describedBy, limit, countId),
+    describedByWithCount(describedBy, limit, countId, typeof typed === 'string' ? typed.length : 0),
     invalid,
   );
   const blurFormatter = blurFormat({ format, multiline });

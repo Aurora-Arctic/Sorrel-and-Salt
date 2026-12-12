@@ -4,8 +4,9 @@
 
 export { FieldError, FieldShell, Required } from './shell';
 export { CharacterCount } from './character-count';
+export { describedByWithCount } from './text-control';
 export { fieldDescription } from './description';
-export { TextField } from './text-field';
+export { TextField, WatchedCount } from './text-field';
 export { PlainTextField } from './plain-text-field';
 export { EmailField } from './email-field';
 export { CodeField } from './code-field';

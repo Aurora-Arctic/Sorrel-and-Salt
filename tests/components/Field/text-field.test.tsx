@@ -55,8 +55,10 @@ describe('the limit', () => {
   it('shows nothing until three quarters of it is used', async () => {
     render(<Form limit={20} />);
     await typeLength(10);
-    expect(box().getAttribute('aria-describedby')).toBeTruthy();
     expect(screen.queryByText(/left|over/)).toBeNull();
+    expect(box()).not.toHaveAccessibleDescription();
+    await typeLength(16);
+    expect(box()).toHaveAccessibleDescription('4 characters left');
   });
   it('shows what is left near the limit and the overrun past it, and never stops typing', async () => {
     render(<Form limit={20} />);

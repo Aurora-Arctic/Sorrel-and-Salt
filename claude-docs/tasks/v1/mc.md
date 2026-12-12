@@ -1037,34 +1037,42 @@ _Acceptance criteria:_
 - "Where types live" names the rule.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.64 — Show Character Counts On Capped Form Fields** · 4h
+**MC.64 — Show Character Counts On Capped Form Fields** · 8h
 
 _Story:_ As a person filling in a form, I want to see how close a field is to its limit as I type, so that I am not first told on Save.
 
 MC.54 gives every text field of a form's schema a length cap, held in the constants of `src/lib/text-limits.ts` (`TITLE_MAX_LENGTH`, `TEXT_MAX_LENGTH`, `LIST_ITEM_MAX_LENGTH`) and `src/modules/<name>/validation/limits.ts`. A field shows its count only when its form passes the cap as the field's `limit` setting (`src/components/Field/character-count.tsx`, shown from 75% of the limit), and none of the forms below does yet.
 
-The forms and fields below are read from the schemas on MC.54's branch; the task's first step confirms them against the schemas as merged. A line marked "to confirm" was not traced to its form field.
+Four shared pieces that capped fields are built on have no `limit` setting today, so the task gives each one:
 
-- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`):
+- The entry box of a list field, `ListField` (`src/components/IngredientForm/fields.tsx`), whose box is a `Combobox`. It holds the ingredient form's folk names, celestial bodies, zodiac signs, colours, substitutes and deities, and the cupboard entry form's lists.
+- `SuggestField` (`src/components/Field/suggest-field.tsx`), a text field that suggests as it is typed in. A variant's Form field is one, and so are the spell builder's Moon Phase and Day, through `SpellSuggestField` (`src/components/SpellBuilder/suggest-field.tsx`).
+- A reference row's Locator, a plain `input` in `ReferencesField` (`src/components/IngredientForm/references.tsx`).
+- The rich text editor, `RichTextEditor` (`src/components/RichTextEditor/index.tsx`), which edits the help article's Body.
+
+The forms and fields, as the schemas MC.54 merged hold them:
+
+- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`). The compendium entry form needs no line of its own: `CompendiumEntryForm` renders `IngredientForm`.
   - Name and Canonical Name: `TITLE_MAX_LENGTH`.
   - Description and Safety Notes: `TEXT_MAX_LENGTH`.
-  - A substitute's name and a deity's name: `TITLE_MAX_LENGTH`.
-  - The entries of the folk names, celestial bodies, zodiac signs and colours lists: `LIST_ITEM_MAX_LENGTH` (to confirm that the form's entry box takes a `limit`).
-- Its forms (each variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the same substitute name and list entries as above.
-- Its references: each link's Locator, `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`). The source form (`ReferenceInput`, `src/modules/ingredients/validation/reference.ts`): Title `TITLE_MAX_LENGTH`, and its other text fields `TEXT_MAX_LENGTH` (to confirm which of them the form shows).
-- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax Colour and Note `TEXT_MAX_LENGTH` (to confirm which of these the builder shows).
-- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
-- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
-- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
-- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
-- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
+  - The Folk Name, Celestial Body, Zodiac Sign, and Colour entry boxes: `LIST_ITEM_MAX_LENGTH`.
+  - The Substitute Ingredient and Deity entry boxes, which name a substitute or a deity: `TITLE_MAX_LENGTH`.
+- Each of its forms (a variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`; the Substitute Ingredient entry box `TITLE_MAX_LENGTH`.
+- Each reference row's Locator: `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`).
+- The source form, the New Reference panel (`src/components/IngredientForm/reference-panel.tsx`, its fields listed for each kind of source in `FIELDS_OF`, `src/components/IngredientForm/reference-fields.ts`; `ReferenceInput` in `src/modules/ingredients/validation/reference.ts`). Its title, labelled for the kind (Title, Chapter Title, Article Title, Entry, or Page Title): `TITLE_MAX_LENGTH`. Every other text field it shows: `TEXT_MAX_LENGTH`. Those are the container (Book, Journal, Reference Work, or Site), Authors, Contributors, Edition, Volume, Issue, Series, Place, Publisher, Published, Pages, Read Through, Address, and Note. Last Modified and Accessed are date fields and get no count.
+- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax, Moon Phase, Day, and Note `TEXT_MAX_LENGTH`.
+- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): Instruction `TEXT_MAX_LENGTH`; a one-off ingredient's Name and Form `TITLE_MAX_LENGTH`.
+- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Summary and Search Terms `TEXT_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`).
+- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`; the Other Names entry box `LIST_ITEM_MAX_LENGTH`.
+- The cupboard entry form (`src/components/CupboardEntryForm/`, `CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`.
 
 _Acceptance criteria:_
 
-- Every text field of a form whose schema carries a length cap passes that cap's named constant to its field's `limit` setting, so the count appears from 75% of the limit.
-- The forms covered are the ones listed above, each with its fields; the task's first step confirms that list against the schemas.
+- `ListField`'s entry box, `SuggestField`, the Locator, and `RichTextEditor` each take a `limit` setting, and with one set each shows the shared `CharacterCount` from 75% of the limit and is described by it, as a Field-set field is.
+- Each field listed above shows its count from 75% of the cap named beside it, read from that cap's named constant and never from a number written in the component.
 - No field gets a `maxLength`.
-- Each form has a component test that the count appears for one capped field, and the test fails with the `limit` setting removed.
+- Each form above has a component test that the count appears for one capped field, and so does each of the four shared pieces, through a field of a form where the form's test can reach it; each test fails with the `limit` setting removed.
+- `RichTextEditor` has a component test of its own that it shows the count, since the help article form's test replaces the editor with a text box.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ a count for lists (for example the number of steps). A list over its cap is refused on Save with the limit message, which MC.54 already does.
