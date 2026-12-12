@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Artemisia vulgaris
 toxic: true
-safetyNotes: 'Not for use in pregnancy except under the supervision of a qualified healthcare practitioner: it has been reported as an abortifacient and is classed as an emmenagogue (AHPA safety class 2b). Its safety while nursing has not been established. Mugwort is a relatively common cause of contact dermatitis, and allergic reactions have been reported, including cross-reactivity in people allergic to pine nut or lettuce. It can be toxic if swallowed in large quantities.'
+safetyNotes: 'AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, because it has been reported as an abortifacient and is classed as an emmenagogue (safety class 2b). Its safety while nursing has not been established. Mugwort is a relatively common cause of contact dermatitis, and allergic reactions have been reported, including cross-reactivity in people allergic to pine nut or lettuce. It can be toxic if swallowed in large quantities.'
 elements:
   - earth
   - air

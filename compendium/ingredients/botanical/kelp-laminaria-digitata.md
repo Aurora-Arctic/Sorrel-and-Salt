@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Laminaria digitata
-safetyNotes: Not for use in people with hyperthyroidism. The AHPA handbook (Safety Class 2d), whose text is written for the group Laminaria spp. and Nereocystis sp. and not for Laminaria digitata alone, says to take it with at least 250 ml of liquid, that use with thyroid medicines should be supervised by a qualified healthcare practitioner, and that other drugs should be taken an hour before it or several hours after because its mucilage may slow their absorption.
+safetyNotes: The AHPA handbook (Safety Class 2d), whose text is written for the group Laminaria spp. and Nereocystis sp. and not for Laminaria digitata alone, says it is not for use in people with hyperthyroidism. It says to take it with at least 250 ml of liquid, that use with thyroid medicines should be supervised by a qualified healthcare practitioner, and that other drugs should be taken an hour before it or several hours after because its mucilage may slow their absorption.
 elements:
   - water
 celestialBodies:

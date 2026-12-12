@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Sassafras albidum
-safetyNotes: "AHPA: not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and not to be taken above the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%. Safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes: not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
+safetyNotes: "AHPA says it is not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and not to be taken above the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%. Safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes say it is not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
 elements:
   - fire
 celestialBodies:

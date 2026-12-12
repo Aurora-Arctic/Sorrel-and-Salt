@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Tanacetum parthenium
-safetyNotes: Not for use in pregnancy except under the supervision of a qualified healthcare practitioner (AHPA safety class 2b). Kynes calls it an abortifacient, and Kynes's Herbal Remedies also advises avoiding it while breastfeeding. People allergic to other members of the daisy family, such as chamomile, should take care, since cross-reactions are common. Herbal Remedies advises avoiding it with blood-thinning medicines or a bleeding disorder. Stopping after long use can bring on "post-feverfew syndrome", with aches, stiff joints and muscles, anxiety, and poor sleep, in about one long-term user in ten, so AHPA advises reducing the dose gradually over a month. Cunningham marks it as not to be taken internally while pregnant and as liable to upset digestion.
+safetyNotes: AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner (safety class 2b). Kynes calls it an abortifacient, and Kynes's Herbal Remedies also advises avoiding it while breastfeeding. People allergic to other members of the daisy family, such as chamomile, should take care, since cross-reactions are common. Herbal Remedies advises avoiding it with blood-thinning medicines or a bleeding disorder. Stopping after long use can bring on "post-feverfew syndrome", with aches, stiff joints and muscles, anxiety, and poor sleep, in about one long-term user in ten, so AHPA advises reducing the dose gradually over a month. Cunningham marks it as not to be taken internally while pregnant and as liable to upset digestion.
 elements:
   - water
 celestialBodies:

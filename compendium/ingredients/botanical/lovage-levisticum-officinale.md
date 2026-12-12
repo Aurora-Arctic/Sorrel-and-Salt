@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Levisticum officinale
-safetyNotes: Not to be taken internally during pregnancy or by anyone with kidney problems. Handling the plant while harvesting it can make sensitive skin react to sunlight.
+safetyNotes: Cunningham's health codes say it is not to be taken internally during pregnancy or by anyone with kidney problems. Handling the plant while harvesting it can make sensitive skin react to sunlight.
 elements:
   - fire
   - earth

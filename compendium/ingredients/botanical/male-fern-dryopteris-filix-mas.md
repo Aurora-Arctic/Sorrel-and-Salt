@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Dryopteris filix-mas
 toxic: true
-safetyNotes: 'Poisonous. Cunningham labels it poison, and AHPA puts it in safety class 3: to be used only under the supervision of an expert qualified in its use. Reported poisonings have caused vomiting, diarrhoea, vertigo, headache, tremors, cold sweats, difficulty breathing, cyanosis, convulsions, stupor, and mental disturbance, sometimes with disturbed vision or blindness that was permanent in several cases, and deaths have been reported. Taking it with castor oil, as was once done, is considered dangerous, since the oil is believed to raise the absorption of its toxins. AHPA advises against its use in pregnancy and while nursing.'
+safetyNotes: 'Poisonous. Cunningham labels it poison, and AHPA puts it in safety class 3 and says it is to be used only under the supervision of an expert qualified in its use. Reported poisonings have caused vomiting, diarrhoea, vertigo, headache, tremors, cold sweats, difficulty breathing, cyanosis, convulsions, stupor, and mental disturbance, sometimes with disturbed vision or blindness that was permanent in several cases, and deaths have been reported. Taking it with castor oil, as was once done, is considered dangerous, since the oil is believed to raise the absorption of its toxins. AHPA advises against its use in pregnancy and while nursing.'
 elements:
   - air
 celestialBodies:

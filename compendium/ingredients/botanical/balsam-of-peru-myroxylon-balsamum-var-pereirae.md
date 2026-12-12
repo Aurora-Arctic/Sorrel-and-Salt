@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Myroxylon balsamum var. pereirae
-safetyNotes: AHPA safety class 2d. Allergic reactions and sensitisation to the balsam-of-Peru tree are relatively common after topical and internal use. Not for use in persons with fevers. May cause kidney irritation.
+safetyNotes: AHPA puts it in safety class 2d. Allergic reactions and sensitisation to the balsam-of-Peru tree are relatively common after topical and internal use. AHPA says it is not for use in persons with fevers, and that it may cause kidney irritation.
 folkNames:
   - Peruvian Balsam
   - Balsam-of-Peru Tree

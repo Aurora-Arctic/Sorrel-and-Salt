@@ -76,7 +76,7 @@ references:
       - folkNames
 variants:
   - form: Resin
-    safetyNotes: "The AHPA handbook rates dragon's blood palm resin Safety Class 2b and 2d: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and not for internal use during menstruation. Allergic reactions, with itching, raised welts, and rashes, and swelling of the hands and feet, have been reported after it was swallowed or put on the skin. Its safety while breastfeeding has not been established."
+    safetyNotes: "The AHPA handbook rates dragon's blood palm resin Safety Class 2b and 2d, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and not for internal use during menstruation. Allergic reactions, with itching, raised welts, and rashes, and swelling of the hands and feet, have been reported after it was swallowed or put on the skin. Its safety while breastfeeding has not been established."
     colours:
       - red
     references:

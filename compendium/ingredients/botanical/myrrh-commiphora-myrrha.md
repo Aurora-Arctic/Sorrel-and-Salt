@@ -109,7 +109,7 @@ references:
       - description
 variants:
   - form: Resin
-    safetyNotes: 'The AHPA handbook rates myrrh gum resin Safety Class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Kynes calls myrrh a potential abortifacient, and Cunningham marks it not to be taken internally in pregnancy. Doses above 2 to 4 grams may irritate the kidneys and cause diarrhoea. Contact dermatitis and wider allergic reactions have been reported, and its bitter taste may bring on nausea and vomiting in people with sensitive stomachs. Its safety while breastfeeding has not been established.'
+    safetyNotes: 'The AHPA handbook rates myrrh gum resin Safety Class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Kynes calls myrrh a potential abortifacient, and Cunningham marks it not to be taken internally in pregnancy. Doses above 2 to 4 grams may irritate the kidneys and cause diarrhoea. Contact dermatitis and wider allergic reactions have been reported, and its bitter taste may bring on nausea and vomiting in people with sensitive stomachs. Its safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
         locator: p. 255

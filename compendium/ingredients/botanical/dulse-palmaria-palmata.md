@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Palmaria palmata
-safetyNotes: 'AHPA safety class 2d: not for use by anyone with hyperthyroidism. Seaweeds can carry heavy metal residues, and total arsenic has been measured at 5 to 12 ppm in dulse products. No concerns for pregnancy or nursing were identified, but safety in either has not been conclusively established. Cunningham marks dulse not to be taken internally with hyperthyroidism, and not to be overused or taken internally over the long term.'
+safetyNotes: 'AHPA puts it in safety class 2d, and says it is not for use by anyone with hyperthyroidism. Seaweeds can carry heavy metal residues, and total arsenic has been measured at 5 to 12 ppm in dulse products. No concerns for pregnancy or nursing were identified, but safety in either has not been conclusively established. Cunningham marks dulse not to be taken internally with hyperthyroidism, and not to be overused or taken internally over the long term.'
 elements:
   - water
 celestialBodies:

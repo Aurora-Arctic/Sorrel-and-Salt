@@ -76,7 +76,7 @@ references:
 variants:
   - form: Bark
     description: The bark is smooth and grey, and its inner layer has a mild scent like bay laurel. It is the part the AHPA handbook covers; American medical texts of the nineteenth and early twentieth centuries list it without cautions.
-    safetyNotes: 'AHPA safety class 2b: best avoided in pregnancy except under the supervision of a qualified healthcare practitioner, because related magnolias are not for use in pregnancy, although no information on this species in pregnancy was found. Its safety while nursing has not been established.'
+    safetyNotes: 'AHPA puts it in safety class 2b, and says it is best avoided in pregnancy except under the supervision of a qualified healthcare practitioner, because related magnolias are not for use in pregnancy, although no information on this species in pregnancy was found. Its safety while nursing has not been established.'
     colours:
       - grey
     references:

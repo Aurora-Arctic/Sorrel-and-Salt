@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Alkanna tinctoria
-safetyNotes: "AHPA safety classes 2a, 2b, and 2c (its interaction class is A): for external use only, and not to be taken in pregnancy or while nursing unless a qualified practitioner is supervising, because the plant contains unsaturated pyrrolizidine alkaloids, whose levels in its different parts are not known. Under AHPA's trade rule, products containing it are not sold for internal use and are labelled for external use only, not for broken or abraded skin, and not while nursing. Cunningham likewise marks it as not recommended for internal use."
+safetyNotes: "AHPA puts it in safety classes 2a, 2b, and 2c (its interaction class is A). It says it is for external use only, and is not to be taken in pregnancy or while nursing unless a qualified practitioner is supervising, because the plant contains unsaturated pyrrolizidine alkaloids, whose levels in its different parts are not known. Under AHPA's trade rule, products containing it are not sold for internal use and are labelled for external use only, not for broken or abraded skin, and not while nursing. Cunningham likewise marks it as not recommended for internal use."
 elements:
   - water
   - earth

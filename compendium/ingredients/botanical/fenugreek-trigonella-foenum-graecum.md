@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Trigonella foenum-graecum
-safetyNotes: 'AHPA places fenugreek seed in safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and Cunningham likewise marks it as not to be taken internally while pregnant. Its mucilage may slow the absorption of medicines taken by mouth, so AHPA advises taking other drugs an hour before fenugreek or several hours after. Because it may alter blood sugar, people with diabetes are advised to watch their levels closely and consult a qualified practitioner before using it. Allergic reactions have been reported, including two cases in people also sensitive to chickpeas. Infants given large amounts, directly or through the mother, have smelt of maple syrup, which has led to a mistaken suspicion of maple syrup urine disease.'
+safetyNotes: 'AHPA places fenugreek seed in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and Cunningham likewise marks it as not to be taken internally while pregnant. Its mucilage may slow the absorption of medicines taken by mouth, so AHPA advises taking other drugs an hour before fenugreek or several hours after. Because it may alter blood sugar, people with diabetes are advised to watch their levels closely and consult a qualified practitioner before using it. Allergic reactions have been reported, including two cases in people also sensitive to chickpeas. Infants given large amounts, directly or through the mother, have smelt of maple syrup, which has led to a mistaken suspicion of maple syrup urine disease.'
 elements:
   - air
 celestialBodies:

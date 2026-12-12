@@ -100,7 +100,7 @@ references:
 variants:
   - form: Seed
     description: The seed is the part the AHPA handbook covers, as traditional Chinese medicine uses it, with the green embryo taken out. Husked and peeled, the seeds are eaten fresh or dried for keeping; lotus seed tea is drunk in Korea, and a tea of the embryo in China and Vietnam. Cunningham uses the seeds, with the pods, to counter love spells.
-    safetyNotes: 'AHPA safety class 2d: not for people with constipation, dry stools, or a distended abdomen. Reference texts on Chinese and Indian medicine give no caution for pregnancy, though seed extracts disturbed the oestrous cycle in rats and mice. Its safety while nursing has not been established.'
+    safetyNotes: 'AHPA puts it in safety class 2d, and says it is not for people with constipation, dry stools, or a distended abdomen. Reference texts on Chinese and Indian medicine give no caution for pregnancy, though seed extracts disturbed the oestrous cycle in rats and mice. Its safety while nursing has not been established.'
     references:
       - source: ahpa-safety
         locator: pp. 594–595; p. xxii

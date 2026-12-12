@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Primula veris
-safetyNotes: 'AHPA: not for use by people with gastritis or gastric ulcers, and to be used with caution by anyone hypersensitive to Primula species. Occasional stomach discomfort and nausea have been reported from both the root and the flower. Its safety in pregnancy or nursing has not been conclusively established.'
+safetyNotes: 'AHPA says it is not for use by people with gastritis or gastric ulcers, and is to be used with caution by anyone hypersensitive to Primula species. Occasional stomach discomfort and nausea have been reported from both the root and the flower. Its safety in pregnancy or nursing has not been conclusively established.'
 elements:
   - water
 celestialBodies:

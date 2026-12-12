@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Jacobaea vulgaris
 toxic: true
-safetyNotes: Not recommended for internal use (Cunningham's health code X), and Kynes warns that every part of the plant is toxic if eaten. AHPA's profile of pyrrolizidine alkaloids names the unsaturated alkaloids of Senecio species, the genus ragwort was long placed in, as a recognised cause of liver damage when eaten in sufficient amounts, and notes that livestock have been poisoned by grazing Senecio.
+safetyNotes: Cunningham's health code X marks it not recommended for internal use, and Kynes warns that every part of the plant is toxic if eaten. AHPA's profile of pyrrolizidine alkaloids names the unsaturated alkaloids of Senecio species, the genus ragwort was long placed in, as a recognised cause of liver damage when eaten in sufficient amounts, and notes that livestock have been poisoned by grazing Senecio.
 elements:
   - water
 celestialBodies:

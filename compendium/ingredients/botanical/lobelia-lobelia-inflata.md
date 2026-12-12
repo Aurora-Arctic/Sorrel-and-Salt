@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Lobelia inflata
 toxic: true
-safetyNotes: "Poisonous: Cunningham marks it as a poison, and Kynes warns that it is toxic if swallowed and can be fatal. Not for use in pregnancy except under a qualified practitioner's supervision (AHPA safety class 2b), and not to be taken internally in high doses. It is a strong emetic and may cause nausea or vomiting. In clinical trials its alkaloid lobeline caused nausea and a burning mouth and throat, and higher doses brought vertigo and a fast heartbeat. Deaths from excessive doses were reported in older literature, though reviews found the evidence too thin to name lobelia as the cause. Its safety while nursing has not been established."
+safetyNotes: "Poisonous: Cunningham marks it as a poison, and Kynes warns that it is toxic if swallowed and can be fatal. AHPA says it is not for use in pregnancy except under a qualified practitioner's supervision (safety class 2b), and it is not to be taken internally in high doses. It is a strong emetic and may cause nausea or vomiting. In clinical trials its alkaloid lobeline caused nausea and a burning mouth and throat, and higher doses brought vertigo and a fast heartbeat. Deaths from excessive doses were reported in older literature, though reviews found the evidence too thin to name lobelia as the cause. Its safety while nursing has not been established."
 elements:
   - water
 celestialBodies:

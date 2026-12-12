@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Veratrum viride
 toxic: true
-safetyNotes: 'Grieve heads the page "POISON!", calls it highly poisonous, and names its alkaloids. Wikipedia calls it extremely toxic. The AHPA handbook says: not for use except under the supervision of an expert qualified in the appropriate use of this substance. Symptoms of poisoning include vomiting, a slowed heart rate, muscular weakness, dizziness, and failure of sight. Caution is required with blood pressure or cardiac medications.'
+safetyNotes: 'Grieve heads the page "POISON!", calls it highly poisonous, and names its alkaloids. Wikipedia calls it extremely toxic. The AHPA handbook says it is not for use except under the supervision of an expert qualified in the appropriate use of this substance. Symptoms of poisoning include vomiting, a slowed heart rate, muscular weakness, dizziness, and failure of sight. Caution is required with blood pressure or cardiac medications.'
 folkNames:
   - American Hellebore
   - Swamp Hellebore

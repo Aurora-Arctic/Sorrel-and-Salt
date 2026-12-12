@@ -39,7 +39,7 @@ variants:
           - safetyNotes
   - form: Oil
     description: Canadian snakeroot oil, from the rhizomes and roots, has a spicy odour and flavour and has been used in flavourings.
-    safetyNotes: Not recommended for consumption because of its aristolochic acid I.
+    safetyNotes: It is not recommended for consumption because of its aristolochic acid I.
     references:
       - source: wikipedia-asarum-canadense
         nameBasis: stated

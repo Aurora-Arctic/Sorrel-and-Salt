@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Tussilago farfara
-safetyNotes: 'AHPA places both the leaf and the flower bud in safety classes 2b, 2c, and 2d: not for use in pregnancy or while nursing except under the supervision of a qualified healthcare practitioner, and not for more than six weeks a year. Both contain pyrrolizidine alkaloids, among them senkirkine and senecionine, which have shown liver-damaging and cancer-causing effects. AHPA requires products containing them to be sold for external use only, labelled not to be applied to broken or abraded skin and not to be used when nursing; extracts with the alkaloids removed are exempt from these concerns. Cunningham marks coltsfoot as not recommended for internal use, and not to be taken internally in pregnancy or while nursing. Kynes calls it unsafe to ingest.'
+safetyNotes: 'AHPA places both the leaf and the flower bud in safety classes 2b, 2c, and 2d, and says they are not for use in pregnancy or while nursing except under the supervision of a qualified healthcare practitioner, and not for more than six weeks a year. Both contain pyrrolizidine alkaloids, among them senkirkine and senecionine, which have shown liver-damaging and cancer-causing effects. AHPA requires products containing them to be sold for external use only, labelled not to be applied to broken or abraded skin and not to be used when nursing; extracts with the alkaloids removed are exempt from these concerns. Cunningham marks coltsfoot as not recommended for internal use, and not to be taken internally in pregnancy or while nursing. Kynes calls it unsafe to ingest.'
 elements:
   - water
 celestialBodies:

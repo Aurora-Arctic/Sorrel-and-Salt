@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Cinnamomum verum
-safetyNotes: Not for use in pregnancy except under the supervision of a qualified healthcare practitioner (AHPA safety class 2b); safety while nursing is not established. These cautions concern the larger doses taken as medicine, not ordinary amounts in cooking. Allergic and sensitisation reactions affecting the skin and the lining of the mouth are relatively common, and people sensitive to balsam of Peru should take care. It may alter blood sugar, so people with diabetes should monitor it and consult a practitioner first. In overdose it can over-stimulate the nervous system, raising heart rate and breathing, sometimes followed by drowsiness. Cunningham's health codes mark it not above normal food amounts, and not for long-term internal use.
+safetyNotes: AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner (safety class 2b); safety while nursing is not established. These cautions concern the larger doses taken as medicine, not ordinary amounts in cooking. Allergic and sensitisation reactions affecting the skin and the lining of the mouth are relatively common, and people sensitive to balsam of Peru should take care. It may alter blood sugar, so people with diabetes should monitor it and consult a practitioner first. In overdose it can over-stimulate the nervous system, raising heart rate and breathing, sometimes followed by drowsiness. Cunningham's health codes mark it not above normal food amounts, and not for long-term internal use.
 elements:
   - fire
 celestialBodies:

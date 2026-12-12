@@ -49,7 +49,7 @@ variants:
           - colours
   - form: Bark
     description: The bark of the root, the part the safety literature covers; cotton root bark was traditionally used to bring on abortion.
-    safetyNotes: "Cunningham marks cotton root bark as not to be taken internally during pregnancy. AHPA's monograph on cotton root bark, which covers the genus and names Gossypium herbaceum and G. hirsutum, puts it in safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, since it has been used to bring on abortion and stimulates the uterus. It contains gossypol, a compound that, when trialled as a male contraceptive, left a quarter to half of the men taking it chronically or permanently infertile. Its safety while nursing has not been conclusively established."
+    safetyNotes: "Cunningham marks cotton root bark as not to be taken internally during pregnancy. AHPA's monograph on cotton root bark, which covers the genus and names Gossypium herbaceum and G. hirsutum, puts it in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, since it has been used to bring on abortion and stimulates the uterus. It contains gossypol, a compound that, when trialled as a male contraceptive, left a quarter to half of the men taking it chronically or permanently infertile. Its safety while nursing has not been conclusively established."
     references:
       - source: cunningham-herbs
         locator: under "Cotton"; p. 266

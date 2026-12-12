@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Eutrochium purpureum
-safetyNotes: For external use only. The AHPA handbook (Safety Classes 2a, 2b, and 2c), whose text is written for the genus Eutrochium (spp.) and not for Eutrochium purpureum alone, says it is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. Its editors say the plant has not been fully investigated for pyrrolizidine alkaloids, which some Eupatorium species contain and some of which may cause liver toxicity, and that the trade requires products containing such alkaloids to be labelled for external use only.
+safetyNotes: The AHPA handbook (Safety Classes 2a, 2b, and 2c), whose text is written for the genus Eutrochium (spp.) and not for Eutrochium purpureum alone, says it is for external use only, and is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. Its editors say the plant has not been fully investigated for pyrrolizidine alkaloids, which some Eupatorium species contain and some of which may cause liver toxicity, and that the trade requires products containing such alkaloids to be labelled for external use only.
 elements:
   - water
 celestialBodies:

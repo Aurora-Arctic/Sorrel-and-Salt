@@ -102,7 +102,7 @@ references:
       - folkNames
 variants:
   - form: Resin
-    safetyNotes: 'The AHPA handbook rates frankincense gum resin Safety Class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Taken by mouth it may irritate the stomach, and its bitter taste may cause nausea and vomiting. Allergic reactions have been reported. Safety while breastfeeding has not been established.'
+    safetyNotes: 'The AHPA handbook rates frankincense gum resin Safety Class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Taken by mouth it may irritate the stomach, and its bitter taste may cause nausea and vomiting. Allergic reactions have been reported. Safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
         locator: pp. 143–144

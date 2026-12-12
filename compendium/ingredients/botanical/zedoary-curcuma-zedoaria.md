@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Curcuma zedoaria
-safetyNotes: 'AHPA safety classes 2b and 2d: not for use in pregnancy except under the supervision of a qualified practitioner, and not when menstrual bleeding is heavy. A Chinese medicine text it cites advises caution alongside anticoagulant or antiplatelet drugs, a theoretical concern with no interaction documented. Safety while nursing is not established. These cautions concern therapeutic doses, not its use as a spice.'
+safetyNotes: 'AHPA puts it in safety classes 2b and 2d, and says it is not for use in pregnancy except under the supervision of a qualified practitioner, and not when menstrual bleeding is heavy. A Chinese medicine text it cites advises caution alongside anticoagulant or antiplatelet drugs, a theoretical concern with no interaction documented. Safety while nursing is not established. These cautions concern therapeutic doses, not its use as a spice.'
 elements:
   - fire
 celestialBodies:

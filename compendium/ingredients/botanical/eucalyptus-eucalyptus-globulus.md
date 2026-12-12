@@ -131,7 +131,7 @@ variants:
   - form: Oil
     description: Eucalyptus oil is steam-distilled from the leaves, and this species is the chief source of it worldwide, with China the largest producer. Its main constituent is cineole, which Cloez named eucalyptol in 1870. Kynes notes that Aboriginal Australians have used the oil as medicine for centuries.
     toxic: true
-    safetyNotes: 'AHPA places the essential oil in safety classes 2b and 2d: not to be taken internally in pregnancy except under the supervision of a qualified healthcare practitioner, and the recommended dose should not be exceeded. Being highly concentrated, it should not be used on the face, and especially the nose, of infants and young children. Poisoning has been reported after swallowing it, affecting the nervous, digestive, respiratory, and circulatory systems, and similar symptoms have followed its use on the skin.'
+    safetyNotes: 'AHPA places the essential oil in safety classes 2b and 2d, and says it is not to be taken internally in pregnancy except under the supervision of a qualified healthcare practitioner, and that the recommended dose should not be exceeded. Being highly concentrated, it should not be used on the face, and especially the nose, of infants and young children. Poisoning has been reported after swallowing it, affecting the nervous, digestive, respiratory, and circulatory systems, and similar symptoms have followed its use on the skin.'
     references:
       - source: ahpa-safety
         locator: p. 349; p. xxii

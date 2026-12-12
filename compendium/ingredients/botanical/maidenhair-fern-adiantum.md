@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Adiantum
-safetyNotes: 'AHPA safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, as it has traditionally been used to bring on menstruation. Large doses may cause vomiting. Its safety while nursing has not been established. Cunningham also advises against taking it internally in pregnancy, and against high doses.'
+safetyNotes: 'AHPA puts it in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, as it has traditionally been used to bring on menstruation. Large doses may cause vomiting. Its safety while nursing has not been established. Cunningham also advises against taking it internally in pregnancy, and against high doses.'
 elements:
   - water
   - air

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Cupressus sempervirens
-safetyNotes: 'Cunningham gives it a health code: not to be taken internally during pregnancy.'
+safetyNotes: 'Cunningham gives it a health code that says it is not to be taken internally during pregnancy.'
 elements:
   - earth
   - water
@@ -126,7 +126,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e27ba000a49dac89bce64f575934ddbd16027306866be11dcb6c0e7b2b9bff5b
 ---
 
 # Cypress

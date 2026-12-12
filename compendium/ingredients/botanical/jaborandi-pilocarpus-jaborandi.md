@@ -34,7 +34,7 @@ references:
 variants:
   - form: Leaf
     description: Grieve says only the dried leaflets are the part used, though they arrive mixed with leaf-stalks and small fruits. She gives pilocarpine, isopilocarpine, and pilocarpidine as the principal alkaloids and calls the drug a powerful and rapid diaphoretic. The AHPA handbook lists the leaf.
-    safetyNotes: Overdose may cause profuse sweating and salivation, a rapid pulse, and fatal pulmonary oedema; to be used only under expert supervision.
+    safetyNotes: Overdose may cause profuse sweating and salivation, a rapid pulse, and fatal pulmonary oedema; the AHPA handbook says it is to be used only under expert supervision.
     toxic: true
     references:
       - source: grieve-jaborandi

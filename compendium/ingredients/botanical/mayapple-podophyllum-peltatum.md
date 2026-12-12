@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Podophyllum peltatum
 toxic: true
-safetyNotes: 'Poisonous. AHPA places it in safety class 3: not to be used except under the supervision of an expert qualified in its use. Poisoning has followed both swallowing it and putting it on the skin, with nausea, vomiting, nerve damage in the limbs, difficulty breathing, lethargy, and coma, and some cases have been fatal. It acts as an abortifacient, an emetic, and a stimulant laxative. Putting its compounds podophyllin and podophyllotoxin on the skin in pregnancy is strongly contraindicated, and its safety while nursing has not been established. Cunningham marks it Poison, never to be taken internally or put on the skin, and Kynes warns that the unripe fruit and other parts are toxic and can be fatal if eaten.'
+safetyNotes: 'Poisonous. AHPA places it in safety class 3, and says it is not to be used except under the supervision of an expert qualified in its use. Poisoning has followed both swallowing it and putting it on the skin, with nausea, vomiting, nerve damage in the limbs, difficulty breathing, lethargy, and coma, and some cases have been fatal. It acts as an abortifacient, an emetic, and a stimulant laxative. Putting its compounds podophyllin and podophyllotoxin on the skin in pregnancy is strongly contraindicated, and its safety while nursing has not been established. Cunningham marks it Poison, never to be taken internally or put on the skin, and Kynes warns that the unripe fruit and other parts are toxic and can be fatal if eaten.'
 elements:
   - fire
 celestialBodies:

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Anemone hepatica
-safetyNotes: Not for use in pregnancy except under a qualified practitioner's supervision (AHPA safety class 2b; Cunningham's pregnancy code), as it was traditionally used as a contraceptive and to bring on labour. In large doses its protoanemonin may irritate the kidneys and urinary tract, and the fresh herb can blister the skin. The compound is destroyed when the plant is dried. Its safety while nursing has not been established.
+safetyNotes: AHPA says it is not for use in pregnancy except under a qualified practitioner's supervision (safety class 2b; Cunningham's pregnancy code), as it was traditionally used as a contraceptive and to bring on labour. In large doses its protoanemonin may irritate the kidneys and urinary tract, and the fresh herb can blister the skin. The compound is destroyed when the plant is dried. Its safety while nursing has not been established.
 elements:
   - fire
 celestialBodies:

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Actaea racemosa
 toxic: true
-safetyNotes: 'AHPA safety class 2b, with A as its interaction class: not to be used in pregnancy unless a qualified healthcare practitioner supervises, a restriction AHPA bases on reported cases of liver toxicity whose meaning is not yet understood. Liver damage has been reported in people taking black cohosh products. Most reports are poorly documented and the link is unproven. Some products involved proved to contain other species, but practitioners and users should keep the possible link in mind. Occasional stomach upset and rashes are the most common reported effects. Cunningham advises against taking it internally when pregnant or nursing, and Kynes says to avoid it during pregnancy and breastfeeding.'
+safetyNotes: 'AHPA puts it in safety class 2b, with A as its interaction class, and says it is not to be used in pregnancy unless a qualified healthcare practitioner supervises, a restriction AHPA bases on reported cases of liver toxicity whose meaning is not yet understood. Liver damage has been reported in people taking black cohosh products. Most reports are poorly documented and the link is unproven. Some products involved proved to contain other species, but practitioners and users should keep the possible link in mind. Occasional stomach upset and rashes are the most common reported effects. Cunningham advises against taking it internally when pregnant or nursing, and Kynes says to avoid it during pregnancy and breastfeeding.'
 elements:
   - fire
 celestialBodies:

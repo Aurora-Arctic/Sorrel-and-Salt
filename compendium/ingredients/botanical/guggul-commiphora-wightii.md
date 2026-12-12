@@ -33,7 +33,7 @@ references:
       - description
 variants:
   - form: Resin
-    safetyNotes: 'The AHPA handbook rates guggul gum resin Safety Class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, since it has been reported to stimulate the uterus. A single dose of guggulipid, a standardised extract, lowered blood levels of the drugs propranolol and diltiazem. Loose stools or diarrhoea are the commonest side effect, generally at doses above 2 to 4 grams, and skin rashes and allergic contact dermatitis have been reported. It may reduce platelet clumping, though no bleeding has been reported in people. Its safety while breastfeeding has not been established.'
+    safetyNotes: 'The AHPA handbook rates guggul gum resin Safety Class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, since it has been reported to stimulate the uterus. A single dose of guggulipid, a standardised extract, lowered blood levels of the drugs propranolol and diltiazem. Loose stools or diarrhoea are the commonest side effect, generally at doses above 2 to 4 grams, and skin rashes and allergic contact dermatitis have been reported. It may reduce platelet clumping, though no bleeding has been reported in people. Its safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
         locator: p. 257

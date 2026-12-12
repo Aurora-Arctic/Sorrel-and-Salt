@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Hydrastis canadensis
-safetyNotes: "AHPA places goldenseal in safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and its use while nursing is not recommended. It may slow the breakdown of medicines processed by the enzymes CYP3A4 and CYP2D6. Kynes calls it an abortifacient. Cunningham's health codes say it should not be taken internally in pregnancy and is not for long-term internal use or abuse. Kynes also notes that wild goldenseal is vulnerable or endangered in many areas, so only products from cultivated plants should be used."
+safetyNotes: "AHPA places goldenseal in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that its use while nursing is not recommended. It may slow the breakdown of medicines processed by the enzymes CYP3A4 and CYP2D6. Kynes calls it an abortifacient. Cunningham's health codes say it should not be taken internally in pregnancy and is not for long-term internal use or abuse. Kynes also notes that wild goldenseal is vulnerable or endangered in many areas, so only products from cultivated plants should be used."
 elements:
   - fire
 celestialBodies:

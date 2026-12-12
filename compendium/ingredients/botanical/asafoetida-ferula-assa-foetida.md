@@ -84,7 +84,7 @@ references:
       - folkNames
 variants:
   - form: Resin
-    safetyNotes: 'The AHPA handbook rates asafoetida oleo gum resin Safety Class 2b and 2d: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and not for use in infants, after a five-week-old developed methaemoglobinaemia from it. Taking too much has caused swollen lips, gastric burning, belching, flatulence, diarrhoea, burning urination, headaches, and dizziness, and doses of 50 to 100 mg are reported to have caused convulsions in nervous people. Safety while breastfeeding has not been established. The handbook notes these concerns rest on therapeutic doses, not on its use as a spice. Cunningham likewise says not to take it internally when pregnant, nor to give it to a child with colic.'
+    safetyNotes: 'The AHPA handbook rates asafoetida oleo gum resin Safety Class 2b and 2d, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and not for use in infants, after a five-week-old developed methaemoglobinaemia from it. Taking too much has caused swollen lips, gastric burning, belching, flatulence, diarrhoea, burning urination, headaches, and dizziness, and doses of 50 to 100 mg are reported to have caused convulsions in nervous people. Safety while breastfeeding has not been established. The handbook notes these concerns rest on therapeutic doses, not on its use as a spice. Cunningham likewise says not to take it internally when pregnant, nor to give it to a child with colic.'
     references:
       - source: ahpa-safety
         locator: pp. 365–366; p. xxii

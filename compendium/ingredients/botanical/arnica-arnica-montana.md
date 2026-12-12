@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Arnica montana
 toxic: true
-safetyNotes: 'AHPA safety class 3 for internal use and 2d for external use: not to be taken by mouth unless a qualified expert oversees it, and never to be applied to broken skin or open wounds. Swallowing it has caused severe poisoning, with fever, racing heart, and raised liver enzymes, and deaths have been reported. It irritates the mucous membranes and can cause stomach pain, diarrhoea, and vomiting. It contains sesquiterpene lactones that cause allergic contact dermatitis in sensitive people, and people allergic to other plants of the daisy family, sunflower, marigold, and feverfew among them, should be cautious. Overdoses have caused miscarriage, and safety while nursing is not established. Kynes adds that long external use can irritate the skin.'
+safetyNotes: 'AHPA puts it in safety class 3 for internal use and 2d for external use. It says it is not to be taken by mouth unless a qualified expert oversees it, and is never to be applied to broken skin or open wounds. Swallowing it has caused severe poisoning, with fever, racing heart, and raised liver enzymes, and deaths have been reported. It irritates the mucous membranes and can cause stomach pain, diarrhoea, and vomiting. It contains sesquiterpene lactones that cause allergic contact dermatitis in sensitive people, and people allergic to other plants of the daisy family, sunflower, marigold, and feverfew among them, should be cautious. Overdoses have caused miscarriage, and safety while nursing is not established. Kynes adds that long external use can irritate the skin.'
 elements:
   - water
 celestialBodies:
