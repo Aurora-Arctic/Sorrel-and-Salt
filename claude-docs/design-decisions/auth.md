@@ -3146,3 +3146,177 @@ Node-side Playwright `request`).
 **What stops it leaking.** `membershipBySlug` is the only caller. A non-member, and an address held by a deleted coven or by nobody, get the same bare `Forbidden`, which the page turns into a 404. Only a member is told the coven moved (`CovenMoved`, carrying the current address). A guard test limits which files may name the function.
 
 The address writers are the same kind of exception: when a coven takes an address another coven holds as its old one, the repository writer soft-deletes that coven's row in the same transaction, without that coven's `Membership` proof. It never touches a current address, and no service handles another coven's row.
+
+## The sign-in secret and the data copies in staging and hotfix previews
+
+**Researched 2026-12-12 (MC.44, from SEC-1 and SEC-21 in `claude-docs/audits/security.md`). Nothing here is built, and the owner has not chosen an option.** Two lines below are marked **OWNER TO FILL**: the owner's reads from the Neon console and of the secret. No secret value, connection string, or dashboard address appears here, only names.
+
+The two findings meet at one point. One value of `BETTER_AUTH_SECRET` serves production, `staging`, and every hotfix preview (`claude-docs/secrets.md`), and each of those databases is, or was, a copy of production's. A copy holds production's sign-in rows, which that shared secret can turn into working cookies. Changing the secret per environment breaks the encrypted rows on a copy. Each option below is a different answer to that trade.
+
+### 1. Can the encrypted rows survive a change of secret?
+
+**Yes, when both values stay in the list; no, once the old one is removed. Better Auth has no function that re-encrypts rows.**
+
+- The two-factor secret and its backup codes, and the providers' tokens, are encrypted with `symmetricEncrypt`. Its input is the versioned key list: it encrypts under the current version and writes `$ba$<version>$<ciphertext>` (`node_modules/better-auth/dist/crypto/index.mjs:42-48`; callers: `plugins/two-factor/index.mjs:192`, `plugins/two-factor/backup-codes/index.mjs:19`, `oauth2/utils.mjs:22`) (text search).
+- `symmetricDecrypt` reads the version off the row and looks that version up in the list. A version missing from the list throws `Secret version N not found in keys (key may have been retired)` (`crypto/index.mjs:49-58`). A row with no version prefix is read with the legacy secret, which is `BETTER_AUTH_SECRET` (`:57`). Decrypting a row under the wrong value for its version fails the cipher's integrity check and throws (text search).
+- The provider-token reader has no `catch` (`oauth2/utils.mjs:10-19`), so a token that cannot be decrypted is an error, not an empty value (text search).
+- No file in `node_modules/better-auth/dist` mentions re-encrypting (text search: grep for `reencrypt`, `re-encrypt`, `rotateSecret`, no hit). A row moves to the new version only when something writes it again: a person turns two-factor off and on, or signs in with the provider.
+- This repo already uses the list: `authSecrets()` in `src/lib/auth-secrets.ts:4-19` reads `BETTER_AUTH_SECRETS` (newest first); `src/lib/auth.ts:610` passes it as `secrets`; `encryptOAuthTokens: true` is at `src/lib/auth.ts:735`. The rotation steps are in `claude-docs/auth/config.md`, "Rotating the secret", and `tests/db/two-factor.test.ts` proves them (text search).
+- Better Auth warns when the current secret is under 32 characters or low in entropy (`node_modules/better-auth/dist/context/secret-utils.mjs:40-41`), the warning `claude-docs/secrets.md` says every build log shows.
+
+What this means for the options:
+
+- **Rotating production's secret**: keep the old value in the list until no row names it (the existing procedure). Everyone is signed out. Email links mailed earlier stop verifying.
+- **A copy read under a different secret**: every `$ba$1$` row on the copy (two-factor secrets, backup codes, provider tokens) fails to decrypt, because the preview's version 1 is a different value from production's version 1. Giving the copy production's old value in its list would make it readable, and that is the exposure SEC-21 describes. A person with two-factor on cannot pass the second step on that copy.
+- **The send counts** (`src/lib/send-count-key.ts:7-15`) are keyed by an HMAC under the secret. A different secret starts the counts afresh; nothing breaks.
+
+### 2. Does the `sessions` table store session tokens unhashed?
+
+**Yes.**
+
+- The column is `token: text('token').notNull().unique()` at `src/modules/identity/schema/auth.ts:23`, with no hashing column beside it (text search).
+- Better Auth writes the raw token it generates: `token: generateId(32)` at `node_modules/better-auth/dist/db/internal-adapter.mjs:304`, in the session-creation function (text search).
+- The cookie is that token plus an HMAC signature under the secret (`node_modules/better-auth/dist/cookies/index.mjs:174`, `setSignedCookie(..., session.session.token, ctx.context.secret, ...)`) (text search).
+- So anyone who can read a copy's `sessions` rows and holds the shared secret can build a cookie that production accepts, for any session that has not expired (seven days by default; `claude-docs/auth/config.md`). With separate secrets the signature fails at production. With the sessions cleared on the copy there is no token to sign.
+
+### 3. What does a Neon child branch copy?
+
+From Neon's documentation (`https://neon.com/docs/introduction/branching`, `https://neon.com/docs/manage/branches`, read 2026-12-12):
+
+- A branch is a copy-on-write clone; by default it has all the data of its parent at that moment, and a branch can also be made from a past point in the history window, or schema only.
+- It copies the current state of sequences and identity columns, and the schema.
+- It has the same Postgres roles and passwords as its parent, except when the parent is a protected branch: then new passwords are generated for the roles on the child.
+- Changes to a child do not touch the parent.
+
+Local facts (text search): `staging` is made by hand as a child of the branch Neon calls `main`, which is production (`claude-docs/design-decisions/data.md`, "Neon branch strategy"). Hotfix preview branches are made by the Neon integration today and are meant to be children of production (`claude-docs/design-decisions/ci.md`, "Hosting on Vercel Pro and Neon Launch", decision 1). N7.1 moves their creation into `deploy.yml`.
+
+**OWNER TO FILL (Neon console).** Not read yet. Please record, without any address or password:
+
+1. The parent branch of the branch named `staging`.
+2. The parent branch of one current hotfix preview branch (or of the newest preview branch, if no hotfix one exists).
+3. Whether the parent of each is marked protected.
+4. Whether `staging` was made from current data or schema only, and on what date.
+5. How many preview branches exist now, and whether any is older than its pull request.
+6. Whether Vercel Deployment Protection is on for Preview deployments (SEC-21's other open question).
+
+### 4. Where sign-in rows and personal details live
+
+Which module writes which table: "(graph)" means the graph's neighbour list for the table (`users` and `supportRequests` were queried; the graph lists importers, not writers), "(text search)" means a grep of `.insert(`, `.update(`, and `.delete(` calls in `src/db`, `src/lib`, and `src/modules`. Better Auth writes its own tables through its adapter, so no repository file names those writes.
+
+**Sign-in rows** (clear these on a copy):
+
+| Table                      | Columns that matter                                                                                                  | Written by                                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `sessions`                 | `token` (unhashed), `ip_address`, `user_agent`, `user_id`, `impersonated_by`                                         | Better Auth; `src/db/repository/user-access-pauses.ts` deletes (text search)                                          |
+| `accounts`                 | `access_token`, `refresh_token`, `id_token` (encrypted under the secret), `account_id`, `password` (a hash), `scope` | Better Auth (text search; no repository writer)                                                                       |
+| `verifications`            | `identifier` (an address or a link key), `value`                                                                     | Better Auth; `src/db/repository/sign-in-failures.ts` deletes (text search)                                            |
+| `two_factors`              | `secret`, `backup_codes` (both encrypted under the secret), `failed_verification_count`, `locked_until`              | Better Auth only (text search)                                                                                        |
+| `users.two_factor_enabled` | a flag that must go false when `two_factors` is emptied                                                              | Better Auth (text search)                                                                                             |
+| `passkeys`                 | `public_key`, `credential_id`, `name`, `transports`, `aaguid`                                                        | `src/db/repository/passkeys.ts` (text search)                                                                         |
+| `sign_in_failures`         | `user_id`, counts, `locked_until`                                                                                    | `src/db/repository/sign-in-failures.ts` (text search)                                                                 |
+| `rate_limits`              | `key` (may hold an address or IP), `count`                                                                           | Better Auth's limiter                                                                                                 |
+| `support_send_counts`      | `key` (an HMAC under the secret)                                                                                     | support module (text search: no repository writer by the `.insert(` pattern; written through another path not traced) |
+
+**Personal details, by name** (replace these on a copy, option D):
+
+| Table                        | Columns                                                                                            | Written by                                                                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `users`                      | `name`, `email`, `image`, `pending_email`, `former_email`                                          | Better Auth; `src/db/repository/provisional-users.ts`, `src/db/seed/bootstrap-admin.ts`; imported by identity services `email.ts`, `name.ts`, `profile.ts` (graph) |
+| `invitations`                | `email`, `note`; `token_hash` (a hash, not reversible)                                             | `src/db/repository/invitations.ts` (graph, text search)                                                                                                            |
+| `card_invitation_attempts`   | `reason` (free text)                                                                               | `src/db/repository/invitations.ts` (text search)                                                                                                                   |
+| `support_requests`           | `subject`, `message`, `sender_email`, `error_detail`, `path`, `error_reference`, `view_token_hash` | `src/db/repository/support.ts` (graph, text search)                                                                                                                |
+| `support_replies`            | `body`                                                                                             | `src/db/repository/support.ts` (text search)                                                                                                                       |
+| `support_timeouts`           | `note`, `message`, `address_key`                                                                   | `src/db/repository/support.ts` (text search)                                                                                                                       |
+| `user_access_pauses`         | `note`, `message`                                                                                  | `src/db/seed/sanctioned-users.ts`; identity `access-pause.ts` (graph, text search)                                                                                 |
+| `workspace_member_pauses`    | `note`, `message`                                                                                  | coven services (graph; writer not traced)                                                                                                                          |
+| `user_privilege_changes`     | `note`                                                                                             | a database trigger and identity services (graph)                                                                                                                   |
+| `spell_working_participants` | `name`                                                                                             | `src/db/repository/workings.ts` (text search)                                                                                                                      |
+| `workspaces`                 | `name`, `slug` (a coven's name may name a person)                                                  | coven services (graph)                                                                                                                                             |
+
+**Free text a person types into their own coven**, which can hold personal details: `spells` (`title`, `intent`, `jar_description`, `seal_wax_color`, `moon_phase`, `day_of_week`, `note`), `spell_steps` (`name`, `form`, `body`), `spell_workings` (`note`), `inventory_items` (`source`), `ingredient_substitutes` (`name`), the workspace-owned `ingredients` rows (`name`, `description`, `safety_notes`), `ingredient_variants` (`form`, `description`, `safety_notes`), and `workspace_compendium_entries` (`label`, `description`, `safety_notes`) (text search of the schema files; which of these hold workspace-owned rows against compendium rows was not traced).
+
+**Audit columns on every table**: `created_by`, `updated_by`, `deleted_by` hold user ids, which are not names but join to `users`.
+
+Not personal: the compendium, categories, vocabularies, documents, and help articles.
+
+### 5. The four options
+
+Estimates are scaled from Done tasks of the same kind, taking each entry's heading estimate (`claude-docs/tasks/`) and not its actual time:
+
+- **M15.46** (4h): a service and repository job that closes and anonymises rows, with its doc. The model for options C and D.
+- **M14.30** (2h): a one-off statement run against already-seeded databases. The model for the one-off clean of `staging`.
+- **M1.6** (2h): a workflow step against Neon plus a drill. The model for the workflow step in C and D.
+- **M0.28** (2h): a deploy and promote with its docs. The model for the secrets change in A and B.
+
+|                                                                   | A. One long secret everywhere                                | B. Separate long secrets                                                                              | C. Clear sign-in rows on each copy                                                                   | D. Replace personal details on each copy                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Hours                                                             | 2h                                                           | 3h                                                                                                    | 4h                                                                                                   | 8h on top of C                                           |
+| Needs N7.1                                                        | No                                                           | Production half no; the preview half can be set now but is proved on a hotfix preview only after N7.1 | The `staging` clean-up no; the hotfix step yes, because N7.1 moves branch creation into `deploy.yml` | Same split as C                                          |
+| Closes SEC-1's guessing path                                      | Yes, if the new value is long and random                     | Yes                                                                                                   | No                                                                                                   | No                                                       |
+| Closes SEC-1's leak path (preview code holds production's secret) | No                                                           | Yes                                                                                                   | No                                                                                                   | No                                                       |
+| Closes SEC-21's cookie forgery                                    | No: copied tokens plus the shared secret still make a cookie | Yes: the signature fails at production                                                                | Yes: no token left to sign                                                                           | No on its own: sessions hold an IP and agent, not a name |
+| Closes SEC-21's reading of real data                              | No                                                           | No                                                                                                    | No: names, addresses, and messages remain                                                            | Yes for the columns listed, not for coven free text      |
+
+Risks:
+
+- **A.** Signs everyone out and ends pending email links. Rows written under the old short value stay readable only while it stays in `BETTER_AUTH_SECRETS`, and while it stays, an attacker who guessed it can still open them (`claude-docs/auth/config.md`, "After a key has leaked"). Before launch the cheap move is to drop it and have anyone with two-factor on re-enrol. Leaves the preview holding production's secret.
+- **B.** Everything in A, plus: CI keeps its own copy of the secret because Vercel's Sensitive variables cannot be pulled back (`claude-docs/secrets.md`), so CI needs a second copy and a rule for which one a job uses. Provider tokens and two-factor rows on a copy raise errors (section 1), so sign-in with a provider, or with two-factor, fails on a copy for production's accounts; password sign-in for a test Keeper works. Pairs naturally with C, which removes those rows.
+- **C.** Deletes rows on the copy only, never on production, so the risk is a wrong database address: the step must take the new branch's address from the branch-creation step's output, and refuse to run against production's. A sign-in table added later and left out of the step is an open hole, so the step is driven from a list and a catalogue-introspection test fails when a table that holds a session, token, or secret is not in it (`CLAUDE.md`, "The sweep-task rule"). Without a test Keeper the preview has no way in: add one in the same step. The copy still exists in Neon between the branch's creation and the step; the step runs before the preview deploys.
+- **D.** Largest. The replacements must keep `users_email_lower_case` and the unique indexes (`src/modules/identity/schema/users.ts`), keep `ADMIN_BOOTSTRAP_EMAIL`'s account working, and cannot see free text a person typed into a coven (section 4), so it never makes a copy safe to share. Needs C as well.
+
+### 6. The secret itself
+
+**OWNER TO FILL (the secret).** Not read. The audit and this research did not open any env file or print a value. Please check and write here, without the value:
+
+1. The length of the current `BETTER_AUTH_SECRET` in characters.
+2. How it was made: from `openssl rand`, from a password tool, or typed by hand.
+3. Whether it was ever pasted into a chat, an issue, a log, or a file in the repository.
+
+If the answer to 2 is typed by hand or to 3 is yes, SEC-1 becomes High (`claude-docs/audits/security.md`, SEC-1) and the old value goes in no list at all.
+
+### 7. Recommendation
+
+**B and C**, in that order. B (two long, random, different values) is the only option that stops preview code from holding a secret production accepts, and it makes copies' encrypted rows unreadable. C then deletes those unreadable rows and the unhashed session tokens from each copy, so the copy has no sign-in state to misread, and it adds the test Keeper. A is B's first half. D is worth building only if a copy is ever shown to someone other than the owner, and then only with C. B's production half and the one-off clean of `staging` can start now; the hotfix-preview halves wait for N7.1.
+
+### 8. Draft build tasks
+
+**These are drafts. None is minted, and none will be until the owner approves it.** Ids and milestones are not assigned.
+
+**Draft 1: Set a long random sign-in secret for production (option A, first half of B), 2h.** No dependency.
+
+- A new value, made with `openssl rand -base64 32` or longer, is set for Production in Vercel and in CI's copy, and the owner confirms its length without the value.
+- `BETTER_AUTH_SECRETS` keeps the old value only if the owner's answer in section 6 allows; otherwise rows under it are dropped and people with two-factor on re-enrol.
+- Build logs show no Better Auth warning about length or entropy for production.
+- A password sign-in and an email-change link verify on production after the deploy.
+- `claude-docs/secrets.md` and `claude-docs/auth/config.md` describe the new state and no longer call the value short.
+
+**Draft 2: Give Preview its own sign-in secret (option B, second half), 3h.** The `staging` part has no dependency; the hotfix-preview proof needs N7.1.
+
+- Preview and `staging` hold a long random value that differs from production's, and neither environment's value appears in the other's.
+- CI picks the secret by the environment it builds, and a workflow test fails if a job could read production's value for a preview build.
+- A production-session cookie is refused by `staging`, and a `staging` cookie is refused by production.
+- A hotfix preview rehearsal (after N7.1) signs a test Keeper in with a password.
+- `claude-docs/secrets.md`'s table and its "one shared secret" notes are corrected.
+
+**Draft 3: Clear the sign-in rows on `staging` once (option C, one-off), 2h.** No dependency.
+
+- A script, run once against `staging` only, deletes `sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, and `rate_limits` rows, nulls the three token columns of `accounts`, and sets `users.two_factor_enabled` false.
+- It refuses to run when the database address is production's.
+- A test Keeper can sign in on `staging` afterwards.
+- A count query run before and after shows each table empty, and the numbers go in the PR body.
+
+**Draft 4: Clear the sign-in rows on each new hotfix copy (option C, workflow), 4h.** Depends on N7.1.
+
+- The same list drives the step in `deploy.yml` and a catalogue-introspection test that fails for a table holding a session, token, or secret that the list omits (seen failing once with a table left out).
+- The step runs between branch creation and the preview's deploy, takes its address from the branch-creation step's output, and refuses production's.
+- It adds a test Keeper with a known sign-in on the copy.
+- A hotfix rehearsal shows an empty `sessions` table and a working Keeper sign-in.
+- `claude-docs/ci/deploy.md` and `claude-docs/design-decisions/data.md` describe the step.
+
+**Draft 5: Replace personal details on each new copy (option D), 8h.** Depends on N7.1 and on Draft 4.
+
+- Every column named in section 4's "Personal details" table is replaced by an invented value on the copy, the same on a second run.
+- The copy keeps `users_email_lower_case` and every unique index, and the test Keeper still signs in.
+- The coven free-text columns are replaced or emptied, or the task says in its PR which are left and why.
+- A catalogue-introspection test fails when a new text column on a personal table is not in the list.
+- Docs name the step and what it cannot hide.
