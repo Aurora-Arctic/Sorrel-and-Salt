@@ -32,7 +32,7 @@ references:
       - celestialBodies
 variants:
   - form: Herb
-    description: Grieve says the herb is gathered in July and administered, astringent and tonic, in diarrhoea, dysentery and leucorrhoea, and used in herb beer. A decoction of the whole herb has been found useful in haemorrhage.
+    description: Grieve says the herb is gathered in July and administered, astringent and tonic, in diarrhoea, dysentery, and leucorrhoea, and used in herb beer. A decoction of the whole herb has been found useful in haemorrhage.
     references:
       - source: grieve-burnet-great
         nameBasis: stated
@@ -55,4 +55,4 @@ variants:
 
 # Great Burnet
 
-Great burnet is a herbaceous perennial of grasslands in the cooler parts of Europe, Asia and North America, growing to about a metre, flowering from June to September, with oblong heads of deep purple-brown flowers. Grieve says the herb and root are the parts used, the herb gathered in July and the root dug in autumn. She calls it astringent and tonic and formerly in high repute as a vulnerary, and gives the generic name as from the Latin for blood and staunch. Both herb and root are given internally for diarrhoea, dysentery and abnormal discharges, and the herb is used in herb beer. Wikipedia says it is used in traditional Chinese medicine as Di Yu, said to cool the blood and stop bleeding. Culpeper gives burnet to the Sun.
+Great burnet is a herbaceous perennial of grasslands in the cooler parts of Europe, Asia, and North America, growing to about a metre, flowering from June to September, with oblong heads of deep purple-brown flowers. Grieve says the herb and root are the parts used, the herb gathered in July and the root dug in autumn. She calls it astringent and tonic and formerly in high repute as a vulnerary, and gives the generic name as from the Latin for blood and staunch. Both herb and root are given internally for diarrhoea, dysentery, and abnormal discharges, and the herb is used in herb beer. Wikipedia says it is used in traditional Chinese medicine as Di Yu, said to cool the blood and stop bleeding. Culpeper gives burnet to the Sun.

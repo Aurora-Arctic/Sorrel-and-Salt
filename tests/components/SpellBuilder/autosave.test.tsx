@@ -14,6 +14,7 @@ import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../s
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save } from '../../support/interact';
+import { saveLine } from '../../support/save-line';
 
 const { default: SpellBuilder } = await import('@/components/SpellBuilder');
 
@@ -199,7 +200,7 @@ describe('the spell builder’s saves', () => {
 
     expect(updated).toHaveLength(0);
     expect(screen.queryByText('Write the instruction, or remove it')).toBeNull();
-    expect(screen.queryByText(/Could not save/i)).toBeNull();
+    expect(saveLine()).toBeUndefined();
 
     fireEvent.click(save());
     expect(await screen.findAllByText('Write the instruction, or remove it')).toHaveLength(2);

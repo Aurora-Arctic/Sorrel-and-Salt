@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Carapichea ipecacuanha
 toxic: true
-safetyNotes: Grieve says ipecacuanha powder acts as a powerful irritant on the skin, even to the extent of causing pustulations, and causes sneezing and a mild inflammation of the nasal membrane when inhaled. She says toxic doses cause gastro-enteritis, cardiac failure, dilation of the blood-vessels, severe bronchitis and pulmonary inflammation, and that the toxic action of emetine on the heart must be watched.
+safetyNotes: Grieve says ipecacuanha powder acts as a powerful irritant on the skin, even to the extent of causing pustulations, and causes sneezing and a mild inflammation of the nasal membrane when inhaled. She says toxic doses cause gastro-enteritis, cardiac failure, dilation of the blood-vessels, severe bronchitis, and pulmonary inflammation, and that the toxic action of emetine on the heart must be watched.
 folkNames:
   - Ipecac plant
 references:
@@ -24,7 +24,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: Grieve says the thickened rootlets alone are collected and dried, because the active constituents are in the bark. She names emetine, cephaeline and psychotrine as the chief alkaloids, and says the root is emetic in large doses and diaphoretic and expectorant in smaller ones. Wikipedia says the root was used to make syrup of ipecac.
+    description: Grieve says the thickened rootlets alone are collected and dried, because the active constituents are in the bark. She names emetine, cephaeline, and psychotrine as the chief alkaloids, and says the root is emetic in large doses and diaphoretic and expectorant in smaller ones. Wikipedia says the root was used to make syrup of ipecac.
     safetyNotes: Grieve says toxic doses cause gastro-enteritis and cardiac failure, and that the powder is a powerful skin irritant.
     toxic: true
     references:
@@ -46,4 +46,4 @@ variants:
 
 # Ipecacuanha
 
-Ipecacuanha is a slow-growing, small shrubby plant of the madder family, which Wikipedia says is native to Costa Rica, Nicaragua, Panama, Colombia and Brazil. Grieve describes a plant about a foot high growing in clumps in moist, shady Brazilian woods, with a slender stem partly underground and rootlets whose thickened bark is collected by the Indians in January and February. Its common name comes from a Tupi word, and Wikipedia says the roots were used to make syrup of ipecac, a powerful emetic, no longer approved for medical use in the West for lack of evidence of safety and efficacy. Grieve names emetine as the chief active alkaloid and says the root is emetic in large doses, and that emetine was used for amoebic dysentery. She also gives a hazard: toxic doses can cause cardiac failure.
+Ipecacuanha is a slow-growing, small shrubby plant of the madder family, which Wikipedia says is native to Costa Rica, Nicaragua, Panama, Colombia, and Brazil. Grieve describes a plant about a foot high growing in clumps in moist, shady Brazilian woods, with a slender stem partly underground and rootlets whose thickened bark is collected by the Indians in January and February. Its common name comes from a Tupi word, and Wikipedia says the roots were used to make syrup of ipecac, a powerful emetic, no longer approved for medical use in the West for lack of evidence of safety and efficacy. Grieve names emetine as the chief active alkaloid and says the root is emetic in large doses, and that emetine was used for amoebic dysentery. She also gives a hazard: toxic doses can cause cardiac failure.

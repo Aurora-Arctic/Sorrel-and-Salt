@@ -47,6 +47,8 @@ export interface GuardedActionOptions {
   resetWhenDone?: boolean;
   /** The busy state, when something outside the control also reads or sets it. */
   state?: { pending: boolean; setPending: (pending: boolean) => void };
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }
 
 export interface GuardedAction {

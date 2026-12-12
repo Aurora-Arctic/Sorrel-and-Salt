@@ -19,7 +19,7 @@ import {
 import { DiscardQuestion, RouteModal, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import MintedCards from './minted';
-import { fieldMessage } from '../../lib/graphql-failure';
+import { fieldMessage, notDone } from '../../lib/graphql-failure';
 import type { MintedBatch } from './types';
 import {
   CARDS_PER_SHEET,
@@ -28,6 +28,8 @@ import {
   MAX_SHEETS_PER_BATCH,
 } from '../../lib/invitation-cards/limits';
 import type { MintFieldsProps, MintFormProps } from './types';
+
+export const CARDS_NOT_MINTED = notDone('The cards', 'minted', { plural: true });
 
 // The answer carries each token once, so the modal then shows the codes and stays until closed; closing re-reads the tab.
 
@@ -136,7 +138,7 @@ const MintFields = ({ close }: MintFieldsProps): ReactElement => {
         note: note.trim() || undefined,
       });
       setMinted(answer.createInvitationCards);
-    });
+    }, CARDS_NOT_MINTED);
   }
 
   if (minted) {

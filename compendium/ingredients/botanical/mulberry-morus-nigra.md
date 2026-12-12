@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Morus nigra
-safetyNotes: Cunningham marks the unripe berry, bark, twig and leaf as not recommended for internal use, and marks the twig as not to be taken internally by anyone using blood-thinning medications.
+safetyNotes: Cunningham marks the unripe berry, bark, twig, and leaf as not recommended for internal use, and marks the twig as not to be taken internally by anyone using blood-thinning medications.
 elements:
   - air
 celestialBodies:

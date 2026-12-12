@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Paullinia cupana
-safetyNotes: Guarana contains caffeine, 2.6 to 7.0 per cent by the AHPA handbook. In large amounts it can cause insomnia, nervousness and the other symptoms of excess caffeine. Caution is advised for people with heart disorders or psychological disorders. Using it with other stimulants, or with drugs that slow caffeine metabolism, may cause excessive stimulation.
+safetyNotes: Guarana contains caffeine, 2.6 to 7.0% by the AHPA handbook. In large amounts it can cause insomnia, nervousness, and the other symptoms of excess caffeine. Caution is advised for people with heart disorders or psychological disorders. Using it with other stimulants, or with drugs that slow caffeine metabolism, may cause excessive stimulation.
 folkNames:
   - Guaraná
   - Guarana Bread
@@ -31,7 +31,7 @@ references:
       - safetyNotes
 variants:
   - form: Seed
-    description: 'Grieve names the prepared, crushed seeds as the part used: shelled, washed, roasted, pounded and made into a dough with water, rolled into sticks and dried. A beverage is made by grating the stick into sugar and water. The AHPA handbook lists the seed.'
+    description: 'Grieve names the prepared, crushed seeds as the part used: shelled, washed, roasted, pounded and made into a dough with water, rolled into sticks, and dried. A beverage is made by grating the stick into sugar and water. The AHPA handbook lists the seed.'
     references:
       - source: grieve-guarana
         nameBasis: stated
@@ -48,4 +48,4 @@ variants:
 
 # Guarana
 
-Guarana is a climbing plant of the soapberry family native to the Amazon basin and especially common in Brazil. Wikipedia says the seeds can be up to about 6 per cent caffeine, and that the fruit, brown to red, splits to show black seeds partly covered by white arils. Grieve says the part used is the prepared, crushed seed, made into hard cylindrical sticks by the Guaranis, a South American people, and grated into sugar and water as a drink. She names its principal constituent as guaranine, identical with caffeine, and calls it nervine, tonic and a slightly narcotic stimulant. Wikipedia says guarana plays an important role in Tupi and Guarani culture, with a myth among the Sateré-Maué about its origin.
+Guarana is a climbing plant of the soapberry family native to the Amazon basin and especially common in Brazil. Wikipedia says the seeds can be up to about 6% caffeine, and that the fruit, brown to red, splits to show black seeds partly covered by white arils. Grieve says the part used is the prepared, crushed seed, made into hard cylindrical sticks by the Guaranis, a South American people, and grated into sugar and water as a drink. She names its principal constituent as guaranine, identical with caffeine, and calls it nervine, tonic, and a slightly narcotic stimulant. Wikipedia says guarana plays an important role in Tupi and Guarani culture, with a myth among the Sateré-Maué about its origin.

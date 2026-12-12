@@ -117,7 +117,7 @@ references:
       - folkNames
 variants:
   - form: Berry
-    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
+    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success, and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
     colours:
       - orange
       - red
@@ -158,7 +158,7 @@ variants:
         supports:
           - form
   - form: Wood
-    description: The wood is tough and flexible, worked by cartwrights, turners and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night; two twigs tied in a cross with red thread make an old protective amulet.
+    description: The wood is tough and flexible, worked by cartwrights, turners, and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night. Cunningham says two twigs tied in a cross with red thread make an old protective amulet.
     categories:
       - Psychic Work
       - Protection
@@ -214,10 +214,8 @@ variants:
           - form
           - description
           - categories
-seedUpdate: 661555ca259540fded2a7f0c7dd6ebb8e4d56573891cc49d50efecc9fc743e63
-overwriteEditor: true
 ---
 
 # Rowan
 
-Rowan, or mountain ash, is a small tree or shrub of the rose family, native to most of Europe and to parts of Asia and northern Africa, its range running from Madeira, Iceland and the British Isles to Russia and northern China. Despite the name it is no relation of the true ashes, sharing only their pinnate leaves. In May and June it bears dense, upright heads of small creamy-white flowers, followed by clusters of orange to scarlet berries that many birds eat; its species name recalls the berries' old use as bait for catching birds. The bitter berries, which Kynes says are safe to eat only when cooked, are debittered and made into jelly, jam, syrup, wine and liqueurs, and Grieve records a gargle of the ripe berries for sore throats and a decoction of the bark for diarrhoea. Its tough, flexible wood was used for carving and turning. Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables and byres, twigs carried as amulets, and in Norse myth Thor saved himself from a raging river by grasping a rowan. Cunningham gives it to the Sun and fire, and to Thor, psychic powers, healing, success and protection, with the wood for wands and dowsing rods and a cross of twigs bound with red thread as an amulet. Kynes adds earth, the Moon, Saturn and Uranus, three signs, and powers that include divination, fertility, strength and wisdom.
+Rowan, or mountain ash, is a small tree or shrub of the rose family, native to most of Europe and to parts of Asia and northern Africa, its range running from Madeira, Iceland, and the British Isles to Russia and northern China. Despite the name it is no relation of the true ashes, sharing only their pinnate leaves. In May and June it bears dense, upright heads of small creamy-white flowers, followed by clusters of orange to scarlet berries that many birds eat. Its species name recalls the berries' old use as bait for catching birds. The bitter berries, which Kynes says are safe to eat only when cooked, are debittered and made into jelly, jam, syrup, wine, and liqueurs. Grieve records a gargle of the ripe berries for sore throats and a decoction of the bark for diarrhoea. Its tough, flexible wood was used for carving and turning. Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables, and byres, and twigs carried as amulets. In Norse myth Thor saved himself from a raging river by grasping a rowan. Cunningham gives it to the Sun and fire, and to Thor, psychic powers, healing, success, and protection, with the wood for wands and dowsing rods and a cross of twigs bound with red thread as an amulet. Kynes adds earth, the Moon, Saturn, and Uranus, three signs, and powers that include divination, fertility, strength, and wisdom.

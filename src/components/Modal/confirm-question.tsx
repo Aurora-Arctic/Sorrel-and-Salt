@@ -26,6 +26,7 @@ export function ConfirmQuestion({
   also,
   onKeep,
   onRefused,
+  fallback,
 }: ConfirmQuestionProps): ReactElement | null {
   const keep = useRef<HTMLButtonElement>(null);
   if (guard?.asking) return <DiscardQuestion guard={guard} />;
@@ -36,7 +37,7 @@ export function ConfirmQuestion({
       await action();
     } catch (error) {
       if (!onRefused) throw error;
-      onRefused(failureMessage(error), error);
+      onRefused(failureMessage(error, fallback), error);
     }
   };
   return (

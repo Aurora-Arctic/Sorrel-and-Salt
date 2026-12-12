@@ -26,6 +26,7 @@ Each of these has one home. Read it there.
 - The Oxford comma, which covers screens and Compendium descriptions too, and "%": `.claude/rules/writing.md`.
 - A Compendium description's length, spelling, and first sentence, and what a safety note may say: `claude-docs/compendium/compendium-seed/README.md`.
 - A tradition is a people or a religion, never a region: `claude-docs/design/data-model.md`.
+- Two sources that disagree, a safety note as a full statement, and a mixed safety note: `claude-docs/voice.md`, "Wording a Compendium entry".
 
 ## Plain
 
@@ -61,6 +62,10 @@ Each of these has one home. Read it there.
 - **Whimsy goes where the reader has room for it**: an empty list, the home page, a printed card.
 - **It sits beside the plain sentence and never replaces it.**
 - **Never in a refusal, a failure message, a safety note, or a legal document.**
+
+## A failure message
+
+- **A failure message names what was not done, then says "Try again."**: "The spell was not saved. Try again." It has no "Please" and no apology. A caller builds the sentence with `notDone` (`src/lib/graphql-failure.ts`) and hands it to the mechanism as its `fallback`; the server's own message still wins. Where there is nothing to try again with, `notDone` takes the step in place of "Try again.".
 
 ## Capitals
 

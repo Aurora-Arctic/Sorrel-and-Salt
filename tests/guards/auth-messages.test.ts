@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, inject, it } from 'vitest';
+import { TOO_MANY_ATTEMPTS, WRONG_CODE, WRONG_CREDENTIALS } from '@/lib/auth-messages';
 
 // The sentences every sign-in, password and two-factor form shares are written once, in src/lib/auth-messages.ts
 // and src/lib/password-refusals.ts, so a rewording reaches every screen.
@@ -7,9 +8,9 @@ import { describe, expect, inject, it } from 'vitest';
 const SENTENCES: readonly [sentence: string, home: string][] = [
   ['Use at least 15 characters.', 'src/lib/password-refusals.ts'],
   ['Use 128 characters or fewer.', 'src/lib/password-refusals.ts'],
-  ['Too many attempts. Please wait a minute, then try again.', 'src/lib/auth-messages.ts'],
-  ["That code isn't right. Please try again.", 'src/lib/auth-messages.ts'],
-  ["That email address and password don't match an account.", 'src/lib/auth-messages.ts'],
+  [TOO_MANY_ATTEMPTS, 'src/lib/auth-messages.ts'],
+  [WRONG_CODE, 'src/lib/auth-messages.ts'],
+  [WRONG_CREDENTIALS, 'src/lib/auth-messages.ts'],
 ];
 
 describe('the shared auth sentences', () => {
