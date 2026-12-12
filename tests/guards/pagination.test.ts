@@ -128,8 +128,6 @@ describe('a page hands a service read no fixed size', () => {
       'The help front page draws every guide and FAQ answer at once; the help centre holds a few dozen pages.',
     'src/app/(shell)/help/staff/page.tsx':
       'The staff help index draws every staff guide and FAQ answer at once; there are a few dozen.',
-    'src/app/(shell)/keepers/support/reads.ts':
-      'The assignee picker reads every keeper and curator at once, up to 200 of each, until it searches as a keeper types.',
     'src/app/(shell)/curator/group-readers.ts':
       'A vocabulary page draws every group of its kind at once; groups are few, and one page of the largest size holds them.',
   };

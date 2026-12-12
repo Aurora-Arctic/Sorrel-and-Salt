@@ -1,0 +1,90 @@
+name: Security
+
+# A secret scanner and a static analyser, apart from the PR Gate so that a
+# slow analysis never holds up its checks and the gate's stand-down logic never
+# skips them. claude-docs/ci/security.md is the walkthrough.
+on:
+  pull_request:
+    branches:
+      - main
+      - staging
+      - 'release/**'
+      - 'feature/**'
+  push:
+    branches:
+      - main
+      - staging
+  schedule:
+    # Mondays, 04:17 UTC: the full history and a fresh analysis, so a new rule
+    # or a new advisory is applied to code nobody has touched.
+    - cron: '17 4 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  # Fails on a finding. A PR is scanned over its own commits; a push and the
+  # weekly run scan the whole history. The scanner is the release binary, its
+  # checksum pinned below, because the maintainer's action needs a paid licence
+  # key for an organisation-owned repository.
+  secrets:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - name: Check out the whole history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the scanner
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check -
+          tar --extract --gzip --file "$RUNNER_TEMP/$archive" --directory "$RUNNER_TEMP" gitleaks
+
+      - name: Scan for committed secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          log_opts=()
+          if [ -n "$BASE_SHA" ]; then
+            log_opts=(--log-opts="$BASE_SHA..$HEAD_SHA")
+          fi
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose "${log_opts[@]}" .
+
+  # CodeQL reads the TypeScript and JavaScript without building them and
+  # uploads its findings to the repository's code scanning (Security tab). It
+  # runs on a PR, on a push to a long-lived branch, and weekly.
+  codeql:
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up CodeQL
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: javascript-typescript
+          build-mode: none
+
+      - name: Analyse
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:javascript-typescript

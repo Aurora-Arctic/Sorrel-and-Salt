@@ -1343,6 +1343,10 @@ export interface UserFilter {
   query?: string;
   awaitingApproval?: boolean;
   role?: (typeof users.$inferSelect)['role'];
+  /** Any of these roles; `role` names one. */
+  roles?: (typeof users.$inferSelect)['role'][];
+  /** A substring of the name alone, case-insensitive, its `%` and `_` read literally. */
+  nameQuery?: string;
   /** Only the users a support time-out stands on: not lifted, and with no end date or one still ahead. */
   timedOut?: boolean;
   /** Only the users a site access pause stands on: not lifted, and with no end date or one still ahead. */

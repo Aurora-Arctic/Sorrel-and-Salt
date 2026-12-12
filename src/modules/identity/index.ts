@@ -24,6 +24,7 @@ export { scheduleSecretLinkMail } from './services/secret-link-start';
 export * from './services/received-invitations';
 export * from './services/sign-in-lockout';
 export * from './services/site-admin';
+export * from './services/support-assignees';
 export * from './services/terms';
 export * from './services/user-list';
 export * from './services/user-role';
