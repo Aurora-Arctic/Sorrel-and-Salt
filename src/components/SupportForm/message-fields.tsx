@@ -39,7 +39,7 @@ export const SupportMessageFields = ({
       placeholder="Write a Message"
       note={
         <span className="field__warning">
-          Don’t include passwords, payment details or other private information.
+          Don’t include passwords, payment details, or other private information.
         </span>
       }
       limit={MESSAGE_MAX_LENGTH}

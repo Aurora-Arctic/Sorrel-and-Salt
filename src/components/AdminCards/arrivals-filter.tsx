@@ -19,7 +19,7 @@ const ArrivalsFilterForm = ({ filter }: ArrivalsFilterProps): ReactElement => {
       shown={[filter.query]}
     >
       <SearchField
-        label="Name, Email or Batch"
+        label="Name, Email, or Batch"
         name="query"
         placeholder="Search Sign-Ups"
         hint="Matches part of an account's name or email, or the start of a batch number."

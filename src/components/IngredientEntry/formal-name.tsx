@@ -23,7 +23,7 @@ const NAME_TIPS: Partial<Record<NomenclatureKind, string>> = {
   botanical: 'Its botanical name, under the ICN.',
   fungal: 'Its fungal name, under the ICN.',
   zoological: 'Its zoological name, under the ICZN.',
-  mineral: 'Its mineral name: an IMA species or variety, or a rock, mineraloid or natural glass.',
+  mineral: 'Its mineral name: an IMA species or variety, or a rock, mineraloid, or natural glass.',
   chemical: 'Its chemical name, IUPAC\u2019s or the accepted one.',
 };
 const FORMAL_NAME_TIP = 'Its formal name; which naming system it belongs to is not yet settled.';

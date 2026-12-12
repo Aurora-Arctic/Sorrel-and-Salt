@@ -17,7 +17,7 @@ export const STATEMENT_LABELS: {
     update: 'Change an Ingredient',
     delete: 'Delete an Ingredient',
   },
-  inventory: { read: 'See the Stock', update: 'Add, Change or Throw Out a Jar' },
+  inventory: { read: 'See the Stock', update: 'Add, Change, or Throw Out a Jar' },
   spell: {
     read: 'Read the Grimoire',
     create: 'Write a Spell',

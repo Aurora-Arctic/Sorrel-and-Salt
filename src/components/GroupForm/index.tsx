@@ -155,7 +155,7 @@ function defineKind<Input extends object>({
 const KINDS: Record<GroupKind, GroupFormKind> = {
   category: defineKind({
     // A category's address is its name alone, so a move changes none.
-    moved: 'Each category keeps its name, its address and the entries filed under it.',
+    moved: 'Each category keeps its name, its address, and the entries filed under it.',
     schema: CategoryGroupInput,
     create: CreateCategoryGroupDocument,
     update: UpdateCategoryGroupDocument,

@@ -982,7 +982,7 @@ describe('AdminArrivals filter', () => {
   const SUBJECT: FilterFormSubject = {
     label: 'Filter Card Sign-Ups',
     path: PATH,
-    searchLabel: 'Name, Email or Batch',
+    searchLabel: 'Name, Email, or Batch',
     push: router.push,
     none: { list: <AdminArrivals arrivals={[]} />, sends: 'query=' },
     shown: {
@@ -1005,7 +1005,7 @@ describe('AdminArrivals filter', () => {
     render(<AdminArrivals arrivals={[]} filter={{ query: 'wort' }} />);
 
     expect(screen.getAllByRole('searchbox')).toHaveLength(1);
-    const box = screen.getByRole('searchbox', { name: 'Name, Email or Batch' });
+    const box = screen.getByRole('searchbox', { name: 'Name, Email, or Batch' });
     expect(box).toHaveValue('wort');
     expect(box).toHaveAccessibleDescription(/batch/i);
   });

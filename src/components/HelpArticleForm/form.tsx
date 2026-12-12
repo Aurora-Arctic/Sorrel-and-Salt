@@ -326,7 +326,7 @@ const HelpArticleForm = ({
     ...guides.map(({ id, title }) => ({ value: id, label: title })),
   ];
   const parentNote = parent
-    ? 'Guides only: an article, an FAQ entry or a term is never offered.'
+    ? 'Guides only: an article, an FAQ entry, or a term is never offered.'
     : 'Choosing a guide makes this one of its sub pages.';
 
   // An edited FAQ entry or term keeps its kind; an article and a guide change into each other while help stays one level deep.

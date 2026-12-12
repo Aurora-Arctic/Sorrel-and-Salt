@@ -55,7 +55,8 @@ function EmailChangeNotice({
     h(LinkedParagraph, {
       before: 'If this was not you, ',
       linkText: 'sign in to Sorrel & Salt',
-      after: ', change your email address back and remove any sign-in method you do not recognise.',
+      after:
+        ', change your email address back, and remove any sign-in method you do not recognise.',
       href: `${origin}/account`,
       part,
     }),
