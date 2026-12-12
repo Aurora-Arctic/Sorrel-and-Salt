@@ -231,6 +231,7 @@
       "path-to-regexp": "6.3.0"
     },
     "@vercel/backends": {
+      "esbuild": "0.28.2",
       "path-to-regexp": "8.4.2"
     },
     "@vercel/express": {

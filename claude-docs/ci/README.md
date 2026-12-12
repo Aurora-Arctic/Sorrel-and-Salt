@@ -4,6 +4,14 @@
 
 **Packages come from the lockfile, and are checked.** The Vercel CLI is a dev dependency, run as `npx --no vercel`, so no job installs it globally. The `audit` job in `checks.yml` runs `npm audit signatures` after its report and fails the job on a bad registry signature; `npm audit` itself reports and never fails.
 
+**The overrides under `vercel` in `package.json` lift the Vercel CLI's own dependencies to patched releases, within the major version each one already asks for.** The CLI is a dev dependency, used only by the deploy and migrate workflows, so each advisory below has no path outside the deploy CLI. These stay open, because the fix is a new major version of a package the CLI pins to an older one, and forcing that into the CLI could break a deploy:
+
+- `tar` (7.x, patched only in 8.x), reached through `@mapbox/node-pre-gyp`, `@vercel/container` and `@vercel/fun`.
+- `undici` (5.x, patched in 6.x and later), reached through `@vercel/node` and `@vercel/cli-support`.
+- `@fastify/busboy` (2.x, patched in 3.x), reached through those two `undici` copies.
+
+The roll-up advisories on `vercel` and its `@vercel/*` builders are these three. `npm audit` offers `vercel@65.2.0` as the fix, which is older than the version in use. The advisories clear when a Vercel CLI release moves those three, so re-check after each CLI update.
+
 A citation in code names the file below, not this page.
 
 ## Files
