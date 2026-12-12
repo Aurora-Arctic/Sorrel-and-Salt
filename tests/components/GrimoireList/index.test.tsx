@@ -6,6 +6,7 @@ import { router } from '../../support/next-navigation';
 import GrimoireList from '@/components/GrimoireList';
 import type { GrimoireListProps } from '@/components/GrimoireList/types';
 import { GRIMOIRE_PARAMS } from '@/components/GrimoireList/params';
+import { NEW_SPELL_TITLE } from '@/components/AppShell/add-href';
 import { DEBOUNCE_MS } from '@/lib/debounce';
 import { filterForm, sent } from '../../support/filter-form';
 import { waitFor } from '../../support/ingredient-form';
@@ -196,6 +197,35 @@ describe('GrimoireList', () => {
       expect(state()).not.toHaveTextContent(/\bpractitioner\b|\bsteward\b/i);
     },
   );
+
+  // A writer's empty Spells tab points at the New Spell button by its name; an observer has no such button, so
+  // their empty tab names none and keeps only the opening sentence the writer's starts with.
+  it("names the New Spell button on a writer's empty Spells tab, and none on an observer's", () => {
+    const empty = { status: 'complete' as const, spells: [], total: 0, position: undefined };
+    const state = () => screen.getByRole('status', { name: 'No Spells' });
+    const sentence = () => within(state()).getAllByRole('paragraph')[0]!.textContent ?? '';
+
+    const { unmount } = renderWithQuery(<List {...props(empty)} />);
+    expect(state()).toHaveTextContent(NEW_SPELL_TITLE);
+    const writers = sentence();
+    unmount();
+
+    renderWithQuery(<List {...props({ ...empty, canCreate: false })} />);
+    expect(state()).not.toHaveTextContent(NEW_SPELL_TITLE);
+    const observers = sentence();
+    expect(observers).not.toBe('');
+    expect(writers.startsWith(observers)).toBe(true);
+    expect(writers.length).toBeGreaterThan(observers.length);
+  });
+
+  it("names no button on a writer's empty Drafts tab", () => {
+    renderWithQuery(
+      <List {...props({ status: 'draft', spells: [], total: 0, position: undefined })} />,
+    );
+    expect(screen.getByRole('status', { name: 'No Drafts' })).not.toHaveTextContent(
+      NEW_SPELL_TITLE,
+    );
+  });
 
   it('links an empty tab to the Grimoire help article', () => {
     renderWithQuery(

@@ -3,6 +3,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { router } from '../../support/next-navigation';
+import { ADD_INGREDIENT_TITLE } from '@/components/AppShell/add-href';
 import CovenCards from '@/components/CovenCards';
 import type { CovenCardEntry, CovenCardsProps } from '@/components/CovenCards/types';
 import type { WorkspaceIngredientFacets } from '@/modules/ingredients';
@@ -291,6 +292,25 @@ describe('CovenCards', () => {
     unmount();
     renderWithQuery(<Cards {...props(empty)} />);
     expect(emptyState()).not.toHaveTextContent(/\bpractitioner\b|\bsteward\b/i);
+  });
+
+  // A writer's empty cupboard points at the Add Ingredient button by its name; an observer has no such button, so
+  // their empty cupboard names none and keeps only the opening sentence the writer's starts with.
+  it("names the Add Ingredient button in a writer's empty cupboard, and none in an observer's", () => {
+    const sentence = () => within(emptyState()!).getAllByRole('paragraph')[0]!.textContent ?? '';
+
+    const { unmount } = renderWithQuery(<Cards {...props(empty)} />);
+    expect(emptyState()).toHaveTextContent(ADD_INGREDIENT_TITLE);
+    const writers = sentence();
+    unmount();
+
+    renderWithQuery(<Cards {...props({ ...empty, canAdd: false })} />);
+    expect(emptyState()).not.toBeNull();
+    expect(emptyState()).not.toHaveTextContent(ADD_INGREDIENT_TITLE);
+    const observers = sentence();
+    expect(observers).not.toBe('');
+    expect(writers.startsWith(observers)).toBe(true);
+    expect(writers.length).toBeGreaterThan(observers.length);
   });
 
   // The empty region says the cupboard is empty, so the count line, which would say so too, is not drawn.
