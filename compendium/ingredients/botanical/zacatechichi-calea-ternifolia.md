@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Calea ternifolia
 safetyNotes: Known side effects include nausea and vomiting related to the taste and mild-to-severe allergic reaction. One study suggests it may have toxic properties towards the kidneys.
+toxic: true
 folkNames:
   - Bitter-Grass
   - Mexican Calea
@@ -24,6 +25,7 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - toxic
       - categories
 variants:
   - form: Herb

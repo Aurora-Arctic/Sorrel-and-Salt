@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Eupatorium perfoliatum
 safetyNotes: Cunningham marks boneset X, meaning it is not recommended for internal use. Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration, and that the US National Library of Medicine describes it as an unapproved homeopathic medicine of unknown safety.
+toxic: true
 elements:
   - water
 celestialBodies:
@@ -40,6 +41,7 @@ references:
       - nomenclature
       - folkNames
       - safetyNotes
+      - toxic
       - description
 variants:
   - form: Herb
