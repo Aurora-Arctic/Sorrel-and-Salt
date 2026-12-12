@@ -1,9 +1,9 @@
 import NarrowPanelPage from '@/components/NarrowPanelPage';
 import Skeleton from '@/components/Skeleton';
-import { SECOND_FACTOR_TITLE } from './head';
+import { SecondFactorTitle } from './title';
 
 export const SecondFactorRequiredSkeleton = () => (
-  <NarrowPanelPage as="div" title={SECOND_FACTOR_TITLE}>
+  <NarrowPanelPage as="div" align="start" title={<SecondFactorTitle />}>
     <Skeleton shape="line" count={2} quiet />
   </NarrowPanelPage>
 );

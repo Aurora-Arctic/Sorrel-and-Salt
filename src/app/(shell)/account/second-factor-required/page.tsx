@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { BackTo } from '@/components/BackLink';
 import NarrowPanelPage from '@/components/NarrowPanelPage';
+import Notice from '@/components/Notice';
 import { PendingLink } from '@/lib/navigation';
 import { pageTitle } from '@/lib/page-metadata';
 import { hasPassword, requireSession } from '@/lib/request-session';
 import { SECOND_FACTOR_TITLE } from './head';
+import { SecondFactorTitle } from './title';
 
 export const metadata: Metadata = pageTitle(SECOND_FACTOR_TITLE);
 
@@ -17,14 +20,16 @@ export default async function SecondFactorRequiredPage() {
 
   return (
     <NarrowPanelPage
-      title={SECOND_FACTOR_TITLE}
+      align="start"
+      back={<BackTo href="/" label="the home page" />}
+      title={<SecondFactorTitle />}
       lede="The Keepers and Curator areas change what everyone else reads. To open them, add two-factor authentication or a passkey to your account."
     >
       {!passwordHeld && (
-        <p>
+        <Notice kind="plain">
           Your account has no password, and two-factor needs one. Set up a passkey, or set a
           password first.
-        </p>
+        </Notice>
       )}
       <div className="form__actions">
         {passwordHeld ? (
@@ -46,9 +51,6 @@ export default async function SecondFactorRequiredPage() {
             </PendingLink>
           </>
         )}
-        <PendingLink className="btn btn--quiet" href="/">
-          Back To The Home Page
-        </PendingLink>
       </div>
     </NarrowPanelPage>
   );
