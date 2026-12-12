@@ -24,13 +24,17 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 25; pp. 91–92
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rutilated Quartz
+    resolvedBy: wikipedia-rutilated-quartz
     supports:
       - description
       - categories
   - source: hall-crystal-bible
     locator: 'under "Quartz: Rutilated Quartz"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Quartz: Rutilated Quartz'
+    resolvedBy: wikipedia-rutilated-quartz
     supports:
       - colours
       - folkNames
@@ -54,7 +58,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Quartz: Rutilated Quartz"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Quartz: Rutilated Quartz'
+        resolvedBy: wikipedia-rutilated-quartz
         supports:
           - form
       - source: wikipedia-quartz

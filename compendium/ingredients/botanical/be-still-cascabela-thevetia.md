@@ -16,7 +16,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Be-Still"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Be-Still (Thevetia peruviana)
+    resolvedBy: wikipedia-cascabela-thevetia
     supports:
       - folkNames
       - description
@@ -36,7 +38,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Be-Still"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Be-Still (Thevetia peruviana)
+        resolvedBy: wikipedia-cascabela-thevetia
         supports:
           - form
       - source: wikipedia-cascabela-thevetia

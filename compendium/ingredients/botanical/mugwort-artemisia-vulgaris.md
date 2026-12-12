@@ -67,8 +67,8 @@ categories:
   - Astral Projection
 references:
   - source: cunningham-herbs
-    locator: under "Mugwort"; p. 266
-    nameBasis: unaudited
+    locator: under "Mugwort" (Artemisia vulgaris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -80,8 +80,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Mugwort"
-    nameBasis: unaudited
+    locator: under "Mugwort" (Artemisia vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -94,8 +94,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 97–98; p. xxii
-    nameBasis: unaudited
+    locator: pp. 97–98, which prints Artemisia vulgaris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -115,29 +115,30 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 97
-        nameBasis: unaudited
+        locator: p. 97, which prints Artemisia vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mugwort"
-        nameBasis: unaudited
+        locator: under "Mugwort" (Artemisia vulgaris)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     safetyNotes: One analysis found thujone to be about 64% of mugwort essential oil. Thujone is neurotoxic in high doses and can cause convulsions, and many countries ban it in isolated form as a food additive.
     references:
       - source: kynes-plants
-        locator: under "Mugwort"
-        nameBasis: unaudited
+        locator: under "Mugwort" (Artemisia vulgaris)
+        nameBasis: stated
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 98; p. 967
-        nameBasis: unaudited
+        locator: p. 98, which prints Artemisia vulgaris L.; p. 967
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: d9b0c79a5b6a12bffbe0ee91054ae95d6db74032a43ad84f1b8adc8bfd059623
+seedUpdate: 0648f4496277d9399bf13d93ddf943f9377b8b32dbe19717e3f8f58bb5b44ce6
+overwriteEditor: true
 ---
 
 # Mugwort

@@ -31,7 +31,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 133–134
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sardonyx
+    resolvedBy: wikipedia-onyx
     supports:
       - elements
       - celestialBodies
@@ -41,7 +43,9 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Sardonyx"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sardonyx
+    resolvedBy: wikipedia-onyx
     supports:
       - colours
       - categories
@@ -61,7 +65,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Sardonyx"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sardonyx
+        resolvedBy: wikipedia-onyx
         supports:
           - form
           - description
@@ -77,7 +83,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 134
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sardonyx
+        resolvedBy: wikipedia-onyx
         supports:
           - form
           - description

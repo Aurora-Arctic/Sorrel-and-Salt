@@ -32,8 +32,8 @@ categories:
   - Negativity
 references:
   - source: kynes-plants
-    locator: under "Barberry and Oregon Grape"
-    nameBasis: unaudited
+    locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -45,14 +45,15 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: pp. 130–131; p. xxii
-    nameBasis: unaudited
+    locator: pp. 130–131, which prints Berberis vulgaris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-barberry-common
-    nameBasis: unaudited
+    locator: prints Berberis vulgaris
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -73,13 +74,13 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 130
-        nameBasis: unaudited
+        locator: p. 130, which prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Barberry and Oregon Grape"
-        nameBasis: unaudited
+        locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+        nameBasis: stated
         supports:
           - form
   - form: Bark
@@ -87,7 +88,8 @@ variants:
     safetyNotes: The root bark holds about 6.1% berberine, against about 0.4% in the woody part of the root.
     references:
       - source: grieve-barberry-common
-        nameBasis: unaudited
+        locator: prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,8 +100,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 130
-        nameBasis: unaudited
+        locator: p. 130, which prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -112,17 +114,19 @@ variants:
           - form
           - description
       - source: grieve-barberry-common
-        nameBasis: unaudited
+        locator: prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Barberry and Oregon Grape"
-        nameBasis: unaudited
+        locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: f5eba9f8b58bb22a8d4243fc08e11ba8a60d227f6896a0c03e672acd43c1a41d
+seedUpdate: d198a05c23e64b9ca8c6b737bb93c8d04405869127babda21e4a245dea6973b4
+overwriteEditor: true
 ---
 
 # Barberry

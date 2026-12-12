@@ -38,8 +38,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Columbine"
-    nameBasis: unaudited
+    locator: under "Columbine" (Aquilegia)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -48,8 +48,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Columbine"
-    nameBasis: unaudited
+    locator: under "Columbine" (Aquilegia)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -77,8 +77,8 @@ variants:
     description: The plant is carried, or rubbed between the hands, to bring courage and daring.
     references:
       - source: cunningham-herbs
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -88,16 +88,16 @@ variants:
     safetyNotes: Cunningham marks the seed as poison, and the ripe seeds contain toxins that are dangerous to the heart if eaten.
     references:
       - source: cunningham-herbs
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,12 +112,13 @@ variants:
     description: A few seedpods are steeped in olive oil, and the oil is used to dress candles for love spells.
     references:
       - source: kynes-plants
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 4998e86d84f40b9c1d4d5d0d4d1e7d147bc416e7e9676b164037e08ee84c19c4
+seedUpdate: a235fd120fed41052b639e0dcb70f23b2d2cbae8877364185f83658791fbcaf2
+overwriteEditor: true
 ---
 
 # Columbine

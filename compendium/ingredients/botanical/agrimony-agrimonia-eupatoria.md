@@ -42,8 +42,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Agrimony"; p. 266
-    nameBasis: unaudited
+    locator: under "Agrimony" (Agrimonia eupatoria); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Agrimony"
-    nameBasis: unaudited
+    locator: under "Agrimony" (Agrimonia eupatoria)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -63,8 +63,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 31–32; p. xxii
-    nameBasis: unaudited
+    locator: pp. 31–32, which prints Agrimonia eupatoria; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -76,7 +76,8 @@ references:
       - celestialBodies
       - zodiacSigns
   - source: grieve-agrimony
-    nameBasis: unaudited
+    locator: prints Agrimonia Eupatoria
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -96,20 +97,21 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 31
-        nameBasis: unaudited
+        locator: p. 31, which prints Agrimonia eupatoria
+        nameBasis: stated
         supports:
           - form
       - source: grieve-agrimony
-        nameBasis: unaudited
+        locator: prints Agrimonia Eupatoria
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
     description: Sold as cut, dried leaves. To return a hex to whoever sent it, Kynes burns three handfuls of the dried leaves, one handful at a time, while picturing the energy going back where it came from.
     references:
       - source: kynes-plants
-        locator: under "Agrimony"
-        nameBasis: unaudited
+        locator: under "Agrimony" (Agrimonia eupatoria)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,13 +122,14 @@ variants:
       - Banishing
     references:
       - source: kynes-plants
-        locator: under "Agrimony"
-        nameBasis: unaudited
+        locator: under "Agrimony" (Agrimonia eupatoria)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
-seedUpdate: 6aea69b51ab8f8300b37462b808dc5c035c692a762acb1923c51c08e669e30df
+seedUpdate: e09213a99e16bcbe574b8894bc38e053e7f90f49ffd89c456000ce0b8e570560
+overwriteEditor: true
 ---
 
 # Agrimony

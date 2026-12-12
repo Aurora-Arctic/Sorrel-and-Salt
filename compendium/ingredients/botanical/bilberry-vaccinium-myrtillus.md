@@ -50,8 +50,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Huckleberry"
-    nameBasis: unaudited
+    locator: under "Huckleberry" (Vaccinium myrtillus)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -60,8 +60,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Bilberry"
-    nameBasis: unaudited
+    locator: under "Bilberry" (Vaccinium myrtillus)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -73,20 +73,23 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "Bilberries, Called by Some Whorts, and Whortle-Berries"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: BILBERRIES, CALLED BY SOME WHORTS, AND WHORTLE-BERRIES
+    resolvedBy: wikipedia-vaccinium-myrtillus
     supports:
       - celestialBodies
       - folkNames
       - description
   - source: grieve-bilberry
-    nameBasis: unaudited
+    locator: prints Vaccinium myrtillus
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 903
-    nameBasis: unaudited
+    locator: p. 903, which prints Vaccinium myrtillus L.
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -105,18 +108,19 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 903; p. xxii
-        nameBasis: unaudited
+        locator: p. 903, which prints Vaccinium myrtillus L.; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Bilberry"
-        nameBasis: unaudited
+        locator: under "Bilberry" (Vaccinium myrtillus)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-bilberry
-        nameBasis: unaudited
+        locator: prints Vaccinium myrtillus
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -130,20 +134,20 @@ variants:
     safetyNotes: 'AHPA safety class 2d for the leaf: not for long-term use. In animals, long-term high doses of the leaf caused muscle wasting, weight loss, anaemia, yellowing of the skin and bouts of excitement. Safety in pregnancy and nursing has not been established, and eating the leaves may be unsafe.'
     references:
       - source: cunningham-herbs
-        locator: under "Huckleberry"
-        nameBasis: unaudited
+        locator: under "Huckleberry" (Vaccinium myrtillus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Bilberry"
-        nameBasis: unaudited
+        locator: under "Bilberry" (Vaccinium myrtillus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 906–907; p. xxii
-        nameBasis: unaudited
+        locator: pp. 906–907, which prints Vaccinium myrtillus; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -152,7 +156,8 @@ variants:
         supports:
           - form
           - safetyNotes
-seedUpdate: 870b1b287d2f6422f3d0d9633b40c663ccc80224bcec2598fc04cd3dca02d8fe
+seedUpdate: 829afb684d5eff319db508017ddabd918bfe25beb29409f226cfcc33903004d9
+overwriteEditor: true
 ---
 
 # Bilberry

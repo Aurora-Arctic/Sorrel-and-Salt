@@ -12,12 +12,15 @@ references:
       - nomenclature
       - description
   - source: wikipedia-honey
-    nameBasis: unaudited
+    locator: prints Apis mellifera
+    nameBasis: stated
     supports:
       - description
       - deities
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: honey jars
+    resolvedBy: wikipedia-honey
     supports:
       - description
 variants:
@@ -28,7 +31,8 @@ variants:
       - Healing
     references:
       - source: wikipedia-honey
-        nameBasis: unaudited
+        locator: prints Apis mellifera
+        nameBasis: stated
         supports:
           - form
           - description
@@ -59,7 +63,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 69147ddc11d176fe08596af517db5518c2faaa05e9ef3d3970f8cac4248ae0f5
+seedUpdate: c5c2cf983a9d5cc445a7af547607db02c014507c1531a8c3cf2f5ea72236ec8b
 overwriteEditor: true
 ---
 

@@ -62,8 +62,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Foxglove"
-    nameBasis: unaudited
+    locator: under "Foxglove" (Digitalis purpurea)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -75,8 +75,8 @@ references:
       - toxic
       - description
   - source: kynes-plants
-    locator: under "Foxglove"
-    nameBasis: unaudited
+    locator: under "Foxglove" (Digitalis purpurea)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -89,8 +89,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 311–312; pp. xxii–xxiii
-    nameBasis: unaudited
+    locator: pp. 311–312, which prints Digitalis purpurea; pp. xxii–xxiii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -103,7 +103,8 @@ references:
     supports:
       - description
   - source: grieve-foxglove
-    nameBasis: unaudited
+    locator: prints Digitalis purpurea
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -120,29 +121,31 @@ variants:
   - form: Leaf
     references:
       - source: ahpa-safety
-        locator: p. 311
-        nameBasis: unaudited
+        locator: p. 311, which prints Digitalis purpurea
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Foxglove"
-        nameBasis: unaudited
+        locator: under "Foxglove" (Digitalis purpurea)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-foxglove
-        nameBasis: unaudited
+        locator: prints Digitalis purpurea
+        nameBasis: stated
         supports:
           - form
   - form: Flower
     description: 'Most of the foxglove’s folklore gathers on its bells: they were said to make a magical sound, and in English lore they were rung to warn foxes that huntsmen were near. Kynes lists the dried flower stalks among the forms sold for magical use.'
     references:
       - source: kynes-plants
-        locator: under "Foxglove"
-        nameBasis: unaudited
+        locator: under "Foxglove" (Digitalis purpurea)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 5c8a7cc400d7280f67a52c8ca014db3c9c0071ab5c6d6c3eb135e632034e2a47
+seedUpdate: bc247904bcfd29378aa5bef2e2dd896fe94ff32a80f3dbce5ca0fd0ab58496c8
+overwriteEditor: true
 ---
 
 # Foxglove

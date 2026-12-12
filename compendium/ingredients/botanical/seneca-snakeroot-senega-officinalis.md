@@ -16,7 +16,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Rattlesnake Root"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rattlesnake Root (Polygala senega)
+    resolvedBy: wikipedia-senega-officinalis
     supports:
       - description
       - safetyNotes
@@ -24,7 +26,9 @@ references:
       - categories
   - source: ahpa-safety
     locator: pp. 688–689; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Polygala senega L.
+    resolvedBy: wikipedia-senega-officinalis
     supports:
       - safetyNotes
       - folkNames
@@ -36,7 +40,8 @@ references:
       - description
       - folkNames
   - source: grieve-senega
-    nameBasis: unaudited
+    locator: prints Senega officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -47,11 +52,14 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 688
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Polygala senega L.
+        resolvedBy: wikipedia-senega-officinalis
         supports:
           - form
       - source: grieve-senega
-        nameBasis: unaudited
+        locator: prints Senega officinalis
+        nameBasis: stated
         supports:
           - form
           - description
@@ -62,11 +70,14 @@ variants:
           - description
       - source: cunningham-herbs
         locator: under "Rattlesnake Root"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rattlesnake Root (Polygala senega)
+        resolvedBy: wikipedia-senega-officinalis
         supports:
           - form
           - description
-seedUpdate: 53f693cddd1612a11e48f964a4ff6add00b39446727f822e440fe41245b567dd
+seedUpdate: aee66c6c0ff5b137f2528f3732cab1dd527fa73bdbffd9b955944df05b37fb83
+overwriteEditor: true
 ---
 
 # Seneca Snakeroot

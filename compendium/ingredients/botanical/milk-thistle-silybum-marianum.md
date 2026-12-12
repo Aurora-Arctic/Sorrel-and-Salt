@@ -30,8 +30,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Thistle, Milk"; p. 266
-    nameBasis: unaudited
+    locator: under "Thistle, Milk" (Silybum marianum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -39,22 +39,23 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Thistle"
-    nameBasis: unaudited
+    locator: under "Thistle" (Silybum marianum)
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - description
       - categories
   - source: ahpa-safety
-    locator: pp. 815–816; p. xxii
-    nameBasis: unaudited
+    locator: pp. 815–816, which prints Silybum marianum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: nccih-milk-thistle
-    nameBasis: unaudited
+    locator: prints Silybum marianum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -78,8 +79,8 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 815
-        nameBasis: unaudited
+        locator: p. 815, which prints Silybum marianum
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-silybum-marianum
@@ -88,7 +89,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 6fce9db6cf334f8de9ec662403183044308f8697c3148d74c633ccd9f016d241
+seedUpdate: c55bd24b920739dbaf27c9f6fc3532298d00e490817511518e1633bf5b17476b
+overwriteEditor: true
 ---
 
 # Milk Thistle

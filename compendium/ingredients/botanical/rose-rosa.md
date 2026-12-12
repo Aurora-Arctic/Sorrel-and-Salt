@@ -79,8 +79,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 747; p. xxii
-    nameBasis: unaudited
+    locator: p. 747, which prints Rosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -184,8 +184,8 @@ variants:
       - Banishing
     references:
       - source: ahpa-safety
-        locator: p. 747
-        nameBasis: unaudited
+        locator: p. 747, which prints Rosa
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -278,7 +278,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 79592549ba56f262bdd6b3488e40ea1004e2d4cb5757275e804a85e5cd03a74a
+seedUpdate: f02ba3fff9b98b70d74f6bca887a8a00ed9a0ae9ee56c3c86fea84a78e7611e4
+overwriteEditor: true
 ---
 
 # Rose

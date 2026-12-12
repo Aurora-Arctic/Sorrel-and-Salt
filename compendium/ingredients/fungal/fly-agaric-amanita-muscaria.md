@@ -47,8 +47,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Agaric"
-    nameBasis: unaudited
+    locator: under "Agaric" (Amanita muscaria)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -93,8 +93,8 @@ variants:
     toxic: true
     references:
       - source: cunningham-herbs
-        locator: under "Agaric"
-        nameBasis: unaudited
+        locator: under "Agaric" (Amanita muscaria)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -111,7 +111,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 8c1e8dfd8d3fc543d3156ed34932ebd1ef0b2a618107874903ab576af7c146c8
+seedUpdate: 1946d25dab108b3ef142a46461b167ed87026c7f08f123fcda25778273f464d8
+overwriteEditor: true
 ---
 
 # Fly Agaric

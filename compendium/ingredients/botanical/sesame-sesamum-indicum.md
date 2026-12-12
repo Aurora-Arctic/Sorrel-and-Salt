@@ -72,8 +72,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 812–813; p. xxii
-    nameBasis: unaudited
+    locator: pp. 812–813, which prints Sesamum indicum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -99,8 +99,8 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 812
-        nameBasis: unaudited
+        locator: p. 812, which prints Sesamum indicum
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-sesame
@@ -185,7 +185,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ed2b36e8f6b8c19537c48a368f324165a457646ad74559a24c865caffdf847a0
+seedUpdate: ff8171d73493170b303cd8d2b9b7c142b5ea9212c57e3fd9c04062d605a7fbfa
+overwriteEditor: true
 ---
 
 # Sesame

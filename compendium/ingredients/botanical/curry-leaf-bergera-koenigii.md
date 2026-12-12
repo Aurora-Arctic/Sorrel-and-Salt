@@ -16,7 +16,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Curry"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Curry (Murraya koenigii)
+    resolvedBy: wikipedia-curry-tree
     supports:
       - elements
       - celestialBodies

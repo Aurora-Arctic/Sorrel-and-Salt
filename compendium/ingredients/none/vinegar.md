@@ -10,7 +10,6 @@ folkNames:
   - Eisel
 references:
   - source: wikipedia-vinegar
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
@@ -18,18 +17,15 @@ references:
       - safetyNotes
       - folkNames
   - source: wikipedia-witch-bottle
-    nameBasis: unaudited
     supports:
       - description
 variants:
   - form: Vinegar
     references:
       - source: wikipedia-vinegar
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-witch-bottle
-        nameBasis: unaudited
         supports:
           - form
 ---

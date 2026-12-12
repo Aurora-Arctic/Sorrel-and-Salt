@@ -46,8 +46,8 @@ categories:
   - Invisibility
 references:
   - source: cunningham-herbs
-    locator: under "Amaranth"
-    nameBasis: unaudited
+    locator: under "Amaranth" (Amaranthus hypochondriacus)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -67,7 +67,8 @@ references:
       - categories
       - description
   - source: grieve-amaranths
-    nameBasis: unaudited
+    locator: prints Amaranthus hypochondriacus
+    nameBasis: stated
     supports:
       - canonicalName
       - deities
@@ -90,8 +91,8 @@ variants:
   - form: Flower
     references:
       - source: cunningham-herbs
-        locator: under "Amaranth"
-        nameBasis: unaudited
+        locator: under "Amaranth" (Amaranthus hypochondriacus)
+        nameBasis: stated
         supports:
           - form
       - source: culpeper-herbal
@@ -118,7 +119,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 9dc7091f9fbdf028f6ca8d91670f66b2eb31514284fff5603f053dde93ec8d43
+seedUpdate: 3ccd2d0bdb953c96ca0db61bec9afb0987d5bec6ad0100b22fc3b50f2280eb4a
+overwriteEditor: true
 ---
 
 # Amaranth

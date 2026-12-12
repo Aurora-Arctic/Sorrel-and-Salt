@@ -17,8 +17,8 @@ folkNames:
   - Barbary Thuja
 references:
   - source: cunningham-herbs
-    locator: under "Sandarac, Gum"
-    nameBasis: unaudited
+    locator: under "Sandarac, Gum" (Tetraclinis articulata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -33,7 +33,8 @@ references:
       - description
       - folkNames
   - source: wikipedia-sandarac
-    nameBasis: unaudited
+    locator: prints Tetraclinis articulata
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -44,12 +45,13 @@ variants:
       - yellow
     references:
       - source: cunningham-herbs
-        locator: under "Sandarac, Gum"
-        nameBasis: unaudited
+        locator: under "Sandarac, Gum" (Tetraclinis articulata)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-sandarac
-        nameBasis: unaudited
+        locator: prints Tetraclinis articulata
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -61,7 +63,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 9adec5b2bd9c4bd028cdf53b0e59736276b271de3b5095e82f1322a37a76b338
+seedUpdate: 34935c73645d043757f984105857d78f8ed6a6cf5bf9fb46e35dba6cab258ebf
 overwriteEditor: true
 ---
 

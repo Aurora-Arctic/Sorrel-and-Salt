@@ -38,8 +38,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Asafoetida"
-    nameBasis: unaudited
+    locator: under "Asafoetida" (Ferula assa-foetida)
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -47,8 +47,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Asafoetida"
-    nameBasis: unaudited
+    locator: under "Asafoetida" (Ferula assa-foetida)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -65,7 +65,8 @@ references:
       - nomenclature
       - description
   - source: wikipedia-asafoetida
-    nameBasis: unaudited
+    locator: prints Ferula assa-foetida
+    nameBasis: stated
     supports:
       - description
       - colours
@@ -77,8 +78,8 @@ references:
       - description
       - folkNames
   - source: ahpa-safety
-    locator: p. 365
-    nameBasis: unaudited
+    locator: p. 365, which prints Ferula assa-foetida L.
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -87,48 +88,52 @@ variants:
     safetyNotes: 'The AHPA handbook rates asafoetida oleo gum resin Safety Class 2b and 2d: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and not for use in infants, after a five-week-old developed methaemoglobinaemia from it. Taking too much has caused swollen lips, gastric burning, belching, flatulence, diarrhoea, burning urination, headaches and dizziness, and doses of 50 to 100 mg are reported to have caused convulsions in nervous people. Safety while breastfeeding has not been established. The handbook notes these concerns rest on therapeutic doses, not on its use as a spice. Cunningham likewise says not to take it internally when pregnant, nor to give it to a child with colic.'
     references:
       - source: ahpa-safety
-        locator: pp. 365–366; p. xxii
-        nameBasis: unaudited
+        locator: pp. 365–366, which prints Ferula assa-foetida L.; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Asafoetida"; p. 266
-        nameBasis: unaudited
+        locator: under "Asafoetida" (Ferula assa-foetida); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Asafoetida"
-        nameBasis: unaudited
+        locator: under "Asafoetida" (Ferula assa-foetida)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-asafoetida
-        nameBasis: unaudited
+        locator: prints Ferula assa-foetida
+        nameBasis: stated
         supports:
           - form
   - form: Powder
     description: 'Ground asafoetida is usually compounded: the resin is pounded with rice flour or another absorbent, which tempers it so that only a pinch is needed. The powder keeps its aroma for several years, where the pure resin keeps it for decades, and it taints nearby spices unless it is stored airtight.'
     references:
       - source: wikipedia-asafoetida
-        nameBasis: unaudited
+        locator: prints Ferula assa-foetida
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Asafoetida"
-        nameBasis: unaudited
+        locator: under "Asafoetida" (Ferula assa-foetida)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: The essential oil is pale yellow to yellow-orange, with a strong, acrid, garlic-like smell. Perfumers use asafoetida extracts mainly as a fixative, though the oil lacks the fixing power and balsamic depth of the absolute, which is extracted with alcohol.
     references:
       - source: wikipedia-asafoetida
-        nameBasis: unaudited
+        locator: prints Ferula assa-foetida
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 3abcb1518d5c7aefe0e90b87fbd2d1e229524d86cd670d4fed76fdfe2646cb81
+seedUpdate: a006ba23edc0443b8f296f3cc05a71f3fbd6c3b17488f076d0f3fd1c765de609
+overwriteEditor: true
 ---
 
 # Asafoetida

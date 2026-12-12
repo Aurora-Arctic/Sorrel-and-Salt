@@ -52,15 +52,17 @@ substitutes:
 references:
   - source: cunningham-herbs
     locator: under "Chamomile, German"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Chamomile, German (Matricaria recutita)
+    resolvedBy: wikipedia-matricaria-chamomilla
     supports:
       - elements
       - celestialBodies
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Chamomile"
-    nameBasis: unaudited
+    locator: under "Chamomile" (M. chamomilla)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -70,15 +72,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 549; p. xxii
-    nameBasis: unaudited
+    locator: p. 549, which prints Matricaria chamomilla; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: p. 210
-    nameBasis: unaudited
+    locator: p. 210, which prints M. chamomilla
+    nameBasis: stated
     supports:
       - folkNames
       - safetyNotes
@@ -94,18 +96,18 @@ variants:
   - form: Flower
     references:
       - source: ahpa-safety
-        locator: p. 549
-        nameBasis: unaudited
+        locator: p. 549, which prints Matricaria chamomilla
+        nameBasis: stated
         supports:
           - form
       - source: kynes-remedies
-        locator: p. 210
-        nameBasis: unaudited
+        locator: p. 210, which prints M. chamomilla
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Chamomile"
-        nameBasis: unaudited
+        locator: under "Chamomile" (M. chamomilla)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
@@ -114,8 +116,8 @@ variants:
       - blue
     references:
       - source: kynes-plants
-        locator: under "Chamomile"
-        nameBasis: unaudited
+        locator: under "Chamomile" (M. chamomilla)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-matricaria-chamomilla
@@ -128,12 +130,13 @@ variants:
     description: To counter a hex, Kynes lays two stems of German chamomile across each other on the altar in the shape of an X.
     references:
       - source: kynes-plants
-        locator: under "Chamomile"
-        nameBasis: unaudited
+        locator: under "Chamomile" (M. chamomilla)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 780d9b2da0b0443dcb978815ca9ecdcabff915f966fbbebb2db51e91b2ca9e41
+seedUpdate: 57f00696c46732fedcd21c5a9d18be6457a0a51154b62413fd8f4cf9392e6a72
+overwriteEditor: true
 ---
 
 # German Chamomile

@@ -39,7 +39,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 44; pp. 83–84; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Citrine
+    resolvedBy: wikipedia-citrine
     supports:
       - elements
       - celestialBodies

@@ -21,8 +21,8 @@ categories:
   - Luck
 references:
   - source: cunningham-crystals
-    locator: pp. 154–155
-    nameBasis: unaudited
+    locator: pp. 154–155, which prints COPPER
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -41,8 +41,8 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: pp. 154–155
-        nameBasis: unaudited
+        locator: pp. 154–155, which prints COPPER
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-copper
@@ -53,12 +53,13 @@ variants:
     description: "Copper pennies carry two of Cunningham's uses: in Mexico one is set on the navel before a journey against motion sickness, and older pennies, especially those minted in leap years, are kept in the kitchen to draw money to the household. He notes that United States pennies are no longer made of copper."
     references:
       - source: cunningham-crystals
-        locator: p. 155
-        nameBasis: unaudited
+        locator: p. 155, which prints Copper
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 9c28982b1bd011d996063a2070865c3cdac12067e2a144d0bc5ea0e3314eb086
+seedUpdate: 48a0ddcbbfaadea640695855f2506732b06e841a43d013bfd37cdebe203941d8
+overwriteEditor: true
 ---
 
 # Copper

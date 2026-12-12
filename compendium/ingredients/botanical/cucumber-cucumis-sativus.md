@@ -33,7 +33,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 167
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cucumber
+    resolvedBy: wikipedia-cucumber
     supports:
       - description
   - source: kynes-remedies

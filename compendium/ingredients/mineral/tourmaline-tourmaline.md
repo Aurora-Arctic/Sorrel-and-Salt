@@ -34,20 +34,21 @@ categories:
   - Astral Projection
 references:
   - source: cunningham-crystals
-    locator: pp. 141–142
-    nameBasis: unaudited
+    locator: pp. 141–142, which prints TOURMALINE
+    nameBasis: stated
     supports:
       - categories
       - description
   - source: hall-crystal-bible
     locator: under "Tourmaline"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-tourmaline
-    nameBasis: unaudited
+    locator: prints Tourmaline
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -60,11 +61,11 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Tourmaline"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 1f779d67e973093106fff866207e934816ec47845040e8eb37c563d2af2ba151
+seedUpdate: 1ce860ded120b6833f6aa3d03ade1068848eb5861623a9e9ed239c8e0a51ce98
 overwriteEditor: true
 ---
 

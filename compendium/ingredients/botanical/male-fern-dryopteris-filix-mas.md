@@ -33,8 +33,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 319–320; p. xxii
-    nameBasis: unaudited
+    locator: pp. 319–320, which prints Dryopteris filix-mas; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -50,8 +50,8 @@ variants:
     safetyNotes: 'The rhizome is toxic: too large a dose can cause serious poisoning, blindness and even death.'
     references:
       - source: ahpa-safety
-        locator: p. 319
-        nameBasis: unaudited
+        locator: p. 319, which prints Dryopteris filix-mas
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-dryopteris-filix-mas
@@ -61,7 +61,8 @@ variants:
           - description
           - safetyNotes
           - toxic
-seedUpdate: 94921fd435dabf8bd2f56fa45dac39111ff982be8d3364d2ce8f4e48056b0332
+seedUpdate: 534ef4063c95c0534df0edc69421e32de1ea4a01d96d9ac0dc1d49b5473e9879
+overwriteEditor: true
 ---
 
 # Male Fern

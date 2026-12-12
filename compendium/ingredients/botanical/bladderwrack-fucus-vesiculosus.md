@@ -70,8 +70,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Seaweed"
-    nameBasis: unaudited
+    locator: under "Seaweed" (Fucus vesiculosus)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -82,8 +82,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 382–383; p. xxii
-    nameBasis: unaudited
+    locator: pp. 382–383, which prints Fucus vesiculosus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -99,16 +99,17 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 382
-        nameBasis: unaudited
+        locator: p. 382, which prints Fucus vesiculosus
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Seaweed"
-        nameBasis: unaudited
+        locator: under "Seaweed" (Fucus vesiculosus)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 10e1cfd68ce077d0544c56da5e3e8cfab058dcb0dedfd39f2f0e186455fbe227
+seedUpdate: 9a255bb7cc6ac81cddaccf1c0e1d6222bcada5f7175eae1b38dd6dc5315b5c7a
+overwriteEditor: true
 ---
 
 # Bladderwrack

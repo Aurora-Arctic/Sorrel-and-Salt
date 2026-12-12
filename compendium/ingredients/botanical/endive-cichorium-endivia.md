@@ -11,8 +11,8 @@ categories:
   - Love
 references:
   - source: cunningham-herbs
-    locator: under "Endive"
-    nameBasis: unaudited
+    locator: under "Endive" (Cichorium endivia)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -21,8 +21,8 @@ references:
       - categories
       - description
   - source: northcote-herbs
-    locator: pp. 24–25, 182
-    nameBasis: unaudited
+    locator: pp. 24–25, 182, which prints Cichorium Endivia
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-cichorium-endivia
@@ -32,7 +32,8 @@ references:
       - nomenclature
       - description
   - source: wikipedia-endive
-    nameBasis: unaudited
+    locator: prints Cichorium endivia
+    nameBasis: stated
     supports:
       - description
 variants:
@@ -40,18 +41,19 @@ variants:
     description: 'The leaves are the vegetable: eaten raw in salads or cooked like other greens. Cunningham wears fresh endive as a love talisman, replacing it every three days, and serves it in salads to stir lust.'
     references:
       - source: wikipedia-endive
-        nameBasis: unaudited
+        locator: prints Cichorium endivia
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Endive"
-        nameBasis: unaudited
+        locator: under "Endive" (Cichorium endivia)
+        nameBasis: stated
         supports:
           - description
       - source: northcote-herbs
-        locator: pp. 24–25
-        nameBasis: unaudited
+        locator: pp. 24–25, which prints Cichorium Endivia
+        nameBasis: stated
         supports:
           - form
   - form: Seed
@@ -63,7 +65,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 7bbd2b975cd76ec8495da1b513f3965c1812dfc06741418f7e3cbd60aabaed80
+seedUpdate: 3ba615a31dd983998f1edf740d6b4f721c5bf20449907080598937a1a2675a8f
 overwriteEditor: true
 ---
 

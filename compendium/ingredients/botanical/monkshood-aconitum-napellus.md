@@ -53,8 +53,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Aconite"
-    nameBasis: unaudited
+    locator: under "Aconite" (Aconitum napellus)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -71,8 +71,8 @@ references:
     supports:
       - safetyNotes
   - source: northcote-herbs
-    locator: p. 173
-    nameBasis: unaudited
+    locator: p. 173, which prints Aconitum Napellus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -87,8 +87,8 @@ variants:
     description: Kynes lists the seeds among the forms sold and suggests keeping a small pouch of them with ritual tools; Cunningham's charm of invisibility carries a seed wrapped in a lizard's skin.
     references:
       - source: kynes-plants
-        locator: under "Aconite"
-        nameBasis: unaudited
+        locator: under "Aconite" (Aconitum napellus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -108,7 +108,7 @@ variants:
           - form
           - description
           - toxic
-seedUpdate: e92c85b59125ed4dee2535920a972d54c3cb9bdc18c8276b4582156db5f990c1
+seedUpdate: 14a8726ac8465e3942864150da7174589826eaffaf3ba4d0a8fec6c1476e0c6b
 overwriteEditor: true
 ---
 

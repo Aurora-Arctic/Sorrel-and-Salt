@@ -69,15 +69,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 368–369; p. xxii
-    nameBasis: unaudited
+    locator: pp. 368–369, which prints Foeniculum vulgare; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 213–214
-    nameBasis: unaudited
+    locator: pp. 213–214, which prints Foeniculum vulgare
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -85,7 +85,9 @@ references:
       - safetyNotes
   - source: northcote-herbs
     locator: pp. 26, 150
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fennel (Faniculum vulgare)
+    resolvedBy: wikipedia-fennel
     supports:
       - description
   - source: wikipedia-fennel
@@ -102,8 +104,8 @@ variants:
       - Courage
     references:
       - source: ahpa-safety
-        locator: p. 368
-        nameBasis: unaudited
+        locator: p. 368, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -138,8 +140,8 @@ variants:
           - form
           - description
       - source: kynes-remedies
-        locator: p. 213
-        nameBasis: unaudited
+        locator: p. 213, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-fennel
@@ -158,15 +160,16 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: pp. 368–369
-        nameBasis: unaudited
+        locator: pp. 368–369, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-fennel
         nameBasis: stated
         supports:
           - description
-seedUpdate: dad5b7f98dccd5596baa0571512b6a9d15ac4868659aa63071cddba045c8df96
+seedUpdate: c03e0e4a7bb29825b2982ecd7c441fac9f775a21b941983ad53e74de80a7ff37
+overwriteEditor: true
 ---
 
 # Fennel

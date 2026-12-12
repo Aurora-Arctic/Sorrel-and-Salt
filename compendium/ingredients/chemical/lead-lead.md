@@ -17,8 +17,8 @@ categories:
   - Fertility
 references:
   - source: cunningham-crystals
-    locator: p. 161
-    nameBasis: unaudited
+    locator: p. 161, which prints Lead
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -40,8 +40,8 @@ variants:
     description: Cunningham melts a small piece of lead on a metal plate over a fire with herbs, pours it into a basin of water at midnight, and reads the cooled nodule, or sleeps on it to dream an answer. Lead is also worn or used in protective spells.
     references:
       - source: cunningham-crystals
-        locator: p. 161
-        nameBasis: unaudited
+        locator: p. 161, which prints Lead
+        nameBasis: stated
         supports:
           - form
           - description
@@ -49,7 +49,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: a1b07eba1e8cb91290ef38683d42935cdba4336a30fa4e901bf1f52a4f4627fd
+seedUpdate: 7cfb8facb5407935bf49f31db5e422039d94f5c3dd96ab33032bc38bc850a2dc
+overwriteEditor: true
 ---
 
 # Lead

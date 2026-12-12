@@ -58,8 +58,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Hordeum vulgare)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -77,8 +77,8 @@ references:
     supports:
       - celestialBodies
   - source: ahpa-safety
-    locator: pp. 445–446; p. xxii
-    nameBasis: unaudited
+    locator: pp. 445–446, which prints Hordeum vulgare; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -94,13 +94,13 @@ variants:
   - form: Seed
     references:
       - source: ahpa-safety
-        locator: p. 445
-        nameBasis: unaudited
+        locator: p. 445, which prints Hordeum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Hordeum vulgare)
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -126,8 +126,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Hordeum vulgare)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -154,7 +154,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 08a3322f2cfdc5a4540a22ea96f197ebe16edce95fd2dd13f4ffe8eb5f211816
+seedUpdate: 0b82ec37b487a83db004e45e4ed03ea159f93098f252c8a8181921d8aa3e707e
+overwriteEditor: true
 ---
 
 # Barley

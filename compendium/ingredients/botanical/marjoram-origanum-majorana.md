@@ -56,7 +56,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Oregano and Marjoram"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sweet Marjoram (Origanum marjorana syn. Marjorana hortensis)
+    resolvedBy: wikipedia-marjoram
     supports:
       - elements
       - celestialBodies
@@ -66,14 +68,16 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 609; p. xxii
-    nameBasis: unaudited
+    locator: p. 609, which prints Origanum majorana; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: northcote-herbs
     locator: p. 31
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Marjoram (Origanum)
+    resolvedBy: wikipedia-marjoram
     supports:
       - description
   - source: wikipedia-marjoram
@@ -87,13 +91,15 @@ variants:
     description: The aromatic leaves are the part grown and used, fresh or dried; the tops are cut as the plants start to flower and dried slowly in shade.
     references:
       - source: ahpa-safety
-        locator: p. 609
-        nameBasis: unaudited
+        locator: p. 609, which prints Origanum majorana
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
         locator: under "Oregano and Marjoram"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sweet Marjoram (Origanum marjorana syn. Marjorana hortensis)
+        resolvedBy: wikipedia-marjoram
         supports:
           - form
       - source: wikipedia-marjoram
@@ -114,10 +120,13 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Oregano and Marjoram"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sweet Marjoram (Origanum marjorana syn. Marjorana hortensis)
+        resolvedBy: wikipedia-marjoram
         supports:
           - form
-seedUpdate: 714e7d03981a1eea2b1af91d8e1f75835278db1947ee8e70fffc547f47ff44b3
+seedUpdate: 851eaf72a2b7172548739922e2c47ab2bcc075f540e9ae4b3cac4b2e559462bf
+overwriteEditor: true
 ---
 
 # Marjoram

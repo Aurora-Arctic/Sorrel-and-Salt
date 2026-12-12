@@ -33,8 +33,8 @@ categories:
   - Adaptability
 references:
   - source: kynes-plants
-    locator: under "Forget-Me-Not"
-    nameBasis: unaudited
+    locator: under "Forget-Me-Not" (Myosotis)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -44,7 +44,8 @@ references:
       - categories
       - description
   - source: grieve-forget-me-not
-    nameBasis: unaudited
+    locator: prints Myosotis
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-myosotis
@@ -59,20 +60,21 @@ variants:
   - form: Flower
     references:
       - source: kynes-plants
-        locator: under "Forget-Me-Not"
-        nameBasis: unaudited
+        locator: under "Forget-Me-Not" (Myosotis)
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
     description: Kynes records that the ancient Egyptians laid forget-me-not leaves over their eyes to help them receive visions during the month of Thoth, which falls roughly between mid-September and mid-October.
     references:
       - source: kynes-plants
-        locator: under "Forget-Me-Not"
-        nameBasis: unaudited
+        locator: under "Forget-Me-Not" (Myosotis)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: d5e16c8dfd4e97df2e934395c4aec5675520fe420a0ff1f2606b46c8d609cf46
+seedUpdate: c75eca51059e7cd0c02ff66e540ddc5b17d7d9dd55d26dd9efd3d822c7737f46
+overwriteEditor: true
 ---
 
 # Forget-Me-Not

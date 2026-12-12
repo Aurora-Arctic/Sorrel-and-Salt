@@ -14,8 +14,8 @@ categories:
   - Love
 references:
   - source: cunningham-herbs
-    locator: under "Dogbane"; p. 266
-    nameBasis: unaudited
+    locator: under "Dogbane" (Apocynum androsaemifolium); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -24,8 +24,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: p. 74
-    nameBasis: unaudited
+    locator: p. 74, which prints Apocynum androsaemifolium
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -44,8 +44,8 @@ variants:
     description: The flowers are added to love mixtures.
     references:
       - source: cunningham-herbs
-        locator: under "Dogbane"
-        nameBasis: unaudited
+        locator: under "Dogbane" (Apocynum androsaemifolium)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -54,8 +54,8 @@ variants:
     safetyNotes: 'AHPA safety class 3: to be used only under the supervision of an expert qualified in its use. It contains cardiac glycosides, so caution is advised for anyone taking heart medication. It acts as an emetic and a diuretic and may irritate the digestive tract and cause nausea, vomiting and heavy sweating; older medical texts say it acts powerfully on the heart, slowing it. Use in pregnancy is not recommended except under the supervision of a qualified healthcare practitioner, and its safety while nursing has not been established.'
     references:
       - source: ahpa-safety
-        locator: p. 74; p. xxii
-        nameBasis: unaudited
+        locator: p. 74, which prints Apocynum androsaemifolium; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
@@ -65,7 +65,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 6b035b1e82920224850d85d4ebe362d31492b3bca8eede98583c5b80571278ef
+seedUpdate: 302edb62b5123c9e09d4ba3be38ad6626ca8ccf58982adbfafc9e7ff769b9468
+overwriteEditor: true
 ---
 
 # Dogbane

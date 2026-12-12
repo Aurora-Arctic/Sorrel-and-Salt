@@ -42,7 +42,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Camphor"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Camphor (Cinnamomum camphora)
+    resolvedBy: wikipedia-camphora-officinarum
     supports:
       - canonicalName
       - description
@@ -53,7 +55,9 @@ references:
       - safetyNotes
   - source: kynes-plants
     locator: under "Camphor"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Camphor (Cinnamomum camphora)
+    resolvedBy: wikipedia-camphora-officinarum
     supports:
       - canonicalName
       - description
@@ -78,7 +82,9 @@ references:
       - folkNames
   - source: ahpa-safety
     locator: pp. 213–214
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cinnamomum camphora (L.) J. Presl
+    resolvedBy: wikipedia-camphora-officinarum
     supports:
       - canonicalName
       - description
@@ -113,7 +119,9 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Camphor"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Camphor (Cinnamomum camphora)
+        resolvedBy: wikipedia-camphora-officinarum
         supports:
           - form
   - form: Bark
@@ -121,7 +129,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Camphor"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Camphor (Cinnamomum camphora)
+        resolvedBy: wikipedia-camphora-officinarum
         supports:
           - form
           - description

@@ -55,8 +55,8 @@ categories:
   - Growth
 references:
   - source: cunningham-herbs
-    locator: under "Birch"; p. 266
-    nameBasis: unaudited
+    locator: under "Birch" (Betula pendula); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -66,8 +66,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Birch"
-    nameBasis: unaudited
+    locator: under "Birch" (B. pendula)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -78,8 +78,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 134–135; p. xxii
-    nameBasis: unaudited
+    locator: pp. 134–135, which prints Betula pendula Roth; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -107,13 +107,13 @@ variants:
       - white
     references:
       - source: ahpa-safety
-        locator: p. 134
-        nameBasis: unaudited
+        locator: p. 134, which prints Betula pendula Roth
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Birch"
-        nameBasis: unaudited
+        locator: under "Birch" (B. pendula)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -133,8 +133,8 @@ variants:
     description: The leaves smell pleasantly aromatic and taste bitter. Grieve records them taken as an infusion, birch tea, for gout, rheumatism and dropsy, and trusted to dissolve kidney stones; Culpeper prescribes the juice of the young leaves, or a water distilled from them, for stones of the kidney and bladder and as a wash for a sore mouth.
     references:
       - source: ahpa-safety
-        locator: p. 134
-        nameBasis: unaudited
+        locator: p. 134, which prints Betula pendula Roth
+        nameBasis: stated
         supports:
           - form
       - source: grieve-birch-common
@@ -170,8 +170,8 @@ variants:
     description: Cunningham records that birch twigs were used to strike the possessed and drive their spirits out, that the witches' broom was bound from them, and that cradles were once made of birch wood to protect the babies in them. Birch brushwood still makes besoms and racecourse jumps, and the pale timber goes into furniture, plywood, skis and kitchen utensils.
     references:
       - source: cunningham-herbs
-        locator: under "Birch"
-        nameBasis: unaudited
+        locator: under "Birch" (Betula pendula)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -180,7 +180,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 83f9e337c2fb9338dae76a95bb624b0feb25e4c713eeae04014afb0e8c090a68
+seedUpdate: dd9e40fce8b761617485152b68a4103a87eb160984c127487844700c36b14459
+overwriteEditor: true
 ---
 
 # Birch

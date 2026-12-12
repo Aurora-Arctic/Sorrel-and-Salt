@@ -23,8 +23,8 @@ categories:
   - Friendship
 references:
   - source: cunningham-crystals
-    locator: p. 142
-    nameBasis: unaudited
+    locator: p. 142, which prints Black Tourmaline (Schorl)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -54,8 +54,8 @@ variants:
     description: Cunningham finds the crystals mostly too brittle to set in jewellery. Hall suggests wearing one at the neck or setting it between yourself and a source of electromagnetic fields, and for healing work lays the crystals with their points turned away from the body to draw negative energy off.
     references:
       - source: cunningham-crystals
-        locator: p. 142
-        nameBasis: unaudited
+        locator: p. 142, which prints Black Tourmaline (Schorl)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -65,7 +65,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: d662a3960c353ad1d7d4cd7a628843c3f0bdabca44ea1015c8c9b53b4c854536
+seedUpdate: d70fe94512f7c3c9d38474b3fa002e929dff0a29bcfdc805cccb690edbfe1b11
 overwriteEditor: true
 ---
 

@@ -22,7 +22,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Plumeria"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Plumeria (Plumeria acutifolia)
+    resolvedBy: wikipedia-plumeria-rubra
     supports:
       - elements
       - celestialBodies
@@ -46,7 +48,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Plumeria"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Plumeria (Plumeria acutifolia)
+        resolvedBy: wikipedia-plumeria-rubra
         supports:
           - form
       - source: wikipedia-plumeria-rubra

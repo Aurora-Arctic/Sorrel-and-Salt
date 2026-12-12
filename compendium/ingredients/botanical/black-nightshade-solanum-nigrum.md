@@ -28,8 +28,8 @@ categories:
   - Secrets
 references:
   - source: kynes-plants
-    locator: under "Nightshade"
-    nameBasis: unaudited
+    locator: under "Nightshade" (Solanum nigrum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -49,7 +49,8 @@ references:
       - folkNames
       - description
   - source: grieve-nightshade-black
-    nameBasis: unaudited
+    locator: prints Solanum nigrum
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -66,7 +67,8 @@ variants:
   - form: Herb
     references:
       - source: grieve-nightshade-black
-        nameBasis: unaudited
+        locator: prints Solanum nigrum
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
@@ -75,7 +77,8 @@ variants:
     safetyNotes: Mature leaves eaten raw can cause solanine poisoning. Where the young leaves are cooked as a vegetable, they are boiled with the water thrown away and replaced several times.
     references:
       - source: grieve-nightshade-black
-        nameBasis: unaudited
+        locator: prints Solanum nigrum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -102,19 +105,21 @@ variants:
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Nightshade"
-        nameBasis: unaudited
+        locator: under "Nightshade" (Solanum nigrum)
+        nameBasis: stated
         supports:
           - form
           - colours
           - safetyNotes
           - toxic
       - source: grieve-nightshade-black
-        nameBasis: unaudited
+        locator: prints Solanum nigrum
+        nameBasis: stated
         supports:
           - form
           - colours
-seedUpdate: 4d4ed5705e4af0c1136f365a063cc33b043a5be050207caca3252d2818fd76b5
+seedUpdate: 937c399054987d2f484eee58ee559a549a907b3b0c14edbe31c4c6fccca52186
+overwriteEditor: true
 ---
 
 # Black Nightshade

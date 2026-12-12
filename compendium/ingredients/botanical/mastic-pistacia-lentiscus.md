@@ -29,8 +29,8 @@ categories:
   - Purification
 references:
   - source: cunningham-herbs
-    locator: under "Mastic"
-    nameBasis: unaudited
+    locator: under "Mastic" (Pistacia lentiscus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -39,8 +39,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Mastic and Pistachio"
-    nameBasis: unaudited
+    locator: under "Mastic and Pistachio" (Pistacia lentiscus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -50,7 +50,8 @@ references:
       - deities
       - categories
   - source: grieve-mastic
-    nameBasis: unaudited
+    locator: prints Pistacia Lentiscus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -63,7 +64,8 @@ references:
       - description
       - folkNames
   - source: wikipedia-mastic-plant-resin
-    nameBasis: unaudited
+    locator: prints Pistacia lentiscus
+    nameBasis: stated
     supports:
       - description
       - folkNames
@@ -75,28 +77,30 @@ variants:
       - yellow
     references:
       - source: wikipedia-mastic-plant-resin
-        nameBasis: unaudited
+        locator: prints Pistacia lentiscus
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: grieve-mastic
-        nameBasis: unaudited
+        locator: prints Pistacia Lentiscus
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Mastic"
-        nameBasis: unaudited
+        locator: under "Mastic" (Pistacia lentiscus)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mastic and Pistachio"
-        nameBasis: unaudited
+        locator: under "Mastic and Pistachio" (Pistacia lentiscus)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: ce4e8eecba470554dbf43d4ed6211c0e5868fe0c9fd7303d6f3d9e4a493e6041
+seedUpdate: 31b682e2d56ef56712f5c81529e28b8ed938e9aad9529200a86149fd0092ef07
 overwriteEditor: true
 ---
 

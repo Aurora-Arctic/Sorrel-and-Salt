@@ -54,8 +54,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Comfrey"; p. 266
-    nameBasis: unaudited
+    locator: under "Comfrey" (Symphytum officinale); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -66,8 +66,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Comfrey"
-    nameBasis: unaudited
+    locator: under "Comfrey" (Symphytum officinale)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -79,8 +79,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 834–835; p. xxii
-    nameBasis: unaudited
+    locator: pp. 834–835, which prints Symphytum officinale; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -104,41 +104,41 @@ variants:
     safetyNotes: 'The dried root carries more pyrrolizidine alkaloid than the leaf: AHPA gives 0.3–0.6% in dried root against 0.012–0.16% in leaf.'
     references:
       - source: cunningham-herbs
-        locator: under "Comfrey"
-        nameBasis: unaudited
+        locator: under "Comfrey" (Symphytum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Comfrey"
-        nameBasis: unaudited
+        locator: under "Comfrey" (Symphytum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 834
-        nameBasis: unaudited
+        locator: p. 834, which prints Symphytum officinale
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
   - form: Leaf
     references:
       - source: ahpa-safety
-        locator: p. 834
-        nameBasis: unaudited
+        locator: p. 834, which prints Symphytum officinale
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Comfrey"
-        nameBasis: unaudited
+        locator: under "Comfrey" (Symphytum officinale)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: Comfrey infused in oil is worked into ointments and balms. A dab of the infused oil on the forehead is said to aid safe and easy travel.
     references:
       - source: kynes-plants
-        locator: under "Comfrey"
-        nameBasis: unaudited
+        locator: under "Comfrey" (Symphytum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -147,7 +147,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: d19078e5112945b3e7108596d958e4948dc111d7a407cce58a34228a70f08b7c
+seedUpdate: cd96f8a0d89b97f9cade996c8baa8b4bdc5ec5df75b73d3cf90dd3976dbbed6f
+overwriteEditor: true
 ---
 
 # Comfrey

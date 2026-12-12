@@ -22,7 +22,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 133; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sard
+    resolvedBy: wikipedia-carnelian
     supports:
       - elements
       - celestialBodies
@@ -43,7 +45,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 133
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sard
+        resolvedBy: wikipedia-carnelian
         supports:
           - form
       - source: wikipedia-carnelian
@@ -58,7 +62,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 133
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sard
+        resolvedBy: wikipedia-carnelian
         supports:
           - form
           - description

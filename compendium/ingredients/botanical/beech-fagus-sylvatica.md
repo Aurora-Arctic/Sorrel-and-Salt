@@ -59,8 +59,8 @@ categories:
   - Renewal
 references:
   - source: cunningham-herbs
-    locator: under "Beech"
-    nameBasis: unaudited
+    locator: under "Beech" (Fagus sylvatica)
+    nameBasis: stated
     supports:
       - canonicalName
       - celestialBodies
@@ -68,8 +68,8 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Beech"
-    nameBasis: unaudited
+    locator: under "Beech" (F. sylvatica)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -86,7 +86,8 @@ references:
       - celestialBodies
       - description
   - source: grieve-beech
-    nameBasis: unaudited
+    locator: prints Fagus sylvatica
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -103,19 +104,20 @@ variants:
     description: Beech wood is fine and short in the grain and easy to work, finish and glue, and goes into furniture, parquet flooring, mallets, bowls and turned goods; it also ranks among the best firewoods. Magically, a stick carved with a wish is buried and left in the ground, a twig placed where it is plainly seen at home is said to promote stability, and the wood is carried to strengthen creativity.
     references:
       - source: cunningham-herbs
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (Fagus sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (F. sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-beech
-        nameBasis: unaudited
+        locator: prints Fagus sylvatica
+        nameBasis: stated
         supports:
           - form
           - description
@@ -134,14 +136,14 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (F. sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (Fagus sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -151,8 +153,8 @@ variants:
     safetyNotes: The nuts contain tannins and alkaloids and are mildly toxic eaten in large amounts. Cunningham does not recommend large amounts of the nut for internal use.
     references:
       - source: kynes-plants
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (F. sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -164,13 +166,14 @@ variants:
           - safetyNotes
           - toxic
       - source: cunningham-herbs
-        locator: under "Beech"; p. 266
-        nameBasis: unaudited
+        locator: under "Beech" (Fagus sylvatica); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: grieve-beech
-        nameBasis: unaudited
+        locator: prints Fagus sylvatica
+        nameBasis: stated
         supports:
           - form
           - description
@@ -178,7 +181,8 @@ variants:
     description: Fully ripe beechmast holds seventeen to twenty per cent oil, of the kind that does not dry, and Grieve names this oil as the part of the tree used. It was pressed in nineteenth-century England for cooking and lamps, is used on the Continent for cooking and burning, and in Silesia stood in for butter; the pressed cake fed cattle. Beechnut oil is still sold.
     references:
       - source: grieve-beech
-        nameBasis: unaudited
+        locator: prints Fagus sylvatica
+        nameBasis: stated
         supports:
           - form
           - description
@@ -188,12 +192,13 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Beech"
-        nameBasis: unaudited
+        locator: under "Beech" (F. sylvatica)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 722813225705a13baf03501698cce4235f9e9569866b97a90fe0c3d2481bd2ad
+seedUpdate: d0fcd66dd53913ec0214330fa17ea80816c0cad039e7068a6502cfd73f730fd2
+overwriteEditor: true
 ---
 
 # Beech

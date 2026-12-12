@@ -45,8 +45,8 @@ categories:
   - Prophecy
 references:
   - source: cunningham-herbs
-    locator: under "Coltsfoot"; p. 266
-    nameBasis: unaudited
+    locator: under "Coltsfoot" (Tussilago farfara); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -57,8 +57,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Coltsfoot"
-    nameBasis: unaudited
+    locator: under "Coltsfoot" (Tussilago farfara)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -71,8 +71,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 886–887, 889; p. xxii
-    nameBasis: unaudited
+    locator: pp. 886–887, 889, which prints Tussilago farfara; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -95,28 +95,28 @@ variants:
     safetyNotes: Coltsfoot leaves look much like those of Petasites and Adenostyles, and people who ate those plants in mistake for coltsfoot have been poisoned.
     references:
       - source: ahpa-safety
-        locator: p. 889
-        nameBasis: unaudited
+        locator: p. 889, which prints Tussilago farfara
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Coltsfoot"
-        nameBasis: unaudited
+        locator: under "Coltsfoot" (Tussilago farfara)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Coltsfoot"
-        nameBasis: unaudited
+        locator: under "Coltsfoot" (Tussilago farfara)
+        nameBasis: stated
         supports:
           - form
   - form: Flower
     description: The dried flowers are sold as well as the leaves. Three flowers sewn into a sachet and worn during divination are said to build psychic ability and deepen visionary experience.
     references:
       - source: kynes-plants
-        locator: under "Coltsfoot"
-        nameBasis: unaudited
+        locator: under "Coltsfoot" (Tussilago farfara)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -125,13 +125,14 @@ variants:
     safetyNotes: AHPA cautions its use by anyone coughing up blood or pus. An overdose may cause restlessness, excitement, irritability and quickened breathing, and a Chinese reference warns that long use in high doses may carry a risk of liver cancer.
     references:
       - source: ahpa-safety
-        locator: pp. 886–887
-        nameBasis: unaudited
+        locator: pp. 886–887, which prints Tussilago farfara
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
-seedUpdate: 8a18abd6cf45a3e60a71e4c6dfeb5fdcab5f397420d396bbe4fddd06e0af86a9
+seedUpdate: 7856c78bfeeb1d9393b4701699e0ccfad49f7fb0f105a4025a50479ab323441d
+overwriteEditor: true
 ---
 
 # Coltsfoot

@@ -17,13 +17,11 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Devil's Shoestring"
-    nameBasis: unaudited
     supports:
       - categories
       - description
   - source: kynes-plants
     locator: under "Devil's Shoestring"
-    nameBasis: unaudited
     supports:
       - nomenclature
       - elements
@@ -31,12 +29,10 @@ references:
       - categories
       - description
   - source: wikipedia-nolina-lindheimeriana
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
   - source: wikipedia-viburnum-lantanoides
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -45,13 +41,11 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Devil's Shoestring"
-        nameBasis: unaudited
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Devil's Shoestring"
-        nameBasis: unaudited
         supports:
           - form
           - description

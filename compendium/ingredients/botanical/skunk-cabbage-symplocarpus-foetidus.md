@@ -20,8 +20,8 @@ categories:
   - Legal Matters
 references:
   - source: cunningham-herbs
-    locator: under "Skunk Cabbage"; p. 266
-    nameBasis: unaudited
+    locator: under "Skunk Cabbage" (Symplocarpus foetidus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -31,8 +31,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 841–842; p. xxii
-    nameBasis: unaudited
+    locator: pp. 841–842, which prints Symplocarpus foetidus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -43,7 +43,8 @@ references:
       - description
       - folkNames
   - source: grieve-skunk-cabbage
-    nameBasis: unaudited
+    locator: prints Symplocarpus foetidus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -55,13 +56,14 @@ variants:
       - brown
     references:
       - source: ahpa-safety
-        locator: p. 841
-        nameBasis: unaudited
+        locator: p. 841, which prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-skunk-cabbage
-        nameBasis: unaudited
+        locator: prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
@@ -74,7 +76,8 @@ variants:
     description: The seeds are hard and about the size of a pea. They ripen inside the spadix and drop onto the mud, where birds, small animals and floods carry them away. Grieve counts them stronger in effect than the root and slower to lose their virtue; they taste acrid and give off the plant's foetid smell only when bruised.
     references:
       - source: grieve-skunk-cabbage
-        nameBasis: unaudited
+        locator: prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
@@ -82,7 +85,8 @@ variants:
         nameBasis: stated
         supports:
           - description
-seedUpdate: 56daa673850afeb42bc086f634723ebbbeb21cb01f9cc4121c165c4fdc388399
+seedUpdate: 2a036454d2a3516ddc29fb17ae323d4a6de4c905c590bf83784f4e453697172b
+overwriteEditor: true
 ---
 
 # Skunk Cabbage

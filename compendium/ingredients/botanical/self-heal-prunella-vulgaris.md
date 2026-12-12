@@ -33,8 +33,8 @@ categories:
   - Growth
 references:
   - source: kynes-plants
-    locator: under "Self Heal"
-    nameBasis: unaudited
+    locator: under "Self Heal" (Prunella vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -44,8 +44,8 @@ references:
       - categories
       - deities
   - source: ahpa-safety
-    locator: pp. 701–702; p. xxii
-    nameBasis: unaudited
+    locator: pp. 701–702, which prints Prunella vulgaris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -58,7 +58,8 @@ references:
       - description
       - folkNames
   - source: grieve-self-heal
-    nameBasis: unaudited
+    locator: prints Prunella vulgaris
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -68,13 +69,14 @@ variants:
     description: The whole herb, gathered in midsummer when at its best, is the part Grieve names, and Kynes lists the cut, dried leaves and stems for sale. Grieve steeps an ounce in a pint of boiling water, taken a wineglass at a time as a strengthener, or sweetened with honey as a gargle for the throat and mouth. Kynes crumbles a handful of the dried leaves into the cauldron during a ritual of letting go of whatever holds one back.
     references:
       - source: grieve-self-heal
-        nameBasis: unaudited
+        locator: prints Prunella vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Self Heal"
-        nameBasis: unaudited
+        locator: under "Self Heal" (Prunella vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -82,7 +84,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 02dd8e4c5dafdfcd638d7165d9443f753f2e280e565efaee2dd30443e403a247
+seedUpdate: 802ebee256c0f5e6e9bc7f6601a65e60470df0cd413d0a19d4ec842f348bb4f7
+overwriteEditor: true
 ---
 
 # Self-Heal

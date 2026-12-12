@@ -19,8 +19,8 @@ categories:
   - Warding
 references:
   - source: cunningham-crystals
-    locator: pp. 158–160
-    nameBasis: unaudited
+    locator: pp. 158–160, which prints IRON
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -44,8 +44,8 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: pp. 158–160
-        nameBasis: unaudited
+        locator: pp. 158–160, which prints IRON
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-iron
@@ -56,8 +56,8 @@ variants:
     description: Iron nails carry several uses of the metal on their own. Cunningham describes old nails, warmed and pushed into a white candle, for a protection rite; a horseshoe nail bent into a ring for luck and healing; and a found horseshoe nail driven into a fireplace to call back something stolen. He also records Scots pushing nails into food in a house of death, and Romans driving nails into their walls against plague. Nails go into witch bottles with urine and pins, and bottles of nails have been dug up in England and America; in Hoodoo, iron nails were found in bundles left by enslaved people, thought to guard against whipping.
     references:
       - source: cunningham-crystals
-        locator: pp. 159–160
-        nameBasis: unaudited
+        locator: pp. 159–160, which prints Iron
+        nameBasis: stated
         supports:
           - form
           - description
@@ -71,7 +71,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b9256824fd913fb84c65e3f8a6a99e55c4855bc09f965670035edcf75086c98c
+seedUpdate: e31d30d71f9ba36dc6e392bea6e0b9155336040674be674f39e125cd42fbe98b
+overwriteEditor: true
 ---
 
 # Iron

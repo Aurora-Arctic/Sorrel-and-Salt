@@ -59,8 +59,8 @@ categories:
   - Leadership
 references:
   - source: cunningham-herbs
-    locator: under "Dandelion"
-    nameBasis: unaudited
+    locator: under "Dandelion" (Taraxacum officinale)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -71,8 +71,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Dandelion"
-    nameBasis: unaudited
+    locator: under "Dandelion" (Taraxacum officinale)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -84,16 +84,16 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 854–855; p. xxii; p. 975
-    nameBasis: unaudited
+    locator: pp. 854–855, which prints Taraxacum officinale; p. xxii; p. 975
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - folkNames
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 230–231
-    nameBasis: unaudited
+    locator: pp. 230–231, which prints Taraxacum officinale
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -102,7 +102,9 @@ references:
       - description
   - source: northcote-herbs
     locator: pp. 22–23
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Dandelion (Leontodon taraxacum)
+    resolvedBy: wikipedia-taraxacum-officinale
     supports:
       - folkNames
       - description
@@ -119,26 +121,28 @@ variants:
     safetyNotes: Cunningham's health codes say the root should not be taken internally by anyone with blocked bile ducts or blocked intestines, and mark it as a "Gi irritant".
     references:
       - source: cunningham-herbs
-        locator: under "Dandelion"; p. 266
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale); p. 266
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: kynes-plants
-        locator: under "Dandelion"
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 854
-        nameBasis: unaudited
+        locator: p. 854, which prints Taraxacum officinale
+        nameBasis: stated
         supports:
           - form
       - source: northcote-herbs
         locator: p. 23
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dandelion (Leontodon taraxacum)
+        resolvedBy: wikipedia-taraxacum-officinale
         supports:
           - description
       - source: wikipedia-taraxacum-officinale
@@ -150,20 +154,22 @@ variants:
     safetyNotes: Contact dermatitis from the fresh leaf has been reported and confirmed by patch testing, put down to its sesquiterpene lactones.
     references:
       - source: ahpa-safety
-        locator: pp. 854–855
-        nameBasis: unaudited
+        locator: pp. 854–855, which prints Taraxacum officinale
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Dandelion"
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: northcote-herbs
         locator: p. 22
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dandelion (Leontodon taraxacum)
+        resolvedBy: wikipedia-taraxacum-officinale
         supports:
           - description
       - source: wikipedia-taraxacum-officinale
@@ -176,8 +182,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Dandelion"
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale)
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -191,18 +197,19 @@ variants:
     description: The seed head is for wishes and messages. Cunningham blows the seeds towards a loved one while picturing the message, and Kynes picks a seed head on a moonlit night so the moon will aid the wish; a single drifting seed was caught, wished upon and let go.
     references:
       - source: cunningham-herbs
-        locator: under "Dandelion"
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Dandelion"
-        nameBasis: unaudited
+        locator: under "Dandelion" (Taraxacum officinale)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 948e929ba55da628b23614202547acac4a16ba05dfd8a63ab2c8b49518794440
+seedUpdate: 54dd386160a4d154189ecbfdc86e2d111508a980d759d062f53154225aabf23f
+overwriteEditor: true
 ---
 
 # Dandelion

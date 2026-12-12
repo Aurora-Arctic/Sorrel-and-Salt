@@ -59,8 +59,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Bean"
-    nameBasis: unaudited
+    locator: under "Bean" (Phaseolus vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -72,7 +72,9 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "French Beans"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: FRENCH BEANS
+    resolvedBy: wikipedia-phaseolus-vulgaris
     supports:
       - celestialBodies
       - folkNames
@@ -103,15 +105,16 @@ variants:
         supports:
           - form
       - source: kynes-plants
-        locator: under "Bean"
-        nameBasis: unaudited
+        locator: under "Bean" (Phaseolus vulgaris)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-phaseolus-vulgaris
         nameBasis: stated
         supports:
           - form
-seedUpdate: 1f856cead6da24123d4049cde32a007ecc3c090a62f6e07bf3eec7b6f0bc20f8
+seedUpdate: 8d06336decc562289a44a0e51b3d246d3cfcd70693eae23f8dd1fcfc702f31d0
+overwriteEditor: true
 ---
 
 # Bean

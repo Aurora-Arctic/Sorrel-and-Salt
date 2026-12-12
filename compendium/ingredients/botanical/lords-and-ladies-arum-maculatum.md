@@ -43,8 +43,8 @@ categories:
   - Sexuality
 references:
   - source: kynes-plants
-    locator: under "Lords and Ladies"
-    nameBasis: unaudited
+    locator: under "Lords and Ladies" (Arum maculatum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -70,8 +70,8 @@ variants:
     safetyNotes: Kynes names the roots as the most toxic part of the plant, and the root can be highly toxic if not prepared correctly.
     references:
       - source: kynes-plants
-        locator: under "Lords and Ladies"
-        nameBasis: unaudited
+        locator: under "Lords and Ladies" (Arum maculatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,8 +86,8 @@ variants:
     description: Kynes adds a handful of the seeds to a fertility spell.
     references:
       - source: kynes-plants
-        locator: under "Lords and Ladies"
-        nameBasis: unaudited
+        locator: under "Lords and Ladies" (Arum maculatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -108,11 +108,12 @@ variants:
           - toxic
           - colours
       - source: kynes-plants
-        locator: under "Lords and Ladies"
-        nameBasis: unaudited
+        locator: under "Lords and Ladies" (Arum maculatum)
+        nameBasis: stated
         supports:
           - colours
-seedUpdate: 8b13e7836b7e023268ff2ec7c1351dddc0eb26f78d6997c4e94e96a76f82b4be
+seedUpdate: 02c9121dae5c28e0b6dc2fbbe3c6c4b25d0eafcccccc248783e224c8ffbf680e
+overwriteEditor: true
 ---
 
 # Lords and Ladies

@@ -24,8 +24,8 @@ references:
       - canonicalName
       - nomenclature
   - source: cunningham-herbs
-    locator: under "Dock"; p. 266
-    nameBasis: unaudited
+    locator: under "Dock" (Rumex); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -35,23 +35,24 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Dock"
-    nameBasis: unaudited
+    locator: under "Dock" (Rumex)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 758–759
-    nameBasis: unaudited
+    locator: pp. 758–759, which prints Rumex
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
       - toxic
   - source: grieve-docks
-    nameBasis: unaudited
+    locator: prints Rumex
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -62,32 +63,33 @@ variants:
     safetyNotes: The root of yellow dock and broad-leaf dock is 12 to 20% tannin and holds small amounts of anthraquinone glycosides, but its laxative effect is mild at most.
     references:
       - source: ahpa-safety
-        locator: p. 758
-        nameBasis: unaudited
+        locator: p. 758, which prints Rumex
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Dock"
-        nameBasis: unaudited
+        locator: under "Dock" (Rumex)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-docks
-        nameBasis: unaudited
+        locator: prints Rumex
+        nameBasis: stated
         supports:
           - form
   - form: Seed
     description: The seeds go into money spells and money incenses, and an infusion of them is sprinkled around a place of business to bring in customers. Tied to a woman’s left arm, they are said to help her conceive.
     references:
       - source: cunningham-herbs
-        locator: under "Dock"
-        nameBasis: unaudited
+        locator: under "Dock" (Rumex)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Dock"
-        nameBasis: unaudited
+        locator: under "Dock" (Rumex)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -95,7 +97,8 @@ variants:
     description: Young dock leaves can be cooked as a pot-herb, though they are not very palatable and are slightly laxative. Grieve records the leaves of the round-leaved dock used as a country remedy for burns, blisters and nettle stings, the last with a rhyme that gave rise to the saying 'In dock, out nettle'.
     references:
       - source: grieve-docks
-        nameBasis: unaudited
+        locator: prints Rumex
+        nameBasis: stated
         supports:
           - form
           - description
@@ -103,12 +106,12 @@ variants:
     description: For protection, Kynes cuts a long flower stalk and carries it before her around the edge of the property, or through each room of a flat, then leaves it by the front door until the flowers dry and burns them at the next full moon.
     references:
       - source: kynes-plants
-        locator: under "Dock"
-        nameBasis: unaudited
+        locator: under "Dock" (Rumex)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 83a6bd857dfa944c7410260395923bc475ec13c02d151b5db571c9e993860266
+seedUpdate: 19cc2882ba4533013274a1239630a3c89797f3cfa6cb9307ac64517e9409ad89
 overwriteEditor: true
 ---
 

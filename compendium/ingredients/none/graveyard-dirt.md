@@ -6,20 +6,17 @@ categories:
   - Protection
 references:
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
       - categories
   - source: wikipedia-goofer-dust
-    nameBasis: unaudited
     supports:
       - description
 variants:
   - form: Earth
     references:
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
         supports:
           - form
 ---

@@ -34,8 +34,8 @@ categories:
   - Healing
 references:
   - source: cunningham-herbs
-    locator: under "Figwort"; p. 266
-    nameBasis: unaudited
+    locator: under "Figwort" (Scrophularia nodosa); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -46,8 +46,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Figwort"
-    nameBasis: unaudited
+    locator: under "Figwort" (Scrophularia nodosa)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -61,8 +61,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: p. 798; p. xxii
-    nameBasis: unaudited
+    locator: p. 798, which prints Scrophularia nodosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -78,30 +78,31 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 798
-        nameBasis: unaudited
+        locator: p. 798, which prints Scrophularia nodosa
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Figwort"
-        nameBasis: unaudited
+        locator: under "Figwort" (Scrophularia nodosa)
+        nameBasis: stated
         supports:
           - form
   - form: Root
     description: Kynes lists the cut, dried root among what can be bought. She lays a handful on the Imbolc altar to call on and honour Brigid, and on Midsummer's Eve sprinkles an infusion of the root around the ritual space to welcome faeries to the celebration.
     references:
       - source: kynes-plants
-        locator: under "Figwort"
-        nameBasis: unaudited
+        locator: under "Figwort" (Scrophularia nodosa)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 798
-        nameBasis: unaudited
+        locator: p. 798, which prints Scrophularia nodosa
+        nameBasis: stated
         supports:
           - form
-seedUpdate: e7d1cfd5f1b60946415fe77041242a42f46470f79b140d834fff3189b28900b1
+seedUpdate: 038117d0c7a58856484fb2fa7bbebcff0d263165e70e0ee2d83faaa42df198ef
+overwriteEditor: true
 ---
 
 # Figwort

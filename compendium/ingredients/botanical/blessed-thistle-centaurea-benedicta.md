@@ -33,8 +33,8 @@ substitutes:
   - name: Melancholy Thistle
 references:
   - source: cunningham-herbs
-    locator: under "Thistle, Holy"; p. 266
-    nameBasis: unaudited
+    locator: under "Thistle, Holy" (Centaurea benedicta); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -45,7 +45,9 @@ references:
       - safetyNotes
   - source: kynes-plants
     locator: under "Thistle"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Thistle (Cnicus benedictus)
+    resolvedBy: wikipedia-centaurea-benedicta
     supports:
       - zodiacSigns
       - deities
@@ -62,20 +64,26 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 240; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cnicus benedictus L.
+    resolvedBy: wikipedia-centaurea-benedicta
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-thistles
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Thistles (Botanical: Carbenia benedicta)'
+    resolvedBy: wikipedia-centaurea-benedicta
     supports:
       - folkNames
       - description
       - substitutes
   - source: northcote-herbs
     locator: pp. 96–97
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Carduus Benedictus, called the Holy, or the Blessed (Thistle)
+    resolvedBy: wikipedia-centaurea-benedicta
     supports:
       - description
   - source: wikipedia-centaurea-benedicta
@@ -90,14 +98,19 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 240
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cnicus benedictus L.
+        resolvedBy: wikipedia-centaurea-benedicta
         supports:
           - form
       - source: grieve-thistles
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Thistles (Botanical: Carbenia benedicta)'
+        resolvedBy: wikipedia-centaurea-benedicta
         supports:
           - form
-seedUpdate: bc21c1e9eee684485d3abd3d92d7dd393f36aaba8dd73e3442a2dc3b51c2d453
+seedUpdate: d3d166d76d15db15f64ed3ff7cf469925fad5c7bd02c3bedd6f327cbf3d06873
+overwriteEditor: true
 ---
 
 # Blessed Thistle

@@ -32,7 +32,9 @@ references:
       - safetyNotes
   - source: kynes-plants
     locator: under "Mustard"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Mustard (Brassica nigra)
+    resolvedBy: wikipedia-rhamphospermum-nigrum
     supports:
       - elements
       - celestialBodies
@@ -42,7 +44,9 @@ references:
       - description
   - source: ahpa-safety
     locator: pp. 145–147; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Brassica nigra (L.) W.D.J. Koch
+    resolvedBy: wikipedia-rhamphospermum-nigrum
     supports:
       - safetyNotes
   - source: culpeper-herbal
@@ -53,7 +57,9 @@ references:
       - zodiacSigns
       - description
   - source: grieve-mustards
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Mustards (Botanical: Brassica nigra)'
+    resolvedBy: wikipedia-rhamphospermum-nigrum
     supports:
       - description
   - source: wikipedia-rhamphospermum-nigrum
@@ -69,7 +75,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 145
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Brassica nigra (L.) W.D.J. Koch
+        resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
       - source: cunningham-herbs
@@ -79,12 +87,16 @@ variants:
           - form
       - source: kynes-plants
         locator: under "Mustard"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Mustard (Brassica nigra)
+        resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
           - colours
       - source: grieve-mustards
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Mustards (Botanical: Brassica nigra)'
+        resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
           - colours
@@ -97,13 +109,17 @@ variants:
     description: Grieve describes two oils. The pungent volatile oil forms only when crushed seed meets water, and is distilled from seed soaked for hours once most of its mild fixed oil has been pressed out. Undiluted it is a fierce irritant that raises blisters almost at once; thinned with spirit or camphorated spirit it was a liniment for chilblains, chronic rheumatism and colic. The bland oil pressed from the husks was used to encourage hair growth and rubbed on rheumatic joints. Kynes lists seed oil among the forms on sale.
     references:
       - source: grieve-mustards
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Mustards (Botanical: Brassica nigra)'
+        resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Mustard"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Mustard (Brassica nigra)
+        resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
           - description

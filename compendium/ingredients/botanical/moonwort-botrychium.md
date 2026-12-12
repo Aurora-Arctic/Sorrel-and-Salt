@@ -70,8 +70,8 @@ references:
       - folkNames
       - description
   - source: northcote-herbs
-    locator: p. 199
-    nameBasis: unaudited
+    locator: p. 199, which prints Botrychium
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-botrychium
@@ -89,7 +89,8 @@ variants:
         resolvedBy: wikipedia-botrychium
         supports:
           - form
-seedUpdate: 0210fbac089024490bcec334e34159a8369295061585b6fc3580c95cea9cb1cd
+seedUpdate: 0f4a902f4898f8995cbf945ea56a6da4f78fde2da18bc22530511097366bf9d0
+overwriteEditor: true
 ---
 
 # Moonwort

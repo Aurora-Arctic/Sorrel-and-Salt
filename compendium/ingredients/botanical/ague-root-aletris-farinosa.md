@@ -36,8 +36,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Ague Root"; p. 266
-    nameBasis: unaudited
+    locator: under "Ague Root" (Aletris farinosa); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -45,8 +45,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Unicorn Root"
-    nameBasis: unaudited
+    locator: under "Unicorn Root" (Aletris farinosa)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -57,14 +57,15 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: pp. 36–37; p. xxii
-    nameBasis: unaudited
+    locator: pp. 36–37, which prints Aletris farinosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-unicorn-root-true
-    nameBasis: unaudited
+    locator: prints Aletris farinosa
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,17 +81,18 @@ variants:
     toxic: true
     references:
       - source: ahpa-safety
-        locator: p. 36
-        nameBasis: unaudited
+        locator: p. 36, which prints Aletris farinosa
+        nameBasis: stated
         supports:
           - form
       - source: grieve-unicorn-root-true
-        nameBasis: unaudited
+        locator: prints Aletris farinosa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Unicorn Root"
-        nameBasis: unaudited
+        locator: under "Unicorn Root" (Aletris farinosa)
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -98,12 +100,13 @@ variants:
     description: 'The powdered root is the form Kynes works with: to banish negativity, it is sprinkled round the outside of a house while the worker pictures guardian unicorns standing watch. She adds that the plant is endangered in the wild, so buyers should check where a vendor sources it.'
     references:
       - source: kynes-plants
-        locator: under "Unicorn Root"
-        nameBasis: unaudited
+        locator: under "Unicorn Root" (Aletris farinosa)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 0548f072799b82bb4ece213340f26e84050b5b92d25da8941e932dd3a33c7d58
+seedUpdate: 7f5bead77725a9ee7b68ab1572d092ca9b768ae82a5fe090e64d14491e21131a
+overwriteEditor: true
 ---
 
 # Ague Root

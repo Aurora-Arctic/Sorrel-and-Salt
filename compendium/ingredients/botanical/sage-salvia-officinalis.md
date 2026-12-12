@@ -50,8 +50,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Sage"; p. 266
-    nameBasis: unaudited
+    locator: under "Sage" (Salvia officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -61,8 +61,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Sage"
-    nameBasis: unaudited
+    locator: under "Sage" (Salvia officinalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -74,15 +74,15 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 771–772; p. xxii
-    nameBasis: unaudited
+    locator: pp. 771–772, which prints Salvia officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: kynes-remedies
-    locator: pp. 221–222
-    nameBasis: unaudited
+    locator: pp. 221–222, which prints Salvia officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -94,7 +94,8 @@ references:
       - description
       - folkNames
   - source: grieve-sages
-    nameBasis: unaudited
+    locator: prints Salvia officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -104,29 +105,30 @@ variants:
     description: 'The leaves are the part sold and used, cut and dried or powdered. Grieve gives them as a strong infusion for a gargle or mouthwash and rubbed fresh on the teeth to clean them and firm the gums. Cunningham has a wish written on a sage leaf and slept on for three nights: dream of the wish and it will come true, and if not, bury the leaf.'
     references:
       - source: ahpa-safety
-        locator: p. 771
-        nameBasis: unaudited
+        locator: p. 771, which prints Salvia officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-remedies
-        locator: p. 221
-        nameBasis: unaudited
+        locator: p. 221, which prints Salvia officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Sage"
-        nameBasis: unaudited
+        locator: under "Sage" (Salvia officinalis)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-sages
-        nameBasis: unaudited
+        locator: prints Salvia officinalis
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Sage"
-        nameBasis: unaudited
+        locator: under "Sage" (Salvia officinalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -138,20 +140,21 @@ variants:
       - Psychic Work
     references:
       - source: kynes-plants
-        locator: under "Sage"
-        nameBasis: unaudited
+        locator: under "Sage" (Salvia officinalis)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
       - source: ahpa-safety
-        locator: pp. 771–772
-        nameBasis: unaudited
+        locator: pp. 771–772, which prints Salvia officinalis
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: grieve-sages
-        nameBasis: unaudited
+        locator: prints Salvia officinalis
+        nameBasis: stated
         supports:
           - form
           - description
@@ -160,12 +163,13 @@ variants:
     description: Kynes records that medieval French and German magicians burned sage seed to make smoke and fumes in rituals that drove away evil spirits.
     references:
       - source: kynes-plants
-        locator: under "Sage"
-        nameBasis: unaudited
+        locator: under "Sage" (Salvia officinalis)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: ed1a3c4c1b96df38b7a83238a9dee20b5e1c781be2270e22186b8547193b6596
+seedUpdate: 577c854c1ba9a376395c4fcaff54e04dca78f483b49e467ac2cf88cff7ed0387
+overwriteEditor: true
 ---
 
 # Sage

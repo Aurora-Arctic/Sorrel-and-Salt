@@ -68,8 +68,8 @@ categories:
   - Faerie Sight
 references:
   - source: cunningham-herbs
-    locator: under "Ash"
-    nameBasis: unaudited
+    locator: under "Ash" (Fraxinus excelsior)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -79,8 +79,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Ash"
-    nameBasis: unaudited
+    locator: under "Ash" (F. excelsior)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -97,7 +97,8 @@ references:
       - celestialBodies
       - description
   - source: grieve-ash
-    nameBasis: unaudited
+    locator: prints Fraxinus excelsior
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -113,13 +114,14 @@ variants:
     description: Cunningham records a garter of green ash bark once worn against the power of sorcerers and conjurers. Grieve describes the bark, taken from the trunk and preferably the root, as bitter and astringent; it was used to tan nets and given in decoction for intermittent fevers.
     references:
       - source: cunningham-herbs
-        locator: under "Ash"; p. 266
-        nameBasis: unaudited
+        locator: under "Ash" (Fraxinus excelsior); p. 266
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-ash
-        nameBasis: unaudited
+        locator: prints Fraxinus excelsior
+        nameBasis: stated
         supports:
           - form
           - description
@@ -131,14 +133,14 @@ variants:
     description: Cunningham puts ash leaves under the pillow for prophetic dreams, scatters them to the four directions to guard a house, carries them to win love, and leaves a few in a bowl of water by the bed overnight to ward off illness. Kynes records leaves bearing an even count of leaflets as lucky in love charms and divination, and on the Isle of Bute lovers ate the leaves of one ash to dream of their future spouses. Grieve notes their laxative use in herbal medicine.
     references:
       - source: cunningham-herbs
-        locator: under "Ash"
-        nameBasis: unaudited
+        locator: under "Ash" (Fraxinus excelsior)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Ash"
-        nameBasis: unaudited
+        locator: under "Ash" (F. excelsior)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-fraxinus-excelsior
@@ -147,7 +149,8 @@ variants:
           - form
           - description
       - source: grieve-ash
-        nameBasis: unaudited
+        locator: prints Fraxinus excelsior
+        nameBasis: stated
         supports:
           - form
           - description
@@ -155,14 +158,14 @@ variants:
     description: Cunningham carves ash wood into an equal-armed solar cross carried against drowning, hangs a staff of it over the doorposts against harm, makes healing wands from it, and burns it at Yule for prosperity. Kynes keeps a small ash twig nearby for dream work and journeying.
     references:
       - source: cunningham-herbs
-        locator: under "Ash"
-        nameBasis: unaudited
+        locator: under "Ash" (Fraxinus excelsior)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Ash"
-        nameBasis: unaudited
+        locator: under "Ash" (F. excelsior)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -174,17 +177,19 @@ variants:
     description: The winged keys. Kynes notes that a few carried in the pocket were thought lucky, and lays a ring of them round the base of a candle to strengthen a spell. Grieve records that they were once pickled with salt and vinegar and used in place of capers.
     references:
       - source: kynes-plants
-        locator: under "Ash"
-        nameBasis: unaudited
+        locator: under "Ash" (F. excelsior)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-ash
-        nameBasis: unaudited
+        locator: prints Fraxinus excelsior
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 73d961fe0019ea965e31dba21974b3eadb84cd31340f7c9da3602b3318d9cc55
+seedUpdate: a517ec500b0e9e99014ff2f818845ffb737987a8ab004360f4813b10b0dc087f
+overwriteEditor: true
 ---
 
 # Ash

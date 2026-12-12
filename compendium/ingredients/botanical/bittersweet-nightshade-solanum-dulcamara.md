@@ -42,8 +42,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Bittersweet"
-    nameBasis: unaudited
+    locator: under "Bittersweet" (Solanum dulcamara)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Bittersweet"
-    nameBasis: unaudited
+    locator: under "Bittersweet" (Solanum dulcamara)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -75,7 +75,8 @@ references:
       - folkNames
       - description
   - source: grieve-nightshade-woody
-    nameBasis: unaudited
+    locator: prints Solanum dulcamara
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -92,7 +93,8 @@ variants:
   - form: Stem
     references:
       - source: grieve-nightshade-woody
-        nameBasis: unaudited
+        locator: prints Solanum dulcamara
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-solanum-dulcamara
@@ -105,8 +107,8 @@ variants:
     safetyNotes: The berries are poisonous to people and livestock, and their bright, familiar look makes them a particular danger to children; the poison is thought to be solanine. Poisoning is rare because the fruit tastes intensely bitter.
     references:
       - source: kynes-plants
-        locator: under "Bittersweet"
-        nameBasis: unaudited
+        locator: under "Bittersweet" (Solanum dulcamara)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -119,7 +121,8 @@ variants:
           - form
           - description
       - source: grieve-nightshade-woody
-        nameBasis: unaudited
+        locator: prints Solanum dulcamara
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-solanum-dulcamara
@@ -128,7 +131,8 @@ variants:
           - form
           - safetyNotes
           - toxic
-seedUpdate: 1f17770a3f7192bac32b6c97b60111071b0885a71e9d494ea0f4735305074ccd
+seedUpdate: d2d469d72e0409a9822fcf77d5ff4f11a8ac6272b6ad40ce1b4e8ba025c57ca6
+overwriteEditor: true
 ---
 
 # Bittersweet Nightshade

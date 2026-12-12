@@ -81,7 +81,9 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "The Bramble, or Black-Berry Bush"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+    resolvedBy: wikipedia-blackberry
     supports:
       - celestialBodies
       - zodiacSigns
@@ -95,7 +97,9 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 754
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rubus fruticosus L.
+    resolvedBy: wikipedia-blackberry
     supports:
       - folkNames
   - source: wikipedia-blackberry
@@ -145,7 +149,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: pp. 754–755; p. xxii
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rubus fruticosus L.
+        resolvedBy: wikipedia-blackberry
         supports:
           - form
           - safetyNotes
@@ -166,7 +172,9 @@ variants:
           - form
       - source: culpeper-herbal
         locator: under "The Bramble, or Black-Berry Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+        resolvedBy: wikipedia-blackberry
         supports:
           - description
       - source: grieve-blackberry
@@ -223,7 +231,9 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Bramble, or Black-Berry Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+        resolvedBy: wikipedia-blackberry
         supports:
           - form
           - description

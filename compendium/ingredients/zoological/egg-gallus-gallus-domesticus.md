@@ -6,7 +6,8 @@ categories:
   - Divination
 references:
   - source: wikipedia-chicken
-    nameBasis: unaudited
+    locator: prints Gallus gallus domesticus
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -58,6 +59,8 @@ variants:
           - form
           - description
           - colours
+seedUpdate: cebcf264d3c41883b6646161b46624ff7bdbd83c0b10263c33319067686dbfb2
+overwriteEditor: true
 ---
 
 # Egg

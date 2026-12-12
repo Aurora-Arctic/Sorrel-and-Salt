@@ -54,8 +54,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Yew"
-    nameBasis: unaudited
+    locator: under "Yew" (Taxus baccata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -64,8 +64,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Yew"
-    nameBasis: unaudited
+    locator: under "Yew" (T. baccata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -90,8 +90,8 @@ variants:
     description: The wood was long favoured for longbows, by the English and Welsh especially, and for lutes; Kynes notes boxes and other objects made of it, and Germanic amulets of yew wood worn against bewitchment.
     references:
       - source: kynes-plants
-        locator: under "Yew"
-        nameBasis: unaudited
+        locator: under "Yew" (T. baccata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -108,8 +108,8 @@ variants:
       - Divination
     references:
       - source: kynes-plants
-        locator: under "Yew"
-        nameBasis: unaudited
+        locator: under "Yew" (T. baccata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -122,7 +122,7 @@ variants:
           - form
           - safetyNotes
           - toxic
-seedUpdate: 2a9d6406659dbac3d76d1e26e1712686bde5b8510fc4ba75286fef0b380e5bf6
+seedUpdate: a65e30647ce53fbbf1e3324363273fcc2cee8da536b5da4c65554ca1c327f792
 overwriteEditor: true
 ---
 

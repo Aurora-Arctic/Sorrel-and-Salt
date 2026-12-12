@@ -62,14 +62,14 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 417–418; p. xxii
-    nameBasis: unaudited
+    locator: pp. 417–418, which prints Glycyrrhiza glabra; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 64–65
-    nameBasis: unaudited
+    locator: pp. 64–65, which prints Glycyrrhiza glabra
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,7 +80,8 @@ references:
       - description
       - folkNames
   - source: nccih-licorice-root
-    nameBasis: unaudited
+    locator: prints Glycyrrhiza glabra
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -90,8 +91,8 @@ variants:
       - yellow
     references:
       - source: ahpa-safety
-        locator: p. 417
-        nameBasis: unaudited
+        locator: p. 417, which prints Glycyrrhiza glabra
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -112,7 +113,8 @@ variants:
         nameBasis: stated
         supports:
           - colours
-seedUpdate: 51ecbf32df4d133b109c327996bef53969156e4cfe10c72c345e82e609b250da
+seedUpdate: 7100a6d3884c7118537e995bcb7fe1459fd5037fd8ecfa0739d8f10151f8d52b
+overwriteEditor: true
 ---
 
 # Liquorice

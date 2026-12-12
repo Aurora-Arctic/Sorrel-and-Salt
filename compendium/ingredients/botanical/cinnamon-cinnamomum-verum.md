@@ -50,8 +50,8 @@ categories:
   - Transformation
 references:
   - source: cunningham-herbs
-    locator: under "Cinnamon"; p. 266
-    nameBasis: unaudited
+    locator: under "Cinnamon" (C. verum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -62,8 +62,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Cinnamon"
-    nameBasis: unaudited
+    locator: under "Cinnamon" (C. verum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -75,8 +75,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 215–216; p. xxii
-    nameBasis: unaudited
+    locator: pp. 215–216, which prints Cinnamomum verum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -90,13 +90,13 @@ variants:
   - form: Bark
     references:
       - source: ahpa-safety
-        locator: p. 215
-        nameBasis: unaudited
+        locator: p. 215, which prints Cinnamomum verum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Cinnamon"
-        nameBasis: unaudited
+        locator: under "Cinnamon" (C. verum)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-cinnamomum-verum
@@ -108,23 +108,24 @@ variants:
     safetyNotes: Cinnamaldehyde makes up roughly 55–75% of the essential oil and can sensitise and irritate the skin. Prolonged skin contact with spilled oil has caused burns; sucking items dipped in it has caused burning in the mouth and stomach pain; and a child who swallowed a large amount suffered vomiting and loss of consciousness. Mice fed the oil showed fewer embryos.
     references:
       - source: cunningham-herbs
-        locator: under "Cinnamon"
-        nameBasis: unaudited
+        locator: under "Cinnamon" (C. verum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cinnamon"
-        nameBasis: unaudited
+        locator: under "Cinnamon" (C. verum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 216–217
-        nameBasis: unaudited
+        locator: pp. 216–217, which prints Cinnamomum verum
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 202c89abc99be2c24ea17cd6060cf55037f4d55b8d71f13604a66855adcd3dfa
+seedUpdate: d0e2088b0314450b5f7e7a8adf9a0087fc1f5f5897077de3fb2a01f1e6cc6fae
+overwriteEditor: true
 ---
 
 # Cinnamon

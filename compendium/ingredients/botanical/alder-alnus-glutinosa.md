@@ -48,8 +48,8 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Alder"
-    nameBasis: unaudited
+    locator: under "Alder" (Alnus glutinosa)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -61,13 +61,16 @@ references:
       - folkNames
   - source: culpeper-herbal
     locator: under "The Common Alder-Tree"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE COMMON ALDER-TREE
+    resolvedBy: wikipedia-alnus-glutinosa
     supports:
       - celestialBodies
       - zodiacSigns
       - description
   - source: grieve-alder-common
-    nameBasis: unaudited
+    locator: prints Alnus Glutinosa
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -88,7 +91,8 @@ variants:
     description: The bark is the part herbalists and craftspeople used most. A decoction of it bathed swellings and sore, inflamed throats, and was once credited with curing ague. Rich in tannin, it served tanners and dyers, giving black with iron salts and reddish, yellow or brown shades otherwise. Kynes records an Austrian belief that a love potion could be undone by drinking wine boiled with a piece of the bark.
     references:
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -99,12 +103,14 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Common Alder-Tree"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE COMMON ALDER-TREE
+        resolvedBy: wikipedia-alnus-glutinosa
         supports:
           - form
       - source: kynes-plants
-        locator: under "Alder"
-        nameBasis: unaudited
+        locator: under "Alder" (Alnus glutinosa)
+        nameBasis: stated
         supports:
           - description
   - form: Leaf
@@ -112,12 +118,15 @@ variants:
     references:
       - source: culpeper-herbal
         locator: under "The Common Alder-Tree"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE COMMON ALDER-TREE
+        resolvedBy: wikipedia-alnus-glutinosa
         supports:
           - form
           - description
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -125,8 +134,8 @@ variants:
     description: Germanic peoples burned alder wood in sacred fires, above all at sacrifices, and Kynes suggests burning a couple of chips before a ritual, a magical working or a divination session to strengthen it; wood chips and charcoal are both sold. The soft timber lasts well under water, so it was used for piles and foundations, and it is the traditional fuel for smoking fish.
     references:
       - source: kynes-plants
-        locator: under "Alder"
-        nameBasis: unaudited
+        locator: under "Alder" (Alnus glutinosa)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,10 +145,12 @@ variants:
           - form
           - description
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - description
-seedUpdate: 633acc6e334e0ca10b29ff95ca3f4938d54e047b3754e94d22ce1832ae1c4e62
+seedUpdate: b2fb574f01221cdc5dc9ce1d73cb0f2d525eae00e3823c5d7b63aefddccbf699
+overwriteEditor: true
 ---
 
 # Alder

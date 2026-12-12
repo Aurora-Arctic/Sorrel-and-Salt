@@ -15,7 +15,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Copal"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Copal (Bursera odorata)
+    resolvedBy: wikipedia-bursera-fagaroides
     supports:
       - description
       - elements
@@ -37,7 +39,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Copal"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Copal (Bursera odorata)
+        resolvedBy: wikipedia-bursera-fagaroides
         supports:
           - form
       - source: wikipedia-bursera-fagaroides

@@ -36,8 +36,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Hellebore, Black"
-    nameBasis: unaudited
+    locator: under "Hellebore, Black" (Helleborus niger)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -47,8 +47,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Hellebore"
-    nameBasis: unaudited
+    locator: under "Hellebore" (Helleborus niger)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -68,7 +68,8 @@ references:
       - folkNames
       - description
   - source: grieve-hellebore-black
-    nameBasis: unaudited
+    locator: prints Helleborus niger
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -86,13 +87,14 @@ variants:
     safetyNotes: Grieve warns that the fresh root, put on the skin, is a violent irritant.
     references:
       - source: grieve-hellebore-black
-        nameBasis: unaudited
+        locator: prints Helleborus niger
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Hellebore"
-        nameBasis: unaudited
+        locator: under "Hellebore" (Helleborus niger)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-helleborus-niger
@@ -104,24 +106,26 @@ variants:
     safetyNotes: Grieve notes that the dried powder sets off violent sneezing.
     references:
       - source: grieve-hellebore-black
-        nameBasis: unaudited
+        locator: prints Helleborus niger
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: kynes-plants
-        locator: under "Hellebore"
-        nameBasis: unaudited
+        locator: under "Hellebore" (Helleborus niger)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Hellebore, Black"
-        nameBasis: unaudited
+        locator: under "Hellebore, Black" (Helleborus niger)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: ba7838ed38021d7a4f5e48a3784820f9cc6f3f1af0c36a923df7395e26c5cad8
+seedUpdate: cf8744395f72339dfe0c45e81addefae3df523d43631b27d4d643e803d516ac1
+overwriteEditor: true
 ---
 
 # Black Hellebore

@@ -38,16 +38,16 @@ categories:
   - Healing
 references:
   - source: cunningham-herbs
-    locator: under "Geranium"; p. 266
-    nameBasis: unaudited
+    locator: under "Geranium" (Pelargonium); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
       - categories
       - description
   - source: kynes-plants
-    locator: under "Geranium"
-    nameBasis: unaudited
+    locator: under "Geranium" (Pelargonium)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -70,13 +70,13 @@ variants:
     description: Kynes sets a couple of red geraniums on a windowsill facing the direction a threat seems to come from.
     references:
       - source: cunningham-herbs
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -96,8 +96,8 @@ variants:
     description: Geranium essential oil is distilled from rose geranium and other scented kinds, and is sometimes used to stretch or adulterate expensive rose oil. Aromatherapy treats it as a relaxant. Kynes places a cotton ball soaked in the oil among ritual tools to cleanse them.
     references:
       - source: kynes-plants
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -106,7 +106,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b2df35b4861e9ab9fc73e112d910985dfb0a8e43546f36547cf95d854a373f20
+seedUpdate: 45902eef426a8744bed665362fa8c533b00a8011a125b12311dda5517214670c
+overwriteEditor: true
 ---
 
 # Geranium

@@ -87,8 +87,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 761; p. xxii
-    nameBasis: unaudited
+    locator: p. 761, which prints Ruta graveolens; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -112,8 +112,8 @@ variants:
     description: The whole herb, fresh or dried, is the part used; the tips of young shoots, gathered before flowering, were thought the strongest. Grieve gives warm infusions of it, and the dried herb powdered; Kynes lists it for sale as cut, dried stems and leaves.
     references:
       - source: ahpa-safety
-        locator: p. 761
-        nameBasis: unaudited
+        locator: p. 761, which prints Ruta graveolens
+        nameBasis: stated
         supports:
           - form
       - source: grieve-rue
@@ -197,7 +197,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 2339fb9101ca212c38cdaaa86ad05ef2cd1e3dc64948f7e67464ac788e731b55
+seedUpdate: 5bcd1ff87a0ae0a353f86201b245faf7b75933c873b64d11c3acaa7c3f3f1505
+overwriteEditor: true
 ---
 
 # Rue

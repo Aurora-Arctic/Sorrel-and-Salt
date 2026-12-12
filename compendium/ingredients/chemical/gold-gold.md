@@ -20,8 +20,8 @@ categories:
   - Strength
 references:
   - source: cunningham-crystals
-    locator: pp. 156–158
-    nameBasis: unaudited
+    locator: pp. 156–158, which prints GOLD
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -39,8 +39,8 @@ variants:
     description: Cunningham works with gold as jewellery, chains, rings and plated tools, and notes that the smallest fragment of gold leaf is enough for a money ritual. Wikipedia describes the native metal as nuggets and grains, and notes that jewellery gold is usually alloyed to harden it.
     references:
       - source: cunningham-crystals
-        locator: pp. 157–158
-        nameBasis: unaudited
+        locator: pp. 157–158, which prints Gold
+        nameBasis: stated
         supports:
           - form
           - description
@@ -53,12 +53,13 @@ variants:
     description: Cunningham calls plain gold, carried or worn, a guardian, and notes the tiny gold amulets that protect small children in India; he reads the gold crosses Christians wear as a survival of older custom.
     references:
       - source: cunningham-crystals
-        locator: pp. 157–158
-        nameBasis: unaudited
+        locator: pp. 157–158, which prints Gold
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 512fb9bb62e53c0c3107b90fc4d6e1bfde71c3b627aaa12130ec3d4a1b65271a
+seedUpdate: 5b0e9db175edf346fe2d0d2f53dd47d451f1ce94c7f7c5325a288f65cdb61ebf
+overwriteEditor: true
 ---
 
 # Gold

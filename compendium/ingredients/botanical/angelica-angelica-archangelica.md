@@ -46,8 +46,8 @@ substitutes:
   - name: American Angelica
 references:
   - source: cunningham-herbs
-    locator: under "Angelica"; p. 266
-    nameBasis: unaudited
+    locator: under "Angelica" (Angelica archangelica); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -58,8 +58,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Angelica"
-    nameBasis: unaudited
+    locator: under "Angelica" (Angelica archangelica)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -70,8 +70,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 69–70; p. xxii
-    nameBasis: unaudited
+    locator: pp. 69–70, which prints Angelica archangelica; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -84,7 +84,8 @@ references:
       - zodiacSigns
       - description
   - source: grieve-angelica
-    nameBasis: unaudited
+    locator: prints Angelica Archangelica
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -92,7 +93,9 @@ references:
       - substitutes
   - source: northcote-herbs
     locator: pp. 48–50
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Angelica (Archangelica officinalis)
+    resolvedBy: wikipedia-angelica-archangelica
     supports:
       - description
   - source: wikipedia-angelica-archangelica
@@ -105,34 +108,37 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 69
-        nameBasis: unaudited
+        locator: p. 69, which prints Angelica archangelica
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Angelica"
-        nameBasis: unaudited
+        locator: under "Angelica" (Angelica archangelica)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-angelica
-        nameBasis: unaudited
+        locator: prints Angelica Archangelica
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
     description: Smoking angelica leaves is said to bring visions. Being aromatic, the dried leaves were also used to make hop bitters, and an infusion of them was drunk as a strengthening tonic.
     references:
       - source: cunningham-herbs
-        locator: under "Angelica"
-        nameBasis: unaudited
+        locator: under "Angelica" (Angelica archangelica)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-angelica
-        nameBasis: unaudited
+        locator: prints Angelica Archangelica
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 7688f7c72d5a853da9c3de32f6c17c7589ffd24f7cd18a5ddd6692e2f06b1559
+seedUpdate: 2fe116c630c0cb1e592eb76d02a1c6f3d54ed3707a321edd2c1b7de16d1557ef
+overwriteEditor: true
 ---
 
 # Angelica

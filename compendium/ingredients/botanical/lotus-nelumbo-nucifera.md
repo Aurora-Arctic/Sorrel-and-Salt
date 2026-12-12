@@ -63,8 +63,8 @@ categories:
   - Growth
 references:
   - source: cunningham-herbs
-    locator: under "Lotus"; p. 266
-    nameBasis: unaudited
+    locator: under "Lotus" (Nelumbo nucifera); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -74,8 +74,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Lotus"
-    nameBasis: unaudited
+    locator: under "Lotus" (Nelumbo nucifera)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -86,8 +86,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 594
-    nameBasis: unaudited
+    locator: p. 594, which prints Nelumbo nucifera
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -103,15 +103,15 @@ variants:
     safetyNotes: 'AHPA safety class 2d: not for people with constipation, dry stools or a distended abdomen. Reference texts on Chinese and Indian medicine give no caution for pregnancy, though seed extracts disturbed the oestrous cycle in rats and mice. Its safety while nursing has not been established.'
     references:
       - source: ahpa-safety
-        locator: pp. 594–595; p. xxii
-        nameBasis: unaudited
+        locator: pp. 594–595, which prints Nelumbo nucifera; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -130,8 +130,8 @@ variants:
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -144,14 +144,14 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -164,8 +164,8 @@ variants:
       - red
     references:
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -180,12 +180,13 @@ variants:
     description: Kynes lists lotus essential oil among the forms on sale, and uses it in a diffuser to make a ritual space sacred.
     references:
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: dbd2c79ceb02ae6f946da3de8506fc460d5a1b77324ec1dede056cc27e7ae1c1
+seedUpdate: 28e08c3b699899fef0f65e538bfddbd6cbaa4614a368437818f754074bb394a3
+overwriteEditor: true
 ---
 
 # Lotus

@@ -29,8 +29,8 @@ substitutes:
   - name: Amazonite
 references:
   - source: cunningham-crystals
-    locator: p. 76; p. 190
-    nameBasis: unaudited
+    locator: p. 76, which prints AVENTURINE; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -40,7 +40,7 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Aventurine"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - colours
       - categories
@@ -57,7 +57,7 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Aventurine"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-aventurine
@@ -72,7 +72,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 2ebc08e769b42a5818b251533a41b44542b195004fbb0e12017f140d5a106220
+seedUpdate: 0e7de7946bbafb1c39e96d104c31bd3a3ef4dcdbd35dd93ca97778e7a18bce4d
 overwriteEditor: true
 ---
 
