@@ -1569,7 +1569,7 @@ An entry with no category on the entry or on any of its forms has no sourced mag
 
 **Its last step waits on the owner (decision D2).**
 
-- [ ] D2: the owner decides what happens to the listed entries.
+- [x] D2: the owner decides what happens to the listed entries. Decided: MC.81 files the categories the entries' cited sources give, and a browser session searches new sources for the rest.
 
 _Acceptance criteria:_
 

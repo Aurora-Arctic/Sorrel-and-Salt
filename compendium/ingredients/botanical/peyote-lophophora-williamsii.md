@@ -8,6 +8,8 @@ folkNames:
 categories:
   - Healing
   - Spirit Work
+  - Spirituality
+  - Ancestor Work
 references:
   - source: wikipedia-peyote
     nameBasis: stated
