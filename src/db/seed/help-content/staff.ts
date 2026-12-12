@@ -22,7 +22,7 @@ Entries with no references show under the No Refs filter.`,
   subPage(
     curating,
     2,
-    'Formal Names, Common Names, and Needs-Review',
+    'Formal Names, Common Names and Needs-Review',
     'Which names identify an ingredient and which do not.',
     `A [[Formal Name|formal name]] is a unique identifier and a [[Common Name|common name]] never is. An ingredient's identity is its formal name alone, and its folk names are only other names for it.
 
@@ -192,7 +192,7 @@ const writingHelpPages = [
 - **Title**: required. The address the title makes is shown beneath it as you type. See Slugs and Addresses.
 - **Summary**: a short line. Articles show it beside their link.
 - **Body**: required, written in Markdown. A region named **Preview** under it shows the body as it will read, and raw HTML in a body appears as plain text.
-- **Parent**: an article only. See Audiences, Parents, and Sub Pages.
+- **Parent**: an article only. See Audiences, Parents and Sub Pages.
 - **Audience**: every kind except a term. Public, Staff, or [[Keeper]].
 - **Position**: every kind except a term. A whole number, 0 or more, which sets the entry's place in the public FAQ and in the list of articles. Entries with no position come last.
 
@@ -203,7 +203,7 @@ The save button is named for the kind: **Save FAQ Entry**, **Save Article**, or 
   subPage(
     writingHelp,
     2,
-    'Audiences, Parents, and Sub Pages',
+    'Audiences, Parents and Sub Pages',
     'Who can read an entry, and how a sub page relates to its parent.',
     `An entry's audience says who can read it: Public means anyone, Staff means [[Curator|Curators]] and [[Keeper|Keepers]], and Keeper means Keepers alone.
 

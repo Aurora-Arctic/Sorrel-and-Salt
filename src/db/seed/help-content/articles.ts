@@ -128,7 +128,7 @@ const yourCovenPages = [
   subPage(
     yourCoven,
     1,
-    'Steward, Practitioner, and Observer',
+    'Steward, Practitioner and Observer',
     'What each coven role can do.',
     `- **[[Observer]]**: reads ingredients, stock, spells, and workings, and the [[Coven|coven]] itself. Writes nothing.
 - **[[Practitioner]]**: adds, edits, and removes ingredients, spells, and workings, reads and updates stock, and sees the other members.
@@ -305,7 +305,7 @@ The **Category Match** panel compares them in three rows: Carried (intended and 
   subPage(
     grimoire,
     4,
-    'Drafts, Private, and Shared',
+    'Drafts, Private and Shared',
     'The status and visibility of a spell.',
     `A spell is a draft or complete. It is private, seen by its author alone, or shared with the [[Coven|coven]], seen by every member including [[Observer|Observers]]. A complete spell needs a title.
 
