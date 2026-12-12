@@ -84,6 +84,10 @@ export async function signInAs(
   return { userId };
 }
 
+/** Turns two-factor on or off outright: a staff account without it meets the second-step gate on the way in. */
+export const setTwoFactor = (userId: string, on: boolean) =>
+  withE2eSql((sql) => sql`update users set two_factor_enabled = ${on} where id = ${userId}`);
+
 /** Signs a keeper in on a throwaway page and returns the id, so a spec can own rows as them without holding their session. */
 export async function signInKeeperOnSidePage(
   browser: Browser,

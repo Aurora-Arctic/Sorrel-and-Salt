@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { assertNoAccessibilityViolations } from './axe';
-import { recreateE2eDatabase, withE2eSql } from './database';
-import { signInAs } from './session';
+import { recreateE2eDatabase } from './database';
+import { setTwoFactor, signInAs } from './session';
 
 // Where a held-back staff browser lands, and what it can do there (claude-docs/auth/two-factor.md, "Staff need a second step").
 
@@ -11,9 +11,6 @@ test.beforeAll(async () => {
 });
 
 const GATE = '/account/second-factor-required';
-
-const setTwoFactor = (userId: string, on: boolean) =>
-  withE2eSql((sql) => sql`update users set two_factor_enabled = ${on} where id = ${userId}`);
 
 /** Sets the two-factor flag outright, whatever the sign-in helper's default. */
 async function signInStaff(
