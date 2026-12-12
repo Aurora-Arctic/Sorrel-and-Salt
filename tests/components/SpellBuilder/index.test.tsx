@@ -1,5 +1,5 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   CreateSpellMutation,
   CreateSpellMutationVariables,
@@ -8,6 +8,7 @@ import type {
 } from '@/gql/graphql';
 import type { SpellBuilderProps } from '@/components/SpellBuilder/types';
 import { VISIBILITY_LABELS } from '@/components/GrimoireList/params';
+import { RETRY_DELAYS_MS } from '@/lib/autosave';
 import { HttpResponse } from 'msw/http';
 import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
@@ -339,15 +340,27 @@ describe('SpellBuilder', () => {
   });
 
   // A fetch that never completes is the save status line's to report; a gateway's empty answer reaches the form.
+  // The autosave retries a server fault, so Save is busy until the last retry has failed.
   it('says the spell was not saved when the save got no answer', async () => {
-    server.use(graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })));
-    renderBuilder();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      server.use(
+        graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })),
+      );
+      renderBuilder();
 
-    typeInField('Title', 'Fixture Working');
-    submitForm();
+      typeInField('Title', 'Fixture Working');
+      submitForm();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellSaved);
-    expect(save()).toBeEnabled();
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellSaved);
+      await act(() =>
+        vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0)),
+      );
+      await waitFor(() => expect(save()).toBeEnabled());
+      expect(screen.getByText(NOT_DONE.spellSaved)).toHaveAttribute('role', 'alert');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('the moon phase and day of the week suggestions', () => {
