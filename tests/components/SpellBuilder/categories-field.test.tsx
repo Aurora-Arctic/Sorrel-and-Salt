@@ -12,6 +12,7 @@ import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
+import { formAlerts } from '../../support/save-line';
 
 const { default: SpellBuilder } = await import('@/components/SpellBuilder');
 
@@ -182,8 +183,6 @@ describe('the spell builder’s categories', () => {
     expect(box()).toHaveAccessibleDescription(/Fixture Shield/);
     expect(box()).not.toHaveAccessibleDescription(/Testward/);
     // Placed beside its field, so no notice above the form repeats it.
-    expect(
-      screen.queryAllByRole('alert').filter((a) => !/Could not save/.test(a.textContent ?? '')),
-    ).toEqual([]);
+    expect(formAlerts()).toEqual([]);
   });
 });

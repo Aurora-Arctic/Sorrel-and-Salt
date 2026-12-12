@@ -57,7 +57,9 @@ substitutes:
 references:
   - source: cunningham-herbs
     locator: under "Galangal"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: GALANGAL (Alpina officinalum or A. galanga)
+    resolvedBy: wikipedia-alpinia-officinarum
     supports:
       - elements
       - celestialBodies
@@ -66,8 +68,8 @@ references:
       - substitutes
       - description
   - source: kynes-plants
-    locator: under "Galangal"
-    nameBasis: unaudited
+    locator: under "Galangal" (A. officinarum)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -77,14 +79,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 52–53
-    nameBasis: unaudited
+    locator: pp. 52–53, which prints Alpinia officinarum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: grieve-galangal
-    nameBasis: unaudited
+    locator: prints Alpinia officinarum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -92,21 +95,22 @@ references:
       - description
 variants:
   - form: Root
-    description: The rhizome is sold whole, sliced or powdered. Kynes carries a piece as an amulet to overcome injustice and win in court.
+    description: The rhizome is sold whole, sliced, or powdered. Kynes carries a piece as an amulet to overcome injustice and win in court.
     references:
       - source: kynes-plants
-        locator: under "Galangal"
-        nameBasis: unaudited
+        locator: under "Galangal" (A. officinarum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 52
-        nameBasis: unaudited
+        locator: p. 52, which prints Alpinia officinarum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-galangal
-        nameBasis: unaudited
+        locator: prints Alpinia officinarum
+        nameBasis: stated
         supports:
           - form
   - form: Powder
@@ -114,21 +118,22 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Galangal"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: GALANGAL (Alpina officinalum or A. galanga)
+        resolvedBy: wikipedia-alpinia-officinarum
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Galangal"
-        nameBasis: unaudited
+        locator: under "Galangal" (A. officinarum)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: ed04681117a0f60378e4c82e6b4d352466e6cc390e0c5484404fcbc55b93fd63
 ---
 
 # Galangal
 
-Lesser galangal is a plant of the ginger family, known as a mild cousin of ginger, and its rhizome, which resembles ginger root, is the part used. It grows in clumps to about five feet, with long, narrow, lance-shaped leaves and loose spikes of orchid-like white flowers streaked deep red at the centre, and it is smaller than its Javanese relative, greater galangal. Grieve gives its home as southern China, on Hainan Island, and Java; the dried pieces of rhizome are dark reddish-brown, aromatic and pungent. The name is thought to come through Arabic from a Chinese phrase for mild ginger. India valued the lesser plant above the greater for its medicine, recorded in Sanskrit writings from about 600 CE, and Europe used the root as a spice for more than a thousand years, long before its source plant was identified in 1870; medieval Europe cooked with it widely and thought it an aphrodisiac. In hoodoo it is the root usually meant by low John, after John the Conqueror, a legendary figure whose spirit was said to dwell in certain roots, and it is carried to overcome hardship and for luck. Cunningham wears or carries it for protection and good fortune, sews it with silver into a leather sachet to draw money, and wears it to develop psychic ability and guard health. Kynes uses it to give spells more force, especially banishing spells and those that send ill will back to its source.
+Lesser galangal is a plant of the ginger family, known as a mild cousin of ginger, and its rhizome, which resembles ginger root, is the part used. It grows in clumps to about five feet, with long, narrow, lance-shaped leaves and loose spikes of orchid-like white flowers streaked deep red at the centre, and it is smaller than its Javanese relative, greater galangal. Grieve gives its home as southern China, on Hainan Island, and Java; the dried pieces of rhizome are dark reddish-brown, aromatic, and pungent. The name is thought to come through Arabic from a Chinese phrase for mild ginger. India valued the lesser plant above the greater for its medicine, recorded in Sanskrit writings from about 600 CE. Europe used the root as a spice for more than a thousand years, long before its source plant was identified in 1870. Medieval Europe cooked with it widely and thought it an aphrodisiac. In hoodoo it is the root usually meant by low John, after John the Conqueror, a legendary figure whose spirit was said to dwell in certain roots, and it is carried to overcome hardship and for luck. Cunningham wears or carries it for protection and good fortune, sews it with silver into a leather sachet to draw money, and wears it to develop psychic ability and guard health. Kynes uses it to give spells more force, especially banishing spells and those that send ill will back to its source.
 
 #### Edit Notes for Claude
 

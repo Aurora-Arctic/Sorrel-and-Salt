@@ -63,8 +63,8 @@ categories:
   - Growth
 references:
   - source: cunningham-herbs
-    locator: under "Lotus"; p. 266
-    nameBasis: unaudited
+    locator: under "Lotus" (Nelumbo nucifera); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -74,8 +74,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Lotus"
-    nameBasis: unaudited
+    locator: under "Lotus" (Nelumbo nucifera)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -86,8 +86,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 594
-    nameBasis: unaudited
+    locator: p. 594, which prints Nelumbo nucifera
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -100,18 +100,18 @@ references:
 variants:
   - form: Seed
     description: The seed is the part the AHPA handbook covers, as traditional Chinese medicine uses it, with the green embryo taken out. Husked and peeled, the seeds are eaten fresh or dried for keeping; lotus seed tea is drunk in Korea, and a tea of the embryo in China and Vietnam. Cunningham uses the seeds, with the pods, to counter love spells.
-    safetyNotes: 'AHPA safety class 2d: not for people with constipation, dry stools or a distended abdomen. Reference texts on Chinese and Indian medicine give no caution for pregnancy, though seed extracts disturbed the oestrous cycle in rats and mice. Its safety while nursing has not been established.'
+    safetyNotes: 'AHPA puts it in safety class 2d, and says it is not for people with constipation, dry stools, or a distended abdomen. Reference texts on Chinese and Indian medicine give no caution for pregnancy, though seed extracts disturbed the oestrous cycle in rats and mice. Its safety while nursing has not been established.'
     references:
       - source: ahpa-safety
-        locator: pp. 594–595; p. xxii
-        nameBasis: unaudited
+        locator: pp. 594–595, which prints Nelumbo nucifera; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,7 +120,7 @@ variants:
         supports:
           - description
   - form: Root
-    description: 'The thick rhizome, sold as lotus root, is eaten as a vegetable across Asia, especially in China, Japan, India and Pakistan: fried, cooked in soups, steeped in syrup or pickled, or dried and ground into flour. Cunningham has a piece of the root placed under the tongue, with spoken words, to open a locked door.'
+    description: 'The thick rhizome, sold as lotus root, is eaten as a vegetable across Asia, especially in China, Japan, India, and Pakistan: fried, cooked in soups, steeped in syrup, or pickled, or dried and ground into flour. Cunningham has a piece of the root placed under the tongue, with spoken words, to open a locked door.'
     safetyNotes: Eaten raw, the rhizome, like the leaves and petals, can pass on parasites such as Fasciolopsis buski, so it should be cooked first.
     references:
       - source: wikipedia-nelumbo-nucifera
@@ -130,8 +130,8 @@ variants:
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -144,14 +144,14 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -164,8 +164,8 @@ variants:
       - red
     references:
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -180,12 +180,11 @@ variants:
     description: Kynes lists lotus essential oil among the forms on sale, and uses it in a diffuser to make a ritual space sacred.
     references:
       - source: kynes-plants
-        locator: under "Lotus"
-        nameBasis: unaudited
+        locator: under "Lotus" (Nelumbo nucifera)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: dbd2c79ceb02ae6f946da3de8506fc460d5a1b77324ec1dede056cc27e7ae1c1
 ---
 
 # Lotus

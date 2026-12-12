@@ -1,5 +1,6 @@
 'use client';
 
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import NewTabHint from '@/components/LinkHint/new-tab-hint';
 import {
   type MouseEvent,
@@ -227,6 +228,7 @@ export function NameField({
       <TextField<IngredientFormValues>
         name="name"
         label="Name"
+        limit={TITLE_MAX_LENGTH}
         autoComplete="off"
         required
         placeholder="Add a Name"

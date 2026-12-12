@@ -19,7 +19,7 @@ references:
       - toxic
 variants:
   - form: Nut
-    description: The kernel is eaten cooked, often mashed into a pudding in Papua New Guinea, the Solomon Islands, Vanuatu, Fiji and Polynesia.
+    description: The kernel is eaten cooked, often mashed into a pudding in Papua New Guinea, the Solomon Islands, Vanuatu, Fiji, and Polynesia.
     safetyNotes: The seed is toxic when raw.
     toxic: true
     references:
@@ -47,7 +47,7 @@ variants:
           - form
           - description
   - form: Wood
-    description: The timber is used for carvings, tool handles, canoes and light construction.
+    description: The timber is used for carvings, tool handles, canoes, and light construction.
     references:
       - source: wikipedia-inocarpus-fagifer
         nameBasis: stated

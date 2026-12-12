@@ -69,15 +69,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 368–369; p. xxii
-    nameBasis: unaudited
+    locator: pp. 368–369, which prints Foeniculum vulgare; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 213–214
-    nameBasis: unaudited
+    locator: pp. 213–214, which prints Foeniculum vulgare
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -85,7 +85,9 @@ references:
       - safetyNotes
   - source: northcote-herbs
     locator: pp. 26, 150
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fennel (Faniculum vulgare)
+    resolvedBy: wikipedia-fennel
     supports:
       - description
   - source: wikipedia-fennel
@@ -96,14 +98,14 @@ references:
       - description
 variants:
   - form: Seed
-    description: What is sold as fennel seed is the dry, grooved fruit, four to ten millimetres long. Cunningham carries the seeds to ward off evil spirits; Kynes lays them in a circle on the altar to strengthen divination, and keeps a pinch in a small pouch in times of change for courage and a sense of security. In India the seeds are chewed after meals to sweeten the breath.
+    description: What is sold as fennel seed is the dry, grooved fruit, four to ten millimetres long. Cunningham carries the seeds to ward off evil spirits. Kynes lays them in a circle on the altar to strengthen divination, and keeps a pinch in a small pouch in times of change for courage and a sense of security. In India the seeds are chewed after meals to sweeten the breath.
     categories:
       - Divination
       - Courage
     references:
       - source: ahpa-safety
-        locator: p. 368
-        nameBasis: unaudited
+        locator: p. 368, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -127,7 +129,7 @@ variants:
         supports:
           - description
   - form: Leaf
-    description: Kynes hangs several fronds in the home to deter unwelcome spirits, a late medieval practice when fronds were hung on doors against witches, evil spirits and ghosts. The young leaves are eaten as greens in parts of India and in Syrian and Lebanese omelettes.
+    description: Kynes hangs several fronds in the home to deter unwelcome spirits, a late medieval practice when fronds were hung on doors against witches, evil spirits, and ghosts. The young leaves are eaten as greens in parts of India and in Syrian and Lebanese omelettes.
     references:
       - source: kynes-plants
         locator: under "Fennel"
@@ -138,8 +140,8 @@ variants:
           - form
           - description
       - source: kynes-remedies
-        locator: p. 213
-        nameBasis: unaudited
+        locator: p. 213, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-fennel
@@ -148,7 +150,7 @@ variants:
           - description
   - form: Oil
     description: The essential oil carries the aromatic compounds of the fruit, among them anethole and estragole, and a 2016 study found it insecticidal.
-    safetyNotes: Estragole makes up 5 to 10 per cent of fennel essential oil. AHPA advises that the essential oil and alcohol extracts of fennel should not be used during pregnancy or while nursing.
+    safetyNotes: Estragole makes up 5 to 10% of fennel essential oil. AHPA advises that the essential oil and alcohol extracts of fennel should not be used during pregnancy or while nursing.
     references:
       - source: kynes-plants
         locator: under "Fennel"
@@ -158,20 +160,19 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: pp. 368–369
-        nameBasis: unaudited
+        locator: pp. 368–369, which prints Foeniculum vulgare
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-fennel
         nameBasis: stated
         supports:
           - description
-seedUpdate: dad5b7f98dccd5596baa0571512b6a9d15ac4868659aa63071cddba045c8df96
 ---
 
 # Fennel
 
-Fennel is a hardy perennial of the carrot family, native to the shores of the Mediterranean and now naturalised in many parts of the world, especially on dry ground near the sea and along riverbanks; Northcote noted in 1903 that it was sometimes found wild by the sea. Its hollow, glaucous green stems reach about two metres, with feathery, thread-fine leaves and broad umbels of tiny yellow flowers, followed by flat, ridged, light brown seeds. Leaves, seeds and the swollen base all go into cooking, and the anise or liquorice flavour comes from anethole. The Greeks called it marathon, so the battlefield of Marathon was a plain of fennel. In myth Prometheus carried fire to humankind in a fennel stalk, and the thyrsus of Dionysian rites was often made from giant fennel stalks tipped with pine cones. Fennel is one of the nine plants of the tenth-century Anglo-Saxon Nine Herbs Charm, and the English hung it on their doors on Midsummer's Eve against fire and witches, later stuffing the seeds into keyholes to keep out evil spirits and ghosts. By Shakespeare's time it had become the emblem of flattery, and an old proverb warned 'sow fennel, sow sorrow'. Cunningham grows it around the house for protection, hangs it at doors and windows against evil spirits, and puts it into purification sachets and healing mixtures.
+Fennel is a hardy perennial of the carrot family, native to the shores of the Mediterranean and now naturalised in many parts of the world, especially on dry ground near the sea and along riverbanks; Northcote noted in 1903 that it was sometimes found wild by the sea. Its hollow, glaucous green stems reach about two metres, with feathery, thread-fine leaves and broad umbels of tiny yellow flowers, followed by flat, ridged, light brown seeds. Leaves, seeds, and the swollen base all go into cooking, and the anise or liquorice flavour comes from anethole. The Greeks called it marathon, so the battlefield of Marathon was a plain of fennel. In myth Prometheus carried fire to humankind in a fennel stalk, and the thyrsus of Dionysian rites was often made from giant fennel stalks tipped with pine cones. Fennel is one of the nine plants of the tenth-century Anglo-Saxon Nine Herbs Charm, and the English hung it on their doors on Midsummer's Eve against fire and witches, later stuffing the seeds into keyholes to keep out evil spirits and ghosts. By Shakespeare's time it had become the emblem of flattery, and an old proverb warned 'sow fennel, sow sorrow'. Cunningham grows it around the house for protection, hangs it at doors and windows against evil spirits, and puts it into purification sachets and healing mixtures.
 
 #### Edit Notes for Claude
 

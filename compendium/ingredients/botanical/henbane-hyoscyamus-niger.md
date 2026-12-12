@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Hyoscyamus niger
 toxic: true
-safetyNotes: Poisonous. Cunningham marks it Poison and warns that the fumes of burning it are poisonous. Kynes says it is highly toxic and can be fatal if ingested. The AHPA handbook names it among the well-known toxic plants, listed as highly poisonous in standard toxicological texts, that it leaves out because they are not broadly traded. Wikipedia reports that an overdose can cause delirium, severe anticholinergic syndrome, coma, respiratory paralysis and death.
+safetyNotes: Poisonous. Cunningham marks it Poison and warns that the fumes of burning it are poisonous. Kynes says it is highly toxic and can be fatal if ingested. The AHPA handbook names it among the well-known toxic plants, listed as highly poisonous in standard toxicological texts, that it leaves out because they are not broadly traded. Wikipedia reports that an overdose can cause delirium, severe anticholinergic syndrome, coma, respiratory paralysis, and death.
 elements:
   - water
   - earth
@@ -114,7 +114,6 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 9c310390f2f91cc426007ca798ceb724e548dabe23983c01fcb46011142b2b7b
 ---
 
 # Henbane

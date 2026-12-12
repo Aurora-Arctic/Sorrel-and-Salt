@@ -309,6 +309,8 @@ export interface ListFieldProps {
   action?: LegendAction;
   after?: ReactNode;
   rowAction?: (entry: AnyListEntry) => EntryAction | undefined;
+  /** A soft limit on one entry, in characters. */
+  limit?: number;
   workspaceId?: string | null;
 }
 
@@ -564,6 +566,8 @@ export interface RemoveQuestionProps {
 export interface ReadFailureProps {
   error: unknown;
   onRetry: () => void;
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }
 
 export type CorrespondenceField = 'elements' | 'celestialBodies' | 'zodiacSigns' | 'colors';

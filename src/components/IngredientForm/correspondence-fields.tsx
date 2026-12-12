@@ -1,3 +1,4 @@
+import { LIST_ITEM_MAX_LENGTH } from '@/lib/text-limits';
 import type { ReactElement } from 'react';
 import { ListField, MultiSelectField } from './fields';
 import { LookupListField, useCelestialBodySuggestions, useZodiacSuggestions } from './suggestions';
@@ -45,6 +46,7 @@ const CorrespondenceFields = ({
         pickOnly={pickOnly}
         legend={FIELD_NOUNS.celestialBodies.label}
         entry="Celestial Body"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.celestialBodies}
         placeholder="Add a Body"
         action={beside('celestialBodies')}
@@ -57,6 +59,7 @@ const CorrespondenceFields = ({
         pickOnly={pickOnly}
         legend={FIELD_NOUNS.zodiacSigns.label}
         entry="Zodiac Sign"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.zodiacSigns}
         placeholder="Add a Sign"
         action={beside('zodiacSigns')}
@@ -66,6 +69,7 @@ const CorrespondenceFields = ({
         ordered
         legend={FIELD_NOUNS.colors.label}
         entry="Colour"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.colors}
         placeholder="Add a Colour"
         action={beside('colors')}

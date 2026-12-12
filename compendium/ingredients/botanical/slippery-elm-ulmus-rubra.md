@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ulmus rubra
-safetyNotes: Take it with at least 250 ml (8 oz) of liquid. Take other medicines an hour before it or several hours after, since its mucilage may slow their absorption. Bladder stones have followed the insertion of the bark into the vagina in attempted abortions, which would not happen in normal use by mouth. Its safety in pregnancy and while nursing has not been established.
+safetyNotes: The American Herbal Products Association says it is taken with at least 250 ml (8 oz) of liquid. It says other medicines are taken an hour before it or several hours after, since its mucilage may slow their absorption. Bladder stones have followed the insertion of the bark into the vagina in attempted abortions, which would not happen in normal use by mouth. Its safety in pregnancy and while nursing has not been established.
 elements:
   - air
 celestialBodies:
@@ -28,8 +28,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 891–892; p. xxii
-    nameBasis: unaudited
+    locator: pp. 891–892, which prints Ulmus rubra Muhl.; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -40,7 +40,9 @@ references:
       - description
       - folkNames
   - source: grieve-elm-slippery
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+    resolvedBy: wikipedia-ulmus-rubra
     supports:
       - description
       - folkNames
@@ -51,8 +53,8 @@ variants:
       - red
     references:
       - source: ahpa-safety
-        locator: p. 891
-        nameBasis: unaudited
+        locator: p. 891, which prints Ulmus rubra Muhl.
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -64,7 +66,9 @@ variants:
           - form
           - description
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description
@@ -75,16 +79,17 @@ variants:
           - description
           - colours
   - form: Powder
-    description: 'The powdered bark comes in two grades: a coarse powder for poultices and a fine one for a thickening drink. Grieve says good powder is greyish or fawn, that dark or reddish powder gives poor results, and that it is often bulked out with spoilt flour and other starches. Mixed with hot water and spread on cloth, it made a poultice she counts among the best for wounds, boils, burns and inflammation; stirred into boiling water or milk, it made Slippery Elm Food, a gruel for weak stomachs and coughs.'
+    description: 'The powdered bark comes in two grades: a coarse powder for poultices and a fine one for a thickening drink. Grieve says good powder is greyish or fawn, that dark or reddish powder gives poor results, and that it is often bulked out with spoilt flour and other starches. Mixed with hot water and spread on cloth, it made a poultice she counts among the best for wounds, boils, burns, and inflammation; stirred into boiling water or milk, it made Slippery Elm Food, a gruel for weak stomachs and coughs.'
     references:
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description
-seedUpdate: 9dda39b6b892e47e9738c636137dd5cdae6508b76d368d4b4848ad17cf72563f
 ---
 
 # Slippery Elm
 
-Slippery elm is a medium-sized deciduous tree of eastern North America, found from south-eastern North Dakota to Maine and southern Quebec and south to northern Florida and eastern Texas, mostly on moist uplands. It usually grows twelve to nineteen metres tall, with a spreading crown, reddish-brown heartwood and broad leaves that are rough above and velvety beneath; its downy twigs, hairy reddish buds and slimy red inner bark set it apart from the American elm. Both its English names come from the tree itself: red elm from the colour of the heartwood, slippery elm from the mucilage in the inner bark. Native Americans ate that bark raw or boiled, and it has long been taken as a demulcent for sore throats and upset stomachs and laid on the skin for rashes. Grieve, noting that it was an official drug of the United States Pharmacopoeia, commends it as a gruel for infants and invalids and above all as a poultice for wounds, boils and burns. The timber, of little commercial worth, has gone into fence posts, wagon-wheel hubs and archery bows. Cunningham makes it a feminine herb of Saturn and air whose power is to halt gossip: burn it and throw a knotted yellow cord into the fire, and talk against you will stop.
+Slippery elm is a medium-sized deciduous tree of eastern North America, found from south-eastern North Dakota to Maine and southern Quebec and south to northern Florida and eastern Texas, mostly on moist uplands. It usually grows twelve to nineteen metres tall, with a spreading crown, reddish-brown heartwood, and broad leaves that are rough above and velvety beneath; its downy twigs, hairy reddish buds, and slimy red inner bark set it apart from the American elm. Both its English names come from the tree itself: red elm from the colour of the heartwood, slippery elm from the mucilage in the inner bark. Native Americans ate that bark raw or boiled, and it has long been taken as a demulcent for sore throats and upset stomachs and laid on the skin for rashes. Grieve, noting that it was an official drug of the United States Pharmacopoeia, commends it as a gruel for infants and invalids and above all as a poultice for wounds, boils, and burns. The timber, of little commercial worth, has gone into fence posts, wagon-wheel hubs, and archery bows. Cunningham makes it a feminine herb of Saturn and air whose power is to halt gossip: it is burned and a knotted yellow cord is thrown into the fire, which he says stops talk against the person who burns it.

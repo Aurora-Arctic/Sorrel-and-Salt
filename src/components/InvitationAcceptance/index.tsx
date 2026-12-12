@@ -7,6 +7,7 @@ import { graphqlRequest } from '../../lib/graphql-client';
 import { CHECK_INBOX } from '../../lib/sign-in';
 import BusyButton from '../BusyButton';
 import ConfirmEmailLink from '../ConfirmEmailLink';
+import { INVITATION_NOT_ACCEPTED } from '../../lib/graphql-failure';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import Notice from '../Notice';
 import PageHeader from '../PageHeader';
@@ -80,6 +81,7 @@ const Accept = ({
   const { navigate } = usePendingNavigation();
   const { anchorRef, run, pending, feedback } = useGuardedAction({
     name: 'Accept Invitation',
+    fallback: INVITATION_NOT_ACCEPTED,
     action: async () => {
       await graphqlRequest(AcceptInvitationDocument, { token });
       // A success is the landing itself, so nothing is announced.

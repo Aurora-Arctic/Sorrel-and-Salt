@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Achillea millefolium
 toxic: true
-safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile or echinacea, should take care, because cross-reactions are common, and contact allergy and skin rashes from yarrow have been reported. Safety in pregnancy and while nursing is not established; one animal study at high doses showed lower fetal weight, and a herbal source advises against taking it internally when pregnant. It is reported to be toxic to dogs, cats and horses, and it can be mistaken for the deadly hemlock.
+safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile, or echinacea, should take care, because cross-reactions are common, and contact allergy and skin rashes from yarrow have been reported. Safety in pregnancy and while nursing is not established. One animal study at high doses showed lower foetal weight, and a herbal source advises against taking it internally when pregnant. It is reported to be toxic to dogs, cats, and horses, and it can be mistaken for the deadly hemlock.
 elements:
   - water
   - air
@@ -105,8 +105,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 2–3; p. xxii
-    nameBasis: unaudited
+    locator: pp. 2–3, which prints Achillea millefolium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -121,8 +121,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 2
-        nameBasis: unaudited
+        locator: p. 2, which prints Achillea millefolium
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -143,13 +143,12 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 967; p. 2
-        nameBasis: unaudited
+        locator: p. 967, which prints Achillea millefolium; p. 2
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 9e78910df9f2509e30a49de9372377794591c488dcafb9e933568619b34e6375
 ---
 
 # Yarrow
 
-Yarrow is an upright perennial native to the temperate Northern Hemisphere, across Europe, Asia and North America, growing from about twenty centimetres to a metre tall and spreading by rhizomes. Its feathery leaves are divided so finely that they gave the plant the names milfoil and thousand leaf, and its tiny white to pink flowers gather in flat-topped clusters from spring into autumn. It carries a spicy scent that lasts after drying. The genus takes its name from Achilles, who in legend treated his soldiers' wounds with it, and many old names, such as soldier's woundwort and knight's milfoil, recall its use in stanching blood. Linnaeus recorded that the people of Dalecarlia in Sweden steeped it in beer, and its flowers and leaves still go into some liqueurs and bitters. In China its dried stalks are cast for I Ching divination. Across the British Isles it was used to divine a future sweetheart, often slept on under the pillow, and at Midsummer it was hung over doors and cradles, strewn on thresholds against witches and kept against the evil eye. In magical practice it is worn for protection, held to dispel fear, hung over the marriage bed to keep love lasting, and drunk as a flower tea to sharpen psychic powers.
+Yarrow is an upright perennial native to the temperate Northern Hemisphere, across Europe, Asia, and North America, growing from about twenty centimetres to a metre tall and spreading by rhizomes. Its feathery leaves are divided so finely that they gave the plant the names milfoil and thousand leaf, and its tiny white to pink flowers gather in flat-topped clusters from spring into autumn. It carries a spicy scent that lasts after drying. The genus takes its name from Achilles, who in legend treated his soldiers' wounds with it, and many old names, such as soldier's woundwort and knight's milfoil, recall its use in stanching blood. Linnaeus recorded that the people of Dalecarlia in Sweden steeped it in beer, and its flowers and leaves still go into some liqueurs and bitters. In China its dried stalks are cast for I Ching divination. Across the British Isles it was used to divine a future sweetheart, often slept on under the pillow, and at Midsummer it was hung over doors and cradles, strewn on thresholds against witches, and kept against the evil eye. In magical practice it is worn for protection, held to dispel fear, hung over the marriage bed to keep love lasting, and drunk as a flower tea to sharpen psychic powers.

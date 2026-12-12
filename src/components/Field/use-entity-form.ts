@@ -21,6 +21,7 @@ export function useEntityForm<Values extends FieldValues>({
   onDone,
   toField,
   asking = false,
+  fallback,
 }: EntityFormOptions<Values>): {
   root: RefObject<HTMLFormElement | null>;
   history: FormHistory;
@@ -47,11 +48,16 @@ export function useEntityForm<Values extends FieldValues>({
       onDone();
     } catch (error) {
       let fielded = false;
-      placeServerIssues(error, setError, (issue) => {
-        const field = toField(issue);
-        fielded ||= field !== undefined;
-        return field;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        (issue) => {
+          const field = toField(issue);
+          fielded ||= field !== undefined;
+          return field;
+        },
+        fallback,
+      );
       // A field marked takes the error summary, which holds the focus itself.
       if (!fielded) settle();
     }

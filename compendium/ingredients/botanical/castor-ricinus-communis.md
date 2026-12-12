@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ricinus communis
 toxic: true
-safetyNotes: Cunningham marks castor Poison. Wikipedia says the seeds are highly poisonous because of ricin, which is present in lower amounts throughout the plant. The American Herbal Products Association says the seed contains the highly toxic compound ricin, which is removed in oil extraction, and lists contraindications in pregnancy and intestinal conditions, advises against use for more than 8 consecutive days, and lists the oil as a stimulant laxative.
+safetyNotes: Cunningham marks castor Poison. Wikipedia says the seeds are highly poisonous because of ricin, which is present in lower amounts throughout the plant. The American Herbal Products Association says the seed contains the highly toxic compound ricin, which is removed in oil extraction. It lists contraindications in pregnancy and intestinal conditions, advises against use for more than 8 consecutive days, and lists the oil as a stimulant laxative.
 folkNames:
   - Palma Christi
   - Palms Christi Root
@@ -86,4 +86,4 @@ variants:
 
 # Castor
 
-Castor is a tall plant of the spurge family, grown for its mottled seeds, from which castor oil is pressed. Cunningham, who prints the species name as Ricinus communes, marks it Poison and gives it one power, protection. He says castor beans guard against the evil eye and all negativity, and that they absorb evil. His folk names include Palma Christi, Mamona and Makula Kula. The seeds contain ricin and are highly poisonous, and ricin is present in lower amounts through the rest of the plant. The American Herbal Products Association notes that ricin is removed in extracting the oil.
+Castor is a tall plant of the spurge family, grown for its mottled seeds, from which castor oil is pressed. Cunningham, who prints the species name as Ricinus communes, marks it Poison and gives it one power, protection. He says castor beans guard against the evil eye and all negativity, and that they absorb evil. His folk names include Palma Christi, Mamona, and Makula Kula. The seeds contain ricin and are highly poisonous, and ricin is present in lower amounts through the rest of the plant. The American Herbal Products Association notes that ricin is removed in extracting the oil.

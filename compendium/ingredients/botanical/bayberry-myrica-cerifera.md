@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Myrica cerifera
 toxic: true
-safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA safety class 1; excessive doses of bayberry may cause vomiting.
+safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA records that excessive doses of bayberry may cause vomiting.
 folkNames:
   - Wax Myrtle
   - Candle Berry
@@ -77,4 +77,4 @@ variants:
 
 # Bayberry
 
-Bayberry, or southern wax myrtle, is an evergreen shrub or small tree, up to 14 metres in Wikipedia's account, though Grieve gives three to eight feet for the plants in the northern sand-belt. It is native to eastern North America, Central America and the Caribbean and grows in thickets near swamps and marshes, on dunes and in pine barrens. The leathery leaves are dotted with glands and smell sweet when rubbed. Male and female flowers are borne in catkins on different plants, and the female ones become small round fruits coated in a greenish-white wax. Boiled off, the wax makes the fragrant, long-burning bayberry candle. Grieve names the dried bark of the root as the official part, and describes its taste as astringent, bitter and very acrid.
+Bayberry, or southern wax myrtle, is an evergreen shrub or small tree, up to 14 metres in Wikipedia's account, though Grieve gives three to eight feet for the plants in the northern sand-belt. It is native to eastern North America, Central America, and the Caribbean and grows in thickets near swamps and marshes, on dunes, and in pine barrens. The leathery leaves are dotted with glands and smell sweet when rubbed. Male and female flowers are borne in catkins on different plants, and the female ones become small round fruits coated in a greenish-white wax. Boiled off, the wax makes the fragrant, long-burning bayberry candle. Grieve names the dried bark of the root as the official part, and describes its taste as astringent, bitter, and very acrid.

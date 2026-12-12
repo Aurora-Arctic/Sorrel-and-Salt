@@ -4,7 +4,7 @@ import { useLeaveCoven } from '../../lib/navigation';
 import { type ReactElement, useId, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { ComboboxTypeahead } from '../Combobox/typeahead';
 import DeleteWorkspaceButton from '../DeleteWorkspaceButton';
@@ -15,6 +15,11 @@ import Notice from '../Notice';
 import { LeaveWorkspaceDocument } from './documents';
 import type { OwnerExitProps, WayOut } from './types';
 import type { Report } from './types';
+
+export const stewardMadeButNotLeft = (name: string, next = 'Try again.'): string =>
+  `${name} is now a Steward, but you did not leave the coven. ${next}`;
+
+export const STEWARD_NOT_MADE = notDone('The member', 'made a Steward');
 
 // The only steward's Leave: a dialog asking whether to hand the coven over or delete it.
 // Promote-then-leave is two requests in that order so a failed leave leaves two stewards, never none
@@ -130,7 +135,7 @@ const Options = ({
       });
     } catch (error) {
       setSending(false);
-      report(failureMessage(error));
+      report(failureMessage(error, STEWARD_NOT_MADE));
       return;
     }
     try {
@@ -138,9 +143,7 @@ const Options = ({
     } catch (error) {
       setSending(false);
       // Said plainly: the first half happened and stands.
-      report(
-        `${successor?.name ?? 'They'} is now a Steward, but you did not leave. ${failureMessage(error)}`,
-      );
+      report(stewardMadeButNotLeft(successor?.name ?? 'They', failureMessage(error, 'Try again.')));
       return;
     }
     // The coven is closed to this user now, so the page cannot be read again.

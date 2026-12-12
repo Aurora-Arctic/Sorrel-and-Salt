@@ -23,8 +23,8 @@ categories:
   - Peace
 references:
   - source: kynes-plants
-    locator: under "Bedstraw"
-    nameBasis: unaudited
+    locator: under "Bedstraw" (G. verum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -34,8 +34,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 386; p. xxii
-    nameBasis: unaudited
+    locator: p. 386, which prints Galium verum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -50,8 +50,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 386
-        nameBasis: unaudited
+        locator: p. 386, which prints Galium verum
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -60,8 +60,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Bedstraw"
-        nameBasis: unaudited
+        locator: under "Bedstraw" (G. verum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -72,9 +72,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 74e28f2d93b4ea801325933c5980925173c78cf99c14f2c73874647826dfffd3
 ---
 
 # Lady's Bedstraw
 
-Lady's bedstraw is an upright herbaceous perennial of the family Rubiaceae, standing from about fifteen centimetres to over a metre, with fine, lance-shaped leaves set in whorls and dense clusters of tiny yellow flowers whose scent grows stronger as they dry. It grows wild across most of Europe, North Africa and temperate Asia as far as Japan, and has naturalised in Tasmania, New Zealand, Canada and the northern United States. Since ancient Greece it has stood in for rennet in cheese-making, which gave the genus its name from the Greek word for milk, and in Gloucestershire its flowers coloured Double Gloucester. In medieval Europe the dried plant was strewn to freshen houses and stuffed into mattresses, where its coumarin scent kept fleas away. It also yields yellow and red dyes, and in Denmark it flavours a spirit called bjæsk. Scandinavians, who took it as a sedative, named it Frigg's grass after the goddess who helped women in childbirth, and a bedstraw mattress was thought to ease labour and soothe mother and baby. A marriage bed of it was said to bring many children, and it went into love potions and marriage divination. In Romania it shares its name with Midsummer's Day and that day's fairies, and Serbian Midsummer wreaths woven from it are set at gates to guard the home. In magic it is hung about the house for abundance and peace, or offered to the fae on the Midsummer fire.
+Lady's bedstraw is an upright herbaceous perennial of the family Rubiaceae, standing from about fifteen centimetres to over a metre, with fine, lance-shaped leaves set in whorls and dense clusters of tiny yellow flowers whose scent grows stronger as they dry. It grows wild across most of Europe, North Africa, and temperate Asia as far as Japan, and has naturalised in Tasmania, New Zealand, Canada, and the northern United States. Since ancient Greece it has stood in for rennet in cheese-making, which gave the genus its name from the Greek word for milk, and in Gloucestershire its flowers coloured Double Gloucester. In medieval Europe the dried plant was strewn to freshen houses and stuffed into mattresses, where its coumarin scent kept fleas away. It also yields yellow and red dyes, and in Denmark it flavours a spirit called bjæsk. Scandinavians, who took it as a sedative, named it Frigg's grass after the goddess who helped women in childbirth, and a bedstraw mattress was thought to ease labour and soothe mother and baby. A marriage bed of it was said to bring many children, and it went into love potions and marriage divination. In Romania it shares its name with Midsummer's Day and that day's fairies, and Serbian Midsummer wreaths woven from it are set at gates to guard the home. In magic it is hung about the house for abundance and peace, or offered to the fae on the Midsummer fire.

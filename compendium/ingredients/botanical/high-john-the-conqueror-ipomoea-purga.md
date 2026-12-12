@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ipomoea purga
 toxic: true
-safetyNotes: 'Poisonous. Cunningham marks it Poison, and Kynes says it is toxic and can be fatal if ingested. The AHPA handbook gives jalap root Safety Class 3: not for use except under the supervision of an expert qualified in its appropriate use. Wikipedia describes the resin as a powerful cathartic that causes intense vomiting and diarrhoea and in rare cases proves fatal.'
+safetyNotes: 'Poisonous. Cunningham marks it Poison, and Kynes says it is toxic and can be fatal if ingested. The AHPA handbook gives jalap root Safety Class 3, and says it is not for use except under the supervision of an expert qualified in its appropriate use. Wikipedia describes the resin as a powerful cathartic that causes intense vomiting and diarrhoea and in rare cases proves fatal.'
 elements:
   - fire
   - earth
@@ -95,7 +95,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c6b7d56041adfa5c3b4fc76de6ac58d4042ad1c83ed3c7be1a373bc1165ac1f6
 ---
 
 # High John the Conqueror

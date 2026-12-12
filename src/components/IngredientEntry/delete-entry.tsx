@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
+import { INGREDIENT_NOT_DELETED } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmDialog from '../ConfirmDialog';
@@ -64,6 +65,7 @@ export function useDeleteEntry({
       onSettle();
       onRefused(message);
     },
+    fallback: INGREDIENT_NOT_DELETED,
   });
   return { run: () => remove.run(), pending: remove.pending };
 }

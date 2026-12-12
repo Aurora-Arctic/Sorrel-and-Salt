@@ -74,8 +74,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 657–658; p. xxii
-    nameBasis: unaudited
+    locator: pp. 657–658, which prints Pimpinella anisum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -88,7 +88,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 9
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Anise (Pimpinella Anisuin)
+    resolvedBy: wikipedia-anise
     supports:
       - description
   - source: wikipedia-anise
@@ -103,8 +105,8 @@ variants:
       - name: Star Anise
     references:
       - source: ahpa-safety
-        locator: p. 657
-        nameBasis: unaudited
+        locator: p. 657, which prints Pimpinella anisum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-anise
@@ -171,13 +173,12 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 657
-        nameBasis: unaudited
+        locator: p. 657, which prints Pimpinella anisum
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 9ddfba90cf0b0ee465d972972ea94683f3446b96b72e475af376910c1a4a9234
 ---
 
 # Anise
 
-Anise is an annual herb of the carrot family, Apiaceae, whose homeland is south-west Asia and the eastern Mediterranean, growing two to three feet tall. Its lowest leaves are simple and shallowly lobed, the upper ones finely cut and feathery; small white or yellow flowers crowd into umbels and give way to the small ribbed fruits known as aniseed. Their sweet, liquorice-like flavour goes into sweets, cakes and drinks such as ouzo, sambuca, pastis, raki and arak. It was first grown in the Middle East and has been farmed in Egypt for some four thousand years; Dioscorides and Pliny knew it, and in Virgil's day it was already a spice. Romans closed a rich meal, and sometimes a wedding feast, with a spiced cake containing it, and the seeds were once taken in part payment of taxes. Theophrastus held that seeds kept by the bed brought sweet dreams, the Romans laid a sprig by the pillow against bad ones, and in medieval England it was believed to turn aside the evil eye. In magic a little pillow stuffed with the seeds keeps nightmares away, the herb goes into protection and meditation incenses, the seed into purification baths, and fresh leaves set about a room or round a magic circle drive off evil.
+Anise is an annual herb of the carrot family, Apiaceae, whose homeland is south-west Asia and the eastern Mediterranean, growing two to three feet tall. Its lowest leaves are simple and shallowly lobed, the upper ones finely cut and feathery. Small white or yellow flowers crowd into umbels and give way to the small ribbed fruits known as aniseed. Their sweet, liquorice-like flavour goes into sweets, cakes, and drinks such as ouzo, sambuca, pastis, raki, and arak. It was first grown in the Middle East and has been farmed in Egypt for some four thousand years. Dioscorides and Pliny knew it, and in Virgil's day it was already a spice. Romans closed a rich meal, and sometimes a wedding feast, with a spiced cake containing it, and the seeds were once taken in part payment of taxes. Theophrastus held that seeds kept by the bed brought sweet dreams. The Romans laid a sprig by the pillow against bad ones. In medieval England it was believed to turn aside the evil eye. Cunningham says a little pillow stuffed with the seeds keeps nightmares away. Cunningham says the herb goes into protection and meditation incenses, and the seed into purification baths. Cunningham says fresh leaves set about a room or round a magic circle drive off evil.

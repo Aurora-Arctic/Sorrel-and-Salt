@@ -23,8 +23,8 @@ categories:
   - Friendship
 references:
   - source: cunningham-crystals
-    locator: p. 142
-    nameBasis: unaudited
+    locator: p. 142, which prints Black Tourmaline (Schorl)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -54,8 +54,8 @@ variants:
     description: Cunningham finds the crystals mostly too brittle to set in jewellery. Hall suggests wearing one at the neck or setting it between yourself and a source of electromagnetic fields, and for healing work lays the crystals with their points turned away from the body to draw negative energy off.
     references:
       - source: cunningham-crystals
-        locator: p. 142
-        nameBasis: unaudited
+        locator: p. 142, which prints Black Tourmaline (Schorl)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -65,10 +65,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: d662a3960c353ad1d7d4cd7a628843c3f0bdabca44ea1015c8c9b53b4c854536
-overwriteEditor: true
 ---
 
 # Black Tourmaline
 
-Black tourmaline is schorl, the sodium- and iron-rich member of the tourmaline group and by far its commonest kind: Wikipedia puts it at 95% or more of all tourmaline found in nature. It is opaque, brownish-black to black, and its iron gives it a high magnetic susceptibility. The name is older than 1400 and comes from a Saxon village, now Zschorlau, beside a tin mine where the black crystals turned up; Johannes Mathesius described it in 1562, and English writers later called it shorl, shirl or iron tourmaline. It is usually found in granite and granite pegmatite. Cunningham says it is usually too brittle for jewellery and seldom sold; he gives it to Saturn and to earth, uses it for grounding and to stand for the earth in spells of that element, and calls it protective, since it soaks up negativity once charged to do so. Hall presents it as a shield against psychic attack, spells, ill-wishing, electromagnetic smog and negative energy, says it grounds energy and lifts physical vitality, and links it with a calm, objective outlook, altruism and practical creativity.
+Black tourmaline is schorl, the sodium- and iron-rich member of the tourmaline group and by far its commonest kind: Wikipedia puts it at 95% or more of all tourmaline found in nature. It is opaque, brownish-black to black, and its iron gives it a high magnetic susceptibility. The name is older than 1400 and comes from a Saxon village, now Zschorlau, beside a tin mine where the black crystals turned up. Johannes Mathesius described it in 1562, and English writers later called it shorl, shirl, or iron tourmaline. It is usually found in granite and granite pegmatite. Cunningham says it is usually too brittle for jewellery and seldom sold. He gives it to Saturn and to earth, uses it for grounding and to stand for the earth in spells of that element, and calls it protective, since it soaks up negativity once charged to do so. Hall presents it as a shield against psychic attack, spells, ill-wishing, electromagnetic smog, and negative energy, says it grounds energy and lifts physical vitality, and links it with a calm, objective outlook, altruism, and practical creativity.

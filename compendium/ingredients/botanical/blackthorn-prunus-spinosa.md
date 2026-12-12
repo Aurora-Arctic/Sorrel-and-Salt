@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Prunus spinosa
-safetyNotes: The seeds hold cyanogenic glycosides; Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
+safetyNotes: The seeds hold cyanogenic glycosides. Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
 elements:
   - fire
   - earth
@@ -73,12 +73,14 @@ references:
       - safetyNotes
   - source: culpeper-herbal
     locator: under "The Black Thorn, or Sloe-Bush"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE BLACK THORN, OR SLOE-BUSH
+    resolvedBy: wikipedia-prunus-spinosa
     supports:
       - folkNames
   - source: ahpa-safety
-    locator: pp. 708–709; p. xxii
-    nameBasis: unaudited
+    locator: pp. 708–709, which prints Prunus spinosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -92,13 +94,13 @@ references:
       - safetyNotes
 variants:
   - form: Fruit
-    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran and other liqueurs and makes jams and wines; a sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
+    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran, and other liqueurs and makes jams and wines. A sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
     colours:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 708
-        nameBasis: unaudited
+        locator: p. 708, which prints Prunus spinosa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -112,7 +114,9 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Black Thorn, or Sloe-Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BLACK THORN, OR SLOE-BUSH
+        resolvedBy: wikipedia-prunus-spinosa
         supports:
           - form
           - description
@@ -161,12 +165,12 @@ variants:
           - form
           - description
   - form: Flower
-    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides and bowels.
+    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides, and bowels.
     safetyNotes: The fresh flower holds cyanogenic glycosides, and Cunningham marks fresh flowers as not for internal use.
     references:
       - source: ahpa-safety
-        locator: pp. 708–709
-        nameBasis: unaudited
+        locator: pp. 708–709, which prints Prunus spinosa
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -179,11 +183,12 @@ variants:
           - safetyNotes
       - source: culpeper-herbal
         locator: under "The Black Thorn, or Sloe-Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BLACK THORN, OR SLOE-BUSH
+        resolvedBy: wikipedia-prunus-spinosa
         supports:
           - form
           - description
-seedUpdate: cd02ef03de57b8ce6ca1e592e795a6e7c90ca65d98416905d6b98191a9ebe3be
 ---
 
 # Blackthorn

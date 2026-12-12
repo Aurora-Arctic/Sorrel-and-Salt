@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Symplocarpus foetidus
-safetyNotes: "AHPA applies specific use restrictions: do not exceed the recommended dose, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says not to take it internally if you have kidney stones."
+safetyNotes: "AHPA applies specific use restrictions: the recommended dose is not to be exceeded, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness, and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness, and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says it is not to be taken internally by anyone with kidney stones."
 elements:
   - water
 celestialBodies:
@@ -20,8 +20,8 @@ categories:
   - Legal Matters
 references:
   - source: cunningham-herbs
-    locator: under "Skunk Cabbage"; p. 266
-    nameBasis: unaudited
+    locator: under "Skunk Cabbage" (Symplocarpus foetidus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -31,8 +31,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 841–842; p. xxii
-    nameBasis: unaudited
+    locator: pp. 841–842, which prints Symplocarpus foetidus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -43,7 +43,8 @@ references:
       - description
       - folkNames
   - source: grieve-skunk-cabbage
-    nameBasis: unaudited
+    locator: prints Symplocarpus foetidus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -55,13 +56,14 @@ variants:
       - brown
     references:
       - source: ahpa-safety
-        locator: p. 841
-        nameBasis: unaudited
+        locator: p. 841, which prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-skunk-cabbage
-        nameBasis: unaudited
+        locator: prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
@@ -71,10 +73,11 @@ variants:
         supports:
           - description
   - form: Seed
-    description: The seeds are hard and about the size of a pea. They ripen inside the spadix and drop onto the mud, where birds, small animals and floods carry them away. Grieve counts them stronger in effect than the root and slower to lose their virtue; they taste acrid and give off the plant's foetid smell only when bruised.
+    description: The seeds are hard and about the size of a pea. They ripen inside the spadix and drop onto the mud, where birds, small animals, and floods carry them away. Grieve counts them stronger in effect than the root and slower to lose their virtue; they taste acrid and give off the plant's foetid smell only when bruised.
     references:
       - source: grieve-skunk-cabbage
-        nameBasis: unaudited
+        locator: prints Symplocarpus foetidus
+        nameBasis: stated
         supports:
           - form
           - description
@@ -82,9 +85,8 @@ variants:
         nameBasis: stated
         supports:
           - description
-seedUpdate: 56daa673850afeb42bc086f634723ebbbeb21cb01f9cc4121c165c4fdc388399
 ---
 
 # Skunk Cabbage
 
-Skunk cabbage is a low-growing plant of the arum family, native to the wetlands and damp hill slopes of eastern North America, from Nova Scotia across to Manitoba and south to Tennessee and North Carolina. It rises from a thick rhizome, and early in spring, often while snow and ice still lie, it sends up a spathe, yellowish green when young and smeared with purple as it ages, around a spadix that carries the flowers. The spadix makes its own heat, enough to melt a way up through frozen ground. Bruised, the plant gives off the rank smell that names it, and that carrion-like smell draws the blowflies that pollinate it. Many Native American peoples used it as a medicine, a seasoning and a talisman, the Winnebago and Dakota among them to loosen phlegm in asthma, and from 1820 to 1882 it was sold in pharmacy as the drug dracontium. Grieve calls it antispasmodic, expectorant and narcotic, tried for asthma, catarrh, rheumatism and dropsy, and counts the seeds stronger than the root. Cunningham makes it a feminine herb of Saturn and water whose power is legal matters: a little of it wrapped in a bay leaf on a Sunday makes a talisman that draws good fortune, and it is said to help in court cases.
+Skunk cabbage is a low-growing plant of the arum family, native to the wetlands and damp hill slopes of eastern North America, from Nova Scotia across to Manitoba and south to Tennessee and North Carolina. It rises from a thick rhizome, and early in spring, often while snow and ice still lie, it sends up a spathe, yellowish green when young and smeared with purple as it ages, around a spadix that carries the flowers. The spadix makes its own heat, enough to melt a way up through frozen ground. Bruised, the plant gives off the rank smell that names it, and that carrion-like smell draws the blowflies that pollinate it. Many Native American peoples used it as a medicine, a seasoning, and a talisman, the Winnebago and Dakota among them to loosen phlegm in asthma. From 1820 to 1882 it was sold in pharmacy as the drug dracontium. Grieve calls it antispasmodic, expectorant, and narcotic, tried for asthma, catarrh, rheumatism, and dropsy, and counts the seeds stronger than the root. Cunningham makes it a feminine herb of Saturn and water whose power is legal matters. Cunningham says a little of it wrapped in a bay leaf on a Sunday makes a talisman that draws good fortune, and that it is said to help in court cases.

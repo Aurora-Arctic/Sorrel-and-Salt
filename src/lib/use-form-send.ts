@@ -12,7 +12,8 @@ export function useFormSend(fields: readonly string[] = []) {
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<Failure>({});
 
-  async function send(call: () => Promise<unknown>): Promise<boolean> {
+  /** `fallback` is the sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. */
+  async function send(call: () => Promise<unknown>, fallback?: string): Promise<boolean> {
     setSending(true);
     setFailure({});
     try {
@@ -21,7 +22,7 @@ export function useFormSend(fields: readonly string[] = []) {
       return true;
     } catch (error) {
       setSending(false);
-      setFailure(readGraphqlFailure(error, fields));
+      setFailure(readGraphqlFailure(error, fields, fallback));
       return false;
     }
   }

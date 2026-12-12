@@ -35,6 +35,7 @@ Read [auth.md](auth.md).
 - [mb.194-privilege-ledger-by-trigger](auth.md#one-privilege-ledger-written-by-the-database) — One privilege ledger, written by a database trigger.
 - [mb.201-two-tier-invitations](auth.md#workspace-and-admin-invitations-are-one-two-tier-table) — Workspace and keeper invitations share one two-tier table.
 - [mb.282-graphql-refuses-cross-site](auth.md#the-graphql-endpoint-refuses-cross-site-writes) — The GraphQL endpoint refuses cross-site writes.
+- [mc.44-secret-rotation-and-preview-copies](auth.md#the-sign-in-secret-and-the-data-copies-in-staging-and-hotfix-previews) — Research: the sign-in secret, session tokens, what a Neon copy holds, four options; B then C chosen, built in MC.77 → MC.80.
 
 ## Data
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { typedResolver } from '../../lib/typed-resolver';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useId, useState } from 'react';
@@ -7,7 +8,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, saveRequest } from '../../lib/graphql-client';
-import { heldByOf } from '../../lib/graphql-failure';
+import { heldByOf, notDone } from '../../lib/graphql-failure';
 import { PendingLink } from '../../lib/navigation';
 import type { HeldBy } from '../../lib/types';
 import { compendiumHref } from '../CompendiumList/href';
@@ -32,7 +33,7 @@ import {
 import { CategoryInput } from '@/modules/vocabulary/validation/category';
 import { DeityInput } from '@/modules/vocabulary/validation/deity';
 import { cappedList } from '@/lib/validation';
-import { TEXT_LIST_LIMIT } from '@/lib/text-limits';
+import { LIST_ITEM_MAX_LENGTH, TEXT_LIST_LIMIT } from '@/lib/text-limits';
 import { IngredientFormValueInput } from '@/modules/vocabulary/validation/ingredient-form-value';
 import type {
   GroupedValueFormKind,
@@ -41,6 +42,11 @@ import type {
   GroupedValueKindSpec,
   GroupedValueValues,
 } from './types';
+
+export const valueNotSaved = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'saved');
+export const valueNotDeleted = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'deleted');
 
 // The admin's form for a curated value, grouped (category, ingredient form, deity) or flat (celestial
 // body, zodiac sign): a name, a description and, if grouped, the group, validated by the shared schema
@@ -349,6 +355,7 @@ const GroupedValueForm = ({
     save: (input) => spec.save(input, value?.id),
     onDone,
     asking: confirming,
+    fallback: valueNotSaved(kind),
     toField: ({ path: [key, ...rest] }) => {
       if (key === 'otherNames' && typeof rest[0] === 'number') {
         return `folkNames.${rest[0]}.value` as const;
@@ -429,6 +436,7 @@ const GroupedValueForm = ({
           <TextField<GroupedValueValues>
             name="name"
             label="Name"
+            limit={TITLE_MAX_LENGTH}
             placeholder="Add a Name"
             autoComplete="off"
             required
@@ -440,11 +448,13 @@ const GroupedValueForm = ({
               entry="Other Name"
               placeholder="Add a Name"
               hint={spec.otherNamesHint}
+              limit={LIST_ITEM_MAX_LENGTH}
             />
           )}
           <TextField<GroupedValueValues>
             name="description"
             label="Description"
+            limit={TEXT_MAX_LENGTH}
             hint={spec.descriptionHint}
             multiline
             required
@@ -473,6 +483,7 @@ const GroupedValueForm = ({
             }
             busy={remove.isPending}
             onConfirm={confirmDelete}
+            fallback={valueNotDeleted(kind)}
             onKeep={() => setConfirming(false)}
             onRefused={(refusal, error) => {
               setConfirming(false);

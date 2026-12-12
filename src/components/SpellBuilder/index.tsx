@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import type { Route } from 'next';
 import { type ReactElement, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -15,7 +16,7 @@ import {
   useAutosave,
 } from '../../lib/autosave';
 import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
   FormHistoryButtons,
@@ -73,6 +74,8 @@ import {
   STEPS_FAILED,
   RELOAD_FAILED,
 } from './values';
+
+export const SPELL_NOT_SAVED = notDone('The spell', 'saved');
 
 // The spell builder: four folding sections inside the dialog (./spell-dialog.tsx). It autosaves (./autosave.ts) and
 // Close saves first (./save-on-close.ts) (claude-docs/components/spell-builder.md, "The builder's sections and autosave").
@@ -212,20 +215,25 @@ const SpellBuilder = ({
   const [jarReady, setJarReady] = useState(stepsRead === undefined);
 
   const placeIssues = (error: unknown) => {
-    placeServerIssues(error, setError, ({ path: [field, ...rest] }) => {
-      if (field === 'categoryIds') {
-        return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
-      }
-      if (rest.length === 0 && isField(field)) return field;
-      const [index, part] = rest;
-      if (
-        field === 'steps' &&
-        typeof index === 'number' &&
-        (part === 'quantity' || part === 'unit')
-      )
-        return `steps.${index}.${part}` as const;
-      return undefined;
-    });
+    placeServerIssues(
+      error,
+      setError,
+      ({ path: [field, ...rest] }) => {
+        if (field === 'categoryIds') {
+          return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
+        }
+        if (rest.length === 0 && isField(field)) return field;
+        const [index, part] = rest;
+        if (
+          field === 'steps' &&
+          typeof index === 'number' &&
+          (part === 'quantity' || part === 'unit')
+        )
+          return `steps.${index}.${part}` as const;
+        return undefined;
+      },
+      SPELL_NOT_SAVED,
+    );
     openErred();
   };
 
@@ -517,6 +525,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="title"
                   label="Title"
+                  limit={TITLE_MAX_LENGTH}
                   placeholder="Add a Title"
                   autoComplete="off"
                   spellCheck
@@ -525,6 +534,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="intent"
                   label="Intent"
+                  limit={TEXT_MAX_LENGTH}
                   placeholder="Add an Intent"
                   spellCheck
                   multiline
@@ -541,6 +551,7 @@ const SpellBuilder = ({
                     <TextField<SpellBuilderValues>
                       name="jarDescription"
                       label="Jar Description"
+                      limit={TEXT_MAX_LENGTH}
                       placeholder="Add a Description"
                       autoComplete="off"
                       spellCheck
@@ -551,6 +562,7 @@ const SpellBuilder = ({
                     <TextField<SpellBuilderValues>
                       name="sealWaxColor"
                       label="Seal Wax"
+                      limit={TEXT_MAX_LENGTH}
                       hint="Any colour, in your own words"
                       autoComplete="off"
                       spellCheck={false}
@@ -578,6 +590,7 @@ const SpellBuilder = ({
                 <SpellSuggestField
                   name="moonPhase"
                   label="Moon Phase"
+                  limit={TEXT_MAX_LENGTH}
                   hint="Pick one, or write your own"
                   placeholder="Add a Phase"
                   options={MOON_PHASES}
@@ -586,6 +599,7 @@ const SpellBuilder = ({
                 <SpellSuggestField
                   name="dayOfWeek"
                   label="Day"
+                  limit={TEXT_MAX_LENGTH}
                   hint="Pick one, or write your own"
                   placeholder="Add a Day"
                   options={DAYS_OF_THE_WEEK}
@@ -598,6 +612,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="note"
                   label="Note"
+                  limit={TEXT_MAX_LENGTH}
                   placeholder="Add a Note"
                   spellCheck
                   multiline
@@ -632,6 +647,7 @@ const SpellBuilder = ({
               draft={defaultValues?.status !== 'complete'}
               conflictMessage="This spell was changed elsewhere."
               conflictInto={headerNote}
+              failedMessage={SPELL_NOT_SAVED}
               onRetry={autosave.retry}
               onReload={() => void reloadLatest()}
               onKeepMine={() => void autosave.resolveConflict('keep-mine').catch(() => undefined)}
