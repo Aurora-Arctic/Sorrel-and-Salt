@@ -59,12 +59,12 @@ export async function signInAs(
       // `can_create_workspace` (claude-docs/db/write-path.md, "app.current_user_id, published per transaction").
       await tx`select set_config('app.privilege_route', 'manual', true)`;
       // Stamped as its own creator, as the sign-up hook stamps one. A curator or a keeper holds the
-      // creation flag, as the users CHECK asks. An agreed account holds the terms, disclaimer and code of ethics versions
+      // creation flag, as the users CHECK asks, and two-factor, so the gate passes it. An agreed account holds the terms, disclaimer and code of ethics versions
       // published in this database now, as the gate reads them.
       await tx`
-        insert into users (id, name, email, email_verified, role, can_create_workspace,
+        insert into users (id, name, email, email_verified, role, can_create_workspace, two_factor_enabled,
           agreed_terms_version, agreed_disclaimer_version, agreed_ethics_version, terms_accepted_at, created_by, updated_by)
-        values (${userId}, 'Fixture Person', ${email}, ${emailVerified}, ${role}, ${role !== 'user'},
+        values (${userId}, 'Fixture Person', ${email}, ${emailVerified}, ${role}, ${role !== 'user'}, ${role !== 'user'},
           ${termsAgreed ? agreedInForceSql(tx) : tx`null, null, null`}, ${termsAgreed ? new Date() : null}, ${userId}, ${userId})
       `;
       for (const [index, providerId] of providers.entries()) {

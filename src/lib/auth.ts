@@ -579,6 +579,7 @@ async function finishVerifiedAddress(
     id: user.id,
     role: Reflect.get(user, 'role'),
     emailVerified: Reflect.get(user, 'emailVerified'),
+    twoFactorEnabled: Reflect.get(user, 'twoFactorEnabled'),
   });
   await promotePrimaryAdminAtVerification(session, {
     accountEmail: user.email,

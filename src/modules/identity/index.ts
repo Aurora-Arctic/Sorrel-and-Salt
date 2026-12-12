@@ -22,6 +22,7 @@ export * from './services/provisional-expiry';
 export { scheduleAccountNotice } from './services/account-notice-start';
 export { scheduleSecretLinkMail } from './services/secret-link-start';
 export * from './services/received-invitations';
+export * from './services/second-factor';
 export * from './services/sign-in-lockout';
 export * from './services/site-admin';
 export * from './services/support-assignees';

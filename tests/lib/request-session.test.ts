@@ -33,6 +33,8 @@ const membershipBySlugMock = vi.fn();
 vi.mock('@/modules/coven', () => ({ membershipBySlug: membershipBySlugMock }));
 // The pause lookup is the service's, proved against Postgres in tests/db/impersonation.test.ts; here only what the helpers do with its answer.
 const standingAccessPauseMock = vi.fn();
+// The passkey lookup is proved against Postgres in tests/db/staff-second-factor.test.ts.
+const accountHoldsPasskeyMock = vi.fn();
 // The versions in force are the documents module's, proved against Postgres in tests/modules/identity/services/terms.test.ts;
 // here only how the gate compares an account's agreement with them.
 const IN_FORCE = { terms: 3, disclaimer: 4, ethics: 2 };
@@ -41,6 +43,7 @@ vi.mock('@/modules/documents', () => ({ currentAgreementVersion: currentAgreemen
 vi.mock('@/modules/identity', async (actual) => ({
   ...(await actual<typeof import('@/modules/identity')>()),
   standingAccessPause: standingAccessPauseMock,
+  accountHoldsPasskey: accountHoldsPasskeyMock,
 }));
 
 const {
@@ -67,6 +70,7 @@ function betterAuthSession(
   emailVerified = true,
   createdAt = new Date(),
   agreed: typeof IN_FORCE | null = IN_FORCE,
+  twoFactorEnabled = true,
 ) {
   return {
     session: { id: 's', token: 't', userId: USER_ID, expiresAt: new Date(), createdAt },
@@ -76,6 +80,7 @@ function betterAuthSession(
       name: 'Fixture',
       role,
       emailVerified,
+      twoFactorEnabled,
       agreedTermsVersion: agreed?.terms ?? null,
       agreedDisclaimerVersion: agreed?.disclaimer ?? null,
       agreedEthicsVersion: agreed?.ethics ?? null,
@@ -88,6 +93,8 @@ beforeEach(() => {
   listUserAccountsMock.mockReset();
   standingAccessPauseMock.mockReset();
   standingAccessPauseMock.mockResolvedValue(undefined);
+  accountHoldsPasskeyMock.mockReset();
+  accountHoldsPasskeyMock.mockResolvedValue(false);
   requestHeaders = new Headers({ cookie: 'better-auth.session_token=t.s' });
 });
 
@@ -480,6 +487,50 @@ describe('requireCuratorSession', () => {
 
     await expect(requireSession()).resolves.toEqual({ userId: USER_ID, role: 'user' });
     await expect(requireCuratorSession()).rejects.toThrow('forbidden');
+  });
+});
+
+describe('a staff account without a second factor', () => {
+  const gated = (role: 'admin' | 'curator') =>
+    betterAuthSession(role, true, new Date(), IN_FORCE, false);
+
+  it.each([
+    ['a keeper', 'admin'],
+    ['a curator', 'curator'],
+  ] as const)('builds %s a user session naming the held role', async (_who, role) => {
+    getSessionMock.mockResolvedValue(gated(role));
+
+    await expect(getSession()).resolves.toEqual({
+      userId: USER_ID,
+      role: 'user',
+      awaitingSecondFactor: role,
+    });
+    expect(accountHoldsPasskeyMock).toHaveBeenCalledWith(USER_ID);
+  });
+
+  it('leaves a keeper holding a passkey unmarked', async () => {
+    getSessionMock.mockResolvedValue(gated('admin'));
+    accountHoldsPasskeyMock.mockResolvedValue(true);
+
+    await expect(getSession()).resolves.toEqual({ userId: USER_ID, role: 'admin' });
+    expect(accountHoldsPasskeyMock).toHaveBeenCalledWith(USER_ID);
+  });
+
+  it('asks after a passkey only for staff with two-factor off', async () => {
+    getSessionMock.mockResolvedValue(betterAuthSession('admin'));
+    await expect(getSession()).resolves.toEqual({ userId: USER_ID, role: 'admin' });
+
+    getSessionMock.mockResolvedValue(betterAuthSession('user', true, new Date(), IN_FORCE, false));
+    await expect(getSession()).resolves.toEqual({ userId: USER_ID, role: 'user' });
+
+    expect(accountHoldsPasskeyMock).not.toHaveBeenCalled();
+  });
+
+  // A second step would not make a curator a keeper.
+  it('answers a curator without a second factor at the keepers guard with the forbidden page', async () => {
+    getSessionMock.mockResolvedValue(gated('curator'));
+
+    await expect(requireAdminSession()).rejects.toThrow('forbidden');
   });
 });
 

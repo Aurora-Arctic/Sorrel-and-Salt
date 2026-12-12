@@ -63,7 +63,7 @@ export type SeedUser = Pick<
  */
 export type FixtureUser = Pick<
   typeof users.$inferInsert,
-  'name' | 'email' | 'role' | 'canCreateWorkspace' | 'emailVerified'
+  'name' | 'email' | 'role' | 'canCreateWorkspace' | 'emailVerified' | 'twoFactorEnabled'
 > & { id: string };
 
 export type SeedWorkspace = Pick<typeof workspaces.$inferInsert, 'name'> & { id: string };

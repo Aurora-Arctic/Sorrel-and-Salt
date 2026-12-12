@@ -13,12 +13,15 @@ export interface Session extends AuditSession {
   role: UserRole;
   /** `assertMembership` refuses such a session every coven. */
   emailUnverified?: true;
+  /** The staff role held back while `role` reads `user`. */
+  awaitingSecondFactor?: 'admin' | 'curator';
 }
 
 export interface SessionAccount {
   id: string;
   role?: unknown;
   emailVerified?: unknown;
+  twoFactorEnabled?: unknown;
 }
 
 // `sessionFresh` stays off the service-level session: pages read it and services never do (claude-docs/components/sign-in-methods.md).

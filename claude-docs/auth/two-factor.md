@@ -55,6 +55,18 @@ that holds a password, and the plugin refuses `/two-factor/enable` from an
 account without one, so no account with two-factor on is ever without a
 password.
 
+### Staff need a second step
+
+A Keeper or Curator uses the staff areas only while the account holds two-factor or a passkey. The check runs each time the session is read, not when the role is granted. A Keeper may still make an account with neither a Keeper or a Curator; that account is held back until it adds one.
+
+- **One file builds every session.** `src/lib/session-builder.ts` turns Better Auth's user row into the service-level `Session`, for the session reader (`src/lib/request-session.ts`) and for the three places `src/lib/auth.ts` acts for an account. Its `userSession` builds the fixed signed-out sender's session. `tests/guards/session-construction.test.ts` fails a `Session` built anywhere else.
+- **A held-back account acts as a user.** A staff account with `two_factor_enabled` false and no passkey gets `role: 'user'`, and `awaitingSecondFactor` names the role it holds. So every reader of `session.role` sees no staff power without being changed. The passkey lookup (`accountHoldsPasskey` in the identity module) runs only for a staff account with two-factor off.
+- **The checks say why they refuse.** `assertCurator` throws `SecondFactorRequired`, a kind of `Forbidden`, for either held role. `assertSiteAdmin` throws it for a held-back Keeper, and a plain `Forbidden` for a held-back Curator, since a second step would not make a Curator a Keeper. GraphQL answers `SecondFactorRequired` with the code `SECOND_FACTOR_REQUIRED`; a field refused by its `admin` or `curator` scope still answers `FORBIDDEN`.
+- **The staff pages refuse the account.** `requireAdminSession` and `requireCuratorSession` answer `SecondFactorRequired` as they answer any `Forbidden`, with the 403 page.
+- **The links stay.** The viewer's `canCurate`, the help pages' staff link and the landing after sign-in read the held role. So the top bar still shows the Curator and Keepers links, and following one leads to the refusal.
+- **A held-back Keeper is not promoted again.** The primary-admin promotion counts `awaitingSecondFactor === 'admin'` as already a Keeper.
+- **Fixtures hold two-factor.** Fixtures E and F and the e2e `signInAs` staff accounts have it on, so tests that do not test the gate reach the staff areas. Tests: `tests/lib/request-session.test.ts`, `tests/modules/identity/services/site-admin.test.ts`, `tests/db/staff-second-factor.test.ts` and `tests/e2e/staff-second-factor.spec.ts`.
+
 ### Wrong codes
 
 Wrong codes are held by the plugin's own lockout, not by the password count

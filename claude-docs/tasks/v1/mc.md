@@ -928,17 +928,37 @@ _Acceptance criteria:_
 - `npm audit` stays as it is: it reports and does not fail the build, by the owner's decision.
 - `npm run format:check` and `npm run lint` pass.
 
-**MC.57 — Decide Two-Factor For Keepers And Curators** · 3h
+**MC.57 — Require Two-Factor Or A Passkey For Keepers And Curators** · 4h
 
-_Story:_ As the site owner, I want a decision on requiring a second step for Keepers and Curators, so that staff accounts are held to the standard I choose.
+_Story:_ As the site owner, I want Keepers and Curators to have a second factor before they use the staff areas, so that one stolen password cannot change what everyone else reads.
 
-Minted from the security audit (M17.34). Finding: SEC-6; it is in `claude-docs/audits/security.md`. Two-factor is optional for everyone, staff included, and a provider or passkey sign-in never asks for it. The docs record this as by design.
+Minted from the security audit (M17.34). Finding: SEC-6; it is in `claude-docs/audits/security.md`. Two-factor was optional for everyone, staff included. The owner chose to require it for staff, checked when the staff areas are used, not when a role is granted.
+
+A second factor here means the account has two-factor authentication turned on (`users.two_factor_enabled`) or holds at least one passkey. It is a fact about the account, not about this sign-in: a provider or passkey sign-in on an account with two-factor turned on passes. A staffer without one is called gated below.
+
+The gate page (`/account/second-factor-required`) has a heading, a paragraph, a primary action to set up two-factor (`/account/sign-in#two-factor`), a secondary action to set up a passkey (`/account/sign-in#passkeys`), and a quiet link to the home page. For an account with no password, the two-factor action is replaced by a line and a link to set a password (`/account/sign-in`), and the passkey action becomes the primary one. The mocks are `a-gate.html` and `a2-gate-provider-only.html`. The owner's words:
+
+- Heading: "Add A Second Step To Sign In"
+- Paragraph: "The Keepers and Curator areas change what everyone else reads. To open them, add two-factor authentication or a passkey to your account."
+- No-password line: "Your account has no password, and two-factor needs one. Set up a passkey, or set a password first."
 
 _Acceptance criteria:_
 
-- The owner has chosen to require two-factor or a passkey for Keepers and Curators, or to leave it optional.
-- If required, granting either role to an account without one is refused, and a test fails with the check removed.
-- `claude-docs/auth/two-factor.md` states the decision.
+- A gated Keeper or Curator who opens `/keepers`, `/curator` or `/help/staff` is redirected to `/account/second-factor-required`, not shown a 403 page.
+- The same account reaches those pages once two-factor is turned on, and again once it holds a passkey with two-factor off.
+- `assertCurator` and `assertSiteAdmin` refuse a gated Keeper or Curator with `SecondFactorRequired`, a subclass of `Forbidden`, and a test fails with the check removed.
+- GraphQL answers that refusal with the code `SECOND_FACTOR_REQUIRED`; a field refused by its `admin` or `curator` scope still answers `FORBIDDEN`.
+- A gated staffer's session holds no staff power: its role reads as `user`, and a separate field names the staff role the account holds. Every other session is built as before.
+- The passkey lookup runs only for a Keeper or Curator with two-factor off.
+- A `Session` is built in one place, `src/lib/session-builder.ts`, and a guard test fails a second place.
+- A gated staffer still sees the Keepers and Curator links in the top bar and the account menu.
+- Granting a site role is unchanged: a Keeper can still make an account with no second factor a Keeper or a Curator.
+- The gate page is built on `NarrowPanelPage`, as `AccessPausedPage` is, calls `requireSession()`, and is listed in `src/lib/page-routes.ts`.
+- The gate page shows the actions described above, and the no-password variant shows the passkey and set-a-password actions and no two-factor action.
+- An account that already has a second factor, or holds no staff role, and opens the gate page is redirected to `/`.
+- The gate page passes the axe check in Playwright.
+- Fixtures E and F, the seeded staff accounts, and the staff test factories have two-factor turned on, so tests that do not test the gate still reach the staff areas.
+- `claude-docs/auth/two-factor.md`, `claude-docs/auth/admin-guard.md`, `claude-docs/auth/admin-bootstrap.md`, and `claude-docs/audits/security.md` (SEC-6) state the rule, and `claude-docs/design-decisions/` records it.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.58 — Hash The Lockout-Mail Reset Token** · 2h
