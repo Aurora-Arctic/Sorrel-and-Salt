@@ -36,8 +36,8 @@ references:
       - colours
       - folkNames
   - source: kynes-plants
-    locator: under "Lichen"
-    nameBasis: unaudited
+    locator: under "Lichen" (Usnea)
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -46,8 +46,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 900
-    nameBasis: unaudited
+    locator: p. 900, which prints Usnea
+    nameBasis: stated
     supports:
       - safetyNotes
       - folkNames
@@ -55,16 +55,17 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 900
-        nameBasis: unaudited
+        locator: p. 900, which prints Usnea
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Lichen"
-        nameBasis: unaudited
+        locator: under "Lichen" (Usnea)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 4334f62179eecb1936dfea0dc55af6ac0ff099ab5481b61940363905e903b203
+seedUpdate: e90e5a803837a9783e09965ceecb36862d5b51f8597e39eb390aef8e866d6f25
+overwriteEditor: true
 ---
 
 # Beard Lichen

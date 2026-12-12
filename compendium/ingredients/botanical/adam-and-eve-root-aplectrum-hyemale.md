@@ -29,8 +29,8 @@ categories:
   - Luck
 references:
   - source: kynes-plants
-    locator: under "Orchid"
-    nameBasis: unaudited
+    locator: under "Orchid" (Aplectrum hyemale)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,11 +52,12 @@ variants:
   - form: Root
     references:
       - source: kynes-plants
-        locator: under "Orchid"
-        nameBasis: unaudited
+        locator: under "Orchid" (Aplectrum hyemale)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 78c3563c27d2a4263dbff990d9456727532ebe70e15fae4b1a56936dc1115224
+seedUpdate: 40112ef53ac156ea67fc9a9ed84e7a85cd94f3fe805a2de41a8e861c8e3fd3d8
+overwriteEditor: true
 ---
 
 # Adam and Eve Root

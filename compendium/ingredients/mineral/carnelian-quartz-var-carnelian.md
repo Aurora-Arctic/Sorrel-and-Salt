@@ -40,7 +40,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 80; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Carnelian
+    resolvedBy: wikipedia-carnelian
     supports:
       - elements
       - celestialBodies
@@ -96,7 +98,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 80
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Carnelian
+        resolvedBy: wikipedia-carnelian
         supports:
           - form
           - description

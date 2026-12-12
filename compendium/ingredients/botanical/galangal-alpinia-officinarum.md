@@ -57,7 +57,9 @@ substitutes:
 references:
   - source: cunningham-herbs
     locator: under "Galangal"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: GALANGAL (Alpina officinalum or A. galanga)
+    resolvedBy: wikipedia-alpinia-officinarum
     supports:
       - elements
       - celestialBodies
@@ -66,8 +68,8 @@ references:
       - substitutes
       - description
   - source: kynes-plants
-    locator: under "Galangal"
-    nameBasis: unaudited
+    locator: under "Galangal" (A. officinarum)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -77,14 +79,15 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 52–53
-    nameBasis: unaudited
+    locator: pp. 52–53, which prints Alpinia officinarum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: grieve-galangal
-    nameBasis: unaudited
+    locator: prints Alpinia officinarum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -95,18 +98,19 @@ variants:
     description: The rhizome is sold whole, sliced or powdered. Kynes carries a piece as an amulet to overcome injustice and win in court.
     references:
       - source: kynes-plants
-        locator: under "Galangal"
-        nameBasis: unaudited
+        locator: under "Galangal" (A. officinarum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 52
-        nameBasis: unaudited
+        locator: p. 52, which prints Alpinia officinarum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-galangal
-        nameBasis: unaudited
+        locator: prints Alpinia officinarum
+        nameBasis: stated
         supports:
           - form
   - form: Powder
@@ -114,16 +118,19 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Galangal"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: GALANGAL (Alpina officinalum or A. galanga)
+        resolvedBy: wikipedia-alpinia-officinarum
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Galangal"
-        nameBasis: unaudited
+        locator: under "Galangal" (A. officinarum)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: ed04681117a0f60378e4c82e6b4d352466e6cc390e0c5484404fcbc55b93fd63
+seedUpdate: 969532ea250a0faff276da7f17ba7234805618b07053b4ef725b7802adf83ebe
+overwriteEditor: true
 ---
 
 # Galangal

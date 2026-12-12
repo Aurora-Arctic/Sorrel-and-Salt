@@ -18,7 +18,6 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 153–154
-    nameBasis: unaudited
     supports:
       - elements
       - celestialBodies
@@ -27,7 +26,6 @@ references:
       - substitutes
       - description
   - source: wikipedia-brass
-    nameBasis: unaudited
     supports:
       - colours
       - description
@@ -36,11 +34,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 153–154
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-brass
-        nameBasis: unaudited
         supports:
           - form
   - form: Bell
@@ -48,7 +44,6 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 154
-        nameBasis: unaudited
         supports:
           - form
           - description
@@ -57,7 +52,6 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 154
-        nameBasis: unaudited
         supports:
           - form
           - description
@@ -65,7 +59,6 @@ variants:
     description: 'Brass pins turn up in witch bottles: one bottle found buried at a house threshold in Cornwall was analysed and held urine, a little alcohol and a human hair, along with brass pins from the late 1840s.'
     references:
       - source: wikipedia-witch-bottle
-        nameBasis: unaudited
         supports:
           - form
           - description

@@ -3283,7 +3283,6 @@ Hand-written submit, busy, failure then refresh blocks that D-106's hook would r
   - `src/db/repository/finders.ts:301` `findManyIncludingSoftDeleted` (+ barrel `index.ts:8`). Tests: `write.test.ts`, `finders.test.ts`, `tests/guards/soft-delete-finder-guard.test.ts`. Check the Rule 4 named list in `.claude/rules/database.md` before deleting; the guard test may need its fixture updated.
 - **Dead helper code in src used only by tests:**
   - `src/lib/utc.ts:69` `longMinuteInUtc`, `:74` `minuteInUtc` (test: `tests/lib/utc.test.ts`).
-  - `src/db/seed/compendium/guard.ts:575` `unauditedGrowth` (test: `tests/db/seed/compendium-files.test.ts`).
   - `src/db/seed/demo-coven-content.ts:205` `DEMO_COVEN_EXCEPTIONS` (test: `tests/db/seed/demo-coven.test.ts`).
   - `src/lib/impersonation.ts:7` `IMPERSONATION_PATHS` (test: `tests/lib/impersonation.test.ts`).
   - `src/lib/invitation-cards/layout.ts:62` `HEADLINE_MAX_LINES` (test: `tests/lib/invitation-cards/headline.test.ts`).

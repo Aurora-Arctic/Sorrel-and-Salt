@@ -32,7 +32,9 @@ references:
       - nomenclature
   - source: cunningham-herbs
     locator: under "Deerstongue"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Liatris odoratissima
+    resolvedBy: gbif-liatris-odoratissima
     supports:
       - elements
       - celestialBodies
@@ -41,8 +43,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Deer's Tongue"
-    nameBasis: unaudited
+    locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -54,7 +56,9 @@ references:
       - description
       - safetyNotes
   - source: grieve-deer-s-tongue
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Liatris odoratissima
+    resolvedBy: gbif-liatris-odoratissima
     supports:
       - folkNames
       - description
@@ -62,12 +66,14 @@ variants:
   - form: Leaf
     references:
       - source: grieve-deer-s-tongue
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Liatris odoratissima
+        resolvedBy: gbif-liatris-odoratissima
         supports:
           - form
       - source: kynes-plants
-        locator: under "Deer's Tongue"
-        nameBasis: unaudited
+        locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+        nameBasis: stated
         supports:
           - form
   - form: Seed
@@ -76,13 +82,14 @@ variants:
       - Love
     references:
       - source: kynes-plants
-        locator: under "Deer's Tongue"
-        nameBasis: unaudited
+        locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
-seedUpdate: 7ffc8d576e3d1e1d48b15e8a3e2daefa2767a36372aae84046a837f81d477986
+seedUpdate: c5cbe773f3a90867838812d6e5c96288833b5a5eac2837d7b5cf53fdab65364a
+overwriteEditor: true
 ---
 
 # Deer's Tongue

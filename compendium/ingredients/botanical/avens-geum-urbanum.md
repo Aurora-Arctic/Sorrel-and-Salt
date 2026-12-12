@@ -39,8 +39,8 @@ categories:
   - Hex-Breaking
 references:
   - source: cunningham-herbs
-    locator: under "Avens"; p. 266
-    nameBasis: unaudited
+    locator: under "Avens" (Geum urbanum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -50,8 +50,8 @@ references:
       - folkNames
       - safetyNotes
   - source: kynes-plants
-    locator: under "Avens"
-    nameBasis: unaudited
+    locator: under "Avens" (Geum urbanum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -61,14 +61,17 @@ references:
       - categories
       - folkNames
   - source: grieve-avens
-    nameBasis: unaudited
+    locator: prints Geum urbanum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
   - source: culpeper-herbal
     locator: under "Avens"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: AVENS, CALLED ALSO COLEWORT, AND HERB BENNET
+    resolvedBy: wikipedia-geum-urbanum
     supports:
       - description
       - celestialBodies
@@ -84,12 +87,13 @@ variants:
   - form: Root
     references:
       - source: kynes-plants
-        locator: under "Avens"
-        nameBasis: unaudited
+        locator: under "Avens" (Geum urbanum)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-avens
-        nameBasis: unaudited
+        locator: prints Geum urbanum
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-geum-urbanum
@@ -102,8 +106,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Avens"
-        nameBasis: unaudited
+        locator: under "Avens" (Geum urbanum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -116,8 +120,8 @@ variants:
     description: The round, spiky seed heads, burrs that hook onto fur, are gathered and used to turn aside a jinx or other magic sent against you.
     references:
       - source: kynes-plants
-        locator: under "Avens"
-        nameBasis: unaudited
+        locator: under "Avens" (Geum urbanum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -125,7 +129,8 @@ variants:
         nameBasis: stated
         supports:
           - description
-seedUpdate: 2bb957b9cacc776d86380cdec3bc474bea297954b86979d113e4ddf2afc376f4
+seedUpdate: d0a780f657872979e6ee733fc3631f914ec150795c7920e4200bfb628f226924
+overwriteEditor: true
 ---
 
 # Avens

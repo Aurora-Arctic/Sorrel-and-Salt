@@ -15,8 +15,8 @@ categories:
   - Success
 references:
   - source: cunningham-crystals
-    locator: p. 113
-    nameBasis: unaudited
+    locator: p. 113, which prints MARBLE
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -24,7 +24,8 @@ references:
       - categories
       - description
   - source: wikipedia-marble
-    nameBasis: unaudited
+    locator: prints Marble
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -34,15 +35,16 @@ variants:
   - form: Stone
     references:
       - source: cunningham-crystals
-        locator: p. 113
-        nameBasis: unaudited
+        locator: p. 113, which prints MARBLE
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-marble
-        nameBasis: unaudited
+        locator: prints Marble
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 8b1214740f1221a169d24e5c89d881c95da15d7625ccca9e80d2d8d90f2d62e4
+seedUpdate: 429c3ef276c967e0d5344526eefe28128770c49c88505070aae70ba8b1d8cea9
 overwriteEditor: true
 ---
 

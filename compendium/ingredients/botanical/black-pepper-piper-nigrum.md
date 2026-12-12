@@ -30,8 +30,8 @@ categories:
   - Challenges
 references:
   - source: cunningham-herbs
-    locator: under "Pepper"; p. 266
-    nameBasis: unaudited
+    locator: under "Pepper" (Piper nigrum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -39,8 +39,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Pepper"
-    nameBasis: unaudited
+    locator: under "Pepper" (Piper nigrum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -50,13 +50,14 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 671–672; p. xxii
-    nameBasis: unaudited
+    locator: pp. 671–672, which prints Piper nigrum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: grieve-pepper
-    nameBasis: unaudited
+    locator: prints Piper nigrum
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -72,12 +73,13 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: p. 671
-        nameBasis: unaudited
+        locator: p. 671, which prints Piper nigrum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-pepper
-        nameBasis: unaudited
+        locator: prints Piper nigrum
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-black-pepper
@@ -89,13 +91,14 @@ variants:
     description: An essential oil can be extracted from crushed dried peppercorns. Grieve describes the volatile oil as colourless at first and yellowing with age, strong-smelling and less sharp to the taste than the peppercorn. Kynes diffuses a little of it in defensive magic when seeking justice, and to get things moving when stuck or facing a problem.
     references:
       - source: kynes-plants
-        locator: under "Pepper"
-        nameBasis: unaudited
+        locator: under "Pepper" (Piper nigrum)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-pepper
-        nameBasis: unaudited
+        locator: prints Piper nigrum
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-black-pepper
@@ -103,7 +106,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 6de3cda729a56fd396de838a6217195102905e23580d750922ba7db124e725c7
+seedUpdate: a3c90a3e1dba5fb5a20cf574d51ba0ff6bda63b7e01077234098e6296f030d46
+overwriteEditor: true
 ---
 
 # Black Pepper

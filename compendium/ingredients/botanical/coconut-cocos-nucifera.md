@@ -97,8 +97,8 @@ variants:
     description: Coconut oil comes from the white flesh lining the nut. The refined, or fractionated, oil has neither scent nor colour; the unrefined, or virgin, oil is pale or whitish yellow, smells of coconut and turns solid below about 21 °C. It keeps almost indefinitely and is a common base for herb-infused salves.
     references:
       - source: kynes-remedies
-        locator: pp. 243–244
-        nameBasis: unaudited
+        locator: pp. 243–244, which prints Cocos nucifera
+        nameBasis: stated
         supports:
           - form
           - description
@@ -117,7 +117,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e0c2e3ad8b3683662e7a815c722ac2685ecd631ba6e16db5778789878485a471
+seedUpdate: 2c2f088ef04647768460df10100523539012461cbff407b0424c348713827573
+overwriteEditor: true
 ---
 
 # Coconut

@@ -20,14 +20,12 @@ references:
       - deities
       - categories
   - source: wikipedia-dried-cat
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Dried cat
+    resolvedBy: wikipedia-cat
     supports:
       - description
       - deities
-  - source: wikipedia-witch-bottle
-    nameBasis: unaudited
-    supports:
-      - description
 variants:
   - form: Specimen
     description: A dried or mummified cat, hidden inside the walls or structure of a building, a custom found since at least the early modern period in the British Isles, northern Europe and North America, often in houses that also hold concealed shoes and witch bottles. Some cats were posed as if attacking, or laid with dried rats, mice or birds. The practice was meant to bring good luck, or to ward off evil spirits and protect the building and the people in it. Study of the cats recovered shows that most were placed there after death rather than walled up alive.
@@ -36,16 +34,13 @@ variants:
       - Warding
     references:
       - source: wikipedia-dried-cat
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dried cat
+        resolvedBy: wikipedia-cat
         supports:
           - form
           - description
           - categories
-      - source: wikipedia-witch-bottle
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
   - form: Claw
     description: A cat can push its claws out and draw them back. At rest they lie sheathed in the skin and fur around the toe pads, which keeps them sharp, and those of the forefeet are usually the sharper. Most cats have five claws on each front paw and four on each hind paw, and a cat sheds the outer layer of its claw sheaths when it scratches a rough surface.
     references:
@@ -62,6 +57,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 672ff63c340746c85f45d44a4955a3917338cc093ba37d9febb831ef1d27dfca
+overwriteEditor: true
 ---
 
 # Cat

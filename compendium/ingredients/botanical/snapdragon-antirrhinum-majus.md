@@ -34,8 +34,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Snapdragon"; p. 266
-    nameBasis: unaudited
+    locator: under "Snapdragon" (Antirrhinum majus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -45,8 +45,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Snapdragon"
-    nameBasis: unaudited
+    locator: under "Snapdragon" (Antirrhinum majus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -62,7 +62,9 @@ references:
       - description
       - folkNames
   - source: grieve-snapdragon
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+    resolvedBy: wikipedia-antirrhinum-majus
     supports:
       - canonicalName
       - description
@@ -79,15 +81,15 @@ variants:
       - purple
     references:
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -95,14 +97,14 @@ variants:
     description: The fruit is a small capsule shaped like a skull, holding many tiny seeds. Cunningham says the seed worn at the neck keeps you from being bewitched, and Kynes has a little pouch of seeds carried as a charm against lies around someone who has deceived you before.
     references:
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -116,36 +118,41 @@ variants:
       - green
     references:
       - source: grieve-snapdragon
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+        resolvedBy: wikipedia-antirrhinum-majus
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: The seeds are pressed for a fixed oil that Grieve reports as nearly the equal of olive oil, and for which the plant was once grown in Russia. Kynes lists the seed oil among the forms on sale.
     references:
       - source: grieve-snapdragon
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+        resolvedBy: wikipedia-antirrhinum-majus
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: cbf0ac12ed5ab6de562553f5368dda639c851735d113113300ef1a15e3f26617
+seedUpdate: 19f353e0fef819f1e83c117a67492823821325052f7dc56649feb1979606c5d7
+overwriteEditor: true
 ---
 
 # Snapdragon

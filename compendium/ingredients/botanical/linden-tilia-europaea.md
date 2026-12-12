@@ -51,8 +51,8 @@ categories:
   - Transformation
 references:
   - source: cunningham-herbs
-    locator: under "Linden"; p. 266
-    nameBasis: unaudited
+    locator: under "Linden" (Tilia europaea); p. 266
+    nameBasis: stated
     supports:
       - folkNames
       - elements
@@ -61,8 +61,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Linden"
-    nameBasis: unaudited
+    locator: under "Linden" (T. x europaea)
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -74,7 +74,9 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 869; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Tilia vulgaris Hayne
+    resolvedBy: wikipedia-tilia-europaea
     supports:
       - folkNames
       - safetyNotes
@@ -93,20 +95,22 @@ variants:
     references:
       - source: ahpa-safety
         locator: pp. 869–870
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Tilia vulgaris Hayne
+        resolvedBy: wikipedia-tilia-europaea
         supports:
           - form
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (Tilia europaea)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (T. x europaea)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,18 +124,20 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 869
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Tilia vulgaris Hayne
+        resolvedBy: wikipedia-tilia-europaea
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (Tilia europaea)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (T. x europaea)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -143,14 +149,14 @@ variants:
     description: Cunningham says linden bark carried on the person prevents drunkenness; Kynes records a piece of the bark kept in Poland as a talisman against magic and witches.
     references:
       - source: cunningham-herbs
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (Tilia europaea)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (T. x europaea)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -158,12 +164,13 @@ variants:
     description: Cunningham carves good-luck charms from linden wood, to be carried.
     references:
       - source: cunningham-herbs
-        locator: under "Linden"
-        nameBasis: unaudited
+        locator: under "Linden" (Tilia europaea)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: df0b16236a958d6c896bfa4f0b07e12d643f0b013bdd114255995099ad4e790d
+seedUpdate: 142c1351977c469fe53d857e98a06e8c9ad74ab34b2d4b5205ba76b98da13b62
+overwriteEditor: true
 ---
 
 # Linden

@@ -9,7 +9,14 @@ import { loadCompendium } from '@/db/seed/compendium/load';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
 
 import { wordsOf } from '../compendium-fixture';
-import { fileFor, fileOf, fixtureFolder, SAMPLEWORT, TESTWORT } from './files-fixture';
+import {
+  fileFor,
+  fileOf,
+  fixtureFolder,
+  markUnaudited,
+  SAMPLEWORT,
+  TESTWORT,
+} from './files-fixture';
 import type { RenderableEntryFile } from '../../../support/seed/types';
 import type { FixtureFolder } from './types';
 
@@ -168,31 +175,42 @@ describe('checkCompendiumFiles', () => {
     });
   });
 
-  describe('the legacy list', () => {
-    const unaudited = (listed: boolean) =>
-      issuesWith(
-        (testwort) => (testwort.entry.references[0].nameBasis = 'unaudited'),
-        (made) => {
-          if (listed) made.write('unaudited.txt', `${TESTWORT_PATH}\n`);
-        },
-      );
+  describe('unaudited', () => {
+    // A list file beside the entries, as the old allowance read it, so a list
+    // that still excused a file would turn the refusal into a pass.
+    const unaudited = (mark: (testwort: RenderableEntryFile) => void, listed: boolean) =>
+      issuesWith(mark, (made) => {
+        if (listed) made.write('unaudited.txt', `${TESTWORT_PATH}\n`);
+      });
+    const onEntry = (testwort: RenderableEntryFile) => markUnaudited(testwort.entry.references[0]);
+    const onForm = (testwort: RenderableEntryFile) =>
+      markUnaudited(testwort.entry.variants[0].references[0]);
 
-    it('refuses an unaudited citation in a file the list does not name, and takes one it does', () => {
-      expect(unaudited(false)).toEqual([
-        expect.stringContaining('unaudited.txt does not list the file'),
-      ]);
-      expect(unaudited(true)).toEqual([]);
+    it('refuses an unaudited citation on the entry, whether or not a list names the file', () => {
+      for (const listed of [false, true]) {
+        expect(unaudited(onEntry, listed), `listed: ${listed}`).toContainEqual(
+          expect.stringContaining(TESTWORT_PATH),
+        );
+      }
     });
 
-    it('refuses a listed file that carries no unaudited citation as a stale line', () => {
-      const issues = issuesWith(undefined, (made) =>
-        made.write('unaudited.txt', `${TESTWORT_PATH}\n`),
-      );
-      expect(issues).toEqual([
-        expect.stringContaining(
-          `unaudited.txt lists ${TESTWORT_PATH}, which carries no unaudited citation`,
-        ),
-      ]);
+    it('refuses an unaudited citation on a form, whether or not a list names the file', () => {
+      for (const listed of [false, true]) {
+        expect(unaudited(onForm, listed), `listed: ${listed}`).toContainEqual(
+          expect.stringContaining(TESTWORT_PATH),
+        );
+      }
+    });
+
+    it('takes the same file with its citations stated and resolved', () => {
+      const settled = issuesWith((testwort) => {
+        const citation = testwort.entry.references[0];
+        citation.nameBasis = 'resolved';
+        citation.headedAs = 'Testwort';
+        citation.resolvedBy = 'fixture-page';
+        expect(testwort.entry.variants[0].references[0].nameBasis).toBe('stated');
+      });
+      expect(settled).toEqual([]);
     });
   });
 

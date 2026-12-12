@@ -38,8 +38,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Columbine"
-    nameBasis: unaudited
+    locator: under "Columbine" (Aquilegia)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -48,8 +48,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Columbine"
-    nameBasis: unaudited
+    locator: under "Columbine" (Aquilegia)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -57,11 +57,6 @@ references:
       - folkNames
       - safetyNotes
       - toxic
-      - description
-  - source: northcote-herbs
-    locator: pp. 25, 62
-    nameBasis: unaudited
-    supports:
       - description
   - source: wikipedia-aquilegia
     nameBasis: stated
@@ -77,8 +72,8 @@ variants:
     description: The plant is carried, or rubbed between the hands, to bring courage and daring.
     references:
       - source: cunningham-herbs
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -88,16 +83,16 @@ variants:
     safetyNotes: Cunningham marks the seed as poison, and the ripe seeds contain toxins that are dangerous to the heart if eaten.
     references:
       - source: cunningham-herbs
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,14 +107,15 @@ variants:
     description: A few seedpods are steeped in olive oil, and the oil is used to dress candles for love spells.
     references:
       - source: kynes-plants
-        locator: under "Columbine"
-        nameBasis: unaudited
+        locator: under "Columbine" (Aquilegia)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 4998e86d84f40b9c1d4d5d0d4d1e7d147bc416e7e9676b164037e08ee84c19c4
+seedUpdate: 6b9d42abf38f6622913873e4f0f40dd9ad8da1b7b7d0f4035d03b5f89039ad03
+overwriteEditor: true
 ---
 
 # Columbine
 
-Columbines make up the genus Aquilegia, perennials of the buttercup family whose wild species range across the Northern Hemisphere and which cross so readily that gardens hold a great many varieties. They rise from slender woody rootstocks, with leaves divided into threes and nodding flowers whose five petals usually end in hollow, nectar-filled spurs pointing backwards. European species run to blue and purple, North American ones to red and yellow. The flowers name the plant: the Latin aquila, eagle, for the talon-like spurs, and columba, dove, for flowers likened to doves. The Saxons called it culverwort for the same reason, and Northcote notes that the old name culverkeys was at times given to it. Greek and Roman tradition linked it to Aphrodite and Venus, but its horn-shaped spurs later made it an emblem of cuckoldry in England, where giving a woman columbine was an insult, and Ophelia includes it among the flowers she hands out in Hamlet. Several North American peoples, by contrast, put the seeds in love charms. Its old name lion's herb comes from the belief that lions ate it for courage. Magically it is carried, or rubbed on the hands, for daring, and the crushed seeds serve as a love perfume or are kept in a pocket to steady the emotions.
+Columbines make up the genus Aquilegia, perennials of the buttercup family whose wild species range across the Northern Hemisphere and which cross so readily that gardens hold a great many varieties. They rise from slender woody rootstocks, with leaves divided into threes and nodding flowers whose five petals usually end in hollow, nectar-filled spurs pointing backwards. European species run to blue and purple, North American ones to red and yellow. The flowers name the plant: the Latin aquila, eagle, for the talon-like spurs, and columba, dove, for flowers likened to doves. The Saxons called it culverwort for the same reason. Greek and Roman tradition linked it to Aphrodite and Venus, but its horn-shaped spurs later made it an emblem of cuckoldry in England, where giving a woman columbine was an insult, and Ophelia includes it among the flowers she hands out in Hamlet. Several North American peoples, by contrast, put the seeds in love charms. Its old name lion's herb comes from the belief that lions ate it for courage. Magically it is carried, or rubbed on the hands, for daring, and the crushed seeds serve as a love perfume or are kept in a pocket to steady the emotions.

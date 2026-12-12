@@ -32,7 +32,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Senna"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Senna (Cassia marilandica or C. acutifolia)
+    resolvedBy: wikipedia-senna-plant
     supports:
       - description
       - elements
@@ -42,7 +44,7 @@ references:
       - categories
   - source: kynes-plants
     locator: under "Senna"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -51,8 +53,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 804–806; p. xxii
-    nameBasis: unaudited
+    locator: pp. 804–806, which prints Senna; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -64,7 +66,9 @@ references:
       - nomenclature
       - description
   - source: grieve-senna
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cassia acutifolia
+    resolvedBy: wikipedia-senna-alexandrina
     supports:
       - description
       - folkNames
@@ -73,18 +77,20 @@ variants:
     description: 'The dried leaflets are the senna of trade: brittle, greyish to yellowish green, with a faint smell Grieve likens to green tea and a sickly, sweetish taste. She advises powdering them only as needed, since the powder takes up damp and goes mouldy, and gives senna tea as the leaves infused with ginger in a covered vessel. Kynes puts dried leaves into counter-magic to clear away unwanted influences.'
     references:
       - source: ahpa-safety
-        locator: p. 804
-        nameBasis: unaudited
+        locator: p. 804, which prints Senna
+        nameBasis: stated
         supports:
           - form
       - source: grieve-senna
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cassia acutifolia
+        resolvedBy: wikipedia-senna-alexandrina
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Senna"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -93,24 +99,27 @@ variants:
     safetyNotes: Workers routinely exposed to senna pod dust have developed allergic reactions.
     references:
       - source: ahpa-safety
-        locator: pp. 804–805
-        nameBasis: unaudited
+        locator: pp. 804–805, which prints Senna
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: grieve-senna
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cassia acutifolia
+        resolvedBy: wikipedia-senna-alexandrina
         supports:
           - form
           - description
       - source: kynes-plants
         locator: under "Senna"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: fb5d71160776c857e0097652b454d038242d166b4f901efa8eb6955904e08752
+seedUpdate: f897a9e0c63af106d38e973cd907382d7ed8d374d153f23c909bfe43dd08d4ef
+overwriteEditor: true
 ---
 
 # Senna

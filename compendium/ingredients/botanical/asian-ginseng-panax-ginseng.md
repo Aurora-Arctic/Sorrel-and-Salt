@@ -22,8 +22,8 @@ categories:
   - Sexuality
 references:
   - source: kynes-plants
-    locator: under "Ginseng"
-    nameBasis: unaudited
+    locator: under "Ginseng" (P. ginseng)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -33,8 +33,8 @@ references:
       - folkNames
       - safetyNotes
   - source: ahpa-safety
-    locator: pp. 619–620; p. xxii
-    nameBasis: unaudited
+    locator: pp. 619–620, which prints Panax ginseng; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -50,13 +50,13 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 619
-        nameBasis: unaudited
+        locator: p. 619, which prints Panax ginseng
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Ginseng"
-        nameBasis: unaudited
+        locator: under "Ginseng" (P. ginseng)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-panax-ginseng
@@ -67,12 +67,13 @@ variants:
     description: 'Powdered dried root is sold alongside whole and sliced root, and it has a wishing spell of its own: take a handful to a favourite place outdoors, make the wish, and blow the powder away on the wind.'
     references:
       - source: kynes-plants
-        locator: under "Ginseng"
-        nameBasis: unaudited
+        locator: under "Ginseng" (P. ginseng)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: f4a6a21d50090aabdb7e06a501eeabec0eeb0b40176dd1a132cfbbdbff384690
+seedUpdate: 3542b92721c7d1b24a6ff1c2136ff491ec4c3af7e0823f8a9f1240d009b0ba82
+overwriteEditor: true
 ---
 
 # Asian Ginseng

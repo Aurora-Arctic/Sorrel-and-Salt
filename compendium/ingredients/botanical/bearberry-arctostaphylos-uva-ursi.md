@@ -40,8 +40,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Uva Ursa"; p. 266
-    nameBasis: unaudited
+    locator: under "Uva Ursa" (Arctostaphylos uva-ursi); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - categories
@@ -65,15 +65,16 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: pp. 79–80; p. xxii
-    nameBasis: unaudited
+    locator: pp. 79–80, which prints Arctostaphylos uva-ursi; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - description
       - safetyNotes
   - source: grieve-bearberry
-    nameBasis: unaudited
+    locator: prints Arctostaphylos Uva-Ursi
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -87,12 +88,13 @@ variants:
   - form: Leaf
     references:
       - source: ahpa-safety
-        locator: p. 79
-        nameBasis: unaudited
+        locator: p. 79, which prints Arctostaphylos uva-ursi
+        nameBasis: stated
         supports:
           - form
       - source: grieve-bearberry
-        nameBasis: unaudited
+        locator: prints Arctostaphylos Uva-Ursi
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -118,7 +120,8 @@ variants:
           - form
           - description
       - source: grieve-bearberry
-        nameBasis: unaudited
+        locator: prints Arctostaphylos Uva-Ursi
+        nameBasis: stated
         supports:
           - form
           - description
@@ -127,7 +130,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 69dfee512a34175eea3aad311fc765646595a49de561db94a4e7f061f568a518
+seedUpdate: 82b7dc5203089686627095835d5271268dbbadbf98506b7cb3b5e4bd02409317
+overwriteEditor: true
 ---
 
 # Bearberry

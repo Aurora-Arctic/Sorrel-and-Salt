@@ -33,8 +33,8 @@ categories:
   - Negativity
 references:
   - source: cunningham-herbs
-    locator: under "Aster"; p. 266
-    nameBasis: unaudited
+    locator: under "Aster" (Callistephus chinensis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -44,8 +44,8 @@ references:
       - categories
       - folkNames
   - source: kynes-plants
-    locator: under "Aster"
-    nameBasis: unaudited
+    locator: under "Aster" (Callistephus Chinensis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -67,13 +67,13 @@ variants:
       - purple
     references:
       - source: cunningham-herbs
-        locator: under "Aster"
-        nameBasis: unaudited
+        locator: under "Aster" (Callistephus chinensis)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Aster"
-        nameBasis: unaudited
+        locator: under "Aster" (Callistephus Chinensis)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-callistephus
@@ -81,7 +81,8 @@ variants:
         supports:
           - form
           - colours
-seedUpdate: 5f31fb0e21983dc95725069b1a509ec147085276bc733adaa04bd2bd6f60da46
+seedUpdate: a6b278d1e709b755a38095859d0c7541b9a691f420e274393644dd63865f4314
+overwriteEditor: true
 ---
 
 # Aster

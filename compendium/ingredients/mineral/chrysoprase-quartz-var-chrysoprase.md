@@ -36,7 +36,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 83
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Chrysoprase
+    resolvedBy: wikipedia-chrysoprase
     supports:
       - elements
       - celestialBodies
@@ -75,7 +77,9 @@ variants:
           - description
       - source: cunningham-crystals
         locator: p. 83
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Chrysoprase
+        resolvedBy: wikipedia-chrysoprase
         supports:
           - description
   - form: Charm
@@ -85,7 +89,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 83
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Chrysoprase
+        resolvedBy: wikipedia-chrysoprase
         supports:
           - form
           - description

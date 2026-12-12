@@ -10,7 +10,6 @@ categories:
   - Protection
 references:
   - source: wikipedia-florida-water
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
@@ -18,14 +17,12 @@ references:
       - categories
   - source: ahpa-safety
     locator: pp. 234, 236, 979
-    nameBasis: unaudited
     supports:
       - safetyNotes
 variants:
   - form: Perfume
     references:
       - source: wikipedia-florida-water
-        nameBasis: unaudited
         supports:
           - form
 ---

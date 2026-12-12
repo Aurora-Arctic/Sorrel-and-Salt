@@ -24,8 +24,8 @@ categories:
   - Secrets
 references:
   - source: kynes-plants
-    locator: under "Globeflower"
-    nameBasis: unaudited
+    locator: under "Globeflower" (Trollius europaeus)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -36,7 +36,8 @@ references:
       - description
       - categories
   - source: grieve-globe-flower
-    nameBasis: unaudited
+    locator: prints Trollius Europaeus
+    nameBasis: stated
     supports:
       - folkNames
       - description
@@ -47,19 +48,21 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Globeflower"
-        nameBasis: unaudited
+        locator: under "Globeflower" (Trollius europaeus)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: grieve-globe-flower
-        nameBasis: unaudited
+        locator: prints Trollius Europaeus
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
-seedUpdate: a66c35d43f46f5772baed5a8330753988559b65b44851715c2ac6c9ed9b4c569
+seedUpdate: e526207f218e07943de7d40edf74db5420bb9724f4d9fa9a8da22e7ab992c3b9
+overwriteEditor: true
 ---
 
 # Globeflower

@@ -1,12 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  checkCompendiumFiles,
-  releaseBranch,
-  RELEASE_BRANCHES,
-  unauditedGrowth,
-} from '@/db/seed/compendium/guard';
-import { loadCompendium, pathList } from '@/db/seed/compendium/load';
+import { checkCompendiumFiles, releaseBranch, RELEASE_BRANCHES } from '@/db/seed/compendium/guard';
+import { loadCompendium } from '@/db/seed/compendium/load';
 import { SOURCES } from '@/db/seed/sources';
 import { fromRoot } from '../../support/paths';
 
@@ -45,18 +40,35 @@ describe('the compendium files', () => {
     expect(locators.filter((locator) => /\bs\.\s*v\./i.test(locator))).toEqual([]);
   });
 
-  // The ratchet: the legacy list of unaudited files only shrinks.
-  // The baseline beside this test is the list as last committed; a line
-  // leaves both together, and none joins either.
-  describe('the unaudited list', () => {
-    const baseline = pathList(
-      readFileSync(fromRoot('tests/db/seed/compendium/unaudited-baseline.txt'), 'utf8'),
-    );
+  // Read as text, not through the loader: a file the parser refuses never reaches `loaded.files`.
+  describe('the citation audit', () => {
+    const entryTexts = (
+      readdirSync(fromRoot('compendium/ingredients'), {
+        recursive: true,
+        encoding: 'utf8',
+      }) as string[]
+    )
+      .filter((path) => path.endsWith('.md') && path !== 'base.md')
+      .map((path) => ({
+        path,
+        text: readFileSync(fromRoot('compendium/ingredients', path), 'utf8'),
+      }));
 
-    it('has not grown past its baseline', () => {
-      // The precondition: there is a list to hold to its baseline.
-      expect(loaded.unaudited.length).toBeGreaterThan(0);
-      expect(unauditedGrowth(loaded.unaudited, baseline)).toEqual([]);
+    it('has settled every citation: no entry file carries nameBasis unaudited', () => {
+      // The precondition: the scan found the entry files, and reads their name bases.
+      expect(entryTexts.length).toBeGreaterThanOrEqual(approved.length);
+      expect(entryTexts.some(({ text }) => /^\s*nameBasis: stated$/m.test(text))).toBe(true);
+      expect(
+        entryTexts
+          .filter(({ text }) => /^\s*nameBasis: unaudited$/m.test(text))
+          .map(({ path }) => path),
+      ).toEqual([]);
+    });
+
+    it('keeps no list of unaudited files, and no baseline for one', () => {
+      expect(existsSync(fromRoot('compendium/ingredients'))).toBe(true);
+      expect(existsSync(fromRoot('compendium/unaudited.txt'))).toBe(false);
+      expect(existsSync(fromRoot('tests/db/seed/compendium/unaudited-baseline.txt'))).toBe(false);
     });
   });
 });

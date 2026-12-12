@@ -47,8 +47,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Dittany"
-    nameBasis: unaudited
+    locator: under "Dittany" (Origanum dictamnus)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -64,8 +64,8 @@ variants:
     description: Kynes sells the leaves cut and dried, and burns a pinch of them as incense when working with spirits.
     references:
       - source: kynes-plants
-        locator: under "Dittany"
-        nameBasis: unaudited
+        locator: under "Dittany" (Origanum dictamnus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -73,12 +73,13 @@ variants:
     description: The dried flowers are sold cut, with the leaves. At Samhain, Kynes scatters the two together on the altar and towards the four directions of the circle as an aid to reaching the ancestors.
     references:
       - source: kynes-plants
-        locator: under "Dittany"
-        nameBasis: unaudited
+        locator: under "Dittany" (Origanum dictamnus)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 58396f17ad598dc7b20e365b9ca6091f7daddb87384521629e5ffe989c676d68
+seedUpdate: bc6c5a62114e151808ad6c6daa0707e736c82293f00a0a9eb378d64c8c2adec2
+overwriteEditor: true
 ---
 
 # Dittany of Crete

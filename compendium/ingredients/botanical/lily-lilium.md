@@ -66,8 +66,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 522
-    nameBasis: unaudited
+    locator: p. 522, which prints Lilium
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -82,8 +82,8 @@ variants:
     safetyNotes: Allergic reactions to the bulbs of Brown's lily, tiger lily and coral lily have been reported, and their safety in pregnancy and while nursing has not been established. In animals, lily bulb given by mouth lengthened sleep brought on by barbiturates.
     references:
       - source: ahpa-safety
-        locator: p. 522; p. xxii
-        nameBasis: unaudited
+        locator: p. 522, which prints Lilium; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
@@ -131,7 +131,8 @@ variants:
         nameBasis: stated
         supports:
           - colours
-seedUpdate: ae13dde01eae4d04c63944903ee363f9ca2a1dc5cd4e004bdc4b7c16e4dd20c2
+seedUpdate: d490639bf1b4f320605f8e07a797cf7f6a33ef103bcf934691739fb73cdeacd0
+overwriteEditor: true
 ---
 
 # Lily

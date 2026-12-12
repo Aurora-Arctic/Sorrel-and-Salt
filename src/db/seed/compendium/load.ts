@@ -8,16 +8,13 @@ import { NOMENCLATURE_KINDS } from '../../../modules/ingredients/schema/ingredie
 import type { SeedCompendiumFile, SeedWork } from '../types';
 import type { LoadedCompendium } from './types';
 
-// The compendium's files read as one shard: entry files under `ingredients/<nomenclature>/`, per-entry sources under `sources/`, and `unaudited.txt`.
+// The compendium's files read as one shard: entry files under `ingredients/<nomenclature>/` and per-entry sources under `sources/`.
 // Synchronous, as the seed and the guard both want the whole corpus first. Reports only what stops it reading (a stray file, an unknown folder, a non-citation source); parse-entry.ts and guard.ts judge content.
 
 export const COMPENDIUM_ROOT = 'compendium';
 
 /** The template a new file is copied from, skipped by name: it is not an entry. */
 const TEMPLATE_FILE = 'base.md';
-
-/** The file naming the entry files whose citations still carry `nameBasis: unaudited`, one path per line. */
-export const UNAUDITED_LIST = 'unaudited.txt';
 
 /** A source file's fields: `CitationFields`, every key named, nothing else, and the work's `scholarly` mark. */
 const citationFieldsSchema = z.strictObject({
@@ -117,20 +114,6 @@ function readSources(root: string, issues: string[]): Record<string, SeedWork> {
   return sources;
 }
 
-/** A list of paths, one per line, blank lines and `#` comments skipped: `unaudited.txt` and its ratchet's baseline. */
-export function pathList(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('#'));
-}
-
-function readUnaudited(root: string): string[] {
-  const path = join(root, UNAUDITED_LIST);
-  if (!existsSync(path)) return [];
-  return pathList(readFileSync(path, 'utf8'));
-}
-
 /**
  * Reads the compendium under `root` (relative to the working directory, or
  * absolute). Every file that parses is in `files` and in the one shard;
@@ -146,7 +129,6 @@ export function loadCompendium(root: string = COMPENDIUM_ROOT): LoadedCompendium
     files,
     sources,
     shards: [{ name: 'compendium', sources, entries: files.map((file) => file.entry) }],
-    unaudited: readUnaudited(absolute),
     issues,
   };
 }

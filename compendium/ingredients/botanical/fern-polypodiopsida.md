@@ -70,7 +70,9 @@ variants:
           - description
       - source: northcote-herbs
         locator: p. 185
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Fern-seed
+        resolvedBy: wikipedia-fern
         supports:
           - description
       - source: wikipedia-fern

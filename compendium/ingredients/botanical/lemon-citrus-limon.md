@@ -70,8 +70,8 @@ references:
       - categories
       - folkNames
   - source: ahpa-safety
-    locator: pp. 236–237; p. xxii
-    nameBasis: unaudited
+    locator: pp. 236–237, which prints Citrus limon; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -113,8 +113,8 @@ variants:
     safetyNotes: The peel contains furanocoumarins that can cause a phototoxic skin reaction when applied before sun exposure.
     references:
       - source: ahpa-safety
-        locator: p. 236; p. xxii
-        nameBasis: unaudited
+        locator: p. 236, which prints Citrus limon; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -142,8 +142,8 @@ variants:
     safetyNotes: Allergic contact dermatitis from lemon peel oil has been reported in perfume-factory workers, and one case of allergy to the oil was confirmed by patch testing. Oxypeucedanin, a compound in the oil, darkened the skin of guinea pigs in a phototoxicity study.
     references:
       - source: ahpa-safety
-        locator: pp. 236–237
-        nameBasis: unaudited
+        locator: pp. 236–237, which prints Citrus limon
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: kynes-plants
@@ -199,7 +199,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 9f688f7dd7d19168b340cf7ec8571972c206089999b37ac6a492a1066940b680
+seedUpdate: a81b4a3b625c512163f95177d318c9e4fec8fed146d92dbc5b34e1735c6c69b9
+overwriteEditor: true
 ---
 
 # Lemon

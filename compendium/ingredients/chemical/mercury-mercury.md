@@ -19,8 +19,8 @@ categories:
   - Protection
 references:
   - source: cunningham-crystals
-    locator: pp. 166–167
-    nameBasis: unaudited
+    locator: pp. 166–167, which prints MERCURY
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -43,15 +43,16 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: pp. 166–167
-        nameBasis: unaudited
+        locator: pp. 166–167, which prints MERCURY
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-mercury-element
         nameBasis: stated
         supports:
           - form
-seedUpdate: 22138822df91d5be5fcfa95b8403003ec1c19906a95e4250d282af8c2a10e582
+seedUpdate: c19576d28728a04bbe0bbbdbdc6cd70723c561236f79dc6d09ce48eb64c94f12
+overwriteEditor: true
 ---
 
 # Mercury

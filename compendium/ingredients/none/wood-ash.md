@@ -3,7 +3,6 @@ status: approved
 nomenclature: none
 references:
   - source: wikipedia-wood-ash
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
@@ -11,7 +10,6 @@ variants:
   - form: Ash
     references:
       - source: wikipedia-wood-ash
-        nameBasis: unaudited
         supports:
           - form
 ---

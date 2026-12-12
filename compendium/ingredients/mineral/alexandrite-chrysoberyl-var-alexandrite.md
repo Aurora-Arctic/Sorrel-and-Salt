@@ -18,13 +18,17 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 68
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Alexandrite
+    resolvedBy: wikipedia-chrysoberyl
     supports:
       - categories
       - description
   - source: hall-crystal-bible
     locator: 'under "Beryl: Chrysoberyl"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Beryl: Chrysoberyl (the page lists Alexandrite)'
+    resolvedBy: wikipedia-chrysoberyl
     supports:
       - colours
       - categories
@@ -42,7 +46,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Beryl: Chrysoberyl"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Beryl: Chrysoberyl (the page lists Alexandrite)'
+        resolvedBy: wikipedia-chrysoberyl
         supports:
           - form
       - source: wikipedia-chrysoberyl

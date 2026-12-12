@@ -24,21 +24,25 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Tragacanth Gum"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Tragacanth Gum
+    resolvedBy: wikipedia-tragacanth
     supports:
       - description
       - elements
       - celestialBodies
       - categories
   - source: wikipedia-tragacanth
-    nameBasis: unaudited
+    locator: prints Astragalus
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - description
       - folkNames
   - source: grieve-tragacanth
-    nameBasis: unaudited
+    locator: prints Astragalus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -55,32 +59,38 @@ variants:
   - form: Resin
     references:
       - source: wikipedia-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
       - source: grieve-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
         locator: under "Tragacanth Gum"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Tragacanth Gum
+        resolvedBy: wikipedia-tragacanth
         supports:
           - form
   - form: Powder
     description: The dried flakes can be ground to a powder, and powders built on tragacanth were once called diatragacanth. Grieve records a compound tragacanth powder in the British Pharmacopoeia.
     references:
       - source: wikipedia-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-tragacanth
-        nameBasis: unaudited
+        locator: prints Astragalus
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 60cce95b2a5cc60ca43bbe2a18da43a229a8b19335024a245bb4c1658c5cbec4
+seedUpdate: bd27ae5579056e4910c14e343cac04194148b170e970e1412c5f231b2bfe1350
 overwriteEditor: true
 ---
 

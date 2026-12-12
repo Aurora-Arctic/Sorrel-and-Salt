@@ -34,8 +34,8 @@ substitutes:
   - name: Red Tourmaline
 references:
   - source: cunningham-crystals
-    locator: pp. 98–99; p. 190
-    nameBasis: unaudited
+    locator: pp. 98–99, which prints GARNET; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -45,13 +45,14 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Garnet"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-garnet
-    nameBasis: unaudited
+    locator: prints Garnet
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -71,7 +72,7 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Garnet"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
           - description
@@ -80,8 +81,8 @@ variants:
     description: Cunningham records that in the Middle Ages a lion was carved on a garnet, which was then carried to keep its bearer in good health, above all on journeys.
     references:
       - source: cunningham-crystals
-        locator: p. 99
-        nameBasis: unaudited
+        locator: p. 99, which prints Garnet
+        nameBasis: stated
         supports:
           - form
           - description
@@ -89,11 +90,12 @@ variants:
     description: Crushed garnet is a hard-wearing abrasive. Wikipedia notes that garnet sand often takes the place of silica sand in blasting, is mixed with water at very high pressure to cut steel, and is used to filter water; much of it is gathered from beach sands on the coasts of India and Australia.
     references:
       - source: wikipedia-garnet
-        nameBasis: unaudited
+        locator: prints Garnet
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 811e087475d5339ba5bb10cb3eb5aef62bb563d55d8228b950e0e59fb193e05c
+seedUpdate: 51276dfa3d733447b1a96e9a02f1b558e7a9bba620e681c32c80fe17f1b0e713
 overwriteEditor: true
 ---
 

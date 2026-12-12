@@ -33,8 +33,8 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Arnica"
-    nameBasis: unaudited
+    locator: under "Arnica" (Arnica montana)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -45,15 +45,16 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: pp. 87–88; p. xxii
-    nameBasis: unaudited
+    locator: pp. 87–88, which prints Arnica montana; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
       - toxic
   - source: grieve-arnica
-    nameBasis: unaudited
+    locator: prints Arnica montana
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -72,17 +73,18 @@ variants:
       - yellow
     references:
       - source: ahpa-safety
-        locator: p. 87
-        nameBasis: unaudited
+        locator: p. 87, which prints Arnica montana
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Arnica"
-        nameBasis: unaudited
+        locator: under "Arnica" (Arnica montana)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-arnica
-        nameBasis: unaudited
+        locator: prints Arnica montana
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-arnica-montana
@@ -94,7 +96,8 @@ variants:
     description: The rhizome, dug in autumn once the leaves have died back and then dried. Grieve gives a tincture of the root as the British Pharmacopoeia preparation, where the United States used the flowers.
     references:
       - source: grieve-arnica
-        nameBasis: unaudited
+        locator: prints Arnica montana
+        nameBasis: stated
         supports:
           - form
           - description
@@ -104,16 +107,16 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 87
-        nameBasis: unaudited
+        locator: p. 87, which prints Arnica montana
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: Kynes dresses a candle with arnica oil for a love spell.
     references:
       - source: kynes-plants
-        locator: under "Arnica"
-        nameBasis: unaudited
+        locator: under "Arnica" (Arnica montana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -121,12 +124,13 @@ variants:
     description: For protection, Kynes sprinkles the seeds at the corners of a property while picturing their energy forming a dome of safety over it.
     references:
       - source: kynes-plants
-        locator: under "Arnica"
-        nameBasis: unaudited
+        locator: under "Arnica" (Arnica montana)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 81a3298f56531438ccfe4bb2ecc43a6b56d50b160e6deeafcd9a68cf18223c40
+seedUpdate: ee4e158b8bb0aaad58ba2bd329bdf4d61902074246a038b64fe713d23f9a1729
+overwriteEditor: true
 ---
 
 # Arnica

@@ -55,8 +55,8 @@ categories:
   - Growth
 references:
   - source: cunningham-herbs
-    locator: under "Birch"; p. 266
-    nameBasis: unaudited
+    locator: under "Birch" (Betula pendula); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -66,8 +66,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Birch"
-    nameBasis: unaudited
+    locator: under "Birch" (B. pendula)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -78,22 +78,12 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 134–135; p. xxii
-    nameBasis: unaudited
+    locator: pp. 134–135, which prints Betula pendula Roth; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
-  - source: culpeper-herbal
-    locator: under "The Birch Tree"
-    nameBasis: unaudited
-    supports:
-      - celestialBodies
-  - source: grieve-birch-common
-    nameBasis: unaudited
-    supports:
-      - description
-      - folkNames
   - source: wikipedia-betula-pendula
     nameBasis: stated
     supports:
@@ -102,18 +92,18 @@ references:
       - folkNames
 variants:
   - form: Bark
-    description: Kynes puts a few bits of the bark into a sachet to carry as a love charm. The papery outer bark is up to a fifth betulin and lights easily even when damp; slabs of it have roofed houses, strips have been woven into shoes and small boxes, and it was long used in tanning. Distilled, it yields the birch tar oil that gave Russia leather its smell.
+    description: Kynes puts a few bits of the bark into a sachet to carry as a love charm. The papery outer bark is up to a fifth betulin and lights easily even when damp; slabs of it have roofed houses, strips have been woven into shoes and small boxes, and it was long used in tanning.
     colours:
       - white
     references:
       - source: ahpa-safety
-        locator: p. 134
-        nameBasis: unaudited
+        locator: p. 134, which prints Betula pendula Roth
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Birch"
-        nameBasis: unaudited
+        locator: under "Birch" (B. pendula)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -124,54 +114,27 @@ variants:
           - form
           - description
           - colours
-      - source: grieve-birch-common
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
   - form: Leaf
-    description: The leaves smell pleasantly aromatic and taste bitter. Grieve records them taken as an infusion, birch tea, for gout, rheumatism and dropsy, and trusted to dissolve kidney stones; Culpeper prescribes the juice of the young leaves, or a water distilled from them, for stones of the kidney and bladder and as a wash for a sore mouth.
     references:
       - source: ahpa-safety
-        locator: p. 134
-        nameBasis: unaudited
+        locator: p. 134, which prints Betula pendula Roth
+        nameBasis: stated
         supports:
           - form
-      - source: grieve-birch-common
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-      - source: culpeper-herbal
-        locator: under "The Birch Tree"
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
   - form: Sap
-    description: In spring a strong flow of sap rises in the trunk and can be tapped. At about one per cent sugar it is drunk fresh, boiled down like maple syrup or fermented. Grieve gives a birch wine of March sap with honey, cloves and lemon peel, and Culpeper the distilled water drawn from a trunk bored with an auger.
+    description: In spring a strong flow of sap rises in the trunk and can be tapped. At about one per cent sugar it is drunk fresh, boiled down like maple syrup or fermented.
     references:
       - source: wikipedia-betula-pendula
         nameBasis: stated
         supports:
           - form
-          - description
-      - source: grieve-birch-common
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-      - source: culpeper-herbal
-        locator: under "The Birch Tree"
-        nameBasis: unaudited
-        supports:
           - description
   - form: Wood
     description: Cunningham records that birch twigs were used to strike the possessed and drive their spirits out, that the witches' broom was bound from them, and that cradles were once made of birch wood to protect the babies in them. Birch brushwood still makes besoms and racecourse jumps, and the pale timber goes into furniture, plywood, skis and kitchen utensils.
     references:
       - source: cunningham-herbs
-        locator: under "Birch"
-        nameBasis: unaudited
+        locator: under "Birch" (Betula pendula)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -180,9 +143,10 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 83f9e337c2fb9338dae76a95bb624b0feb25e4c713eeae04014afb0e8c090a68
+seedUpdate: a0928cf69d0b4e6a3561de8031089ce4541f34088cbfe8da89213d0bbb45b184
+overwriteEditor: true
 ---
 
 # Birch
 
-The silver birch is a slender deciduous tree of the birch family, Betulaceae, named for the white bark that peels from its trunk in papery flakes. It grows wild from western Europe to Siberia, Mongolia and Xinjiang, south to the Caucasus and northern Iran, and in the uplands of northern Morocco; as a pioneer it is among the first trees to take hold on bare or burnt ground. It is the national tree of Finland, where bunches of its leafy twigs are used to beat the skin in the sauna, and Grieve notes that Coleridge called it the Lady of the Woods. In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors; Siberian shamans used it in rites of purification and initiation. Branches set before Swedish houses at Walpurgis, or crossed twigs over English doorways, kept witches and enchantment away, though in medieval France witches were said to fly on birch and work weather magic with it. Cunningham counts it a cleansing tree, used to drive out spirits and to guard against lightning and the evil eye, and says the witch's broom was traditionally made of its twigs.
+The silver birch is a slender deciduous tree of the birch family, Betulaceae, named for the white bark that peels from its trunk in papery flakes. It grows wild from western Europe to Siberia, Mongolia and Xinjiang, south to the Caucasus and northern Iran, and in the uplands of northern Morocco; as a pioneer it is among the first trees to take hold on bare or burnt ground. It is the national tree of Finland, where bunches of its leafy twigs are used to beat the skin in the sauna. In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors; Siberian shamans used it in rites of purification and initiation. Branches set before Swedish houses at Walpurgis, or crossed twigs over English doorways, kept witches and enchantment away, though in medieval France witches were said to fly on birch and work weather magic with it. Cunningham counts it a cleansing tree, used to drive out spirits and to guard against lightning and the evil eye, and says the witch's broom was traditionally made of its twigs.

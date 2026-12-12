@@ -64,11 +64,6 @@ references:
       - toxic
       - folkNames
       - categories
-  - source: ahpa-safety
-    locator: p. 963
-    nameBasis: unaudited
-    supports:
-      - safetyNotes
   - source: wikipedia-jacobaea-vulgaris
     nameBasis: stated
     supports:
@@ -84,7 +79,9 @@ references:
       - folkNames
   - source: northcote-herbs
     locator: pp. 188–189
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Ragwort
+    resolvedBy: wikipedia-jacobaea-vulgaris
     supports:
       - description
 variants:
@@ -149,7 +146,8 @@ variants:
         resolvedBy: wikipedia-jacobaea-vulgaris
         supports:
           - description
-seedUpdate: 48b53201a00d73b8a7c6616f100b7071bb108ca7ce64aa123e61901c9c5727f5
+seedUpdate: 9a61aead08d1a916c840543e32f4d92992c33e5719e79834b089a3e91b68c296
+overwriteEditor: true
 ---
 
 # Ragwort

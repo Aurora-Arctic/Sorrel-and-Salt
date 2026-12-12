@@ -59,7 +59,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Chamomile, Roman"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Chamomile, Roman (Chameamelum nobile, Anthemisnobilis)
+    resolvedBy: wikipedia-chamaemelum-nobile
     supports:
       - description
       - elements
@@ -68,8 +70,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Chamomile"
-    nameBasis: unaudited
+    locator: under "Chamomile" (Chamaemelum nobile)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,8 +82,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 194–195; p. xxii
-    nameBasis: unaudited
+    locator: pp. 194–195, which prints Chamaemelum nobile; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -93,7 +95,9 @@ references:
       - description
       - folkNames
   - source: grieve-chamomiles
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Chamomiles (Botanical: Anthemis nobilis)'
+    resolvedBy: wikipedia-chamaemelum-nobile
     supports:
       - description
       - folkNames
@@ -109,19 +113,21 @@ variants:
       - Intuition
     references:
       - source: ahpa-safety
-        locator: p. 194
-        nameBasis: unaudited
+        locator: p. 194, which prints Chamaemelum nobile
+        nameBasis: stated
         supports:
           - form
       - source: grieve-chamomiles
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Chamomiles (Botanical: Anthemis nobilis)'
+        resolvedBy: wikipedia-chamaemelum-nobile
         supports:
           - form
           - description
           - colours
       - source: kynes-plants
-        locator: under "Chamomile"
-        nameBasis: unaudited
+        locator: under "Chamomile" (Chamaemelum nobile)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -137,7 +143,9 @@ variants:
     description: Grieve records the whole herb used mainly for herb beers, and also infused and cooled as a lotion for toothache, earache and neuralgia, or applied in hot fomentations.
     references:
       - source: grieve-chamomiles
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Chamomiles (Botanical: Anthemis nobilis)'
+        resolvedBy: wikipedia-chamaemelum-nobile
         supports:
           - form
           - description
@@ -148,7 +156,9 @@ variants:
       - blue
     references:
       - source: grieve-chamomiles
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Chamomiles (Botanical: Anthemis nobilis)'
+        resolvedBy: wikipedia-chamaemelum-nobile
         supports:
           - form
           - description
@@ -159,16 +169,17 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Chamomile"
-        nameBasis: unaudited
+        locator: under "Chamomile" (Chamaemelum nobile)
+        nameBasis: stated
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 195
-        nameBasis: unaudited
+        locator: p. 195, which prints Chamaemelum nobile
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 2bd847ae6d2de45d7690ecd33a95202f26a8a5f0025ecc7aae8a436669c2053a
+seedUpdate: affcd74c888ca279ba3a25b7260bda5a97d019d1e76ba7ee700ff9d92546234a
+overwriteEditor: true
 ---
 
 # Roman Chamomile

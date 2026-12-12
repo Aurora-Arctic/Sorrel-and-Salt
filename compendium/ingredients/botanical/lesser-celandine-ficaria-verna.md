@@ -30,8 +30,8 @@ categories:
   - Challenges
 references:
   - source: kynes-plants
-    locator: under "Celandine"
-    nameBasis: unaudited
+    locator: under "Celandine" (Ficaria verna)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -43,7 +43,9 @@ references:
       - categories
   - source: northcote-herbs
     locator: p. 169
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Lesser Celandine
+    resolvedBy: wikipedia-ficaria-verna
     supports:
       - description
   - source: wikipedia-ficaria-verna
@@ -60,8 +62,8 @@ variants:
       - green
     references:
       - source: kynes-plants
-        locator: under "Celandine"
-        nameBasis: unaudited
+        locator: under "Celandine" (Ficaria verna)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -75,8 +77,8 @@ variants:
     description: The roots carry clusters of small, knobbly tubers that break off easily and grow into new plants. By the doctrine of signatures their likeness to piles marked the plant as a cure for them. In Scotland the roots, thought to look like cows' udders, were hung in barns so the cows would give more milk and the fairies would leave it alone. Mesolithic hunter-gatherers in Europe ate the roots boiled, fried or roasted.
     references:
       - source: kynes-plants
-        locator: under "Celandine"
-        nameBasis: unaudited
+        locator: under "Celandine" (Ficaria verna)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -85,7 +87,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 13fa763351054db104f1c4165befd147f656696a2aa3b44a4549436cc1e2d99d
+seedUpdate: f1272f1af57b32ff18a84ea3a7c9eecdd1e378e544cea463b57efaeb3bfd3fb9
+overwriteEditor: true
 ---
 
 # Lesser Celandine

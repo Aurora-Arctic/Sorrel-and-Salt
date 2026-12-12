@@ -40,8 +40,8 @@ categories:
   - Adaptability
 references:
   - source: kynes-plants
-    locator: under "Snowdrop"
-    nameBasis: unaudited
+    locator: under "Snowdrop" (Galanthus nivalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -58,7 +58,8 @@ references:
       - description
       - folkNames
   - source: grieve-snowdrop
-    nameBasis: unaudited
+    locator: prints Galanthus nivalis
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -70,8 +71,8 @@ variants:
       - white
     references:
       - source: kynes-plants
-        locator: under "Snowdrop"
-        nameBasis: unaudited
+        locator: under "Snowdrop" (Galanthus nivalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,13 +87,14 @@ variants:
     toxic: true
     references:
       - source: grieve-snowdrop
-        nameBasis: unaudited
+        locator: prints Galanthus nivalis
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snowdrop"
-        nameBasis: unaudited
+        locator: under "Snowdrop" (Galanthus nivalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -101,7 +103,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: ce88f1e81c7de42bcae1244bf7cccf503b4373bcb826200fe5f29776fba78198
+seedUpdate: 4beabfe6bcc3f89440fb717336007ab780d15731b71afbdf6feadc8802d51d08
+overwriteEditor: true
 ---
 
 # Snowdrop

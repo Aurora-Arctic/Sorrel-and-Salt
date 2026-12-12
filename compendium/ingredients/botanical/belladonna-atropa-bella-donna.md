@@ -44,7 +44,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Belladonna"; "How to Read the Entries"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Belladonna (Atropa belladonna)
+    resolvedBy: wikipedia-atropa-bella-donna
     supports:
       - elements
       - celestialBodies
@@ -55,7 +57,9 @@ references:
       - toxic
   - source: kynes-plants
     locator: under "Nightshade"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Nightshade (Atropa belladonna)
+    resolvedBy: wikipedia-atropa-bella-donna
     supports:
       - elements
       - celestialBodies
@@ -67,13 +71,17 @@ references:
       - safetyNotes
   - source: ahpa-safety
     locator: pp. 112–113; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Atropa belladonna L.
+    resolvedBy: wikipedia-atropa-bella-donna
     supports:
       - folkNames
       - safetyNotes
       - toxic
   - source: grieve-nightshade-deadly
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Nightshade, Deadly (Botanical: Atropa belladonna)'
+    resolvedBy: wikipedia-atropa-bella-donna
     supports:
       - folkNames
       - description
@@ -91,11 +99,15 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 112
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Atropa belladonna L.
+        resolvedBy: wikipedia-atropa-bella-donna
         supports:
           - form
       - source: grieve-nightshade-deadly
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Nightshade, Deadly (Botanical: Atropa belladonna)'
+        resolvedBy: wikipedia-atropa-bella-donna
         supports:
           - form
   - form: Root
@@ -104,7 +116,9 @@ variants:
     safetyNotes: The root is the most poisonous part of the plant, holding up to about 1.3 per cent tropane alkaloids by fresh weight.
     references:
       - source: grieve-nightshade-deadly
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Nightshade, Deadly (Botanical: Atropa belladonna)'
+        resolvedBy: wikipedia-atropa-bella-donna
         supports:
           - form
           - description

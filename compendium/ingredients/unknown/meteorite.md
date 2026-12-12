@@ -12,14 +12,12 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 167–168
-    nameBasis: unaudited
     supports:
       - elements
       - folkNames
       - categories
       - description
   - source: wikipedia-meteorite
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -27,11 +25,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 167–168
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-meteorite
-        nameBasis: unaudited
         supports:
           - form
 seedUpdate: 0d24ba3950169faf625860e6802952fbf216d79918b1f48f24eb30861253b133

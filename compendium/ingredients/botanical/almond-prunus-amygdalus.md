@@ -80,11 +80,6 @@ references:
       - description
       - safetyNotes
       - toxic
-  - source: ahpa-safety
-    locator: pp. 702–703; p. xxii
-    nameBasis: unaudited
-    supports:
-      - safetyNotes
   - source: grieve-almonds
     nameBasis: resolved
     headedAs: Almonds
@@ -155,7 +150,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 8da2ae2e339ce725a385ead372bdb3c141280d04dd3f42458558732fb4480e30
+seedUpdate: 473244a09abc94039c3128f29ddac96a6087be71e1338043c0b309d872f62a9e
+overwriteEditor: true
 ---
 
 # Almond

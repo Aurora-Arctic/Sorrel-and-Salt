@@ -31,7 +31,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 118–120
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Onyx
+    resolvedBy: wikipedia-onyx
     supports:
       - elements
       - celestialBodies
@@ -86,7 +88,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 119
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Onyx
+        resolvedBy: wikipedia-onyx
         supports:
           - form
           - description

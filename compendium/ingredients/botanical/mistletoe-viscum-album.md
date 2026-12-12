@@ -61,8 +61,8 @@ categories:
   - Healing
 references:
   - source: cunningham-herbs
-    locator: under "Mistletoe"; p. 266
-    nameBasis: unaudited
+    locator: under "Mistletoe" (Viscum album); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -73,8 +73,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Mistletoe"
-    nameBasis: unaudited
+    locator: under "Mistletoe" (Viscum album)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -87,13 +87,14 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: p. 928; p. xxii
-    nameBasis: unaudited
+    locator: p. 928, which prints Viscum album; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: nccih-european-mistletoe
-    nameBasis: unaudited
+    locator: prints Viscum album
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-viscum-album
@@ -106,13 +107,13 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 928
-        nameBasis: unaudited
+        locator: p. 928, which prints Viscum album
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mistletoe"
-        nameBasis: unaudited
+        locator: under "Mistletoe" (Viscum album)
+        nameBasis: stated
         supports:
           - form
   - form: Berry
@@ -128,14 +129,14 @@ variants:
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Mistletoe"
-        nameBasis: unaudited
+        locator: under "Mistletoe" (Viscum album)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Mistletoe"
-        nameBasis: unaudited
+        locator: under "Mistletoe" (Viscum album)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -144,12 +145,13 @@ variants:
     description: Cunningham says a ring carved from mistletoe wood keeps sickness away from the one who wears it.
     references:
       - source: cunningham-herbs
-        locator: under "Mistletoe"
-        nameBasis: unaudited
+        locator: under "Mistletoe" (Viscum album)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 4a2237a68cfc61c0201845d83e32fc1b9796456588fc3761c9eb72cdc83138f9
+seedUpdate: 7bff4460702254e23f8eec3ced71304c10675937c4f64e8348d64b18d19854aa
+overwriteEditor: true
 ---
 
 # Mistletoe

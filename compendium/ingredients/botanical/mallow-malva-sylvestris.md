@@ -42,8 +42,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Mallow"; p. 266
-    nameBasis: unaudited
+    locator: under "Mallow" (Malva sylvestris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -52,8 +52,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Mallow"
-    nameBasis: unaudited
+    locator: under "Mallow" (Malva sylvestris)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -62,8 +62,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 546; p. xxii
-    nameBasis: unaudited
+    locator: p. 546, which prints Malva sylvestris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -82,13 +82,13 @@ variants:
       - purple
     references:
       - source: ahpa-safety
-        locator: p. 546
-        nameBasis: unaudited
+        locator: p. 546, which prints Malva sylvestris
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mallow"
-        nameBasis: unaudited
+        locator: under "Mallow" (Malva sylvestris)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -102,18 +102,18 @@ variants:
     description: 'The young leaves are eaten raw or cooked: steamed with garlic and tomatoes in Morocco, Tunisia and Palestine, and stewed in Egypt as khobeiza. Herbalists lay them on the skin in poultices to soften it. Cunningham steeps leaves and stems in vegetable shortening for a protective ointment, and Kynes burns a couple of leaves in the cauldron to counter hexes.'
     references:
       - source: ahpa-safety
-        locator: p. 546
-        nameBasis: unaudited
+        locator: p. 546, which prints Malva sylvestris
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Mallow"
-        nameBasis: unaudited
+        locator: under "Mallow" (Malva sylvestris)
+        nameBasis: stated
         supports:
           - description
       - source: kynes-plants
-        locator: under "Mallow"
-        nameBasis: unaudited
+        locator: under "Mallow" (Malva sylvestris)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-malva-sylvestris
@@ -125,8 +125,8 @@ variants:
     description: A ring of 10 to 12 segments about half a centimetre across, shaped like a tiny wheel of cheese and especially rich in mucilage. Kynes likens the fruits to little round moons and uses them in esbat rituals to draw on lunar energy.
     references:
       - source: kynes-plants
-        locator: under "Mallow"
-        nameBasis: unaudited
+        locator: under "Mallow" (Malva sylvestris)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -140,8 +140,8 @@ variants:
       - brown
     references:
       - source: kynes-plants
-        locator: under "Mallow"
-        nameBasis: unaudited
+        locator: under "Mallow" (Malva sylvestris)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-malva-sylvestris
@@ -150,7 +150,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: ca78e778ec3e54e0f31f3a354510260b1bab59c38b63059ac21caaa9dafbf3a5
+seedUpdate: 6b3cac38e82659505880def636c8637cb8d3b3ac82b4aa95087519d69948dff2
+overwriteEditor: true
 ---
 
 # Mallow

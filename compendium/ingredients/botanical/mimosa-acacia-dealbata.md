@@ -39,8 +39,8 @@ categories:
   - Prophetic Dreams
 references:
   - source: cunningham-herbs
-    locator: under "Mimosa"; p. 266
-    nameBasis: unaudited
+    locator: under "Mimosa" (Acacia dealbata); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -49,8 +49,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Mimosa"
-    nameBasis: unaudited
+    locator: under "Mimosa" (Acacia dealbata)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -72,8 +72,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Mimosa"
-        nameBasis: unaudited
+        locator: under "Mimosa" (Acacia dealbata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -83,7 +83,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 3ce78f227cc0f6c0c0f9c52fb521194f5381b9735dc1154cf51fc4290fae49c3
+seedUpdate: 5d4c45d63d6ce56c7653a9bdde5837d0766295ccd75a744fdcd78c7fe7c88683
+overwriteEditor: true
 ---
 
 # Mimosa

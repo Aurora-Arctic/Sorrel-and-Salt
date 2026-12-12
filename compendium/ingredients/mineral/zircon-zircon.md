@@ -30,8 +30,8 @@ substitutes:
   - identity: diamond
 references:
   - source: cunningham-crystals
-    locator: pp. 144–145; p. 190
-    nameBasis: unaudited
+    locator: pp. 144–145, which prints ZIRCON; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -61,7 +61,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c82fcf34a5d1df16959cc77e6df2c70d5843d5eefc46fb27ec27d2939e5854e2
+seedUpdate: 318700ff830295e71ccf8a8b05e48278d2a162f7d7847832c4c9720f02047cdf
+overwriteEditor: true
 ---
 
 # Zircon

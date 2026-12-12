@@ -81,7 +81,9 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "The Bramble, or Black-Berry Bush"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+    resolvedBy: wikipedia-blackberry
     supports:
       - celestialBodies
       - zodiacSigns
@@ -95,7 +97,9 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 754
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rubus fruticosus L.
+    resolvedBy: wikipedia-blackberry
     supports:
       - folkNames
   - source: wikipedia-blackberry
@@ -145,7 +149,9 @@ variants:
     references:
       - source: ahpa-safety
         locator: pp. 754–755; p. xxii
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rubus fruticosus L.
+        resolvedBy: wikipedia-blackberry
         supports:
           - form
           - safetyNotes
@@ -166,7 +172,9 @@ variants:
           - form
       - source: culpeper-herbal
         locator: under "The Bramble, or Black-Berry Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+        resolvedBy: wikipedia-blackberry
         supports:
           - description
       - source: grieve-blackberry
@@ -177,7 +185,7 @@ variants:
           - form
           - description
   - form: Stem
-    description: A bramble cane that arches over and roots its tip makes a loop credited with healing. Cunningham has the sufferer crawl backwards and then forwards through it three times, east to west, against boils, rheumatism and whooping cough; Grieve records children passed through it for hernia, and Northcote cites Markham drawing shrew-struck cattle under one. Kynes makes a wreath of prickly canes for protection, as one was hung in the rafters of a Guernsey barn to scratch any witch flying in, and notes canes laid on English graves to keep the dead in place.
+    description: A bramble cane that arches over and roots its tip makes a loop credited with healing. Cunningham has the sufferer crawl backwards and then forwards through it three times, east to west, against boils, rheumatism and whooping cough; Grieve records children passed through it for hernia. Kynes makes a wreath of prickly canes for protection, as one was hung in the rafters of a Guernsey barn to scratch any witch flying in, and notes canes laid on English graves to keep the dead in place.
     references:
       - source: cunningham-herbs
         locator: under "Blackberry"
@@ -202,11 +210,6 @@ variants:
         supports:
           - form
           - description
-      - source: northcote-herbs
-        locator: p. 198
-        nameBasis: unaudited
-        supports:
-          - description
       - source: wikipedia-blackberry
         nameBasis: stated
         supports:
@@ -223,11 +226,14 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Bramble, or Black-Berry Bush"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE BRAMBLE, OR BLACK-BERRY BUSH
+        resolvedBy: wikipedia-blackberry
         supports:
           - form
           - description
-seedUpdate: b75772d924fd78b45f75a6f5058b29b1eec946729657bfd3a3117ff177a22cea
+seedUpdate: 7ae0319982cd618361958e13c7f1d4462d370a9f16499fa6f03435ed9b5afdad
+overwriteEditor: true
 ---
 
 # Blackberry

@@ -32,8 +32,8 @@ categories:
   - Sexuality
 references:
   - source: cunningham-herbs
-    locator: under "Dodder"; p. 266
-    nameBasis: unaudited
+    locator: under "Dodder" (C. europaea); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -42,8 +42,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Dodder"
-    nameBasis: unaudited
+    locator: under "Dodder" (C. europaea)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -51,7 +51,8 @@ references:
       - categories
       - description
   - source: grieve-dodder
-    nameBasis: unaudited
+    locator: prints Cuscuta Europaea
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -69,14 +70,14 @@ variants:
     description: The thread-like stems, the "laces", are gathered by the handful and used as cords in knot magic, with the knots tied loosely.
     references:
       - source: cunningham-herbs
-        locator: under "Dodder"
-        nameBasis: unaudited
+        locator: under "Dodder" (C. europaea)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Dodder"
-        nameBasis: unaudited
+        locator: under "Dodder" (C. europaea)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -88,12 +89,13 @@ variants:
     description: The seeds are sold whole or powdered. To turn back magic worked against you, a cupful is held between the hands outdoors while an incantation is spoken or sung, then cast away while turning in a circle.
     references:
       - source: kynes-plants
-        locator: under "Dodder"
-        nameBasis: unaudited
+        locator: under "Dodder" (C. europaea)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: fef0214ba18692707bf6e88c564f6a7bb9cd84435a056bfbd110806bab6172aa
+seedUpdate: e5c86033f7fa6e14e34ed0456a7d2d8fdb3a5a492cdc5b86fac4885a5480a53e
+overwriteEditor: true
 ---
 
 # Dodder

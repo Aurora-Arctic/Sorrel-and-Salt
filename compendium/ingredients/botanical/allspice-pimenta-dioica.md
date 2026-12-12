@@ -71,8 +71,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 656; p. xxii
-    nameBasis: unaudited
+    locator: p. 656, which prints Pimenta dioica; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -96,8 +96,8 @@ variants:
       - name: Spice Bush
     references:
       - source: ahpa-safety
-        locator: p. 656
-        nameBasis: unaudited
+        locator: p. 656, which prints Pimenta dioica
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -151,7 +151,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 59ccb12030a4c6359604dcff6e19dca9c3ed794b025eb7bb539a20963bc72591
+seedUpdate: f59fe89f4145382f9bd690c12ae01183108bdc657fcc78bdad4b52fc79c92572
+overwriteEditor: true
 ---
 
 # Allspice

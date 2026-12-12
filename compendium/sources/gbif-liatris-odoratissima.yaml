@@ -1,0 +1,7 @@
+kind: web_page
+authors: GBIF Secretariat
+title: Liatris odoratissima (J.F.Gmel.) Michx.
+container: GBIF Backbone Taxonomy
+url: https://www.gbif.org/species/3112042
+accessed: '2026-12-12'
+note: 'Read through GBIF''s public species API, whose record for this name prints: taxonomicStatus "SYNONYM", accepted "Carphephorus odoratissimus (J.F.Gmel.) H.J.-C.Hebert".'

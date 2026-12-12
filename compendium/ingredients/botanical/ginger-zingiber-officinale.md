@@ -67,8 +67,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 948–949; p. xxii
-    nameBasis: unaudited
+    locator: pp. 948–949, which prints Zingiber officinale; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -84,8 +84,8 @@ variants:
     description: The rhizome, sold fresh, dried, grated or ground. Cunningham plants whole roots and grows them to attract money; Kynes lays a piece among the magical tools to consecrate and cleanse them.
     references:
       - source: ahpa-safety
-        locator: p. 948
-        nameBasis: unaudited
+        locator: p. 948, which prints Zingiber officinale
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -125,7 +125,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 3ee989fb166cf0f9e89fe29484d6a9a791cd7cf8e34bcb1b8a2ae36b7d1778a7
+seedUpdate: b9da76ba5146dc9b5ac07cb7b474eaf2ee71d296a31fee477dea441b4a7523c8
+overwriteEditor: true
 ---
 
 # Ginger

@@ -44,8 +44,8 @@ substitutes:
   - name: Yellow Tourmaline
 references:
   - source: cunningham-crystals
-    locator: p. 141; p. 190
-    nameBasis: unaudited
+    locator: p. 141, which prints TOPAZ; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -88,7 +88,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ba8715bbd687a7c7a5e6ca8e4d252f612e9acca3add602c4b41943ce5ddfdbce
+seedUpdate: 0bf9a55d1ab4c5ab1cd70dfb556cef4d1557603ecc54e23c972753f8daa42b17
+overwriteEditor: true
 ---
 
 # Topaz

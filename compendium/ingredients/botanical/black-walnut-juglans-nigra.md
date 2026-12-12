@@ -17,16 +17,16 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Walnut"
-    nameBasis: unaudited
+    locator: under "Walnut" (Juglans nigra)
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - description
       - categories
   - source: ahpa-safety
-    locator: pp. 485–486; p. xxii
-    nameBasis: unaudited
+    locator: pp. 485–486, which prints Juglans nigra; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -43,8 +43,8 @@ variants:
     description: 'The kernels are rich in fat and protein and go into ice cream, cakes, biscuits, fudge and pies, especially around the autumn holidays. Getting them out is hard work: the husk is often stripped by rolling the nuts underfoot on a driveway, and the thick, ridged shell is too tough for an ordinary nutcracker. The shells are used as an abrasive.'
     references:
       - source: kynes-plants
-        locator: under "Walnut"
-        nameBasis: unaudited
+        locator: under "Walnut" (Juglans nigra)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-juglans-nigra
@@ -56,8 +56,8 @@ variants:
     safetyNotes: The leaf is about 10% tannins.
     references:
       - source: ahpa-safety
-        locator: p. 485
-        nameBasis: unaudited
+        locator: p. 485, which prints Juglans nigra
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -65,7 +65,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: a72f40319e5a0079f4446eecba79f9d29925867e538b4fcf22ac720e3c3c7d9c
+seedUpdate: 4258789a4378160397bbceea8a1ce81aa67d6378ced92b8aa4852ca0a062604e
+overwriteEditor: true
 ---
 
 # Black Walnut

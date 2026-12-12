@@ -15,8 +15,8 @@ categories:
   - Protection
 references:
   - source: cunningham-crystals
-    locator: p. 152
-    nameBasis: unaudited
+    locator: p. 152, which prints ANTIMONY
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -36,15 +36,16 @@ variants:
   - form: Metal
     references:
       - source: cunningham-crystals
-        locator: p. 152
-        nameBasis: unaudited
+        locator: p. 152, which prints ANTIMONY
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-antimony
         nameBasis: stated
         supports:
           - form
-seedUpdate: 68722169b8cd8f63106548d0f9253f0cecd320fe2e02288202732e769b12cf8b
+seedUpdate: 00d904a0051f378b821302f655c4f06f70fd70cc7abcfc28742c03ff921f7974
+overwriteEditor: true
 ---
 
 # Antimony
