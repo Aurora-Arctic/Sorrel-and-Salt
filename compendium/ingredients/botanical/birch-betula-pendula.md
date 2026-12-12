@@ -102,7 +102,7 @@ references:
       - folkNames
 variants:
   - form: Bark
-    description: Kynes puts a few bits of the bark into a sachet to carry as a love charm. The papery outer bark is up to a fifth betulin and lights easily even when damp; slabs of it have roofed houses, strips have been woven into shoes and small boxes, and it was long used in tanning. Distilled, it yields the birch tar oil that gave Russia leather its smell.
+    description: Kynes puts a few bits of the bark into a sachet to carry as a love charm. The papery outer bark is up to a fifth betulin and lights easily even when damp. Slabs of it have roofed houses, strips have been woven into shoes and small boxes, and it was long used in tanning. Distilled, it yields the birch tar oil that gave Russia leather its smell.
     colours:
       - white
     references:
@@ -130,7 +130,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: The leaves smell pleasantly aromatic and taste bitter. Grieve records them taken as an infusion, birch tea, for gout, rheumatism, and dropsy, and trusted to dissolve kidney stones; Culpeper prescribes the juice of the young leaves, or a water distilled from them, for stones of the kidney and bladder and as a wash for a sore mouth.
+    description: The leaves smell pleasantly aromatic and taste bitter. Grieve records them taken as an infusion, birch tea, for gout, rheumatism, and dropsy, and trusted to dissolve kidney stones. Culpeper prescribes the juice of the young leaves, or a water distilled from them, for stones of the kidney and bladder and as a wash for a sore mouth.
     references:
       - source: ahpa-safety
         locator: p. 134
@@ -184,4 +184,4 @@ variants:
 
 # Birch
 
-The silver birch is a slender deciduous tree of the birch family, Betulaceae, named for the white bark that peels from its trunk in papery flakes. It grows wild from western Europe to Siberia, Mongolia, and Xinjiang, south to the Caucasus and northern Iran, and in the uplands of northern Morocco; as a pioneer it is among the first trees to take hold on bare or burnt ground. It is the national tree of Finland, where bunches of its leafy twigs are used to beat the skin in the sauna, and Grieve notes that Coleridge called it the Lady of the Woods. In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors; Siberian shamans used it in rites of purification and initiation. Branches set before Swedish houses at Walpurgis, or crossed twigs over English doorways, kept witches and enchantment away, though in medieval France witches were said to fly on birch and work weather magic with it. Cunningham counts it a cleansing tree, used to drive out spirits and to guard against lightning and the evil eye, and says the witch's broom was traditionally made of its twigs.
+The silver birch is a slender deciduous tree of the birch family, Betulaceae, named for the white bark that peels from its trunk in papery flakes. It grows wild from western Europe to Siberia, Mongolia, and Xinjiang, south to the Caucasus and northern Iran, and in the uplands of northern Morocco; as a pioneer it is among the first trees to take hold on bare or burnt ground. It is the national tree of Finland, where bunches of its leafy twigs are used to beat the skin in the sauna, and Grieve notes that Coleridge called it the Lady of the Woods. In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors. Siberian shamans used it in rites of purification and initiation. Branches set before Swedish houses at Walpurgis, or crossed twigs over English doorways, kept witches and enchantment away, though in medieval France witches were said to fly on birch and work weather magic with it. Cunningham counts it a cleansing tree, used to drive out spirits and to guard against lightning and the evil eye, and says the witch's broom was traditionally made of its twigs.

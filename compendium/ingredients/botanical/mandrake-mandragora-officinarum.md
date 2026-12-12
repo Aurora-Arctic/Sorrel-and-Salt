@@ -115,7 +115,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The thick, often forked root, whose human-like shape gave the plant its fame. Cunningham hangs it on the bedhead for protection in sleep, uses it as a poppet, sets silver coins beside it to double them, and wakes a dried root by leaving it undisturbed for three days and then soaking it overnight in warm water, which can then be sprinkled about the house to protect it. Kynes puts a root under the bed as a fertility charm.
+    description: The thick, often forked root, whose human-like shape gave the plant its fame. Cunningham hangs it on the bedhead for protection in sleep, uses it as a poppet, sets silver coins beside it to double them. Cunningham wakes a dried root by leaving it undisturbed for three days and then soaking it overnight in warm water, which can then be sprinkled about the house to protect it. Kynes puts a root under the bed as a fertility charm.
     toxic: true
     safetyNotes: The root is hallucinogenic and narcotic; eating it is likely to cause vomiting and diarrhoea, and large internal doses were said to bring on delirium and madness.
     references:

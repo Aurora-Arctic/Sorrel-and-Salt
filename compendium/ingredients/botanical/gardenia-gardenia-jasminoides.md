@@ -74,7 +74,7 @@ variants:
         supports:
           - form
   - form: Petal
-    description: Dried petals go into healing incenses and mixtures; Kynes sprinkles them on the altar when working with spirit guides.
+    description: Dried petals go into healing incenses and mixtures. Kynes sprinkles them on the altar when working with spirit guides.
     references:
       - source: cunningham-herbs
         locator: under "Gardenia"

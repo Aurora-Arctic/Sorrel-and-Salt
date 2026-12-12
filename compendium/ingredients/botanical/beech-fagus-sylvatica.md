@@ -100,7 +100,7 @@ references:
       - toxic
 variants:
   - form: Wood
-    description: Beech wood is fine and short in the grain and easy to work, finish, and glue, and goes into furniture, parquet flooring, mallets, bowls, and turned goods; it also ranks among the best firewoods. Magically, a stick carved with a wish is buried and left in the ground, a twig placed where it is plainly seen at home is said to promote stability, and the wood is carried to strengthen creativity.
+    description: Beech wood is fine and short in the grain and easy to work, finish, and glue, and goes into furniture, parquet flooring, mallets, bowls, and turned goods; it also ranks among the best firewoods. Magically, a stick carved with a wish is buried and left in the ground. A twig placed where it is plainly seen at home is said to promote stability. The wood is carried to strengthen creativity.
     references:
       - source: cunningham-herbs
         locator: under "Beech"
@@ -146,7 +146,7 @@ variants:
           - form
           - description
   - form: Nut
-    description: Beechnuts are small and three-sided, two to a woody, prickly husk. People have eaten them, in times of famine according to Grieve, and they were once ground into flour after soaking had drawn out the tannins. In England they were thought to give wisdom and were kept as amulets; a cluster is offered when seeking abundance, and a few are eaten to sharpen second sight.
+    description: Beechnuts are small and three-sided, two to a woody, prickly husk. People have eaten them, in times of famine according to Grieve, and they were once ground into flour after soaking had drawn out the tannins. In England they were thought to give wisdom and were kept as amulets. A cluster is offered when seeking abundance, and a few are eaten to sharpen second sight.
     toxic: true
     safetyNotes: The nuts contain tannins and alkaloids and are mildly toxic eaten in large amounts. Cunningham does not recommend large amounts of the nut for internal use.
     references:

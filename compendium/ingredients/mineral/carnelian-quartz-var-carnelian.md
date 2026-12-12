@@ -82,7 +82,7 @@ variants:
         supports:
           - form
   - form: Bead
-    description: Carnelian has been drilled and strung for thousands of years. Beads cut with many facets come from the Varna cemetery in Bulgaria, around the middle of the fifth millennium BC; bow drills bored it at Mehrgarh; and the Indus Valley Civilization made carnelian beads etched with white designs in the third millennium BC, some of which reached Susa.
+    description: Carnelian has been drilled and strung for thousands of years. Beads cut with many facets come from the Varna cemetery in Bulgaria, around the middle of the fifth millennium BC. Bow drills bored it at Mehrgarh. The Indus Valley Civilization made carnelian beads etched with white designs in the third millennium BC, some of which reached Susa.
     references:
       - source: wikipedia-carnelian
         nameBasis: stated

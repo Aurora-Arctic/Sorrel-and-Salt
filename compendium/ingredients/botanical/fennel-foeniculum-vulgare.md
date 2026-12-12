@@ -96,7 +96,7 @@ references:
       - description
 variants:
   - form: Seed
-    description: What is sold as fennel seed is the dry, grooved fruit, four to ten millimetres long. Cunningham carries the seeds to ward off evil spirits; Kynes lays them in a circle on the altar to strengthen divination, and keeps a pinch in a small pouch in times of change for courage and a sense of security. In India the seeds are chewed after meals to sweeten the breath.
+    description: What is sold as fennel seed is the dry, grooved fruit, four to ten millimetres long. Cunningham carries the seeds to ward off evil spirits. Kynes lays them in a circle on the altar to strengthen divination, and keeps a pinch in a small pouch in times of change for courage and a sense of security. In India the seeds are chewed after meals to sweeten the breath.
     categories:
       - Divination
       - Courage

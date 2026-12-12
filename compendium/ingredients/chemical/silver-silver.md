@@ -72,7 +72,7 @@ variants:
           - form
           - description
   - form: Charm
-    description: Silver lockets guard small children in China, French couples about to marry are protected by a silver chain, and silver crescents, whose horns are said to turn evil back, are worn worldwide, according to Cunningham.
+    description: Cunningham says silver lockets guard small children in China, that French couples about to marry are protected by a silver chain, and that silver crescents, whose horns are said to turn evil back, are worn worldwide.
     references:
       - source: cunningham-crystals
         locator: pp. 169–170
