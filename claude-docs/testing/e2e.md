@@ -457,7 +457,7 @@ sign-off rather than during it, at the cost of one image pull and no CI minutes.
   `playwright.config.ts`, with no `testIgnore`), and `npm run test:stories:audit`
   runs them. The story reporter counts a story passing only when its test
   passed in every project that ran.
-- **`npm run e2e:audit`** sets `E2E_AUDIT=1` and runs the three projects under
+- **`npm run e2e:audit`** sets `E2E_AUDIT=1` and runs the three projects (spec paths may follow, after `--`) under
   `flock /tmp/sorrel-e2e.lock`. It needs what `npm run e2e` needs from the
   devcontainer: `BETTER_AUTH_SECRET` on the command line, and the ports free. A
   failure it finds becomes its own task, never a fix in the PR that ran it. The
