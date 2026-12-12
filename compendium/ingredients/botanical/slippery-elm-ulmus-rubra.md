@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ulmus rubra
-safetyNotes: Take it with at least 250 ml (8 oz) of liquid. Take other medicines an hour before it or several hours after, since its mucilage may slow their absorption. Bladder stones have followed the insertion of the bark into the vagina in attempted abortions, which would not happen in normal use by mouth. Its safety in pregnancy and while nursing has not been established.
+safetyNotes: The American Herbal Products Association says it is taken with at least 250 ml (8 oz) of liquid. It says other medicines are taken an hour before it or several hours after, since its mucilage may slow their absorption. Bladder stones have followed the insertion of the bark into the vagina in attempted abortions, which would not happen in normal use by mouth. Its safety in pregnancy and while nursing has not been established.
 elements:
   - air
 celestialBodies:
