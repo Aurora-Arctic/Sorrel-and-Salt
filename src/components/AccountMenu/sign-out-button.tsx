@@ -3,7 +3,7 @@
 import type { ReactElement } from 'react';
 import { signOut } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { SIGN_OUT_FAILED } from '../../lib/sign-in';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import { clearAllMirrors } from '../../lib/autosave';
@@ -18,10 +18,11 @@ import { signOutDestination } from '../../lib/public-routes';
 const SignOutButton = (): ReactElement => {
   const { anchorRef, run, pending, feedback } = useGuardedAction({
     name: 'Sign Out',
+    fallback: SIGN_OUT_FAILED,
     action: async () => {
       // A refusal answers error; a dropped connection throws. Either says so.
       const { error } = await settled(signOut());
-      if (error) return GENERIC_FAILURE;
+      if (error) return SIGN_OUT_FAILED;
       clearAllMirrors();
       reportLeaving();
       const { pathname, search } = window.location;

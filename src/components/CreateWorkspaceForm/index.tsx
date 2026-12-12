@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { limitMessage } from '../../lib/formats';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { usePendingNavigation } from '../../lib/navigation';
 import { COVEN_NAME_LIMIT } from '@/modules/coven/validation/workspace-name';
@@ -45,7 +45,11 @@ const CreateWorkspaceForm = (): ReactElement => {
       refresh();
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(failure, ['name']);
+      const { field, alert: message } = readGraphqlFailure(
+        failure,
+        ['name'],
+        notDone('The coven', 'created'),
+      );
       setFieldError(field?.message);
       setAlert(message);
     },

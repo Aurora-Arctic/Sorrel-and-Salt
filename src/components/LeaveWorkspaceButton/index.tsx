@@ -37,6 +37,7 @@ const LeaveWorkspaceButton = ({
       warning="Your own entries stay with the coven."
       busy="Leaving"
       confirmClass="btn btn--destructive"
+      fallback="You did not leave the coven. Try again."
       send={() => graphqlRequest(LeaveWorkspaceDocument, { workspaceId })}
       // The coven is closed to this user now, so the page cannot be read again.
       onSent={leaveCoven}

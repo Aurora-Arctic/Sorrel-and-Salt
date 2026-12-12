@@ -4,7 +4,7 @@ import { useLeaveCoven } from '../../lib/navigation';
 import { type ReactElement, useId, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { ComboboxTypeahead } from '../Combobox/typeahead';
 import DeleteWorkspaceButton from '../DeleteWorkspaceButton';
@@ -130,7 +130,7 @@ const Options = ({
       });
     } catch (error) {
       setSending(false);
-      report(failureMessage(error));
+      report(failureMessage(error, notDone('The member', 'made a Steward')));
       return;
     }
     try {
@@ -139,7 +139,7 @@ const Options = ({
       setSending(false);
       // Said plainly: the first half happened and stands.
       report(
-        `${successor?.name ?? 'They'} is now a Steward, but you did not leave. ${failureMessage(error)}`,
+        `${successor?.name ?? 'They'} is now a Steward, but you did not leave the coven. ${failureMessage(error, 'Try again.')}`,
       );
       return;
     }

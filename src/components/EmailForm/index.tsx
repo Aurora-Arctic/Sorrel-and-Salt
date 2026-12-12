@@ -7,7 +7,7 @@ import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { validateEmailAddress } from '../../lib/email-address';
 import { graphql } from '@/lib/graphql-document';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { fold } from '../../lib/text';
 import { UNCONFIRMED_EMAIL } from '../../lib/sign-in';
@@ -99,7 +99,11 @@ const EmailForm = ({
       setCooldownUntil(Date.now() + RESEND_DELAY_SECONDS * 1000);
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(failure, ['email']);
+      const { field, alert: message } = readGraphqlFailure(
+        failure,
+        ['email'],
+        notDone('The email address', 'changed'),
+      );
       setFieldError(field?.message);
       setAlert(message);
       settle();

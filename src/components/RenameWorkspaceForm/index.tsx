@@ -8,6 +8,7 @@ import { usePendingNavigation } from '../../lib/navigation';
 import { COVEN_NAME_LIMIT, CovenName } from '@/modules/coven/validation/workspace-name';
 import { FormActions } from '../Field';
 import { PlainTextField } from '../Field/plain-text-field';
+import { notDone } from '../../lib/graphql-failure';
 import { useNameField } from '../Field/use-name-field';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
@@ -28,7 +29,7 @@ const RenameWorkspaceDocument = graphql(`
 
 const RenameWorkspaceForm = ({ workspaceId, name }: RenameWorkspaceFormProps): ReactElement => {
   const { navigate, refresh } = usePendingNavigation();
-  const field = useNameField(name, CovenName);
+  const field = useNameField(name, CovenName, notDone('The coven', 'renamed'));
   const { value, setValue, typed, alert, setAlert, fieldError } = field;
   // Stays busy until the coven's new address has loaded, so a second press cannot rename twice.
   const [leaving, setLeaving] = useState(false);

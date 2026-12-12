@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import type { RemoveControlProps } from './types';
 
@@ -38,6 +39,7 @@ const RemoveMemberControl = ({
     confirmClass="btn btn--destructive"
     announcement={`${name} is removed.`}
     inModal={inModal}
+    fallback={notDone('The member', 'removed')}
     onSent={onSent}
     send={() => graphqlRequest(RemoveMemberDocument, { workspaceId, userId })}
   />

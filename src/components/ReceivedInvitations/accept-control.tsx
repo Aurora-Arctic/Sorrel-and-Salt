@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import BusyButton from '../BusyButton';
+import { notDone } from '../../lib/graphql-failure';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import type { AcceptControlProps } from './types';
 import { covenPath } from '@/lib/coven-path';
@@ -30,6 +31,7 @@ const AcceptControl = ({
   // callout of a refusal is read from it.
   const { anchorRef, run, pending, feedback } = useGuardedAction({
     name: `Accept the invitation to ${covenName}`,
+    fallback: notDone('The invitation', 'accepted'),
     action: async () => {
       await graphqlRequest(AcceptInvitationByIdDocument, { id });
       // Busy until the coven replaces this page. A cast: the built routes
