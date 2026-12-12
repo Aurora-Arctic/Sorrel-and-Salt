@@ -1663,7 +1663,7 @@ _Starts after:_ MC.66, MC.67, and MC.68 have merged.
 
 _Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
 
-A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does six things the voice rules and the seed rules ask for:
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does eight things the voice rules and the seed rules ask for:
 
 - It splits a run-on sentence into sentences of one idea each (269 files). Each piece keeps the author the whole sentence had.
 - It applies the comma and sentence rules to the safety notes, the `safetyNotes` field of an entry and of its forms (131 files). No warning is softened.
@@ -1671,6 +1671,8 @@ A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holdi
 - It writes the British spelling where an entry had the American one: "diarrhoea", "foetus", "oesophageal", and "a herb".
 - It writes "%" where an entry had "per cent" or "percent", with the number in digits.
 - It takes out of seven safety notes a claim that the plant is safe, or a safety class that only says "safe", and keeps every warning (`claude-docs/compendium/compendium-seed/README.md`, "An entry, field by field").
+- It rewrites each safety note written as a command to the reader ("Do not exceed the recommended dose") as a statement that names its source: 20 sentences in 18 files. The statement gives the reason where the source that was read gives one. Belladonna's warning about cuts on the hands now names Grieve, whose page says it.
+- It rewrites each restriction written with no verb ("Not for use in pregnancy…", "For external use only.") as a full statement that names its source: 66 passages in 60 files. A reason already in the note is kept, and none is added, because the sources state these restrictions without one.
 
 It changes no fact, and no frontmatter field other than `safetyNotes` and a form's `description`. An edited file carries neither `seedUpdate` nor `overwriteEditor` until it is marked. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
 
@@ -1681,6 +1683,7 @@ _Acceptance criteria:_
 - Every list of three or more in a description, a form's description, or a safety note has the Oxford comma, and none holds a contraction or a curly quotation mark, except inside a quotation from a source.
 - No fact or sentence order changes, and each description stays between 100 and 250 words.
 - A sentence gains an author only where a source that was opened says it, and a sentence split in two keeps its author in each piece that states an effect.
+- No safety note is a command to the reader or a restriction with no verb, and no warning is weakened. The "should" sentences are unchanged.
 - No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - It is written as stacked pull requests by folder, botanical first, each layer under 400 changed lines.
 - After the owner approves a pull request, the agent adds `overwriteEditor: true` to each file in it, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
