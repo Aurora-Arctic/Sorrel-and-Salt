@@ -15,6 +15,12 @@ export interface Session extends AuditSession {
   emailUnverified?: true;
 }
 
+export interface SessionAccount {
+  id: string;
+  role?: unknown;
+  emailVerified?: unknown;
+}
+
 // `sessionFresh` stays off the service-level session: pages read it and services never do (claude-docs/components/sign-in-methods.md).
 export interface SessionState {
   session: Session | null;

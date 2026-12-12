@@ -16,7 +16,7 @@ import { isTermsPage, termsPagePath } from './account-terms';
 import { emailPagePath, isEmailPage } from './account-email';
 import { RETURN_PATH_HEADER, safeReturnPath, signInPath } from './sign-in';
 import { isRosterProvider } from './social-providers';
-import { toUserRole } from './session-role';
+import { sessionOfAccount } from './session-builder';
 import { isFreshSession } from './session-fresh';
 import type { AccountPasskey, AgreedVersion, LinkedAccount } from './types';
 
@@ -54,12 +54,7 @@ export async function sessionStateFromHeaders(requestHeaders: Headers): Promise<
   const accessPause = await accessPauseOf(result.user.id);
   const agreedVersion = agreedVersionOf(result.user);
   return {
-    session: {
-      userId: result.user.id,
-      role: toUserRole(result.user.role),
-      ...(result.user.emailVerified !== true && { emailUnverified: true as const }),
-      ...(impersonatedBy && { impersonatedBy }),
-    },
+    session: await sessionOfAccount(result.user, impersonatedBy),
     emailVerified: result.user.emailVerified === true,
     termsAgreed: agreementIsCurrent(agreedVersion, await currentAgreementVersion()),
     agreedVersion,

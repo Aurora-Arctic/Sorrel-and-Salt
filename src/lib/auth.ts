@@ -46,7 +46,7 @@ import { SOCIAL_PROVIDERS } from './social-providers';
 // oxlint-disable-next-line no-restricted-imports
 import { PROFILE, clientCredentials } from './social-providers-config';
 import type { HookContext } from './session';
-import { toUserRole } from './session-role';
+import { sessionOfAccount } from './session-builder';
 import { requiredInProduction } from './env';
 import { authSecrets } from './auth-secrets';
 import { SITE_NAME } from './site';
@@ -575,11 +575,15 @@ async function finishVerifiedAddress(
 ): Promise<void> {
   await noticeCompletedChange(user.id, request);
   // The adapter returns the whole row; the hook's type omits additionalFields.
-  const role = toUserRole(Reflect.get(user, 'role'));
-  await promotePrimaryAdminAtVerification(
-    { userId: user.id, role },
-    { accountEmail: user.email, primaryAdminEmail: primaryAdminEmail() },
-  );
+  const session = await sessionOfAccount({
+    id: user.id,
+    role: Reflect.get(user, 'role'),
+    emailVerified: Reflect.get(user, 'emailVerified'),
+  });
+  await promotePrimaryAdminAtVerification(session, {
+    accountEmail: user.email,
+    primaryAdminEmail: primaryAdminEmail(),
+  });
 }
 
 // /api/auth/* is the one exception to the GraphQL-only rule (CLAUDE.md rule 1).
@@ -815,14 +819,11 @@ export const auth = betterAuth({
       if (ctx.path !== '/callback/:id' || !newSession) return;
 
       const { user } = newSession;
-      const outcome = await promotePrimaryAdmin(
-        { userId: user.id, role: toUserRole(user.role) },
-        {
-          accountEmail: user.email,
-          profile: await signInProfile.get(),
-          primaryAdminEmail: primaryAdminEmail(),
-        },
-      );
+      const outcome = await promotePrimaryAdmin(await sessionOfAccount(user), {
+        accountEmail: user.email,
+        profile: await signInProfile.get(),
+        primaryAdminEmail: primaryAdminEmail(),
+      });
       if (UNQUALIFIED.has(outcome)) {
         ctx.context.logger.warn(`primary admin not promoted: user ${user.id} (${outcome})`);
       }
@@ -843,9 +844,9 @@ export const auth = betterAuth({
 
       // With no return path the landing is the role's after any promotion (`signedInLanding`).
       if (noReturnPath) {
-        const role = outcome === 'promoted' ? 'admin' : toUserRole(user.role);
+        const role = outcome === 'promoted' ? 'admin' : user.role;
         throw new APIError('FOUND', undefined, {
-          Location: await signedInLanding({ userId: user.id, role }),
+          Location: await signedInLanding(await sessionOfAccount({ ...user, role })),
         });
       }
     }),

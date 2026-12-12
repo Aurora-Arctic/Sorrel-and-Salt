@@ -5,8 +5,11 @@
 ```ts
 export interface Session extends AuditSession {
   role: UserRole;
+  emailUnverified?: true;
 }
 ```
+
+One file builds it, `src/lib/session-builder.ts`, and `tests/guards/session-construction.test.ts` fails a `Session` built anywhere else.
 
 **This is not Better Auth's `sessions` row.** That row is the browser's proof
 of identity and lives behind `/api/auth`; a `Session` is what the server has
