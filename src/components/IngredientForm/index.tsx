@@ -943,7 +943,7 @@ const IngredientForm = ({
                     question={
                       <>
                         Delete <strong>{entry?.values.name}</strong>? It leaves the{' '}
-                        {compendium ? 'compendium' : 'coven'}, but any spell that uses it keeps it.
+                        {compendium ? 'Compendium' : 'coven'}, but any spell that uses it keeps it.
                       </>
                     }
                     details={compendium && entry ? <DeleteUsers id={entry.id} /> : undefined}

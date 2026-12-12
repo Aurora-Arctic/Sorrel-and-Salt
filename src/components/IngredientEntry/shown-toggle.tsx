@@ -39,7 +39,7 @@ export default function ShownToggle({
       }
       tip={(on) => (on ? 'Shown in the Compendium' : 'Hidden in the Compendium')}
       announcement={(on) =>
-        on ? 'Shown in the public compendium.' : 'Hidden from the public compendium.'
+        on ? 'Shown in the public Compendium.' : 'Hidden from the public Compendium.'
       }
       label={label}
       accessibleName={accessibleName ?? `Shown in Compendium: ${name}`}

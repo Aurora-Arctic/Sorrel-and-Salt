@@ -18,7 +18,7 @@ The long form of the domain invariants in `CLAUDE.md`. `CLAUDE.md` carries each 
 
 ## Public surface and access
 
-- **The site is invite-gated.** Signing in by any method (a registered provider, a password or a passkey) earns an account and an observer seat in the demo coven, and nothing else.
+- **Sorrel & Salt is by invitation.** Signing in by any method (a registered provider, a password or a passkey) earns an account and an observer seat in the demo coven, and nothing else.
 - **The compendium is the one public surface of data.** `/compendium` and `/compendium/ingredients/[slug]` are readable without an account and are indexable. The public compendium read takes no session. A curator or keeper reaches a hidden entry's page through a separate uncached read that does take one (claude-docs/design-decisions/ingredients.md, "A curator or keeper still sees the page of a hidden entry"). A workspace entry's slug at the public route is a 404.
 - **Other open pages carry no workspace data.** `/help` and its sub pages are open and indexable. `/support` is open but shows a signed-out visitor only Sign In. The public document pages under `/privacy` and its siblings are open and indexable. `/` is crawlable on production too, showing the site name and the footer.
 - **A signed-out support sender gets no session and no account.** `/support/request` shows only the one request that the token in its link fragment (`/support/request#<token>`) names. An open, rate-limited GraphQL query reads it, served `no-store` with no referrer. The token lapses after 30 days.

@@ -19,7 +19,7 @@ export const titleOf = ({ name, canonicalName }: Duplicate) => bracketedName(nam
  */
 export function sentenceFor(blocking: boolean, asking: boolean, exactCount: number): string {
   if (asking) {
-    return `The compendium already has ${plural(exactCount, 'an entry', 'entries')} of this name.`;
+    return `The Compendium already has ${plural(exactCount, 'an entry', 'entries')} of this name.`;
   }
   return blocking
     ? 'Your save is on hold, as these entries have a similar name. Check them, or create this one anyway.'

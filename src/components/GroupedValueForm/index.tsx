@@ -200,9 +200,9 @@ function defineKind<Input extends object>({
 }
 
 const USED_DELETE_NOTE =
-  "You can't delete it while a compendium entry uses it. Covens' ingredients keep what they wrote, as their own value.";
+  "You can't delete it while a Compendium entry uses it. Covens' ingredients keep what they wrote, as their own value.";
 
-const USED_RENAME_NOTE = 'Saving renames it on every compendium entry that uses it.';
+const USED_RENAME_NOTE = 'Saving renames it on every Compendium entry that uses it.';
 
 const SEARCHED_DESCRIPTION_HINT =
   "What it is, in the words a reader reaches for. The ingredient form's suggestions match it as well as the name.";
@@ -259,7 +259,7 @@ const KINDS: Record<GroupedValueKind, GroupedValueFormKind> = {
     descriptionHint:
       "Who they are, in the words a reader reaches for. The ingredient form's suggestions match it as well as the name; the other names they go by are Other Names.",
     otherNamesHint:
-      "The other names and spellings a source calls them by, such as Hekate. The ingredient form's suggestions find them by these, and the compendium seed links a source's name to them.",
+      "The other names and spellings a source calls them by, such as Hekate. The ingredient form's suggestions find them by these, and the Compendium seed links a source's name to them.",
     group: {
       label: 'Tradition',
       placeholder: 'Choose a Tradition',

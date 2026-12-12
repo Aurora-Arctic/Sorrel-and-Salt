@@ -21,7 +21,11 @@ export const States: Story = {
     <StatesGrid
       cell="22rem"
       states={{
-        'Page Empty': <EmptyState label="No Spells">There are no spells yet.</EmptyState>,
+        'Page Empty': (
+          <EmptyState label="No Spells">
+            The pages are blank. Add your first spell with New Spell.
+          </EmptyState>
+        ),
         'Page Empty With Detail And Action': (
           <EmptyState
             label="No Spells"
@@ -32,7 +36,7 @@ export const States: Story = {
               </a>
             }
           >
-            There are no spells yet.
+            The pages are blank. Add your first spell with New Spell.
           </EmptyState>
         ),
         'Page No Matches': (

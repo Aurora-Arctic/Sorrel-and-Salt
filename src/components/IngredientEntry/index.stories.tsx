@@ -224,7 +224,7 @@ const FULL: IngredientDetail = {
 const hrefOf: IngredientEntryProps['hrefOf'] = (ingredient) => compendiumEntryPath(ingredient.slug);
 
 const COMPENDIUM_CASE: NonNullable<IngredientEntryProps['replaces']> = {
-  tip: 'This is the compendium’s entry. The link opens its public page.',
+  tip: 'This is the Compendium’s entry. The link opens its public page.',
   entries: [
     {
       title: 'Testwort (Fixtura testalis)',
@@ -235,10 +235,10 @@ const COMPENDIUM_CASE: NonNullable<IngredientEntryProps['replaces']> = {
 };
 
 const LOCAL_TIP =
-  'The compendium holds an entry with this same formal name. Your coven’s entry and it stay separate; compare them here.';
+  'The Compendium holds an entry with this same formal name. Your coven’s entry and it stay separate; compare them here.';
 
 const SIMILAR_TIP =
-  'Your entry has no formal name, so these compendium entries only share its name.';
+  'Your entry has no formal name, so these Compendium entries only share its name.';
 
 const Page = ({ children }: { children: ReactNode }) => (
   <main className="page-column">{children}</main>

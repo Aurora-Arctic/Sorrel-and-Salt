@@ -7,7 +7,11 @@ import EmptyState from '@/components/EmptyState';
 
 describe('EmptyState', () => {
   it('says its sentence in a status region named by its label', () => {
-    render(<EmptyState label="No Spells">There are no spells yet.</EmptyState>);
+    render(
+      <EmptyState label="No Spells">
+        The pages are blank. Add your first spell with New Spell.
+      </EmptyState>,
+    );
 
     expect(screen.getByRole('status', { name: 'No Spells' })).toHaveTextContent(/\S/);
   });

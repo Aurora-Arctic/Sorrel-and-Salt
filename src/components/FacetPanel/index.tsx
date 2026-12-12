@@ -169,7 +169,7 @@ export default function FacetPanel({
                   hint={
                     sourceChip.stuck
                       ? undefined
-                      : 'Local: entries your coven added itself. Compendium: entries your coven holds a jar of from the compendium.'
+                      : 'Local: entries your coven added itself. Compendium: entries your coven holds a jar of from the Compendium.'
                   }
                   chipHint={sourceChip.hint}
                   options={sourceOptions(facets.source)}

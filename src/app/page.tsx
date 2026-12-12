@@ -12,7 +12,7 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 // signed-out visitors it exists for. It offers a signed-in visitor their landing, or sign-in; an
 // unverified account gets the email page. See claude-docs/design-decisions/auth.md, "Where the post-sign-in landing lives".
 const TITLE = `${SITE_NAME}: A Shared Grimoire for Covens`;
-const DESCRIPTION = `${SITE_LEDE} The compendium is open to all.`;
+const DESCRIPTION = `${SITE_LEDE} The Compendium is open to all.`;
 
 export const metadata: Metadata = publicPageMetadata(TITLE, DESCRIPTION, '/', {
   absolute: true,

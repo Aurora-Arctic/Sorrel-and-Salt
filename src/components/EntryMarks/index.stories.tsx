@@ -38,7 +38,7 @@ export const States: Story = {
         'Not In Cupboard: Nothing Drawn': (
           <>
             {mark({ kind: 'compendium' })}
-            <p style={{ margin: 0 }}>On the public compendium no mark is drawn.</p>
+            <p style={{ margin: 0 }}>On the public Compendium no mark is drawn.</p>
           </>
         ),
         'Without Provenance': mark({ kind: 'cupboard', annotated: true, provenance: false }),

@@ -34,12 +34,12 @@ import type { CovenIngredientParams } from './types';
 // from another coven or naming nothing visible is the stranger's 404. Per request, never cached
 // (rule 6). It draws its own plain `<main>`, as the entry's article carries its own wide layout.
 
-const COMPENDIUM_TIP = 'This is the compendium’s entry. The link opens its public page.';
+const COMPENDIUM_TIP = 'This is the Compendium’s entry. The link opens its public page.';
 const ANNOTATED_TIP =
-  'This page is an annotated version of the compendium’s page. The link opens the original version.';
-const SAME_TIP = 'This is the compendium entry that names the same thing. Compare them here.';
+  'This page is an annotated version of the Compendium’s page. The link opens the original version.';
+const SAME_TIP = 'This is the Compendium entry that names the same thing. Compare them here.';
 const SIMILAR_TIP =
-  'These compendium entries share this entry\u2019s name, and it declares no formal name to tell them apart. Any of them might be the same thing. This page does not change your entry; the links open the compendium\u2019s pages.';
+  'These Compendium entries share this entry\u2019s name, and it declares no formal name to tell them apart. Any of them might be the same thing. This page does not change your entry; the links open the Compendium\u2019s pages.';
 
 // One read per request, shared by the metadata and the page. It runs the
 // guard first, so a stranger is refused before the ingredient is looked up.

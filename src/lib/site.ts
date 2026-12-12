@@ -13,7 +13,7 @@ export const SITE_TITLE_NAME = 'Sorrel and Salt';
 export const TITLE_SEPARATOR = ' | ';
 
 export const SITE_TAGLINE =
-  'A grimoire for covens. The compendium is folklore and reference, not advice.';
+  'A grimoire for covens. The Compendium is folklore and reference, not advice.';
 
 /** What the site is, in a sentence: the home page's lede, and the first sentence of its search-result description. */
 export const SITE_LEDE =
