@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readSource, sourceFiles } from '../support/repo-scan';
 
-// Every `Session` comes from one builder, so no caller skips a rule it applies (claude-docs/tasks/v1/mc.md, MC.57).
+// Every `Session` comes from one builder, so no caller skips a rule it applies (claude-docs/auth/service-session.md, "The service-level session, and the three errors").
 
 const BUILDER = 'src/lib/session-builder.ts';
 const ROLE_PARSER = 'src/lib/session-role.ts';
