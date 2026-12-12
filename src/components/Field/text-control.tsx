@@ -10,6 +10,7 @@ import {
 import { tidy, trimEnds } from '../../lib/formats';
 import type { FieldFormat } from '../../lib/types';
 import Spinner from '../Spinner';
+import { characterCountText } from './character-count';
 import type { TextControlProps } from './types';
 import type { ControlAttributes } from './types';
 
@@ -62,12 +63,16 @@ export function browserAttributes({
   };
 }
 
-/** The ids a text field is described by, joined, with its limit's count among them. */
+/** The count is named only once it shows text, so an empty one adds no blank to the description. */
 export const describedByWithCount = (
   describedBy: string | undefined,
   limit: number | undefined,
   countId: string,
-): string | undefined => [describedBy, limit && countId].filter(Boolean).join(' ') || undefined;
+  length: number,
+): string | undefined =>
+  [describedBy, limit && characterCountText(length, limit) !== '' && countId]
+    .filter(Boolean)
+    .join(' ') || undefined;
 
 /** The field's slot after its label: the limit's count, then the caller's own. */
 export function afterCount(count: ReactNode, after: ReactNode): ReactElement | undefined {

@@ -1,5 +1,7 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
+import { HELP_BODY_MAX_LENGTH } from '@/modules/help/validation/limits';
 import { typedResolver } from '../../lib/typed-resolver';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, type ReactNode, useEffect, useId, useState } from 'react';
@@ -392,6 +394,7 @@ const HelpArticleForm = ({
           <TextField<HelpFormValues>
             name="title"
             label="Title"
+            limit={TITLE_MAX_LENGTH}
             placeholder="Add Title"
             required
             describedBy={address ? addressId : undefined}
@@ -406,11 +409,17 @@ const HelpArticleForm = ({
             }
           />
           {isPage(kind) && (
-            <TextField<HelpFormValues> name="summary" label="Summary" placeholder="Add Summary" />
+            <TextField<HelpFormValues>
+              name="summary"
+              label="Summary"
+              placeholder="Add Summary"
+              limit={TEXT_MAX_LENGTH}
+            />
           )}
           <TextField<HelpFormValues>
             name="searchTerms"
             label="Search Terms"
+            limit={TEXT_MAX_LENGTH}
             placeholder="Add Terms"
             hint="Other words someone might search for, like login for Sign In"
           />
@@ -424,6 +433,7 @@ const HelpArticleForm = ({
             <RichTextEditor
               editor={editor}
               label="Body"
+              limit={HELP_BODY_MAX_LENGTH}
               required
               invalid={Boolean(errors.body)}
               describedBy={errors.body ? bodyErrorId : undefined}

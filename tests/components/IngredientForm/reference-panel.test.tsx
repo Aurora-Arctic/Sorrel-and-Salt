@@ -1,4 +1,6 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpResponse } from 'msw/http';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -503,5 +505,14 @@ describe('ReferencePanel', () => {
       expect(inPanel('Address')).toHaveAttribute('spellcheck', 'false');
       expect(inPanel('Address')).toHaveAttribute('autocapitalize', 'none');
     });
+  });
+});
+
+describe('ReferencePanel’s character counts', () => {
+  it('counts down to the title’s limit as it nears it', () => {
+    renderPanel();
+    chooseKind('Book');
+
+    expectCountNearLimit(inPanel('Title'), TITLE_MAX_LENGTH);
   });
 });

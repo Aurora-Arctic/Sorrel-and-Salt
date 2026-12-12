@@ -1,4 +1,6 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
@@ -211,5 +213,13 @@ describe('CupboardEntryForm', () => {
     typeIn(notes, '  Keep dry \n');
     fireEvent.blur(notes);
     expect(notes).toHaveValue('Keep dry');
+  });
+});
+
+describe('CupboardEntryForm’s character counts', () => {
+  it('counts down to the label’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(label(), TITLE_MAX_LENGTH);
   });
 });
