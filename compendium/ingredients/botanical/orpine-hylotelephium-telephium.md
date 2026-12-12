@@ -45,7 +45,7 @@ references:
       - description
 variants:
   - form: Seed
-    description: Kynes sells seeds and has you sprinkle a handful on an altar or table to help divination.
+    description: Kynes sells seeds and has a handful sprinkled on an altar or table to help divination.
     references:
       - source: kynes-plants
         locator: under "Stonecrop"

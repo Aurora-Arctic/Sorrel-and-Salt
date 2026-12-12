@@ -38,7 +38,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: Cunningham has the herb carried for protection and to keep people from deceiving you, and placed in the home to ward off illnesses and prevent accidents.
+    description: Cunningham has the herb carried for protection and to keep people from deceiving the carrier, and placed in the home to ward off illnesses and prevent accidents.
     references:
       - source: cunningham-herbs
         locator: under "Pimpernel"

@@ -97,7 +97,7 @@ variants:
           - form
           - safetyNotes
   - form: Oil
-    description: Kynes uses the essential oil to initiate changes in your life.
+    description: Kynes uses the essential oil to initiate changes in a person's life.
     references:
       - source: kynes-plants
         locator: under "Caraway"
