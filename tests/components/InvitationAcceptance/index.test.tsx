@@ -328,7 +328,7 @@ describe('InvitationAcceptance', () => {
     rerender(
       <InvitationAcceptance
         status="refused"
-        message="Your email address isn't confirmed yet. Confirm it, then open this link again to accept."
+        message="Your email address is not confirmed yet. Confirm it, then open this link again to accept."
         emailHref="/account/email?next=%2Finvite%2Fabc"
       />,
     );
@@ -452,7 +452,7 @@ describe('InvitationAcceptance', () => {
     mockGraphQLError('AcceptInvitation', {
       code: 'FORBIDDEN',
       message:
-        "Keeper changes are paused, so this invitation can't be accepted until they are resumed.",
+        'Keeper changes are paused, so this invitation cannot be accepted until they are resumed.',
     });
     render(
       <InvitationAcceptance

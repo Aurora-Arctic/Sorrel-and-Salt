@@ -36,7 +36,7 @@ const VERDICTS: Record<
     words: 'Units Differ',
     tone: 'muted',
     Icon: UnitsDifferIcon,
-    tip: 'The units don’t match, so it can’t tell if you have enough.',
+    tip: 'The units differ, so the amounts cannot be compared.',
   },
   low: {
     words: 'Low',

@@ -1138,7 +1138,7 @@ The paths and line numbers below were read from `staging` at commit 8e5d190. Che
 4. **Three rules in `.claude/rules/components.md`, under "Copy".** `staging` already follows the first two and no rule states them:
    - A control's name is bold, not in quotation marks, where prose names a button, a field, or a section: "Choose Create Coven". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
    - Role names take a capital wherever a person reads them: Steward, Practitioner, Observer, Keeper, Curator.
-   - An FAQ question is written as the reader would ask it and may use a contraction. Its answer uses none.
+   - An FAQ question is written as the reader would ask it.
 
    The FAQ rule is repeated, or pointed to, in `claude-docs/components/help-pages.md` where the FAQ's question style is set out (line 58).
 
@@ -1209,7 +1209,6 @@ Each of these has one home. Read it there.
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
 
 ## Sourced
@@ -1364,7 +1363,6 @@ A description is written fresh, in British spelling, in 100 to 250 words. It rep
 - Open with one plain sentence on what the sources mostly record the ingredient for.
 - From the second sentence, make the author the subject, with a plain verb: gives, calls, says, describes, adds, records, lists. The entry on tin writes "Cunningham gives tin to Jupiter and air and calls it projective".
 - Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
-- Use no contractions.
 - In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
 - Describe a closed practice in its own people's words.
 
@@ -1380,13 +1378,13 @@ Sub page 3. Title "Write Help and Documents". Summary "Rules for help entries an
 ```markdown
 ## Help
 
-Write help to the reader as "you", and say what to do. Set each button and field name in bold. Use no contractions in an article or an answer.
+Write help to the reader as "you", and say what to do. Set each button and field name in bold.
 
-Write an FAQ question as the reader would ask it. A question may use a contraction, and it takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+Write an FAQ question as the reader would ask it. A question takes a capital only on its first word and on names. An article's title takes a capital on each main word.
 
 ## Documents
 
-The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks and no contractions.
+The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks.
 
 A new version of a document can ask every account to agree again. So correct a capital or a comma in a document only when it is getting a new version for another reason.
 ```
@@ -1689,7 +1687,6 @@ The rules it applies:
 - capital role names;
 - bold control names in help;
 - the Oxford comma;
-- no contractions where the channel allows none;
 - straight quotation marks in documents and help;
 - no exclamation marks;
 - British spelling.
@@ -1705,7 +1702,7 @@ A mechanical fix is made by Sonnet. A sentence that needs rewording, not a mecha
 _Acceptance criteria:_
 
 - A search over the covered paths finds no "invite-only" or "invite-gated", no lower-case role name, and no exclamation mark in text a person reads.
-- Every list of three or more in that text has the Oxford comma, help and documents hold no curly quotation marks, and the channels that allow no contraction hold none.
+- Every list of three or more in that text has the Oxford comma, and help and documents hold no curly quotation marks.
 - The three noticed items are changed as above.
 - The lines MC.66 wrote saying that existing text gains a rule "when that passage is next edited" are corrected for the text this task swept.
 - The PR body lists each help entry and document changed, for MC.71.

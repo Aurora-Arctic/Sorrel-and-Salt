@@ -145,14 +145,25 @@ describe('RenameWorkspaceForm', () => {
   it('puts any other refusal in the alert region, in the server’s words, and goes nowhere', async () => {
     mockGraphQLError('RenameWorkspace', {
       code: 'FORBIDDEN',
-      message: "The demo coven can't be renamed.",
+      message: 'The demo coven cannot be renamed.',
     });
     renderForm();
 
     fireEvent.change(nameField(), { target: { value: 'Fixture Renamed' } });
     submitForm();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent("The demo coven can't be renamed.");
+    expect(await screen.findByRole('alert')).toHaveTextContent('The demo coven cannot be renamed.');
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('says the coven was not renamed when the request got no answer, and goes nowhere', async () => {
+    mockGraphQLNoAnswer('RenameWorkspace');
+    renderForm();
+
+    fireEvent.change(nameField(), { target: { value: 'Fixture Renamed' } });
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(COVEN_NOT_RENAMED);
     expect(router.push).not.toHaveBeenCalled();
   });
 

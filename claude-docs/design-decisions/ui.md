@@ -1102,9 +1102,9 @@ The owner chose, on reviewing the proposals and screenshots:
 - **Invitation page.** On a panel, as the sign-in page is.
 - **Members.** The page heading says "Members", matching the nav item; the tabs stay Members and Invitations. (Not the recommended option.)
 - **After Leave or Delete.** The coven landing, `/coven`, followed by a refresh.
-- **A deleted coven's invitation.** Its own refusal reason, `closed`, reading "The coven this invitation was for has been deleted, so it can't be accepted."
+- **A deleted coven's invitation.** Its own refusal reason, `closed`, reading "The coven this invitation was for has been deleted, so it cannot be accepted."
 - **Revoke.** The dialogs say "Its link will say it was withdrawn."; the button stays Revoke.
-- **Role refusal.** "Your role in this coven doesn't allow that. Ask a steward if you need it."
+- **Role refusal.** "Your role in this coven does not allow that. Ask a Steward if you need it."
 - **Received invitations** sit in `/account`'s Invitations section, and the coven landing shows a notice linking there, so the landing draws no table.
 - **Pager types** live in `src/lib/` with one import path and no re-exports. `PagerHrefs<Href extends string = string>` is generic because `src/lib/types.ts` imports nothing, so it cannot name Next's `Route`; each list component asks for `PagerHrefs<Route>`.
 - **Screens say _coven_; code, schema and prose say _workspace_.**

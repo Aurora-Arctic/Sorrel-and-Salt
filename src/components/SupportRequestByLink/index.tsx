@@ -154,9 +154,10 @@ const SupportRequestByLink = (): ReactElement => {
       <div className="page-with-nav">
         <PageHeader title="Request Not Found or Closed" />
         <p>
-          This link doesn’t open a request. The request may be closed, or this may not be the newest
-          link. Only the link in the latest email we sent works, and a link stops working after 30
-          days. To ask something new, <PendingLink href="/support">send a new request</PendingLink>.
+          This link does not open a request. The request may be closed, or this may not be the
+          newest link. Only the link in the latest email we sent works, and a link stops working
+          after 30 days. To ask something new,{' '}
+          <PendingLink href="/support">send a new request</PendingLink>.
         </p>
       </div>
     );

@@ -6,7 +6,7 @@ import { PRIVACY_PLACEHOLDERS } from './placeholders';
 
 export const metadata: Metadata = publicPageMetadata(
   'Privacy Policy',
-  `What personal data ${SITE_NAME} keeps, who processes it, how long it is kept and who can see it.`,
+  `What personal data ${SITE_NAME} keeps, who processes it, how long it is kept, and who can see it.`,
   '/privacy',
 );
 

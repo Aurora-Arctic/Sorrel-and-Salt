@@ -441,9 +441,9 @@ see more: "No users match “ada” and the role Admin. Change or clear the filt
 to see more." With none, the list itself is empty and `emptyText` is the caller's
 own sentence.
 
-That sentence starts from `emptyList(things)`, "There are no users yet.", which every
-list with no rows at all uses, filtered or not, and a list may add a sentence after it
-saying how to begin ("Add one with Add Category."). An empty field says "No … recorded."
+That sentence starts from `emptyList(things)`, "There are no users yet.", which a list with no rows at all uses, filtered or not, and a list may add a sentence after it
+saying how to begin ("Add one with Add Category."). A list with a voice of its own writes its own sentence instead: the empty Grimoire drafts, the received invitations and the
+pending invitations. An empty field says "No … recorded."
 instead ("No folk names recorded."), since a field is filled in rather than added to.
 
 `noun` is the plural, matched by a plural verb. One wording serves all six lists.
