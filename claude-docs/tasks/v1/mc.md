@@ -1576,13 +1576,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D6: the second line under the tagline.
-- [ ] D7: approve the short and the long descriptions of the site.
-- [ ] D8: whether the next batch of printed cards carries the home page lede on the back.
+- [x] D6: the second line under the tagline is "What exists, what you have, what you make."
+- [x] D7: the 48-word and the 160-word site descriptions are approved; their text moves into the repository under MC.84.
+- [x] D8: the card back prints the home page lede (`SITE_LEDE`); the owner chose to make this change inside MC.72, so it is done in this task.
 
 _Acceptance criteria:_
 
-- The owner has answered D6, D7, and D8, and each answer that needs work is filed as its own task.
+- The owner has answered D6, D7, and D8, and each answer that needs work is filed as its own task, except D8, whose card change the owner chose to do inside MC.72.
 
 **MC.73 — Decide The Launch And Business Details** · 0.5h
 
