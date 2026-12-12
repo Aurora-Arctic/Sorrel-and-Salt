@@ -2209,6 +2209,22 @@ _Acceptance criteria:_
 - Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
 - No fact is written in two places
 
+**MC.85 — Edit a Document's Title and Lede in the Keepers Area** · 2h
+
+_Story:_ As a Keeper, I want to change a site document's title and lede in the Keepers area, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
+
+`/keepers/documents/[key]` edits a document's text only. The title and the lede (the line under the title) are on the `documents` row. `updateDocument` in `src/modules/documents/services/editing.ts` changes them, and the `updateDocument` GraphQL mutation reaches it, but no screen calls it. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task adds **Title** and **Lede** fields to the document editor's page, with their own **Save**.
+
+_Acceptance criteria:_
+
+- On `/keepers/documents/[key]`, a Keeper can change the **Title** and the **Lede** and save them, and the public document page then shows the new title and lede
+- Saving them makes no new document version and asks no account to agree to the terms again
+- A blank title or lede is refused on **Save** with a field error, from the server's own rules (`DocumentInput`), with no rule copied into the form
+- Leaving the page with an unsaved title or lede change asks first, as the document text does
+- A Curator and an account with no site role are refused by the mutation when they send a document's id directly
+- An e2e spec signs in as a Keeper, changes a lede, saves, and finds the new lede on the public page
+- `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how to change a title and a lede, and that the change shows at once
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
