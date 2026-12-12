@@ -73,7 +73,7 @@ const eyebrowAndLedeNode = (
       <PageHeader
         eyebrow="Reference"
         title="Compendium"
-        lede="Ingredients for spellwork: their formal and folk names, categories, deities and forms, with the sources behind them."
+        lede="Ingredients for spellwork: their formal and folk names, categories, deities, and forms, with the sources behind them."
       />
     </main>
   </ShellFrame>

@@ -109,7 +109,7 @@ export const SUPPORT_ABOUTS = [
   {
     value: 'account',
     label: 'Account & Sign-In',
-    description: 'Signing in, your email or an invitation.',
+    description: 'Signing in, your email, or an invitation.',
   },
   {
     value: 'compendium',

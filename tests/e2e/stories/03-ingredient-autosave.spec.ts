@@ -42,7 +42,7 @@ test(
     ).toHaveValue('Autosavewort');
 
     // Offline, the save fails after its retries and says so; back online, Retry saves it.
-    // The save retries after 2, 5 and 15 seconds; the page's clock is faked so the test runs those out
+    // The save retries after 2, 5, and 15 seconds; the page's clock is faked so the test runs those out
     // at once. The retries chain, each set after the last request fails, so the clock runs on in steps.
     await page.clock.install();
     const reopened = page.getByRole('dialog');

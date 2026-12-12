@@ -13,11 +13,11 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Steward',
-    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses and removes members, and deletes the coven.',
+    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses, and removes members, and deletes the coven.',
   ),
   term(
     'Practitioner',
-    'A coven role that can add and change ingredients, spells and workings, and update stock.',
+    'A coven role that can add and change ingredients, spells, and workings, and update stock.',
   ),
   term(
     'Observer',

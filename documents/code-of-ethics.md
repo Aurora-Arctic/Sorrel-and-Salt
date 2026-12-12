@@ -61,7 +61,7 @@ Here is what the site does today, and what it commits to:
 An ingredient that is sacred, scarce, or both is not a commodity. The site asks every coven to take only what can be spared. Three plants sold for burning show why it matters.
 
 - **White sage** (_Salvia apiana_) is widely used by Native American peoples of the Pacific coast, and is being over-harvested for commercial smudging sticks, incense sticks, and cones. Over-harvesting is reducing its wild population and range, illegal harvest is believed to be happening on public land, and in 2018 four people were arrested for taking 400 pounds of it. It is not on the United States' endangered species list, but conservationists are concerned for its survival. Smudging with it is one of the closed ceremonies described above, and many Native Americans have asked non-Native people not to use it at all.[^4][^7] If you use it, grow your own or buy from an ethical grower, never from a wild harvest you cannot trace.[^4][^7]
-- **Palo santo** is two trees. _Bursera graveolens_, the one burned as incense in Bolivia, Ecuador and Peru, is assessed as Least Concern by the IUCN, and Peru permits only the collection of naturally fallen or dead wood.[^8] _Bulnesia sarmientoi_, also called palo santo, has been listed as Endangered on the IUCN Red List since 2018 and in Appendix II of CITES since 2010, under pressure from deforestation of the Gran Chaco and global demand for its wood, extracts, and oils.[^9] Know which tree you are buying, and buy fallen wood.
+- **Palo santo** is two trees. _Bursera graveolens_, the one burned as incense in Bolivia, Ecuador, and Peru, is assessed as Least Concern by the IUCN, and Peru permits only the collection of naturally fallen or dead wood.[^8] _Bulnesia sarmientoi_, also called palo santo, has been listed as Endangered on the IUCN Red List since 2018 and in Appendix II of CITES since 2010, under pressure from deforestation of the Gran Chaco and global demand for its wood, extracts, and oils.[^9] Know which tree you are buying, and buy fallen wood.
 - **Indian sandalwood** (_Santalum album_), burned as incense and held sacred in Hinduism, is assessed as Vulnerable by the IUCN because over-exploitation has put its wild population at risk of extinction, and India has banned its export.[^10]
 - **Animal parts.** CITES, the treaty in force since 1975 that protects endangered plants and animals from the threats of international trade, covers over 40,900 species, subspecies, and populations: Appendix I lists those threatened with extinction and given the highest protection, Appendix II those whose trade must be controlled to avoid use incompatible with their survival.[^11] The law can make exceptions for Indigenous peoples' religious and cultural use. For example, in the United States, the government's National Eagle Repository gives eagle feathers and parts to enrolled members of federally recognised tribes "for spiritual and religious use".[^1] Outside such an exception, no bone, feather, fur, shell, or tooth of a listed species belongs in a working, and the site will not help you source one.
 
@@ -85,13 +85,13 @@ A Curator curates the Compendium, its vocabularies, and its references, and read
 - You describe a closed practice in its own people's words, cited to them where a source exists, and you do not describe its ceremonies.
 - You keep the Compendium's safety notes honest: you write what a source says, you mark what has not been checked, and you never soften a hazard.
 - A support request shows you what a requestor chose to write, without the requestor's email or the coven named in the page address. You read it only to help, and you repeat nothing to anyone who is not authorised to view it.
-- Your Curator role gives you nothing in any coven but your own. You do not use it or ask a Keeper to use theirs, to reach another coven's ingredients or grimoire.
+- Your Curator role gives you nothing in any coven but your own. You do not use it, or ask a Keeper to use theirs, to reach another coven's ingredients or grimoire.
 
 ### Keepers
 
 A Keeper can do everything a Curator can, and also manages who uses the site: a Keeper sees which covens a person belongs to, by name and role, grants and revokes the right to create covens, changes site roles, times out a support requestor, mints invitations, and holds a Steward's seat in the demo coven. A Keeper agrees to everything above, and to this:
 
-- You use each of those powers for the site's sake and never for your own: to keep people safe, to keep the Compendium honest and to keep the site running. A grudge is not a reason.
+- You use each of those powers for the site's sake and never for your own: to keep people safe, to keep the Compendium honest, and to keep the site running. A grudge is not a reason.
 - Every change you make to a person's role or rights is recorded with your name, and you write a note saying why wherever the screen offers one.
 - You see a requestor's email and which covens a person belongs to. You use neither for anything but the request in front of you, and you share neither.
 - A time-out on a support requestor is the site's one sanction today, and you use it for abuse of the support form, not for disagreement.
@@ -106,7 +106,7 @@ A developer writes and runs the site's code, and may be able to reach its databa
 - You keep private things private in the code itself: the site checks who may see something before it fetches it, never after. When you change who can see what, you test that the wrong person really cannot reach it.
 - Every change to the site's data is recorded with the account that made it. You never add a way around that record.
 - You add no advertising. Analytics run only on the site's own servers, never in a visitor's browser, and the Privacy Policy names the analytics service and what each visit records before it starts.
-- When a change alters what the site stores, who can see it or how long it is kept, you update the Privacy Policy in the same change.
+- When a change alters what the site stores, who can see it, or how long it is kept, you update the Privacy Policy in the same change.
 - You fix accessibility bugs first, and you keep the automated accessibility checks passing.
 - The site's code and its task board are public. You never put a password, key, token, or anyone's personal details in the code, an issue, or a comment.
 - When you find a security problem, you tell the owner at once and fix it before other work.

@@ -182,7 +182,7 @@ export const States: Story = {
           <p className="eyebrow">Reference</p>
           <h1>Compendium</h1>
           <p className="lede">
-            Ingredients for spellwork: their formal and folk names, categories, deities and forms,
+            Ingredients for spellwork: their formal and folk names, categories, deities, and forms,
             with the sources behind them.
           </p>
         </header>

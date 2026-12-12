@@ -103,7 +103,7 @@ Some filters, such as Reviewed, are for [[Curator|Curators]] only.`,
 
 What the [[Compendium]] says, it sources. A source is a [[Reference|reference]]: a work with a locator pointing to where in it the claim is found. A reference can also say what it supports, and the basis of a name.
 
-![The Rosemary entry page in the Compendium, signed out, showing its formal name, a Reviewed By Curator mark, its description, correspondences, folk names, and categories, its two forms, Herb, and Oil, with a caution on the oil, and its references](/help/screens/compendium-entry.png "An entry page, read without signing in.")`,
+![The Rosemary entry page in the Compendium, signed out, showing its formal name, a Reviewed By Curator mark, its description, correspondences, folk names, and categories, its two forms, Herb and Oil, with a caution on the oil, and its references](/help/screens/compendium-entry.png "An entry page, read without signing in.")`,
   ),
   subPage(
     compendium,
@@ -253,7 +253,7 @@ Units are milligrams, grams, kilograms, ounces, and pounds for weight; millilitr
     'Changing how your coven sees a Compendium entry.',
     `A [[Compendium]] entry your [[Coven|coven]] holds has a menu with Edit Stock, Annotate, Make It Ours, and Remove. Only a Practitioner or Steward sees these; an Observer reads only.
 
-**Annotate** opens a form with seven fields: Label, Description, Safety Notes, Elements, and lists of celestial bodies, zodiac signs and colours. Each field has **Restore Original** to go back to the Compendium's text. The Label stands in for the Compendium's name on your pages, and a label must be unlike every other label and every ingredient name in your coven. The form saves itself as you work.
+**Annotate** opens a form with seven fields: Label, Description, Safety Notes, Elements, and lists of celestial bodies, zodiac signs, and colours. Each field has **Restore Original** to go back to the Compendium's text. The Label stands in for the Compendium's name on your pages, and a label must be unlike every other label and every ingredient name in your coven. The form saves itself as you work.
 
 **Make It Ours** asks "Make <name> your coven's own?" and explains: "You get a copy with your annotations. Your jars and spells move to the copy. Updates in the Compendium won't affect it." Choose **Make It Ours** to confirm.`,
   ),
@@ -327,7 +327,7 @@ The page says: "Duplicate it to get a private copy you can change, or delete it 
     'Filtering the Grimoire, the Drafts list, and the spell preview.',
     `The [[Grimoire]] has two tabs, Spells and Drafts. The Drafts tab lists draft spells.
 
-**Filter the Grimoire** narrows the list by **Moon Phases**, **Days of the Week**, **Coven Members** and visibility. The moon phases are New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent, Dark Moon, Waxing Moon and Waning Moon. Days start on Monday. The list shows the most recently updated spells first.
+**Filter the Grimoire** narrows the list by **Moon Phases**, **Days of the Week**, **Coven Members**, and visibility. The moon phases are New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent, Dark Moon, Waxing Moon, and Waning Moon. Days start on Monday. The list shows the most recently updated spells first.
 
 On a spell's page, the preview has a **Screen Awake** toggle, with the tips **Keep the Screen from Sleeping** and **Let the Screen Sleep**.`,
   ),

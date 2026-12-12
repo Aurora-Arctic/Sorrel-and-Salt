@@ -25,7 +25,7 @@ Your email changes only when you verify the new one. Until then the old email st
 
 - **A provider** (Discord, Google, Microsoft, or Facebook): the site keeps the provider's name, your id with that provider, and the tokens and permission scope the provider issues to the site.
 - **A password:** the site keeps a locked form of it, which can never be turned back into the password, and never the password itself.
-- **A passkey:** the site keeps the key's public half, its name, the kind of device it lives on, whether it is backed up and a counter. The private half never leaves your device.
+- **A passkey:** the site keeps the key's public half, its name, the kind of device it lives on, whether it is backed up, and a counter. The private half never leaves your device.
 - **An authenticator app:** the site keeps the shared secret and your backup codes in a locked form.
 
 ### Your Sessions
@@ -40,11 +40,11 @@ To slow down malicious actors, the sign-in routes count requests by network addr
 
 Nearly every row carries four stamps: who created it and when, and who last changed it and when. A row that is deleted gains two more: who deleted it and when. These stamps are how the site shows "edited by" names.
 
-Every change to a site role or to the right to create covens is also written to a ledger that nobody can edit through the site: who changed it, how, when and any note the Keeper wrote. The ledger exists so that every change a Keeper makes to these rights can be clearly tracked, to prevent Keeper abuse.
+Every change to a site role or to the right to create covens is also written to a ledger that nobody can edit through the site: who changed it, how, when, and any note the Keeper wrote. The ledger exists so that every change a Keeper makes to these rights can be clearly tracked, to prevent Keeper abuse.
 
 ### What a Coven Holds
 
-A coven holds its name, its members with their roles and when each joined, its invitations (the invited email, the role offered, and any note), its ingredients and their stock, and its grimoire: every spell, its steps and its workings, with who wrote each. A spell marked private is shown only to the person who wrote it. Nobody else in the coven sees it, its Stewards included, though it is stored in the database. A working can be private too, even on a shared spell: it is shown only to the person who recorded it and to any coven member named on it.
+A coven holds its name, its members with their roles and when each joined, its invitations (the invited email, the role offered, and any note), its ingredients and their stock, and its grimoire: every spell, its steps, and its workings, with who wrote each. A spell marked private is shown only to the person who wrote it. Nobody else in the coven sees it, its Stewards included, though it is stored in the database. A working can be private too, even on a shared spell: it is shown only to the person who recorded it and to any coven member named on it.
 
 A printed invitation card is bound to no email. When someone opens a card's link and is refused, the attempt is recorded against their account with the reason.
 
@@ -54,7 +54,7 @@ A support request keeps what you chose to write (its subject and message), the p
 
 ### Time-Outs and Pauses
 
-When a Keeper times you out of support, pauses your access to the site or a coven Steward pauses your access to their coven, a record is kept about you. It holds the end date if there is one, who set it, the note they wrote, and the message they wrote to you, where they wrote one. You are emailed once when one is set, at the address on your account. The email carries the message and the end date, never the note, which only staff or the coven's Stewards see. Lifting one sends no email.
+When a Keeper times you out of support, pauses your access to the site, or a coven Steward pauses your access to their coven, a record is kept about you. It holds the end date if there is one, who set it, the note they wrote, and the message they wrote to you, where they wrote one. You are emailed once when one is set, at the address on your account. The email carries the message and the end date, never the note, which only staff or the coven's Stewards see. Lifting one sends no email.
 
 ### Emails About Document Changes
 

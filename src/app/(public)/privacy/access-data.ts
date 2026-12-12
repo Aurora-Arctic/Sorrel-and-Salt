@@ -46,7 +46,7 @@ export const PRIVACY_ACCESS_ROWS: AccessRow[] = [
     ],
   },
   {
-    data: 'Your password, passkey and authenticator secrets',
+    data: 'Your password, passkey, and authenticator secrets',
     cells: [
       { mark: 'no', text: 'No' },
       { mark: 'no', text: 'No' },

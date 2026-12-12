@@ -80,7 +80,7 @@ export const ADMIN_PAGES = {
   support: {
     label: 'Support',
     icon: 'support',
-    description: 'The help requests people have sent, with replies, assignment and time-outs.',
+    description: 'The help requests people have sent, with replies, assignment, and time-outs.',
     tabs: [{ href: '/keepers/support', label: 'Support' }],
   },
   documents: {
@@ -88,7 +88,7 @@ export const ADMIN_PAGES = {
     icon: 'documents',
     adminOnly: true,
     description:
-      'The terms of use, disclaimer, code of ethics, privacy policy and About Us page: edit a draft, then publish it as a new version.',
+      'The terms of use, disclaimer, code of ethics, privacy policy, and About Us page: edit a draft, then publish it as a new version.',
     // One tab per document, in the footer's order, each that document's editor, then the page that emails every account about the
     // documents changed since the last email. The cast is because typed routes know an editor's address only as `[key]`.
     tabs: [
@@ -108,7 +108,7 @@ export const ADMIN_PAGES = {
     icon: 'help',
     adminOnly: true,
     description:
-      'The help articles, FAQ entries and glossary terms the site shows, and how they are ordered.',
+      'The help articles, FAQ entries, and glossary terms the site shows, and how they are ordered.',
     tabs: [{ href: '/keepers/help', label: 'Help' }],
   },
   businessCards: {
@@ -116,7 +116,7 @@ export const ADMIN_PAGES = {
     icon: 'businessCards',
     adminOnly: true,
     description:
-      'A Letter sheet of ten business cards with your name, email and phone, ready to print.',
+      'A Letter sheet of ten business cards with your name, email, and phone, ready to print.',
     tabs: [{ href: '/keepers/business-cards', label: 'Business Cards' }],
   },
   staffHelp: {

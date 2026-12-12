@@ -6,7 +6,7 @@ const curating = guide(
   'How Curators and Keepers add and correct Compendium entries.',
   `[[Curator|Curators]] and [[Keeper|Keepers]] curate the [[Compendium]], its vocabularies, and the site documents, and review [[Support Request|support requests]]. They have no access to any [[Coven|coven]]'s ingredients or [[Grimoire|grimoire]], except the [[Demo Coven]].
 
-A Curator can use filters ordinary readers do not see: Reviewed, Hidden, No Refs and No Form, and a sort by how well sourced an entry is.`,
+A Curator can use filters ordinary readers do not see: Reviewed, Hidden, No Refs, and No Form, and a sort by how well sourced an entry is.`,
   'staff',
 );
 const curatingPages = [
@@ -36,7 +36,7 @@ const vocab = article(
   11,
   'Vocabularies and Categories',
   'The lists Curators keep that the rest of the site draws on.',
-  `[[Curator|Curators]] keep the categories, the groups they are filed under, and the other curated lists: astrology, deities, and the traditions they belong to, and the values an ingredient's form can take. They are the same for every [[Coven|coven]], so a change shows everywhere.
+  `[[Curator|Curators]] keep the categories, the groups they are filed under, and the other curated lists: astrology, deities and the traditions they belong to, and the values an ingredient's form can take. They are the same for every [[Coven|coven]], so a change shows everywhere.
 
 Deleting a category group moves its categories rather than removing them. A category's slug comes from its own name alone, so renaming a group does not change it. Two items cannot share a slug.`,
   'staff',
@@ -46,7 +46,7 @@ const queue = guide(
   12,
   'Working the Support Queue',
   'How Curators and Keepers answer support requests.',
-  `Requests appear under [[Support Request|Support Requests]], in a tab per status, and can be filtered by **About**, by error number and by sender. A [[Keeper]] sees every request, and a [[Curator|Curator]] only those marked **Shared With Curators** or assigned to them. A Curator does not see a signed-out sender's address, though a reply still reaches it.
+  `Requests appear under [[Support Request|Support Requests]], in a tab per status, and can be filtered by **About**, by error number, and by sender. A [[Keeper]] sees every request, and a [[Curator|Curator]] only those marked **Shared With Curators** or assigned to them. A Curator does not see a signed-out sender's address, though a reply still reaches it.
 
 A Keeper can reply to any request and a Curator only to one assigned to them. Internal notes are seen by staff only, are never mailed, and change no status. A Keeper assigns a request (**Assignee**).`,
   'staff',
@@ -89,7 +89,7 @@ const pausingKeeper = article(
   14,
   'Pausing Keeper Changes',
   'How the primary Keeper freezes changes to Keeper roles.',
-  `The primary Keeper is the Keeper whose address is the one the site was set up with. Only they can choose **Pause Keeper Changes** or **Resume Keeper Changes**. While paused, no other Keeper can grant or revoke the Keeper role, approve, or revoke coven creation, invite a Keeper, or [[Pause|pause]] a Keeper's access. The primary Keeper's own changes still pass.`,
+  `The primary Keeper is the Keeper whose address is the one the site was set up with. Only they can choose **Pause Keeper Changes** or **Resume Keeper Changes**. While paused, no other Keeper can grant or revoke the Keeper role, approve or revoke coven creation, invite a Keeper, or [[Pause|pause]] a Keeper's access. The primary Keeper's own changes still pass.`,
   'keeper',
 );
 
@@ -294,7 +294,7 @@ The theme lives in the nouns: jar, cupboard, shelf, salt, kettle, threshold. Do 
 
 ## A Little Whimsical
 
-Let a little play in where the reader has room for it, such as an empty list, or a printed card. Whimsy sits beside the plain sentence and never replaces it. Keep it out of a refusal, a safety note, and a legal page.`,
+Let a little play in where the reader has room for it, such as an empty list or a printed card. Whimsy sits beside the plain sentence and never replaces it. Keep it out of a refusal, a safety note, and a legal page.`,
   'staff',
 );
 
