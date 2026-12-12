@@ -53,7 +53,7 @@ variants:
         supports:
           - form
   - form: Bark
-    description: The bark is the part herbalists used. Gathered in spring, it tastes bitter and has no smell, and was given as a tonic and for recurring fevers, a substitute for Peruvian bark. Indigenous North Americans and settlers in the American West drew a quinine substitute from it.
+    description: The bark is the part herbalists used. Grieve says that, gathered in spring, it tastes bitter and has no smell, and was given as a tonic and for recurring fevers, a substitute for Peruvian bark. Indigenous North Americans and settlers in the American West drew a quinine substitute from it.
     references:
       - source: grieve-poplar-trembling
         nameBasis: stated
