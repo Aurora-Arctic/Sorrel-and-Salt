@@ -392,7 +392,7 @@ Paul Beyerl's _A Compendium of Herbal Magick_ and Melody's _Love Is in the Earth
 
 The Project Gutenberg books M14.31 reads (Folkard 1884, #44638; Thiselton-Dyer 1889, #10118; Fernie 1897, #19352; Skeat 1900, #47873; Thurston 1912, #35690; Smith 1932, #49527) are read online like Culpeper and are not library files; each is cited by its Gutenberg ebook number in its source file.
 
-**Added by M14.33**, the works the owner read in a browser and approved, each cited by the source file named here. None is a library file: every one is read online, at the address in its source file. A page marked "about" is an estimate from the scan, because the page read showed no printed number. The Internet Archive scans are cited as the edition the scan is, from its title page or the Archive's own record.
+**Works read online in a browser**, each cited by the source file named here. None is a library file, and each one's address is in its source file. A page marked "about" is an estimate from the scan, because the page read showed no printed number. The Internet Archive scans are cited as the edition the scan is, from its title page or the Archive's own record.
 
 | Work                                                                                                                                                                 | Read at                 | Source file in `compendium/sources/`                                                                 |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -430,7 +430,7 @@ The Project Gutenberg books M14.31 reads (Folkard 1884, #44638; Thiselton-Dyer 1
 | Belani et al., "Can the Use of Impepho Leaves Extend beyond Traditional to Modern Medicine? An Opinion", _Africa Journal of Nursing and Midwifery_ 24, 2022          | the journal's site      | `belani-2022-impepho-opinion`                                                                        |
 | Buragohain et al., "Traditional knowledge of sacred and ritual plants among local communities of Sivasagar, Assam", _Ethnobotany Research and Applications_ 35, 2026 | the journal's site      | `era-buragohain-sivasagar-2026`                                                                      |
 
-M14.33 also cites four works that already had a source file: `era-uttarakhand-2022`, `folkard-1884-plant-lore`, `gruca-van-andel-balslev-2014-palms-ritual`, and `thurston-1912-omens`. Westermarck and Pliny each have an older source file for another edition (`westermarck-ritual-belief-morocco-v1` and `-v2`, the 1926 Macmillan scans; `pliny-natural-history`, the Perseus text), and a citation names the edition that was read.
+The entries citing these works also cite four that already had a source file: `era-uttarakhand-2022`, `folkard-1884-plant-lore`, `gruca-van-andel-balslev-2014-palms-ritual`, and `thurston-1912-omens`. Westermarck and Pliny each have an older source file for another edition (`westermarck-ritual-belief-morocco-v1` and `-v2`, the 1926 Macmillan scans; `pliny-natural-history`, the Perseus text), and a citation names the edition that was read.
 
 **How to cite each one.** These are the Chicago bibliography forms, for MB.242 to transcribe into `src/db/seed/compendium/works.ts`. Each names the edition in hand. An e-book is cited as the e-book, with its format last, as Chicago does.
 
