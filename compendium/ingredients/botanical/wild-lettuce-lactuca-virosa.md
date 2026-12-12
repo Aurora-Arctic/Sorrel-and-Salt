@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Lactuca virosa
-safetyNotes: Grieve says the milky juice is narcotic, that her species name virosa means poisonous, and that moderate doses given to lower animals act as a narcotic poison, with an injection having caused death. AHPA reports a case series of nine patients who ate the plant with mydriasis, dizziness, anxiety, urinary retention and sympathetic overactivity, and intravenous use of an extract with fevers, chills, abdominal and back pain and abnormal liver function.
+safetyNotes: Grieve says the milky juice is narcotic, that her species name virosa means poisonous, and that moderate doses given to lower animals act as a narcotic poison, with an injection having caused death. AHPA reports a case series of nine patients who ate the plant with mydriasis, dizziness, anxiety, urinary retention and sympathetic overactivity, and intravenous use of an extract with fevers, chills, abdominal and back pain and abnormal liver function. Besharat and colleagues, whose report AHPA draws on, say wild lettuce can cause toxic effects when eaten. They report that all their patients recovered, one after 48 hours in intensive care.
 toxic: true
 folkNames:
   - Bitter Lettuce
@@ -35,6 +35,11 @@ references:
     nameBasis: stated
     supports:
       - safetyNotes
+  - source: besharat-2009-wild-lettuce-toxicity
+    nameBasis: stated
+    supports:
+      - safetyNotes
+      - toxic
 variants:
   - form: Sap
     description: Grieve gives the dried milk-juice, lactucarium, as a part used. She says the drug resembles a feeble opium without its tendency to upset the digestive system, is used to a small extent as a sedative and narcotic, and that dissolved in wine it is said to be a good anodyne. She gives a dose of 5 to 20 grains.
@@ -56,7 +61,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c048b4506fede180e94d4977ff5d5f07b4a8f942ece74cc30490477e2e754e2c
+seedUpdate: 1f9359da29cb2a3b7c4a1d03d93441fb8b41f80a23e62741fc902316c8632208
 overwriteEditor: true
 ---
 
