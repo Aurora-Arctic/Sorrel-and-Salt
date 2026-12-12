@@ -7,7 +7,7 @@
 # The alphabet the printed-card token is drawn from, a public constant.
 c3f04fe85f1445671ebe6579e192b37ec5de025e:src/lib/invitation-token.ts:generic-api-key:15
 
-# Content hashes in compendium/.converted-hashes.json, a file since removed from the tree.
+# Content hashes in compendium/.converted-hashes.json, a file to be deleted once production has adopted them.
 3154e80479470ddfb84d6ead1197029e071cd159:compendium/.converted-hashes.json:generic-api-key:30
 3154e80479470ddfb84d6ead1197029e071cd159:compendium/.converted-hashes.json:generic-api-key:309
 
