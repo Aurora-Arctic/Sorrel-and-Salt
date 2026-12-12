@@ -12,7 +12,9 @@ export const DocumentEditorSkeleton = (): ReactElement => (
     </h2>
     <div className="document-editor__heading skeleton-heading">
       <Skeleton shape="line" count={3} quiet />
-      <span className="btn">Save Title and Lede</span>
+      <span className="btn" aria-hidden="true">
+        Save Title and Lede
+      </span>
     </div>
     <RichTextEditorSkeleton label="Document Text" />
     <div className="document-editor__bar" aria-hidden="true">
