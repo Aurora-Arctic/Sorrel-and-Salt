@@ -563,7 +563,12 @@ The owner has settled these doubts, and each stands as written in its entry file
 - AHPA's "Hepatica spp." stays on Liverwort (Anemone hepatica) and its Herb
   form. It is the source of the entry's safety note.
 - Cunningham's "Phaseolus spp." stays on Bean (Phaseolus vulgaris) and its Seed
-  form.
+  form, and his "Brassica spp." on Black Mustard (Rhamphospermum nigrum) and its
+  Seed form.
+- AHPA's monograph for Aconitum carmichaelii stays on Monkshood (Aconitum
+  napellus), whose safety note says it covers every Aconitum species in trade.
+- AHPA's "Senecio species" stays on Ragwort (Jacobaea vulgaris), which was long
+  placed in Senecio.
 - GBIF's record is the authority that maps "Liatris odoratissima" to
   Carphephorus odoratissimus.
 

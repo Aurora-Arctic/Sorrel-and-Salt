@@ -19,7 +19,19 @@ categories:
   - Legal Matters
   - Prosperity
   - Wealth
+  - Clarity
 references:
+  - source: cunningham-herbs
+    locator: under "Mustard, Black"; p. 266
+    nameBasis: resolved
+    headedAs: Brassica spp.
+    resolvedBy: wikipedia-rhamphospermum-nigrum
+    supports:
+      - elements
+      - celestialBodies
+      - categories
+      - description
+      - safetyNotes
   - source: kynes-plants
     locator: under "Mustard"
     nameBasis: resolved
@@ -63,6 +75,13 @@ variants:
         resolvedBy: wikipedia-rhamphospermum-nigrum
         supports:
           - form
+      - source: cunningham-herbs
+        locator: under "Mustard, Black"
+        nameBasis: resolved
+        headedAs: Brassica spp.
+        resolvedBy: wikipedia-rhamphospermum-nigrum
+        supports:
+          - form
       - source: kynes-plants
         locator: under "Mustard"
         nameBasis: resolved
@@ -101,10 +120,10 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 46196957e731a60e8bf8e140e77d53edc63f44d79c4b8d15bbc12580016f4f50
+seedUpdate: 8ece10f899ea305ac9309433377a8d5bae97a602c5f17bc0fcd599242c9c7d2b
 overwriteEditor: true
 ---
 
 # Black Mustard
 
-Black mustard is an upright annual native to the cooler parts of North Africa, temperate Europe and parts of Asia, close enough to cabbage and turnip to share their tribe. It reaches about 1.2 metres, with large stalked leaves that are hairy or bristly at the base, four-petalled yellow flowers in summer and beaked pods of small seeds, dark brown to black, which give the plant its Latin epithet and are the reason it is grown. Carried as a crop to North America's western seaboard, it now runs wild there as an invasive, and Kynes notes that it is reckoned a noxious weed in some places. Columella wrote of it in the first century, and Grieve records that Greek physicians credited its discovery to Aesculapius; the word mustard comes from must, new grape juice, made fiery with the ground seed. It is often taken for the seed of the Gospel parable. Kynes traces it to Sumerian and Sanskrit texts of about 3000 BCE, tells of English brownies grinding the seed by night, and of seed strewn over thresholds in the American South to stop witches, who had to pick up every grain.
+Black mustard is an upright annual native to the cooler parts of North Africa, temperate Europe and parts of Asia, close enough to cabbage and turnip to share their tribe. It reaches about 1.2 metres, with large stalked leaves that are hairy or bristly at the base, four-petalled yellow flowers in summer and beaked pods of small seeds, dark brown to black, which give the plant its Latin epithet and are the reason it is grown. Carried as a crop to North America's western seaboard, it now runs wild there as an invasive, and Kynes notes that it is reckoned a noxious weed in some places. Columella wrote of it in the first century, and Grieve records that Greek physicians credited its discovery to Aesculapius; the word mustard comes from must, new grape juice, made fiery with the ground seed. It is often taken for the seed of the Gospel parable. Kynes traces it to Sumerian and Sanskrit texts of about 3000 BCE, tells of English brownies grinding the seed by night, and of seed strewn over thresholds in the American South to stop witches, who had to pick up every grain. Cunningham carries the seed in a red sachet against colds and to sharpen the mind, sprinkles or buries it at the door to keep supernatural beings out, and has women eat it for fertility.

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Prunus amygdalus
 toxic: true
-safetyNotes: 'Sweet almonds, the kind commonly eaten, hold only traces of amygdalin, which releases cyanide; bitter almonds hold some forty times as much, and are not for internal use. AHPA has no monograph of its own on almond, but applies its cautions on bitter apricot kernel (safety class 3: only under the supervision of a qualified expert) to bitter almond. As few as five to ten bitter almonds may kill a child, and around fifty an adult, with vertigo among the signs of cyanide poisoning. Kynes warns that raw bitter almonds are lethal and that the seeds and leaves of Prunus species produce cyanide in the gut. Almonds can also cause food allergy, often alongside allergy to peach or other tree nuts, and mouldy almonds may carry aflatoxin and should not be eaten.'
+safetyNotes: 'Sweet almonds, the kind commonly eaten, hold only traces of amygdalin, which releases cyanide; bitter almonds hold some forty times as much, and are not for internal use. As few as five to ten bitter almonds may kill a child, and around fifty an adult, with vertigo among the signs of cyanide poisoning. Kynes warns that raw bitter almonds are lethal and that the seeds and leaves of Prunus species produce cyanide in the gut. Almonds can also cause food allergy, often alongside allergy to peach or other tree nuts, and mouldy almonds may carry aflatoxin and should not be eaten.'
 elements:
   - air
   - fire
@@ -150,7 +150,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 473244a09abc94039c3128f29ddac96a6087be71e1338043c0b309d872f62a9e
+seedUpdate: 32eaa964ece3acb34f8a299a78050de4607dc7d596e86879c23013416d48d752
 overwriteEditor: true
 ---
 

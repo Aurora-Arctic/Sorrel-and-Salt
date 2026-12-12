@@ -64,6 +64,13 @@ references:
       - toxic
       - folkNames
       - categories
+  - source: ahpa-safety
+    locator: p. 963
+    nameBasis: resolved
+    headedAs: Senecio species
+    resolvedBy: wikipedia-jacobaea-vulgaris
+    supports:
+      - safetyNotes
   - source: wikipedia-jacobaea-vulgaris
     nameBasis: stated
     supports:
@@ -146,7 +153,7 @@ variants:
         resolvedBy: wikipedia-jacobaea-vulgaris
         supports:
           - description
-seedUpdate: 9a61aead08d1a916c840543e32f4d92992c33e5719e79834b089a3e91b68c296
+seedUpdate: 48b53201a00d73b8a7c6616f100b7071bb108ca7ce64aa123e61901c9c5727f5
 overwriteEditor: true
 ---
 
