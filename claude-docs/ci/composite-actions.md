@@ -8,7 +8,7 @@ would need no edit at any call site; nothing passes it today.
   `cp -a "$GITHUB_WORKSPACE"/. /app/`. Every other local action resolves as
   `./.github/actions/<name>` once checked out; this one runs _before_ that
   checkout exists, so **callers must reference it by full
-  `Aurora-Arctic/Sorrel-and-Salt/...@main` path**.
+  `Aurora-Arctic/Sorrel-and-Salt/...@<commit id>` path**, a full 40-character commit id on `main`, like every remote action. A change to `checkout-to-app/action.yml` takes effect only once the 16 refs are moved to a commit that holds it.
   - **Copy-only is sufficient because the image carries no source**.
     `cp -a` overlays and never deletes, which is safe only when there is
     nothing underneath for a stale file to survive _as_: `Dockerfile.node`

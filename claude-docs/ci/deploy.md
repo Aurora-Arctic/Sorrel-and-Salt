@@ -28,10 +28,10 @@ nothing and this workflow is the only path.
   `github.head_ref` because a closed PR runs no `resolve-target`. Dropping the
   alias on close keeps stale domains off the Hobby 50-domain cap.
 - Bare `ubuntu-26.04` runner (needs the Vercel CLI, writes `.vercel/output`),
-  with `actions/setup-node@v7` **pinned to Node 26.6.0** to match
+  with `actions/setup-node` **pinned to Node 26.6.0** to match
   `Docker/Dockerfile.node` — under Node 22, `npm ci` fails because npm 10 cannot
   read the npm-11 lockfile for `typescript@7`'s per-platform deps. The Vercel
-  CLI is pinned with it: `npm install --global vercel@59`, in both jobs.
+  CLI comes from the lockfile (`npm ci`, then `npx --no vercel`), in both jobs. The teardown job checks out only `.github/actions` and runs `npm ci --ignore-scripts`.
 - **`VERCEL_DEPLOY_TOKEN` must be minted against the `aurora-arctic` team
   scope**, not a personal scope. A personal-scope token is accepted as valid and
   then fails at `vercel pull` with `Could not retrieve Project Settings…`.
