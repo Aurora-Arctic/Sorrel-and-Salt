@@ -63,9 +63,8 @@ variants:
         supports:
           - form
           - safetyNotes
-seedUpdate: a4bc3fb82cdbc376ffe2cc99a83fa545fd3c1ae4e9a94d0639c998e97cf8d6a4
 ---
 
 # Cascara Sagrada
 
-Cascara sagrada is the bark of a small tree of western North America, Frangula purshiana, which Wikipedia lists under the synonym Rhamnus purshiana and the names cascara, cascara buckthorn and bearberry. Cunningham lists legal matters, money and protection. An infusion is sprinkled around the home before going to any court proceeding to help win the case. It also goes into money spells and is worn as an amulet against evil and hexes. The American Herbal Products Association covers the bark as a stimulant laxative, saying it is not for use in pregnancy or lactation except under a qualified practitioner, is contraindicated with intestinal obstruction or inflammatory bowel conditions, is not for long-term use, and must be aged for a year or heat-treated before use. Both older sources print the synonym Rhamnus purshiana.
+Cascara sagrada is the bark of a small tree of western North America, Frangula purshiana, which Wikipedia lists under the synonym Rhamnus purshiana and the names cascara, cascara buckthorn, and bearberry. Cunningham lists legal matters, money, and protection. An infusion is sprinkled around the home before going to any court proceeding to help win the case. It also goes into money spells and is worn as an amulet against evil and hexes. The American Herbal Products Association covers the bark as a stimulant laxative, saying it is not for use in pregnancy or lactation except under a qualified practitioner, is contraindicated with intestinal obstruction or inflammatory bowel conditions, is not for long-term use, and must be aged for a year or heat-treated before use. Both older sources print the synonym Rhamnus purshiana.
