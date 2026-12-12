@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Simmondsia chinensis
 safetyNotes: Unsafe to eat. Kynes says jojoba is unsafe to ingest. Wikipedia says that in large quantities jojoba seed meal is toxic to many mammals, because of simmondsin, and that the indigestible wax acts as a laxative in humans.
+toxic: true
 elements:
   - water
 celestialBodies:
@@ -41,6 +42,7 @@ references:
       - nomenclature
       - folkNames
       - safetyNotes
+      - toxic
       - description
 variants:
   - form: Seed
@@ -60,7 +62,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 70e82d6ff22908a69ed06206b15f931d054fbf7062a8491fce645591e7ea73c3
+seedUpdate: 0739f90fe0c3863501b7fc1b5742eabc6b3153262f8757551087e4f17e0b7b44
+overwriteEditor: true
 ---
 
 # Jojoba

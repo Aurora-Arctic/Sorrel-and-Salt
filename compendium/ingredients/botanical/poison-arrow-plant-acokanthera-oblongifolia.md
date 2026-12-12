@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: 'Acokanthera oblongifolia'
 safetyNotes: 'The article says the plant has been used as arrow poison.'
+toxic: true
 folkNames:
   - 'African Wintersweet'
   - 'Dune Poison Bush'
@@ -23,6 +24,7 @@ references:
       - folkNames
       - colours
       - safetyNotes
+      - toxic
   - source: prota4u-acokanthera-oblongifolia
     locator: section "Uses"
     nameBasis: stated
@@ -36,7 +38,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
-seedUpdate: f9e1a99f0916520600c429d635cfc5b71f2364923359a82736c6c886c65fdf0f
+seedUpdate: 3a08f6dd3b56fb289b032c6f11c8fe4dd590d719ae5e399c704fa583e3f7c088
 ---
 
 # Poison Arrow Plant

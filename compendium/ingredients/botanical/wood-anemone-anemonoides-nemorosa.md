@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Anemonoides nemorosa
 safetyNotes: Kynes says anemones are toxic if ingested and may irritate the skin. Her heading covers the poppy anemone as well, and the caution is marked for anemones in general.
+toxic: true
 elements:
   - air
   - fire
@@ -54,6 +55,7 @@ references:
       - categories
       - folkNames
       - safetyNotes
+      - toxic
       - description
   - source: wikipedia-anemonoides-nemorosa
     nameBasis: stated
@@ -79,6 +81,8 @@ variants:
         supports:
           - form
           - description
+seedUpdate: d8aef5ae7a305a577d6aadc21aff4812ae0b4b263e8657e782f0b52f60ad6330
+overwriteEditor: true
 ---
 
 # Wood Anemone
