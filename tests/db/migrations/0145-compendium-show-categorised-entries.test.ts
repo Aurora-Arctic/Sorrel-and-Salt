@@ -9,10 +9,8 @@ import { makeIngredient, makeVariant } from '../../support/fixtures';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 
-// A migration test, retired once `0145` is in production's journal. `0145` shows the 49 compendium entries that gained categories
-// after the seed had already written them hidden, since the seed sets `shown` only when it first inserts a row. The test database is
-// already migrated and empty of compendium rows, so the statements run again over rows each case writes. The 49 seed keys are the
-// real ones, which the migration matches; every other name is invented.
+// Tests `0145`, which shows the 49 categorised compendium entries by seed key, because the seed sets `shown` only on insert.
+// The seed keys are the real ones the migration matches; every other name is invented.
 
 const FILE = fromRoot('src/db/migrations/0145_compendium-show-categorised-entries.sql');
 
@@ -87,7 +85,7 @@ const run = async () => {
   for (const statement of statements) await sql.unsafe(statement);
 };
 
-/** A hidden entry keyed `seedKey`, as the seed left each of the 49 before its categories landed. */
+/** A hidden entry keyed `seedKey`, as the seed writes an entry with no category. */
 async function hiddenEntry(
   seedKey: string,
   options: { name?: string; author?: string; workspaceId?: string | null } = {},
