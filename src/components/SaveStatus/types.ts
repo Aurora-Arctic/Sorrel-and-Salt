@@ -22,6 +22,8 @@ export interface SaveStatusProps {
    * text, since nothing is saving.
    */
   example?: boolean;
+  /** The line shown while a save keeps failing; left out, "Could not save." */
+  failedMessage?: string;
 }
 
 export interface RecoveryNoticeProps {

@@ -26,6 +26,7 @@ const SaveStatus = ({
   conflictInto,
   className,
   example = false,
+  failedMessage = 'Could not save.',
 }: SaveStatusProps): ReactElement => {
   const saved = savedAt ? `${draft ? 'Draft saved' : 'Saved'} ${clockTime(savedAt)}` : '';
 
@@ -79,7 +80,7 @@ const SaveStatus = ({
         conflict
       ) : next.failing ? (
         <Notice kind="warn" block inRegion={example} className="save-status__failed">
-          <span>Could not save.</span>
+          <span>{failedMessage}</span>
           <button
             type="button"
             className="btn btn--small"

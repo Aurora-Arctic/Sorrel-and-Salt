@@ -647,6 +647,7 @@ const SpellBuilder = ({
               draft={defaultValues?.status !== 'complete'}
               conflictMessage="This spell was changed elsewhere."
               conflictInto={headerNote}
+              failedMessage={SPELL_NOT_SAVED}
               onRetry={autosave.retry}
               onReload={() => void reloadLatest()}
               onKeepMine={() => void autosave.resolveConflict('keep-mine').catch(() => undefined)}

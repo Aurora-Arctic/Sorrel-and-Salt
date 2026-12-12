@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import { impersonateUser } from '../../lib/auth-client';
-import { notDone } from '../../lib/graphql-failure';
 
 // What Impersonate says and sends, once, for the two places that offer
 // it: the users list's row button and the user modal's action. One
@@ -14,8 +13,6 @@ export const impersonationQuestion = (name: string): ReactElement => (
     you press Stop Impersonating at the top of the page.
   </>
 );
-
-export const IMPERSONATION_REFUSAL = notDone('The impersonation', 'started');
 
 export const impersonationRefusal = (name: string): string =>
   `${name} was not impersonated. Try again.`;

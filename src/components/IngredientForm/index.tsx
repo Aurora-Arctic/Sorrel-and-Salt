@@ -119,9 +119,7 @@ export const REVIEW_MARK_AFTER_SAVE =
 /** The sentence for a review mark refused after its entry was saved: the server's own words behind a prefix, else a fixed sentence. */
 const reviewMarkRefusal = (error: unknown): string => {
   const said = failureMessage(error, '');
-  return said
-    ? `Saved, but the review mark was not: ${said}`
-    : 'The ingredient was saved, but the review mark was not. Try again.';
+  return said ? `Saved, but the review mark was not: ${said}` : REVIEW_MARK_AFTER_SAVE;
 };
 
 const IngredientForm = ({

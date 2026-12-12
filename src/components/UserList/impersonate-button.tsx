@@ -5,7 +5,7 @@ import ConfirmedAction from '../ConfirmedAction';
 import {
   IMPERSONATION_LANDING,
   impersonationQuestion,
-  IMPERSONATION_REFUSAL,
+  impersonationRefusal,
   sendImpersonation,
 } from './impersonation';
 import type { ImpersonateButtonProps } from './types';
@@ -29,7 +29,7 @@ const ImpersonateButton = ({ userId, name }: ImpersonateButtonProps): ReactEleme
       reportLeaving();
       window.location.assign(IMPERSONATION_LANDING);
     }}
-    refusal={IMPERSONATION_REFUSAL}
+    refusal={impersonationRefusal(name)}
   />
 );
 
