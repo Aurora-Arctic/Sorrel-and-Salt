@@ -50,7 +50,7 @@ Shadow inks are per-theme: a 0.8-alpha near-black under a card reads as a hole p
 
 ## Category-group colours
 
-§6's eight groups let the chip selector collapse 101 categories into sections rather than a flat wall. Each group needs a colour distinguishable from the other seven at chip size.
+§6's eight groups let the chip selector collapse 104 categories into sections rather than a flat wall. Each group needs a colour distinguishable from the other seven at chip size.
 
 The eight hues are one rotation of `$sorrel` in 22.5° steps, taking **only the odd multiples** (steps 1 to 15: jade at 118.5°, teal, steel blue, indigo, violet, rose, hearth amber, gold at 73.5°). The half-step offset guarantees no group lands on the accent hue (96°) or the secondary hue (8°), both claimed by the UI chrome: a category chip wearing the accent colour would read as selected when it is not. The group names and their order are in `src/db/seed/category-groups.ts`.
 
