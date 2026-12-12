@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1681,3 +1681,90 @@ _Acceptance criteria:_
 _Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
+
+**MC.77 — Give Production And Previews Separate Sign-In Secrets** · 3h
+
+_Story:_ As the site owner, I want production and the previews to hold different, long, generated sign-in secrets, so that code or a database copy in a preview cannot forge a production sign-in.
+
+Minted from MC.44's record, `claude-docs/design-decisions/auth.md`, "The sign-in secret and the data copies in staging and hotfix previews" (findings SEC-1 and SEC-21). Today one 64-character value, whose origin nobody knows, serves every environment. `deploy.yml`'s "Override what the pull could not read" step writes the one GitHub secret, `BETTER_AUTH_SECRET`, into every target's build. It does not wait on N7.1; only its last criterion, a hotfix preview sign-in, is checked after N7.1.
+
+_Owner steps, in the dashboards:_ generate two values with `openssl rand -base64 48` on a machine the owner trusts, and never paste either into a chat, issue, log, or file. Set the production value for Production and the preview value for Preview in Vercel, and set the two matching GitHub secrets. Confirm each value's length, never the value.
+
+_Acceptance criteria:_
+
+- Production and Preview each hold a generated value of 64 characters or more, and the owner confirms the two differ without stating either.
+- `deploy.yml`'s "Override what the pull could not read" step gives the production build the production secret, and `staging` and hotfix builds the preview secret; no preview job can read the production value.
+- A workflow test fails when a preview job names the production secret, seen failing once with it put back.
+- Production's change follows `claude-docs/auth/config.md`, "Rotating the secret": the new value goes in `BETTER_AUTH_SECRETS` beside the old one until nothing is written under the old one, and the owner records the date the old one was removed.
+- Neither environment's build log shows a Better Auth length or strength warning.
+- A password sign-in works on production and on the staging site after deploy, and a sign-in cookie from one is refused by the other.
+- After N7.1: a hotfix preview signs a test Keeper in with a password.
+- `claude-docs/secrets.md` (its table and the "one value across both environments" paragraph) and `claude-docs/auth/config.md` describe the new state.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.78 — Clear The Sign-In Rows On The Staging Database Copy** · 2h
+
+_Story:_ As the site owner, I want sessions and the encrypted sign-in rows removed from the staging database copy, so that it holds no production sign-in state to forge or misread.
+
+Minted from MC.44's record (finding SEC-21). The staging database, the Neon branch `preview/staging`, is a child of `main` made by the Vercel integration, and is treated as a full copy of production's data, including sessions, the encrypted two-factor and provider-token rows, and production's role passwords. It does not wait on N7.1. It lands after MC.77, so a test Keeper's sign-in on the copy is made under the preview secret.
+
+_Owner steps:_ before and after the clean, read the row counts of `sessions` and `two_factors` on `preview/staging` in the Neon console's SQL editor, and give the counts for the PR body.
+
+_Acceptance criteria:_
+
+- One list of tables and columns drives the clean: `sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, and `rate_limits` emptied; the three token columns of `accounts` set to null; `users.two_factor_enabled` set false.
+- A catalogue-introspection test fails when a table holding a session, token, or secret is missing from the list, seen failing once with a table left out.
+- The clean refuses to run when its database address is production's.
+- It adds a test Keeper whose password is a GitHub secret, never written in the repository.
+- Run once against `preview/staging`, a count before and after shows each listed table empty, and the test Keeper signs in on the staging site.
+- `claude-docs/ci/deploy.md` and `claude-docs/design-decisions/data.md` describe the clean and how to run it again.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.79 — Clear The Sign-In Rows On Each New Hotfix Preview Copy** · 2h
+
+_Story:_ As the site owner, I want every new hotfix preview database copy cleared of sign-in rows before the preview deploys, so that no hotfix preview holds production's sign-in state.
+
+Minted from MC.44's record (finding SEC-21). N7.1 moves the making of the hotfix preview's database copy into `deploy.yml`, so this step goes beside it. It reuses MC.78's list and its refusal of production's address.
+
+_Acceptance criteria:_
+
+- `deploy.yml` runs MC.78's clean between the step that makes the hotfix copy and the preview's deploy, taking the copy's address from that step's output.
+- The step fails the deploy if the clean fails, and never runs on the production target.
+- A hotfix rehearsal shows an empty `sessions` table on the new copy and a working test Keeper sign-in.
+- `claude-docs/ci/deploy.md` describes the step.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Starts after:_ N7.1 and MC.78 have merged.
+
+**MC.80 — Delete The Three Archived Production Snapshots** · 0.5h
+
+_Story:_ As the site owner, I want the three archived snapshot branches in Neon deleted, so that copies of production's data do not sit unused.
+
+Minted from MC.44's record (finding SEC-21). `snapshot-bf61815`, `snapshot-0b911f4`, and `snapshot-7aa9ed8` are children of `main`, made from 2026-11-10 to 2026-11-17, archived for inactivity, with no creator recorded. Each holds production's data as of its date. The owner chose to delete all three after reading what made them, so that a script that made them is found rather than left to make them again. It does not wait on N7.1.
+
+_Owner steps:_ read each branch's activity log in the Neon console for what created it, then delete the three branches.
+
+_Acceptance criteria:_
+
+- The record names what created the three branches, or says the console shows nothing.
+- If a script or workflow created them, it is changed so it no longer leaves a copy behind, or the record says why it should.
+- The three branches are gone from the Neon console.
+- `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
+- `npm run format:check` and `npm run lint` pass.
+
+**M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
+
+_Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
+
+Minted on the owner's call (2026-11-03), one of six whole-site audits (M17.6 → M17.11). The existing `npm run lighthouse:seo` runs only the SEO category. An audit writes its findings to a doc and fixes nothing; each finding becomes its own task after the owner reviews it.
+
+_Acceptance criteria:_
+
+- Lighthouse runs all four of its categories (performance, accessibility, best practices and SEO) against production, signed out and signed in, at phone and desktop sizes
+- It covers one page of each kind: `/`, `/compendium`, an entry, a document, sign-in, a coven, a spell and an admin page
+- The findings, with each page's scores, are in `audits/lighthouse.md`
+- It says whether to extend `npm run lighthouse:seo` to all four categories or replace it
+- The findings doc lists each finding with where it is, why it matters and a recommended fix, ranked from most to least serious
+- Each finding is proposed as a follow-up task with a story, criteria and an estimate, and minted only after the owner approves it
+- The audit changes no code
+- `npm run format:check` and `npm run lint` pass; no test run is needed for a prose diff
