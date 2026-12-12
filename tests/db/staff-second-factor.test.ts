@@ -10,7 +10,7 @@ import { sessionCookieFor } from '../support/db/session-cookie';
 import { run } from '../support/graphql/run';
 import type { AuthInstance } from '../support/types';
 
-// A staff account with no second step is refused the staff areas (claude-docs/tasks/v1/mc.md, MC.57).
+// A staff account with no second step is refused the staff areas (claude-docs/auth/two-factor.md, "Staff need a second step").
 // The auth import loads its own copy of the errors, so the tests compare names, not classes.
 
 let sql: ReturnType<typeof postgres>;
