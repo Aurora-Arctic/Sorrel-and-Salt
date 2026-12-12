@@ -1,12 +1,8 @@
 # Configuration for the secret scanner in .github/workflows/security.yml.
-# Every entry below was found by a full-history scan and is not a secret.
-# A new entry needs the same: say what the match is and why it is safe.
+# It adds nothing to the scanner's default rules. A match that is not a secret
+# is allowed by fingerprint in .gitleaksignore, with a comment saying why.
 
 title = "Sorrel & Salt secret scanner"
 
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "SHA-256 content hashes of compendium entries; their high entropy trips the generic key rule"
-paths = ['''^compendium/\.converted-hashes\.json$''']
