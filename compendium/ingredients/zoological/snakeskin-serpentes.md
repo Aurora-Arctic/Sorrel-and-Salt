@@ -23,12 +23,16 @@ references:
       - deities
       - categories
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: snakeskin (snake)
+    resolvedBy: wikipedia-snake
     supports:
       - description
       - categories
   - source: wikipedia-goofer-dust
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: snakeskin (snake)
+    resolvedBy: wikipedia-snake
     supports:
       - description
   - source: cunningham-crystals
@@ -46,12 +50,16 @@ variants:
           - form
           - description
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: snakeskin (snake)
+        resolvedBy: wikipedia-snake
         supports:
           - form
           - description
       - source: wikipedia-goofer-dust
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: snakeskin (snake)
+        resolvedBy: wikipedia-snake
         supports:
           - form
           - description
@@ -59,7 +67,9 @@ variants:
     description: 'A whole snake, dried or steeped. A formerly enslaved person in Missouri recorded that conjurers ground dried snakes and frogs into powders to work against people: one such powder, put in a jar and buried under a target’s steps, was said to bring pain to the legs of whoever walked over it. In Chinese culture, snake wine is made by steeping whole snakes, and traditional Chinese medicine holds that it has medicinal uses.'
     references:
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: snakeskin (snake)
+        resolvedBy: wikipedia-snake
         supports:
           - form
           - description

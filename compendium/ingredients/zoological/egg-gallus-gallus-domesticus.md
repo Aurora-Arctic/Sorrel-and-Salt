@@ -14,7 +14,9 @@ references:
       - description
       - categories
   - source: wikipedia-eggs-as-food
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: eggs (chicken eggs)
+    resolvedBy: wikipedia-chicken
     supports:
       - description
   - source: wikipedia-oomancy
@@ -32,7 +34,9 @@ variants:
     safetyNotes: Eggs can carry Salmonella bacteria, for instance when the shell is soiled with droppings. Health experts advise refrigerating washed eggs, using them within two weeks, cooking them thoroughly and never eating them raw, and keeping surfaces used for raw egg away from ready-to-eat food. Egg is one of the commonest food allergies in infants, and reactions to the white are more common than to the yolk.
     references:
       - source: wikipedia-eggs-as-food
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: eggs (chicken eggs)
+        resolvedBy: wikipedia-chicken
         supports:
           - form
           - description
@@ -54,7 +58,9 @@ variants:
       - brown
     references:
       - source: wikipedia-eggs-as-food
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: eggs (chicken eggs)
+        resolvedBy: wikipedia-chicken
         supports:
           - form
           - description

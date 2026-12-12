@@ -80,7 +80,9 @@ references:
       - folkNames
       - description
   - source: grieve-bean-kidney
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: KIDNEY BEAN (Phaceolus vulgaris)
+    resolvedBy: wikipedia-phaseolus-vulgaris
     supports:
       - canonicalName
       - folkNames
@@ -96,7 +98,9 @@ variants:
   - form: Seed
     references:
       - source: grieve-bean-kidney
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: KIDNEY BEAN (Phaceolus vulgaris)
+        resolvedBy: wikipedia-phaseolus-vulgaris
         supports:
           - form
       - source: cunningham-herbs

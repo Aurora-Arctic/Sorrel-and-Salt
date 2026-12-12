@@ -53,7 +53,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Rice"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: RICE (Oryza saliva)
+    resolvedBy: wikipedia-oryza-sativa
     supports:
       - description
       - elements

@@ -40,7 +40,9 @@ references:
       - description
   - source: kynes-remedies
     locator: p. 66
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cucumber
+    resolvedBy: wikipedia-cucumber
     supports:
       - description
   - source: wikipedia-cucumber

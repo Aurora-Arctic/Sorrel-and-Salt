@@ -62,7 +62,9 @@ references:
       - toxic
   - source: culpeper-herbal
     locator: under "Black Hellebore"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: BLACK HELLEBORE
+    resolvedBy: wikipedia-helleborus-niger
     supports:
       - celestialBodies
       - folkNames

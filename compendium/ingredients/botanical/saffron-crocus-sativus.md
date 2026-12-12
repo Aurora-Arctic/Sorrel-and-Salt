@@ -55,7 +55,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Saffron"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: SAFFRON (Crocus saliva)
+    resolvedBy: wikipedia-crocus-sativus
     supports:
       - description
       - elements

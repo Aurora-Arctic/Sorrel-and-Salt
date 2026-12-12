@@ -20,7 +20,9 @@ references:
       - deities
       - categories
   - source: wikipedia-dried-cat
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Dried cat
+    resolvedBy: wikipedia-cat
     supports:
       - description
       - deities
@@ -36,7 +38,9 @@ variants:
       - Warding
     references:
       - source: wikipedia-dried-cat
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Dried cat
+        resolvedBy: wikipedia-cat
         supports:
           - form
           - description

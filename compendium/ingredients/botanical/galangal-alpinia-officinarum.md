@@ -57,7 +57,9 @@ substitutes:
 references:
   - source: cunningham-herbs
     locator: under "Galangal"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: GALANGAL (Alpina officinalum or A. galanga)
+    resolvedBy: wikipedia-alpinia-officinarum
     supports:
       - elements
       - celestialBodies
@@ -116,7 +118,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Galangal"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: GALANGAL (Alpina officinalum or A. galanga)
+        resolvedBy: wikipedia-alpinia-officinarum
         supports:
           - form
           - description
