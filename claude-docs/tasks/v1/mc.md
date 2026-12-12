@@ -1474,7 +1474,7 @@ _Starts after:_ MC.66 has merged.
 
 _Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named, and to carry the Toxic mark where a source says so.
 
-The work is in three parts. **Part 1 waits on nothing. Parts 2 and 3 wait on the owner's answers before their files change.** Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+The work is in three parts. **Part 1 waits on nothing. Part 2 moved to MC.76. Part 3 waits on the owner's answer before its files change.** A file this task edits, under `compendium/ingredients/`, carries neither `seedUpdate` nor `overwriteEditor` until it is marked. At marking it gains `overwriteEditor: true`, so the seed replaces the row even where a Curator reviewed it or a person edited it, and then `npm run seed:mark` writes its `seedUpdate`. A Fable agent writes each rewritten sentence.
 
 **Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
 
@@ -1482,7 +1482,15 @@ The files: `botanical/burnet-saxifrage-pimpinella-saxifraga.md`, `botanical/cara
 
 They were found by the words "you", "your", or "yourself" between the `# Name` heading and the first `####` heading. The task runs the same search first and tells the owner if the list differs.
 
-**Part 2: the author named in three entries.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
+MC.76 leaves these 25 files, and the three Part 3 marks, to this task. So this task also brings them to the other voice rules:
+
+- The description of a form loses the second person too.
+- A run-on sentence is split into sentences of one idea each, and each piece keeps the author the whole sentence had.
+- Every list of three or more, in a description, a form's description, or a safety note, has the Oxford comma.
+- A sentence that states an effect names its author where a source that was opened says it: the two clove sentences and the grains of paradise sentence name Cunningham.
+- The horseradish entry says the root is dried, then grated or ground.
+
+**Part 2: the author named in three entries. MC.76 does this part, because the three files are MC.76's.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
 
 | File                                | The sentences                                                                                                                                                                                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1490,7 +1498,7 @@ They were found by the words "you", "your", or "yourself" between the `# Name` h
 | `sweet-woodruff-galium-odoratum.md` | "Carried, it brings money and prosperity and victory for athletes and warriors, and in a leather sachet it guards against harm."                                                                                                         |
 | `bamboo-bambusa-vulgaris.md`        | From "Many Asian cultures held bamboo sacred." to the end of the description. Two sentences state effects: "a clump grown by the house brings luck to all inside", and "It is carried, grown or burned as powdered wood to break hexes". |
 
-Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
+Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author.** MC.76 names the author of a sentence only where a source that was opened says it, and MC.82 lists the sentences still without one.
 
 **Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
 
@@ -1501,26 +1509,27 @@ Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record w
 | `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
 | `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
 
-- [ ] D1: the owner names which of the four take the Toxic mark.
-- [ ] The owner names the source behind each sentence in Part 2.
+- [x] D1: the owner names which of the four take the Toxic mark. The branch marks wood anemone, zacatechichi, and boneset, and leaves hound's tongue unmarked.
+- [x] Part 2 needs no answer from the owner in this task: MC.76 does it.
 
 _Acceptance criteria:_
 
-- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
-- In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
-- Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
-- `toxic: true` is set on exactly the entries the owner named in D1, and nothing else in those files changes.
+- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files or of their forms, except inside a quotation from a source.
+- In each rewritten sentence every fact, every author, and the order of the sentences are kept. A sentence split in two keeps its author in each piece that states an effect.
+- Every list of three or more in the 28 edited files has the Oxford comma, in the description, in a form's description, and in a safety note.
+- A sentence gains an author only where a source that was opened says it.
+- `toxic: true` is set on exactly the entries the owner named in D1, and the reference that supports the safety note lists `toxic` among what it supports. In those three files the only other change is the Oxford comma.
 - Each edited description stays between 100 and 250 words and promises nothing.
-- No frontmatter field changes other than `toxic` (Part 3), `overwriteEditor`, and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
-- Every edited file has `overwriteEditor: true`.
+- No frontmatter field changes other than `toxic` and its `supports` line (Part 3), a form's `description`, and the commas in `safetyNotes`; the Edit Notes and Questions sections are unchanged.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - The PR body lists each sentence before and after.
-- After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- After the owner approves the PR, the agent adds `overwriteEditor: true` to each edited file, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ any other entry, and the Oxford comma in sentences this task does not rewrite (MC.76).
+_Not in it:_ any other entry (MC.76), and the quince, sweet woodruff, and bamboo sentences of Part 2 (MC.76).
 
-_Starts after:_ MC.66 has merged. Parts 2 and 3 also wait on the two checklist items above.
+_Starts after:_ MC.66 has merged. Part 3 also waits on the D1 checklist item above.
 
 **MC.70 — List The Entries With No Category** · 2h
 
@@ -1686,7 +1695,7 @@ _Starts after:_ MC.66 and MC.69 have merged.
 
 _Story:_ As a reader of the Compendium, I want each sentence that states an effect or a use to name the source that says it, so that no entry gives folklore as fact with nobody behind it.
 
-MC.69 and MC.76 gave 125 such sentences a named source. The 110 below are left as they are, because the sources that could be opened did not support them: Cunningham's `cunningham-herbs` and `cunningham-crystals`, Northcote's `northcote-herbs`, Grieve's pages, Culpeper, and each cited Wikipedia page at its pinned revision. Most of these entries cite Kynes's plants book (`kynes-plants`), which could not be opened online: no scan was found on the Internet Archive and no readable text on Google Books. Kynes is the likely source for many of them, and none is credited to her until someone has read the page. Reading it needs a readable copy first, which the owner may have to supply. Sources never opened for this list are `kynes-remedies`, `ahpa-safety`, `hall-crystal-bible`, `nccih-*` and `sobiecki-*`.
+MC.69 and MC.76 gave 125 such sentences a named source. The 113 below are left as they are, because the sources that could be opened did not support them: Cunningham's `cunningham-herbs` and `cunningham-crystals`, Northcote's `northcote-herbs`, Grieve's pages, Culpeper, and each cited Wikipedia page at its pinned revision. Most of these entries cite Kynes's plants book (`kynes-plants`), which could not be opened online: no scan was found on the Internet Archive and no readable text on Google Books. Kynes is the likely source for many of them, and none is credited to her until someone has read the page. Reading it needs a readable copy first, which the owner may have to supply. Sources never opened for this list are `kynes-remedies`, `ahpa-safety`, `hall-crystal-bible`, `nccih-*`, and `sobiecki-*`.
 
 A sentence marked "Part with no source" is supported in its other part by a source that was opened; that part is also unchanged, and the whole sentence is listed so the unsupported part is not lost.
 
@@ -1788,6 +1797,7 @@ The sentences, by file:
 `compendium/ingredients/botanical/black-hellebore-helleborus-niger.md`
 
 - "Yet witches were believed to use it for hexes and flight, and French sorcerers to throw its powdered root into the air to become invisible." Part with no source: 'Flight' was not found. 'French' is in Grieve only ('In an old French romance, the sorcerer, to make himself invisible ... scatters powdered Hellebore in the air'). No source says 'root'.
+- "Wikipedia says that in the Middle Ages it was strewn on floors against evil and animals were blessed with it to keep witches' power away." The sentence names Wikipedia correctly, but Wikipedia marks its own sentence "citation needed". It is listed so a better source can be found.
 
 `compendium/ingredients/botanical/cardamom-elettaria-cardamomum.md`
 
@@ -1837,6 +1847,7 @@ The sentences, by file:
 
 - "Across Europe its flowers or leaves were worn against every kind of evil."
 - "In Europe the flowers were worn as an amulet against evil."
+- "Irish and Scottish belief held that grasping the root while saying the right chant would summon a brownie to do the housework." It sat after a semicolon in a sentence that opened with Kynes, and lost its author when MC.76 split that sentence.
 
 `compendium/ingredients/botanical/dill-anethum-graveolens.md`
 
@@ -1984,6 +1995,10 @@ The sentences, by file:
 - "On the Isle of Man it was called the herb of Beltane, used against faeries and witches on Beltane and as a protective charm all through May."
 - "In Scotland it protected the milk, and a flower kept in a jar of water was a charm against lightning."
 
+`compendium/ingredients/botanical/rose-rosa.md`
+
+- "The Romans strewed its petals at banquets, and a rose hung over a table once meant that what was said there stayed secret." It sat after a semicolon in a sentence that opened with Grieve, and lost its author when MC.76 split that sentence.
+
 `compendium/ingredients/botanical/rowan-sorbus-aucuparia.md`
 
 - "Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables, and byres, and twigs carried as amulets." Part with no source: 'Across Europe', houses, and stables are not in Wikipedia or Grieve. Cunningham has rowan 'used for protective purposes in Europe' and twig crosses carried, but does not name witches.
@@ -2007,7 +2022,7 @@ The sentences, by file:
 
 _Acceptance criteria:_
 
-- Every one of the 110 sentences above is checked against a source the file cites, and the PR body gives the counts that gained a named source, that were cut, and that were left for the owner.
+- Every one of the 113 sentences above is checked against a source the file cites, and the PR body gives the counts that gained a named source, that were cut, and that were left for the owner.
 - A sentence gains a named source only where a source cited in that file says it in so many words, and the author is named in the sentence.
 - No sentence is credited to `kynes-plants` or any other source nobody has read for it.
 - No fact, formal name, status, or category changes, apart from the sentences above.
