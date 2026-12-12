@@ -1197,7 +1197,7 @@ describe('the update path', () => {
       });
     });
 
-    // The run's --force is the one thing that goes past the quiet skip, since a person's edit stays
+    // The run's --force is the one thing that goes past the kept-as-edited skip, since a person's edit stays
     // until a forced refresh.
     describe('under --force', () => {
       it('applies a marked file when a person edited the row, overwriting the edit', async () => {

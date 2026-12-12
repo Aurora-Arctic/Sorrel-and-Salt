@@ -162,6 +162,9 @@ export async function seedCompendiumContent(
       case 'skip':
         report.skipped += 1;
         break;
+      case 'edited':
+        report.edited.push({ where: item.where, differs: outcome.differs });
+        break;
       case 'retired':
         report.retired.push(item.where);
         break;
