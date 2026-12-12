@@ -12,7 +12,7 @@ import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
 
 // Every address gets the same answer, so the page never says whether one has an account (claude-docs/components/forgot-password-form.md).
 
-export const GENERIC_RESET_REQUEST_ERROR = "We couldn't send the link. Please try again.";
+export const GENERIC_RESET_REQUEST_ERROR = "We couldn't send the link. Try again.";
 
 const ForgotPasswordForm = (): ReactElement => {
   const [email, setEmail] = useState('');

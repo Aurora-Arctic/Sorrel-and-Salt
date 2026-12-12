@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ImpersonationBanner from '@/components/ImpersonationBanner';
+import { STOP_FAILED } from '@/components/ImpersonationBanner';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 
 // claude-docs/components/impersonation-banner.md
@@ -11,8 +12,6 @@ vi.mock('@/lib/auth-client', () => ({
   stopImpersonating: (...args: unknown[]) => stopImpersonatingMock(...args),
 }));
 const assignMock = vi.fn();
-
-const STOP_FAILED = "Impersonation didn't stop. Please try again, or sign out to end it.";
 
 // Each press awaited inside act: the refusal lands in a promise, the callout in another (claude-docs/components/click-feedback.md).
 const press = (element: Element) =>

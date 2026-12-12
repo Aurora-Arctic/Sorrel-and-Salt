@@ -8,7 +8,7 @@ const LENGTH_REFUSALS: Readonly<Record<string, string>> = {
 
 /** What a form says when the breached-password check could not answer, which refuses rather than waves through. */
 export const PASSWORD_CHECK_UNAVAILABLE =
-  "We couldn't check your password just now. Please try again later.";
+  "We couldn't check your password just now. Try again later.";
 
 /** `undefined` for any other refusal; the breached-list refusal keeps the server's own sentence, which says why. */
 export function newPasswordRefusal(failure: {

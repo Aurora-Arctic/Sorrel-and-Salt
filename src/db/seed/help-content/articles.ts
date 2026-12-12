@@ -340,7 +340,7 @@ On a spell's page, the preview has a **Screen Awake** toggle, with the tips **Ke
 
 A save starts 3 seconds after your last change, and at most 30 seconds into a long run of changes. It also saves when the tab is hidden or focus leaves the form. A copy is kept in your browser until the server confirms the save, and the browser asks before the tab closes with an unsaved change.
 
-The status shows **Saving…**, then **Saved** <time>, or "Draft saved <time>" for a draft. If a save fails it tries again after 2, 5 and 15 seconds. After that it stops at "Could not save." with **Retry**. If someone else changed the same thing first, you can choose **Reload Latest** or **Keep My Version**. Each state looks like this:
+The status shows **Saving…**, then **Saved** <time>, or "Draft saved <time>" for a draft. If a save fails it tries again after 2, 5 and 15 seconds. After that it stops with **Retry**: the ingredient form and the Annotate form say "Could not save.", and the spell builder says "The spell was not saved. Try again." If someone else changed the same thing first, you can choose **Reload Latest** or **Keep My Version**. Each state looks like this:
 
 ::widget[autosave-status]
 

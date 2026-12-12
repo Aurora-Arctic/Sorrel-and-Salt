@@ -20,7 +20,7 @@ export function withBreachedCheck<T>(call: () => Promise<T>): Promise<T> {
   return checkedCall.run(true, call);
 }
 
-const UNCHECKED_MESSAGE = "We couldn't check your password just now. Please try again later.";
+const UNCHECKED_MESSAGE = "We couldn't check your password just now. Try again later.";
 
 async function breachCount(password: string): Promise<number> {
   const hash = createHash('sha1').update(password, 'utf8').digest('hex').toUpperCase();

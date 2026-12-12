@@ -36,7 +36,7 @@ It differs in three things:
   (`tests/support/password.ts`), never the real service.
 - **It fails closed.** A timeout, a refused connection, a non-2xx answer or a
   count that is not a whole number all refuse the password with a 500 and "We
-  couldn't check your password just now. Please try again later." A password the
+  couldn't check your password just now. Try again later." A password the
   check could not see is never accepted.
 - **Its endpoints.** `BREACHED_CHECK_PATHS` is `/sign-up/email`,
   `/change-password` and `/reset-password`, and `setPassword` is checked too:
