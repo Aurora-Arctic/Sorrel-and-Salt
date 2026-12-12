@@ -28,8 +28,8 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: p. 662; p. xxii
-    nameBasis: unaudited
+    locator: p. 662, which prints Piper cubeba; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -63,7 +63,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 7abec1ad83fb3833a5e2913ec6de0b68359c8ae2d90555980f73ab1b987a117f
+seedUpdate: 6c98280d1b90bdb3042e511a18fe6f7852fe249887487653dd7ae6e836196140
+overwriteEditor: true
 ---
 
 # Cubeb

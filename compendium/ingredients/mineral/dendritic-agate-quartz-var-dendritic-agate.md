@@ -15,7 +15,9 @@ categories:
 references:
   - source: hall-crystal-bible
     locator: 'under "Agate: Dendritic Agate"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Agate: Dendritic Agate (also known as Tree Agate)'
+    resolvedBy: wikipedia-agate
     supports:
       - colours
       - categories
@@ -33,7 +35,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Agate: Dendritic Agate"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Agate: Dendritic Agate (also known as Tree Agate)'
+        resolvedBy: wikipedia-agate
         supports:
           - form
           - description

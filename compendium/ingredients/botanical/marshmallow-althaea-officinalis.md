@@ -39,8 +39,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Althea"; p. 266
-    nameBasis: unaudited
+    locator: under "Althea" (Althaea officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -58,8 +58,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 53–54; p. xxii
-    nameBasis: unaudited
+    locator: pp. 53–54, which prints Althaea officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -67,7 +67,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 67; p. 165; p. 170
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Marsh Mallow (Althcea officinalis)
+    resolvedBy: wikipedia-althaea-officinalis
     supports:
       - description
       - folkNames
@@ -81,8 +83,8 @@ variants:
     description: The thick, tapering root is whitish yellow outside and white within, and holds much of the plant’s mucilage. It was once boiled into a soothing posset, and the French pâtes de guimauve were made from it. Peeled, boiled and sweetened it makes a sweet, and boiled and then fried with onions and butter it is said to make a good dish.
     references:
       - source: ahpa-safety
-        locator: p. 53
-        nameBasis: unaudited
+        locator: p. 53, which prints Althaea officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -92,7 +94,9 @@ variants:
           - form
       - source: northcote-herbs
         locator: p. 67; p. 165
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Marsh Mallow (Althcea officinalis)
+        resolvedBy: wikipedia-althaea-officinalis
         supports:
           - description
       - source: wikipedia-althaea-officinalis
@@ -103,13 +107,15 @@ variants:
     description: The young leaves can be cooked, and in France the young tops and leaves were eaten in spring salads. Kynes’s mallow entry has a couple of leaves burned in the cauldron to counter hexes.
     references:
       - source: ahpa-safety
-        locator: p. 53
-        nameBasis: unaudited
+        locator: p. 53, which prints Althaea officinalis
+        nameBasis: stated
         supports:
           - form
       - source: northcote-herbs
         locator: p. 67
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Marsh Mallow (Althcea officinalis)
+        resolvedBy: wikipedia-althaea-officinalis
         supports:
           - description
       - source: wikipedia-althaea-officinalis
@@ -127,8 +133,8 @@ variants:
       - pink
     references:
       - source: ahpa-safety
-        locator: p. 53
-        nameBasis: unaudited
+        locator: p. 53, which prints Althaea officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -143,7 +149,7 @@ variants:
         supports:
           - description
           - colours
-seedUpdate: 3edf304231ffa7f1da11c3cfab93a27537c4686d7c5f8df0c7cc80a53cf88cee
+seedUpdate: 02f26f0b6a8cb7f872c06241e34e447577d1446185f96ba2511ed92bc1d5c7bb
 overwriteEditor: true
 ---
 

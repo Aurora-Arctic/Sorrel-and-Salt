@@ -1,5 +1,6 @@
 'use client';
 
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 
 import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
@@ -384,6 +385,7 @@ export function FormField({ workspaceId, at, pickOnly }: FormFieldProps): ReactE
     <SuggestField
       name={`${at}.form`}
       label="Form"
+      limit={TITLE_MAX_LENGTH}
       hint={pickOnly ? undefined : 'Pick a suggestion, or type a form that is not listed.'}
       placeholder="Add a Form"
       suggestions={suggestions}

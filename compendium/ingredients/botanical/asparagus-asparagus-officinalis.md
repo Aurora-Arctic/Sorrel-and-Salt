@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Asparagus officinalis
 toxic: true
-safetyNotes: Wikipedia states that the red berry is toxic to humans. AHPA safety class 1, but it records occupational allergic contact dermatitis from the above-ground parts and allergic reactions, including anaphylactic reactions, after eating the above-ground parts; it found no relevance of these to the root.
+safetyNotes: Wikipedia states that the red berry is toxic to humans. AHPA records occupational allergic contact dermatitis from the above-ground parts and allergic reactions, including anaphylactic reactions, after eating the above-ground parts; it found no relevance of these to the root.
 references:
   - source: grieve-asparagus
     nameBasis: stated
@@ -60,6 +60,8 @@ variants:
           - description
           - safetyNotes
           - toxic
+seedUpdate: 8a8620badc7406b00e7cde261e44555fe9648f24605c91057df0d4a9502ab81b
+overwriteEditor: true
 ---
 
 # Asparagus

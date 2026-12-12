@@ -3,6 +3,7 @@ status: approved
 nomenclature: mineral
 canonicalName: Cerussite
 safetyNotes: Wikipedia says cerussite is lead carbonate and an ore of lead (up to 77.5% lead), and that white lead, the same compound, was the key ingredient of lead paints, whose swallowed chips are the commonest cause of lead poisoning in children.
+toxic: true
 colours:
   - white
   - grey
@@ -33,6 +34,7 @@ references:
       - colours
       - folkNames
       - safetyNotes
+      - toxic
       - description
 variants:
   - form: Crystal
@@ -42,6 +44,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 7f0dfff1e71a60e2b7ae2382b6e6c845ed9fdd5bd70705919999b851b2336d65
+overwriteEditor: true
 ---
 
 # Cerussite

@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { usePendingNavigation, reportLeaving } from '../../lib/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useRef, useState } from 'react';
@@ -283,6 +284,7 @@ const CupboardEntryForm = ({
         key={field}
         name={field}
         label={label}
+        limit={field === 'label' ? TITLE_MAX_LENGTH : TEXT_MAX_LENGTH}
         hint={hint}
         placeholder={field === 'label' ? compendium.name : placeholder}
         multiline={multiline}

@@ -9,7 +9,6 @@ colours:
   - black
   - gold
   - silver
-  - yellow
 folkNames:
   - Angel Hair
   - Venus' Hair Stone
@@ -24,13 +23,17 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 25; pp. 91–92
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rutilated Quartz
+    resolvedBy: wikipedia-rutilated-quartz
     supports:
       - description
       - categories
   - source: hall-crystal-bible
     locator: 'under "Quartz: Rutilated Quartz"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Quartz: Rutilated Quartz'
+    resolvedBy: wikipedia-rutilated-quartz
     supports:
       - colours
       - folkNames
@@ -44,24 +47,18 @@ references:
       - colours
       - folkNames
       - description
-  - source: wikipedia-quartz
-    nameBasis: unaudited
-    supports:
-      - colours
-      - description
 variants:
   - form: Crystal
     references:
       - source: hall-crystal-bible
         locator: 'under "Quartz: Rutilated Quartz"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Quartz: Rutilated Quartz'
+        resolvedBy: wikipedia-rutilated-quartz
         supports:
           - form
-      - source: wikipedia-quartz
-        nameBasis: unaudited
-        supports:
-          - form
-seedUpdate: 0f5c08f9d413fd4f4e9c5cfed5634b61d126051418242a2fc7665c43bd614598
+seedUpdate: e0d13e06580ac9caf1586d524b5158f3dc02733c4909f3ef8c97c84b1a1d43bc
+overwriteEditor: true
 ---
 
 # Rutilated Quartz

@@ -25,15 +25,15 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Sweetgrass"
-    nameBasis: unaudited
+    locator: under "Sweetgrass" (Hierochloe odorata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - categories
   - source: kynes-plants
-    locator: under "Sweetgrass"
-    nameBasis: unaudited
+    locator: under "Sweetgrass" (Hierochloe odorata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -52,8 +52,8 @@ variants:
   - form: Leaf
     references:
       - source: kynes-plants
-        locator: under "Sweetgrass"
-        nameBasis: unaudited
+        locator: under "Sweetgrass" (Hierochloe odorata)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-hierochloe-odorata
@@ -64,12 +64,13 @@ variants:
     description: Kynes lists sweetgrass essential oil among the forms on sale, beside a hydrosol, and suggests diffusing the oil to consecrate and purify a ritual space.
     references:
       - source: kynes-plants
-        locator: under "Sweetgrass"
-        nameBasis: unaudited
+        locator: under "Sweetgrass" (Hierochloe odorata)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 0f741ec81f741063b82fc194f5e7fc157ec31938d9cea7082160c2fcbf7364d6
+seedUpdate: aa59dc8c7c3570528693ace7a57f5f2d124aaca71de53c5e4e23e81fcf9df663
+overwriteEditor: true
 ---
 
 # Sweetgrass

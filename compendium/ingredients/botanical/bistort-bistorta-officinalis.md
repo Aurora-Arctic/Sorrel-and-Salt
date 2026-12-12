@@ -46,7 +46,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Bistort"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Bistort (Polygonum bistorta)
+    resolvedBy: wikipedia-bistorta-officinalis
     supports:
       - elements
       - celestialBodies
@@ -55,7 +57,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "Bistort"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Bistort (Persicaria bistorta)
+    resolvedBy: wikipedia-bistorta-officinalis
     supports:
       - canonicalName
       - elements
@@ -67,18 +71,24 @@ references:
       - safetyNotes
   - source: ahpa-safety
     locator: p. 695; p. xxii
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Polygonum bistorta L.
+    resolvedBy: wikipedia-bistorta-officinalis
     supports:
       - folkNames
       - safetyNotes
   - source: culpeper-herbal
     locator: under "Bistort, or Snakeweed"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: BISTORT, OR SNAKEWEED
+    resolvedBy: wikipedia-bistorta-officinalis
     supports:
       - celestialBodies
       - folkNames
   - source: grieve-bistort
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Bistort (Botanical: Polygonurn Bistorta)'
+    resolvedBy: wikipedia-bistorta-officinalis
     supports:
       - description
       - folkNames
@@ -97,24 +107,32 @@ variants:
     references:
       - source: ahpa-safety
         locator: p. 695
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Polygonum bistorta L.
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
       - source: kynes-plants
         locator: under "Bistort"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Bistort (Persicaria bistorta)
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
           - description
       - source: grieve-bistort
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Bistort (Botanical: Polygonurn Bistorta)'
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
           - description
           - colours
       - source: culpeper-herbal
         locator: under "Bistort, or Snakeweed"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: BISTORT, OR SNAKEWEED
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - colours
   - form: Leaf
@@ -122,12 +140,16 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bistort"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Bistort (Persicaria bistorta)
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
           - description
       - source: grieve-bistort
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Bistort (Botanical: Polygonurn Bistorta)'
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
           - description
@@ -141,7 +163,9 @@ variants:
     references:
       - source: kynes-plants
         locator: under "Bistort"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Bistort (Persicaria bistorta)
+        resolvedBy: wikipedia-bistorta-officinalis
         supports:
           - form
           - description

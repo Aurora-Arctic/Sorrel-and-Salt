@@ -49,8 +49,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 885–886; p. xxii
-    nameBasis: unaudited
+    locator: pp. 885–886, which prints Turnera diffusa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -66,8 +66,8 @@ variants:
     description: The cut, dried leaves are the part sold. Kynes sprinkles a handful across the altar or table during psychic work to strengthen the abilities.
     references:
       - source: ahpa-safety
-        locator: p. 885
-        nameBasis: unaudited
+        locator: p. 885, which prints Turnera diffusa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -94,7 +94,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 718fe2c51b2e91142feee01cc75ee7fe7efdfca2ff877caff6d55828af260f61
+seedUpdate: 076a3780f89601bb5a1045887b2031e0d2b7dfb79440a97eae875c3c937b98f1
+overwriteEditor: true
 ---
 
 # Damiana

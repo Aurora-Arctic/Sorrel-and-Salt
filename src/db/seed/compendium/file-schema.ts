@@ -49,7 +49,7 @@ function citationSchema<const Field extends string>(fields: readonly [Field, ...
     source: text,
     locator: text.optional(),
     supports: z.array(z.enum(fields)),
-    nameBasis: z.enum(NAME_BASES).optional(),
+    nameBasis: z.enum(NAME_BASES).exclude(['unaudited']).optional(),
     headedAs: text.optional(),
     resolvedBy: text.optional(),
   });

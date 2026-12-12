@@ -34,8 +34,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 289
-    nameBasis: unaudited
+    locator: p. 289, which prints Curcuma zedoaria
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -57,8 +57,8 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 289
-        nameBasis: unaudited
+        locator: p. 289, which prints Curcuma zedoaria
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -103,7 +103,8 @@ variants:
         resolvedBy: wikipedia-curcuma-zedoaria
         supports:
           - form
-seedUpdate: 53d2f1680d89b01d0140a96d7a660a8cfb3dbee35dc71ad9b606c406e0f4d77e
+seedUpdate: 7c234adbcbf44c68b041a11464dc655254dbd494633c2840d6e26ef093d43670
+overwriteEditor: true
 ---
 
 # Zedoary

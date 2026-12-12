@@ -31,7 +31,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 128–129; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Ruby
+    resolvedBy: wikipedia-ruby
     supports:
       - elements
       - celestialBodies
@@ -71,7 +73,9 @@ variants:
           - description
       - source: cunningham-crystals
         locator: p. 128
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Ruby
+        resolvedBy: wikipedia-ruby
         supports:
           - description
 seedUpdate: 3cca00647b17d201f85f38bec5226fb2814e9f7d5c2b9ff14877c8e426e24709

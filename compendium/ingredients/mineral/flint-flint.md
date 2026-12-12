@@ -23,8 +23,8 @@ categories:
   - Divination
 references:
   - source: cunningham-crystals
-    locator: pp. 94–95
-    nameBasis: unaudited
+    locator: pp. 94–95, which prints FLINT
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -32,7 +32,8 @@ references:
       - categories
       - description
   - source: wikipedia-flint
-    nameBasis: unaudited
+    locator: prints Flint
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -43,15 +44,16 @@ variants:
   - form: Stone
     references:
       - source: cunningham-crystals
-        locator: pp. 94–95
-        nameBasis: unaudited
+        locator: pp. 94–95, which prints FLINT
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-flint
-        nameBasis: unaudited
+        locator: prints Flint
+        nameBasis: stated
         supports:
           - form
-seedUpdate: ae7240935e2f2f18f46ee1525477f39ac3fb7d5c19679184dafe0ec290656e6c
+seedUpdate: fcb5469aeefa2ebdf75361b009c9c42faba469c180a2f78b5542ed80709af26b
 overwriteEditor: true
 ---
 

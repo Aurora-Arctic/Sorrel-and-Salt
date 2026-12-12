@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Actaea racemosa
 toxic: true
-safetyNotes: 'AHPA safety class 2b, with A as its interaction class: not to be used in pregnancy unless a qualified healthcare practitioner supervises, a restriction AHPA bases on reported cases of liver toxicity whose meaning is not yet understood. Liver damage has been reported in people taking black cohosh products; most reports are poorly documented and the link is unproven, and some products involved proved to contain other species, but practitioners and users should keep the possible link in mind. Occasional stomach upset and rashes are the most common reported effects. Cunningham advises against taking it internally when pregnant or nursing, and Kynes says to avoid it during pregnancy and breastfeeding.'
+safetyNotes: 'AHPA safety class 2b: not to be used in pregnancy unless a qualified healthcare practitioner supervises, a restriction AHPA bases on reported cases of liver toxicity whose meaning is not yet understood. Liver damage has been reported in people taking black cohosh products; most reports are poorly documented and the link is unproven, and some products involved proved to contain other species, but practitioners and users should keep the possible link in mind. Occasional stomach upset and rashes are the most common reported effects. Cunningham advises against taking it internally when pregnant or nursing, and Kynes says to avoid it during pregnancy and breastfeeding.'
 elements:
   - fire
 celestialBodies:
@@ -34,7 +34,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Cohosh, Black"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cohosh, Black (Cimicifuga racemosa)
+    resolvedBy: wikipedia-actaea-racemosa
     supports:
       - categories
       - folkNames
@@ -55,15 +57,17 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: pp. 16–17; p. xxii
-    nameBasis: unaudited
+    locator: pp. 16–17, which prints Actaea racemosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
       - toxic
   - source: grieve-cohosh-black
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Cohosh, Black (Botanical: Cimicifuga racemosa)'
+    resolvedBy: wikipedia-actaea-racemosa
     supports:
       - folkNames
       - description
@@ -78,8 +82,8 @@ variants:
     description: Kynes carries a piece of the dried root in a small pouch as an amulet to strengthen courage, saying it gives the nerve to keep to your own path whatever others say.
     references:
       - source: ahpa-safety
-        locator: p. 16
-        nameBasis: unaudited
+        locator: p. 16, which prints Actaea racemosa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -91,7 +95,9 @@ variants:
           - form
           - description
       - source: grieve-cohosh-black
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Cohosh, Black (Botanical: Cimicifuga racemosa)'
+        resolvedBy: wikipedia-actaea-racemosa
         supports:
           - form
       - source: wikipedia-actaea-racemosa
@@ -114,7 +120,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 3856eeabd651590055630c968a39233de81b6e5b6572f11ed08e08dcdc5324a1
+seedUpdate: dea1b87ba78b77c5729a964869dc5e003203549a7e4da01a4670e4802ce65b19
+overwriteEditor: true
 ---
 
 # Black Cohosh

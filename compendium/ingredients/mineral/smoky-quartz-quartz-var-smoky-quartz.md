@@ -22,13 +22,17 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 92
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Smoky Quartz
+    resolvedBy: wikipedia-smoky-quartz
     supports:
       - categories
       - description
   - source: hall-crystal-bible
     locator: 'under "Quartz: Smoky Quartz"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Quartz: Smoky Quartz'
+    resolvedBy: wikipedia-smoky-quartz
     supports:
       - colours
       - safetyNotes
@@ -46,7 +50,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Quartz: Smoky Quartz"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Quartz: Smoky Quartz'
+        resolvedBy: wikipedia-smoky-quartz
         supports:
           - form
       - source: wikipedia-smoky-quartz

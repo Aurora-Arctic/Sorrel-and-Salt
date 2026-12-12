@@ -15,14 +15,18 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 67
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Blue Lace Agate
+    resolvedBy: wikipedia-blue-lace-agate
     supports:
       - elements
       - categories
       - description
   - source: hall-crystal-bible
     locator: 'under "Agate: Blue Lace Agate"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Agate: Blue Lace Agate'
+    resolvedBy: wikipedia-blue-lace-agate
     supports:
       - colours
       - categories
@@ -40,7 +44,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Agate: Blue Lace Agate"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Agate: Blue Lace Agate'
+        resolvedBy: wikipedia-blue-lace-agate
         supports:
           - form
           - description
