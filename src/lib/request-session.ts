@@ -9,7 +9,7 @@ import { assertCurator, assertSiteAdmin, standingAccessPause } from '@/modules/i
 import { agreementIsCurrent } from './agreement-version';
 import { auth } from './auth';
 import { ACCESS_PAUSED_PATH, covenPausedPath, isPausedViewPage } from './access-paused';
-import { AccessPaused, CovenMoved, Forbidden } from './errors';
+import { AccessPaused, CovenMoved, Forbidden, SecondFactorRequired } from './errors';
 import type { Session, SessionState } from './session';
 import { movedCovenPath } from './coven-path';
 import { isTermsPage, termsPagePath } from './account-terms';
@@ -17,6 +17,7 @@ import { emailPagePath, isEmailPage } from './account-email';
 import { RETURN_PATH_HEADER, safeReturnPath, signInPath } from './sign-in';
 import { isRosterProvider } from './social-providers';
 import { sessionOfAccount } from './session-builder';
+import { SECOND_FACTOR_REQUIRED_PATH } from './second-factor';
 import { isFreshSession } from './session-fresh';
 import type { AccountPasskey, AgreedVersion, LinkedAccount } from './types';
 
@@ -166,6 +167,8 @@ async function requireRole(assert: (session: Session) => void): Promise<Session>
   try {
     assert(session);
   } catch (error) {
+    // First, since SecondFactorRequired is a Forbidden too.
+    if (error instanceof SecondFactorRequired) redirect(SECOND_FACTOR_REQUIRED_PATH);
     if (error instanceof Forbidden) forbidden();
     throw error;
   }

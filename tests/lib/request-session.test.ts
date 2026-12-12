@@ -493,6 +493,7 @@ describe('requireCuratorSession', () => {
 describe('a staff account without a second factor', () => {
   const gated = (role: 'admin' | 'curator') =>
     betterAuthSession(role, true, new Date(), IN_FORCE, false);
+  const GATE = /^redirect:\/account\/second-factor-required(\?|$)/;
 
   it.each([
     ['a keeper', 'admin'],
@@ -524,6 +525,19 @@ describe('a staff account without a second factor', () => {
     await expect(getSession()).resolves.toEqual({ userId: USER_ID, role: 'user' });
 
     expect(accountHoldsPasskeyMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['requireAdminSession', 'a keeper', 'admin', () => requireAdminSession()],
+    ['requireCuratorSession', 'a keeper', 'admin', () => requireCuratorSession()],
+    ['requireCuratorSession', 'a curator', 'curator', () => requireCuratorSession()],
+  ] as const)('%s sends %s to the second-factor page', async (_guard, _who, role, guard) => {
+    getSessionMock.mockResolvedValue(gated(role));
+    requestHeaders.set(RETURN_PATH_HEADER, '/keepers');
+
+    // The session itself is admitted, so the redirect is the guard's.
+    await expect(requireSession()).resolves.toMatchObject({ userId: USER_ID });
+    await expect(guard()).rejects.toThrow(GATE);
   });
 
   // A second step would not make a curator a keeper.
