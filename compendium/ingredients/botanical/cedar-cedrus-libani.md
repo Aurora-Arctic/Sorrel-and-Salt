@@ -81,7 +81,7 @@ references:
       - folkNames
 variants:
   - form: Wood
-    description: Twigs are burned or smouldered, or made into incense, and the smoke purifies and keeps bad dreams away. A piece of cedar hung in the home guards it against lightning. A cedar stick carved into three prongs and set prongs-up in the ground near the house protects it from evil. A piece kept in a wallet or purse draws money. A cedarwood amulet is carried in legal matters. Cedarwood incense is burned to encourage dream work and psychic abilities. The wood itself is yellow and fragrant.
+    description: Twigs are burned or smouldered, or made into incense, and the smoke purifies and keeps bad dreams away. Cunningham says a piece of cedar hung in the home guards it against lightning. Cunningham says a cedar stick carved into three prongs and set prongs-up in the ground near the house protects it from evil. Cunningham says a piece kept in a wallet or purse draws money. A cedarwood amulet is carried in legal matters. Cedarwood incense is burned to encourage dream work and psychic abilities. The wood itself is yellow and fragrant.
     colours:
       - yellow
     references:

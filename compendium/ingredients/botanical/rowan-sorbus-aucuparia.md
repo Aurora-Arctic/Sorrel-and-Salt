@@ -152,7 +152,7 @@ variants:
         supports:
           - form
   - form: Wood
-    description: The wood is tough and flexible, worked by cartwrights, turners, and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night. Two twigs tied in a cross with red thread make an old protective amulet.
+    description: The wood is tough and flexible, worked by cartwrights, turners, and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night. Cunningham says two twigs tied in a cross with red thread make an old protective amulet.
     categories:
       - Psychic Work
       - Protection

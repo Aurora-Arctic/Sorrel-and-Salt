@@ -100,7 +100,7 @@ references:
       - description
 variants:
   - form: Berry
-    description: Carried, the berries are said to guard against evil and negativity, and a few beneath the pillow to bring peaceful sleep. Kynes adds dried berries to a pillow sachet for sleep and dream work and puts them in love charms.
+    description: Cunningham says that, carried, the berries guard against evil and negativity, and that a few beneath the pillow bring peaceful sleep. Kynes adds dried berries to a pillow sachet for sleep and dream work and puts them in love charms.
     safetyNotes: AHPA notes that safety in pregnancy and while nursing has not been conclusively established for the ripe fruit, a food and drink ingredient.
     colours:
       - black
@@ -152,7 +152,7 @@ variants:
           - description
           - colours
   - form: Wood
-    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Sticks kept about the house guard against robbers and snakes. Northcote records a tradition that the Elder Mother gave a child laid in an elder-wood cradle no peace until it was lifted out.
+    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Cunningham says sticks kept about the house guard against robbers and snakes. Northcote records a tradition that the Elder Mother gave a child laid in an elder-wood cradle no peace until it was lifted out.
     references:
       - source: cunningham-herbs
         locator: under "Elder, American"
