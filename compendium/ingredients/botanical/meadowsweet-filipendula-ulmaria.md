@@ -26,7 +26,6 @@ folkNames:
   - Meadow Queen
   - Dollof
   - Meadsweet
-  - Reinette
 deities:
   - Aine
   - Blodeuwedd
@@ -52,8 +51,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Meadowsweet"; p. 266
-    nameBasis: unaudited
+    locator: under "Meadowsweet" (Filipendula ulmaria); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -62,8 +61,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Meadowsweet"
-    nameBasis: unaudited
+    locator: under "Meadowsweet" (Filipendula ulmaria)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -74,18 +73,12 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 367; p. xxii
-    nameBasis: unaudited
+    locator: p. 367, which prints Filipendula ulmaria; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
-  - source: northcote-herbs
-    locator: pp. 127–128
-    nameBasis: unaudited
-    supports:
-      - folkNames
-      - description
   - source: wikipedia-filipendula-ulmaria
     nameBasis: stated
     supports:
@@ -96,13 +89,13 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 367
-        nameBasis: unaudited
+        locator: p. 367, which prints Filipendula ulmaria
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Meadowsweet"
-        nameBasis: unaudited
+        locator: under "Meadowsweet" (Filipendula ulmaria)
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -112,8 +105,8 @@ variants:
       - white
     references:
       - source: kynes-plants
-        locator: under "Meadowsweet"
-        nameBasis: unaudited
+        locator: under "Meadowsweet" (Filipendula ulmaria)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -125,11 +118,12 @@ variants:
           - description
           - colours
       - source: ahpa-safety
-        locator: p. 367
-        nameBasis: unaudited
+        locator: p. 367, which prints Filipendula ulmaria
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: e91ad833e6a943cdae2956ea14c5fba31f65bc896d44fd7abf10133058dd2913
+seedUpdate: 35c8f8d85e90ff2ae2267236d5d98944f05e92a7304acdf36b9a7d2b5183df03
+overwriteEditor: true
 ---
 
 # Meadowsweet

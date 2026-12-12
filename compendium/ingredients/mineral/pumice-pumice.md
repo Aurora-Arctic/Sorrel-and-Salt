@@ -12,15 +12,16 @@ categories:
   - Healing
 references:
   - source: cunningham-crystals
-    locator: pp. 126–127
-    nameBasis: unaudited
+    locator: pp. 126–127, which prints PUMICE
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
       - categories
       - description
   - source: wikipedia-pumice
-    nameBasis: unaudited
+    locator: prints Pumice
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -29,15 +30,16 @@ variants:
   - form: Stone
     references:
       - source: cunningham-crystals
-        locator: pp. 126–127
-        nameBasis: unaudited
+        locator: pp. 126–127, which prints PUMICE
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-pumice
-        nameBasis: unaudited
+        locator: prints Pumice
+        nameBasis: stated
         supports:
           - form
-seedUpdate: dc1c29c350cc580ee478d8d015bab0a2436fbf5fdca3198504bc0008c29d666e
+seedUpdate: 9057590a23d0400ed9d4e3a4eb876a5f8665c2188e907e327468ef5e7b3e2af4
 overwriteEditor: true
 ---
 

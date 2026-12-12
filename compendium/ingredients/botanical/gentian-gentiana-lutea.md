@@ -17,8 +17,8 @@ categories:
   - Strength
 references:
   - source: cunningham-herbs
-    locator: under "Gentian"; p. 266
-    nameBasis: unaudited
+    locator: under "Gentian" (Gentiana lutea); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -29,15 +29,16 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 401–402
-    nameBasis: unaudited
+    locator: pp. 401–402, which prints Gentiana lutea
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - folkNames
       - safetyNotes
   - source: grieve-gentians
-    nameBasis: unaudited
+    locator: prints Gentiana lutea
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -47,15 +48,17 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 401
-        nameBasis: unaudited
+        locator: p. 401, which prints Gentiana lutea
+        nameBasis: stated
         supports:
           - form
       - source: grieve-gentians
-        nameBasis: unaudited
+        locator: prints Gentiana lutea
+        nameBasis: stated
         supports:
           - form
-seedUpdate: bfce49e72b9e87c5b8ebc37028787a1a51f0cf34f1495230723ffa3f681c8211
+seedUpdate: 178563e54c5e353f4d8f9c94cead64cb5784be8911776e2a22768e4f27465784
+overwriteEditor: true
 ---
 
 # Gentian

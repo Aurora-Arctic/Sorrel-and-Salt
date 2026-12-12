@@ -61,7 +61,9 @@ substitutes:
 references:
   - source: cunningham-herbs
     locator: under "Frankincense"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Frankincense (Boswellia carterii)
+    resolvedBy: wikipedia-boswellia-sacra
     supports:
       - elements
       - celestialBodies
@@ -71,8 +73,8 @@ references:
       - substitutes
       - description
   - source: kynes-plants
-    locator: under "Frankincense"
-    nameBasis: unaudited
+    locator: under "Frankincense" (B. sacra)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -89,14 +91,15 @@ references:
       - nomenclature
       - description
   - source: wikipedia-frankincense
-    nameBasis: unaudited
+    locator: prints Boswellia sacra
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
   - source: ahpa-safety
-    locator: p. 143
-    nameBasis: unaudited
+    locator: p. 143, which prints Boswellia sacra Flueck.
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -105,14 +108,14 @@ variants:
     safetyNotes: 'The AHPA handbook rates frankincense gum resin Safety Class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Taken by mouth it may irritate the stomach, and its bitter taste may cause nausea and vomiting. Allergic reactions have been reported. Safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
-        locator: pp. 143–144
-        nameBasis: unaudited
+        locator: pp. 143–144, which prints Boswellia sacra Flueck.
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: kynes-plants
-        locator: under "Frankincense"
-        nameBasis: unaudited
+        locator: under "Frankincense" (B. sacra)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-boswellia-sacra
@@ -123,16 +126,18 @@ variants:
     description: Frankincense essential oil is made by steam-distilling the resin. Its scent comes mostly from monoterpenes and sesquiterpenes such as alpha-pinene, limonene and beta-pinene. Despite some sellers' claims, steam-distilled oil holds none of the boswellic acids found in the resin, because those compounds are not volatile enough to distil over; solvent extracts may contain them.
     references:
       - source: wikipedia-frankincense
-        nameBasis: unaudited
+        locator: prints Boswellia sacra
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Frankincense"
-        nameBasis: unaudited
+        locator: under "Frankincense" (B. sacra)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 07ad50f50e527ed223bcef948e8238032f02ca315ed425f504daae5e545a542b
+seedUpdate: adfe94503512ea01abcf9d7bd5a773fc458174ae3d76a517df829517c0435bb5
+overwriteEditor: true
 ---
 
 # Frankincense

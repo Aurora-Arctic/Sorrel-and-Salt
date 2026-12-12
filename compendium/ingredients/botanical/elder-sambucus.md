@@ -61,8 +61,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Elder, American"; p. 266
-    nameBasis: unaudited
+    locator: under "Elder, American" (Sambucus); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -72,8 +72,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Elder"
-    nameBasis: unaudited
+    locator: under "Elder" (Sambucus)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -81,17 +81,12 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 776–778; p. xxii
-    nameBasis: unaudited
+    locator: pp. 776–778, which prints Sambucus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
-  - source: northcote-herbs
-    locator: pp. 183–184
-    nameBasis: unaudited
-    supports:
-      - description
   - source: wikipedia-sambucus
     nameBasis: stated
     supports:
@@ -106,20 +101,20 @@ variants:
       - black
     references:
       - source: ahpa-safety
-        locator: pp. 777–778
-        nameBasis: unaudited
+        locator: pp. 777–778, which prints Sambucus
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Elder, American"; p. 266
-        nameBasis: unaudited
+        locator: under "Elder, American" (Sambucus); p. 266
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Elder"
-        nameBasis: unaudited
+        locator: under "Elder" (Sambucus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -131,48 +126,43 @@ variants:
       - white
     references:
       - source: ahpa-safety
-        locator: p. 776
-        nameBasis: unaudited
+        locator: p. 776, which prints Sambucus
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Elder, American"
-        nameBasis: unaudited
+        locator: under "Elder, American" (Sambucus)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: kynes-plants
-        locator: under "Elder"
-        nameBasis: unaudited
+        locator: under "Elder" (Sambucus)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
   - form: Wood
-    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Sticks kept about the house guard against robbers and snakes; Northcote records a tradition that the Elder Mother gave a child laid in an elder-wood cradle no peace until it was lifted out.
+    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Sticks kept about the house guard against robbers and snakes.
     references:
       - source: cunningham-herbs
-        locator: under "Elder, American"
-        nameBasis: unaudited
+        locator: under "Elder, American" (Sambucus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Elder"
-        nameBasis: unaudited
+        locator: under "Elder" (Sambucus)
+        nameBasis: stated
         supports:
           - form
           - description
-      - source: northcote-herbs
-        locator: p. 184
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-seedUpdate: 6c6539fcbd4359eed1af6f68a3b83069ead907d604ed2bba7d9d222d999f30f6
+seedUpdate: cf233a6fd242bc70dfe7aabd0e8efbeb835940b8810d886f8af168031e948b95
+overwriteEditor: true
 ---
 
 # Elder

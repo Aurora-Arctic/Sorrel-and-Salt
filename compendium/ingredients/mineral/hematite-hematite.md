@@ -26,8 +26,8 @@ categories:
   - Memory
 references:
   - source: cunningham-crystals
-    locator: pp. 100–101
-    nameBasis: unaudited
+    locator: pp. 100–101, which prints HEMATITE
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -66,8 +66,8 @@ variants:
           - form
           - description
       - source: cunningham-crystals
-        locator: pp. 100–101
-        nameBasis: unaudited
+        locator: pp. 100–101, which prints HEMATITE
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,7 +86,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 3cea7d26400c9fdac97387e563eedd27beadf74a5a73e86cc0839a589272c854
+seedUpdate: 467843103abe49a7c6b645477134fefa014c0842765a2f02af15bda994437521
+overwriteEditor: true
 ---
 
 # Hematite

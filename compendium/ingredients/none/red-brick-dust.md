@@ -7,14 +7,12 @@ categories:
   - Protection
 references:
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
       - colours
       - categories
   - source: wikipedia-brick
-    nameBasis: unaudited
     supports:
       - description
       - colours
@@ -22,7 +20,6 @@ variants:
   - form: Powder
     references:
       - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
         supports:
           - form
 ---

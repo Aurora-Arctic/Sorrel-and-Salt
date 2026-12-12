@@ -7,27 +7,22 @@ categories:
   - Protection
 references:
   - source: wikipedia-charcoal
-    nameBasis: unaudited
     supports:
       - nomenclature
       - description
       - colours
   - source: wikipedia-incense
-    nameBasis: unaudited
     supports:
       - description
   - source: cunningham-herbs
     locator: ch. 3, under "Oils"; under "Incense"
-    nameBasis: unaudited
     supports:
       - description
   - source: cunningham-crystals
     locator: p. 106
-    nameBasis: unaudited
     supports:
       - description
   - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
     supports:
       - description
       - categories
@@ -35,24 +30,20 @@ variants:
   - form: Charcoal
     references:
       - source: wikipedia-charcoal
-        nameBasis: unaudited
         supports:
           - form
       - source: cunningham-herbs
         locator: ch. 3, under "Incense"
-        nameBasis: unaudited
         supports:
           - form
   - form: Powder
     description: Ground charcoal, or wood powder, is the fuel in many direct-burning incenses, where an oxidiser such as potassium or sodium nitrate keeps it burning; the mixture resembles black powder without the sulphur. Ground fine, charcoal also goes into the black powder of fireworks, where it throws golden sparks, and was long used as a black pigment.
     references:
       - source: wikipedia-incense
-        nameBasis: unaudited
         supports:
           - form
           - description
       - source: wikipedia-charcoal
-        nameBasis: unaudited
         supports:
           - form
           - description

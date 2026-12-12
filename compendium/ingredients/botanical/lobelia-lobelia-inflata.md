@@ -25,8 +25,8 @@ categories:
   - Protection
 references:
   - source: cunningham-herbs
-    locator: under "Lobelia"; p. 266
-    nameBasis: unaudited
+    locator: under "Lobelia" (Lobelia inflata); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -37,8 +37,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Lobelia"
-    nameBasis: unaudited
+    locator: under "Lobelia" (L. inflata)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -49,8 +49,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 528–529; p. xxii
-    nameBasis: unaudited
+    locator: pp. 528–529, which prints Lobelia inflata; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -65,16 +65,16 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 528
-        nameBasis: unaudited
+        locator: p. 528, which prints Lobelia inflata
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
     description: The dried leaves, sold cut or powdered. Kynes keeps a sachet of them on a bedside table to help dream work, and Indigenous peoples chewed and smoked the leaves.
     references:
       - source: kynes-plants
-        locator: under "Lobelia"
-        nameBasis: unaudited
+        locator: under "Lobelia" (L. inflata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,8 +86,8 @@ variants:
     description: Kynes puts the flowers into love spells, or carries them as a charm to attract romance.
     references:
       - source: kynes-plants
-        locator: under "Lobelia"
-        nameBasis: unaudited
+        locator: under "Lobelia" (L. inflata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -95,18 +95,19 @@ variants:
     description: Cunningham has powdered lobelia thrown towards an oncoming storm to stop its approach; Kynes lists the powdered leaves among the forms on sale.
     references:
       - source: cunningham-herbs
-        locator: under "Lobelia"
-        nameBasis: unaudited
+        locator: under "Lobelia" (Lobelia inflata)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lobelia"
-        nameBasis: unaudited
+        locator: under "Lobelia" (L. inflata)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: a8484da5e11e7759d8ce8c072c4bfcbfc9ad8772bbb61fe4880d7db13c206ab2
+seedUpdate: e2f28a37081fea08e6553b087a14d4386cd4f9fffde5f7bf2cbe1a67cb9c7473
+overwriteEditor: true
 ---
 
 # Lobelia

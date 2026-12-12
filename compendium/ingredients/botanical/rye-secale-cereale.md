@@ -49,8 +49,8 @@ references:
       - celestialBodies
       - categories
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Secale cereale)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -72,11 +72,12 @@ variants:
         supports:
           - form
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Secale cereale)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: efc3ed4dfd33bda732002a961bc71eb5388eaf8b9c888e7c9d68c55292c77d21
+seedUpdate: 8253890308ed633879443722ac637704402601107c78599e0ac26aa9fa6d357b
+overwriteEditor: true
 ---
 
 # Rye

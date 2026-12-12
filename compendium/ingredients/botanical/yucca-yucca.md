@@ -50,8 +50,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 941
-    nameBasis: unaudited
+    locator: p. 941, which prints Yucca spp.
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -69,8 +69,8 @@ variants:
       - Purification
     references:
       - source: ahpa-safety
-        locator: p. 941
-        nameBasis: unaudited
+        locator: p. 941, which prints Yucca spp.
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -112,7 +112,8 @@ variants:
           - form
           - description
           - categories
-seedUpdate: 6b40de58e6c041c54bc1e2cadfc8c412c517d1ad061b05a3062db705ffcc874a
+seedUpdate: 7178209aca78cc3b636d9e87061196cdf794ee8895de957227047d0ec7c1bc05
+overwriteEditor: true
 ---
 
 # Yucca

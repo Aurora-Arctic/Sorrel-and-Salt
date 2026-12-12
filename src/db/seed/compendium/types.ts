@@ -130,7 +130,7 @@ export interface FileCitation {
   source: string;
   locator?: string;
   supports: readonly string[];
-  nameBasis?: NameBasis;
+  nameBasis?: Exclude<NameBasis, 'unaudited'>;
   headedAs?: string;
   resolvedBy?: string;
 }
@@ -180,7 +180,6 @@ export interface LoadedCompendium {
   sources: Record<string, SeedWork>;
   /** One synthetic shard named `compendium`, so `checkCompendium` and the seed take the files as they took the literals. */
   shards: SeedCompendiumShard[];
-  unaudited: string[];
   /** What could not be read: a file's parse issues, a stray file, a folder for no naming system. */
   issues: string[];
 }

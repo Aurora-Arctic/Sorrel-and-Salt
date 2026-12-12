@@ -34,7 +34,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Cohosh, Black"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cohosh, Black (Cimicifuga racemosa)
+    resolvedBy: wikipedia-actaea-racemosa
     supports:
       - categories
       - folkNames
@@ -55,15 +57,17 @@ references:
       - description
       - safetyNotes
   - source: ahpa-safety
-    locator: pp. 16–17; p. xxii
-    nameBasis: unaudited
+    locator: pp. 16–17, which prints Actaea racemosa; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
       - toxic
   - source: grieve-cohosh-black
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Cohosh, Black (Botanical: Cimicifuga racemosa)'
+    resolvedBy: wikipedia-actaea-racemosa
     supports:
       - folkNames
       - description
@@ -78,8 +82,8 @@ variants:
     description: Kynes carries a piece of the dried root in a small pouch as an amulet to strengthen courage, saying it gives the nerve to keep to your own path whatever others say.
     references:
       - source: ahpa-safety
-        locator: p. 16
-        nameBasis: unaudited
+        locator: p. 16, which prints Actaea racemosa
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -91,7 +95,9 @@ variants:
           - form
           - description
       - source: grieve-cohosh-black
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Cohosh, Black (Botanical: Cimicifuga racemosa)'
+        resolvedBy: wikipedia-actaea-racemosa
         supports:
           - form
       - source: wikipedia-actaea-racemosa
@@ -114,7 +120,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ed561804a0bd056ceab935b8783f49cfecd66e595635efdaede951b10a2cae16
+seedUpdate: dea1b87ba78b77c5729a964869dc5e003203549a7e4da01a4670e4802ce65b19
 overwriteEditor: true
 ---
 

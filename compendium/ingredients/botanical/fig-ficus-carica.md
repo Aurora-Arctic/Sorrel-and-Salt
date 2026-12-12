@@ -82,7 +82,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 177
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fig-tree
+    resolvedBy: wikipedia-fig
     supports:
       - description
   - source: wikipedia-fig
@@ -164,11 +166,11 @@ variants:
           - description
           - safetyNotes
       - source: ahpa-safety
-        locator: p. 979
-        nameBasis: unaudited
+        locator: p. 979, which prints Ficus carica
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 4422298648c5383da3620cb4f7080feee82f120b4d5da3c28a62494e1c85a2a1
+seedUpdate: c5bae34490b0aa9cda4329c7cccb5e745cf8b94ccb8cc0a06b39c6698c383fca
 overwriteEditor: true
 ---
 

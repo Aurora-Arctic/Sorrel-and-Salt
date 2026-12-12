@@ -14,8 +14,8 @@ categories:
   - Rain Magic
 references:
   - source: cunningham-herbs
-    locator: under "Cotton"
-    nameBasis: unaudited
+    locator: under "Cotton" (Gossypium barbadense)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -37,8 +37,8 @@ variants:
       - black
     references:
       - source: cunningham-herbs
-        locator: under "Cotton"
-        nameBasis: unaudited
+        locator: under "Cotton" (Gossypium barbadense)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -52,19 +52,22 @@ variants:
     safetyNotes: "Cunningham marks cotton root bark as not to be taken internally during pregnancy. AHPA's monograph on cotton root bark, which covers the genus and names Gossypium herbaceum and G. hirsutum, puts it in safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, since it has been used to bring on abortion and stimulates the uterus. It contains gossypol, a compound that, when trialled as a male contraceptive, left a quarter to half of the men taking it chronically or permanently infertile. Its safety while nursing has not been conclusively established."
     references:
       - source: cunningham-herbs
-        locator: under "Cotton"; p. 266
-        nameBasis: unaudited
+        locator: under "Cotton" (Gossypium barbadense); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: ahpa-safety
         locator: pp. 422–423
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Gossypium spp.
+        resolvedBy: wikipedia-gossypium-barbadense
         supports:
           - form
           - description
           - safetyNotes
-seedUpdate: a33d4664e51046768b7bbbe1f4b61a589b5d93b93c8a4722604ff1e0741e5010
+seedUpdate: e44103cbded11090fbf15a9bd6d98bdca05e08ea5a16bf05f91e38855c65b2bc
+overwriteEditor: true
 ---
 
 # Cotton

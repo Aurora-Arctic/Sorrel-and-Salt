@@ -28,8 +28,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 891–892; p. xxii
-    nameBasis: unaudited
+    locator: pp. 891–892, which prints Ulmus rubra Muhl.; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -40,7 +40,9 @@ references:
       - description
       - folkNames
   - source: grieve-elm-slippery
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+    resolvedBy: wikipedia-ulmus-rubra
     supports:
       - description
       - folkNames
@@ -51,8 +53,8 @@ variants:
       - red
     references:
       - source: ahpa-safety
-        locator: p. 891
-        nameBasis: unaudited
+        locator: p. 891, which prints Ulmus rubra Muhl.
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -64,7 +66,9 @@ variants:
           - form
           - description
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description
@@ -78,11 +82,14 @@ variants:
     description: 'The powdered bark comes in two grades: a coarse powder for poultices and a fine one for a thickening drink. Grieve says good powder is greyish or fawn, that dark or reddish powder gives poor results, and that it is often bulked out with spoilt flour and other starches. Mixed with hot water and spread on cloth, it made a poultice she counts among the best for wounds, boils, burns and inflammation; stirred into boiling water or milk, it made Slippery Elm Food, a gruel for weak stomachs and coughs.'
     references:
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description
-seedUpdate: 9dda39b6b892e47e9738c636137dd5cdae6508b76d368d4b4848ad17cf72563f
+seedUpdate: 77157b7404b671875ebb226af78d314c7e826991e28cbbd194442b8991005e7d
+overwriteEditor: true
 ---
 
 # Slippery Elm

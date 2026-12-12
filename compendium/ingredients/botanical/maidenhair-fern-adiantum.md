@@ -34,8 +34,8 @@ categories:
   - Beauty
 references:
   - source: cunningham-herbs
-    locator: under "Maidenhair"; p. 266
-    nameBasis: unaudited
+    locator: under "Maidenhair" (Adiantum); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -58,8 +58,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 24; p. xxii
-    nameBasis: unaudited
+    locator: p. 24, which prints Adiantum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -72,8 +72,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 24
-        nameBasis: unaudited
+        locator: p. 24, which prints Adiantum
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
@@ -105,7 +105,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 799e1ac7dacc1c772ef15f6205e490c192fa53851a49260d75f65e7a48971ff8
+seedUpdate: 09dc5f284122f01a8554457b8e206ba306ac1d97ee7a25407e15bd3c285c8232
+overwriteEditor: true
 ---
 
 # Maidenhair Fern

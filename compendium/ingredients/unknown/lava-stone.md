@@ -13,7 +13,6 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 109–110
-    nameBasis: unaudited
     supports:
       - elements
       - celestialBodies
@@ -21,7 +20,6 @@ references:
       - categories
       - description
   - source: wikipedia-lava
-    nameBasis: unaudited
     supports:
       - description
 variants:
@@ -29,11 +27,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 109–110
-        nameBasis: unaudited
         supports:
           - form
       - source: wikipedia-lava
-        nameBasis: unaudited
         supports:
           - form
 ---

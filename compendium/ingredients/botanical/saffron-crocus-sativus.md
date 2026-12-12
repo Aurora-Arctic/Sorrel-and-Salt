@@ -55,7 +55,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Saffron"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: SAFFRON (Crocus saliva)
+    resolvedBy: wikipedia-crocus-sativus
     supports:
       - description
       - elements
@@ -79,8 +81,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 280–281; p. xxii
-    nameBasis: unaudited
+    locator: pp. 280–281, which prints Crocus sativus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -92,14 +94,15 @@ references:
       - description
       - folkNames
   - source: grieve-saffron
-    nameBasis: unaudited
+    locator: prints Crocus sativus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
   - source: northcote-herbs
-    locator: p. 81
-    nameBasis: unaudited
+    locator: p. 81, which prints Saffron (Crocus sativus)
+    nameBasis: stated
     supports:
       - description
 variants:
@@ -111,12 +114,13 @@ variants:
       - yellow
     references:
       - source: ahpa-safety
-        locator: p. 280
-        nameBasis: unaudited
+        locator: p. 280, which prints Crocus sativus
+        nameBasis: stated
         supports:
           - form
       - source: grieve-saffron
-        nameBasis: unaudited
+        locator: prints Crocus sativus
+        nameBasis: stated
         supports:
           - form
           - description
@@ -132,7 +136,7 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 177de27f8e0ed92bc5ff2ab69603676e3de6d21460e1a8fec6b2ea703c5869f3
+seedUpdate: 325f3049a96a3c546f56b0a60e903cc69633654070927ca8ec466fb4003badfe
 overwriteEditor: true
 ---
 

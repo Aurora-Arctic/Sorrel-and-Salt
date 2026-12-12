@@ -32,8 +32,8 @@ substitutes:
   - name: Henna
 references:
   - source: cunningham-herbs
-    locator: under "Alkanet"; p. 266
-    nameBasis: unaudited
+    locator: under "Alkanet" (Alkanna tinctoria); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -42,8 +42,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Alkanet"
-    nameBasis: unaudited
+    locator: under "Alkanet" (Alkanna tinctoria)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -54,13 +54,14 @@ references:
       - folkNames
       - substitutes
   - source: ahpa-safety
-    locator: p. 39; p. xxii
-    nameBasis: unaudited
+    locator: p. 39, which prints Alkanna tinctoria; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: grieve-alkanets
-    nameBasis: unaudited
+    locator: prints Alkanna tinctoria
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -77,18 +78,19 @@ variants:
       - red
     references:
       - source: ahpa-safety
-        locator: p. 39
-        nameBasis: unaudited
+        locator: p. 39, which prints Alkanna tinctoria
+        nameBasis: stated
         supports:
           - form
       - source: grieve-alkanets
-        nameBasis: unaudited
+        locator: prints Alkanna tinctoria
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: kynes-plants
-        locator: under "Alkanet"
-        nameBasis: unaudited
+        locator: under "Alkanet" (Alkanna tinctoria)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-alkanna-tinctoria
@@ -100,8 +102,8 @@ variants:
     description: 'Ground alkanet root mixed with oil turns the oil crimson, and wiped on wood it deepens the colour towards a rosewood red-brown and brings out the grain. Kynes uses the same mixture in magic: powdered root stirred into a favourite oil is dabbed on a candle or other tool to set a spell going.'
     references:
       - source: kynes-plants
-        locator: under "Alkanet"
-        nameBasis: unaudited
+        locator: under "Alkanet" (Alkanna tinctoria)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -110,7 +112,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e32c5fb4de8e7883cf80d29e62314a2f0c8aa91a9f2ff88eb3a43548a4c4fb5b
+seedUpdate: 0f24e1c473fd3213990f8b13edb73ebcf73f7070b6c284810ed0279dd3eb3687
 overwriteEditor: true
 ---
 

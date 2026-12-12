@@ -75,8 +75,8 @@ categories:
   - Hex-Breaking
 references:
   - source: cunningham-herbs
-    locator: under "Bay"; p. 266
-    nameBasis: unaudited
+    locator: under "Bay" (Laurus nobilis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -86,8 +86,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Bay"
-    nameBasis: unaudited
+    locator: under "Bay" (Laurus nobilis)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -99,33 +99,36 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "The Bay Tree"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE BAY TREE
+    resolvedBy: wikipedia-laurus-nobilis
     supports:
       - celestialBodies
       - zodiacSigns
       - description
   - source: northcote-herbs
-    locator: pp. 141–144
-    nameBasis: unaudited
+    locator: pp. 141–144, which prints Laurus Nobilis
+    nameBasis: stated
     supports:
       - canonicalName
       - description
   - source: grieve-laurel-bay
-    nameBasis: unaudited
+    locator: prints Laurus nobilis
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: ahpa-safety
-    locator: p. 502; p. xxii
-    nameBasis: unaudited
+    locator: p. 502, which prints Laurus nobilis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 207–208
-    nameBasis: unaudited
+    locator: pp. 207–208, which prints Laurus nobilis
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -140,18 +143,18 @@ variants:
   - form: Leaf
     references:
       - source: ahpa-safety
-        locator: p. 502
-        nameBasis: unaudited
+        locator: p. 502, which prints Laurus nobilis
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Bay"
-        nameBasis: unaudited
+        locator: under "Bay" (Laurus nobilis)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-remedies
-        locator: p. 207
-        nameBasis: unaudited
+        locator: p. 207, which prints Laurus nobilis
+        nameBasis: stated
         supports:
           - form
   - form: Oil
@@ -159,22 +162,24 @@ variants:
     safetyNotes: The essential oil has caused allergic skin reactions, confirmed by patch tests. Its main component, 1,8-cineole (eucalyptol), makes up 36–46% of the leaf oil. The oral LD50 in rats is 3.95 g/kg.
     references:
       - source: grieve-laurel-bay
-        nameBasis: unaudited
+        locator: prints Laurus nobilis
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Bay"
-        nameBasis: unaudited
+        locator: under "Bay" (Laurus nobilis)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 502–503
-        nameBasis: unaudited
+        locator: pp. 502–503, which prints Laurus nobilis
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: a16359b32b5eabadb7cdaf9967f9924573226fe231cd44eaf8171fc7a2ef78c5
+seedUpdate: de68ef445e0410d23cb19f42420e15408f729271d5d0f0551e0c06767e910f7a
+overwriteEditor: true
 ---
 
 # Bay Laurel
