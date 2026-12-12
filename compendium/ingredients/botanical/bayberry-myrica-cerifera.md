@@ -73,8 +73,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e192fe3f295a7e671e50ccd6f635d36c8ef899b4780426b53eec92d41c6e23a4
-overwriteEditor: true
 ---
 
 # Bayberry

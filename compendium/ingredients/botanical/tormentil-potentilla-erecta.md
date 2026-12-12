@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Potentilla erecta
-safetyNotes: The American Herbal Products Association says cinquefoil may cause gastric discomfort in sensitive individuals, and notes its tannin content of 15 to 20 per cent. It found no information on pregnancy or lactation.
+safetyNotes: The American Herbal Products Association says cinquefoil may cause gastric discomfort in sensitive individuals, and notes its tannin content of 15 to 20%. It found no information on pregnancy or lactation.
 folkNames:
   - Septfoil
   - Erect Cinquefoil

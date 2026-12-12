@@ -64,8 +64,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ab7cc55e322915ee19fb49827b7d2e8fe736c3597a288f17a68603568e5c89c3
-overwriteEditor: true
 ---
 
 # Butcher's Broom

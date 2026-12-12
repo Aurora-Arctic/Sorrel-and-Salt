@@ -52,7 +52,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: Distilled from the wood; Western Australia supplies about 40 per cent of the international sandalwood oil market.
+    description: Distilled from the wood; Western Australia supplies about 40% of the international sandalwood oil market.
     references:
       - source: wikipedia-santalum-spicatum
         nameBasis: stated

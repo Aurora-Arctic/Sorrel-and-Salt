@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Artemisia dracunculus
-safetyNotes: The American Herbal Products Association notes that alkenylbenzenes make up much of the essential oil, estragole being 60 to 81 per cent of it, and refers the reader to its appendix on them. Wikipedia says estragole is a known carcinogen and teratogen in mice, and that a European Union investigation concluded the danger from culinary use is minimal. The association also says an animal study and traditional use suggest French tarragon may change glucose regulation, so people with diabetes should watch their blood sugar and speak to a qualified healthcare practitioner, and that in vitro studies show extracts may inhibit platelet aggregation. It found no information on pregnancy or lactation.
+safetyNotes: The American Herbal Products Association notes that alkenylbenzenes make up much of the essential oil, estragole being 60 to 81% of it, and refers the reader to its appendix on them. Wikipedia says estragole is a known carcinogen and teratogen in mice, and that a European Union investigation concluded the danger from culinary use is minimal. The association also says an animal study and traditional use suggest French tarragon may change glucose regulation, so people with diabetes should watch their blood sugar and speak to a qualified healthcare practitioner, and that in vitro studies show extracts may inhibit platelet aggregation. It found no information on pregnancy or lactation.
 elements:
   - air
   - fire

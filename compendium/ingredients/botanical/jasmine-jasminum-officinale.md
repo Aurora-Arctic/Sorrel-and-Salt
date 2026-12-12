@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Jasminum officinale
-safetyNotes: The AHPA handbook says an animal study found some anti-implantation activity at large doses but no adverse effects on developing foetuses, and a test in volunteers found 3 per cent jasmine absolute produced sensitisation in 2 of 25 when tested with other sensitising agents.
+safetyNotes: The AHPA handbook says an animal study found some anti-implantation activity at large doses but no adverse effects on developing foetuses, and a test in volunteers found 3% jasmine absolute produced sensitisation in 2 of 25 when tested with other sensitising agents.
 elements:
   - air
   - earth

@@ -1660,12 +1660,14 @@ _Starts after:_ MC.66, MC.67, and MC.68 have merged.
 
 _Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
 
-A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does four things the voice rules ask for:
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does six things the voice rules and the seed rules ask for:
 
 - It splits a run-on sentence into sentences of one idea each (269 files). Each piece keeps the author the whole sentence had.
 - It applies the comma and sentence rules to the safety notes, the `safetyNotes` field of an entry and of its forms (131 files). No warning is softened.
 - It names the author in 124 sentences that state an effect or a use, each only where a source that was opened says it. The sentences that gained no author are listed in MC.82.
 - It writes the British spelling where an entry had the American one: "diarrhoea", "foetus", "oesophageal", and "a herb".
+- It writes "%" where an entry had "per cent" or "percent", with the number in digits.
+- It takes out of seven safety notes a claim that the plant is safe, or a safety class that only says "safe", and keeps every warning (`claude-docs/compendium/compendium-seed/README.md`, "An entry, field by field").
 
 It changes no fact, and no frontmatter field other than `safetyNotes` and a form's `description`. An edited file carries neither `seedUpdate` nor `overwriteEditor` until it is marked. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
 

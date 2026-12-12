@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Mentha pulegium
 toxic: true
-safetyNotes: Cunningham says the oil is poisonous. Kynes says pennyroyal is highly toxic and can be fatal if ingested, and is an abortifacient. Wikipedia says it is toxic to the liver and has caused some deaths, and that the oil is the most concentrated and toxic form, with pulegone making up 80 to 92 per cent of the plant's oil. Wikipedia also says pennyroyal oil can be absorbed through the skin.
+safetyNotes: Cunningham says the oil is poisonous. Kynes says pennyroyal is highly toxic and can be fatal if ingested, and is an abortifacient. Wikipedia says it is toxic to the liver and has caused some deaths, and that the oil is the most concentrated and toxic form, with pulegone making up 80 to 92% of the plant's oil. Wikipedia also says pennyroyal oil can be absorbed through the skin.
 elements:
   - fire
 celestialBodies:

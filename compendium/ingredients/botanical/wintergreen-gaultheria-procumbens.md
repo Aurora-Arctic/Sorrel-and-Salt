@@ -79,7 +79,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: Grieve says the oil is about 99 per cent methyl salicylate and is given in capsules because it is so pungent. The American Herbal Products Association records poisoning cases from the essential oil.
+    description: Grieve says the oil is about 99% methyl salicylate and is given in capsules because it is so pungent. The American Herbal Products Association records poisoning cases from the essential oil.
     toxic: true
     safetyNotes: The American Herbal Products Association records salicylate poisoning cases, mostly in children, from wintergreen essential oil, with about 30 ml lethal to an adult and 4 ml lethal to a child. Grieve says death from inflammation of the stomach has followed frequent large doses.
     references:
