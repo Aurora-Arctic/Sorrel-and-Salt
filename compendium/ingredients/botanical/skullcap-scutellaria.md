@@ -33,7 +33,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Scullcap"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Scullcap (Scutellatia lateriflora, S. galericulata)
+    resolvedBy: wikipedia-scutellaria
     supports:
       - description
       - elements
@@ -41,8 +43,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Skullcap"
-    nameBasis: unaudited
+    locator: under "Skullcap" (Scutellaria)
+    nameBasis: stated
     supports:
       - description
       - elements
@@ -51,8 +53,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 801–802; p. xxii
-    nameBasis: unaudited
+    locator: pp. 801–802, which prints Scutellaria; p. xxii
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-scutellaria
@@ -62,7 +64,8 @@ references:
       - nomenclature
       - description
   - source: grieve-scullcaps
-    nameBasis: unaudited
+    locator: prints Scutellaria
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -72,22 +75,24 @@ variants:
     description: 'The herb is the part used. Grieve has the whole plant gathered in June, dried and powdered, and rates it a fine nervine, tonic and antispasmodic, given for nervous headaches, convulsive twitching and to bring sleep. Kynes sells the cut, dried leaves: after a family row she crumples them, scatters them through the shared rooms of the house, then vacuums them up while focusing on peace.'
     references:
       - source: ahpa-safety
-        locator: p. 801
-        nameBasis: unaudited
+        locator: p. 801, which prints Scutellaria
+        nameBasis: stated
         supports:
           - form
       - source: grieve-scullcaps
-        nameBasis: unaudited
+        locator: prints Scutellaria
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Skullcap"
-        nameBasis: unaudited
+        locator: under "Skullcap" (Scutellaria)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 8b2312fcc25e279ee70be28f962f5165e1fdf1ca5c02ef10eedc76e4895f4183
+seedUpdate: 30f4216c0b9dbb76d84c8741929e2bab12684ef1e7a59e04a2287477633666b6
+overwriteEditor: true
 ---
 
 # Skullcap

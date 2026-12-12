@@ -1,19 +1,19 @@
 # Compendium entries with no categories (M14.31)
 
-The list M14.31 works from: every compendium entry file under `compendium/ingredients/` whose `categories` list is empty, read from staging on 2026-10-29 (1,101 files; 481 have no categories). Entries since filed under a category have left the list, so the counts below are of the 421 that remain, and the status column is each entry's status on that first reading. The shard column is the roster shard that wrote the entry ([`compendium-seed/candidates.md`](compendium-seed/candidates.md), "The addendum roster"). An entry stays on this list until an owner-approved source prints a power word for it; the sources found and the owner's decisions are recorded in [`compendium-seed/README.md`](compendium-seed/README.md), "The library", and in `compendium/sources/`.
+The list M14.31 works from: every compendium entry file under `compendium/ingredients/` whose `categories` list is empty, read from staging on 2026-10-29 (1,101 files; 481 have no categories). Entries since filed under a category have left the list. Of the 1,089 approved files now, 351 have no categories, and the counts below are of those 351. The tables list the 421 entries of that first reading, and the status column is each entry's status then. The shard column is the roster shard that wrote the entry ([`compendium-seed/candidates.md`](compendium-seed/candidates.md), "The addendum roster"). An entry stays on this list until an owner-approved source prints a power word for it; the sources found and the owner's decisions are recorded in [`compendium-seed/README.md`](compendium-seed/README.md), "The library", and in `compendium/sources/`.
 
 | Kind       | Entries |
 | ---------- | ------- |
-| botanical  | 368     |
+| botanical  | 308     |
 | chemical   | 4       |
-| fungal     | 10      |
-| mineral    | 6       |
-| none       | 3       |
-| unknown    | 21      |
-| zoological | 9       |
-| **total**  | **421** |
+| fungal     | 7       |
+| mineral    | 5       |
+| none       | 5       |
+| unknown    | 15      |
+| zoological | 7       |
+| **total**  | **351** |
 
-By status: 286 `approved`, 135 `needs-review`.
+By status: all 351 are `approved`.
 
 ## M14.16 — Africa and the African diaspora (59)
 

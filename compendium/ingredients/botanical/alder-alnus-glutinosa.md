@@ -20,7 +20,6 @@ folkNames:
   - European Alder
   - European Black Alder
   - Aller
-  - Aul
 deities:
   - Freya
   - Manannan mac Lir
@@ -48,8 +47,8 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Alder"
-    nameBasis: unaudited
+    locator: under "Alder" (Alnus glutinosa)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -61,22 +60,19 @@ references:
       - folkNames
   - source: culpeper-herbal
     locator: under "The Common Alder-Tree"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: THE COMMON ALDER-TREE
+    resolvedBy: wikipedia-alnus-glutinosa
     supports:
       - celestialBodies
       - zodiacSigns
       - description
   - source: grieve-alder-common
-    nameBasis: unaudited
+    locator: prints Alnus Glutinosa
+    nameBasis: stated
     supports:
       - canonicalName
       - description
-  - source: northcote-herbs
-    locator: p. 196
-    nameBasis: unaudited
-    supports:
-      - description
-      - folkNames
   - source: wikipedia-alnus-glutinosa
     nameBasis: stated
     supports:
@@ -88,7 +84,8 @@ variants:
     description: The bark is the part herbalists and craftspeople used most. A decoction of it bathed swellings and sore, inflamed throats, and was once credited with curing ague. Rich in tannin, it served tanners and dyers, giving black with iron salts and reddish, yellow or brown shades otherwise. Kynes records an Austrian belief that a love potion could be undone by drinking wine boiled with a piece of the bark.
     references:
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -99,12 +96,14 @@ variants:
           - description
       - source: culpeper-herbal
         locator: under "The Common Alder-Tree"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE COMMON ALDER-TREE
+        resolvedBy: wikipedia-alnus-glutinosa
         supports:
           - form
       - source: kynes-plants
-        locator: under "Alder"
-        nameBasis: unaudited
+        locator: under "Alder" (Alnus glutinosa)
+        nameBasis: stated
         supports:
           - description
   - form: Leaf
@@ -112,12 +111,15 @@ variants:
     references:
       - source: culpeper-herbal
         locator: under "The Common Alder-Tree"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: THE COMMON ALDER-TREE
+        resolvedBy: wikipedia-alnus-glutinosa
         supports:
           - form
           - description
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -125,8 +127,8 @@ variants:
     description: Germanic peoples burned alder wood in sacred fires, above all at sacrifices, and Kynes suggests burning a couple of chips before a ritual, a magical working or a divination session to strengthen it; wood chips and charcoal are both sold. The soft timber lasts well under water, so it was used for piles and foundations, and it is the traditional fuel for smoking fish.
     references:
       - source: kynes-plants
-        locator: under "Alder"
-        nameBasis: unaudited
+        locator: under "Alder" (Alnus glutinosa)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,12 +138,14 @@ variants:
           - form
           - description
       - source: grieve-alder-common
-        nameBasis: unaudited
+        locator: prints Alnus Glutinosa
+        nameBasis: stated
         supports:
           - description
-seedUpdate: 633acc6e334e0ca10b29ff95ca3f4938d54e047b3754e94d22ce1832ae1c4e62
+seedUpdate: 9c3ecb7d6b2b18912df586b7fbb70ac3bdd0cd46113d6e90b42af0bbb623913d
+overwriteEditor: true
 ---
 
 # Alder
 
-The common or black alder is a tree of the birch family, native to most of Europe, Britain and Ireland included, and to south-west Asia and north Africa. It grows in wet ground by rivers, ponds and swamps, where nodules on its roots, formed by a nitrogen-fixing bacterium, let it flourish in poor soil. Its rounded, glossy leaves are sticky when young, its male catkins hang slender and drooping, and its woody female catkins look like tiny cones. In folklore from Britain and Ireland to the Continent, the alder was a tree of great magic. Irish lore names it the forest's warrior witch and says faeries guard it and open their realm through it; in Denmark faeries were thought to live in or beneath it; Germanic peoples burned its wood in sacred fires; and Germans and Belgians hung its sprigs on houses and stables against witches, though they also believed witches used it to work the weather. A Herefordshire rhyme times the trout season on the Wye by the size of its buds. Culpeper places it under Venus. In magic it is used for divination, dream work, prophecy, protection, healing and banishing.
+The common or black alder is a tree of the birch family, native to most of Europe, Britain and Ireland included, and to south-west Asia and north Africa. It grows in wet ground by rivers, ponds and swamps, where nodules on its roots, formed by a nitrogen-fixing bacterium, let it flourish in poor soil. Its rounded, glossy leaves are sticky when young, its male catkins hang slender and drooping, and its woody female catkins look like tiny cones. In folklore from Britain and Ireland to the Continent, the alder was a tree of great magic. Irish lore names it the forest's warrior witch and says faeries guard it and open their realm through it; in Denmark faeries were thought to live in or beneath it; Germanic peoples burned its wood in sacred fires; and Germans and Belgians hung its sprigs on houses and stables against witches, though they also believed witches used it to work the weather. Culpeper places it under Venus. In magic it is used for divination, dream work, prophecy, protection, healing and banishing.

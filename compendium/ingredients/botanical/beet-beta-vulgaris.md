@@ -13,8 +13,8 @@ categories:
   - Love
 references:
   - source: cunningham-herbs
-    locator: under "Beet"
-    nameBasis: unaudited
+    locator: under "Beet" (Beta vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -24,12 +24,15 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "Beets"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: BEETS
+    resolvedBy: wikipedia-beta-vulgaris
     supports:
       - celestialBodies
       - description
   - source: grieve-beetroots
-    nameBasis: unaudited
+    locator: prints Beta vulgaris
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -46,12 +49,15 @@ variants:
       - yellow
     references:
       - source: grieve-beetroots
-        nameBasis: unaudited
+        locator: prints Beta vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: culpeper-herbal
         locator: under "Beets"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: BEETS
+        resolvedBy: wikipedia-beta-vulgaris
         supports:
           - form
           - colours
@@ -65,13 +71,14 @@ variants:
     safetyNotes: Cunningham marks large amounts of the leaf as not recommended for internal use. Beet greens are high in oxalate, which can contribute to kidney stones.
     references:
       - source: cunningham-herbs
-        locator: under "Beet"; p. 266
-        nameBasis: unaudited
+        locator: under "Beet" (Beta vulgaris); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: grieve-beetroots
-        nameBasis: unaudited
+        locator: prints Beta vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
@@ -81,7 +88,7 @@ variants:
           - form
           - description
           - safetyNotes
-seedUpdate: 41b134e8d9f89371e44b9cf1d8fa9422c01ff89e666538774b6f1defbf988c7a
+seedUpdate: 2f3c0364b90e2f566391ad9e7300f91db6bcbde09e3e14f6ca96e8415e85a3c2
 overwriteEditor: true
 ---
 

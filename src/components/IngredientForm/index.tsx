@@ -1,5 +1,6 @@
 'use client';
 
+import { LIST_ITEM_MAX_LENGTH, TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { type ReactElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useOnEachSubmit } from './on-submit';
 import { createPortal, flushSync } from 'react-dom';
@@ -713,6 +714,7 @@ const IngredientForm = ({
                     <TextField<IngredientFormValues>
                       name="canonicalName"
                       label="Formal Name"
+                      limit={TITLE_MAX_LENGTH}
                       placeholder="Add a Name"
                       spellCheck={false}
                       autoComplete="off"
@@ -746,6 +748,7 @@ const IngredientForm = ({
                       }}
                       legend="Folk Names"
                       entry="Folk Name"
+                      limit={LIST_ITEM_MAX_LENGTH}
                       placeholder="Add a Name"
                     />
                   </CollapsibleSection>
@@ -757,12 +760,14 @@ const IngredientForm = ({
                     <TextField<IngredientFormValues>
                       name="description"
                       label="Description"
+                      limit={TEXT_MAX_LENGTH}
                       multiline
                       rows={7}
                     />
                     <TextField<IngredientFormValues>
                       name="safetyNotes"
                       label="Safety Notes"
+                      limit={TEXT_MAX_LENGTH}
                       placeholder="Add Notes"
                       multiline
                     />
@@ -789,6 +794,7 @@ const IngredientForm = ({
                       pickOnly={compendium}
                       legend="Deities"
                       entry="Deity"
+                      limit={TITLE_MAX_LENGTH}
                       placeholder="Add a Deity"
                     />
                   </CollapsibleSection>
@@ -811,6 +817,7 @@ const IngredientForm = ({
                       name="substitutes"
                       legend="Substitute Ingredients"
                       entry="Substitute Ingredient"
+                      limit={TITLE_MAX_LENGTH}
                       placeholder="Add a Substitute"
                     />
                     {/* Which form of each linked ingredient, when it comes in several. */}

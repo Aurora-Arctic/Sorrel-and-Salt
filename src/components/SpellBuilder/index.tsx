@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import type { Route } from 'next';
 import { type ReactElement, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -517,6 +518,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="title"
                   label="Title"
+                  limit={TITLE_MAX_LENGTH}
                   placeholder="Add a Title"
                   autoComplete="off"
                   spellCheck
@@ -525,6 +527,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="intent"
                   label="Intent"
+                  limit={TEXT_MAX_LENGTH}
                   placeholder="Add an Intent"
                   spellCheck
                   multiline
@@ -541,6 +544,7 @@ const SpellBuilder = ({
                     <TextField<SpellBuilderValues>
                       name="jarDescription"
                       label="Jar Description"
+                      limit={TEXT_MAX_LENGTH}
                       placeholder="Add a Description"
                       autoComplete="off"
                       spellCheck
@@ -551,6 +555,7 @@ const SpellBuilder = ({
                     <TextField<SpellBuilderValues>
                       name="sealWaxColor"
                       label="Seal Wax"
+                      limit={TEXT_MAX_LENGTH}
                       hint="Any colour, in your own words"
                       autoComplete="off"
                       spellCheck={false}
@@ -578,6 +583,7 @@ const SpellBuilder = ({
                 <SpellSuggestField
                   name="moonPhase"
                   label="Moon Phase"
+                  limit={TEXT_MAX_LENGTH}
                   hint="Pick one, or write your own"
                   placeholder="Add a Phase"
                   options={MOON_PHASES}
@@ -586,6 +592,7 @@ const SpellBuilder = ({
                 <SpellSuggestField
                   name="dayOfWeek"
                   label="Day"
+                  limit={TEXT_MAX_LENGTH}
                   hint="Pick one, or write your own"
                   placeholder="Add a Day"
                   options={DAYS_OF_THE_WEEK}
@@ -598,6 +605,7 @@ const SpellBuilder = ({
                 <TextField<SpellBuilderValues>
                   name="note"
                   label="Note"
+                  limit={TEXT_MAX_LENGTH}
                   placeholder="Add a Note"
                   spellCheck
                   multiline

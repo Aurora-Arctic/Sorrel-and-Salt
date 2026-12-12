@@ -28,8 +28,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Gardenia"; p. 266
-    nameBasis: unaudited
+    locator: under "Gardenia" (Gardenia jasminoides); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -38,8 +38,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Gardenia"
-    nameBasis: unaudited
+    locator: under "Gardenia" (Gardenia jasminoides)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -51,8 +51,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 393
-    nameBasis: unaudited
+    locator: p. 393, which prints Gardenia jasminoides
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -63,28 +63,28 @@ variants:
       - white
     references:
       - source: kynes-plants
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
   - form: Petal
     description: Dried petals go into healing incenses and mixtures; Kynes sprinkles them on the altar when working with spirit guides.
     references:
       - source: cunningham-herbs
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -92,24 +92,25 @@ variants:
     description: Kynes lists the absolute or essential oil and diffuses the scent to aid work with spirit guides and the spirit realm.
     references:
       - source: kynes-plants
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
           - description
   - form: Fruit
     references:
       - source: ahpa-safety
-        locator: p. 393
-        nameBasis: unaudited
+        locator: p. 393, which prints Gardenia jasminoides
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Gardenia"
-        nameBasis: unaudited
+        locator: under "Gardenia" (Gardenia jasminoides)
+        nameBasis: stated
         supports:
           - form
-seedUpdate: fbd411f58638f2e07fbea67383c2f6dbeed1e61133156ef8cb92a87643904171
+seedUpdate: a002b568f7da4fc8036c465a3712e6ad272287d5ffe6b2204dceebd5bb4ba115
+overwriteEditor: true
 ---
 
 # Gardenia

@@ -59,8 +59,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 1; p. xxii
-    nameBasis: unaudited
+    locator: p. 1, which prints Abies balsamea (L.) Mill.; p. xxii
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-fir
@@ -82,11 +82,12 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 1
-        nameBasis: unaudited
+        locator: p. 1, which prints Abies balsamea (L.) Mill.
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 2bf1da6ae9b1e4690c965be11dfc7f4611e593cfae579efbdcbfd2a8d7d79bf9
+seedUpdate: 7eafe44d5060a9f55635c12de1434278c11b9e51886aecb4d9b51e1a56c06293
+overwriteEditor: true
 ---
 
 # Fir

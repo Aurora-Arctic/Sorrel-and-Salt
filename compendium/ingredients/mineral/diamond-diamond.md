@@ -49,8 +49,8 @@ substitutes:
   - identity: zircon
 references:
   - source: cunningham-crystals
-    locator: pp. 91–93; p. 190
-    nameBasis: unaudited
+    locator: pp. 91–93, which prints Diamond; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -84,8 +84,8 @@ variants:
           - form
           - description
       - source: cunningham-crystals
-        locator: pp. 92–93
-        nameBasis: unaudited
+        locator: pp. 92–93, which prints Diamond
+        nameBasis: stated
         supports:
           - description
       - source: hall-crystal-bible
@@ -96,7 +96,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: a9758019606d5e2f550cccaace9557b4c5cf156f6046be872dfcfa2421171928
+seedUpdate: 059ce8838c2ce22142dce8ec6af3c1dfa3db4097aebac78d1124b1bd1d44c328
+overwriteEditor: true
 ---
 
 # Diamond

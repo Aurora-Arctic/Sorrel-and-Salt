@@ -67,8 +67,8 @@ categories:
   - Astral Projection
 references:
   - source: cunningham-herbs
-    locator: under "Mugwort"; p. 266
-    nameBasis: unaudited
+    locator: under "Mugwort" (Artemisia vulgaris); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -80,8 +80,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Mugwort"
-    nameBasis: unaudited
+    locator: under "Mugwort" (Artemisia vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -94,18 +94,12 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 97–98; p. xxii
-    nameBasis: unaudited
+    locator: pp. 97–98, which prints Artemisia vulgaris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - toxic
-  - source: northcote-herbs
-    locator: pp. 138–139
-    nameBasis: unaudited
-    supports:
-      - deities
-      - description
   - source: wikipedia-artemisia-vulgaris
     nameBasis: stated
     supports:
@@ -115,31 +109,32 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 97
-        nameBasis: unaudited
+        locator: p. 97, which prints Artemisia vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mugwort"
-        nameBasis: unaudited
+        locator: under "Mugwort" (Artemisia vulgaris)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     safetyNotes: One analysis found thujone to be about 64% of mugwort essential oil. Thujone is neurotoxic in high doses and can cause convulsions, and many countries ban it in isolated form as a food additive.
     references:
       - source: kynes-plants
-        locator: under "Mugwort"
-        nameBasis: unaudited
+        locator: under "Mugwort" (Artemisia vulgaris)
+        nameBasis: stated
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 98; p. 967
-        nameBasis: unaudited
+        locator: p. 98, which prints Artemisia vulgaris L.; p. 967
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: d9b0c79a5b6a12bffbe0ee91054ae95d6db74032a43ad84f1b8adc8bfd059623
+seedUpdate: d37337a1101991e60cea1009b24b31bc397dcd8efed9fdd223c7667d8d09bc66
+overwriteEditor: true
 ---
 
 # Mugwort
 
-Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from fatigue, sunstroke and wild beasts, and traced the name of its genus to Artemis. In several European countries it was hung from the rafters against witches, lightning and plague, and at Midsummer it was worn, hung up or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.
+Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from sunstroke and wild beasts. In several European countries it was hung from the rafters against witches, lightning and plague, and at Midsummer it was worn, hung up or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.

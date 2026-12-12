@@ -51,8 +51,8 @@ substitutes:
   - name: Eastern Red Cedar
 references:
   - source: cunningham-herbs
-    locator: under "Cedar"; p. 266
-    nameBasis: unaudited
+    locator: under "Cedar" (Cedrus libani); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -61,8 +61,8 @@ references:
       - substitutes
       - description
   - source: kynes-plants
-    locator: under "Cedar"
-    nameBasis: unaudited
+    locator: under "Cedar" (C. libani)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -86,14 +86,14 @@ variants:
       - yellow
     references:
       - source: cunningham-herbs
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (Cedrus libani)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,8 +112,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -126,8 +126,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,18 +136,19 @@ variants:
     safetyNotes: Cunningham's health codes mark cedar leaf (with the berry) as not to be taken internally during pregnancy.
     references:
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Cedar"; p. 266
-        nameBasis: unaudited
+        locator: under "Cedar" (Cedrus libani); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
-seedUpdate: ad06a365f323d2b9775ec4186d9f6ab2b2bc3420875dd1d21a0519726e1febe0
+seedUpdate: f2425527fe2a90dcf287098fb03e476da13c223366966ebae6c22929201228e9
+overwriteEditor: true
 ---
 
 # Cedar

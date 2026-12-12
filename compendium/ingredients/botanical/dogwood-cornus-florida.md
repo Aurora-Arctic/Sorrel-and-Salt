@@ -38,8 +38,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Dogwood"; p. 266
-    nameBasis: unaudited
+    locator: under "Dogwood" (Cornus florida); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -47,8 +47,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Dogwood"
-    nameBasis: unaudited
+    locator: under "Dogwood" (C. florida)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -68,14 +68,14 @@ variants:
     description: Leaves go into protective amulets, and a handful laid under the welcome mat raises protective energy for the home.
     references:
       - source: cunningham-herbs
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (Cornus florida)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (C. florida)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -83,14 +83,14 @@ variants:
     description: Sap put on a handkerchief on Midsummer Eve, and the handkerchief carried faithfully, is said to grant a wish.
     references:
       - source: cunningham-herbs
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (Cornus florida)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (C. florida)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,8 +98,8 @@ variants:
     description: The wood, hard and dense, is used in place of the leaves in protective amulets, and in daily life for mallets, tool handles and butcher's blocks.
     references:
       - source: cunningham-herbs
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (Cornus florida)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -114,8 +114,8 @@ variants:
     safetyNotes: Kynes warns that the fruit of the flowering dogwood is not edible.
     references:
       - source: kynes-plants
-        locator: under "Dogwood"
-        nameBasis: unaudited
+        locator: under "Dogwood" (C. florida)
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -125,7 +125,8 @@ variants:
           - form
           - description
           - toxic
-seedUpdate: f34aac629e60e64729db9b410f4a48feb88ca3d656218fef5b34c6e1863ac3dc
+seedUpdate: 0c4ae72e80383d2e396d06ba91e34f227d864bbc178a5da7ceab3b310ce2d363
+overwriteEditor: true
 ---
 
 # Dogwood
