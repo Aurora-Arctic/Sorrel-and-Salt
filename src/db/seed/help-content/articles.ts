@@ -4,7 +4,7 @@ const gettingStarted = guide(
   1,
   'Getting Started',
   'How to sign in, what the Demo Coven is, and how invitations and printed cards bring you into a coven.',
-  `Sorrel & Salt is invite-gated. Signing in by any method gives you an account and an [[Observer]] seat in the [[Demo Coven]], and nothing else. The [[Compendium]] is the one store of entries anyone can read without an account; this help, Support and the site's documents are open too.
+  `Sorrel & Salt is by invitation. Signing in by any method gives you an account and an [[Observer]] seat in the [[Demo Coven]], and nothing else. The [[Compendium]] is the one store of entries anyone can read without an account; this help, Support and the site's documents are open too.
 
 The sub pages below cover signing in, the Demo Coven, accepting an invitation, redeeming a printed card and searching this help. If something is not working, the Troubleshooting section lists the usual causes.`,
 );

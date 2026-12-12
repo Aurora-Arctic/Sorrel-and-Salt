@@ -3,7 +3,7 @@ import { term } from './build';
 export const GLOSSARY_ENTRIES = [
   term(
     'Compendium',
-    'The shared reference of ingredients, kept by Keepers and curators. It shows what exists, and anyone can read it.',
+    'The shared reference of ingredients, kept by Keepers and Curators. It shows what exists, and anyone can read it.',
   ),
   term('Ingredients', "Your coven's own ingredients and their stock. It shows what you have."),
   term('Grimoire', "Your coven's spells. It shows what you make."),
@@ -29,7 +29,7 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Curator',
-    'A site role that curates the Compendium and its vocabularies and answers support requests assigned to them. A curator has no Keeper powers.',
+    'A site role that curates the Compendium and its vocabularies and answers support requests assigned to them. A Curator has no Keeper powers.',
   ),
   term(
     'Spell',
@@ -82,7 +82,7 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Support Request',
-    "A message to the site's Keepers and curators asking for help or reporting a problem.",
+    "A message to the site's Keepers and Curators asking for help or reporting a problem.",
   ),
   term(
     'Pause',
