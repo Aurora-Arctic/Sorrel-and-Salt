@@ -14,6 +14,8 @@ folkNames:
   - English Masterwort
   - Wild Masterwort
   - Gout Wort
+categories:
+  - Protection
 references:
   - source: wikipedia-aegopodium-podagraria
     nameBasis: stated
@@ -35,6 +37,7 @@ references:
     resolvedBy: wikipedia-aegopodium-podagraria
     supports:
       - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Grieve names herb and root as the parts used. She calls the plant diuretic and sedative, taken for aches in the joints, gouty and sciatic pains and used as a fomentation, and says the roots and leaves boiled together were applied to the hip for sciatica.
@@ -46,6 +49,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Goutweed

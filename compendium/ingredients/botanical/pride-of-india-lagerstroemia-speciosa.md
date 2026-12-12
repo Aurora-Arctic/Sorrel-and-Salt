@@ -15,6 +15,8 @@ folkNames:
 deities:
   - Brahma
   - Buddha
+categories:
+  - Prosperity
 references:
   - source: wikipedia-lagerstroemia-speciosa
     locator: lead; Description; Uses; Culture
@@ -25,6 +27,7 @@ references:
       - folkNames
       - deities
       - colours
+      - categories
 variants:
   - form: Flower
     references:
@@ -50,6 +53,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Pride Of India

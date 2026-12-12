@@ -17,11 +17,15 @@ references:
 variants:
   - form: Coral
     description: The jet-black or dark brown skeleton is cut and worn as jewellery. Many Indo-Pacific peoples believed it had curative and anti-evil powers.
+    categories:
+      - Protection
     references:
       - source: wikipedia-black-coral
         supports:
           - form
           - description
+          - categories
+overwriteEditor: true
 ---
 
 # Black Coral

@@ -8,6 +8,7 @@ colours:
   - 'red'
 categories:
   - Warding
+  - Spirit Work
 references:
   - source: wikipedia-rum
     supports:
@@ -19,6 +20,7 @@ references:
     locator: 'Haitian Vodou line on alcoholic drinks such as rum'
     supports:
       - description
+      - categories
 variants:
   - form: Spirit
     references:

@@ -5,6 +5,8 @@ canonicalName: Areca catechu
 safetyNotes: Chewing areca nut is addictive because of its alkaloids, mainly arecoline, and causes oral and oesophageal cancers and cardiovascular disease. Chewed with tobacco, as in gutka, the risk is higher, including fatal coronary artery disease, fatal stroke, stillbirth, premature birth, and low birth weight.
 folkNames:
   - Betel Nut
+categories:
+  - Luck
 references:
   - source: wikipedia-areca-nut
     nameBasis: stated
@@ -14,6 +16,7 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - categories
   - source: wikipedia-areca-catechu
     nameBasis: stated
     supports:
@@ -27,6 +30,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Areca Nut

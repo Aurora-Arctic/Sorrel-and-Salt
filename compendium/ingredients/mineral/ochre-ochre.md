@@ -7,6 +7,8 @@ colours:
   - orange
   - brown
   - red
+categories:
+  - Warding
 references:
   - source: wikipedia-ochre
     nameBasis: stated
@@ -15,6 +17,7 @@ references:
       - nomenclature
       - description
       - colours
+      - categories
 variants:
   - form: Pigment
     description: Used for its colour in Aboriginal Australian art and ceremonial decoration, and applied to the dead in burial rites.
@@ -24,6 +27,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Ochre

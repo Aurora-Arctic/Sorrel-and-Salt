@@ -5,6 +5,8 @@ canonicalName: Torreya nucifera
 folkNames:
   - Kaya
   - Japanese Torreya
+categories:
+  - Meditation
 references:
   - source: wikipedia-torreya-nucifera
     nameBasis: stated
@@ -12,6 +14,7 @@ references:
       - canonicalName
       - description
       - folkNames
+      - categories
 variants:
   - form: Wood
     references:
@@ -19,6 +22,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Japanese Nutmeg Yew

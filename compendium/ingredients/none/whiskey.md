@@ -6,6 +6,8 @@ colours:
 folkNames:
   - Whisky
   - Usquebaugh
+categories:
+  - Spirit Work
 references:
   - source: wikipedia-whisky
     supports:
@@ -16,6 +18,7 @@ references:
   - source: wikipedia-hoodoo-spirituality
     supports:
       - description
+      - categories
 variants:
   - form: Spirit
     references:
@@ -25,6 +28,7 @@ variants:
       - source: wikipedia-hoodoo-spirituality
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Whiskey

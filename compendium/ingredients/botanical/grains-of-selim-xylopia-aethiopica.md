@@ -5,6 +5,8 @@ canonicalName: 'Xylopia aethiopica'
 folkNames:
   - 'Grains Of Selim'
   - 'Café Touba Spice'
+categories:
+  - Purification
 references:
   - source: wikipedia-xylopia-aethiopica
     nameBasis: stated
@@ -13,6 +15,7 @@ references:
       - nomenclature
       - description
       - folkNames
+      - categories
 variants:
   - form: Fruit
     references:
@@ -20,6 +23,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Grains Of Selim

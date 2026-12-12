@@ -17,11 +17,16 @@ references:
       - folkNames
 variants:
   - form: Fruit
+    categories:
+      - Longevity
+      - Strength
     references:
       - source: wikipedia-terminalia-bellirica
         nameBasis: stated
         supports:
           - form
+          - categories
+overwriteEditor: true
 ---
 
 # Beleric
