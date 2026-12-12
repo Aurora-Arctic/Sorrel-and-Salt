@@ -4,6 +4,7 @@ import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { emailFailure } from '../../lib/email-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { useFormSend } from '../../lib/use-form-send';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { EmailField, FormActions, RadioGroupField, ReasonField, useReasonNote } from '../Field';
@@ -64,12 +65,14 @@ const InviteFields = ({ onSent, close }: InviteFieldsProps): ReactElement => {
     }
     if (!noteOk) return settle();
     const address = email.trim();
-    const sent = await send(() =>
-      graphqlRequest(CreateAdminInvitationDocument, {
-        email: address,
-        siteRole,
-        note: reason.note.trim() || undefined,
-      }),
+    const sent = await send(
+      () =>
+        graphqlRequest(CreateAdminInvitationDocument, {
+          email: address,
+          siteRole,
+          note: reason.note.trim() || undefined,
+        }),
+      notDone('The invitation', 'sent'),
     );
     if (!sent) return settle();
     onSent(address);

@@ -5,7 +5,7 @@ import { graphql } from '@/lib/graphql-document';
 import { useAutosave, type SaveResult } from '../../lib/autosave';
 import { UNVERSIONED_DOCUMENT_KEYS } from '../../lib/unversioned-documents';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import BusyButton from '../BusyButton';
 import Notice from '../Notice';
@@ -116,7 +116,7 @@ const DocumentEditor = ({
         id: saveDocumentDraft.id,
       };
     } catch (error) {
-      setFailure(failureMessage(error));
+      setFailure(failureMessage(error, notDone('The draft', 'saved')));
       throw error;
     } finally {
       sendingRef.current = null;
@@ -216,6 +216,7 @@ const DocumentEditor = ({
           confirmClass="btn btn--caution"
           disabled={(revision === null && !dirty) || saving}
           send={publish}
+          fallback={notDone('The draft', 'published')}
           closeOnSent
         />
         <ConfirmedAction
@@ -234,6 +235,7 @@ const DocumentEditor = ({
           confirmClass="btn btn--destructive"
           disabled={(revision === null && !dirty) || saving || publishing}
           send={restore}
+          fallback={notDone('The published version', 'restored')}
           closeOnSent
         />
         {status && <p className="document-editor__status">{status}</p>}

@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ShownSwitch from '../ShownSwitch';
 
 export const SetHelpArticleShownDocument = graphql(`
@@ -41,6 +42,7 @@ export default function HelpShownSwitch({
       }
       tip={(on) => (on ? 'Shown to Readers' : 'Hidden from Readers')}
       announcement={(on) => (on ? 'Shown to readers.' : 'Hidden from readers.')}
+      failure={(on) => notDone('The article', on ? 'shown' : 'hidden')}
       label={label}
       accessibleName={`Shown to Readers: ${title}`}
     />

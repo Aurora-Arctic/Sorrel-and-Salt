@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { ADMIN_CHANGES_PAUSED_REFUSAL } from '../../lib/primary-admin';
 import ConfirmedAction from '../ConfirmedAction';
 import LockedControl from './locked-control';
@@ -66,6 +67,7 @@ const CreationControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(GrantWorkspaceCreationDocument, { userId, note })}
+      fallback={notDone('Coven creation', 'approved')}
     />
   ) : (
     <ConfirmedAction
@@ -85,6 +87,7 @@ const CreationControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(RevokeWorkspaceCreationDocument, { userId, note })}
+      fallback={notDone('Coven creation', 'revoked')}
     />
   );
 

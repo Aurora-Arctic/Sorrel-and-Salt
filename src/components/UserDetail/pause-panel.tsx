@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactElement, useState } from 'react';
-import { failureMessage } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { PendingLink, usePendingNavigation } from '../../lib/navigation';
 import { CollapsibleSection } from '../CollapsibleSection';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
@@ -52,7 +52,7 @@ const StandingCard = ({
         confirmClass="btn btn--destructive"
         announcement={copy.lifted}
         inModal
-        refusal={failureMessage}
+        fallback={notDone('The pause', 'lifted')}
         send={lift}
         onSent={() => {
           onChanged?.();
@@ -117,7 +117,7 @@ const PauseForm = ({
           confirmClass="btn btn--destructive"
           announcement={copy.paused}
           inModal
-          refusal={failureMessage}
+          fallback={notDone('The access', 'paused')}
           send={() => {
             const until = endOf(span, day, new Date());
             if (until === undefined) return Promise.reject(new Error('No end chosen'));

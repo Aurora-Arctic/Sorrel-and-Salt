@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
+import { notDone } from '../../lib/graphql-failure';
 import { saveFile } from '../../lib/save-file';
 
 // Download CSV: reads the arrivals as one string through GraphQL, then hands it to the browser as a file. The button stays enabled while busy, so it keeps the focus; a second press does nothing. A failure
@@ -24,6 +25,7 @@ const DownloadCsv = ({
   } = useGuardedAction({
     name: 'Download CSV',
     resetWhenDone: true,
+    fallback: notDone('The CSV', 'downloaded'),
     action: async () => {
       const csv = await read();
       saveFile(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'card-sign-ups.csv');
