@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76, MC.83 and MC.84 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 and MC.81 → MC.84 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1545,7 +1545,7 @@ _Starts after:_ MC.66 has merged. Part 3 also waits on the D1 checklist item abo
 
 _Story:_ As the owner, I want a list of the Compendium entries that have no category, so that I can decide what happens to them.
 
-An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. A count on `staging` at commit 8e5d190 gave 399 of the 1,089 approved entries; the script's own count replaces it.
+An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. The script lists every such entry: 350 approved entries when it was written.
 
 **Its last step waits on the owner (decision D2).**
 
@@ -1559,6 +1559,28 @@ _Acceptance criteria:_
 - `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ acting on D2. Whatever the owner decides becomes its own task.
+
+**MC.81 — Find Sourced Categories For The Uncategorised Entries** · 3.5h
+
+_Story:_ As the owner, I want each of the 350 approved Compendium entries with no category to gain categories its sources give, so that a Curator can show it.
+
+The list comes from `scripts/compendium-uncategorised.ts` (MC.70), which prints the approved entries under `compendium/ingredients/` whose frontmatter and variants have no category. A Fable agent writes the content. A category goes on only where a cited source gives the magical use in so many words, under the rules in `claude-docs/compendium/compendium-seed/README.md`. An entry with no such source gets no category and stays hidden.
+
+Adding a category to the file does not show the entry: the seed sets the hidden flag once, when it inserts the row, so a Curator chooses **Show** in the app for each entry the task leaves with a category (README, "Shown or hidden"). Choosing Show is not part of this task.
+
+_Acceptance criteria:_
+
+- Every entry the script lists is checked, and the PR body gives the count of entries that gained a category and the count that did not.
+- A category is added to an entry or a form only where a source cited in that file gives the magical use in so many words, and the category's wording matches the table in the README.
+- No entry gains a category from a common name, from a guess, or from a source the file does not cite.
+- An entry with no such source is unchanged and stays hidden.
+- No entry's `approved` status, formal name, or hidden flag changes.
+- Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ showing any entry, which a Curator does in the app; entries that already have a category; an entry whose only source is a common name.
+
+_Starts after:_ MC.70 has merged and the owner has answered D2.
 
 **MC.71 — Update Staging And Production With Claude In Chrome** · 3h
 
