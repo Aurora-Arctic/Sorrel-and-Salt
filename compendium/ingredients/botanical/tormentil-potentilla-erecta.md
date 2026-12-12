@@ -51,7 +51,7 @@ references:
       - categories
 variants:
   - form: Root
-    description: The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the thick root is bitter, gives the liqueur Blutwurz its flavour and is used as an astringent. Grieve lists the root and herb as the parts used.
+    description: The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the thick root is bitter, gives the liqueur Blutwurz its flavour, and is used as an astringent. Grieve lists the root and herb as the parts used.
     safetyNotes: The American Herbal Products Association says cinquefoil may cause gastric discomfort in sensitive individuals.
     references:
       - source: ahpa-safety
@@ -72,7 +72,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 2c7a7e563b53d260b98ea04740f3193df4836fcd5a40ed15c79f0437ef5ce08c
 ---
 
 # Tormentil

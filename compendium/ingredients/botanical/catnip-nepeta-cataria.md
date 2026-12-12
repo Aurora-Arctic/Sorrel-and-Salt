@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Nepeta cataria
-safetyNotes: The American Herbal Products Association lists catnip as an emmenagogue, and reports an animal study in which a diet of 10 percent catnip during pregnancy led to weight loss in the mothers and the fetuses, with no other effect on the health or survival of the fetuses.
+safetyNotes: The American Herbal Products Association lists catnip as an emmenagogue, and reports an animal study in which a diet of 10 percent catnip during pregnancy led to weight loss in the mothers and the foetuses, with no other effect on the health or survival of the foetuses.
 elements:
   - water
   - air

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Frangula purshiana
-safetyNotes: The American Herbal Products Association says the bark is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner, and is contraindicated with intestinal obstruction, abdominal pain of unknown origin, or any inflammatory condition of the intestines. It says not to use it with abdominal pain or diarrhea, not to exceed the recommended dose, not for long-term use, and that the bark must be aged for a year or heat-treated before use. It cautions concomitant use with antiarrhythmic drugs and cardiac glycoside botanicals. It reports one case of cholestatic hepatitis in a patient also taking other medications, and confirmed occupational asthma.
+safetyNotes: The American Herbal Products Association says the bark is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner, and is contraindicated with intestinal obstruction, abdominal pain of unknown origin, or any inflammatory condition of the intestines. It says not to use it with abdominal pain or diarrhoea, not to exceed the recommended dose, not for long-term use, and that the bark must be aged for a year or heat-treated before use. It cautions concomitant use with antiarrhythmic drugs and cardiac glycoside botanicals. It reports one case of cholestatic hepatitis in a patient also taking other medications, and confirmed occupational asthma.
 folkNames:
   - Sacred Bark
   - Bitter Bark

@@ -1660,22 +1660,30 @@ _Starts after:_ MC.66, MC.67, and MC.68 have merged.
 
 _Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
 
-A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/`. It changes nothing else: no fact, no author, and no frontmatter field other than `seedUpdate` and `overwriteEditor`. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does four things the voice rules ask for:
+
+- It splits a run-on sentence into sentences of one idea each (269 files). Each piece keeps the author the whole sentence had.
+- It applies the comma and sentence rules to the safety notes, the `safetyNotes` field of an entry and of its forms (131 files). No warning is softened.
+- It names the author in 124 sentences that state an effect or a use, each only where a source that was opened says it. The sentences that gained no author are listed in MC.82.
+- It writes the British spelling where an entry had the American one: "diarrhoea", "foetus", "oesophageal", and "a herb".
+
+It changes no fact, and no frontmatter field other than `safetyNotes` and a form's `description`. An edited file carries neither `seedUpdate` nor `overwriteEditor` until it is marked. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
 
 **Waits on the owner before `seed:mark`.** The owner approves each pull request before the agent marks its files.
 
 _Acceptance criteria:_
 
-- Every list of three or more in a description has the Oxford comma, and no description holds a contraction or a curly quotation mark, except inside a quotation from a source.
-- No fact, author, or sentence order changes, and each description stays between 100 and 250 words.
-- Every edited file has `overwriteEditor: true`.
+- Every list of three or more in a description, a form's description, or a safety note has the Oxford comma, and none holds a contraction or a curly quotation mark, except inside a quotation from a source.
+- No fact or sentence order changes, and each description stays between 100 and 250 words.
+- A sentence gains an author only where a source that was opened says it, and a sentence split in two keeps its author in each piece that states an effect.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - It is written as stacked pull requests by folder, botanical first, each layer under 400 changed lines.
-- After the owner approves a pull request, the agent runs `npm run seed:mark` on each file in it and commits the marks, and the seed guard passes.
+- After the owner approves a pull request, the agent adds `overwriteEditor: true` to each file in it, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - The lines MC.66 wrote saying that an older description gains the comma "when that passage is next edited" are corrected.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
+_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the 28 files MC.69 edits (its 25 entries, and wood anemone, zacatechichi, and boneset, which it marks Toxic), which MC.69 brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
 
