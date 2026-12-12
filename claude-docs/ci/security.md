@@ -27,7 +27,7 @@ Read with read-only `gh api` calls on the `Aurora-Arctic/Sorrel-and-Salt` reposi
 | `release/**` ruleset                                                     | blocks deletion and force pushes only                                                                                           |
 | Required status checks in any ruleset                                    | none: no check is required to merge                                                                                             |
 | Ruleset bypass                                                           | one user, always                                                                                                                |
-| Secret Protection (secret scanning) and push protection                  | off: Secret Protection is not enabled, so push protection is off too (owner read)                                               |
+| Secret Protection (secret scanning) and push protection                  | on, both (owner turned them on)                                                                                                 |
 | Classic branch protection on `main` and `staging`                        | none (owner read); further rules wait on M7.A.1, the merge queue                                                                |
 | Actions permissions (allowed actions, default workflow token permission) | not found: the owner did not see these on the repository Settings page                                                          |
 | Fork pull request settings                                               | secrets are never sent to a fork PR run on a public repository; the approval setting was not found with the Actions permissions |
