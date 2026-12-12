@@ -180,10 +180,10 @@ The agent uses the Graphify MCP tools (`query_graph`, `shortest_path`, `get_node
 
 ```
 git diff --stat origin/staging...HEAD
-git dft origin/staging...HEAD
+git diff origin/staging...HEAD
 ```
 
-`git dft` is a git alias for a structural diff (difftastic), which compares code by its syntax tree and ignores reformatting. For a stack, replace `origin/staging` with the layer below. A good result: you can say, for every hunk, what it does and whether it meets a criterion from step 1.
+For a stack, replace `origin/staging` with the layer below. A good result: you can say, for every hunk, what it does and whether it meets a criterion from step 1.
 
 **With an agent.** Paste:
 
@@ -238,7 +238,7 @@ What an agent does without being asked, in any task, not only in a review:
 | It finishes a plan                                                                        | Leaves plan mode, which opens the plan in Plannotator (step 1).                                                                                                                                                                   |
 | It has a question that does not stop the rest of the work                                 | Posts it to the Plannotator Inbox, a standing page where questions from every session wait for you, and carries on. The answer arrives in its session as a message. A question that blocks everything is still asked in the chat. |
 | It is told to open something for review                                                   | Sends a diff to its Inbox thread as a guided review (`submit_guide` with `review: true`, step 8), and opens a document with `plannotator annotate <file>`.                                                                        |
-| It wants the shape of a change before reading it                                          | Runs `BASE=<ref> npm run review:affected` and reads `.review/affected.md` (step 5), and `git dft <ref>...HEAD` for the diff itself (step 7).                                                                                      |
+| It wants the shape of a change before reading it                                          | Runs `BASE=<ref> npm run review:affected` and reads `.review/affected.md` (step 5).                                                                                                                                               |
 
 The agent never starts a guide, Ask AI, or a Review Agent in the Plannotator review page: those spend usage on the reviewer's behalf, and only the reviewer presses them. The Inbox is at `http://localhost:43501` on the host; it starts with the container, and `/plannotator-inbox` starts it again and prints its address if it has stopped (`claude-docs/commands.md`, "The local review").
 
@@ -266,7 +266,6 @@ These checks prove the setup works. The container rows were run after a full con
 
 | Where     | Check                                                       | Passes when                                                                                                      | Result                                                                                                                           |
 | --------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Container | `git dft HEAD~1` on a commit that touches a `.tsx` file     | A structural diff with no parse-failure notice                                                                   | Pass                                                                                                                             |
 | Container | `BASE=origin/staging npm run review:affected` on a branch   | `.review/affected.md` renders a Mermaid graph of the changed modules and the modules that reach them             | Pass, against `origin/main`; this branch changes nothing under `src/`, so against `origin/staging` the command stops and says so |
 | GitHub    | Open the three-layer test stack                             | The top layer runs the full gate on the whole stack's diff; the two layers below run only format, lint and types |                                                                                                                                  |
 | GitHub    | Push a test layer above the size limit                      | The pull request gets the `oversized` label, and loses it when a later push brings it under                      |                                                                                                                                  |

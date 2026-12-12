@@ -49,8 +49,8 @@ describe('downloads at image build and container create', () => {
   it('gives every fetch a pinned SHA-256', () => {
     const calls = dockerLines.filter(({ text }) => FETCH_CALL.test(text));
 
-    // Precondition: the three glibc libraries, difftastic, Plannotator and its .sha256 file.
-    expect(calls.length).toBeGreaterThanOrEqual(6);
+    // Precondition: the three glibc libraries, Plannotator and its .sha256 file.
+    expect(calls.length).toBeGreaterThanOrEqual(5);
     expect(calls.filter(({ text }) => !SHA256.test(text))).toEqual([]);
   });
 });
