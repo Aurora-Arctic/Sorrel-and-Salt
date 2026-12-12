@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type KeyboardEvent, type ReactElement, useEffect, useId, useMemo, useRef } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
@@ -222,6 +223,7 @@ function PanelForm({
                 key={spec.name}
                 {...spec}
                 format={FORMAT_OF[spec.name]}
+                limit={spec.name === 'title' ? TITLE_MAX_LENGTH : TEXT_MAX_LENGTH}
               />
             ),
           )}

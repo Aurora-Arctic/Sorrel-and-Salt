@@ -17,27 +17,30 @@ categories:
   - Spirit Work
 references:
   - source: kynes-plants
-    locator: under "Orange"
-    nameBasis: unaudited
+    locator: under "Orange" (Citrus aurantium)
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - description
       - categories
   - source: ahpa-safety
-    locator: pp. 220–221, 223; pp. xxii–xxiii
-    nameBasis: unaudited
+    locator: pp. 220–221, 223, which prints Citrus aurantium; pp. xxii–xxiii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-orange-bitter
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Orange, Bitter (Botanical: Citrus vulgaris)'
+    resolvedBy: wikipedia-bitter-orange
     supports:
       - description
       - folkNames
   - source: grieve-orange-sweet
-    nameBasis: unaudited
+    locator: prints Citrus aurantium
+    nameBasis: stated
     supports:
       - description
       - folkNames
@@ -54,8 +57,8 @@ variants:
       - orange
     references:
       - source: ahpa-safety
-        locator: p. 220
-        nameBasis: unaudited
+        locator: p. 220, which prints Citrus aurantium
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-bitter-orange
@@ -68,13 +71,14 @@ variants:
     safetyNotes: Eating large amounts of orange peel has been said to cause colic and convulsions in children, but AHPA traces the one recorded death to a single case of 1833 and finds no concern at standard doses.
     references:
       - source: kynes-plants
-        locator: under "Orange"
-        nameBasis: unaudited
+        locator: under "Orange" (Citrus aurantium)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: grieve-orange-sweet
-        nameBasis: unaudited
+        locator: prints Citrus aurantium
+        nameBasis: stated
         supports:
           - form
           - description
@@ -84,8 +88,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 221
-        nameBasis: unaudited
+        locator: p. 221, which prints Citrus aurantium
+        nameBasis: stated
         supports:
           - safetyNotes
   - form: Flower
@@ -94,7 +98,8 @@ variants:
       - white
     references:
       - source: grieve-orange-sweet
-        nameBasis: unaudited
+        locator: prints Citrus aurantium
+        nameBasis: stated
         supports:
           - form
           - description
@@ -108,7 +113,8 @@ variants:
     description: 'Two oils come from the tree: oil of bigarade from the peel, and neroli, distilled from the flowers and a chief ingredient of eau de Cologne. The peel oil flavours ice creams, sweets, drinks of every kind and medicines, an oil from the dried unripe peel goes into Curaçao liqueur, and neroli is used in perfume.'
     references:
       - source: grieve-orange-sweet
-        nameBasis: unaudited
+        locator: prints Citrus aurantium
+        nameBasis: stated
         supports:
           - form
           - description
@@ -117,7 +123,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: aaa86c495ef751fc7a494e3f490e4d37f605be1c9d70e7c0f1da4c4b3ac9a0fe
+seedUpdate: 607c9d43e04ae188adb4ce43fd29b38494944128a2243ae9ee66f245d08b68dc
+overwriteEditor: true
 ---
 
 # Bitter Orange

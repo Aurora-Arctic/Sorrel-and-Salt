@@ -23,8 +23,8 @@ categories:
   - Peace
 references:
   - source: kynes-plants
-    locator: under "Bedstraw"
-    nameBasis: unaudited
+    locator: under "Bedstraw" (G. verum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -34,8 +34,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 386; p. xxii
-    nameBasis: unaudited
+    locator: p. 386, which prints Galium verum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -50,8 +50,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 386
-        nameBasis: unaudited
+        locator: p. 386, which prints Galium verum
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -60,8 +60,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Bedstraw"
-        nameBasis: unaudited
+        locator: under "Bedstraw" (G. verum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -72,7 +72,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 74e28f2d93b4ea801325933c5980925173c78cf99c14f2c73874647826dfffd3
+seedUpdate: ff6818ed51b1387280d6b61ae513d01ad0a80a997628d26fa0b9fd4ea488c8df
+overwriteEditor: true
 ---
 
 # Lady's Bedstraw

@@ -31,8 +31,8 @@ categories:
   - Emotions
 references:
   - source: cunningham-herbs
-    locator: under "Adder's Tongue"
-    nameBasis: unaudited
+    locator: under "Adder's Tongue" (Erythronium americanum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -41,8 +41,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Adder's Tongue"
-    nameBasis: unaudited
+    locator: under "Adder's Tongue" (Erythronium americanum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -51,7 +51,8 @@ references:
       - folkNames
       - description
   - source: grieve-adders-tongue-american
-    nameBasis: unaudited
+    locator: prints Erythronium Americanum
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -67,12 +68,13 @@ variants:
     description: Kynes lists the bulbs as the form on sale. Grieve records that the fresh bulbs were once given in place of colchicum, and that they, like the fresh leaves, act as an emetic.
     references:
       - source: kynes-plants
-        locator: under "Adder's Tongue"
-        nameBasis: unaudited
+        locator: under "Adder's Tongue" (Erythronium americanum)
+        nameBasis: stated
         supports:
           - form
       - source: grieve-adders-tongue-american
-        nameBasis: unaudited
+        locator: prints Erythronium Americanum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -81,7 +83,8 @@ variants:
     safetyNotes: The leaves should not be eaten by women trying to conceive. No modern pharmacological study has confirmed a contraceptive or abortifacient effect.
     references:
       - source: grieve-adders-tongue-american
-        nameBasis: unaudited
+        locator: prints Erythronium Americanum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -97,13 +100,14 @@ variants:
       - Divination
     references:
       - source: kynes-plants
-        locator: under "Adder's Tongue"
-        nameBasis: unaudited
+        locator: under "Adder's Tongue" (Erythronium americanum)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
-seedUpdate: 883848eb2fde2c7dc83c12b34c94c5ac0b2b985094cbe0868d97562a6492e063
+seedUpdate: 6b4998bbaa8ab9e46d1f45ab1a98eece6a3d39a1b2a26dcf812871ce57913a79
+overwriteEditor: true
 ---
 
 # Adder's Tongue

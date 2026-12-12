@@ -49,8 +49,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Eucalyptus"; p. 266
-    nameBasis: unaudited
+    locator: under "Eucalyptus" (Eucalyptus spp. globulus); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -59,8 +59,8 @@ references:
       - safetyNotes
       - description
   - source: kynes-plants
-    locator: under "Eucalyptus"
-    nameBasis: unaudited
+    locator: under "Eucalyptus" (Eucalyptus globulus)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -72,8 +72,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 348–349; p. xxii
-    nameBasis: unaudited
+    locator: pp. 348–349, which prints Eucalyptus globulus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -92,20 +92,20 @@ variants:
     safetyNotes: An allergic reaction to the leaf, the worsening of asthma after drinking a leaf infusion, and vocal cord dysfunction after exposure to the leaf have been reported.
     references:
       - source: cunningham-herbs
-        locator: under "Eucalyptus"
-        nameBasis: unaudited
+        locator: under "Eucalyptus" (Eucalyptus spp. globulus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Eucalyptus"
-        nameBasis: unaudited
+        locator: under "Eucalyptus" (Eucalyptus globulus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 348
-        nameBasis: unaudited
+        locator: p. 348, which prints Eucalyptus globulus
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -113,14 +113,14 @@ variants:
     description: The seed capsules are woody and top-shaped. Cunningham threads the unripe green pods on green thread and wears them against a sore throat, or tucks them under the pillow to ward off colds. Kynes sets the seedpods in a circle on the altar to honour the ancestors.
     references:
       - source: cunningham-herbs
-        locator: under "Eucalyptus"
-        nameBasis: unaudited
+        locator: under "Eucalyptus" (Eucalyptus spp. globulus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Eucalyptus"
-        nameBasis: unaudited
+        locator: under "Eucalyptus" (Eucalyptus globulus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -134,15 +134,15 @@ variants:
     safetyNotes: 'AHPA places the essential oil in safety classes 2b and 2d: not to be taken internally in pregnancy except under the supervision of a qualified healthcare practitioner, and the recommended dose should not be exceeded. Being highly concentrated, it should not be used on the face, and especially the nose, of infants and young children. Poisoning has been reported after swallowing it, affecting the nervous, digestive, respiratory and circulatory systems, and similar symptoms have followed its use on the skin.'
     references:
       - source: ahpa-safety
-        locator: p. 349; p. xxii
-        nameBasis: unaudited
+        locator: p. 349, which prints Eucalyptus globulus; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Eucalyptus"
-        nameBasis: unaudited
+        locator: under "Eucalyptus" (Eucalyptus globulus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -151,7 +151,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 135ee68d5634c8006d9d0db8ab22f7812ac6cabd435409c1730c21b0224d4df9
+seedUpdate: a00e0320047a35762cbeca66429e565e5823b3efb550e0e032a0b2b6235ffc38
+overwriteEditor: true
 ---
 
 # Eucalyptus

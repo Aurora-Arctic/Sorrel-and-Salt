@@ -1,4 +1,5 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,6 +13,7 @@ import {
 } from '@/components/IngredientForm/values';
 import { DEBOUNCE_MS } from '@/lib/debounce';
 import { LocalIngredientInput } from '@/modules/ingredients/validation/ingredient';
+import { LOCATOR_MAX_LENGTH } from '@/modules/ingredients/validation/limits';
 import {
   chooseKind,
   inPanel,
@@ -721,5 +723,22 @@ describe('ReferencesField', () => {
       ).toHaveAccessibleDescription(HERBAL.citation);
       expectSummaryLinksTo(box());
     });
+  });
+});
+
+describe('ReferencesField’s character counts', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('counts down to a locator’s limit as it nears it', async () => {
+    renderField();
+    const calls = offerReferences([HERBAL]);
+    await pick(calls, 'testwort', HERBAL.citation);
+
+    expectCountNearLimit(locatorOf(HERBAL_SHORT), LOCATOR_MAX_LENGTH);
   });
 });

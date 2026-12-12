@@ -220,7 +220,7 @@ The owner wants:
 | 12  | Split status gate: the seed writes `approved` only; CI fails a `draft` file on staging/main and any `approved` file breaking a rule; `needs-review` is allowed anywhere and is the owner's queue.                                                           |
 | 13  | A refused entry is skipped and the rest of the run applies; the run exits 1 at the end **and a dev is told** (see D, "Reporting").                                                                                                                          |
 | 14  | **A keeper or curator editing an entry on the site marks it reviewed**; they can switch it back to "needs review" with the control.                                                                                                                         |
-| 15  | Converted citations carry `nameBasis: unaudited` under a shrink-only ratchet list.                                                                                                                                                                          |
+| 15  | The seed's files accept `nameBasis: stated` and `resolved` only.                                                                                                                                                                                            |
 | 16  | The seven per-shard docs move to `claude-docs/archive/` in the cutover PR.                                                                                                                                                                                  |
 
 **Assumption stated for the owner (from 14):** an `overwriteEditor` seed update that lands **clears** the curator mark, because the seed is not a curator and the content is no longer what was reviewed. Correct me at review if you want it kept.
@@ -259,11 +259,11 @@ The owner wants:
 - Key order in a file is free; the converter writes one fixed order with `status` first.
 - `supports` vocabulary = `CompendiumEntryField` / `CompendiumVariantField` with `colours` in place of `colors`; `name` is the H1.
 - **Citation provenance (the formal-name rule, per citation):**
-  - `nameBasis: stated | resolved | unresolved | unaudited`.
+  - `nameBasis: stated | resolved | unresolved`.
   - `stated`: the source prints this entry's formal name under the cited heading.
   - `resolved`: the source heads a common name; `headedAs` (required) is that heading and `resolvedBy` (required, a registered source handle other than the citing one) is the authority that maps the heading to exactly this formal name.
   - `unresolved`: doubt remains; blocks `approved`, and the doubt is written under `#### Questions for the Curator`.
-  - `unaudited`: conversion only (F, ratchet).
+  - `unaudited`: not accepted in a seed file.
   - Required on every citation of an entry that has a `canonicalName`; entries without one are exempt.
 
 #### Sources
@@ -311,7 +311,7 @@ New files under `src/db/seed/compendium/`:
 | Absent (no seed_key / identity / slug match)   | insert as today, set `seed_content_hash`                                                                                                                                                                                                                                                    |
 | Present, soft-deleted                          | `RETIRED`, exit 0 (a curator removed it; the seed never revives)                                                                                                                                                                                                                            |
 | Stored hash = file hash                        | skip                                                                                                                                                                                                                                                                                        |
-| Stored hash null                               | adopt if the conversion manifest names it and the row and all children are bootstrap-stamped (E); else `REFUSED: no baseline`                                                                                                                                                               |
+| Stored hash null                               | `REFUSED: no baseline`, unless the run is forced                                                                                                                                                                                                                                            |
 | Hash differs, `seedUpdate` ≠ file hash         | `PENDING`, exit 0, counted in the summary                                                                                                                                                                                                                                                   |
 | Hash differs, `seedUpdate` = file hash         | **refuse** unless `overwriteEditor: true` when: `curator_reviewed_at` set; `updated_by ≠ BOOTSTRAP_USER_ID`; or any child row (variant, folk name, deity link, category link, substitute, reference link) has a non-bootstrap `created_by`/`updated_by` or a `deleted_at`. Otherwise apply. |
 | Update changes `name`, `canonicalName` or slug | `REFUSED: identity change: use the admin` (slug retirement belongs to the admin service)                                                                                                                                                                                                    |
@@ -331,9 +331,7 @@ New files under `src/db/seed/compendium/`:
 - Re-create `set_updated_at()` (same name and signature as migration 0079) with the three new columns in its `ignored` set, so a hash backfill or a review mark never bumps `updated_at`/`updated_by` and the "Updated" marker stays honest. No index: ~630 rows.
 - Drizzle schema in `src/modules/ingredients/schema/`.
 
-**Backfill = adoption step, not SQL.** The converter writes `compendium/.converted-hashes.json` (identity → hash of the converted file), committed in the conversion PR. While it exists, a seed run sets `seed_content_hash = manifest[identity]` where the stored hash is null and the row and all children are bootstrap-stamped and undeleted, using the manifest hash and never the current file's, so a file edited after conversion (Aspen) still reads as changed. Everything else stays null and is refused until `overwriteEditor`. A later task deletes the manifest once production has adopted.
-
-**Known gap, surfaced not hidden:** write-once means a bootstrap-stamped row may carry content older than a later literal correction. `db:seed:compendium -- --adopt --dry-run` lists adoptable rows, refused rows and scalar divergences, so the owner sees them before adoption makes them the baseline.
+**No backfill.** A row with a null stored hash stays null and is refused as `no baseline` until a forced run updates it.
 
 Staging proof: dry run → record `max(updated_at)` and the null-hash count → real run → null count = refused count and no `updated_at` later than recorded → second run prints `N unchanged, 0 inserted`.
 
@@ -350,7 +348,7 @@ New:
 - **Status gate (decision 12):** seed writes `approved` only; CI guard test fails `draft` on staging/main (branch from `GITHUB_BASE_REF`/`GITHUB_REF`), fails any rule-breaking `approved` file, allows `needs-review`.
 - **`seedUpdate`:** if present it must equal the current hash (stale = CI failure: re-run `seed:mark` or remove it). `overwriteEditor` only beside `seedUpdate`, only `true`.
 - **`nameBasis`:** required on every citation when `canonicalName` is set; `resolved` needs `headedAs` and a registered `resolvedBy` ≠ the citing source; `unresolved` forbids `approved`.
-- **Legacy ratchet (decision 15):** `unaudited` accepted only for files listed in `compendium/unaudited.txt`, written once by the converter; a listed file with no `unaudited` citation fails (stale list); the list may only shrink. A test asserts the count never rises (sweep-task rule: impossible for new files, absent for legacy).
+- **`unaudited` (decision 15):** a seed file that carries it fails to parse, and the loader reports it by path.
 
 ### G. Curator review
 
@@ -361,7 +359,7 @@ New:
 
 ### H. Conversion (one-off)
 
-`scripts/compendium-convert.ts`, deleted in the cutover PR. Inputs: seven shards, `WORKS`, per-shard `sources`. Outputs: entry files with `status: approved` and every citation `nameBasis: unaudited`; `compendium/sources/<handle>.yaml`; `compendium/unaudited.txt`; `compendium/.converted-hashes.json`. `--dry-run` prints counts and collisions.
+`scripts/compendium-convert.ts`, deleted in the cutover PR. Inputs: seven shards, `WORKS`, per-shard `sources`. Outputs: entry files with `status: approved` and every citation `nameBasis: unaudited`; `compendium/sources/<handle>.yaml`; `compendium/unaudited.txt`. `--dry-run` prints counts and collisions.
 
 Fidelity proof, a test that lives until the shards go: exactly the shards' entry count of files; every file parses `toEqual` its TS literal (normalisation on both sides, `colours` mapped); recomputed TS-literal hash = manifest; `checkCompendium` issue lists equal on both corpora; handles resolve to identical citation text. Aspen converts as-is; its correction is its own task so the conversion proves fidelity before any content changes.
 
@@ -397,10 +395,10 @@ A lane must read each source and assert `nameBasis`; anything doubtful is not ci
 | M14.4  | Decision record, CLAUDE.md invariant, README rewrite, lane briefs, `claude-docs/design-decisions/process.md`, "Compendium seed as markdown files, with a hash-gated update path, a formal-name rule and curator review (plan)" (this plan). **Done in a worktree** (`/home/node/worktrees/m14.4`, branch `feature/m14.4-compendium-markdown-docs` off staging), not in `/app` (owner's call 2026-10-23). | 2h   | —              |
 | M14.5  | Table: migration 0081, trigger exclusion, Drizzle schema                                                                                                                                                                                                                                                                                                                                                 | 2h   | M14.4          |
 | M14.6  | Loader, hash, file schema, guard rules, fixture-file tests                                                                                                                                                                                                                                                                                                                                               | 7h   | M14.4          |
-| M14.7  | Seed behaviour: builders refactor, hash on insert, update path, refusals, adoption, `seed:mark`/`seed:queue`, migrate.yml PR comment                                                                                                                                                                                                                                                                     | 9h   | M14.5, M14.6   |
+| M14.7  | Seed behaviour: builders refactor, hash on insert, update path, refusals, `seed:mark`/`seed:queue`, migrate.yml PR comment                                                                                                                                                                                                                                                                               | 9h   | M14.5, M14.6   |
 | M14.8  | Curator review: service, GraphQL, UI, filter, tests                                                                                                                                                                                                                                                                                                                                                      | 8h   | M14.5          |
 | M14.9  | Conversion script, generated corpus, fidelity proof (TS still the seed source)                                                                                                                                                                                                                                                                                                                           | 6h   | M14.6          |
-| M14.10 | Cutover: seed reads files, delete shards + converter, archive shard docs, deploy watch list, adoption on staging then production                                                                                                                                                                                                                                                                         | 3h   | M14.7, M14.9   |
+| M14.10 | Cutover: seed reads files, delete shards + converter, archive shard docs, deploy watch list                                                                                                                                                                                                                                                                                                              | 3h   | M14.7, M14.9   |
 | M14.11 | Attribution audit generator + ratchet test                                                                                                                                                                                                                                                                                                                                                               | 5h   | M14.9          |
 | M14.12 | Aspen correction (both files)                                                                                                                                                                                                                                                                                                                                                                            | 3h   | M14.10         |
 | M14.13 | Audit run and owner review queue                                                                                                                                                                                                                                                                                                                                                                         | 2h   | M14.10, M14.11 |
@@ -424,7 +422,7 @@ A lane must read each source and assert `nameBasis`; anything doubtful is not ci
 - `tests/db/seed/index.test.ts` stays green including second-run idempotence.
 - Curator review tests from G.
 - `npm run test:coverage` at each task end; `npm run pre-commit` per commit.
-- Staging proofs from E (adoption rewrites nothing) and for Aspen: run prints `1 inserted` (tremula) and `1 updated` (tremuloides) or a `REFUSED` diff; tremuloides' hash equals the file hash and it carries no Kynes citation and no European lore; a second run prints no changes.
+- Staging proofs for Aspen: run prints `1 inserted` (tremula) and `1 updated` (tremuloides) or a `REFUSED` diff; tremuloides' hash equals the file hash and it carries no Kynes citation and no European lore; a second run prints no changes.
 
 ### Critical files
 

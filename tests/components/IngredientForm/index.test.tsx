@@ -1,4 +1,6 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
+import { LIST_ITEM_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw/http';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -1188,5 +1190,25 @@ describe('IngredientForm', () => {
     type('Name', 'Testworts');
     await waitFor(() => expect(submit).toBeEnabled());
     expect(rest).toBeEnabled();
+  });
+});
+
+describe('IngredientForm’s character counts', () => {
+  it('counts down to the name’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(textbox('Name'), TITLE_MAX_LENGTH);
+  });
+
+  it('counts down to a folk name’s limit as its entry box nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(box('Folk Name'), LIST_ITEM_MAX_LENGTH);
+  });
+
+  it('counts down to a deity’s name’s limit as its entry box nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(box('Deity'), TITLE_MAX_LENGTH);
   });
 });

@@ -18,7 +18,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 151–152
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: ALUMINUM
+    resolvedBy: wikipedia-aluminium
     supports:
       - elements
       - celestialBodies
@@ -40,7 +42,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 151–152
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: ALUMINUM
+        resolvedBy: wikipedia-aluminium
         supports:
           - form
           - description

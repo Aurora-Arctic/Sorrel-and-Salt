@@ -11,8 +11,8 @@ categories:
   - Love
 references:
   - source: cunningham-herbs
-    locator: under "Endive"
-    nameBasis: unaudited
+    locator: under "Endive" (Cichorium endivia)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -21,8 +21,8 @@ references:
       - categories
       - description
   - source: northcote-herbs
-    locator: pp. 24–25, 182
-    nameBasis: unaudited
+    locator: pp. 24–25, 182, which prints Cichorium Endivia
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-cichorium-endivia
@@ -32,7 +32,8 @@ references:
       - nomenclature
       - description
   - source: wikipedia-endive
-    nameBasis: unaudited
+    locator: prints Cichorium endivia
+    nameBasis: stated
     supports:
       - description
 variants:
@@ -40,30 +41,22 @@ variants:
     description: 'The leaves are the vegetable: eaten raw in salads or cooked like other greens. Cunningham wears fresh endive as a love talisman, replacing it every three days, and serves it in salads to stir lust.'
     references:
       - source: wikipedia-endive
-        nameBasis: unaudited
+        locator: prints Cichorium endivia
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Endive"
-        nameBasis: unaudited
+        locator: under "Endive" (Cichorium endivia)
+        nameBasis: stated
         supports:
           - description
       - source: northcote-herbs
-        locator: pp. 24–25
-        nameBasis: unaudited
+        locator: pp. 24–25, which prints Cichorium Endivia
+        nameBasis: stated
         supports:
           - form
-  - form: Seed
-    description: De Gubernatis, as Northcote reports, found endive seed sold as a love philtre in Germany and in Rome, the plant being uprooted for this with a piece of gold or a stag's horn rather than by hand.
-    references:
-      - source: northcote-herbs
-        locator: p. 182
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-seedUpdate: 7bbd2b975cd76ec8495da1b513f3965c1812dfc06741418f7e3cbd60aabaed80
+seedUpdate: 8c41d82d2ab55082b88f8b8fbc4becd482537a0a12cb4a22cc19ed3fddb8e857
 overwriteEditor: true
 ---
 

@@ -17,7 +17,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Leek"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Leek (Allium porrum)
+    resolvedBy: wikipedia-allium-ampeloprasum
     supports:
       - elements
       - celestialBodies
@@ -34,7 +36,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Leek"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Leek (Allium porrum)
+        resolvedBy: wikipedia-allium-ampeloprasum
         supports:
           - form
 seedUpdate: ef0d708d9b4f3461c1c1e172e56e30ca0c00c44456f4f16a9735abb6abb983da

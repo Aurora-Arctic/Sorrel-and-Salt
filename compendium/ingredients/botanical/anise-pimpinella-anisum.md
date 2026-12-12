@@ -74,8 +74,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 657–658; p. xxii
-    nameBasis: unaudited
+    locator: pp. 657–658, which prints Pimpinella anisum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -88,7 +88,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 9
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Anise (Pimpinella Anisuin)
+    resolvedBy: wikipedia-anise
     supports:
       - description
   - source: wikipedia-anise
@@ -103,8 +105,8 @@ variants:
       - name: Star Anise
     references:
       - source: ahpa-safety
-        locator: p. 657
-        nameBasis: unaudited
+        locator: p. 657, which prints Pimpinella anisum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-anise
@@ -171,11 +173,12 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 657
-        nameBasis: unaudited
+        locator: p. 657, which prints Pimpinella anisum
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 9ddfba90cf0b0ee465d972972ea94683f3446b96b72e475af376910c1a4a9234
+seedUpdate: fddf954a6bc482ee8250fa55c6eb9ee9ce3ee688bc7f1e465874aed41b9bd3cc
+overwriteEditor: true
 ---
 
 # Anise

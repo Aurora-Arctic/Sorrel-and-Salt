@@ -39,7 +39,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 93–94; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Emerald
+    resolvedBy: wikipedia-emerald
     supports:
       - elements
       - celestialBodies
@@ -78,7 +80,9 @@ variants:
           - description
       - source: cunningham-crystals
         locator: p. 94
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Emerald
+        resolvedBy: wikipedia-emerald
         supports:
           - description
       - source: wikipedia-emerald

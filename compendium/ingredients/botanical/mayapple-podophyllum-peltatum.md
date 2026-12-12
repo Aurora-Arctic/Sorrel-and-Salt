@@ -28,8 +28,8 @@ categories:
   - Negativity
 references:
   - source: cunningham-herbs
-    locator: under "May Apple"; Part II, How to Read the Entries
-    nameBasis: unaudited
+    locator: under "May Apple" (Podophyllum peltatum); Part II, How to Read the Entries
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -40,8 +40,8 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Mayapple"
-    nameBasis: unaudited
+    locator: under "Mayapple" (Podophyllum peltatum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 684–686; p. xxii
-    nameBasis: unaudited
+    locator: pp. 684–686, which prints Podophyllum peltatum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -71,15 +71,15 @@ variants:
     safetyNotes: Applying the fresh or dried root to the skin again and again may cause irritation followed by festering, and the fresh or recently dried root has been described as an irritant poison. Workers processing dried mayapple or its resin have suffered irritation of the mucous membranes, including inflamed eyes.
     references:
       - source: ahpa-safety
-        locator: pp. 684–686
-        nameBasis: unaudited
+        locator: pp. 684–686, which prints Podophyllum peltatum
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -99,14 +99,15 @@ variants:
           - toxic
           - colours
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - description
           - safetyNotes
           - toxic
           - colours
-seedUpdate: dd83b6d163e394392a740b9628c736ca732a949a9fd679022868ceb77a39c4c4
+seedUpdate: 0c924a70cc42ceebe1166733940747ac52c6dbb37a0a5f48066fba028e8c3ade
+overwriteEditor: true
 ---
 
 # Mayapple

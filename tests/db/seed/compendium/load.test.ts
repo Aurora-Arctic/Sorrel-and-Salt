@@ -3,7 +3,14 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadCompendium } from '@/db/seed/compendium/load';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
-import { FILE_SOURCES, fileOf, fixtureFolder, SAMPLEWORT, TESTWORT } from './files-fixture';
+import {
+  FILE_SOURCES,
+  fileOf,
+  fixtureFolder,
+  markUnaudited,
+  SAMPLEWORT,
+  TESTWORT,
+} from './files-fixture';
 import type { FixtureFolder } from './types';
 
 // The loader reads a folder of entry files as the one shard the seed and the guard take.
@@ -32,7 +39,6 @@ describe('loadCompendium', () => {
     expect(loaded.shards).toEqual([
       { name: 'compendium', sources: FILE_SOURCES, entries: [SAMPLEWORT, TESTWORT] },
     ]);
-    expect(loaded.unaudited).toEqual([]);
   });
 
   it('reads each sources/<handle>.yaml as that handle', () => {
@@ -107,10 +113,20 @@ describe('loadCompendium', () => {
     expect(loaded.issues).toEqual([expect.stringContaining('sources/unsure.yaml scholarly')]);
   });
 
-  it('reads unaudited.txt one path per line, skipping blank lines and # comments', () => {
+  it('reports a citation marked unaudited, by path, and leaves its file out of the shard', () => {
     const made = folder();
-    made.write('unaudited.txt', `# converted 2026\n\n${entryFilePath(TESTWORT)}\n  \n`);
-    expect(loadCompendium(made.root).unaudited).toEqual([entryFilePath(TESTWORT)]);
+    made.writeEntry(fileOf(TESTWORT, (file) => markUnaudited(file.entry.references[0])));
+    const loaded = loadCompendium(made.root);
+    expect(loaded.files.map((file) => file.path)).toEqual([entryFilePath(SAMPLEWORT)]);
+    expect(loaded.issues).toEqual([expect.stringContaining(entryFilePath(TESTWORT))]);
+  });
+
+  it('reads no list of unaudited files, and returns none', () => {
+    const made = folder();
+    made.write('unaudited.txt', `${entryFilePath(TESTWORT)}\n`);
+    const loaded = loadCompendium(made.root);
+    expect(loaded.files).toHaveLength(2);
+    expect(loaded).not.toHaveProperty('unaudited');
   });
 
   it('reports a root with no ingredients/ folder', () => {

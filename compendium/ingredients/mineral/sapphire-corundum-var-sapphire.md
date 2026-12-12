@@ -43,7 +43,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 132–133; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sapphire
+    resolvedBy: wikipedia-sapphire
     supports:
       - elements
       - celestialBodies

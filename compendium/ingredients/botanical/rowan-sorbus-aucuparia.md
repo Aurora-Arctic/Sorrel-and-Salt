@@ -77,7 +77,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Rowan"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rowan (Sorbus acuparia)
+    resolvedBy: wikipedia-sorbus-aucuparia
     supports:
       - description
       - elements
@@ -87,8 +89,8 @@ references:
       - deities
       - categories
   - source: kynes-plants
-    locator: under "Rowan"
-    nameBasis: unaudited
+    locator: under "Rowan" (S. aucuparia)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -107,7 +109,8 @@ references:
       - folkNames
       - deities
   - source: grieve-ash-mountain
-    nameBasis: unaudited
+    locator: prints Sorbus Aucuparia
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -133,8 +136,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Rowan"
-        nameBasis: unaudited
+        locator: under "Rowan" (S. aucuparia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -142,13 +145,16 @@ variants:
           - categories
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
           - categories
       - source: grieve-ash-mountain
-        nameBasis: unaudited
+        locator: prints Sorbus Aucuparia
+        nameBasis: stated
         supports:
           - form
   - form: Wood
@@ -164,7 +170,9 @@ variants:
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
@@ -173,13 +181,16 @@ variants:
     description: 'Grieve lists the bark among the parts used: spongy and yellowish grey outside, light brown within, bitter and astringent, it was given as a decoction for diarrhoea. Cunningham says carrying the bark, like the berries, helps recovery from illness.'
     references:
       - source: grieve-ash-mountain
-        nameBasis: unaudited
+        locator: prints Sorbus Aucuparia
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
@@ -196,12 +207,15 @@ variants:
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
           - categories
-seedUpdate: 8f50158a24c56a8c0cb0aa502291332216d155eb987f96a32db6e9c1726e7a9e
+seedUpdate: 661555ca259540fded2a7f0c7dd6ebb8e4d56573891cc49d50efecc9fc743e63
+overwriteEditor: true
 ---
 
 # Rowan
