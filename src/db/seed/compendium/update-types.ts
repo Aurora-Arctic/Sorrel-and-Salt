@@ -58,8 +58,6 @@ export interface UpdateContext {
   referenceTexts: Map<string, string>;
   /** The variant ids a live stock row or spell layer holds. */
   inUse: Set<string>;
-  /** The conversion manifest, identity to hash, or `null` when it is gone (load.ts). */
-  manifest: Record<string, string> | null;
   /**
    * The run's `--force`: lifts refusals 1 to 4 for every marked
    * entry, as `overwriteEditor` lifts 1 to 3 for one file.
@@ -122,8 +120,6 @@ export type Outcome =
   | { kind: 'update'; plan: UpdatePlan };
 
 export interface Decision {
-  /** The manifest hash the row adopts as its baseline first, with what differs from the file, when it has none and may. */
-  adopt?: { hash: string; differs: string[] };
   outcome: Outcome;
 }
 

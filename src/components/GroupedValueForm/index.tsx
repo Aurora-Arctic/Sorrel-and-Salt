@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { typedResolver } from '../../lib/typed-resolver';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useId, useState } from 'react';
@@ -32,7 +33,7 @@ import {
 import { CategoryInput } from '@/modules/vocabulary/validation/category';
 import { DeityInput } from '@/modules/vocabulary/validation/deity';
 import { cappedList } from '@/lib/validation';
-import { TEXT_LIST_LIMIT } from '@/lib/text-limits';
+import { LIST_ITEM_MAX_LENGTH, TEXT_LIST_LIMIT } from '@/lib/text-limits';
 import { IngredientFormValueInput } from '@/modules/vocabulary/validation/ingredient-form-value';
 import type {
   GroupedValueFormKind,
@@ -429,6 +430,7 @@ const GroupedValueForm = ({
           <TextField<GroupedValueValues>
             name="name"
             label="Name"
+            limit={TITLE_MAX_LENGTH}
             placeholder="Add a Name"
             autoComplete="off"
             required
@@ -440,11 +442,13 @@ const GroupedValueForm = ({
               entry="Other Name"
               placeholder="Add a Name"
               hint={spec.otherNamesHint}
+              limit={LIST_ITEM_MAX_LENGTH}
             />
           )}
           <TextField<GroupedValueValues>
             name="description"
             label="Description"
+            limit={TEXT_MAX_LENGTH}
             hint={spec.descriptionHint}
             multiline
             required

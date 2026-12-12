@@ -17,6 +17,7 @@ export function SpellSuggestField({
   placeholder,
   options,
   icon,
+  limit,
 }: SpellSuggestFieldProps): ReactElement {
   const { control } = useFormContext<SpellBuilderValues>();
   const text = useWatch({ control, name });
@@ -36,6 +37,7 @@ export function SpellSuggestField({
       hint={hint}
       placeholder={placeholder}
       suggestions={suggestions}
+      limit={limit}
       offerTyped
       icon={icon?.(text)}
       autoCapitalize="none"

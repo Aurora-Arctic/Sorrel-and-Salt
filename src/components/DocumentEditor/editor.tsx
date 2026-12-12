@@ -2,6 +2,7 @@
 
 import { type ReactElement, useMemo, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { DOCUMENT_BODY_MAX_LENGTH } from '@/modules/documents/validation/limits';
 import { useAutosave, type SaveResult } from '../../lib/autosave';
 import { UNVERSIONED_DOCUMENT_KEYS } from '../../lib/unversioned-documents';
 import { graphqlRequest } from '../../lib/graphql-client';
@@ -190,6 +191,7 @@ const DocumentEditor = ({
       <RichTextEditor
         editor={editor}
         label="Document Text"
+        limit={DOCUMENT_BODY_MAX_LENGTH}
         onMarkdownChange={(text) => {
           setMarkdown(text);
           setDirty(text !== (sendingRef.current ?? savedRef.current));

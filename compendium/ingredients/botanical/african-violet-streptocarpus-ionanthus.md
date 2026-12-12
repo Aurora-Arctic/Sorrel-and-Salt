@@ -23,7 +23,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "African Violet"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: African Violet (Saintpaulia ionantha)
+    resolvedBy: wikipedia-streptocarpus-ionanthus
     supports:
       - elements
       - celestialBodies
@@ -32,7 +34,9 @@ references:
       - description
   - source: kynes-plants
     locator: under "African Violet"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: African Violet (Saintpaulia ionantha)
+    resolvedBy: wikipedia-streptocarpus-ionanthus
     supports:
       - elements
       - celestialBodies
@@ -49,12 +53,16 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "African Violet"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: African Violet (Saintpaulia ionantha)
+        resolvedBy: wikipedia-streptocarpus-ionanthus
         supports:
           - form
       - source: kynes-plants
         locator: under "African Violet"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: African Violet (Saintpaulia ionantha)
+        resolvedBy: wikipedia-streptocarpus-ionanthus
         supports:
           - form
 seedUpdate: 0d9dc38a7a9316dd9d32c470a799bcd9db3e484ef7d4ed089aa6183ecaeaa804

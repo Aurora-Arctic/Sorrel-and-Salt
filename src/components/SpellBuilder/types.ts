@@ -98,6 +98,7 @@ export interface SpellSuggestFieldProps extends Pick<FieldProps, 'label' | 'hint
   placeholder?: string;
   options: readonly string[];
   icon?: (value: string) => ReactNode;
+  limit?: number;
 }
 
 export interface SpellStatusFieldProps {

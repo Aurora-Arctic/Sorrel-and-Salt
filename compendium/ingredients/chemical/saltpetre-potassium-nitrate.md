@@ -16,7 +16,8 @@ folkNames:
   - Chinese Salt
 references:
   - source: wikipedia-potassium-nitrate
-    nameBasis: unaudited
+    locator: prints Potassium nitrate
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -24,7 +25,8 @@ references:
       - colours
       - folkNames
   - source: inchem-icsc-0184
-    nameBasis: unaudited
+    locator: prints Potassium nitrate
+    nameBasis: stated
     supports:
       - description
       - colours
@@ -38,10 +40,11 @@ variants:
   - form: Powder
     references:
       - source: inchem-icsc-0184
-        nameBasis: unaudited
+        locator: prints Potassium nitrate
+        nameBasis: stated
         supports:
           - form
-seedUpdate: 5d6ca0fb2cb5298672834ff4d3ec575f38f2729ad5cac34c0193fdd7dadcbc13
+seedUpdate: 35b67d09cf654a6c7433976c85b736e3f61b139d2e16b1cb76aae45db2a48d81
 overwriteEditor: true
 ---
 

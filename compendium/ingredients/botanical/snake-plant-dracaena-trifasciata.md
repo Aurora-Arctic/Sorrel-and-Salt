@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: 'Dracaena trifasciata'
 safetyNotes: 'The article says the plant contains saponins that are mildly toxic to dogs and cats and can cause gastrointestinal upset if consumed.'
+toxic: true
 folkNames:
   - "Saint George's Sword"
   - "Mother-in-Law's Tongue"
@@ -24,6 +25,7 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - toxic
   - source: kynes-plants
     locator: under "Snake Plant"
     nameBasis: stated
@@ -36,7 +38,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: 2305e5ce47b626f1410e1baac07202fbe09106b7f4c3715f50dcd82d92812ceb
+seedUpdate: bc15c5ffc4aacc23e832b01379e06a357216afe9c39f8c1a1fc938136dac69bb
+overwriteEditor: true
 ---
 
 # Snake Plant

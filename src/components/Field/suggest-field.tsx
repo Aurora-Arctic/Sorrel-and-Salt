@@ -1,11 +1,13 @@
 'use client';
 
-import type { ReactElement } from 'react';
-import { type FieldValues, useController, useFormContext } from 'react-hook-form';
+import { type ReactElement, useId } from 'react';
+import { type FieldValues, useController, useFormContext, useWatch } from 'react-hook-form';
 import { tidy } from '../../lib/formats';
 import Combobox from '../Combobox';
 import type { ComboboxOption } from '../Combobox/types';
 import { FieldShell } from './shell';
+import { afterCount, describedByWithCount } from './text-control';
+import { WatchedCount } from './text-field';
 import type { SuggestFieldProps } from './types';
 import { useField } from './use-field';
 
@@ -29,14 +31,31 @@ export function SuggestField<O extends ComboboxOption = ComboboxOption>({
   offerTyped,
   note,
   after,
+  limit,
   autoCapitalize,
   enterKeyHint,
 }: SuggestFieldProps<O>): ReactElement {
   const { control } = useFormContext<FieldValues>();
   const { field } = useController({ control, name });
-  const { aria, ...shell } = useField<FieldValues>(name, hint, note);
+  const countId = useId();
+  const typed: unknown = useWatch({ control, name, disabled: !limit });
+  const { aria, ...shell } = useField<FieldValues>(
+    name,
+    hint,
+    note,
+    describedByWithCount(undefined, limit, countId, typeof typed === 'string' ? typed.length : 0),
+  );
   return (
-    <FieldShell label={label} hint={hint} note={note} after={after} {...shell}>
+    <FieldShell
+      label={label}
+      hint={hint}
+      note={note}
+      after={afterCount(
+        limit ? <WatchedCount name={name} id={countId} limit={limit} /> : null,
+        after,
+      )}
+      {...shell}
+    >
       <Combobox
         id={shell.controlId}
         label={label}

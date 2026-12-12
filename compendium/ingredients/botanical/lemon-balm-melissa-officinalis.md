@@ -46,8 +46,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Balm, Lemon"; p. 266
-    nameBasis: unaudited
+    locator: under "Balm, Lemon" (Melissa officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -70,22 +70,24 @@ references:
       - categories
       - folkNames
   - source: ahpa-safety
-    locator: pp. 558–559; p. xxii
-    nameBasis: unaudited
+    locator: pp. 558–559, which prints Melissa officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: kynes-remedies
-    locator: p. 216
-    nameBasis: unaudited
+    locator: p. 216, which prints Melissa officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: northcote-herbs
     locator: pp. 10–11, 196
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Balm
+    resolvedBy: wikipedia-lemon-balm
     supports:
       - description
   - source: wikipedia-lemon-balm
@@ -99,8 +101,8 @@ variants:
     description: Sold cut and dried. Kynes scatters a handful on the altar before past-life work and holds a leaf in each hand to focus the mind; in the tale Northcote retells, three leaves in small beer cured a consumptive man.
     references:
       - source: ahpa-safety
-        locator: p. 558
-        nameBasis: unaudited
+        locator: p. 558, which prints Melissa officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -113,12 +115,14 @@ variants:
           - description
       - source: northcote-herbs
         locator: pp. 10–11
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Balm
+        resolvedBy: wikipedia-lemon-balm
         supports:
           - description
       - source: kynes-remedies
-        locator: p. 216
-        nameBasis: unaudited
+        locator: p. 216, which prints Melissa officinalis
+        nameBasis: stated
         supports:
           - form
   - form: Oil
@@ -140,7 +144,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 3eb784d9f6540ee9b1f4841f7620248db5dad260f7d27bfbf39724adead82745
+seedUpdate: 22782f8ef5b3aa15e420c73402aa0bd3e5b24d1e3f775985e95d74ca7b38d109
+overwriteEditor: true
 ---
 
 # Lemon Balm

@@ -66,8 +66,8 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: p. 271
-    nameBasis: unaudited
+    locator: p. 271, which prints Coriandrum sativum
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -97,8 +97,8 @@ variants:
         supports:
           - form
       - source: ahpa-safety
-        locator: p. 271
-        nameBasis: unaudited
+        locator: p. 271, which prints Coriandrum sativum
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
@@ -128,7 +128,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: dc68a89000db1cc132ae32859d8a7849df0cdc557b4e665ffdb44061740a4fb4
+seedUpdate: f987f661bec31f7b1fe4f9db2d9ed694d8fff9520c0172ace910aad532e00b9e
+overwriteEditor: true
 ---
 
 # Coriander

@@ -83,33 +83,39 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "Garden Bazil, or Sweet Bazil"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: GARDEN BAZIL, OR SWEET BAZIL
+    resolvedBy: wikipedia-basil
     supports:
       - celestialBodies
       - zodiacSigns
       - description
   - source: northcote-herbs
     locator: pp. 11–13
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sweet Basil (Ocymum basilium)
+    resolvedBy: wikipedia-basil
     supports:
       - folkNames
       - description
   - source: grieve-basil-sweet
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Basil, Sweet (Botanical: Ocymum basilium)'
+    resolvedBy: wikipedia-basil
     supports:
       - deities
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 599–600; p. xxii
-    nameBasis: unaudited
+    locator: pp. 599–600, which prints Ocimum basilicum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 206–207
-    nameBasis: unaudited
+    locator: pp. 206–207, which prints Ocimum basilicum
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -124,13 +130,13 @@ variants:
   - form: Leaf
     references:
       - source: ahpa-safety
-        locator: p. 599
-        nameBasis: unaudited
+        locator: p. 599, which prints Ocimum basilicum L.
+        nameBasis: stated
         supports:
           - form
       - source: kynes-remedies
-        locator: p. 207
-        nameBasis: unaudited
+        locator: p. 207, which prints Ocimum basilicum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -164,8 +170,8 @@ variants:
         supports:
           - description
       - source: ahpa-safety
-        locator: pp. 599–600
-        nameBasis: unaudited
+        locator: pp. 599–600, which prints Ocimum basilicum
+        nameBasis: stated
         supports:
           - safetyNotes
   - form: Seed
@@ -181,7 +187,9 @@ variants:
           - description
       - source: northcote-herbs
         locator: pp. 11–12
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sweet Basil (Ocymum basilium)
+        resolvedBy: wikipedia-basil
         supports:
           - form
           - description
@@ -199,7 +207,8 @@ variants:
           - form
           - description
           - categories
-seedUpdate: 5b87b90c5cc4e81ecbb70b3b4ad2fb182cc478c0bf6dbde4425ef261078238b9
+seedUpdate: dc8373b599ed6763852ed42bd9978eb39a10b6962a485690822f29ccd888c638
+overwriteEditor: true
 ---
 
 # Basil

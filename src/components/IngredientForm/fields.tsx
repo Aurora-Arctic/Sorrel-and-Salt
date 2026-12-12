@@ -10,7 +10,14 @@ import {
 } from 'react-hook-form';
 import Combobox, { ComboboxEntry, ComboboxMultiSelect } from '../Combobox';
 import { LazySortableEntries } from '../Combobox/lazy-sortable';
-import { FieldError, FieldShell, SwitchField, useField } from '../Field';
+import {
+  CharacterCount,
+  FieldError,
+  FieldShell,
+  SwitchField,
+  describedByWithCount,
+  useField,
+} from '../Field';
 import InfoTip from '../InfoTip';
 import { substituteSummary } from './substitute-summary';
 import type {
@@ -112,6 +119,7 @@ export function ListField({
   action,
   after,
   rowAction,
+  limit,
   workspaceId = null,
 }: ListFieldProps): ReactElement {
   const form = useFormContext<IngredientFormValues>();
@@ -135,6 +143,7 @@ export function ListField({
   const boxId = `${id}-box`;
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const countId = `${id}-count`;
   const focusBox = () => boxElement.current?.focus();
 
   const listed: AnyListEntry[] = useWatch({ control, name });
@@ -174,7 +183,12 @@ export function ListField({
   ]
     .filter(Boolean)
     .join(' ');
-  const describedBy = [hint && hintId, message && errorId].filter(Boolean).join(' ');
+  const describedBy = describedByWithCount(
+    [hint && hintId, message && errorId].filter(Boolean).join(' '),
+    limit,
+    countId,
+    text.length,
+  );
 
   const revalidate = () => {
     if (isSubmitted) void trigger([name, box]);
@@ -330,6 +344,7 @@ export function ListField({
           </button>
         )}
       </div>
+      {limit ? <CharacterCount id={countId} length={text.length} limit={limit} /> : null}
       <FieldError id={errorId} message={message} />
       {after}
       {/* Labelled, so that it is told from the box's own status region. */}

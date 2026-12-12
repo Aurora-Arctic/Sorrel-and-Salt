@@ -66,7 +66,9 @@ references:
       - categories
   - source: ahpa-safety
     locator: p. 963
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Senecio species
+    resolvedBy: wikipedia-jacobaea-vulgaris
     supports:
       - safetyNotes
   - source: wikipedia-jacobaea-vulgaris
@@ -84,7 +86,9 @@ references:
       - folkNames
   - source: northcote-herbs
     locator: pp. 188–189
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Ragwort
+    resolvedBy: wikipedia-jacobaea-vulgaris
     supports:
       - description
 variants:
@@ -150,6 +154,7 @@ variants:
         supports:
           - description
 seedUpdate: 48b53201a00d73b8a7c6616f100b7071bb108ca7ce64aa123e61901c9c5727f5
+overwriteEditor: true
 ---
 
 # Ragwort

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ficus carica
-safetyNotes: The plant is listed in the US Food and Drug Administration's database of poisonous plants.
+safetyNotes: Wikipedia says the plant is not poisonous in itself, but is listed in the US Food and Drug Administration's database of poisonous plants. It says the milky sap of the green parts irritates human skin.
 elements:
   - fire
   - air
@@ -82,7 +82,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 177
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Fig-tree
+    resolvedBy: wikipedia-fig
     supports:
       - description
   - source: wikipedia-fig
@@ -164,11 +166,12 @@ variants:
           - description
           - safetyNotes
       - source: ahpa-safety
-        locator: p. 979
-        nameBasis: unaudited
+        locator: p. 979, which prints Ficus carica
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 6cb9338f85d11d7265267f4b961ed50362b23c15405132133a3da9e4cc942ad4
+seedUpdate: c5bae34490b0aa9cda4329c7cccb5e745cf8b94ccb8cc0a06b39c6698c383fca
+overwriteEditor: true
 ---
 
 # Fig

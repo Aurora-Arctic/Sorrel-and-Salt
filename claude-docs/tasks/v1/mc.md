@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1037,34 +1037,42 @@ _Acceptance criteria:_
 - "Where types live" names the rule.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.64 — Show Character Counts On Capped Form Fields** · 4h
+**MC.64 — Show Character Counts On Capped Form Fields** · 8h
 
 _Story:_ As a person filling in a form, I want to see how close a field is to its limit as I type, so that I am not first told on Save.
 
 MC.54 gives every text field of a form's schema a length cap, held in the constants of `src/lib/text-limits.ts` (`TITLE_MAX_LENGTH`, `TEXT_MAX_LENGTH`, `LIST_ITEM_MAX_LENGTH`) and `src/modules/<name>/validation/limits.ts`. A field shows its count only when its form passes the cap as the field's `limit` setting (`src/components/Field/character-count.tsx`, shown from 75% of the limit), and none of the forms below does yet.
 
-The forms and fields below are read from the schemas on MC.54's branch; the task's first step confirms them against the schemas as merged. A line marked "to confirm" was not traced to its form field.
+Four shared pieces that capped fields are built on have no `limit` setting today, so the task gives each one:
 
-- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`):
+- The entry box of a list field, `ListField` (`src/components/IngredientForm/fields.tsx`), whose box is a `Combobox`. It holds the ingredient form's folk names, celestial bodies, zodiac signs, colours, substitutes and deities, and the cupboard entry form's lists.
+- `SuggestField` (`src/components/Field/suggest-field.tsx`), a text field that suggests as it is typed in. A variant's Form field is one, and so are the spell builder's Moon Phase and Day, through `SpellSuggestField` (`src/components/SpellBuilder/suggest-field.tsx`).
+- A reference row's Locator, a plain `input` in `ReferencesField` (`src/components/IngredientForm/references.tsx`).
+- The rich text editor, `RichTextEditor` (`src/components/RichTextEditor/index.tsx`), which edits the help article's Body.
+
+The forms and fields, as the schemas MC.54 merged hold them:
+
+- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`). The compendium entry form needs no line of its own: `CompendiumEntryForm` renders `IngredientForm`.
   - Name and Canonical Name: `TITLE_MAX_LENGTH`.
   - Description and Safety Notes: `TEXT_MAX_LENGTH`.
-  - A substitute's name and a deity's name: `TITLE_MAX_LENGTH`.
-  - The entries of the folk names, celestial bodies, zodiac signs and colours lists: `LIST_ITEM_MAX_LENGTH` (to confirm that the form's entry box takes a `limit`).
-- Its forms (each variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the same substitute name and list entries as above.
-- Its references: each link's Locator, `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`). The source form (`ReferenceInput`, `src/modules/ingredients/validation/reference.ts`): Title `TITLE_MAX_LENGTH`, and its other text fields `TEXT_MAX_LENGTH` (to confirm which of them the form shows).
-- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax Colour and Note `TEXT_MAX_LENGTH` (to confirm which of these the builder shows).
-- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
-- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
-- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
-- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
-- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
+  - The Folk Name, Celestial Body, Zodiac Sign, and Colour entry boxes: `LIST_ITEM_MAX_LENGTH`.
+  - The Substitute Ingredient and Deity entry boxes, which name a substitute or a deity: `TITLE_MAX_LENGTH`.
+- Each of its forms (a variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`; the Substitute Ingredient entry box `TITLE_MAX_LENGTH`.
+- Each reference row's Locator: `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`).
+- The source form, the New Reference panel (`src/components/IngredientForm/reference-panel.tsx`, its fields listed for each kind of source in `FIELDS_OF`, `src/components/IngredientForm/reference-fields.ts`; `ReferenceInput` in `src/modules/ingredients/validation/reference.ts`). Its title, labelled for the kind (Title, Chapter Title, Article Title, Entry, or Page Title): `TITLE_MAX_LENGTH`. Every other text field it shows: `TEXT_MAX_LENGTH`. Those are the container (Book, Journal, Reference Work, or Site), Authors, Contributors, Edition, Volume, Issue, Series, Place, Publisher, Published, Pages, Read Through, Address, and Note. Last Modified and Accessed are date fields and get no count.
+- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax, Moon Phase, Day, and Note `TEXT_MAX_LENGTH`.
+- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): Instruction `TEXT_MAX_LENGTH`; a one-off ingredient's Name and Form `TITLE_MAX_LENGTH`.
+- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Summary and Search Terms `TEXT_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`).
+- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`; the Other Names entry box `LIST_ITEM_MAX_LENGTH`.
+- The cupboard entry form (`src/components/CupboardEntryForm/`, `CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`.
 
 _Acceptance criteria:_
 
-- Every text field of a form whose schema carries a length cap passes that cap's named constant to its field's `limit` setting, so the count appears from 75% of the limit.
-- The forms covered are the ones listed above, each with its fields; the task's first step confirms that list against the schemas.
+- `ListField`'s entry box, `SuggestField`, the Locator, and `RichTextEditor` each take a `limit` setting, and with one set each shows the shared `CharacterCount` from 75% of the limit and is described by it, as a Field-set field is.
+- Each field listed above shows its count from 75% of the cap named beside it, read from that cap's named constant and never from a number written in the component.
 - No field gets a `maxLength`.
-- Each form has a component test that the count appears for one capped field, and the test fails with the `limit` setting removed.
+- Each form above has a component test that the count appears for one capped field, and so does each of the four shared pieces, through a field of a form where the form's test can reach it; each test fails with the `limit` setting removed.
+- `RichTextEditor` has a component test of its own that it shows the count, since the help article form's test replaces the editor with a text box.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ a count for lists (for example the number of steps). A list over its cap is refused on Save with the limit message, which MC.54 already does.
@@ -1472,9 +1480,9 @@ _Starts after:_ MC.66 has merged.
 
 **MC.69 — Compendium Entries In The Voice** · 5h
 
-_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named, and to carry the Toxic mark where a source says so.
+_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named.
 
-The work is in three parts. **Part 1 waits on nothing. Parts 2 and 3 wait on the owner's answers before their files change.** Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+The work is in two parts. **Part 1 waits on nothing. Part 2 waits on the owner's answers before its files change.** The Toxic mark on entries whose safety note says toxic or poisonous is MB.249's ([`mb.md`](mb.md)). Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
 
 **Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
 
@@ -1492,16 +1500,6 @@ They were found by the words "you", "your", or "yourself" between the `# Name` h
 
 Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
 
-**Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
-
-| File                                      | What its safety note says                                                                                      |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `wood-anemone-anemonoides-nemorosa.md`    | "Kynes says anemones are toxic if ingested and may irritate the skin." Her heading covers anemones in general. |
-| `hounds-tongue-cynoglossum-officinale.md` | "Wikipedia says the plant contains tumorigenic pyrrolizidine alkaloids and is toxic to cows".                  |
-| `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
-| `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
-
-- [ ] D1: the owner names which of the four take the Toxic mark.
 - [ ] The owner names the source behind each sentence in Part 2.
 
 _Acceptance criteria:_
@@ -1509,9 +1507,8 @@ _Acceptance criteria:_
 - The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
 - In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
 - Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
-- `toxic: true` is set on exactly the entries the owner named in D1, and nothing else in those files changes.
 - Each edited description stays between 100 and 250 words and promises nothing.
-- No frontmatter field changes other than `toxic` (Part 3), `overwriteEditor`, and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
+- No frontmatter field changes other than `overwriteEditor` and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
 - Every edited file has `overwriteEditor: true`.
 - The PR body lists each sentence before and after.
 - After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
@@ -1703,3 +1700,90 @@ _Acceptance criteria:_
 _Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
+
+**MC.77 — Give Production And Previews Separate Sign-In Secrets** · 3h
+
+_Story:_ As the site owner, I want production and the previews to hold different, long, generated sign-in secrets, so that code or a database copy in a preview cannot forge a production sign-in.
+
+Minted from MC.44's record, `claude-docs/design-decisions/auth.md`, "The sign-in secret and the data copies in staging and hotfix previews" (findings SEC-1 and SEC-21). Today one 64-character value, whose origin nobody knows, serves every environment. `deploy.yml`'s "Override what the pull could not read" step writes the one GitHub secret, `BETTER_AUTH_SECRET`, into every target's build. It does not wait on N7.1; only its last criterion, a hotfix preview sign-in, is checked after N7.1.
+
+_Owner steps, in the dashboards:_ generate two values with `openssl rand -base64 48` on a machine the owner trusts, and never paste either into a chat, issue, log, or file. Set the production value for Production and the preview value for Preview in Vercel, and set the two matching GitHub secrets. Confirm each value's length, never the value.
+
+_Acceptance criteria:_
+
+- Production and Preview each hold a generated value of 64 characters or more, and the owner confirms the two differ without stating either.
+- `deploy.yml`'s "Override what the pull could not read" step gives the production build the production secret, and `staging` and hotfix builds the preview secret; no preview job can read the production value.
+- A workflow test fails when a preview job names the production secret, seen failing once with it put back.
+- Production's change follows `claude-docs/auth/config.md`, "Rotating the secret": the new value goes in `BETTER_AUTH_SECRETS` beside the old one until nothing is written under the old one, and the owner records the date the old one was removed.
+- Neither environment's build log shows a Better Auth length or strength warning.
+- A password sign-in works on production and on the staging site after deploy, and a sign-in cookie from one is refused by the other.
+- After N7.1: a hotfix preview signs a test Keeper in with a password.
+- `claude-docs/secrets.md` (its table and the "one value across both environments" paragraph) and `claude-docs/auth/config.md` describe the new state.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.78 — Clear The Sign-In Rows On The Staging Database Copy** · 2h
+
+_Story:_ As the site owner, I want sessions and the encrypted sign-in rows removed from the staging database copy, so that it holds no production sign-in state to forge or misread.
+
+Minted from MC.44's record (finding SEC-21). The staging database, the Neon branch `preview/staging`, is a child of `main` made by the Vercel integration, and is treated as a full copy of production's data, including sessions, the encrypted two-factor and provider-token rows, and production's role passwords. It does not wait on N7.1. It lands after MC.77, so a test Keeper's sign-in on the copy is made under the preview secret.
+
+_Owner steps:_ before and after the clean, read the row counts of `sessions` and `two_factors` on `preview/staging` in the Neon console's SQL editor, and give the counts for the PR body.
+
+_Acceptance criteria:_
+
+- One list of tables and columns drives the clean: `sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, and `rate_limits` emptied; the three token columns of `accounts` set to null; `users.two_factor_enabled` set false.
+- A catalogue-introspection test fails when a table holding a session, token, or secret is missing from the list, seen failing once with a table left out.
+- The clean refuses to run when its database address is production's.
+- It adds a test Keeper whose password is a GitHub secret, never written in the repository.
+- Run once against `preview/staging`, a count before and after shows each listed table empty, and the test Keeper signs in on the staging site.
+- `claude-docs/ci/deploy.md` and `claude-docs/design-decisions/data.md` describe the clean and how to run it again.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.79 — Clear The Sign-In Rows On Each New Hotfix Preview Copy** · 2h
+
+_Story:_ As the site owner, I want every new hotfix preview database copy cleared of sign-in rows before the preview deploys, so that no hotfix preview holds production's sign-in state.
+
+Minted from MC.44's record (finding SEC-21). N7.1 moves the making of the hotfix preview's database copy into `deploy.yml`, so this step goes beside it. It reuses MC.78's list and its refusal of production's address.
+
+_Acceptance criteria:_
+
+- `deploy.yml` runs MC.78's clean between the step that makes the hotfix copy and the preview's deploy, taking the copy's address from that step's output.
+- The step fails the deploy if the clean fails, and never runs on the production target.
+- A hotfix rehearsal shows an empty `sessions` table on the new copy and a working test Keeper sign-in.
+- `claude-docs/ci/deploy.md` describes the step.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Starts after:_ N7.1 and MC.78 have merged.
+
+**MC.80 — Delete The Three Archived Production Snapshots** · 0.5h
+
+_Story:_ As the site owner, I want the three archived snapshot branches in Neon deleted, so that copies of production's data do not sit unused.
+
+Minted from MC.44's record (finding SEC-21). `snapshot-bf61815`, `snapshot-0b911f4`, and `snapshot-7aa9ed8` are children of `main`, made from 2026-11-10 to 2026-11-17, archived for inactivity, with no creator recorded. Each holds production's data as of its date. The owner chose to delete all three after reading what made them, so that a script that made them is found rather than left to make them again. It does not wait on N7.1.
+
+_Owner steps:_ read each branch's activity log in the Neon console for what created it, then delete the three branches.
+
+_Acceptance criteria:_
+
+- The record names what created the three branches, or says the console shows nothing.
+- If a script or workflow created them, it is changed so it no longer leaves a copy behind, or the record says why it should.
+- The three branches are gone from the Neon console.
+- `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
+- `npm run format:check` and `npm run lint` pass.
+
+**M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
+
+_Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
+
+Minted on the owner's call (2026-11-03), one of six whole-site audits (M17.6 → M17.11). The existing `npm run lighthouse:seo` runs only the SEO category. An audit writes its findings to a doc and fixes nothing; each finding becomes its own task after the owner reviews it.
+
+_Acceptance criteria:_
+
+- Lighthouse runs all four of its categories (performance, accessibility, best practices and SEO) against production, signed out and signed in, at phone and desktop sizes
+- It covers one page of each kind: `/`, `/compendium`, an entry, a document, sign-in, a coven, a spell and an admin page
+- The findings, with each page's scores, are in `audits/lighthouse.md`
+- It says whether to extend `npm run lighthouse:seo` to all four categories or replace it
+- The findings doc lists each finding with where it is, why it matters and a recommended fix, ranked from most to least serious
+- Each finding is proposed as a follow-up task with a story, criteria and an estimate, and minted only after the owner approves it
+- The audit changes no code
+- `npm run format:check` and `npm run lint` pass; no test run is needed for a prose diff
