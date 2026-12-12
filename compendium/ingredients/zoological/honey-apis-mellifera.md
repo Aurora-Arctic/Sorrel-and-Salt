@@ -52,7 +52,9 @@ variants:
       - brown
     references:
       - source: wikipedia-beeswax
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Beeswax
+        resolvedBy: wikipedia-western-honey-bee
         supports:
           - form
           - description

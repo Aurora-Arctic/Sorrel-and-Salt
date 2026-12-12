@@ -46,7 +46,8 @@ references:
       - categories
       - description
   - source: wikipedia-aventurine
-    nameBasis: unaudited
+    locator: prints Aventurine
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -61,18 +62,20 @@ variants:
         supports:
           - form
       - source: wikipedia-aventurine
-        nameBasis: unaudited
+        locator: prints Aventurine
+        nameBasis: stated
         supports:
           - form
   - form: Bead
     description: Wikipedia says the bulk of aventurine is worked into beads and small carved figures; only the finest pieces become polished cabochons set in jewellery.
     references:
       - source: wikipedia-aventurine
-        nameBasis: unaudited
+        locator: prints Aventurine
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 0e7de7946bbafb1c39e96d104c31bd3a3ef4dcdbd35dd93ca97778e7a18bce4d
+seedUpdate: e978ed3658491ddf5be121b8c727845fba42a9993124757c7faf81f620d6a892
 overwriteEditor: true
 ---
 

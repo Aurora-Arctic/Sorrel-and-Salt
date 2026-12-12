@@ -31,7 +31,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 84–86, 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: CORAL
+    resolvedBy: wikipedia-precious-coral
     supports:
       - description
       - elements
@@ -54,7 +56,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 84–86
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: CORAL
+        resolvedBy: wikipedia-precious-coral
         supports:
           - form
       - source: wikipedia-precious-coral
@@ -66,7 +70,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 86
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: CORAL
+        resolvedBy: wikipedia-precious-coral
         supports:
           - form
           - description

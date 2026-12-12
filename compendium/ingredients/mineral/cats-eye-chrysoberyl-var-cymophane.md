@@ -24,7 +24,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: p. 81; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: CAT'S-EYE
+    resolvedBy: wikipedia-chrysoberyl
     supports:
       - elements
       - celestialBodies

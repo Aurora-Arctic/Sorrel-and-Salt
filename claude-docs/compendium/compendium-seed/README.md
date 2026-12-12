@@ -549,6 +549,20 @@ which have no taxobox to say so.
   variety of the named mineral.
 - Anything less stays a doubt for a person to settle.
 
+The owner has settled these doubts, and each stands as written in its entry file:
+
+- The Aventurine, Moss agate, and Catlinite pages have no infobox. Each names its
+  entry, as `stated`.
+- A source headed with an everyday name is `resolved` through the page for the
+  formal name: "Salt" (Sodium chloride), "Sugar" (Sucrose), "Cat's-eye"
+  (Chrysoberyl var. cymophane), "Alum" (Potassium alum), "Coral" (Corallium), and
+  "Beeswax" (Apis mellifera).
+- AHPA's "Gossypium spp." stays on the Bark form of Cotton (Gossypium barbadense),
+  whose safety note says the monograph covers the genus and names two other
+  species.
+- GBIF's record is the authority that maps "Liatris odoratissima" to
+  Carphephorus odoratissimus.
+
 Wikipedia lookup (--resolve): the MediaWiki API follows redirects and flags disambiguation pages, which a title alone cannot show; answers are cached in one JSON file outside git so the resolving run reads only local data and a second run asks nothing.
 
 ### Re-slugging a two-tier vocabulary

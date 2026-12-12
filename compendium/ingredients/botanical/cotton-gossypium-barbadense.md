@@ -59,7 +59,9 @@ variants:
           - safetyNotes
       - source: ahpa-safety
         locator: pp. 422–423
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Gossypium spp.
+        resolvedBy: wikipedia-gossypium-barbadense
         supports:
           - form
           - description

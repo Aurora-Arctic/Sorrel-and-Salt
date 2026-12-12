@@ -21,7 +21,9 @@ references:
       - safetyNotes
       - folkNames
   - source: wikipedia-sugar
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Sugar
+    resolvedBy: wikipedia-sucrose
     supports:
       - description
       - colours
@@ -41,7 +43,9 @@ variants:
           - form
           - description
       - source: wikipedia-sugar
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sugar
+        resolvedBy: wikipedia-sucrose
         supports:
           - form
           - description
@@ -50,7 +54,9 @@ variants:
     description: Invert syrup, or invert sugar, is a mixture of glucose and fructose made by heating granulated sugar in water; it is used in breads, cakes and drinks to adjust sweetness, keep them moist and stop sugar crystallising. Molasses and treacle are the by-products left when sugar is taken out of cane or beet juice, and go into baked goods and sweets such as toffee and liquorice.
     references:
       - source: wikipedia-sugar
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Sugar
+        resolvedBy: wikipedia-sucrose
         supports:
           - form
           - description

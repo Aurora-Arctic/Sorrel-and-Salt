@@ -25,7 +25,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: pp. 129–131
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: SALT
+    resolvedBy: wikipedia-sodium-chloride
     supports:
       - elements
       - deities
@@ -40,7 +42,9 @@ references:
       - colours
       - folkNames
   - source: wikipedia-salt
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Salt
+    resolvedBy: wikipedia-sodium-chloride
     supports:
       - description
       - colours
@@ -64,11 +68,15 @@ variants:
     references:
       - source: cunningham-crystals
         locator: pp. 129–131
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: SALT
+        resolvedBy: wikipedia-sodium-chloride
         supports:
           - form
       - source: wikipedia-salt
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Salt
+        resolvedBy: wikipedia-sodium-chloride
         supports:
           - form
 seedUpdate: 58d32bd595ab680e5397e6e93569011916a6f56da3a574e8b7c72124489ede93
