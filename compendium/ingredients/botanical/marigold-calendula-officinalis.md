@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Calendula officinalis
-safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile or echinacea, should take care, because cross-reactions are common. Allergic reactions, including anaphylaxis, are rare but have been reported, and so has contact dermatitis from handling the plant. Older references report that it acts as an emmenagogue, and a calendula extract stimulated contractions in isolated animal wombs, though how far that applies to people is unknown. Its safety while nursing has not been established.
+safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile, or echinacea, should take care, because cross-reactions are common. Allergic reactions, including anaphylaxis, are rare but have been reported, and so has contact dermatitis from handling the plant. Older references report that it acts as an emmenagogue, and a calendula extract stimulated contractions in isolated animal wombs, though how far that applies to people is unknown. Its safety while nursing has not been established.
 elements:
   - fire
 celestialBodies:
@@ -149,7 +149,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: f3d2dd0716d8591e93ad01d6c0b1f08dc8d4a7b259c79093e7f64315b8390f64
 ---
 
 # Marigold

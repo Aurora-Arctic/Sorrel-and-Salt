@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Aconitum napellus
 toxic: true
-safetyNotes: Every part of the plant is extremely poisonous. Kynes warns that eating any part can be fatal and that the poison can enter through broken skin, so it should be handled only in gloves; Cunningham marks it as a poison, never to be eaten or rubbed on the skin. AHPA, in its monograph on Sichuan aconite, says every Aconitum species in trade should be treated as safety class 3, for use only under the supervision of a qualified expert, and records cases of aconite poisoning, some of them fatal, with nausea, vomiting, numbness, an irregular heartbeat and cold extremities.
+safetyNotes: Every part of the plant is extremely poisonous. Kynes warns that eating any part can be fatal and that the poison can enter through broken skin, so it should be handled only in gloves; Cunningham marks it as a poison, never to be eaten or rubbed on the skin. AHPA, in its monograph on Sichuan aconite, says every Aconitum species in trade should be treated as safety class 3, for use only under the supervision of a qualified expert, and records cases of aconite poisoning, some of them fatal, with nausea, vomiting, numbness, an irregular heartbeat, and cold extremities.
 elements:
   - water
 celestialBodies:
@@ -108,8 +108,6 @@ variants:
           - form
           - description
           - toxic
-seedUpdate: e92c85b59125ed4dee2535920a972d54c3cb9bdc18c8276b4582156db5f990c1
-overwriteEditor: true
 ---
 
 # Monkshood

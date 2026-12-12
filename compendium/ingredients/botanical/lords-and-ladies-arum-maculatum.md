@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Arum maculatum
 toxic: true
-safetyNotes: 'Poisonous: every part is toxic if eaten, the roots especially, and all parts can irritate the skin or cause allergic reactions, so handle it with care. The berries contain needle-shaped oxalate crystals that irritate the skin, mouth, tongue and throat and can bring swelling of the throat, difficulty breathing, burning pain and stomach upset. Their acrid taste usually stops anyone eating much, but the plant is one of the commonest causes of accidental plant poisoning seen in hospital emergency departments, and there is no known antidote. The leaves are toxic and can be mistaken for edible sorrel.'
+safetyNotes: 'Poisonous: every part is toxic if eaten, the roots especially, and all parts can irritate the skin or cause allergic reactions, so handle it with care. The berries contain needle-shaped oxalate crystals that irritate the skin, mouth, tongue and throat and can bring swelling of the throat, difficulty breathing, burning pain, and stomach upset. Their acrid taste usually stops anyone eating much, but the plant is one of the commonest causes of accidental plant poisoning seen in hospital emergency departments, and there is no known antidote. The leaves are toxic and can be mistaken for edible sorrel.'
 elements:
   - air
 celestialBodies:
@@ -112,7 +112,6 @@ variants:
         nameBasis: unaudited
         supports:
           - colours
-seedUpdate: 8b13e7836b7e023268ff2ec7c1351dddc0eb26f78d6997c4e94e96a76f82b4be
 ---
 
 # Lords and Ladies

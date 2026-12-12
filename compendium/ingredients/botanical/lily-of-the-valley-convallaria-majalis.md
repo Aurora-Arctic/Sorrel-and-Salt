@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Convallaria majalis
 toxic: true
-safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. Its interactions are those of digoxin and the other digitalis glycosides. It may cause nausea and vomiting; large amounts have been linked with changes in heart rate and rhythm, and with pain in the mouth, abdominal pain, cramping and diarrhoea. Its use in pregnancy or while nursing is not recommended except under expert supervision.'
+safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. Its interactions are those of digoxin and the other digitalis glycosides. It may cause nausea and vomiting; large amounts have been linked with changes in heart rate and rhythm, and with pain in the mouth, abdominal pain, cramping, and diarrhoea. Its use in pregnancy or while nursing is not recommended except under expert supervision.'
 elements:
   - air
 celestialBodies:
@@ -128,7 +128,6 @@ variants:
         supports:
           - description
           - colours
-seedUpdate: ba1dc23c5a7a6c75f903f7f7dab9cec903e62bf97b28ff9078be1b1973e24d1f
 ---
 
 # Lily of the Valley

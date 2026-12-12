@@ -120,7 +120,7 @@ variants:
         supports:
           - description
   - form: Root
-    description: 'The thick rhizome, sold as lotus root, is eaten as a vegetable across Asia, especially in China, Japan, India and Pakistan: fried, cooked in soups, steeped in syrup or pickled, or dried and ground into flour. Cunningham has a piece of the root placed under the tongue, with spoken words, to open a locked door.'
+    description: 'The thick rhizome, sold as lotus root, is eaten as a vegetable across Asia, especially in China, Japan, India, and Pakistan: fried, cooked in soups, steeped in syrup, or pickled, or dried and ground into flour. Cunningham has a piece of the root placed under the tongue, with spoken words, to open a locked door.'
     safetyNotes: Eaten raw, the rhizome, like the leaves and petals, can pass on parasites such as Fasciolopsis buski, so it should be cooked first.
     references:
       - source: wikipedia-nelumbo-nucifera
@@ -185,7 +185,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: dbd2c79ceb02ae6f946da3de8506fc460d5a1b77324ec1dede056cc27e7ae1c1
 ---
 
 # Lotus

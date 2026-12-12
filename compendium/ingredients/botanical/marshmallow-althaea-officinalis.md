@@ -143,13 +143,11 @@ variants:
         supports:
           - description
           - colours
-seedUpdate: 3edf304231ffa7f1da11c3cfab93a27537c4686d7c5f8df0c7cc80a53cf88cee
-overwriteEditor: true
 ---
 
 # Marshmallow
 
-Marshmallow is a herbaceous perennial of the mallow family, native to Europe, western Asia and North Africa, and grown both as a garden ornamental and for herbal use. It can stand up to about 1.8 metres tall with few side branches, and the whole plant is clothed in soft, star-shaped hairs. Its broad, toothed leaves are often shallowly lobed, and in August and September it bears pale pink flowers, followed by flat, round fruits known as cheeses. The name of the genus comes from a Greek word meaning to heal. The leaves, flowers and root, the last especially rich in mucilage, have long served in herbal medicine to soothe irritated mucous membranes, and country people used the plant against inflammation both inside and out. The Romans counted a dish of it among their delicacies, and in France the young tops went into spring salads. Kynes notes that the Egyptians wove it into funeral garlands, and that in medieval Europe the slippery sap of the root was rubbed on the hands and body of anyone facing trial by fire. In magical practice it belongs to protection rites, is burned as incense or carried in a sachet to stir the psychic powers, and is set on the altar to draw good spirits into a ritual.
+Marshmallow is a herbaceous perennial of the mallow family, native to Europe, western Asia, and North Africa, and grown both as a garden ornamental and for herbal use. It can stand up to about 1.8 metres tall with few side branches, and the whole plant is clothed in soft, star-shaped hairs. Its broad, toothed leaves are often shallowly lobed, and in August and September it bears pale pink flowers, followed by flat, round fruits known as cheeses. The name of the genus comes from a Greek word meaning to heal. The leaves, flowers, and root, the last especially rich in mucilage, have long served in herbal medicine to soothe irritated mucous membranes, and country people used the plant against inflammation both inside and out. The Romans counted a dish of it among their delicacies, and in France the young tops went into spring salads. Kynes notes that the Egyptians wove it into funeral garlands, and that in medieval Europe the slippery sap of the root was rubbed on the hands and body of anyone facing trial by fire. In magical practice it belongs to protection rites, is burned as incense or carried in a sachet to stir the psychic powers, and is set on the altar to draw good spirits into a ritual.
 
 #### Edit Notes for Claude
 

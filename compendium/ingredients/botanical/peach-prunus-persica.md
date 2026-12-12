@@ -149,10 +149,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 76236e20e04be104cc67686963625ce8b6e3fd72eef6fa43479e34060b8c6ab2
-overwriteEditor: true
 ---
 
 # Peach
 
-The peach is a deciduous tree with edible, juicy fruit, first domesticated in China in the Neolithic period. Wikipedia says the glossy-skinned kind is called a nectarine and is the same species. Cunningham calls it feminine, with Venus and water, and gives the powers of love, exorcism, longevity, fertility and wishes. He says the fruit eaten induces love, branches drive off evil spirits in China, and children there wear a peach pit about the neck against demons. Carrying a bit of peach wood is said to lengthen life. Kynes heads the peach and the nectarine together. She gives the deities Aphrodite, Asherah, Gaia, Harpocrates, Hera, Isis and Venus. Hazards of the seed and leaf are set out in the safety notes.
+The peach is a deciduous tree with edible, juicy fruit, first domesticated in China in the Neolithic period. Wikipedia says the glossy-skinned kind is called a nectarine and is the same species. Cunningham calls it feminine, with Venus and water, and gives the powers of love, exorcism, longevity, fertility, and wishes. He says the fruit eaten induces love, branches drive off evil spirits in China, and children there wear a peach pit about the neck against demons. Carrying a bit of peach wood is said to lengthen life. Kynes heads the peach and the nectarine together. She gives the deities Aphrodite, Asherah, Gaia, Harpocrates, Hera, Isis, and Venus. Hazards of the seed and leaf are set out in the safety notes.

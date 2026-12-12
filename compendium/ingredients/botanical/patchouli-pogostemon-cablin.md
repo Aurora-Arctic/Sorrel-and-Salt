@@ -119,9 +119,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: f6d9d1f46d8475466a9d7f003fdbd3d3c483c1d59c3805576c35c060a36e9ae4
 ---
 
 # Patchouli
 
-Patchouli is a bushy perennial herb of the mint family, native to the island region of Southeast Asia, and grown for its fragrant essential oil. Wikipedia says over 90 per cent of the world's patchouli oil comes from Indonesia. Cunningham calls it feminine, with Saturn and earth, and gives the powers of money, fertility and lust. He says it is sprinkled on money, kept in purses and placed around green candles, and that it can stand in for graveyard dust. Kynes gives it air and earth, the deities Aphrodite, Athena, Buddha, Gaia, Modron, Pan, Shiva and Vishnu, and powers that include breaking hexes, banishing and spirit work. She notes that Buddhist monks used the leaves for a purifying bath and to wash statues of the Buddha. She cautions that patchouli can be toxic if ingested.
+Patchouli is a bushy perennial herb of the mint family, native to the island region of Southeast Asia, and grown for its fragrant essential oil. Wikipedia says over 90 per cent of the world's patchouli oil comes from Indonesia. Cunningham calls it feminine, with Saturn and earth, and gives the powers of money, fertility, and lust. He says it is sprinkled on money, kept in purses, and placed around green candles, and that it can stand in for graveyard dust. Kynes gives it air and earth, the deities Aphrodite, Athena, Buddha, Gaia, Modron, Pan, Shiva, and Vishnu, and powers that include breaking hexes, banishing, and spirit work. She notes that Buddhist monks used the leaves for a purifying bath and to wash statues of the Buddha. She cautions that patchouli can be toxic if ingested.
