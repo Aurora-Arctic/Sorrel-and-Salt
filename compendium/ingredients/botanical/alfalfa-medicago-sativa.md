@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Medicago sativa
-safetyNotes: Its coumarins have led some to call it an anticoagulant; one laboratory study found slight anticoagulant activity, but how that bears on human use is unknown. Safety in pregnancy and nursing has not been conclusively established. Wikipedia names pregnancy, breastfeeding, hormone-sensitive conditions, and diabetes as concerns, and says it may interact with warfarin, birth control pills and oestrogens.
+safetyNotes: Its coumarins have led some to call it an anticoagulant; one laboratory study found slight anticoagulant activity, but how that bears on human use is unknown. Safety in pregnancy and nursing has not been conclusively established. Wikipedia names pregnancy, breastfeeding, hormone-sensitive conditions, and diabetes as concerns, and says it may interact with warfarin, birth control pills, and oestrogens.
 elements:
   - earth
 celestialBodies:
@@ -62,7 +62,7 @@ variants:
           - form
   - form: Seed
     description: The small seeds are yellowish, and the name lucerne may come from an Occitan word for glow-worm, after the bright yellow seed of some strains. Sprouted, they are eaten in salads and as a garnish.
-    safetyNotes: Animal studies linked alfalfa seed and sprouts with the autoimmune disease lupus, though only at very large amounts (40–45% of the diet); the amino acid L-canavanine was blamed, and it is present in the seed and sprouts but not in the mature herb. Raw unsprouted seed can cause lupus-like symptoms in susceptible people, which ease when it is stopped. Sprouts can carry Salmonella or E. coli, so the elderly, pregnant women and anyone with weakened immunity should not eat them.
+    safetyNotes: Animal studies linked alfalfa seed and sprouts with the autoimmune disease lupus, though only at very large amounts (40–45% of the diet). The amino acid L-canavanine was blamed, and it is present in the seed and sprouts but not in the mature herb. Raw unsprouted seed can cause lupus-like symptoms in susceptible people, which ease when it is stopped. Sprouts can carry Salmonella or E. coli, so the elderly, pregnant women, and anyone with weakened immunity should not eat them.
     references:
       - source: ahpa-safety
         locator: p. 552

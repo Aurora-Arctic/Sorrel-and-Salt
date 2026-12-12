@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Paullinia cupana
-safetyNotes: Guarana contains caffeine, 2.6 to 7.0 per cent by the AHPA handbook. In large amounts it can cause insomnia, nervousness and the other symptoms of excess caffeine. Caution is advised for people with heart disorders or psychological disorders. Using it with other stimulants, or with drugs that slow caffeine metabolism, may cause excessive stimulation.
+safetyNotes: Guarana contains caffeine, 2.6 to 7.0 per cent by the AHPA handbook. In large amounts it can cause insomnia, nervousness, and the other symptoms of excess caffeine. Caution is advised for people with heart disorders or psychological disorders. Using it with other stimulants, or with drugs that slow caffeine metabolism, may cause excessive stimulation.
 folkNames:
   - Guaraná
   - Guarana Bread

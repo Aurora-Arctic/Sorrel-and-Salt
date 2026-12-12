@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Echinacea
-safetyNotes: Allergic reactions can occur in susceptible people; those reported include anaphylaxis and asthma attacks. Commission E advises against its use in systemic and autoimmune diseases such as tuberculosis, multiple sclerosis and HIV infection, though AHPA notes that this concern is theoretical. Its safety while nursing has not been conclusively established.
+safetyNotes: Allergic reactions can occur in susceptible people; those reported include anaphylaxis and asthma attacks. Commission E advises against its use in systemic and autoimmune diseases such as tuberculosis, multiple sclerosis, and HIV infection, though AHPA notes that this concern is theoretical. Its safety while nursing has not been conclusively established.
 folkNames:
   - Black Sampson
   - Coneflower

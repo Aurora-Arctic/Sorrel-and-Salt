@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Arum palaestinum
 toxic: true
-safetyNotes: Toxic at low doses, traditionally attributed to oxalate salts although the page says this is not certain. The raw plant irritates and burns the mucous membranes, larger doses cause nausea, diarrhoea and cramping, skin contact can irritate, and a tiny raw amount numbs the tongue and mouth. Leaching or cooking is thought to remove the toxicity.
+safetyNotes: Toxic at low doses, traditionally attributed to oxalate salts although the page says this is not certain. The raw plant irritates and burns the mucous membranes. Larger doses cause nausea, diarrhoea, and cramping. Skin contact can irritate. A tiny raw amount numbs the tongue and mouth. Leaching or cooking is thought to remove the toxicity.
 folkNames:
   - black calla
   - Solomon's lily

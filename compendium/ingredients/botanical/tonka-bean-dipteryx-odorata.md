@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Dipteryx odorata
 toxic: true
-safetyNotes: Cunningham marks tonka Poison, which in his key means a herb should never be used internally or applied to the skin. Kynes says the coumarin in tonka beans can cause liver damage if ingested in excessive amounts, and that the use of tonka beans in food is banned or regulated in a number of countries. Wikipedia says that in large infused doses coumarin may cause haemorrhages, liver damage or paralysis of the heart, and that many governments therefore control it as a food additive.
+safetyNotes: Cunningham marks tonka Poison, which in his key means a herb should never be used internally or applied to the skin. Kynes says the coumarin in tonka beans can cause liver damage if ingested in excessive amounts, and that the use of tonka beans in food is banned or regulated in a number of countries. Wikipedia says that in large infused doses coumarin may cause haemorrhages, liver damage, or paralysis of the heart, and that many governments therefore control it as a food additive.
 elements:
   - earth
   - water

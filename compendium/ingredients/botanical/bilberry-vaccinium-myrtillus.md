@@ -127,7 +127,7 @@ variants:
           - colours
   - form: Leaf
     description: "Cunningham's magic lies in the leaves: carried in a sachet they bring luck and keep evil and hexes away, and burned in the bedroom just before sleep they make one's dreams come true, with results promised within seven days. In northern and western Britain the leaves went into a moorland tea with heather tops and other herbs."
-    safetyNotes: 'AHPA safety class 2d for the leaf: not for long-term use. In animals, long-term high doses of the leaf caused muscle wasting, weight loss, anaemia, yellowing of the skin and bouts of excitement. Safety in pregnancy and nursing has not been established, and eating the leaves may be unsafe.'
+    safetyNotes: 'AHPA safety class 2d for the leaf: not for long-term use. In animals, long-term high doses of the leaf caused muscle wasting, weight loss, anaemia, yellowing of the skin, and bouts of excitement. Safety in pregnancy and nursing has not been established, and eating the leaves may be unsafe.'
     references:
       - source: cunningham-herbs
         locator: under "Huckleberry"

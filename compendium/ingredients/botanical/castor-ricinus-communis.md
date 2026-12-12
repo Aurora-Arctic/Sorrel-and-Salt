@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ricinus communis
 toxic: true
-safetyNotes: Cunningham marks castor Poison. Wikipedia says the seeds are highly poisonous because of ricin, which is present in lower amounts throughout the plant. The American Herbal Products Association says the seed contains the highly toxic compound ricin, which is removed in oil extraction, and lists contraindications in pregnancy and intestinal conditions, advises against use for more than 8 consecutive days, and lists the oil as a stimulant laxative.
+safetyNotes: Cunningham marks castor Poison. Wikipedia says the seeds are highly poisonous because of ricin, which is present in lower amounts throughout the plant. The American Herbal Products Association says the seed contains the highly toxic compound ricin, which is removed in oil extraction. It lists contraindications in pregnancy and intestinal conditions, advises against use for more than 8 consecutive days, and lists the oil as a stimulant laxative.
 folkNames:
   - Palma Christi
   - Palms Christi Root

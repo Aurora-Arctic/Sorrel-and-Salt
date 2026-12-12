@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Pilocarpus jaborandi
 toxic: true
-safetyNotes: Grieve says jaborandi may irritate the stomach and cause vomiting and nausea, is contra-indicated in fatty heart or pleurisy, and that an overdose may cause flushing, profuse sweating and salivation, nausea, rapid pulse, contracted pupils, diarrhoea and even fatal pulmonary oedema. The AHPA handbook says it is not for use except under the supervision of an expert qualified in the appropriate use of this substance, and that interaction considerations are those of the drug pilocarpine.
+safetyNotes: Grieve says jaborandi may irritate the stomach and cause vomiting and nausea, is contra-indicated in fatty heart or pleurisy, and that an overdose may cause flushing, profuse sweating and salivation, nausea, rapid pulse, contracted pupils, diarrhoea, and even fatal pulmonary oedema. The AHPA handbook says it is not for use except under the supervision of an expert qualified in the appropriate use of this substance, and that interaction considerations are those of the drug pilocarpine.
 folkNames:
   - Arruda do Mato
   - Arruda brava
@@ -34,7 +34,7 @@ references:
 variants:
   - form: Leaf
     description: Grieve says only the dried leaflets are the part used, though they arrive mixed with leaf-stalks and small fruits. She gives pilocarpine, isopilocarpine, and pilocarpidine as the principal alkaloids and calls the drug a powerful and rapid diaphoretic. The AHPA handbook lists the leaf.
-    safetyNotes: Overdose may cause profuse sweating and salivation, a rapid pulse and fatal pulmonary oedema; to be used only under expert supervision.
+    safetyNotes: Overdose may cause profuse sweating and salivation, a rapid pulse, and fatal pulmonary oedema; to be used only under expert supervision.
     toxic: true
     references:
       - source: grieve-jaborandi

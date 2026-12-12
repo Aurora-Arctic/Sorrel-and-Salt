@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Silybum marianum
-safetyNotes: Taken by mouth, the commonest side effects are bloating, nausea and wind. Allergic reactions, including anaphylaxis, have been reported, especially in people allergic to related plants such as ragweed, chrysanthemum, marigold, and daisy. It may change blood sugar control, so people with diabetes should watch their levels closely and talk to a qualified practitioner first. Little is known about its safety in pregnancy and while nursing. Some supplements hold far more or less silymarin than the label says, or are contaminated with pesticides, microbes or mould toxins. Anyone taking medicines should ask a healthcare provider before using it.
+safetyNotes: Taken by mouth, the commonest side effects are bloating, nausea, and wind. Allergic reactions, including anaphylaxis, have been reported, especially in people allergic to related plants such as ragweed, chrysanthemum, marigold, and daisy. It may change blood sugar control, so people with diabetes should watch their levels closely and talk to a qualified practitioner first. Little is known about its safety in pregnancy and while nursing. Some supplements hold far more or less silymarin than the label says, or are contaminated with pesticides, microbes, or mould toxins. Anyone taking medicines should ask a healthcare provider before using it.
 elements:
   - fire
 celestialBodies:

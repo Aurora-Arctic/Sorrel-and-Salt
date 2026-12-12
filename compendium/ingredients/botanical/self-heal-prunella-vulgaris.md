@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Prunella vulgaris
-safetyNotes: Rare allergic reactions have been reported, with rashes, swelling of the throat, lips and tongue, and nausea, vomiting, or diarrhoea. An animal study found it may alter blood-sugar regulation, so anyone with diabetes should watch their blood sugar closely and talk to a qualified practitioner before using it. Little is known of its safety in pregnancy or while nursing, so its safety then has not been established.
+safetyNotes: Rare allergic reactions have been reported, with rashes, swelling of the throat, lips, and tongue, and nausea, vomiting, or diarrhoea. An animal study found it may alter blood-sugar regulation, so anyone with diabetes should watch their blood sugar closely and talk to a qualified practitioner before using it. Little is known of its safety in pregnancy or while nursing, so its safety then has not been established.
 elements:
   - earth
 celestialBodies:

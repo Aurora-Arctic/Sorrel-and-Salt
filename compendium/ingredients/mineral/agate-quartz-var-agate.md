@@ -2,7 +2,7 @@
 status: approved
 nomenclature: mineral
 canonicalName: Quartz var. agate
-safetyNotes: Wikipedia notes that sawing, grinding and tumbling agate throws off a great deal of silica dust, and that researchers in India and China have looked at silicosis and tuberculosis among people working in the agate trade.
+safetyNotes: Wikipedia notes that sawing, grinding, and tumbling agate throws off a great deal of silica dust, and that researchers in India and China have looked at silicosis and tuberculosis among people working in the agate trade.
 celestialBodies:
   - Mercury
 colours:

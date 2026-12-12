@@ -51,7 +51,7 @@ variants:
           - description
   - form: Root
     description: The root is the part AHPA reviews. The Ojibwe and the Forest Potawatomi used it medicinally, and the Ojibwe took it during the medicine lodge ceremony.
-    safetyNotes: 'AHPA safety class 3: to be used only under the supervision of an expert qualified in its use. It contains cardiac glycosides, so caution is advised for anyone taking heart medication. It acts as an emetic and a diuretic and may irritate the digestive tract and cause nausea, vomiting and heavy sweating; older medical texts say it acts powerfully on the heart, slowing it. Use in pregnancy is not recommended except under the supervision of a qualified healthcare practitioner, and its safety while nursing has not been established.'
+    safetyNotes: 'AHPA safety class 3: to be used only under the supervision of an expert qualified in its use. It contains cardiac glycosides, so caution is advised for anyone taking heart medication. It acts as an emetic and a diuretic and may irritate the digestive tract and cause nausea, vomiting, and heavy sweating; older medical texts say it acts powerfully on the heart, slowing it. Use in pregnancy is not recommended except under the supervision of a qualified healthcare practitioner, and its safety while nursing has not been established.'
     references:
       - source: ahpa-safety
         locator: p. 74; p. xxii
@@ -65,7 +65,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 6b035b1e82920224850d85d4ebe362d31492b3bca8eede98583c5b80571278ef
 ---
 
 # Dogbane

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Salvia rosmarinus
-safetyNotes: AHPA says its concerns apply to therapeutic doses, not to rosemary as a kitchen spice. It is listed as an emmenagogue (it may bring on menstruation). Skin allergy to rosemary has been confirmed by patch testing; an extract reduced the absorption of iron from food; and because rosemary lowered blood sugar in animal studies, people with diabetes on insulin or tablets should keep monitoring their glucose. Cunningham advises against high internal doses and against internal use in pregnancy (health codes D+ and P). Kynes, in Herbal Remedies, says to avoid it in pregnancy, while breastfeeding, and with high blood pressure or epilepsy, and warns that too much may irritate the stomach.
+safetyNotes: AHPA says its concerns apply to therapeutic doses, not to rosemary as a kitchen spice. It is listed as an emmenagogue (it may bring on menstruation). Skin allergy to rosemary has been confirmed by patch testing. An extract reduced the absorption of iron from food. Because rosemary lowered blood sugar in animal studies, people with diabetes on insulin or tablets should keep monitoring their glucose. Cunningham advises against high internal doses and against internal use in pregnancy (health codes D+ and P). Kynes, in Herbal Remedies, says to avoid it in pregnancy, while breastfeeding, and with high blood pressure or epilepsy, and warns that too much may irritate the stomach.
 elements:
   - fire
 celestialBodies:

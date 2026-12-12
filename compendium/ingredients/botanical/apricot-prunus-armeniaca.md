@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Prunus armeniaca
 toxic: true
-safetyNotes: The kernel inside the stone is poisonous. Kynes warns that it is toxic if eaten and can kill, and that in Prunus species both seeds and leaves give rise to cyanide in the gut; Cunningham marks the seeds as not recommended for internal use. The Seed form gives the safety handbook’s detail.
+safetyNotes: The kernel inside the stone is poisonous. Kynes warns that it is toxic if eaten and can kill, and that in Prunus species both seeds and leaves give rise to cyanide in the gut. Cunningham marks the seeds as not recommended for internal use. The Seed form gives the safety handbook’s detail.
 elements:
   - water
 celestialBodies:

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Juglans nigra
-safetyNotes: 'AHPA safety class 2d: not for long-term use. Juice from the fresh hulls can stain the skin yellow or brown for a time, and the juglone in it is a strong skin irritant that may itch or burn; one case of contact dermatitis followed picking black walnuts. Safety in pregnancy and while nursing has not been established. Horses kept on bedding of black walnut sawdust or shavings can develop laminitis.'
+safetyNotes: 'AHPA safety class 2d: not for long-term use. Juice from the fresh hulls can stain the skin yellow or brown for a time, and the juglone in it is a strong skin irritant that may itch or burn. One case of contact dermatitis followed picking black walnuts. Safety in pregnancy and while nursing has not been established. Horses kept on bedding of black walnut sawdust or shavings can develop laminitis.'
 folkNames:
   - Eastern Black Walnut
   - American Black Walnut

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Lavandula angustifolia
-safetyNotes: 'Taken by mouth it may cause diarrhoea, headache, nausea or burping in some people. It may interact with sedative drugs or herbs: NCCIH calls the concern theoretical, and Kynes advises against using it while taking sedative medication. Little is known about its safety in pregnancy or while breastfeeding; AHPA found only a 1935 study in which lavender stimulated contractions of isolated pregnant guinea-pig uteruses. Skin products containing lavender can cause allergic reactions, and a few cases of breast swelling have been reported in children using them, though it is unclear whether lavender was the cause.'
+safetyNotes: 'Taken by mouth it may cause diarrhoea, headache, nausea, or burping in some people. It may interact with sedative drugs or herbs: NCCIH calls the concern theoretical, and Kynes advises against using it while taking sedative medication. Little is known about its safety in pregnancy or while breastfeeding; AHPA found only a 1935 study in which lavender stimulated contractions of isolated pregnant guinea-pig uteruses. Skin products containing lavender can cause allergic reactions, and a few cases of breast swelling have been reported in children using them, though it is unclear whether lavender was the cause.'
 elements:
   - air
 celestialBodies:

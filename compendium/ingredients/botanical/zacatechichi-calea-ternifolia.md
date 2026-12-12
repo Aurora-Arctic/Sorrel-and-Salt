@@ -28,7 +28,7 @@ references:
 variants:
   - form: Herb
     description: Smoked, drunk as a bitter tea, or placed under a pillow to induce divinatory or lucid dreams; brewing with Osmanthus flowers masks the bitterness.
-    safetyNotes: Nausea, vomiting and mild-to-severe allergic reaction are known side effects.
+    safetyNotes: Nausea, vomiting, and mild-to-severe allergic reaction are known side effects.
     categories:
       - Dream Work
       - Divination

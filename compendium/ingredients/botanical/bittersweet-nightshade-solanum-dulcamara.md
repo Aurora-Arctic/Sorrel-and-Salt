@@ -102,7 +102,7 @@ variants:
   - form: Berry
     description: 'Kynes uses the berries for letting go: three are held between the palms to take in toxic feelings and then buried outdoors, and a sprig of dried berries on the Samhain altar stands for the mingled bitterness and sweetness of remembering the dead. Culpeper says country people bruised the berries and laid them on felons, the old word Grieve glosses as whitlow, from which the plant took the name Felonwort.'
     toxic: true
-    safetyNotes: The berries are poisonous to people and livestock, and their bright, familiar look makes them a particular danger to children; the poison is thought to be solanine. Poisoning is rare because the fruit tastes intensely bitter.
+    safetyNotes: The berries are poisonous to people and livestock, and their bright, familiar look makes them a particular danger to children. The poison is thought to be solanine. Poisoning is rare because the fruit tastes intensely bitter.
     references:
       - source: kynes-plants
         locator: under "Bittersweet"

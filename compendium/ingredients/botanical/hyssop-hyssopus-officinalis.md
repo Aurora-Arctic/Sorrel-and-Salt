@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Hyssopus officinalis
-safetyNotes: The AHPA handbook (Safety Class 2b) says hyssop is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. It notes that it is an emmenagogue (a herb that brings on menstruation) and contains trace amounts of thujone, and that it has traditionally been used as an abortifacient. Kynes warns that high doses can be dangerous, and Wikipedia says its thujone, pinocamphone and cineole can provoke epileptic reactions.
+safetyNotes: The AHPA handbook (Safety Class 2b) says hyssop is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. It notes that it is an emmenagogue (a herb that brings on menstruation) and contains trace amounts of thujone, and that it has traditionally been used as an abortifacient. Kynes warns that high doses can be dangerous, and Wikipedia says its thujone, pinocamphone, and cineole can provoke epileptic reactions.
 elements:
   - air
   - fire

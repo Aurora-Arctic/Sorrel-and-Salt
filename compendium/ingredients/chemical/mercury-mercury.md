@@ -3,7 +3,7 @@ status: approved
 nomenclature: chemical
 canonicalName: Mercury
 toxic: true
-safetyNotes: Mercury is toxic. Wikipedia states that exposure to it harms the nervous and immune systems and the kidneys, and Cunningham warns that it is dangerous to breathe, to swallow or even to touch for long, and asks readers not to use it in magic.
+safetyNotes: Mercury is toxic. Wikipedia states that exposure to it harms the nervous and immune systems and the kidneys, and Cunningham warns that it is dangerous to breathe, to swallow, or even to touch for long, and asks readers not to use it in magic.
 elements:
   - earth
   - water

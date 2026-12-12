@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Piper methysticum
 toxic: true
-safetyNotes: Kava has been linked to liver toxicity. The AHPA handbook (Safety Classes 2b and 2c, Interaction Class B) says kava has been associated with a potential risk of rare but severe liver injury, and is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. It advises anyone with liver problems, who frequently uses alcohol or who takes medicines metabolised by the liver to consult a professional first, and says large doses with alcohol may add to its inhibition of cognitive and motor function. Wikipedia says some kava extracts have been shown to be hepatotoxic. Cunningham says too much of the infusion may be damaging to the kidneys. Kynes advises pregnant or breastfeeding women not to ingest it.
+safetyNotes: Kava has been linked to liver toxicity. The AHPA handbook (Safety Classes 2b and 2c, Interaction Class B) says kava has been associated with a potential risk of rare but severe liver injury, and is not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. It advises anyone with liver problems, who frequently uses alcohol, or who takes medicines metabolised by the liver to consult a professional first, and says large doses with alcohol may add to its inhibition of cognitive and motor function. Wikipedia says some kava extracts have been shown to be hepatotoxic. Cunningham says too much of the infusion may be damaging to the kidneys. Kynes advises pregnant or breastfeeding women not to ingest it.
 elements:
   - water
 celestialBodies:

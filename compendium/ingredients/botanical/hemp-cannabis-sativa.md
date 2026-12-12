@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Cannabis sativa
-safetyNotes: Kynes's only caution is to check the laws where you live, since its legal status varies.
+safetyNotes: Kynes's only caution is to check the local laws, since its legal status varies.
 elements:
   - water
 celestialBodies:

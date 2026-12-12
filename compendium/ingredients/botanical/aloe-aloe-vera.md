@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Aloe vera
-safetyNotes: Cunningham marks the fresh plant as not recommended for internal use, and the dried plant as not for internal use and not to be taken in pregnancy, while nursing or with diarrhoea. AHPA rates the dried yellow latex of the leaf class 2b, 2c and 2d (see the Sap form). Taken by mouth, aloe can cause abdominal cramps and diarrhoea, which may reduce the absorption of medicines, and hepatitis with long use; it may interact with drugs for blood clots, diabetes and heart disease and with diuretics, and it should not be used in pregnancy. Some people are allergic to it on the skin. Aloe vera whole-leaf extract is classed by the International Agency for Research on Cancer as a possible human carcinogen (group 2B).
+safetyNotes: Cunningham marks the fresh plant as not recommended for internal use, and the dried plant as not for internal use and not to be taken in pregnancy, while nursing, or with diarrhoea. AHPA rates the dried yellow latex of the leaf class 2b, 2c, and 2d (see the Sap form). Taken by mouth, aloe can cause abdominal cramps and diarrhoea, which may reduce the absorption of medicines, and hepatitis with long use. It may interact with drugs for blood clots, diabetes, and heart disease and with diuretics, and it should not be used in pregnancy. Some people are allergic to it on the skin. Aloe vera whole-leaf extract is classed by the International Agency for Research on Cancer as a possible human carcinogen (group 2B).
 elements:
   - water
 celestialBodies:
@@ -110,7 +110,7 @@ variants:
           - description
   - form: Sap
     description: The bitter yellow juice that runs from the cut base of the leaf, boiled or dried down, is the old purgative drug aloes, sold today as aloe latex or dried aloe juice. It holds the laxative aloin, which the inner gel lacks, and was once the commonest of household purges.
-    safetyNotes: 'AHPA safety class 2b, 2c and 2d for the dried latex: not for use in pregnancy or while nursing except under a qualified practitioner, nor during menstruation, by children under twelve, or for more than eight days. Not to be taken with intestinal obstruction, abdominal pain of unknown cause, inflammatory bowel conditions, haemorrhoids, liver or kidney disease, or severe dehydration. Long use can deplete potassium and other salts and harm the colon and kidneys, which makes antiarrhythmic heart drugs and plants with cardiac glycosides more toxic; overdose has caused bleeding diarrhoea and perforation of the colon. Kynes warns that the yellow sap should be neither put on the skin nor swallowed.'
+    safetyNotes: 'AHPA safety class 2b, 2c, and 2d for the dried latex: not for use in pregnancy or while nursing except under a qualified practitioner, nor during menstruation, by children under twelve, or for more than eight days. Not to be taken with intestinal obstruction, abdominal pain of unknown cause, inflammatory bowel conditions, haemorrhoids, liver or kidney disease, or severe dehydration. Long use can deplete potassium and other salts and harm the colon and kidneys, which makes antiarrhythmic heart drugs and plants with cardiac glycosides more toxic; overdose has caused bleeding diarrhoea and perforation of the colon. Kynes warns that the yellow sap should be neither put on the skin nor swallowed.'
     references:
       - source: kynes-plants
         locator: under "Aloe"

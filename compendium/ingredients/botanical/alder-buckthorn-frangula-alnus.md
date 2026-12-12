@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Frangula alnus
 toxic: true
-safetyNotes: AHPA safety class 2b, 2c, 2d. Not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. Contraindicated with intestinal obstruction, abdominal pain of unknown origin, or any inflammatory condition of the intestines. Not for use beyond 8 consecutive days, nor in children under 12. Concomitant use is cautioned with antiarrhythmic drugs and with botanicals containing cardiac glycosides. Grieve says freshly stripped bark acts as an irritant poison on the gastro-intestinal canal, so only dried bark kept one to two years should be used; Wikipedia says fresh bark is violently purgative and that even dried bark can be dangerous in excess.
+safetyNotes: AHPA safety class 2b, 2c, 2d. Not for use in pregnancy or lactation except under the supervision of a qualified healthcare practitioner. Contraindicated with intestinal obstruction, abdominal pain of unknown origin, or any inflammatory condition of the intestines. Not for use beyond 8 consecutive days, nor in children under 12. Concomitant use is cautioned with antiarrhythmic drugs and with botanicals containing cardiac glycosides. Grieve says freshly stripped bark acts as an irritant poison on the gastro-intestinal canal, so only dried bark kept one to two years should be used. Wikipedia says fresh bark is violently purgative and that even dried bark can be dangerous in excess.
 folkNames:
   - Black Dogwood
   - Black Alder

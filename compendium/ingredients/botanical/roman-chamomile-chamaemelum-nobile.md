@@ -143,7 +143,7 @@ variants:
           - description
   - form: Oil
     description: The volatile oil is distilled from the flower heads, English-grown ones being thought the best for it; Grieve describes it as pale blue, turning yellow as it keeps, and counts it among the official preparations of the plant.
-    safetyNotes: AHPA records a case of light-headedness, a racing heart, raised blood pressure and nausea after the essential oil was inhaled in an aromatherapy class.
+    safetyNotes: AHPA records a case of light-headedness, a racing heart, raised blood pressure, and nausea after the essential oil was inhaled in an aromatherapy class.
     colours:
       - blue
     references:

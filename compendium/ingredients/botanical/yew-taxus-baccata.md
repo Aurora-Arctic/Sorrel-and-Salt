@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Taxus baccata
 toxic: true
-safetyNotes: 'Highly poisonous. Every part of the tree except the red flesh around the seed is toxic: the seeds and foliage can be fatal if eaten, and the toxins can also be taken in through the skin and by breathing. Its taxine alkaloids act on the heart, and swallowing leaves or seeds needs urgent medical attention; there is no known antidote. Livestock are often killed by eating it.'
+safetyNotes: 'Highly poisonous. Every part of the tree except the red flesh around the seed is toxic: the seeds and foliage can be fatal if eaten, and the toxins can also be taken in through the skin and by breathing. Its taxine alkaloids act on the heart, and swallowing leaves or seeds needs urgent medical attention. There is no known antidote. Livestock are often killed by eating it.'
 elements:
   - water
   - air

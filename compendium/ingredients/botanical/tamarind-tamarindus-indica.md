@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Tamarindus indica
 toxic: true
-safetyNotes: Wikipedia says tamarind is toxic to dogs, with potential for causing acute kidney injury. The symptoms it lists include vomiting or diarrhoea within 6 to 12 hours of eating it, lethargy and dehydration.
+safetyNotes: Wikipedia says tamarind is toxic to dogs, with potential for causing acute kidney injury. The symptoms it lists include vomiting or diarrhoea within 6 to 12 hours of eating it, lethargy, and dehydration.
 elements:
   - water
 celestialBodies:

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Taraxacum officinale
-safetyNotes: AHPA lists dandelion leaf and root as a diuretic. Because dandelion promotes the flow of bile, caution has been suggested for people with gallstones. Kynes advises avoiding it during pregnancy and breastfeeding, with gallbladder problems and during antibiotic treatment, and warns that the white latex throughout the plant may cause a reaction in people allergic to the daisy family.
+safetyNotes: AHPA lists dandelion leaf and root as a diuretic. Because dandelion promotes the flow of bile, caution has been suggested for people with gallstones. Kynes advises avoiding it during pregnancy and breastfeeding, with gallbladder problems, and during antibiotic treatment, and warns that the white latex throughout the plant may cause a reaction in people allergic to the daisy family.
 elements:
   - air
 celestialBodies:

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Lactuca virosa
-safetyNotes: Grieve says the milky juice is narcotic, that her species name virosa means poisonous, and that moderate doses given to lower animals act as a narcotic poison, with an injection having caused death. AHPA reports a case series of nine patients who ate the plant with mydriasis, dizziness, anxiety, urinary retention, and sympathetic overactivity, and intravenous use of an extract with fevers, chills, abdominal and back pain and abnormal liver function.
+safetyNotes: Grieve says the milky juice is narcotic, that her species name virosa means poisonous, and that moderate doses given to lower animals act as a narcotic poison, with an injection having caused death. AHPA reports a case series of nine patients who ate the plant with mydriasis, dizziness, anxiety, urinary retention, and sympathetic overactivity, and intravenous use of an extract with fevers, chills, abdominal and back pain, and abnormal liver function.
 folkNames:
   - Bitter Lettuce
   - Opium Lettuce

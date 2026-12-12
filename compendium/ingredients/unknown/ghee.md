@@ -1,7 +1,7 @@
 ---
 status: approved
 nomenclature: unknown
-safetyNotes: The British Nutrition Foundation, the Heart and Stroke Foundation of Canada and the World Health Organization advise people to limit or eliminate ghee in food preparation because of its high saturated fat content.
+safetyNotes: The British Nutrition Foundation, the Heart and Stroke Foundation of Canada, and the World Health Organization advise people to limit or eliminate ghee in food preparation because of its high saturated fat content.
 folkNames:
   - Ghrta
   - Ney
@@ -31,8 +31,6 @@ variants:
       - source: wikipedia-ghee
         supports:
           - form
-overwriteEditor: true
-seedUpdate: 30e39cc0ae6d622c3d188adbf4365c6f6bc34a076beb42569c692575a443a1d9
 ---
 
 # Ghee

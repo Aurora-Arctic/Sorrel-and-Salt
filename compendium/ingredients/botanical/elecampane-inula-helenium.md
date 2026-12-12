@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Inula helenium
-safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile, or echinacea, should take care, as cross-reactions are common; allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
+safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile, or echinacea, should take care, as cross-reactions are common. Allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
 elements:
   - air
 celestialBodies:

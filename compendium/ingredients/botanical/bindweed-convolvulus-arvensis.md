@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Convolvulus arvensis
 toxic: true
-safetyNotes: Kynes cautions that every part of the plant, the roots and seeds above all, is toxic if eaten. It contains alkaloids, chiefly pseudotropine, which are toxic to mice and reported to be psychoactive; in quantity it may poison horses, its roots are reported as possibly poisonous to pigs, and it can cause photosensitisation in susceptible animals.
+safetyNotes: Kynes cautions that every part of the plant, the roots and seeds above all, is toxic if eaten. It contains alkaloids, chiefly pseudotropine, which are toxic to mice and reported to be psychoactive. In quantity it may poison horses. Its roots are reported as possibly poisonous to pigs, and it can cause photosensitisation in susceptible animals.
 elements:
   - air
   - water

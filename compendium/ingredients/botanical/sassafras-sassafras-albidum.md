@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Sassafras albidum
-safetyNotes: "AHPA: not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and do not exceed the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%; safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes: not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
+safetyNotes: "AHPA: not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and do not exceed the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%. Safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes: not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
 elements:
   - fire
 celestialBodies:
@@ -117,7 +117,7 @@ variants:
   - form: Oil
     description: The fragrant oil is distilled from the root bark, and Grieve records it scenting cheap perfumes and soaps and flavouring medicines and fizzy drinks. Most commercial sassafras oil now comes from camphor production in Asia or from related Brazilian trees.
     toxic: true
-    safetyNotes: The essential oil is about 80% safrole (AHPA). Grieve records that a teaspoonful caused vomiting, dilated pupils, stupor and collapse in a young man, that the oil can cause fatal narcotic poisoning, and that its use has caused abortion.
+    safetyNotes: The essential oil is about 80% safrole (AHPA). Grieve records that a teaspoonful caused vomiting, dilated pupils, stupor, and collapse in a young man, that the oil can cause fatal narcotic poisoning, and that its use has caused abortion.
     references:
       - source: grieve-sassafras
         nameBasis: unaudited

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Solanum nigrum
 toxic: true
-safetyNotes: Every part is toxic except the ripe berries. The plant is rarely fatal, but eating unripe green berries or mature leaves raw can cause solanine poisoning, usually 6 to 12 hours later, with fever, sweating, vomiting, abdominal pain, diarrhoea, confusion, and drowsiness; very large amounts have killed through heart-rhythm disturbance and respiratory failure. Toxin levels vary with the strain and with growing conditions, so its berries should not be eaten unless they come from a strain known to be edible. Livestock have been poisoned by grazing its mature leaves and green berries.
+safetyNotes: Every part is toxic except the ripe berries. The plant is rarely fatal, but eating unripe green berries or mature leaves raw can cause solanine poisoning, usually 6 to 12 hours later, with fever, sweating, vomiting, abdominal pain, diarrhoea, confusion, and drowsiness. Very large amounts have killed through heart-rhythm disturbance and respiratory failure. Toxin levels vary with the strain and with growing conditions, so its berries should not be eaten unless they come from a strain known to be edible. Livestock have been poisoned by grazing its mature leaves and green berries.
 elements:
   - water
 celestialBodies:

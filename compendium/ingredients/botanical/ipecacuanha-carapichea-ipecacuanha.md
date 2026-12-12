@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Carapichea ipecacuanha
 toxic: true
-safetyNotes: Grieve says ipecacuanha powder acts as a powerful irritant on the skin, even to the extent of causing pustulations, and causes sneezing and a mild inflammation of the nasal membrane when inhaled. She says toxic doses cause gastro-enteritis, cardiac failure, dilation of the blood-vessels, severe bronchitis and pulmonary inflammation, and that the toxic action of emetine on the heart must be watched.
+safetyNotes: Grieve says ipecacuanha powder acts as a powerful irritant on the skin, even to the extent of causing pustulations, and causes sneezing and a mild inflammation of the nasal membrane when inhaled. She says toxic doses cause gastro-enteritis, cardiac failure, dilation of the blood-vessels, severe bronchitis, and pulmonary inflammation, and that the toxic action of emetine on the heart must be watched.
 folkNames:
   - Ipecac plant
 references:

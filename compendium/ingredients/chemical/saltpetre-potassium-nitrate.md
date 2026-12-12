@@ -2,7 +2,7 @@
 status: approved
 nomenclature: chemical
 canonicalName: Potassium nitrate
-safetyNotes: 'Saltpetre is a strong oxidiser: it does not burn itself but makes other materials burn more fiercely, gives off irritating or toxic fumes in a fire, and can catch fire or explode in contact with reducing agents, so keep it away from combustible materials. It irritates the eyes, skin and airways. Swallowed, it can affect the blood by forming methaemoglobin, sometimes only after a delay, with signs such as blue lips, fingernails and skin, abdominal pain, nausea, dizziness, headache, laboured breathing, confusion, and convulsions; anyone who has swallowed it needs medical attention.'
+safetyNotes: 'Saltpetre is a strong oxidiser: it does not burn itself but makes other materials burn more fiercely, gives off irritating or toxic fumes in a fire, and can catch fire or explode in contact with reducing agents, so keep it away from combustible materials. It irritates the eyes, skin, and airways. Swallowed, it can affect the blood by forming methaemoglobin, sometimes only after a delay, with signs such as blue lips, fingernails, and skin, abdominal pain, nausea, dizziness, headache, laboured breathing, confusion, and convulsions; anyone who has swallowed it needs medical attention.'
 colours:
   - colourless
   - white

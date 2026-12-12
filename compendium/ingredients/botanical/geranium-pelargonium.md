@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Pelargonium
 toxic: true
-safetyNotes: The plants are toxic to cats, dogs and horses, according to the ASPCA as cited by Wikipedia.
+safetyNotes: The plants are toxic to cats, dogs, and horses, according to the ASPCA as cited by Wikipedia.
 elements:
   - water
 celestialBodies:

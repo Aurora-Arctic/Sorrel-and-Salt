@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ficaria verna
 toxic: true
-safetyNotes: 'Kynes warns that lesser celandine is toxic if eaten. Like the rest of the buttercup family it holds ranunculin, which turns into the irritant protoanemonin when the plant is damaged: touching crushed leaves can cause itching, rashes or blisters on the skin or mucous membranes, and swallowing it can cause nausea, vomiting, dizziness, spasms, or paralysis. One person developed acute hepatitis and jaundice after taking untreated extracts of it for piles. The raw plant is poisonous to grazing livestock and can be fatal to them. Drying or cooking turns the toxin into harmless anemonin.'
+safetyNotes: 'Kynes warns that lesser celandine is toxic if eaten. Like the rest of the buttercup family it holds ranunculin, which turns into the irritant protoanemonin when the plant is damaged: touching crushed leaves can cause itching, rashes, or blisters on the skin or mucous membranes, and swallowing it can cause nausea, vomiting, dizziness, spasms, or paralysis. One person developed acute hepatitis and jaundice after taking untreated extracts of it for piles. The raw plant is poisonous to grazing livestock and can be fatal to them. Drying or cooking turns the toxin into harmless anemonin.'
 elements:
   - earth
   - fire

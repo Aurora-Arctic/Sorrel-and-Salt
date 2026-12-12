@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Prunus spinosa
-safetyNotes: The seeds hold cyanogenic glycosides; Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
+safetyNotes: The seeds hold cyanogenic glycosides. Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
 elements:
   - fire
   - earth

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Bacopa monnieri
-safetyNotes: The most commonly reported adverse effects are nausea, increased intestinal motility and gastrointestinal upset. Its safety and effectiveness remain uncertain.
+safetyNotes: The most commonly reported adverse effects are nausea, increased intestinal motility, and gastrointestinal upset. Its safety and effectiveness remain uncertain.
 folkNames:
   - Water Hyssop
   - Thyme-Leafed Gratiola

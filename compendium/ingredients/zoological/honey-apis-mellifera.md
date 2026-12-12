@@ -23,7 +23,7 @@ references:
 variants:
   - form: Honey
     description: Honey is the sweet, thick store that bees make from nectar or honeydew, its sweetness coming chiefly from fructose and glucose. Kept with its water content at or below about eighteen per cent, it does not spoil, and honey found by archaeologists has stayed edible for millennia. Ancient Greeks and Egyptians, and Ayurvedic and traditional Chinese medicine, used it inwardly and on the skin for stomach troubles, ulcers, wounds, and burns, and Muhammad recommended it for healing. Cunningham names a little honey among the gifts that may be buried in the soil as an offering to the Earth before gathering stones.
-    safetyNotes: 'Do not give honey to babies under one year old: it can carry the spores that cause infant botulism. Honey made from the nectar of rhododendrons, azaleas, mountain laurel or sheep laurel can contain grayanotoxins and cause "mad honey" poisoning (dizziness, weakness, sweating, nausea, and vomiting, and in rare cases heart-rhythm trouble, convulsions or death); in parts of New Zealand honey can carry the poison tutin. People with a weakened immune system may risk infection from eating it, and it may interact badly with allergies, high blood sugar or anticoagulant medicines.'
+    safetyNotes: 'Do not give honey to babies under one year old: it can carry the spores that cause infant botulism. Honey made from the nectar of rhododendrons, azaleas, mountain laurel, or sheep laurel can contain grayanotoxins and cause "mad honey" poisoning (dizziness, weakness, sweating, nausea, and vomiting, and in rare cases heart-rhythm trouble, convulsions, or death); in parts of New Zealand honey can carry the poison tutin. People with a weakened immune system may risk infection from eating it, and it may interact badly with allergies, high blood sugar, or anticoagulant medicines.'
     categories:
       - Healing
     references:
@@ -41,7 +41,7 @@ variants:
           - description
   - form: Wax
     description: 'Beeswax is secreted as small scales by worker honey bees from eight glands on the underside of the abdomen, and the bees shape it into the cells of the comb. Fresh wax is clear, then yellows or browns with pollen and propolis; rendered wax runs from nearly white to brown, most often yellow, and melts at around 62 to 64 °C. It has been found in Egyptian tombs, Viking wrecks, and Roman ruins, and has served for candles, lost-wax casting, writing tablets, sealing wax, cosmetics, and encaustic painting. Churches have long preferred it for candles: it was prescribed for the Easter candle and is the wax of choice in Eastern Orthodox churches.'
-    safetyNotes: Beeswax is edible, of negligible toxicity and approved as a food additive (E901), though the body cannot digest it. Adulterated beeswax may contain paraffin and toxic additives.
+    safetyNotes: Beeswax is edible, of negligible toxicity, and approved as a food additive (E901), though the body cannot digest it. Adulterated beeswax may contain paraffin and toxic additives.
     colours:
       - white
       - yellow

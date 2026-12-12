@@ -1,7 +1,7 @@
 ---
 status: approved
 nomenclature: unknown
-safetyNotes: Consuming cow urine or dung increases the risk of animal-to-human disease transmission, such as E. coli and Mycobacterium paratuberculosis, and raises the risk of fungal infections such as mucormycosis. In Nigeria a concoction of tobacco, garlic and lemon basil juice, rock salt and cow urine given to children for convulsions has caused several deaths from respiratory depression.
+safetyNotes: Consuming cow urine or dung increases the risk of animal-to-human disease transmission, such as E. coli and Mycobacterium paratuberculosis, and raises the risk of fungal infections such as mucormycosis. In Nigeria a concoction of tobacco, garlic and lemon basil juice, rock salt, and cow urine given to children for convulsions has caused several deaths from respiratory depression.
 deities:
   - Lakshmi
 categories:

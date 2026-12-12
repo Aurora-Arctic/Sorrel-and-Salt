@@ -2,7 +2,7 @@
 status: approved
 nomenclature: mineral
 canonicalName: Quartz
-safetyNotes: Wikipedia warns that cutting, grinding, drilling or polishing quartz can release very fine crystalline silica dust; breathed in, that dust is a recognised cause of cancer and can lead to lung disease such as silicosis.
+safetyNotes: Wikipedia warns that cutting, grinding, drilling, or polishing quartz can release very fine crystalline silica dust; breathed in, that dust is a recognised cause of cancer and can lead to lung disease such as silicosis.
 elements:
   - fire
   - water

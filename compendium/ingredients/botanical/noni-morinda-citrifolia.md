@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Morinda citrifolia
-safetyNotes: Consumption of products such as supplements, beverages, powders, oils or leaves has the risk of causing liver disease through exposure to anthraquinones.
+safetyNotes: Consumption of products such as supplements, beverages, powders, oils, or leaves has the risk of causing liver disease through exposure to anthraquinones.
 folkNames:
   - Indian Mulberry
 categories:

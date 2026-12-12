@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Sambucus
-safetyNotes: The leaf, bark, seed and raw unripe fruit of elder species contain sambunigrin, a cyanogenic glycoside that may cause vomiting or severe diarrhoea if swallowed; cooking or drying lowers the amount. Nausea, vomiting, abdominal cramps and weakness followed one improperly prepared juice made from the fruit, leaves and branches of wild elder. Cunningham marks every part except the ripe fruit as not recommended for internal use.
+safetyNotes: The leaf, bark, seed, and raw unripe fruit of elder species contain sambunigrin, a cyanogenic glycoside that may cause vomiting or severe diarrhoea if swallowed; cooking or drying lowers the amount. Nausea, vomiting, abdominal cramps, and weakness followed one improperly prepared juice made from the fruit, leaves, and branches of wild elder. Cunningham marks every part except the ripe fruit as not recommended for internal use.
 elements:
   - water
   - air

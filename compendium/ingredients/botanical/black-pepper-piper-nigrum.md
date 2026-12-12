@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Piper nigrum
-safetyNotes: 'AHPA: piperine, its pungent compound, can raise the body’s uptake of certain drugs, so clinically relevant interactions are plausible. Large doses may irritate the urinary tract, and overdoses can cause burning heat in the abdomen, thirst, vomiting, fever, and occasionally convulsions; hives have also been reported. A four-year-old who habitually ate non-food items died after inhaling ground pepper. Animal studies found some anti-implantation activity, and safety while nursing is not established. These cautions concern the larger doses taken as medicine, not pepper used in cooking.'
+safetyNotes: 'AHPA: piperine, its pungent compound, can raise the body’s uptake of certain drugs, so clinically relevant interactions are plausible. Large doses may irritate the urinary tract, and overdoses can cause burning heat in the abdomen, thirst, vomiting, fever, and occasionally convulsions. Hives have also been reported. A four-year-old who habitually ate non-food items died after inhaling ground pepper. Animal studies found some anti-implantation activity, and safety while nursing is not established. These cautions concern the larger doses taken as medicine, not pepper used in cooking.'
 elements:
   - fire
 celestialBodies:

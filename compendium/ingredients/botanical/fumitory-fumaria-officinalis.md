@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Fumaria officinalis
 toxic: true
-safetyNotes: Every part of the plant is toxic and can cause unpleasant side effects if swallowed. One herbal writer calls it poisonous and fit for use only under the direction of a medical herbalist. Large doses of its main alkaloid, protopine, caused excitation and convulsions in animals; its toxicology has not been thoroughly studied, and there are no studies of its safety in pregnancy, in children or in the elderly.
+safetyNotes: Every part of the plant is toxic and can cause unpleasant side effects if swallowed. One herbal writer calls it poisonous and fit for use only under the direction of a medical herbalist. Large doses of its main alkaloid, protopine, caused excitation and convulsions in animals. Its toxicology has not been thoroughly studied, and there are no studies of its safety in pregnancy, in children, or in the elderly.
 elements:
   - earth
   - fire

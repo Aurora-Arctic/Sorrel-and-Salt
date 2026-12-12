@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Piper betle
-safetyNotes: Chewed alone the leaf has no known negative effect, but it is mostly used to wrap betel quid, which contains areca nut. Betel quid is carcinogenic, contains a psychostimulant drug, damages the mouth with habitual use and is associated with serious health conditions. The IARC and WHO accept that chewing areca nut is carcinogenic to humans.
+safetyNotes: Chewed alone the leaf has no known negative effect, but it is mostly used to wrap betel quid, which contains areca nut. Betel quid is carcinogenic, contains a psychostimulant drug, damages the mouth with habitual use, and is associated with serious health conditions. The IARC and WHO accept that chewing areca nut is carcinogenic to humans.
 folkNames:
   - Betel
   - Betel Vine
@@ -42,7 +42,6 @@ variants:
         supports:
           - form
           - safetyNotes
-seedUpdate: ece24b2e8f887ed9f2e9b130c2458b978b6ff77eebfaffcbbccf345ed839d964
 ---
 
 # Betel Leaf

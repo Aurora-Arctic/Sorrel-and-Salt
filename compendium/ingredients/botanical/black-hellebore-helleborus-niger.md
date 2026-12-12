@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Helleborus niger
 toxic: true
-safetyNotes: 'Poisonous: Cunningham marks it as a poison and calls it too dangerous to use, and Kynes warns that it is dangerously toxic, possibly fatally so, if swallowed, and that the sap can irritate the skin. All parts are considered toxic if eaten or if sap from damaged plant tissue touches the body. The leaves, stems, and flowers release protoanemonin, which irritates the skin, mouth and eyes and, in large amounts, can cause blisters in the mouth and throat, gastroenteritis and vomiting of blood, in people and animals alike.'
+safetyNotes: 'Poisonous: Cunningham marks it as a poison and calls it too dangerous to use, and Kynes warns that it is dangerously toxic, possibly fatally so, if swallowed, and that the sap can irritate the skin. All parts are considered toxic if eaten or if sap from damaged plant tissue touches the body. The leaves, stems, and flowers release protoanemonin, which irritates the skin, mouth, and eyes and, in large amounts, can cause blisters in the mouth and throat, gastroenteritis, and vomiting of blood, in people and animals alike.'
 elements:
   - water
 celestialBodies:

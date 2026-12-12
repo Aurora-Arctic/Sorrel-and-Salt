@@ -105,7 +105,7 @@ variants:
           - form
   - form: Oil
     description: Cinnamon oil carries a ritual history of its own. Cunningham records that the ancient Hebrews counted it in a holy anointing oil and that the Egyptians used it in mummification, and Kynes notes that on Rhodes it was used to anoint a bride's hands at her wedding. Today it is used to dress candles for awareness and psychic sight.
-    safetyNotes: Cinnamaldehyde makes up roughly 55–75% of the essential oil and can sensitise and irritate the skin. Prolonged skin contact with spilled oil has caused burns; sucking items dipped in it has caused burning in the mouth and stomach pain; and a child who swallowed a large amount suffered vomiting and loss of consciousness. Mice fed the oil showed fewer embryos.
+    safetyNotes: Cinnamaldehyde makes up roughly 55–75% of the essential oil and can sensitise and irritate the skin. Prolonged skin contact with spilled oil has caused burns. Sucking items dipped in it has caused burning in the mouth and stomach pain. A child who swallowed a large amount suffered vomiting and loss of consciousness. Mice fed the oil showed fewer embryos.
     references:
       - source: cunningham-herbs
         locator: under "Cinnamon"

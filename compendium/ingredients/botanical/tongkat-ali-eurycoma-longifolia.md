@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Eurycoma longifolia
-safetyNotes: Rare cases of liver injury have occurred from its use, mostly in bodybuilders; supplements should not be used during pregnancy, and long-term safety has not been adequately assessed. Some products are adulterated with prescription-drug analogues or contaminated with mercury.
+safetyNotes: Rare cases of liver injury have occurred from its use, mostly in bodybuilders. Supplements should not be used during pregnancy, and long-term safety has not been adequately assessed. Some products are adulterated with prescription-drug analogues or contaminated with mercury.
 folkNames:
   - Malaysian Ginseng
   - Long Jack

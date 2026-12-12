@@ -47,7 +47,7 @@ variants:
   - form: Root
     description: The part in use is the rhizome, the underground stem from which the fronds rise. It was the raw material for the Finnish tapeworm medicines Filisin and Filicon, and was still being gathered around Nurmijärvi in the 1960s.
     toxic: true
-    safetyNotes: 'The rhizome is toxic: too large a dose can cause serious poisoning, blindness and even death.'
+    safetyNotes: 'The rhizome is toxic: too large a dose can cause serious poisoning, blindness, and even death.'
     references:
       - source: ahpa-safety
         locator: p. 319

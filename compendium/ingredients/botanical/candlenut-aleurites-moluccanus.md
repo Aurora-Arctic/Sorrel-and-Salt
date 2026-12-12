@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Aleurites moluccanus
-safetyNotes: The raw seeds contain saponin, phorbol and toxalbumins and are mildly toxic, with a laxative effect. Heat treatment reduces the toxicity of the protein component.
+safetyNotes: The raw seeds contain saponin, phorbol, and toxalbumins and are mildly toxic, with a laxative effect. Heat treatment reduces the toxicity of the protein component.
 toxic: true
 folkNames:
   - Indian Walnut

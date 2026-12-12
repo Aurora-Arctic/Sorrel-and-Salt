@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Digitalis purpurea
 toxic: true
-safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed, so it is never taken internally. The AHPA handbook puts it in safety class 3, to be used only under the supervision of an expert qualified in its use, and interaction class C, because it acts like the heart drugs digoxin and digitoxin, whose effective and toxic doses lie very close together. Poisonings have followed deliberate self-harm and the mistaking of its leaves for borage, comfrey or plantain; signs include nausea, vomiting, abdominal pain, dizziness, confusion, hallucinations, disturbed or yellow-green vision, chest pain and an abnormal heartbeat. Its safety in pregnancy and while nursing has not been established.'
+safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed, so it is never taken internally. The AHPA handbook puts it in safety class 3, to be used only under the supervision of an expert qualified in its use, and interaction class C, because it acts like the heart drugs digoxin and digitoxin, whose effective and toxic doses lie very close together. Poisonings have followed deliberate self-harm and the mistaking of its leaves for borage, comfrey, or plantain; signs include nausea, vomiting, abdominal pain, dizziness, confusion, hallucinations, disturbed or yellow-green vision, chest pain, and an abnormal heartbeat. Its safety in pregnancy and while nursing has not been established.'
 elements:
   - water
 celestialBodies:

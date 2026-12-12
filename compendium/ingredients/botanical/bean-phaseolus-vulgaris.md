@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Phaseolus vulgaris
-safetyNotes: Uncooked or undercooked beans hold phytohaemagglutinin, a lectin found at its highest levels in red kidney beans; eating just four or five soaked but uncooked beans can bring on nausea, vomiting and diarrhoea one to three hours later, usually passing within hours. To destroy it, steep dried beans in water for five hours or more, throw the water away, then boil them for thirty minutes; a slow cooker at about 80 °C is not hot enough. Cunningham warns that beans not meant for eating may be poisonous.
+safetyNotes: Uncooked or undercooked beans hold phytohaemagglutinin, a lectin found at its highest levels in red kidney beans; eating just four or five soaked but uncooked beans can bring on nausea, vomiting, and diarrhoea one to three hours later, usually passing within hours. To destroy it, steep dried beans in water for five hours or more, throw the water away, then boil them for thirty minutes; a slow cooker at about 80 °C is not hot enough. Cunningham warns that beans not meant for eating may be poisonous.
 elements:
   - air
   - water

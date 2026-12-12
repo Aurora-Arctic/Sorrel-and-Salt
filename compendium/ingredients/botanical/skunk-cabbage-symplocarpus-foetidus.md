@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Symplocarpus foetidus
-safetyNotes: "AHPA applies specific use restrictions: do not exceed the recommended dose, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness, and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness, and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says not to take it internally if you have kidney stones."
+safetyNotes: "AHPA applies specific use restrictions: do not exceed the recommended dose, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness, and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness, and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says it is not to be taken internally by anyone with kidney stones."
 elements:
   - water
 celestialBodies:

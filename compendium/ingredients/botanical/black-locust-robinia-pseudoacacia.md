@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Robinia pseudoacacia
 toxic: true
-safetyNotes: Kynes warns that black locust is poisonous if eaten. Its bark, leaves and wood are poisonous to people and livestock; the main toxin, the toxalbumin robin, loses its toxicity when heated. Horses that eat the plant can show colic, weakness and disturbed heart rhythm about an hour later and need a vet at once.
+safetyNotes: Kynes warns that black locust is poisonous if eaten. Its bark, leaves, and wood are poisonous to people and livestock; the main toxin, the toxalbumin robin, loses its toxicity when heated. Horses that eat the plant can show colic, weakness, and disturbed heart rhythm about an hour later and need a vet at once.
 elements:
   - earth
   - water

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Nasturtium officinale
-safetyNotes: Grieve warns that the poisonous Marshwort or Fool's Cress is often mistaken for watercress, and may be told apart by its hemlock-like white flowers. AHPA says to use it with caution in gastric and duodenal ulcers, inflammatory kidney disorders and in children under 4 years of age, and that irritation of the gastric mucosa may develop if it is taken in large amounts or for an extended time.
+safetyNotes: Grieve warns that the poisonous Marshwort or Fool's Cress is often mistaken for watercress, and may be told apart by its hemlock-like white flowers. AHPA says to use it with caution in gastric and duodenal ulcers, inflammatory kidney disorders, and in children under 4 years of age, and that irritation of the gastric mucosa may develop if it is taken in large amounts or for an extended time.
 elements:
   - water
   - fire
