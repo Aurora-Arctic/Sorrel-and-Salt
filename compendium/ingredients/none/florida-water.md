@@ -1,7 +1,7 @@
 ---
 status: approved
 nomenclature: none
-safetyNotes: The AHPA handbook cites a published case report of berloque dermatitis caused by Florida water (Wang, Sterling, and Don 2002), among its reports of skin reactions in people who put bergamot-containing products on their skin and then went into the sun. Such sun-triggered (phototoxic) reactions affect only skin exposed to sunlight and look like a severe sunburn, sometimes with reddening, swelling, blistering, or darkened skin.
+safetyNotes: The AHPA handbook cites a published case report of berloque dermatitis caused by Florida water (Wang, Sterling and Don 2002), among its reports of skin reactions in people who put bergamot-containing products on their skin and then went into the sun. Such sun-triggered (phototoxic) reactions affect only skin exposed to sunlight and look like a severe sunburn, sometimes with reddening, swelling, blistering, or darkened skin.
 folkNames:
   - Agua Florida
 categories:
