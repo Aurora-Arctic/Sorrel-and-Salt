@@ -5,7 +5,7 @@
 ## Contracts
 
 - **An `<aside>` named "Impersonation".**
-- **Stop calls `stopImpersonating`** (`src/lib/auth-client.ts`). On success it does a full load of `/keepers/users`, since the session cookie is the admin's again and every server component must read it. While pending the button is a `BusyButton` ([`busy-button.md`](busy-button.md)), `aria-disabled` rather than `disabled` so the focus stays on it; a second press sends nothing. On failure it says "Impersonation didn't stop. Please try again, or sign out to end it." in a click-feedback callout under the button ([`click-feedback.md`](click-feedback.md)); the banner stays open while the failure stands and the next press clears it.
+- **Stop calls `stopImpersonating`** (`src/lib/auth-client.ts`). On success it does a full load of `/keepers/users`, since the session cookie is the admin's again and every server component must read it. While pending the button is a `BusyButton` ([`busy-button.md`](busy-button.md)), `aria-disabled` rather than `disabled` so the focus stays on it; a second press sends nothing. On failure it says "Impersonation didn't stop. Try again, or sign out to end it." in a click-feedback callout under the button ([`click-feedback.md`](click-feedback.md)); the banner stays open while the failure stands and the next press clears it.
 - **The root layout mounts it through a slot,** `src/app/impersonation-banner.tsx`, which reads `useSession` and renders only while `session.impersonatedBy` is set. The layout mounts the slot only where `impersonationEnabled()` holds, so at production neither exists. It is first in `<body>`, above what it describes.
 
 ## Styling
