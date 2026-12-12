@@ -168,7 +168,7 @@ jobs:
       E2E_COVERAGE: '1'
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       # The e2e build's cache, restored here and saved only under build-only.
       # The absolute /app path, since hashFiles reads $GITHUB_WORKSPACE and the

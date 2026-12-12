@@ -481,7 +481,7 @@ jobs:
     steps:
       - name: Checkout into /app
         if: needs.changes.outputs.workshop == 'true'
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
       - name: Run the workshop specs
         if: needs.changes.outputs.workshop == 'true'
         run: npm run e2e:workshop

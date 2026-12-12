@@ -70,7 +70,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the dom part
         uses: ./.github/actions/vitest-part
@@ -102,7 +102,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the node part
         uses: ./.github/actions/vitest-part
@@ -152,7 +152,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the db part
         uses: ./.github/actions/vitest-part
@@ -186,7 +186,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Download blobs
         if: ${{ !cancelled() }}

@@ -113,7 +113,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -147,7 +147,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         continue-on-error: true
@@ -177,7 +177,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -208,7 +208,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -242,7 +242,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -286,7 +286,7 @@ jobs:
       ADMIN_BOOTSTRAP_EMAIL: placeholder@admin-bootstrap.invalid
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -318,7 +318,7 @@ jobs:
       DESTRUCTIVE_DDL_FILES: ${{ inputs.destructive-ddl-files }}
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -352,7 +352,7 @@ jobs:
       MIGRATION_ORDER_BASE: ${{ inputs.migration-order-base }}
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - uses: ./.github/actions/run-check
         with:
@@ -387,7 +387,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run audit
         id: run
@@ -408,3 +408,8 @@ jobs:
           script: |
             const report = require('/app/.github/scripts/audit-comment.cjs');
             await report({ github, context, core });
+
+      # Fails the job when a package's registry signature does not verify. It
+      # runs after the report so a bad signature never hides the audit comment.
+      - name: Verify package signatures
+        run: npm audit signatures
