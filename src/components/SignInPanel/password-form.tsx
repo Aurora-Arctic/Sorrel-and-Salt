@@ -23,7 +23,7 @@ import type { Refusal } from './types';
 // the server's, said where it belongs; nothing here judges a password but the meter's advice
 // (claude-docs/components/sign-in-panel.md, "Contracts").
 
-export const SIGN_UP_UNAVAILABLE = 'Your account was not created just now. Try again later.';
+export const SIGN_UP_UNAVAILABLE = 'Your account was not created. Try again later.';
 export const GENERIC_SIGN_UP_ERROR = 'Your account was not created. Try again.';
 
 const FIELD_ERRORS: Record<string, { field: 'email' | 'password'; message: string }> = {

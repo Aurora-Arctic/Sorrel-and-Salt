@@ -118,7 +118,7 @@ const END_REDIRECT = 'endRedirect';
 
 export const INGREDIENT_NOT_SAVED = notDone('The ingredient', 'saved');
 export const REVIEW_MARK_AFTER_SAVE =
-  'The ingredient was saved, but the review mark was not. Mark it for review from its page.';
+  'The ingredient was saved, but the review mark was not. Change the Reviewed switch on its page.';
 
 /** The sentence for a review mark refused after its entry was saved: the server's own words behind a prefix, else a fixed sentence. */
 const reviewMarkRefusal = (error: unknown): string => {
