@@ -31,7 +31,7 @@ references:
       - categories
 variants:
   - form: Stem
-    description: The spongy white stem wood is cut into crafts, hats and decorative objects for worship.
+    description: The spongy white stem wood is cut into crafts, hats, and decorative objects for worship.
     colours:
       - white
     references:

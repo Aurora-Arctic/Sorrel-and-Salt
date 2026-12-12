@@ -45,7 +45,7 @@ references:
       - description
 variants:
   - form: Bulb
-    description: Wikipedia says the plant grows from a large bulb and that the bulb has been used as a medicine, and dried, cut and powdered for rat bait.
+    description: Wikipedia says the plant grows from a large bulb and that the bulb has been used as a medicine, and dried, cut, and powdered for rat bait.
     toxic: true
     safetyNotes: Wikipedia says scilliroside, the most important of the toxic compounds, is present in all parts of the plant, and that rats eating the bulb die of scilliroside poisoning.
     references:

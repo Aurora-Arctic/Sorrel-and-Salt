@@ -26,7 +26,7 @@ variants:
           - form
           - description
   - form: Wood
-    description: Tough and hard, used for tool handles, carving and weapons. Its sawdust imparts a distinctive flavour when smoking meats and fish.
+    description: Tough and hard, used for tool handles, carving, and weapons. Its sawdust imparts a distinctive flavour when smoking meats and fish.
     references:
       - source: wikipedia-manuka
         nameBasis: stated

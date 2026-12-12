@@ -121,7 +121,7 @@ variants:
           - form
           - description
   - form: Seed
-    description: Each date holds one stone, about two to two and a half centimetres long. In medieval Europe a polished date stone was worn as an amulet against spells; Cunningham has men carry the pits to regain their potency, and Kynes carries a dried stone to bolster courage, for luck at an interview and for success at work. Ground, the stones have been used like coffee.
+    description: Each date holds one stone, about two to two and a half centimetres long. In medieval Europe a polished date stone was worn as an amulet against spells; Cunningham has men carry the pits to regain their potency, and Kynes carries a dried stone to bolster courage, for luck at an interview, and for success at work. Ground, the stones have been used like coffee.
     categories:
       - Courage
       - Success

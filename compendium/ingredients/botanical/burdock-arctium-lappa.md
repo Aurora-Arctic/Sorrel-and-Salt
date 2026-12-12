@@ -76,7 +76,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham has roots gathered in the waning Moon, dried, cut small and strung on red thread to wear for protection. Kynes sells cut, dried root and root powder.
+    description: Cunningham has roots gathered in the waning Moon, dried, cut small, and strung on red thread to wear for protection. Kynes sells cut, dried root and root powder.
     safetyNotes: The American Herbal Products Association reports an anaphylactic reaction to cooked burdock root and allergic contact dermatitis from root plasters.
     references:
       - source: cunningham-herbs

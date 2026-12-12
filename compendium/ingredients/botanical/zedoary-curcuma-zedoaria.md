@@ -89,7 +89,7 @@ variants:
           - description
           - categories
   - form: Oil
-    description: An essential oil is distilled from the dried rhizomes and goes into perfumes, soaps and bitter tonics.
+    description: An essential oil is distilled from the dried rhizomes and goes into perfumes, soaps, and bitter tonics.
     references:
       - source: wikipedia-curcuma-zedoaria
         nameBasis: stated

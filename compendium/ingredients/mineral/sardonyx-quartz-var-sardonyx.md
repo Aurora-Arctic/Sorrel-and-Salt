@@ -71,7 +71,7 @@ variants:
         supports:
           - form
   - form: Charm
-    description: Sardonyx carved with a figure and worn. Cunningham writes that in ancient Rome it was engraved with Hercules or Mars for courage, and that a sardonyx cut with an eagle's head and mounted in gold, silver or platinum was once worn for good luck. Wikipedia records the Roman battle amulets carved with Mars.
+    description: Sardonyx carved with a figure and worn. Cunningham writes that in ancient Rome it was engraved with Hercules or Mars for courage, and that a sardonyx cut with an eagle's head and mounted in gold, silver, or platinum was once worn for good luck. Wikipedia records the Roman battle amulets carved with Mars.
     categories:
       - Courage
     references:

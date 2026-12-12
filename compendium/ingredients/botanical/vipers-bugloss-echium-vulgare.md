@@ -31,7 +31,7 @@ references:
       - celestialBodies
 variants:
   - form: Herb
-    description: Grieve gives the herb as the part used and calls it diuretic, demulcent and pectoral. She says the leaves, especially those near the root, make a good cordial on infusion that works by perspiration and eases fevers, headaches and nervous complaints, and gives the infusion as 1 ounce of dried leaves to a pint of boiling water.
+    description: Grieve gives the herb as the part used and calls it diuretic, demulcent, and pectoral. She says the leaves, especially those near the root, make a good cordial on infusion that works by perspiration and eases fevers, headaches, and nervous complaints, and gives the infusion as 1 ounce of dried leaves to a pint of boiling water.
     safetyNotes: Wikipedia says the plant is toxic to horses and cattle if eaten, through pyrrolizidine alkaloids in the liver.
     references:
       - source: grieve-bugloss-vipers

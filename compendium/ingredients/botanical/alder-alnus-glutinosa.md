@@ -85,7 +85,7 @@ references:
       - folkNames
 variants:
   - form: Bark
-    description: The bark is the part herbalists and craftspeople used most. A decoction of it bathed swellings and sore, inflamed throats, and was once credited with curing ague. Rich in tannin, it served tanners and dyers, giving black with iron salts and reddish, yellow or brown shades otherwise. Kynes records an Austrian belief that a love potion could be undone by drinking wine boiled with a piece of the bark.
+    description: The bark is the part herbalists and craftspeople used most. A decoction of it bathed swellings and sore, inflamed throats, and was once credited with curing ague. Rich in tannin, it served tanners and dyers, giving black with iron salts and reddish, yellow, or brown shades otherwise. Kynes records an Austrian belief that a love potion could be undone by drinking wine boiled with a piece of the bark.
     references:
       - source: grieve-alder-common
         nameBasis: unaudited
@@ -122,7 +122,7 @@ variants:
           - form
           - description
   - form: Wood
-    description: Germanic peoples burned alder wood in sacred fires, above all at sacrifices, and Kynes suggests burning a couple of chips before a ritual, a magical working or a divination session to strengthen it; wood chips and charcoal are both sold. The soft timber lasts well under water, so it was used for piles and foundations, and it is the traditional fuel for smoking fish.
+    description: Germanic peoples burned alder wood in sacred fires, above all at sacrifices, and Kynes suggests burning a couple of chips before a ritual, a magical working, or a divination session to strengthen it; wood chips and charcoal are both sold. The soft timber lasts well under water, so it was used for piles and foundations, and it is the traditional fuel for smoking fish.
     references:
       - source: kynes-plants
         locator: under "Alder"

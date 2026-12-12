@@ -31,7 +31,7 @@ references:
       - description
 variants:
   - form: Stone
-    description: Rhyolite as a rock, banded or spotted, in any size and often tumbled, shaped or polished. Hall says to wear it or place it where needed.
+    description: Rhyolite as a rock, banded or spotted, in any size and often tumbled, shaped, or polished. Hall says to wear it or place it where needed.
     references:
       - source: hall-crystal-bible
         locator: under "Rhyolite"

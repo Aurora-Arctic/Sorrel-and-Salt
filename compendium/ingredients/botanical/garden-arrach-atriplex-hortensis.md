@@ -33,7 +33,7 @@ references:
       - description
 variants:
   - form: Leaf
-    description: Grieve says the large, succulent leaves are grown in France as a substitute for spinach, and to correct the acidity of sorrel. She calls the result far inferior to common spinach. Wikipedia describes thin, slightly acidic leaves in red, white and green varieties.
+    description: Grieve says the large, succulent leaves are grown in France as a substitute for spinach, and to correct the acidity of sorrel. She calls the result far inferior to common spinach. Wikipedia describes thin, slightly acidic leaves in red, white, and green varieties.
     references:
       - source: grieve-arrach-garden
         nameBasis: stated

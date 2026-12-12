@@ -77,7 +77,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: Kynes sells the leaves cut and dried. The southern maidenhair's leaflets are small, fan-shaped and slightly lobed; the northern's come in pairs of dark green, wing-shaped leaflets that shorten towards the tip of the frond.
+    description: Kynes sells the leaves cut and dried. The southern maidenhair's leaflets are small, fan-shaped, and slightly lobed; the northern's come in pairs of dark green, wing-shaped leaflets that shorten towards the tip of the frond.
     colours:
       - green
     references:

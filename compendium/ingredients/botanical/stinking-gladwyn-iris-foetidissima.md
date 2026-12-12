@@ -34,7 +34,7 @@ references:
       - celestialBodies
 variants:
   - form: Root
-    description: Grieve gives the root as the part used. She calls it antispasmodic, cathartic and anodyne, says a decoction acts as a strong purge, and says it has also been used as an emmenagogue and for cleansing eruptions. She adds that the dried root, as powder or infusion, is good in hysterical disorders, fainting, nervous complaints, pains, and cramps, and that it is an excellent remedy for scrofula.
+    description: Grieve gives the root as the part used. She calls it antispasmodic, cathartic, and anodyne, says a decoction acts as a strong purge, and says it has also been used as an emmenagogue and for cleansing eruptions. She adds that the dried root, as powder or infusion, is good in hysterical disorders, fainting, nervous complaints, pains, and cramps, and that it is an excellent remedy for scrofula.
     safetyNotes: Grieve says it is equally violent in its action as Yellow Flag, and that a decoction of the roots acts as a strong purge.
     references:
       - source: grieve-gladwyn-stinking

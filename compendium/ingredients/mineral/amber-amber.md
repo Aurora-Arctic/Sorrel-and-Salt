@@ -109,7 +109,7 @@ variants:
           - form
           - description
   - form: Charm
-    description: Cunningham writes that amber carved as a phallus was carried in ancient times as a strong protective charm, that women wore amber fish, frogs and rabbits to help them conceive, and that men wore amber lions, dogs and dragons for their own fertility.
+    description: Cunningham writes that amber carved as a phallus was carried in ancient times as a strong protective charm, that women wore amber fish, frogs, and rabbits to help them conceive, and that men wore amber lions, dogs, and dragons for their own fertility.
     categories:
       - Protection
       - Fertility

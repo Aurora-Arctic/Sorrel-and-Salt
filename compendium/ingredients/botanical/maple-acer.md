@@ -86,7 +86,7 @@ variants:
           - form
           - description
   - form: Wood
-    description: Maple branches have long served as magical wands. The timber was used for Greek and Roman spears and Anglo-Saxon shields, and the medieval mazer, the drinking bowl that also served for wassail, was made from a maple burl. Today the hard wood of the sugar maple makes bowling pins, butcher blocks and the backs and necks of stringed instruments, and dried maple wood is used to smoke food.
+    description: Maple branches have long served as magical wands. The timber was used for Greek and Roman spears and Anglo-Saxon shields, and the medieval mazer, the drinking bowl that also served for wassail, was made from a maple burl. Today the hard wood of the sugar maple makes bowling pins, butcher blocks, and the backs and necks of stringed instruments, and dried maple wood is used to smoke food.
     references:
       - source: cunningham-herbs
         locator: under "Maple"

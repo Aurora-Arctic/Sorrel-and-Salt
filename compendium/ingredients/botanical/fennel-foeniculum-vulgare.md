@@ -127,7 +127,7 @@ variants:
         supports:
           - description
   - form: Leaf
-    description: Kynes hangs several fronds in the home to deter unwelcome spirits, a late medieval practice when fronds were hung on doors against witches, evil spirits and ghosts. The young leaves are eaten as greens in parts of India and in Syrian and Lebanese omelettes.
+    description: Kynes hangs several fronds in the home to deter unwelcome spirits, a late medieval practice when fronds were hung on doors against witches, evil spirits, and ghosts. The young leaves are eaten as greens in parts of India and in Syrian and Lebanese omelettes.
     references:
       - source: kynes-plants
         locator: under "Fennel"

@@ -77,7 +77,7 @@ references:
       - description
 variants:
   - form: Wood
-    description: Craftsmen prize wych elm timber for its colour, its striking grain and its "partridge-breast" markings. Kynes keeps an elm twig on the altar through times of transition, to stand for and encourage renewal.
+    description: Craftsmen prize wych elm timber for its colour, its striking grain, and its "partridge-breast" markings. Kynes keeps an elm twig on the altar through times of transition, to stand for and encourage renewal.
     references:
       - source: wikipedia-ulmus-glabra
         nameBasis: stated
@@ -100,7 +100,7 @@ variants:
           - form
           - description
   - form: Bark
-    description: In eighteenth-century France the inner bark, sold as "pyramidal elm bark", had a brief reputation as a cure-all, taken as a powder, an extract or an elixir and even added to baths. It still appeared in a pharmacopoeia of 1893.
+    description: In eighteenth-century France the inner bark, sold as "pyramidal elm bark", had a brief reputation as a cure-all, taken as a powder, an extract, or an elixir and even added to baths. It still appeared in a pharmacopoeia of 1893.
     references:
       - source: wikipedia-ulmus-glabra
         nameBasis: stated

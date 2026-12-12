@@ -74,7 +74,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: The AHPA handbook covers the herb. Cunningham uses it in bath sachets, infusions and hung bundles, and Kynes infuses sprigs in oil.
+    description: The AHPA handbook covers the herb. Cunningham uses it in bath sachets, infusions, and hung bundles, and Kynes infuses sprigs in oil.
     references:
       - source: ahpa-safety
         locator: p. 466

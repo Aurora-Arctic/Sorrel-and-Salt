@@ -73,7 +73,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.
+    description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels, and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.
     references:
       - source: ahpa-safety
         locator: p. 754
@@ -98,7 +98,7 @@ variants:
           - form
           - description
   - form: Fruit
-    description: The red fruit is an aggregate of drupelets, sweet yet tart, ripening in summer or early autumn. Grieve makes it into a cooling vinegar drink, a home-made wine and a syrup, and notes its use in dyeing. Kynes has partners share a bowl of raspberries as they pledge themselves to one another.
+    description: The red fruit is an aggregate of drupelets, sweet yet tart, ripening in summer or early autumn. Grieve makes it into a cooling vinegar drink, a home-made wine, and a syrup, and notes its use in dyeing. Kynes has partners share a bowl of raspberries as they pledge themselves to one another.
     colours:
       - red
     references:

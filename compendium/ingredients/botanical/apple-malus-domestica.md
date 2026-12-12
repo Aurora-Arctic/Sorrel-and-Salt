@@ -117,7 +117,7 @@ references:
       - safetyNotes
 variants:
   - form: Fruit
-    description: "Kynes reads the fruit's colour into a spell: red fruit for love, passion and desire, yellow or gold for success, and green for abundance and prosperity."
+    description: "Kynes reads the fruit's colour into a spell: red fruit for love, passion, and desire, yellow or gold for success, and green for abundance and prosperity."
     colours:
       - red
       - yellow
@@ -144,7 +144,7 @@ variants:
         supports:
           - form
   - form: Flower
-    description: Cunningham adds apple blossom to sachets, brews and incense for love, and steeps it in melted pink wax, straining it out afterwards, to make candles burned to draw love.
+    description: Cunningham adds apple blossom to sachets, brews, and incense for love, and steeps it in melted pink wax, straining it out afterwards, to make candles burned to draw love.
     colours:
       - white
       - pink

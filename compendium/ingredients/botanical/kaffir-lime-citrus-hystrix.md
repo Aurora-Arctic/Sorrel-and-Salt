@@ -43,7 +43,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: The essential oil is used in perfumery, aromatherapy and cosmetics.
+    description: The essential oil is used in perfumery, aromatherapy, and cosmetics.
     references:
       - source: wikipedia-kaffir-lime
         nameBasis: stated

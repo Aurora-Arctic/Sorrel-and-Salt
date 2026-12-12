@@ -107,7 +107,7 @@ variants:
         supports:
           - form
   - form: Berry
-    description: The berries are small, round and a glossy bright red, with a dry, mealy pulp around a few hard stones. They can be eaten raw but taste of little until boiled and dried, and bears and grouse feed on them. In Iceland a bearberry kept in the pocket was believed to guard its bearer against evil spirits and ghosts.
+    description: The berries are small, round, and a glossy bright red, with a dry, mealy pulp around a few hard stones. They can be eaten raw but taste of little until boiled and dried, and bears and grouse feed on them. In Iceland a bearberry kept in the pocket was believed to guard its bearer against evil spirits and ghosts.
     references:
       - source: kynes-plants
         locator: under "Uva Ursi"

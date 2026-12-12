@@ -82,7 +82,7 @@ references:
       - description
 variants:
   - form: Fruit
-    description: The yellow fruit, used above all for its sour juice. Cunningham mixes the juice with water to cleanse second-hand magical objects, adds it to a full-moon bath, hangs an unripe lemon stuck with coloured pins in the home for blessings, and lets a lemon serve as a poppet. Kynes sets three wheels of sliced lemon on the altar as the full, waxing and waning moon for esbat rites.
+    description: The yellow fruit, used above all for its sour juice. Cunningham mixes the juice with water to cleanse second-hand magical objects, adds it to a full-moon bath, hangs an unripe lemon stuck with coloured pins in the home for blessings, and lets a lemon serve as a poppet. Kynes sets three wheels of sliced lemon on the altar as the full, waxing, and waning moon for esbat rites.
     colours:
       - yellow
     references:

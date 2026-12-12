@@ -89,7 +89,7 @@ references:
       - description
 variants:
   - form: Seed
-    description: Cunningham carries a few seeds in a pocket, wallet or purse to draw money, or keeps a jar of seeds and coins on the altar and adds to it each day. Mixed with mustard seed beside the bed, with a pan of cold water on the other side, flax seed guards the sleeper; boxed with red pepper, it keeps evil out of the house; and sprinkled on the altar or added to mixtures, it serves healing rituals.
+    description: Cunningham carries a few seeds in a pocket, wallet, or purse to draw money, or keeps a jar of seeds and coins on the altar and adds to it each day. Mixed with mustard seed beside the bed, with a pan of cold water on the other side, flax seed guards the sleeper; boxed with red pepper, it keeps evil out of the house; and sprinkled on the altar or added to mixtures, it serves healing rituals.
     safetyNotes: Taken as a bulk-forming laxative it should not be used by people with a bowel obstruction or an abnormal narrowing of the oesophagus or intestines, and it should be taken with at least 200 ml (6 oz) of water; Cunningham's health code likewise asks for an adequate amount of liquid when the seed is taken internally. Other drugs should be taken an hour before flax or several hours after, as it may reduce their absorption. The seed contains mucilage and cyanogenic glycosides, and allergic reactions to it, anaphylaxis among them, have been reported.
     references:
       - source: cunningham-herbs
@@ -145,7 +145,7 @@ variants:
           - description
           - colours
   - form: Oil
-    description: Linseed oil, pressed from the seed, is one of the oldest oils in trade. It is edible, sold as a nutritional supplement and used in many wood finishes, and the solvent-extracted oil has served for centuries as a drying oil in painting and varnishing.
+    description: Linseed oil, pressed from the seed, is one of the oldest oils in trade. It is edible, sold as a nutritional supplement, and used in many wood finishes, and the solvent-extracted oil has served for centuries as a drying oil in painting and varnishing.
     references:
       - source: wikipedia-flax
         nameBasis: stated

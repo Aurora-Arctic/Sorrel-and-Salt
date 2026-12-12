@@ -92,7 +92,7 @@ references:
       - description
 variants:
   - form: Root
-    description: The rhizome is sold whole, sliced or powdered. Kynes carries a piece as an amulet to overcome injustice and win in court.
+    description: The rhizome is sold whole, sliced, or powdered. Kynes carries a piece as an amulet to overcome injustice and win in court.
     references:
       - source: kynes-plants
         locator: under "Galangal"

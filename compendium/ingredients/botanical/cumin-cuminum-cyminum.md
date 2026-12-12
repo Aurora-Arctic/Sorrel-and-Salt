@@ -102,7 +102,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: The essential oil owes its warm aroma chiefly to cuminaldehyde, and it goes into flavourings, perfumes and some cosmetics. Kynes suggests diffusing it to help release negative emotions.
+    description: The essential oil owes its warm aroma chiefly to cuminaldehyde, and it goes into flavourings, perfumes, and some cosmetics. Kynes suggests diffusing it to help release negative emotions.
     references:
       - source: kynes-plants
         locator: under "Cumin"
@@ -117,7 +117,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ce86228a86918484e130b67a15686cda18d2c6d193ab64826cec7bb68760d3d0
 ---
 
 # Cumin

@@ -85,7 +85,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: The leaves of the scented kinds are edible and flavour jellies, cakes, butters, ice cream, and teas; rose, lemon and peppermint scents are the ones most used.
+    description: The leaves of the scented kinds are edible and flavour jellies, cakes, butters, ice cream, and teas; rose, lemon, and peppermint scents are the ones most used.
     references:
       - source: wikipedia-pelargonium
         nameBasis: stated

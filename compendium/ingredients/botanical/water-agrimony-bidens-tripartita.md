@@ -37,7 +37,7 @@ references:
       - folkNames
 variants:
   - form: Whole
-    description: Grieve gives the whole plant as the part used. She says it was formerly valued for its diuretic and astringent properties and employed in fevers, gravel, stone and troubles of the bladder and kidneys, and that it was considered a good stypic (a bleeding-stopper) and an excellent remedy for ruptured blood vessels and bleeding of every description.
+    description: Grieve gives the whole plant as the part used. She says it was formerly valued for its diuretic and astringent properties and employed in fevers, gravel, stone, and troubles of the bladder and kidneys, and that it was considered a good stypic (a bleeding-stopper) and an excellent remedy for ruptured blood vessels and bleeding of every description.
     references:
       - source: grieve-agrimony-water
         nameBasis: stated

@@ -114,7 +114,7 @@ references:
       - folkNames
 variants:
   - form: Berry
-    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
+    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success, and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
     colours:
       - orange
       - red

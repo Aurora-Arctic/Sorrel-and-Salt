@@ -108,7 +108,7 @@ variants:
           - form
           - description
   - form: Seed
-    description: The tiny seeds hold about 24% oil and 15% protein, and are an important food for goldfinches, bobwhites and mourning doves.
+    description: The tiny seeds hold about 24% oil and 15% protein, and are an important food for goldfinches, bobwhites, and mourning doves.
     references:
       - source: ahpa-safety
         locator: p. 604; p. xxii

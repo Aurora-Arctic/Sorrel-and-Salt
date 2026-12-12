@@ -53,7 +53,7 @@ references:
       - description
 variants:
   - form: Flower
-    description: Cunningham places the flower in the house for peace, carries it for friends and puts it under the pillow for sleep. Kynes sells whole and cut dried flowers and a flower essence.
+    description: Cunningham places the flower in the house for peace, carries it for friends, and puts it under the pillow for sleep. Kynes sells whole and cut dried flowers and a flower essence.
     references:
       - source: cunningham-herbs
         locator: under "Passion Flower"

@@ -65,7 +65,7 @@ references:
       - folkNames
 variants:
   - form: Flower
-    description: The flowers come in white, lilac and shades of purple. Fresh ones are set in a haunted house to help clear it, white lilacs laid on the altar at an esbat amplify the Moon's energy, and in the kitchen the flowers flavour honey, sugar and sweets.
+    description: The flowers come in white, lilac, and shades of purple. Fresh ones are set in a haunted house to help clear it, white lilacs laid on the altar at an esbat amplify the Moon's energy, and in the kitchen the flowers flavour honey, sugar, and sweets.
     colours:
       - white
       - purple

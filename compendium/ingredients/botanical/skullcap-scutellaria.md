@@ -69,7 +69,7 @@ references:
       - folkNames
 variants:
   - form: Herb
-    description: 'The herb is the part used. Grieve has the whole plant gathered in June, dried and powdered, and rates it a fine nervine, tonic and antispasmodic, given for nervous headaches, convulsive twitching and to bring sleep. Kynes sells the cut, dried leaves: after a family row she crumples them, scatters them through the shared rooms of the house, then vacuums them up while focusing on peace.'
+    description: 'The herb is the part used. Grieve has the whole plant gathered in June, dried and powdered, and rates it a fine nervine, tonic, and antispasmodic, given for nervous headaches, convulsive twitching, and to bring sleep. Kynes sells the cut, dried leaves: after a family row she crumples them, scatters them through the shared rooms of the house, then vacuums them up while focusing on peace.'
     references:
       - source: ahpa-safety
         locator: p. 801

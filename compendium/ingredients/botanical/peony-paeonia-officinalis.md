@@ -72,7 +72,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham has the root worn, kept in the home and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.
+    description: Cunningham has the root worn, kept in the home, and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.
     toxic: true
     safetyNotes: Kynes says the roots of peony are toxic if ingested.
     references:
@@ -91,7 +91,7 @@ variants:
           - safetyNotes
           - description
   - form: Flower
-    description: Kynes sells whole dried flowers, dried petals and a flower essence, and has dried petals burned outdoors to send negative spirits away from a house. She warns that the flowers are toxic if ingested.
+    description: Kynes sells whole dried flowers, dried petals, and a flower essence, and has dried petals burned outdoors to send negative spirits away from a house. She warns that the flowers are toxic if ingested.
     toxic: true
     safetyNotes: Kynes says the flowers of peony are toxic if ingested.
     references:

@@ -71,7 +71,7 @@ references:
       - description
 variants:
   - form: Root
-    description: The part sold as the root is botanically a tuber, a round storage organ from which the leaves, flowers and true roots all grow. Kynes names it the most poisonous part of the plant, and it is what pigs were given to eat, hence the name sowbread.
+    description: The part sold as the root is botanically a tuber, a round storage organ from which the leaves, flowers, and true roots all grow. Kynes names it the most poisonous part of the plant, and it is what pigs were given to eat, hence the name sowbread.
     toxic: true
     references:
       - source: kynes-plants

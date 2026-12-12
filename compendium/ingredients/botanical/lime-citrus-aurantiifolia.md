@@ -80,7 +80,7 @@ variants:
           - form
           - description
   - form: Fruit
-    description: The whole fruit, fresh or dried, carries most of the lime's lore. Cunningham pierces a fresh lime with old iron nails, pins and needles before throwing it away into a deep hole, and has a necklace of limes worn for a sore throat. Kynes adds a piece of fresh fruit to strengthen a love spell and hangs a dried lime with a chilli where protection is wanted. Boiled in brine and dried, Key limes become black lime.
+    description: The whole fruit, fresh or dried, carries most of the lime's lore. Cunningham pierces a fresh lime with old iron nails, pins, and needles before throwing it away into a deep hole, and has a necklace of limes worn for a sore throat. Kynes adds a piece of fresh fruit to strengthen a love spell and hangs a dried lime with a chilli where protection is wanted. Boiled in brine and dried, Key limes become black lime.
     colours:
       - green
       - yellow
@@ -126,8 +126,6 @@ variants:
         resolvedBy: wikipedia-key-lime
         supports:
           - safetyNotes
-seedUpdate: b66d5ba4ba91292abee62992b8a19ba315838742c5b98e6fa0dbe4a611a49248
-overwriteEditor: true
 ---
 
 # Lime

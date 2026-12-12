@@ -32,7 +32,7 @@ references:
       - celestialBodies
 variants:
   - form: Leaf
-    description: Grieve says the young leaves, gathered in May, salted, boiled and covered with vinegar and spice make one of the best pickles, and that samphire was long used as a condiment and in salads. She quotes Gerard calling the pickled leaves a pleasant sauce for meat.
+    description: Grieve says the young leaves, gathered in May, salted, boiled, and covered with vinegar and spice make one of the best pickles, and that samphire was long used as a condiment and in salads. She quotes Gerard calling the pickled leaves a pleasant sauce for meat.
     references:
       - source: grieve-samphire
         nameBasis: stated

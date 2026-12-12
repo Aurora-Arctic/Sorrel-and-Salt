@@ -65,7 +65,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The large, starch-storing tuber, which can lie as deep as 40 centimetres. Well roasted and ground, it was once sold as Portland sago, made into the drink saloop and used in place of arrowroot, and it was a traditional laundry starch. Kynes lists the cut, dried root among the forms on sale.
+    description: The large, starch-storing tuber, which can lie as deep as 40 centimetres. Well roasted and ground, it was once sold as Portland sago, made into the drink saloop, and used in place of arrowroot, and it was a traditional laundry starch. Kynes lists the cut, dried root among the forms on sale.
     toxic: true
     safetyNotes: Kynes names the roots as the most toxic part of the plant, and the root can be highly toxic if not prepared correctly.
     references:

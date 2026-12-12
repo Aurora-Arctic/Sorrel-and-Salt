@@ -37,7 +37,7 @@ references:
       - safetyNotes
 variants:
   - form: Root
-    description: Boiled in water and drunk as a tonic in Indonesia, Malaysia and Vietnam, and used for malaria and fever.
+    description: Boiled in water and drunk as a tonic in Indonesia, Malaysia, and Vietnam, and used for malaria and fever.
     safetyNotes: Rare cases of liver injury have occurred, mostly in bodybuilders.
     references:
       - source: wikipedia-eurycoma-longifolia

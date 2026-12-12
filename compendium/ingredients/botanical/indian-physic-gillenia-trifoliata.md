@@ -22,7 +22,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: 'Grieve gives the root-bark as the part used: the dried root is reddish brown, with a bark that is easily removed and pulverised, and a bitter bark that gives a red colour to alcohol or hot water. She says the powdered root is tonic, emetic and cathartic, and Wikipedia says Native Americans dried and powdered it as a laxative and emetic.'
+    description: 'Grieve gives the root-bark as the part used: the dried root is reddish brown, with a bark that is easily removed and pulverised, and a bitter bark that gives a red colour to alcohol or hot water. She says the powdered root is tonic, emetic, and cathartic, and Wikipedia says Native Americans dried and powdered it as a laxative and emetic.'
     references:
       - source: grieve-indian-physic
         nameBasis: stated

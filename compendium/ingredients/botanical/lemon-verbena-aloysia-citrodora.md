@@ -42,7 +42,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: The part used, for flavouring food, for tea and liqueur, and in potpourri. Cunningham works with the herb itself in love mixtures, purifications and baths.
+    description: The part used, for flavouring food, for tea and liqueur, and in potpourri. Cunningham works with the herb itself in love mixtures, purifications, and baths.
     references:
       - source: ahpa-safety
         locator: p. 50

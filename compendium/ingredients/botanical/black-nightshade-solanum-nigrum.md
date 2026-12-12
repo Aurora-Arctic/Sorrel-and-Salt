@@ -70,7 +70,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: Grieve records the bruised fresh leaves laid on the skin to ease pain and calm inflammation, and Arab healers putting them on burns and ulcers; in Bohemia the leaves went into infants’ cradles to bring sleep. Boiled thoroughly, leaves from edible strains serve as greens in Greece, East Africa and southern India.
+    description: Grieve records the bruised fresh leaves laid on the skin to ease pain and calm inflammation, and Arab healers putting them on burns and ulcers; in Bohemia the leaves went into infants’ cradles to bring sleep. Boiled thoroughly, leaves from edible strains serve as greens in Greece, East Africa, and southern India.
     toxic: true
     safetyNotes: Mature leaves eaten raw can cause solanine poisoning. Where the young leaves are cooked as a vegetable, they are boiled with the water thrown away and replaced several times.
     references:
@@ -87,7 +87,7 @@ variants:
           - safetyNotes
           - toxic
   - form: Berry
-    description: The berries hang in clusters, green at first and black when ripe. Ripe berries of edible strains are eaten fresh or cooked, and one forager finds them both sweet and salty, with a note of liquorice and melon; in fifteenth-century China they were a famine food, and in parts of India they are cooked with tamarind, onion and cumin.
+    description: The berries hang in clusters, green at first and black when ripe. Ripe berries of edible strains are eaten fresh or cooked, and one forager finds them both sweet and salty, with a note of liquorice and melon; in fifteenth-century China they were a famine food, and in parts of India they are cooked with tamarind, onion, and cumin.
     toxic: true
     safetyNotes: Unripe green berries hold the highest concentration of toxin and should be treated as poisonous. Kynes excepts only the ripe berries from the plant’s toxicity, and even ripe ones should come from a strain known to be edible.
     colours:

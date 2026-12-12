@@ -66,7 +66,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The root is the part used, sold cut, dried or powdered and often labelled as mandrake. Kynes has the powdered root sprinkled at the cardinal points of a property to raise protection around a home, and records an Appalachian belief that a couple’s hair wound around the root kept them faithful.
+    description: The root is the part used, sold cut, dried, or powdered and often labelled as mandrake. Kynes has the powdered root sprinkled at the cardinal points of a property to raise protection around a home, and records an Appalachian belief that a couple’s hair wound around the root kept them faithful.
     toxic: true
     safetyNotes: Applying the fresh or dried root to the skin again and again may cause irritation followed by festering, and the fresh or recently dried root has been described as an irritant poison. Workers processing dried mayapple or its resin have suffered irritation of the mucous membranes, including inflamed eyes.
     references:

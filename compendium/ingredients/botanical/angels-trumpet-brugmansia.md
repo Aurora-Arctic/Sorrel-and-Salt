@@ -19,7 +19,7 @@ references:
       - categories
 variants:
   - form: Leaf
-    description: The leaves are applied directly to the skin, or made into poultices, for aches and pains, dermatitis, arthritis and headaches in traditional medicine. The seeds and leaves are the most dangerous parts to swallow.
+    description: The leaves are applied directly to the skin, or made into poultices, for aches and pains, dermatitis, arthritis, and headaches in traditional medicine. The seeds and leaves are the most dangerous parts to swallow.
     safetyNotes: The leaves are especially dangerous if swallowed.
     toxic: true
     references:
@@ -31,7 +31,7 @@ variants:
           - safetyNotes
           - toxic
   - form: Flower
-    description: The flowers are long, pendulous trumpets in white, yellow, pink, orange, green, or red. Most have a strong, pleasing scent, most noticeable in the evening, and may be single, double or more.
+    description: The flowers are long, pendulous trumpets in white, yellow, pink, orange, green, or red. Most have a strong, pleasing scent, most noticeable in the evening, and may be single, double, or more.
     references:
       - source: wikipedia-brugmansia
         nameBasis: stated

@@ -173,7 +173,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: Oil of rosemary is distilled from the flowering tops or, more often, the stems and leaves; Grieve calls it colourless and a remedy for headache, and it goes into perfumes, shampoos and aromatherapy. Kynes diffuses a little of the essential oil to prepare a space for ritual, magic or healing, and uses it to consecrate charms and amulets.
+    description: Oil of rosemary is distilled from the flowering tops or, more often, the stems and leaves; Grieve calls it colourless and a remedy for headache, and it goes into perfumes, shampoos, and aromatherapy. Kynes diffuses a little of the essential oil to prepare a space for ritual, magic, or healing, and uses it to consecrate charms and amulets.
     safetyNotes: AHPA advises that the essential oil and other concentrated extracts of rosemary should not be used in pregnancy.
     colours:
       - colourless

@@ -100,7 +100,7 @@ references:
       - toxic
 variants:
   - form: Wood
-    description: Beech wood is fine and short in the grain and easy to work, finish and glue, and goes into furniture, parquet flooring, mallets, bowls, and turned goods; it also ranks among the best firewoods. Magically, a stick carved with a wish is buried and left in the ground, a twig placed where it is plainly seen at home is said to promote stability, and the wood is carried to strengthen creativity.
+    description: Beech wood is fine and short in the grain and easy to work, finish, and glue, and goes into furniture, parquet flooring, mallets, bowls, and turned goods; it also ranks among the best firewoods. Magically, a stick carved with a wish is buried and left in the ground, a twig placed where it is plainly seen at home is said to promote stability, and the wood is carried to strengthen creativity.
     references:
       - source: cunningham-herbs
         locator: under "Beech"

@@ -76,7 +76,7 @@ references:
       - description
 variants:
   - form: Crystal
-    description: Rough diamonds most often grow as octahedra, plain or twinned, and some come coated in an opaque, gum-like skin. Cunningham says diamonds were long worn simply polished, before faceting brought out their fire; he recommends a six-sided cut for protection and luck, and scrying by candlelight into a faceted stone. Hall describes the cut gem as small, clear and transparent, and costly.
+    description: Rough diamonds most often grow as octahedra, plain or twinned, and some come coated in an opaque, gum-like skin. Cunningham says diamonds were long worn simply polished, before faceting brought out their fire; he recommends a six-sided cut for protection and luck, and scrying by candlelight into a faceted stone. Hall describes the cut gem as small, clear, and transparent, and costly.
     references:
       - source: wikipedia-diamond
         nameBasis: stated

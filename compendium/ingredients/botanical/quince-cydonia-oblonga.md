@@ -90,7 +90,7 @@ variants:
           - form
           - description
   - form: Seed
-    description: Cunningham has the seed carried against evil, physical harm and accidents. Kynes sells seeds.
+    description: Cunningham has the seed carried against evil, physical harm, and accidents. Kynes sells seeds.
     toxic: true
     safetyNotes: Kynes says quince seeds contain trace amounts of cyanide and can be toxic in large amounts. Wikipedia says the seeds are toxic only if eaten in large quantities.
     references:
@@ -139,4 +139,4 @@ variants:
 
 # Quince
 
-The quince is a deciduous tree of the Rosaceae family, and the only member of its genus. Wikipedia says it bears hard, aromatic, golden-yellow pome fruit, similar in appearance to a pear, that is eaten processed into jam, quince cheese or alcoholic drinks. Cunningham calls it feminine, with Saturn, earth, and Venus, and lists protection and love. Quince seed carried protects against evil, harm and accidents, a quince was shared by a bridal couple in Roman times, and serving quinces to loved ones ensures fidelity. Kynes adds the Moon, and says the Greeks and Romans decorated wedding tables and bedchambers with its fruit and flowers, and Pliny the Elder noted protection from the evil eye. Kynes prints common quince, Cydonia oblonga, with Japanese quince, Chaenomeles japonica, and marks only sex and sexuality as for the common quince. Kynes and Wikipedia record a hazard of the seeds, set out in the safety notes.
+The quince is a deciduous tree of the Rosaceae family, and the only member of its genus. Wikipedia says it bears hard, aromatic, golden-yellow pome fruit, similar in appearance to a pear, that is eaten processed into jam, quince cheese, or alcoholic drinks. Cunningham calls it feminine, with Saturn, earth, and Venus, and lists protection and love. Quince seed carried protects against evil, harm, and accidents, a quince was shared by a bridal couple in Roman times, and serving quinces to loved ones ensures fidelity. Kynes adds the Moon, and says the Greeks and Romans decorated wedding tables and bedchambers with its fruit and flowers, and Pliny the Elder noted protection from the evil eye. Kynes prints common quince, Cydonia oblonga, with Japanese quince, Chaenomeles japonica, and marks only sex and sexuality as for the common quince. Kynes and Wikipedia record a hazard of the seeds, set out in the safety notes.

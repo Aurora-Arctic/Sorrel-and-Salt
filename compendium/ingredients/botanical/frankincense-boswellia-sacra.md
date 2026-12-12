@@ -120,7 +120,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: Frankincense essential oil is made by steam-distilling the resin. Its scent comes mostly from monoterpenes and sesquiterpenes such as alpha-pinene, limonene and beta-pinene. Despite some sellers' claims, steam-distilled oil holds none of the boswellic acids found in the resin, because those compounds are not volatile enough to distil over; solvent extracts may contain them.
+    description: Frankincense essential oil is made by steam-distilling the resin. Its scent comes mostly from monoterpenes and sesquiterpenes such as alpha-pinene, limonene, and beta-pinene. Despite some sellers' claims, steam-distilled oil holds none of the boswellic acids found in the resin, because those compounds are not volatile enough to distil over; solvent extracts may contain them.
     references:
       - source: wikipedia-frankincense
         nameBasis: unaudited

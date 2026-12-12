@@ -34,7 +34,7 @@ references:
       - categories
 variants:
   - form: Bark
-    description: Grieve gives the bark of branches and root, dried, as a part used. She calls the bark tonic, astringent and antiseptic, says a decoction or syrup has been used for diarrhoea, dysentery and leucorrhoea, and says a free use of the bark will produce catharsis. She gives the fluid extract of bark as 1 to 2 drachms.
+    description: Grieve gives the bark of branches and root, dried, as a part used. She calls the bark tonic, astringent, and antiseptic, says a decoction or syrup has been used for diarrhoea, dysentery, and leucorrhoea, and says a free use of the bark will produce catharsis. She gives the fluid extract of bark as 1 to 2 drachms.
     references:
       - source: grieve-sumachs
         locator: under "SUMACH, SMOOTH"

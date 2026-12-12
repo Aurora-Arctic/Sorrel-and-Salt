@@ -94,7 +94,7 @@ variants:
           - form
           - colours
   - form: Oil
-    description: Grieve describes two oils. The pungent volatile oil forms only when crushed seed meets water, and is distilled from seed soaked for hours once most of its mild fixed oil has been pressed out. Undiluted it is a fierce irritant that raises blisters almost at once; thinned with spirit or camphorated spirit it was a liniment for chilblains, chronic rheumatism and colic. The bland oil pressed from the husks was used to encourage hair growth and rubbed on rheumatic joints. Kynes lists seed oil among the forms on sale.
+    description: Grieve describes two oils. The pungent volatile oil forms only when crushed seed meets water, and is distilled from seed soaked for hours once most of its mild fixed oil has been pressed out. Undiluted it is a fierce irritant that raises blisters almost at once; thinned with spirit or camphorated spirit it was a liniment for chilblains, chronic rheumatism, and colic. The bland oil pressed from the husks was used to encourage hair growth and rubbed on rheumatic joints. Kynes lists seed oil among the forms on sale.
     references:
       - source: grieve-mustards
         nameBasis: unaudited

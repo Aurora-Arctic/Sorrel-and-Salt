@@ -66,7 +66,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Kynes sells the cut, dried root and carries a piece of it to bring luck. The AHPA handbook lists the herb, rhizome and root as the parts it covers.
+    description: Kynes sells the cut, dried root and carries a piece of it to bring luck. The AHPA handbook lists the herb, rhizome, and root as the parts it covers.
     references:
       - source: kynes-plants
         locator: under "Joe Pye Weed"

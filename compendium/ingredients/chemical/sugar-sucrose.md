@@ -47,7 +47,7 @@ variants:
           - description
           - safetyNotes
   - form: Syrup
-    description: Invert syrup, or invert sugar, is a mixture of glucose and fructose made by heating granulated sugar in water; it is used in breads, cakes and drinks to adjust sweetness, keep them moist and stop sugar crystallising. Molasses and treacle are the by-products left when sugar is taken out of cane or beet juice, and go into baked goods and sweets such as toffee and liquorice.
+    description: Invert syrup, or invert sugar, is a mixture of glucose and fructose made by heating granulated sugar in water; it is used in breads, cakes, and drinks to adjust sweetness, keep them moist, and stop sugar crystallising. Molasses and treacle are the by-products left when sugar is taken out of cane or beet juice, and go into baked goods and sweets such as toffee and liquorice.
     references:
       - source: wikipedia-sugar
         nameBasis: unaudited

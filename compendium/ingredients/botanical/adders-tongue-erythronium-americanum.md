@@ -77,7 +77,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: 'Grieve names the leaves as a part used: fresh, they were made into a stimulating poultice for swellings, tumours and ulcers,. Some Native American peoples, the Cherokee among them, used the plant as a contraceptive or to end a pregnancy.'
+    description: 'Grieve names the leaves as a part used: fresh, they were made into a stimulating poultice for swellings, tumours, and ulcers,. Some Native American peoples, the Cherokee among them, used the plant as a contraceptive or to end a pregnancy.'
     safetyNotes: The leaves should not be eaten by women trying to conceive. No modern pharmacological study has confirmed a contraceptive or abortifacient effect.
     references:
       - source: grieve-adders-tongue-american

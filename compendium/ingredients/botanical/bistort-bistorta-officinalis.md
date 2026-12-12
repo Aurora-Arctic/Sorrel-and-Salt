@@ -90,7 +90,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: Kynes has pieces of dried root strewn before the door or laid under the doormat to turn negative energy away, and the burning root wafted through a house to clear it of ghosts. Black outside and red within, the rootstock is about a fifth tannin and starch-rich; soaked and roasted, it was eaten in lean years in Russia, Iceland and Siberia.
+    description: Kynes has pieces of dried root strewn before the door or laid under the doormat to turn negative energy away, and the burning root wafted through a house to clear it of ghosts. Black outside and red within, the rootstock is about a fifth tannin and starch-rich; soaked and roasted, it was eaten in lean years in Russia, Iceland, and Siberia.
     colours:
       - black
       - red
@@ -145,7 +145,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ad0d5161d4663553a4b9165ae6b3678de0c8005a2091e154aa26adcd98bd42d3
 ---
 
 # Bistort

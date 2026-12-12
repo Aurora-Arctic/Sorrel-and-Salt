@@ -49,7 +49,7 @@ variants:
           - form
           - description
   - form: Bark
-    description: Cunningham uses the bark to remove a hex, carried, scattered around the home or burned.
+    description: Cunningham uses the bark to remove a hex, carried, scattered around the home, or burned.
     references:
       - source: cunningham-herbs
         locator: under "Hydrangea"

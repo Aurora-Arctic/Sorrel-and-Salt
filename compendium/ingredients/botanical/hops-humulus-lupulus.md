@@ -72,7 +72,7 @@ references:
       - description
 variants:
   - form: Flower
-    description: Kynes sells hops as whole, cut or powdered flowers, and puts a circle of them on the altar for esbat rituals. Cunningham stuffs a pillow with the dried flowers for sleep.
+    description: Kynes sells hops as whole, cut, or powdered flowers, and puts a circle of them on the altar for esbat rituals. Cunningham stuffs a pillow with the dried flowers for sleep.
     references:
       - source: kynes-plants
         locator: under "Hop"

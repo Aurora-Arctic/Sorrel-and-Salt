@@ -30,7 +30,7 @@ references:
       - description
 variants:
   - form: Specimen
-    description: A dried or mummified cat, hidden inside the walls or structure of a building, a custom found since at least the early modern period in the British Isles, northern Europe and North America, often in houses that also hold concealed shoes and witch bottles. Some cats were posed as if attacking, or laid with dried rats, mice or birds. The practice was meant to bring good luck, or to ward off evil spirits and protect the building and the people in it. Study of the cats recovered shows that most were placed there after death rather than walled up alive.
+    description: A dried or mummified cat, hidden inside the walls or structure of a building, a custom found since at least the early modern period in the British Isles, northern Europe, and North America, often in houses that also hold concealed shoes and witch bottles. Some cats were posed as if attacking, or laid with dried rats, mice, or birds. The practice was meant to bring good luck, or to ward off evil spirits and protect the building and the people in it. Study of the cats recovered shows that most were placed there after death rather than walled up alive.
     categories:
       - Protection
       - Warding

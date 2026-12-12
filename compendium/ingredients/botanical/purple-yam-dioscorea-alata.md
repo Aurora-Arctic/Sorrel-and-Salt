@@ -28,7 +28,7 @@ references:
       - safetyNotes
 variants:
   - form: Whole
-    description: The edible tuber, usually vivid violet-purple to bright lavender, eaten boiled, baked or as the sweetened dessert ube halayá.
+    description: The edible tuber, usually vivid violet-purple to bright lavender, eaten boiled, baked, or as the sweetened dessert ube halayá.
     colours:
       - purple
       - violet

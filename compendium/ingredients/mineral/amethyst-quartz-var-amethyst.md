@@ -67,7 +67,7 @@ references:
       - description
 variants:
   - form: Crystal
-    description: Amethyst is found as single pointed crystals, as clusters and as geodes lined with crystals. Hall suggests setting clusters and geodes about a room and using single points in healing, pointing the tip towards yourself to draw energy in and away to draw it off.
+    description: Amethyst is found as single pointed crystals, as clusters, and as geodes lined with crystals. Hall suggests setting clusters and geodes about a room and using single points in healing, pointing the tip towards yourself to draw energy in and away to draw it off.
     references:
       - source: hall-crystal-bible
         locator: under "Amethyst"

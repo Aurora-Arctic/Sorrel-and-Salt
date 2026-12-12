@@ -132,7 +132,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: The bitter leaves can flavour eggs, cheese and fish in small amounts. Grieve and Cunningham both lay fresh leaves on the forehead or temples for headache, and Grieve applies bruised leaves to sciatica. Cunningham rubs fresh leaves on the floorboards to send back ill spells; Kynes strews crumbled dried leaves to prepare an outdoor space for ritual.
+    description: The bitter leaves can flavour eggs, cheese, and fish in small amounts. Grieve and Cunningham both lay fresh leaves on the forehead or temples for headache, and Grieve applies bruised leaves to sciatica. Cunningham rubs fresh leaves on the floorboards to send back ill spells; Kynes strews crumbled dried leaves to prepare an outdoor space for ritual.
     references:
       - source: wikipedia-ruta-graveolens
         nameBasis: stated

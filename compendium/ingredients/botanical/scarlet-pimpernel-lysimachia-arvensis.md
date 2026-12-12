@@ -57,7 +57,7 @@ references:
       - folkNames
 variants:
   - form: Herb
-    description: Grieve gives the whole herb, gathered wild in June when the leaves are at their best and used fresh or dried, as an infusion, a tincture of the fresh leaves or a powder of the dried leaves. For a protective shield Kynes gathers handfuls of flowering and leafy sprigs and throws them into the air at the close of the working, picturing a shield of energy forming as they fall.
+    description: Grieve gives the whole herb, gathered wild in June when the leaves are at their best and used fresh or dried, as an infusion, a tincture of the fresh leaves, or a powder of the dried leaves. For a protective shield Kynes gathers handfuls of flowering and leafy sprigs and throws them into the air at the close of the working, picturing a shield of energy forming as they fall.
     categories:
       - Protection
     references:

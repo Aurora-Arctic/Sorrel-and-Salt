@@ -28,7 +28,7 @@ references:
       - safetyNotes
 variants:
   - form: Seed
-    description: Grieve gives the dried ripe seeds as the part used, and says the ground seeds form a pungent powder much weaker than that of black mustard, with rubefacient properties used in poultices. She records old use as a laxative and in digestive disorders, and an infusion for bronchitis, rheumatism and as a gargle.
+    description: Grieve gives the dried ripe seeds as the part used, and says the ground seeds form a pungent powder much weaker than that of black mustard, with rubefacient properties used in poultices. She records old use as a laxative and in digestive disorders, and an infusion for bronchitis, rheumatism, and as a gargle.
     safetyNotes: AHPA says plasters made from mustards left on the skin for more than 15 to 30 minutes can cause blistering and necrosis. Grieve says large quantities of the seeds have caused inflammation of the stomach and intestinal canal.
     references:
       - source: grieve-mustards

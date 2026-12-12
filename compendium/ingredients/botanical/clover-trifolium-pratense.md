@@ -94,4 +94,4 @@ Clover here is red clover, a herbaceous, short-lived perennial of the bean famil
 
 Deity gap: Rowen (Cunningham, under "Clover"), not in the vocabulary after M14.15: Rowen is a village, which is what its Wikipedia page says; it is not a deity.
 
-Dropped because they rest only on Cunningham's genus-level "Clover" entry (not his "RED CLOVER" lines): folk names Honeystalks, Three-Leaved Grass and Trefoil (Kynes prints trefoil for white clover only); category Psychic Work; deity Rowen; the Leaf variant's four-leaved and shoe lore; the Flower variant's Cunningham citation and safety note (the code sits on the entry).
+Dropped because they rest only on Cunningham's genus-level "Clover" entry (not his "RED CLOVER" lines): folk names Honeystalks, Three-Leaved Grass, and Trefoil (Kynes prints trefoil for white clover only); category Psychic Work; deity Rowen; the Leaf variant's four-leaved and shoe lore; the Flower variant's Cunningham citation and safety note (the code sits on the entry).

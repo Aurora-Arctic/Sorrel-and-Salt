@@ -40,7 +40,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: Grieve says the leaves have been used as a substitute for and adulterant of tea, and are largely used in Russia under the name Kaporie Tea. She also gives the roots and leaves as demulcent, tonic and astringent, used in domestic medicine as a decoction, infusion or cataplasm.
+    description: Grieve says the leaves have been used as a substitute for and adulterant of tea, and are largely used in Russia under the name Kaporie Tea. She also gives the roots and leaves as demulcent, tonic, and astringent, used in domestic medicine as a decoction, infusion, or cataplasm.
     references:
       - source: grieve-codlins-and-cream-willow-herbs
         locator: under "WILLOW-HERB, ROSE BAY"
@@ -49,7 +49,7 @@ variants:
           - form
           - description
   - form: Herb
-    description: Grieve gives the herb as the part used, and says the dose of the herb is 30 to 60 grains. She says it has been recommended as an antispasmodic in whooping cough, hiccough and asthma, and used in ointment locally for infantile skin complaints.
+    description: Grieve gives the herb as the part used, and says the dose of the herb is 30 to 60 grains. She says it has been recommended as an antispasmodic in whooping cough, hiccough, and asthma, and used in ointment locally for infantile skin complaints.
     references:
       - source: grieve-codlins-and-cream-willow-herbs
         locator: under "WILLOW-HERB, ROSE BAY"

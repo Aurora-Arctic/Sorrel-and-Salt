@@ -24,7 +24,7 @@ references:
       - safetyNotes
 variants:
   - form: Leaf
-    description: The leaves are chewed or made into tea, offered to the mountains, the sun and the earth, and read in divination.
+    description: The leaves are chewed or made into tea, offered to the mountains, the sun, and the earth, and read in divination.
     safetyNotes: The leaves contain cocaine.
     references:
       - source: wikipedia-erythroxylum-coca

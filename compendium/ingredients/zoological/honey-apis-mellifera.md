@@ -40,7 +40,7 @@ variants:
         supports:
           - description
   - form: Wax
-    description: 'Beeswax is secreted as small scales by worker honey bees from eight glands on the underside of the abdomen, and the bees shape it into the cells of the comb. Fresh wax is clear, then yellows or browns with pollen and propolis; rendered wax runs from nearly white to brown, most often yellow, and melts at around 62 to 64 °C. It has been found in Egyptian tombs, Viking wrecks and Roman ruins, and has served for candles, lost-wax casting, writing tablets, sealing wax, cosmetics, and encaustic painting. Churches have long preferred it for candles: it was prescribed for the Easter candle and is the wax of choice in Eastern Orthodox churches.'
+    description: 'Beeswax is secreted as small scales by worker honey bees from eight glands on the underside of the abdomen, and the bees shape it into the cells of the comb. Fresh wax is clear, then yellows or browns with pollen and propolis; rendered wax runs from nearly white to brown, most often yellow, and melts at around 62 to 64 °C. It has been found in Egyptian tombs, Viking wrecks, and Roman ruins, and has served for candles, lost-wax casting, writing tablets, sealing wax, cosmetics, and encaustic painting. Churches have long preferred it for candles: it was prescribed for the Easter candle and is the wax of choice in Eastern Orthodox churches.'
     safetyNotes: Beeswax is edible, of negligible toxicity and approved as a food additive (E901), though the body cannot digest it. Adulterated beeswax may contain paraffin and toxic additives.
     colours:
       - white

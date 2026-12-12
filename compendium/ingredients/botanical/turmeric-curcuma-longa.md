@@ -76,7 +76,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Kynes sells whole and powdered root. The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the rhizomes are used fresh, or boiled, dried and ground into the spice.
+    description: Kynes sells whole and powdered root. The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the rhizomes are used fresh, or boiled, dried, and ground into the spice.
     safetyNotes: The American Herbal Products Association reports contact dermatitis from topical use and nausea and diarrhoea at doses up to 8 g.
     references:
       - source: kynes-plants

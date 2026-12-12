@@ -70,7 +70,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: Cunningham has the herb burned, grown near the home and scattered by doors, and Kynes sells cut dried leaves and stems. Wikipedia says the Welsh Myddfai prescription hangs the leaves around the neck.
+    description: Cunningham has the herb burned, grown near the home, and scattered by doors, and Kynes sells cut dried leaves and stems. Wikipedia says the Welsh Myddfai prescription hangs the leaves around the neck.
     references:
       - source: cunningham-herbs
         locator: under "Betony, Wood"

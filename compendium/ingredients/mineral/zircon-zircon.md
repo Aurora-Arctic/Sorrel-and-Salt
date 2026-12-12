@@ -54,7 +54,7 @@ variants:
         supports:
           - form
   - form: Sand
-    description: Zircon's resistance to weathering, heat and chemical attack lets its grains survive into most sands and build up in heavy-mineral sand deposits, where it is mined commercially. Industry uses the grains chiefly to make ceramics opaque, and also in refractories, as an aggregate for foundry sand casting, and as the raw material for zirconium metal and zirconium dioxide.
+    description: Zircon's resistance to weathering, heat, and chemical attack lets its grains survive into most sands and build up in heavy-mineral sand deposits, where it is mined commercially. Industry uses the grains chiefly to make ceramics opaque, and also in refractories, as an aggregate for foundry sand casting, and as the raw material for zirconium metal and zirconium dioxide.
     references:
       - source: wikipedia-zircon
         nameBasis: stated

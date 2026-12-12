@@ -115,7 +115,7 @@ variants:
         supports:
           - form
   - form: Stem
-    description: 'Barley straw, the dried stalk, carries a charm of its own in Cunningham: to be rid of toothache, wind a straw about a stone while picturing the pain passing into it, then throw the stone into a river or other running water. Kynes records cereal straw in general used in Germany, Belgium, Ireland and England to foretell and to protect, and laid under the dead at Belgian, French and German funerals so that evil spirits stayed away.'
+    description: 'Barley straw, the dried stalk, carries a charm of its own in Cunningham: to be rid of toothache, wind a straw about a stone while picturing the pain passing into it, then throw the stone into a river or other running water. Kynes records cereal straw in general used in Germany, Belgium, Ireland, and England to foretell and to protect, and laid under the dead at Belgian, French, and German funerals so that evil spirits stayed away.'
     references:
       - source: cunningham-herbs
         locator: under "Barley"

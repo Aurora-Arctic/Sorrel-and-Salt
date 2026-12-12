@@ -72,7 +72,7 @@ variants:
           - description
           - colours
   - form: Root
-    description: The roots carry clusters of small, knobbly tubers that break off easily and grow into new plants. By the doctrine of signatures their likeness to piles marked the plant as a cure for them. In Scotland the roots, thought to look like cows' udders, were hung in barns so the cows would give more milk and the fairies would leave it alone. Mesolithic hunter-gatherers in Europe ate the roots boiled, fried or roasted.
+    description: The roots carry clusters of small, knobbly tubers that break off easily and grow into new plants. By the doctrine of signatures their likeness to piles marked the plant as a cure for them. In Scotland the roots, thought to look like cows' udders, were hung in barns so the cows would give more milk and the fairies would leave it alone. Mesolithic hunter-gatherers in Europe ate the roots boiled, fried, or roasted.
     references:
       - source: kynes-plants
         locator: under "Celandine"

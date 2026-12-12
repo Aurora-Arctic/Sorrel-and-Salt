@@ -125,7 +125,7 @@ variants:
           - description
           - colours
   - form: Leaf
-    description: Grieve records the green leaves used in the countryside for soothing poultices, laid on joints painful with rheumatism, sciatica or gout, and as the source of a good green dye that does not last; Wikipedia likewise notes the green dye and that it fades. Crushed, the leaves give off the unpleasant smell behind many of the plant's names.
+    description: Grieve records the green leaves used in the countryside for soothing poultices, laid on joints painful with rheumatism, sciatica, or gout, and as the source of a good green dye that does not last; Wikipedia likewise notes the green dye and that it fades. Crushed, the leaves give off the unpleasant smell behind many of the plant's names.
     colours:
       - green
     references:

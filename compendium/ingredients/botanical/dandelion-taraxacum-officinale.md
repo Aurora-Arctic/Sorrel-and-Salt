@@ -115,7 +115,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham dries, roasts and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.
+    description: Cunningham dries, roasts, and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.
     safetyNotes: Cunningham's health codes say the root should not be taken internally by anyone with blocked bile ducts or blocked intestines, and mark it as a "Gi irritant".
     references:
       - source: cunningham-herbs
@@ -188,7 +188,7 @@ variants:
           - description
           - colours
   - form: Seed
-    description: The seed head is for wishes and messages. Cunningham blows the seeds towards a loved one while picturing the message, and Kynes picks a seed head on a moonlit night so the moon will aid the wish; a single drifting seed was caught, wished upon and let go.
+    description: The seed head is for wishes and messages. Cunningham blows the seeds towards a loved one while picturing the message, and Kynes picks a seed head on a moonlit night so the moon will aid the wish; a single drifting seed was caught, wished upon, and let go.
     references:
       - source: cunningham-herbs
         locator: under "Dandelion"

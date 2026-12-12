@@ -99,7 +99,7 @@ variants:
           - description
           - colours
   - form: Leaf
-    description: 'The young leaves are eaten raw or cooked: steamed with garlic and tomatoes in Morocco, Tunisia and Palestine, and stewed in Egypt as khobeiza. Herbalists lay them on the skin in poultices to soften it. Cunningham steeps leaves and stems in vegetable shortening for a protective ointment, and Kynes burns a couple of leaves in the cauldron to counter hexes.'
+    description: 'The young leaves are eaten raw or cooked: steamed with garlic and tomatoes in Morocco, Tunisia, and Palestine, and stewed in Egypt as khobeiza. Herbalists lay them on the skin in poultices to soften it. Cunningham steeps leaves and stems in vegetable shortening for a protective ointment, and Kynes burns a couple of leaves in the cauldron to counter hexes.'
     references:
       - source: ahpa-safety
         locator: p. 546

@@ -115,7 +115,7 @@ variants:
           - safetyNotes
           - description
   - form: Powder
-    description: Cunningham adds the powder to sachets and sprinkles it on sheets, clothing and the body, and says it is sometimes known as Love Drawing Powder.
+    description: Cunningham adds the powder to sachets and sprinkles it on sheets, clothing, and the body, and says it is sometimes known as Love Drawing Powder.
     references:
       - source: cunningham-herbs
         locator: under "Orris"

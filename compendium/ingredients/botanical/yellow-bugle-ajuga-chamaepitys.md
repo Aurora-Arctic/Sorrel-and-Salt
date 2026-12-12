@@ -31,7 +31,7 @@ references:
       - safetyNotes
 variants:
   - form: Leaf
-    description: Grieve gives the leaves as the part used. She says ground pine has stimulant, diuretic and emmenagogue action, is considered a good remedy with other herbs for gout and rheumatism and useful in female disorders, and gives an infusion of 1 oz of the dried herb to 1 pint of boiling water, taken in tablespoonful doses.
+    description: Grieve gives the leaves as the part used. She says ground pine has stimulant, diuretic, and emmenagogue action, is considered a good remedy with other herbs for gout and rheumatism and useful in female disorders, and gives an infusion of 1 oz of the dried herb to 1 pint of boiling water, taken in tablespoonful doses.
     references:
       - source: grieve-bugle-yellow
         nameBasis: stated

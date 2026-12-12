@@ -17,7 +17,7 @@ references:
       - safetyNotes
 variants:
   - form: Leaf
-    description: Eaten as a leaf vegetable. Fresh leaves are high in provitamin A, vitamins B and C, protein and minerals.
+    description: Eaten as a leaf vegetable. Fresh leaves are high in provitamin A, vitamins B and C, protein, and minerals.
     safetyNotes: Large quantities of uncooked leaves or raw juice have been associated with lung damage.
     references:
       - source: wikipedia-phyllanthus-androgynus

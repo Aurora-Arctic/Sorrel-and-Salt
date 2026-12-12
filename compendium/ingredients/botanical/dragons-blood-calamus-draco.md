@@ -98,7 +98,7 @@ variants:
           - form
           - colours
   - form: Powder
-    description: Ground, the resin gives a deep crimson powder, and Grieve lists a reddish powder among the forms in which it reaches market. Cunningham mixes powdered dragon's blood with sugar and salt, seals it in a bottle and hides it in the house to quieten a noisy household.
+    description: Ground, the resin gives a deep crimson powder, and Grieve lists a reddish powder among the forms in which it reaches market. Cunningham mixes powdered dragon's blood with sugar and salt, seals it in a bottle, and hides it in the house to quieten a noisy household.
     colours:
       - red
     references:

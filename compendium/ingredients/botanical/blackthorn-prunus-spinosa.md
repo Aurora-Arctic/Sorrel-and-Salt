@@ -92,7 +92,7 @@ references:
       - safetyNotes
 variants:
   - form: Fruit
-    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran and other liqueurs and makes jams and wines; a sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
+    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran, and other liqueurs and makes jams and wines; a sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
     colours:
       - black
     references:
@@ -161,7 +161,7 @@ variants:
           - form
           - description
   - form: Flower
-    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides and bowels.
+    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides, and bowels.
     safetyNotes: The fresh flower holds cyanogenic glycosides, and Cunningham marks fresh flowers as not for internal use.
     references:
       - source: ahpa-safety
@@ -183,7 +183,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: cd02ef03de57b8ce6ca1e592e795a6e7c90ca65d98416905d6b98191a9ebe3be
 ---
 
 # Blackthorn

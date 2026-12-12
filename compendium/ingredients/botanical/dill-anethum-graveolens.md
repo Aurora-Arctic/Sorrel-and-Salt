@@ -116,7 +116,7 @@ variants:
         supports:
           - form
   - form: Seed
-    description: The seeds taste like caraway but are smaller, flatter and lighter. Northcote reports the belief that the name comes from a Norse word meaning to dull, because the seeds were given to babies to send them to sleep, and in India they have traditionally been taken to encourage milk in nursing mothers. Because the plant sets so much seed, Cunningham uses dill in money spells.
+    description: The seeds taste like caraway but are smaller, flatter, and lighter. Northcote reports the belief that the name comes from a Norse word meaning to dull, because the seeds were given to babies to send them to sleep, and in India they have traditionally been taken to encourage milk in nursing mothers. Because the plant sets so much seed, Cunningham uses dill in money spells.
     references:
       - source: northcote-herbs
         locator: p. 23

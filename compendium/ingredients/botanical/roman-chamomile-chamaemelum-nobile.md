@@ -134,7 +134,7 @@ variants:
           - description
           - colours
   - form: Herb
-    description: Grieve records the whole herb used mainly for herb beers, and also infused and cooled as a lotion for toothache, earache and neuralgia, or applied in hot fomentations.
+    description: Grieve records the whole herb used mainly for herb beers, and also infused and cooled as a lotion for toothache, earache, and neuralgia, or applied in hot fomentations.
     references:
       - source: grieve-chamomiles
         nameBasis: unaudited

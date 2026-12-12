@@ -74,7 +74,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The medicinal part is the root and rhizome, lifted in autumn from plants several years old, stripped of its bark, cut into pieces and dried; Grieve describes the pieces strung on cords to dry, then sold in brownish-yellow lumps with a network of white lines. Cunningham has a piece of the root worn at the neck against stomach pains.
+    description: The medicinal part is the root and rhizome, lifted in autumn from plants several years old, stripped of its bark, cut into pieces, and dried; Grieve describes the pieces strung on cords to dry, then sold in brownish-yellow lumps with a network of white lines. Cunningham has a piece of the root worn at the neck against stomach pains.
     colours:
       - brown
       - yellow

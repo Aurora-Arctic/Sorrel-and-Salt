@@ -71,7 +71,7 @@ variants:
         supports:
           - description
   - form: Seed
-    description: The seeds are hard and about the size of a pea. They ripen inside the spadix and drop onto the mud, where birds, small animals and floods carry them away. Grieve counts them stronger in effect than the root and slower to lose their virtue; they taste acrid and give off the plant's foetid smell only when bruised.
+    description: The seeds are hard and about the size of a pea. They ripen inside the spadix and drop onto the mud, where birds, small animals, and floods carry them away. Grieve counts them stronger in effect than the root and slower to lose their virtue; they taste acrid and give off the plant's foetid smell only when bruised.
     references:
       - source: grieve-skunk-cabbage
         nameBasis: unaudited

@@ -44,7 +44,7 @@ variants:
         supports:
           - form
   - form: Bell
-    description: For a money ritual, Cunningham empowers eight small brass bells and eight green candles at sunrise, sets the candles in a rough square and rings each bell over each candle while visualising.
+    description: For a money ritual, Cunningham empowers eight small brass bells and eight green candles at sunrise, sets the candles in a rough square, and rings each bell over each candle while visualising.
     references:
       - source: cunningham-crystals
         locator: p. 154
@@ -62,7 +62,7 @@ variants:
           - form
           - description
   - form: Nail
-    description: 'Brass pins turn up in witch bottles: one bottle found buried at a house threshold in Cornwall was analysed and held urine, a little alcohol and a human hair, along with brass pins from the late 1840s.'
+    description: 'Brass pins turn up in witch bottles: one bottle found buried at a house threshold in Cornwall was analysed and held urine, a little alcohol, and a human hair, along with brass pins from the late 1840s.'
     references:
       - source: wikipedia-witch-bottle
         nameBasis: unaudited

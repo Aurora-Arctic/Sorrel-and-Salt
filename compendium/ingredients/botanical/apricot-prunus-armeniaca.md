@@ -154,7 +154,7 @@ variants:
           - safetyNotes
           - toxic
   - form: Oil
-    description: The fixed oil pressed from the kernels, which Kynes lists as apricot kernel oil and Grieve says usually went on sale under the name peach kernel oil. Grieve describes it as very like almond oil and used in its place, prized in cosmetics for softening the skin and in soaps and cold creams. In seventeenth-century England apricot oil was used in herbal treatments for tumours, swellings and ulcers.
+    description: The fixed oil pressed from the kernels, which Kynes lists as apricot kernel oil and Grieve says usually went on sale under the name peach kernel oil. Grieve describes it as very like almond oil and used in its place, prized in cosmetics for softening the skin and in soaps and cold creams. In seventeenth-century England apricot oil was used in herbal treatments for tumours, swellings, and ulcers.
     safetyNotes: The oil pressed from apricot kernels contains no cyanogenic glycosides.
     references:
       - source: grieve-apricot

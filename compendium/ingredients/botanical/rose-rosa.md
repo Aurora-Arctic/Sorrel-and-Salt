@@ -124,7 +124,7 @@ variants:
           - description
           - categories
   - form: Petal
-    description: Rose petals flavour food, teas and preserves, and dried red rose petals were long official in pharmacopoeias, latterly mostly for their scent. Cunningham adds petals to healing spells and mixtures, and sprinkles them round the house to calm stress and household upheaval.
+    description: Rose petals flavour food, teas, and preserves, and dried red rose petals were long official in pharmacopoeias, latterly mostly for their scent. Cunningham adds petals to healing spells and mixtures, and sprinkles them round the house to calm stress and household upheaval.
     categories:
       - Healing
     references:

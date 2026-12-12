@@ -73,7 +73,7 @@ variants:
           - form
           - description
   - form: Bead
-    description: Agate is widely cut into beads. In the nineteenth century the workshops of Idar-Oberstein in Germany worked out ways of staining agate, soaking it in dye, sugar or metal-salt solutions and often heating it afterwards, and sold the coloured beads around the world. In the 1939–45 war, beads of black agate from Queensland were used in the instruments of military planes that show turning and banking.
+    description: Agate is widely cut into beads. In the nineteenth century the workshops of Idar-Oberstein in Germany worked out ways of staining agate, soaking it in dye, sugar, or metal-salt solutions and often heating it afterwards, and sold the coloured beads around the world. In the 1939–45 war, beads of black agate from Queensland were used in the instruments of military planes that show turning and banking.
     references:
       - source: wikipedia-agate
         nameBasis: stated

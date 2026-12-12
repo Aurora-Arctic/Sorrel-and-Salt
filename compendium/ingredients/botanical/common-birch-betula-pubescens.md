@@ -81,7 +81,7 @@ variants:
         supports:
           - form
   - form: Sap
-    description: Grieve says 16 to 18 gallons of sap may be drawn from one large tree and that a moderate tapping does no harm. Wikipedia says the rising sap in spring makes drinks, wines and ales.
+    description: Grieve says 16 to 18 gallons of sap may be drawn from one large tree and that a moderate tapping does no harm. Wikipedia says the rising sap in spring makes drinks, wines, and ales.
     references:
       - source: grieve-birch-common
         nameBasis: resolved

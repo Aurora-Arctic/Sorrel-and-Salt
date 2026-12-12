@@ -105,7 +105,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: 'Two oils come from the tree: oil of bigarade from the peel, and neroli, distilled from the flowers and a chief ingredient of eau de Cologne. The peel oil flavours ice creams, sweets, drinks of every kind and medicines, an oil from the dried unripe peel goes into Curaçao liqueur, and neroli is used in perfume.'
+    description: 'Two oils come from the tree: oil of bigarade from the peel, and neroli, distilled from the flowers and a chief ingredient of eau de Cologne. The peel oil flavours ice creams, sweets, drinks of every kind, and medicines, an oil from the dried unripe peel goes into Curaçao liqueur, and neroli is used in perfume.'
     references:
       - source: grieve-orange-sweet
         nameBasis: unaudited

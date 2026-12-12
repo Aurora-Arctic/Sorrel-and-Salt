@@ -102,7 +102,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: The essential oil is steam-distilled from the flowering leaves and tops. It is yellowish and turns brown with age, and its constituents include borneol, camphor and pinene.
+    description: The essential oil is steam-distilled from the flowering leaves and tops. It is yellowish and turns brown with age, and its constituents include borneol, camphor, and pinene.
     colours:
       - yellow
     references:

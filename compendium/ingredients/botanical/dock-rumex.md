@@ -90,7 +90,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: Young dock leaves can be cooked as a pot-herb, though they are not very palatable and are slightly laxative. Grieve records the leaves of the round-leaved dock used as a country remedy for burns, blisters and nettle stings, the last with a rhyme that gave rise to the saying 'In dock, out nettle'.
+    description: Young dock leaves can be cooked as a pot-herb, though they are not very palatable and are slightly laxative. Grieve records the leaves of the round-leaved dock used as a country remedy for burns, blisters, and nettle stings, the last with a rhyme that gave rise to the saying 'In dock, out nettle'.
     references:
       - source: grieve-docks
         nameBasis: unaudited
@@ -106,7 +106,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 637e0fd610fd5f978188e79fb7fc4860e1c7b7b80748248fe80e2c58cdb4fc21
 ---
 
 # Dock

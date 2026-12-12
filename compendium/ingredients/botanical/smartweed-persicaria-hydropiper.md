@@ -33,7 +33,7 @@ references:
       - safetyNotes
 variants:
   - form: Herb
-    description: Grieve gives the whole herb and leaves as the parts used. She calls it stimulant, diuretic, diaphoretic, and emmenagogue, gives a cold water infusion for gravel, colds and coughs, and says the fresh leaves, bruised with mayweed and a few drops of oil of turpentine, make a speedy vesicant (a blistering agent).
+    description: Grieve gives the whole herb and leaves as the parts used. She calls it stimulant, diuretic, diaphoretic, and emmenagogue, gives a cold water infusion for gravel, colds, and coughs, and says the fresh leaves, bruised with mayweed and a few drops of oil of turpentine, make a speedy vesicant (a blistering agent).
     safetyNotes: Grieve calls the plant's medicinal properties irritant.
     references:
       - source: grieve-smartweed
@@ -45,7 +45,7 @@ variants:
           - description
           - safetyNotes
   - form: Leaf
-    description: Wikipedia says the leaves of cultivated plants are eaten as a vegetable in Japan, where young red sprouts garnish sashimi, tempura and sushi, and the leaves are chopped into the vinegar sauce tade-zu. It says wild plants are far more pungent.
+    description: Wikipedia says the leaves of cultivated plants are eaten as a vegetable in Japan, where young red sprouts garnish sashimi, tempura, and sushi, and the leaves are chopped into the vinegar sauce tade-zu. It says wild plants are far more pungent.
     references:
       - source: wikipedia-persicaria-hydropiper
         nameBasis: stated

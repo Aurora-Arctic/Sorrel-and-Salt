@@ -95,7 +95,7 @@ variants:
           - form
           - description
   - form: Wood
-    description: The wood, hard and dense, is used in place of the leaves in protective amulets, and in daily life for mallets, tool handles and butcher's blocks.
+    description: The wood, hard and dense, is used in place of the leaves in protective amulets, and in daily life for mallets, tool handles, and butcher's blocks.
     references:
       - source: cunningham-herbs
         locator: under "Dogwood"

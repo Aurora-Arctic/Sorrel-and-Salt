@@ -28,7 +28,7 @@ references:
       - folkNames
 variants:
   - form: Bark
-    description: Grieve gives the inner bark of the tree and the root as parts used. She calls the bark antispasmodic, cardiac depressant and astringent, says the bark has a nauseating, bitter taste and a sickening odour when fresh, and says that in China it is popular for dysentery and other bowel complaints. She adds that the resin purges but rarely acts as an anthelmintic.
+    description: Grieve gives the inner bark of the tree and the root as parts used. She calls the bark antispasmodic, cardiac depressant, and astringent, says the bark has a nauseating, bitter taste and a sickening odour when fresh, and says that in China it is popular for dysentery and other bowel complaints. She adds that the resin purges but rarely acts as an anthelmintic.
     safetyNotes: Grieve says the vapours of the evaporating extract have a prostrating effect and that the powder or extract is disagreeable and nauseating.
     references:
       - source: grieve-tree-of-heaven

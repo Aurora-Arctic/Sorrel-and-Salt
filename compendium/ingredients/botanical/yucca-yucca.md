@@ -90,7 +90,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: 'Fibres pulled from the leaves are twisted into hoops, wreaths and crosses: Cunningham describes a cross on the hearth against evil, and Kynes a protective door wreath, or two leaves hung crossed like swords.'
+    description: 'Fibres pulled from the leaves are twisted into hoops, wreaths, and crosses: Cunningham describes a cross on the hearth against evil, and Kynes a protective door wreath, or two leaves hung crossed like swords.'
     categories:
       - Protection
     references:
