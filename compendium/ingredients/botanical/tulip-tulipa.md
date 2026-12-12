@@ -70,10 +70,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: faa58c8fabc8beb576d9a105d29d6499ffec1bcf33416de91709cebf199f1704
-overwriteEditor: true
 ---
 
 # Tulip
 
-Tulips are spring-blooming perennial bulb plants of the genus Tulipa, in the lily family, Liliaceae. Wikipedia says their flowers are usually large, showy and brightly coloured, and that tuliposides and tulipalins found in tulips are responsible for allergies. Cunningham calls the tulip feminine, with Venus and earth, and lists prosperity, love and protection. He has the flower worn against poverty and bad luck in general, notes that the word tulip means turban and that the flower is often worn in the turban in Middle Eastern countries for protection, and has tulips placed on the altar during love spells. Kynes also gives earth and Venus, and lists a long run of powers that include abundance, courage, fertility, love and peace.
+Tulips are spring-blooming perennial bulb plants of the genus Tulipa, in the lily family, Liliaceae. Wikipedia says their flowers are usually large, showy, and brightly coloured, and that tuliposides and tulipalins found in tulips are responsible for allergies. Cunningham calls the tulip feminine, with Venus and earth, and lists prosperity, love, and protection. He has the flower worn against poverty and bad luck in general, notes that the word tulip means turban and that the flower is often worn in the turban in Middle Eastern countries for protection, and has tulips placed on the altar during love spells. Kynes also gives earth and Venus, and lists a long run of powers that include abundance, courage, fertility, love, and peace.

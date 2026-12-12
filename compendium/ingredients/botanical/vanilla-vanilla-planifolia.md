@@ -96,10 +96,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 07728426604c0b79110f8947b807dfb58b4ed1d8acf9d84f43bbcc1f4c33fe4b
-overwriteEditor: true
 ---
 
 # Vanilla
 
-Vanilla planifolia is a vanilla orchid native to Mexico, Central America, Colombia and Brazil, and was first scientifically named in 1808, according to Wikipedia. Kynes calls it also Bourbon vanilla, flat-leaved vanilla and Mexican vanilla, and gives water, Libra, Scorpio, Taurus and Venus. Her powers include harmony, inspiration, love, peace and success, and she sells a flower essence, whole or powdered beans, an absolute and an extract. Cunningham calls the plant feminine, with Venus and water, and lists love, lust and mental powers. He gives the folk names Banilje and Tlilxochitl. Cunningham heads his entry with two names for the plant and a third species. Kynes and Wikipedia both record that handling the plant can irritate the skin, as set out in the safety notes.
+Vanilla planifolia is a vanilla orchid native to Mexico, Central America, Colombia, and Brazil, and was first scientifically named in 1808, according to Wikipedia. Kynes calls it also Bourbon vanilla, flat-leaved vanilla, and Mexican vanilla, and gives water, Libra, Scorpio, Taurus, and Venus. Her powers include harmony, inspiration, love, peace, and success, and she sells a flower essence, whole or powdered beans, an absolute, and an extract. Cunningham calls the plant feminine, with Venus and water, and lists love, lust, and mental powers. He gives the folk names Banilje and Tlilxochitl. Cunningham heads his entry with two names for the plant and a third species. Kynes and Wikipedia both record that handling the plant can irritate the skin, as set out in the safety notes.

@@ -33,7 +33,7 @@ references:
       - description
 variants:
   - form: Flower
-    description: Cunningham has the fresh flowers worn or carried for friendship, truth, chastity, courage and strength.
+    description: Cunningham has the fresh flowers worn or carried for friendship, truth, chastity, courage, and strength.
     references:
       - source: cunningham-herbs
         locator: under "Sweetpea"; p. 266
@@ -41,9 +41,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: a88888bd539f8cca9c5e4cc10ec71e07c290ec3b8abc1b17dbc783afcb61c260
 ---
 
 # Sweet Pea
 
-The sweet pea is a scented annual climber of the pea family, native to Sicily, southern Italy and the Aegean Islands. Cunningham gives it a feminine, Venus, water character and the powers friendship, chastity, courage and strength. Fresh flowers worn attract people and friendships, carried or held they make everyone tell the truth, they preserve chastity in the bedroom, and worn they give courage and strength. His health key marks it D+ and X, meaning not to be taken internally in high doses and not recommended for internal use. Wikipedia adds that seeds of the genus Lathyrus are toxic if eaten in quantity. Both are set out in the safety notes. Neither statement is made about this species alone by Wikipedia, so the toxic flag is not set.
+The sweet pea is a scented annual climber of the pea family, native to Sicily, southern Italy, and the Aegean Islands. Cunningham gives it a feminine, Venus, water character and the powers friendship, chastity, courage, and strength. Fresh flowers worn attract people and friendships, carried or held they make everyone tell the truth, they preserve chastity in the bedroom, and worn they give courage, and strength. His health key marks it D+ and X, meaning not to be taken internally in high doses and not recommended for internal use. Wikipedia adds that seeds of the genus Lathyrus are toxic if eaten in quantity. Both are set out in the safety notes. Neither statement is made about this species alone by Wikipedia, so the toxic flag is not set.
