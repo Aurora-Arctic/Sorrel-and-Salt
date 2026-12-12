@@ -182,7 +182,7 @@ jobs:
       # no other run can read, uploaded after the tests (MB.235).
       - name: Restore Next.js e2e build cache
         id: e2e-cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /app/.next-e2e/cache
           key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
@@ -268,7 +268,7 @@ jobs:
       # and an exact hit has nothing new to save.
       - name: Save Next.js e2e build cache
         if: inputs.build-only && matrix.shard == 1 && steps.e2e-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /app/.next-e2e/cache
           key: ${{ steps.e2e-cache.outputs.cache-primary-key }}
@@ -278,7 +278,7 @@ jobs:
       # playwright-coverage.yml merges them.
       - name: Upload coverage artifact
         if: always() && !inputs.build-only
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-coverage-${{ inputs.suite == 'stories' && 'stories' || 'gate' }}-${{ matrix.shard }}
           path: /app/.reports/coverage-e2e/
@@ -289,7 +289,7 @@ jobs:
       # The name carries the suite: the two run in one workflow.
       - name: Upload blob report
         if: always() && !inputs.build-only
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-blob-${{ inputs.suite }}-${{ matrix.shard }}
           path: /app/.reports/blob-report/
@@ -298,7 +298,7 @@ jobs:
       # The slot servers' logs, which a blob does not hold.
       - name: Upload server logs
         if: failure() || steps.run.outcome == 'failure'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-servers-${{ inputs.suite }}-${{ matrix.shard }}
           path: /app/.reports/e2e-servers/

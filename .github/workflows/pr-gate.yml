@@ -172,14 +172,14 @@ jobs:
 
       - name: Checkout the stack's head with its history
         if: steps.stack.outputs.role == 'top'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Determine changed-file categories
         if: steps.stand-down.outputs.stand-down != 'true'
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           # The PR files API lists a layer's own files. An empty token and a

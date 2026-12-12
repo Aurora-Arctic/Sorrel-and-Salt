@@ -401,7 +401,7 @@ jobs:
       # pass/fail vocabulary cannot say. The script checks for a PR number
       # itself, so the summary still appears under `act`.
       - name: Summarize and comment audit results
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PR_NUMBER: ${{ inputs.pr-number }}
         with:
