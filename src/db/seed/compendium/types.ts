@@ -237,8 +237,6 @@ export interface SeedCompendiumReport {
   pending: EntryOutcome[];
   /** Entries a curator soft-deleted, which the seed never revives. */
   retired: string[];
-  /** Rows with no stored hash that took the conversion manifest's hash as their baseline. */
-  adopted: EntryOutcome[];
   refused: RefusedEntry[];
   kept: KeptCitation[];
 }
