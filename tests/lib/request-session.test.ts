@@ -54,6 +54,7 @@ const {
   linkedAccounts,
   requireAdminSession,
   requireCuratorSession,
+  requireStaffHelpSession,
   requireCovenMembership,
   requireSession,
   requireSignedIn,
@@ -538,6 +539,30 @@ describe('a staff account without a second factor', () => {
     // The session itself is admitted, so the redirect is the guard's.
     await expect(requireSession()).resolves.toMatchObject({ userId: USER_ID });
     await expect(guard()).rejects.toThrow(GATE);
+  });
+
+  it.each([
+    ['a keeper', 'admin'],
+    ['a curator', 'curator'],
+  ] as const)(
+    'requireStaffHelpSession admits %s held back, where requireCuratorSession does not',
+    async (_who, role) => {
+      getSessionMock.mockResolvedValue(gated(role));
+      requestHeaders.set(RETURN_PATH_HEADER, '/keepers');
+      await expect(requireCuratorSession()).rejects.toThrow(GATE);
+
+      await expect(requireStaffHelpSession()).resolves.toEqual({
+        userId: USER_ID,
+        role: 'user',
+        awaitingSecondFactor: role,
+      });
+    },
+  );
+
+  it('answers a signed-in user who holds no site role at requireStaffHelpSession with the forbidden page', async () => {
+    getSessionMock.mockResolvedValue(betterAuthSession('user'));
+
+    await expect(requireStaffHelpSession()).rejects.toThrow('forbidden');
   });
 
   // A second step would not make a curator a keeper.

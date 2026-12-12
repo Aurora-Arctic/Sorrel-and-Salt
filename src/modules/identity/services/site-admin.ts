@@ -57,3 +57,15 @@ export function assertSiteAdmin(
   if (!isSiteAdmin(session)) throw new Forbidden(reason);
   return { userId: session.userId } as SiteAdmin;
 }
+
+/**
+ * The read check for staff help, which an account held back for want of a second step may pass, by the role it holds. Every write keeps
+ * `assertCurator` or `assertSiteAdmin` (claude-docs/auth/two-factor.md, "Staff need a second step").
+ *
+ * @throws {Forbidden} the email address is unverified, or the role held is neither `curator` nor `admin`.
+ */
+export function assertStaffHelpReader(session: Session): void {
+  refuseUnverified(session);
+  if (!curates(session.awaitingSecondFactor ?? session.role))
+    throw new Forbidden('Only a Curator may do this');
+}

@@ -7,7 +7,7 @@ import { hrefs } from '../../../../support/links';
 import {
   getSession,
   requireAdminSession,
-  requireCuratorSession,
+  requireStaffHelpSession,
   requireSession,
   sessionIsVerified,
 } from '../../../../support/request-session';
@@ -115,7 +115,7 @@ const linkHrefs = () => hrefs(screen.queryAllByRole('link'));
 
 beforeEach(() => {
   vi.clearAllMocks();
-  requireCuratorSession.mockResolvedValue(CURATOR);
+  requireStaffHelpSession.mockResolvedValue(CURATOR);
   readHelpGlossary.mockResolvedValue([]);
   getSession.mockResolvedValue(CURATOR);
   sessionIsVerified.mockResolvedValue(true);
@@ -131,12 +131,12 @@ describe('every staff help page runs the curation guard before it reads', () => 
   ];
 
   it.each(pages)('%s reads nothing when the guard refuses', async (_, load, props) => {
-    requireCuratorSession.mockRejectedValue(REFUSED);
+    requireStaffHelpSession.mockRejectedValue(REFUSED);
     const { default: Page } = await load();
 
     await expect(Page(props)).rejects.toBe(REFUSED);
 
-    expect(requireCuratorSession).toHaveBeenCalledTimes(1);
+    expect(requireStaffHelpSession).toHaveBeenCalledTimes(1);
     expect(listStaffHelpArticles).not.toHaveBeenCalled();
     expect(readStaffHelpArticle).not.toHaveBeenCalled();
     expect(readHelpArticle).not.toHaveBeenCalled();
@@ -164,7 +164,7 @@ describe('/help/staff', () => {
   });
 
   it("lists the reader's top-level staff and keeper articles under /help/staff and their FAQ entries", async () => {
-    requireCuratorSession.mockResolvedValue(KEEPER);
+    requireStaffHelpSession.mockResolvedValue(KEEPER);
     listStaffHelpArticles.mockResolvedValue(
       entries([
         row('testwort-vocabularies'),
@@ -202,7 +202,7 @@ describe('/help/staff', () => {
   // The read leaves the public rows out in SQL, so the row cap counts staff and keeper rows only; a filter in the
   // page would apply after the cap, where public rows ranked first could crowd them out.
   it('asks for the read without public rows, and draws every row that read answers', async () => {
-    requireCuratorSession.mockResolvedValue(KEEPER);
+    requireStaffHelpSession.mockResolvedValue(KEEPER);
     listStaffHelpArticles.mockResolvedValue(
       entries([
         row('testwort-vocabularies'),
@@ -281,7 +281,7 @@ describe('/help/staff/[slug]', () => {
 
     await expect(Page(article('testwort-public-guide'))).rejects.toThrow('NEXT_NOT_FOUND');
     // Why the 404 means something: the reader is a curator and the finder answered the row.
-    expect(requireCuratorSession).toHaveBeenCalled();
+    expect(requireStaffHelpSession).toHaveBeenCalled();
     expect(readStaffHelpArticle).toHaveBeenCalledWith(CURATOR, 'testwort-public-guide');
     expect(permanentRedirect).not.toHaveBeenCalled();
   });

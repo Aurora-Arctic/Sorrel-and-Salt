@@ -5,7 +5,12 @@ import { forbidden, notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { type CovenMembership, membershipBySlug } from '@/modules/coven';
 import { currentAgreementVersion } from '@/modules/documents';
-import { assertCurator, assertSiteAdmin, standingAccessPause } from '@/modules/identity';
+import {
+  assertCurator,
+  assertSiteAdmin,
+  assertStaffHelpReader,
+  standingAccessPause,
+} from '@/modules/identity';
 import { agreementIsCurrent } from './agreement-version';
 import { auth } from './auth';
 import { ACCESS_PAUSED_PATH, covenPausedPath, isPausedViewPage } from './access-paused';
@@ -183,6 +188,9 @@ export const requireAdminSession = (): Promise<Session> => requireRole(assertSit
 
 /** The people pages call `requireAdminSession()`, which a curator fails (claude-docs/auth/admin-guard.md, "The curator guard"). */
 export const requireCuratorSession = (): Promise<Session> => requireRole(assertCurator);
+
+/** Staff help reads as the role an account held back for a second step holds; its writes and the other staff pages still refuse it. */
+export const requireStaffHelpSession = (): Promise<Session> => requireRole(assertStaffHelpReader);
 
 // One lookup per slug per request, however many layouts and pages ask.
 const covenOf = cache(async (slug: string) => membershipBySlug(await requireSession(), slug));

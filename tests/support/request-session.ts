@@ -15,6 +15,7 @@ export const requireSignedIn = vi.fn();
 export const requireSession = vi.fn();
 export const requireAdminSession = vi.fn();
 export const requireCuratorSession = vi.fn();
+export const requireStaffHelpSession = vi.fn();
 export const requireCovenMembership = vi.fn();
 export const linkedAccounts = vi.fn();
 export const hasPassword = vi.fn();

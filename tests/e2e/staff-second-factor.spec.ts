@@ -81,15 +81,22 @@ test.describe('a staff account without a second factor', () => {
     }
   });
 
-  for (const path of ['/curator', '/help/staff']) {
-    test(`a curator opening ${path} lands on the second-factor page`, async ({ page }) => {
-      await signInStaff(page, 'curator', { twoFactor: false, providers: ['credential'] });
+  test('a curator opening /curator lands on the second-factor page', async ({ page }) => {
+    await signInStaff(page, 'curator', { twoFactor: false, providers: ['credential'] });
 
-      await page.goto(path);
+    await page.goto('/curator');
 
-      await expect(page).toHaveURL((url) => url.pathname === GATE);
-    });
-  }
+    await expect(page).toHaveURL((url) => url.pathname === GATE);
+  });
+
+  test('a curator opening /help/staff reads Staff Help and stays there', async ({ page }) => {
+    await signInStaff(page, 'curator', { twoFactor: false, providers: ['credential'] });
+
+    await page.goto('/help/staff');
+
+    await expect(page).toHaveURL((url) => url.pathname === '/help/staff');
+    await expect(page.getByRole('heading', { level: 1, name: 'Staff Help' })).toBeVisible();
+  });
 
   test('a keeper with no password is offered a passkey and a password, not two-factor', async ({
     page,
