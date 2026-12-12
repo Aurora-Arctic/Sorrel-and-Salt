@@ -20,7 +20,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: Leaf juice was used on cuts, cracks and sores. An infusion was taken for diarrhoea and used to bathe cuts, and leaves rubbed soft were applied as an ointment to cracked or sore hands.
+    description: Leaf juice was used on cuts, cracks, and sores. An infusion was taken for diarrhoea and used to bathe cuts, and leaves rubbed soft were applied as an ointment to cracked or sore hands.
     references:
       - source: wikipedia-cordyline-australis
         nameBasis: stated

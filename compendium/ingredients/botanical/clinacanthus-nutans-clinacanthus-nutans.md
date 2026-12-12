@@ -18,7 +18,7 @@ references:
       - folkNames
 variants:
   - form: Herb
-    description: The plant is used in the traditional herbal medicines of Malaysia, Indonesia, Thailand and China for skin rashes, insect and snake bites, herpes simplex lesions, diabetes, and gout.
+    description: The plant is used in the traditional herbal medicines of Malaysia, Indonesia, Thailand, and China for skin rashes, insect and snake bites, herpes simplex lesions, diabetes, and gout.
     references:
       - source: wikipedia-clinacanthus-nutans
         nameBasis: stated

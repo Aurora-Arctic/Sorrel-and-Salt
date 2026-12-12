@@ -20,7 +20,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: Grieve gives the herb as the part used, as a diuretic, demulcent, and refrigerant for gravel, stone, dropsy and bladder and kidney complaints. She gives an infusion of a handful of herb to a pint of boiling water, taken in half-teacupful doses, and a fluid extract dose of 1 drachm.
+    description: Grieve gives the herb as the part used, as a diuretic, demulcent, and refrigerant for gravel, stone, dropsy, and bladder and kidney complaints. She gives an infusion of a handful of herb to a pint of boiling water, taken in half-teacupful doses, and a fluid extract dose of 1 drachm.
     references:
       - source: grieve-parsley-piert
         nameBasis: stated

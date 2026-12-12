@@ -102,7 +102,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: The shiny green leaves go into salads, soups and broths; in Romania they are as favoured a seasoning for broths as parsley or dill. In Ukraine an infusion of the leaves was used as a hair rinse to attract men.
+    description: The shiny green leaves go into salads, soups, and broths; in Romania they are as favoured a seasoning for broths as parsley or dill. In Ukraine an infusion of the leaves was used as a hair rinse to attract men.
     colours:
       - green
     references:

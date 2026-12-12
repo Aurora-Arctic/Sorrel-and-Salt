@@ -17,7 +17,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: The aromatic leaves, buds and new twigs are made into a tea.
+    description: The aromatic leaves, buds, and new twigs are made into a tea.
     references:
       - source: wikipedia-lindera-benzoin
         nameBasis: stated

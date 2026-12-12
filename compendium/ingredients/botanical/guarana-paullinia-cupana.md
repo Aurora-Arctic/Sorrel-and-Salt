@@ -31,7 +31,7 @@ references:
       - safetyNotes
 variants:
   - form: Seed
-    description: 'Grieve names the prepared, crushed seeds as the part used: shelled, washed, roasted, pounded and made into a dough with water, rolled into sticks and dried. A beverage is made by grating the stick into sugar and water. The AHPA handbook lists the seed.'
+    description: 'Grieve names the prepared, crushed seeds as the part used: shelled, washed, roasted, pounded and made into a dough with water, rolled into sticks, and dried. A beverage is made by grating the stick into sugar and water. The AHPA handbook lists the seed.'
     references:
       - source: grieve-guarana
         nameBasis: stated

@@ -41,6 +41,6 @@ Tephrosia purpurea is a flowering plant in the pea family, Fabaceae, growing in 
 
 #### Edit Notes for Claude
 
-Folk names: the page prints the Arabic, Bedouin and Sudanese names in a paragraph that follows its discussion of the subspecies apollinea, but says "the species carries" them. I recorded them as the species'.
+Folk names: the page prints the Arabic, Bedouin, and Sudanese names in a paragraph that follows its discussion of the subspecies apollinea, but says "the species carries" them. I recorded them as the species'.
 
 Toxic flag: set from the page's goat study. The owner's meaning of the flag names people or pets; the page names goats. I recommend the owner confirm the flag.

@@ -39,7 +39,7 @@ references:
       - description
 variants:
   - form: Whole
-    description: Cunningham records the plant itself, and says Italian magical thought holds that keeping any part of it in the house brings sickness, disgrace and misfortune.
+    description: Cunningham records the plant itself, and says Italian magical thought holds that keeping any part of it in the house brings sickness, disgrace, and misfortune.
     toxic: true
     safetyNotes: Cunningham marks oleander Poison, never to be used internally or on the skin.
     references:

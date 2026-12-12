@@ -67,7 +67,7 @@ references:
       - description
 variants:
   - form: Seed
-    description: Cunningham has the bean carried for love, money and courage. Kynes sells whole beans, one carried for courage and three kept in a white pouch for luck, or a bean grated onto a love-spell paper. Wikipedia says the seeds are black and wrinkled.
+    description: Cunningham has the bean carried for love, money, and courage. Kynes sells whole beans, one carried for courage and three kept in a white pouch for luck, or a bean grated onto a love-spell paper. Wikipedia says the seeds are black and wrinkled.
     toxic: true
     safetyNotes: Cunningham marks tonka Poison. Kynes and Wikipedia name coumarin as the cause of liver damage in excessive amounts.
     references:

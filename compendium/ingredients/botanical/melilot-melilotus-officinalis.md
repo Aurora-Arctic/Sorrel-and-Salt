@@ -35,7 +35,7 @@ references:
       - categories
 variants:
   - form: Herb
-    description: Grieve says the whole herb is used dried, the flowering shoots gathered in May, with coumarin as its only important constituent. She calls it aromatic, emollient and carminative, an old country plaster or fomentation for abdominal and rheumatic pains, also laid among linen and with furs to deter moths.
+    description: Grieve says the whole herb is used dried, the flowering shoots gathered in May, with coumarin as its only important constituent. She calls it aromatic, emollient, and carminative, an old country plaster or fomentation for abdominal and rheumatic pains, also laid among linen and with furs to deter moths.
     references:
       - source: grieve-melilot
         nameBasis: stated

@@ -24,7 +24,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: Grieve says the thickened rootlets alone are collected and dried, because the active constituents are in the bark. She names emetine, cephaeline and psychotrine as the chief alkaloids, and says the root is emetic in large doses and diaphoretic and expectorant in smaller ones. Wikipedia says the root was used to make syrup of ipecac.
+    description: Grieve says the thickened rootlets alone are collected and dried, because the active constituents are in the bark. She names emetine, cephaeline, and psychotrine as the chief alkaloids, and says the root is emetic in large doses and diaphoretic and expectorant in smaller ones. Wikipedia says the root was used to make syrup of ipecac.
     safetyNotes: Grieve says toxic doses cause gastro-enteritis and cardiac failure, and that the powder is a powerful skin irritant.
     toxic: true
     references:

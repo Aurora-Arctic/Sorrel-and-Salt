@@ -74,7 +74,7 @@ references:
       - description
 variants:
   - form: Resin
-    description: The gum seeps from wounded bark and is also got by stripping, boiling and pressing the bark. It is a native balsam like turpentine, clear, reddish, or yellow, with a pleasant smell likened to ambergris, and it hardens as it ages. It has been used in medicine and to make chewing gum, and has been called liquidambar, liquid storax or copalm balsam.
+    description: The gum seeps from wounded bark and is also got by stripping, boiling, and pressing the bark. It is a native balsam like turpentine, clear, reddish, or yellow, with a pleasant smell likened to ambergris, and it hardens as it ages. It has been used in medicine and to make chewing gum, and has been called liquidambar, liquid storax, or copalm balsam.
     colours:
       - yellow
     references:
@@ -91,7 +91,7 @@ variants:
           - form
           - description
   - form: Pod
-    description: The fruit is a hard, dry globe of 40 to 60 two-spiked capsules, 25 to 40 mm across, that hangs on the tree through the winter; fallen ones are called gumballs, burr balls or sticker balls. Cunningham places the seed pods on the altar or holds them during rites for protection against evil forces.
+    description: The fruit is a hard, dry globe of 40 to 60 two-spiked capsules, 25 to 40 mm across, that hangs on the tree through the winter; fallen ones are called gumballs, burr balls, or sticker balls. Cunningham places the seed pods on the altar or holds them during rites for protection against evil forces.
     categories:
       - Protection
     references:

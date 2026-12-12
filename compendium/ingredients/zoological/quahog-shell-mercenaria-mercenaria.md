@@ -23,7 +23,7 @@ references:
       - description
 variants:
   - form: Shell
-    description: Beads made from it are the dark wampum, called sewant or saki, drilled, strung and woven on deer hide, sinew or plant fibre.
+    description: Beads made from it are the dark wampum, called sewant or saki, drilled, strung, and woven on deer hide, sinew, or plant fibre.
     references:
       - source: wikipedia-hard-clam
         nameBasis: stated

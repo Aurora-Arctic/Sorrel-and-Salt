@@ -52,7 +52,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: Wikipedia says the distilled essential oil is used widely in perfumes, usually as a supporting note, and as a muscatel-like flavouring for vermouths, wines and liqueurs. It is also used in aromatherapy.
+    description: Wikipedia says the distilled essential oil is used widely in perfumes, usually as a supporting note, and as a muscatel-like flavouring for vermouths, wines, and liqueurs. It is also used in aromatherapy.
     references:
       - source: wikipedia-salvia-sclarea
         nameBasis: stated

@@ -17,7 +17,7 @@ references:
       - categories
 variants:
   - form: Mushroom
-    description: The fruit bodies of the hallucinogenic species have long been used by the native peoples of Mesoamerica for religious communion, divination and healing.
+    description: The fruit bodies of the hallucinogenic species have long been used by the native peoples of Mesoamerica for religious communion, divination, and healing.
     safetyNotes: Some poisonous mushrooms look very similar, and misidentification could lead to eating a lethal fungus.
     references:
       - source: wikipedia-psilocybe

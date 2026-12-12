@@ -44,7 +44,7 @@ variants:
           - form
           - description
   - form: Root
-    description: Grieve says the thick root smells strongly of sulphur and yields a yellowish-green juice that dries to a gummy resin; its active constituent is peucedanin. Wikipedia describes the stout taproot as yielding a yellowish-green latex when cut in spring, and says a decoction of the root is diuretic, sudorific and antiscorbutic and controls menstruation.
+    description: Grieve says the thick root smells strongly of sulphur and yields a yellowish-green juice that dries to a gummy resin; its active constituent is peucedanin. Wikipedia describes the stout taproot as yielding a yellowish-green latex when cut in spring, and says a decoction of the root is diuretic, sudorific, and antiscorbutic and controls menstruation.
     references:
       - source: grieve-fennel-hogs
         nameBasis: stated

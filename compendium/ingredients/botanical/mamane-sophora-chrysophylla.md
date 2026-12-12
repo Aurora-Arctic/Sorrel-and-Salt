@@ -18,7 +18,7 @@ references:
       - toxic
 variants:
   - form: Wood
-    description: Hard and durable, used for house posts, beams and digging sticks. A piece wrapped in dark kapa cloth was held up by a high priest to symbolise authority, and the wood was used in rituals to ward off evil.
+    description: Hard and durable, used for house posts, beams, and digging sticks. A piece wrapped in dark kapa cloth was held up by a high priest to symbolise authority, and the wood was used in rituals to ward off evil.
     categories:
       - Warding
     references:

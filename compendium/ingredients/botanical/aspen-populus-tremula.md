@@ -67,7 +67,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: Kynes lists cut, dried and pressed leaves for sale. She keeps a pressed leaf to draw prosperity, and crumbles and burns a dried leaf while picturing a hex going back to whoever sent it.
+    description: Kynes lists cut, dried, and pressed leaves for sale. She keeps a pressed leaf to draw prosperity, and crumbles and burns a dried leaf while picturing a hex going back to whoever sent it.
     references:
       - source: kynes-plants
         locator: under "Aspen"

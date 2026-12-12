@@ -80,7 +80,7 @@ references:
       - description
 variants:
   - form: Seed
-    description: Cunningham has the seeds burned as incense, worn as beads, set on the altar, carried as a luck-bringer and made into pendulums.
+    description: Cunningham has the seeds burned as incense, worn as beads, set on the altar, carried as a luck-bringer, and made into pendulums.
     references:
       - source: cunningham-herbs
         locator: under "Star Anise"

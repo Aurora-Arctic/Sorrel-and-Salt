@@ -56,7 +56,7 @@ references:
       - description
 variants:
   - form: Wood
-    description: The American Herbal Products Association lists bark, root and wood as the parts. Cunningham has the powdered wood used in incense bases. Kynes sells wood chips.
+    description: The American Herbal Products Association lists bark, root, and wood as the parts. Cunningham has the powdered wood used in incense bases. Kynes sells wood chips.
     safetyNotes: The American Herbal Products Association says large amounts of quassia can irritate the mucous membrane of the stomach and lead to vomiting.
     references:
       - source: cunningham-herbs

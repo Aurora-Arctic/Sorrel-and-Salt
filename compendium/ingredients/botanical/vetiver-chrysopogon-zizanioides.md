@@ -81,7 +81,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham has the root burned to overcome evil spells, used in love powders, sachets and incenses, added to the bath in a sachet, and placed in the cash register to increase business. The American Herbal Products Association lists the root as the part it covers.
+    description: Cunningham has the root burned to overcome evil spells, used in love powders, sachets, and incenses, added to the bath in a sachet, and placed in the cash register to increase business. The American Herbal Products Association lists the root as the part it covers.
     safetyNotes: The American Herbal Products Association says the root is not for use in pregnancy except under supervision, and describes it as an abortifacient.
     references:
       - source: cunningham-herbs

@@ -14,7 +14,7 @@ references:
       - folkNames
 variants:
   - form: Wood
-    description: A durable, resilient timber, once used for flooring, furniture and canoes, and for spears by Māori.
+    description: A durable, resilient timber, once used for flooring, furniture, and canoes, and for spears by Māori.
     references:
       - source: wikipedia-dacrydium-cupressinum
         nameBasis: stated

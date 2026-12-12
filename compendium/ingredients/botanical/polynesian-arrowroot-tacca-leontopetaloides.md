@@ -21,7 +21,7 @@ references:
       - toxic
 variants:
   - form: Root
-    description: The tuber is round, hard and potato-like. Raw tubers were eaten in traditional Hawaiian medicine for stomach ailments.
+    description: The tuber is round, hard, and potato-like. Raw tubers were eaten in traditional Hawaiian medicine for stomach ailments.
     safetyNotes: The raw tuber is bitter and contains the poisonous substance taccalin.
     toxic: true
     references:
@@ -33,7 +33,7 @@ variants:
           - safetyNotes
           - toxic
   - form: Powder
-    description: Starch from the grated, soaked and repeatedly rinsed tubers is dried to a flour for puddings with coconut cream, and also used to stiffen fabrics.
+    description: Starch from the grated, soaked, and repeatedly rinsed tubers is dried to a flour for puddings with coconut cream, and also used to stiffen fabrics.
     references:
       - source: wikipedia-tacca-leontopetaloides
         nameBasis: stated

@@ -50,7 +50,7 @@ references:
       - description
 variants:
   - form: Wood
-    description: For a ritual with a partner to renew vows and affirm fidelity, Kynes sets a small hickory branch or dowel along the top of the bedroom doorframe. The wood is hard, stiff and shock-resistant, and its density and high energy make it an efficient fuel for stoves.
+    description: For a ritual with a partner to renew vows and affirm fidelity, Kynes sets a small hickory branch or dowel along the top of the bedroom doorframe. The wood is hard, stiff, and shock-resistant, and its density and high energy make it an efficient fuel for stoves.
     references:
       - source: kynes-plants
         locator: under "Hickory and Pecan"

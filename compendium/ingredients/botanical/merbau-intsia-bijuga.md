@@ -31,7 +31,7 @@ references:
       - folkNames
 variants:
   - form: Wood
-    description: Used for house building, canoes, rafts and carving ornaments and tools. A dye can be extracted from the wood.
+    description: Used for house building, canoes, rafts, and carving ornaments and tools. A dye can be extracted from the wood.
     references:
       - source: wikipedia-intsia-bijuga
         nameBasis: stated

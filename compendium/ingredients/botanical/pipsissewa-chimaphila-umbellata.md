@@ -31,7 +31,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: Cunningham has the plant crushed, blended with rose hips and violet flowers and burned to draw good spirits, and carried to attract money.
+    description: Cunningham has the plant crushed, blended with rose hips and violet flowers, and burned to draw good spirits, and carried to attract money.
     references:
       - source: cunningham-herbs
         locator: under "Pipsissewa"

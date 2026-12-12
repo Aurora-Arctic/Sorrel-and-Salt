@@ -120,7 +120,7 @@ variants:
           - description
           - safetyNotes
   - form: Oil
-    description: Oil from the rich, fatty fruit is costly to make and goes into salads, dips and cooking, and into cosmetics and soap. In a healing spell, Kynes dresses a green candle with it.
+    description: Oil from the rich, fatty fruit is costly to make and goes into salads, dips, and cooking, and into cosmetics and soap. In a healing spell, Kynes dresses a green candle with it.
     references:
       - source: kynes-plants
         locator: under "Avocado"

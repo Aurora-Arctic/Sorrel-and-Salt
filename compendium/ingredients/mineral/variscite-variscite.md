@@ -31,7 +31,7 @@ references:
       - description
 variants:
   - form: Crystal
-    description: Hall describes variscite as opaque, sometimes veined, found as a large mass or small encrustations on a matrix. Wikipedia says it occurs as fine-grained masses in nodules, cavity fillings and crusts.
+    description: Hall describes variscite as opaque, sometimes veined, found as a large mass or small encrustations on a matrix. Wikipedia says it occurs as fine-grained masses in nodules, cavity fillings, and crusts.
     references:
       - source: hall-crystal-bible
         locator: under "Variscite"
