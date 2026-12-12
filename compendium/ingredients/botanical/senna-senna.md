@@ -66,7 +66,9 @@ references:
       - nomenclature
       - description
   - source: grieve-senna
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cassia acutifolia
+    resolvedBy: wikipedia-senna-alexandrina
     supports:
       - description
       - folkNames
@@ -80,7 +82,9 @@ variants:
         supports:
           - form
       - source: grieve-senna
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cassia acutifolia
+        resolvedBy: wikipedia-senna-alexandrina
         supports:
           - form
           - description
@@ -102,7 +106,9 @@ variants:
           - description
           - safetyNotes
       - source: grieve-senna
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cassia acutifolia
+        resolvedBy: wikipedia-senna-alexandrina
         supports:
           - form
           - description

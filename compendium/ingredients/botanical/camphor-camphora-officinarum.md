@@ -68,7 +68,9 @@ references:
       - deities
       - categories
   - source: grieve-camphor
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cinnamonum camphora
+    resolvedBy: wikipedia-camphora-officinarum
     supports:
       - canonicalName
       - description
@@ -96,7 +98,9 @@ variants:
       - white
     references:
       - source: grieve-camphor
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cinnamonum camphora
+        resolvedBy: wikipedia-camphora-officinarum
         supports:
           - form
           - colours
@@ -113,7 +117,9 @@ variants:
           - form
           - description
       - source: grieve-camphor
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cinnamonum camphora
+        resolvedBy: wikipedia-camphora-officinarum
         supports:
           - form
           - description
@@ -144,7 +150,9 @@ variants:
           - form
           - description
       - source: grieve-camphor
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Cinnamonum camphora
+        resolvedBy: wikipedia-camphora-officinarum
         supports:
           - form
           - description

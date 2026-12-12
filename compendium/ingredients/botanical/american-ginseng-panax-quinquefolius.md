@@ -57,7 +57,9 @@ references:
       - folkNames
       - safetyNotes
   - source: grieve-ginseng
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Panax quinquefolium
+    resolvedBy: wikipedia-american-ginseng
     supports:
       - folkNames
   - source: wikipedia-american-ginseng
@@ -85,7 +87,9 @@ variants:
         supports:
           - form
       - source: grieve-ginseng
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Panax quinquefolium
+        resolvedBy: wikipedia-american-ginseng
         supports:
           - form
 seedUpdate: 20f09e4519d2c4d915fedf0be427c4caa5635a1ba90b6cfa13e121256e42bb70
