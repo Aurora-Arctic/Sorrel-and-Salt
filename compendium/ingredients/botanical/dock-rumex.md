@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Rumex
 safetyNotes: 'Cunningham advises against taking dock internally for anyone with kidney stones, and AHPA likewise urges caution for people with a history of them. Yellow dock contains oxalic acid: a man died of oxalate poisoning after eating about a kilogram of yellow dock, and sheep grazing on its leaves have been poisoned. Its safety in pregnancy and while nursing has not been conclusively established.'
+toxic: true
 elements:
   - air
 celestialBodies:
@@ -48,6 +49,7 @@ references:
       - canonicalName
       - nomenclature
       - safetyNotes
+      - toxic
   - source: grieve-docks
     nameBasis: unaudited
     supports:
@@ -106,7 +108,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 637e0fd610fd5f978188e79fb7fc4860e1c7b7b80748248fe80e2c58cdb4fc21
+seedUpdate: 83a6bd857dfa944c7410260395923bc475ec13c02d151b5db571c9e993860266
+overwriteEditor: true
 ---
 
 # Dock

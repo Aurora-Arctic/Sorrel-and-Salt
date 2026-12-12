@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Aristolochia paucinervis
 safetyNotes: The page says plants of the family Aristolochiaceae are considered dangerous when eaten over long periods, because the roots contain aristolochic acids, which damage the kidneys and can cause cancer when taken internally; few acute poisonings of people or animals are reported for this species.
+toxic: true
 folkNames:
   - Barraztam
 references:
@@ -16,6 +17,7 @@ references:
       - folkNames
       - folkNames
       - safetyNotes
+      - toxic
 variants:
   - form: Root
     references:
@@ -23,6 +25,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: e6033e73b597db91cb12f461e6316f4af894a5f4489bea3023b19885eceb0a8e
+overwriteEditor: true
 ---
 
 # Aristolochia paucinervis

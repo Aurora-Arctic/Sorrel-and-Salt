@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Coptis chinensis
-safetyNotes: AHPA safety class 2b (not to be used during pregnancy) and interaction class A (no clinically relevant interactions expected). Not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Use during lactation is not recommended. The rhizome contains berberine (4–7%), and most safety concerns are based on studies of berberine and other alkaloids, which may not apply directly to products or extracts made from coptis. Hyperbilirubinemia was reported in an infant with G6PD deficiency who was given coptis, although it may have been due to the G6PD condition. Texts on traditional Chinese medicine regard coptis as relatively safe, but report diarrhea, abdominal distention, reduction of red blood cells, heart palpitations, shortness of breath, dizziness, gastrointestinal discomfort, nausea and vomiting, and allergic reactions.
+safetyNotes: AHPA safety class 2b (not to be used during pregnancy). Not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Use during lactation is not recommended. The rhizome contains berberine (4–7%), and most safety concerns are based on studies of berberine and other alkaloids, which may not apply directly to products or extracts made from coptis. Hyperbilirubinemia was reported in an infant with G6PD deficiency who was given coptis, although it may have been due to the G6PD condition. Texts on traditional Chinese medicine report diarrhea, abdominal distention, reduction of red blood cells, heart palpitations, shortness of breath, dizziness, gastrointestinal discomfort, nausea and vomiting, and allergic reactions.
 folkNames:
   - Duǎn È Huánglián
   - Coptis
@@ -36,6 +36,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 052c030e971e5356746e613e0f694383f3d03ca6db2394849dc678ae4b570955
+overwriteEditor: true
 ---
 
 # Chinese Goldthread

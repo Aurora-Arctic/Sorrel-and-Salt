@@ -24,6 +24,10 @@ The candidate list divides its rows among the content tasks by **shard**, a grou
 | MB.247 | `resins-woods-and-other`: resins, woods, incense; animal products, salts, waters | 48      |
 | MB.248 | `stones-and-metals`: minerals, rocks, metals and alloys                          | 136     |
 
+**The counts add up.** The 1,111 candidates are 1,088 rows with an approved entry file and 23 rows [left out](../../../compendium/left-out.md), each with its reason and source. The approved files number 1,089: the 1,088 rows' files and `aspen-populus-tremula`, which is on no row of the candidate list. A row is counted by `tests/db/seed/compendium/roster.test.ts`, which fails a row that has neither a file nor a left-out entry.
+
+**The toxic marks.** 224 entries carry `toxic: true` on the entry itself, and 141 forms carry it under `variants:`. Counted from the files under `compendium/ingredients/` by counting the `toxic: true` lines at each indent.
+
 From M14.10 a content task writes one markdown file per entry under `compendium/`, and nothing under `src/db/seed/compendium/`. The pilot's 14 are rows of the candidate list, so they count toward the 1,111: MB.242 names them, and the shards they come from research them no further. The plan split the plants at A–C, D–K, L–R and S–Z; the list moved the split points to Co, L and R, which balance the four at 98 to 116 rows rather than 87 to 130. The resins, woods and other ingredients came in at 48 against the plan's estimate of about 80, because few of the sources read name them and no row was added without a source.
 
 ### An entry, field by field
