@@ -18,8 +18,15 @@
     text-wrap: wrap;
   }
 
+  // Air round the lede: a step looser than the stack above it, and a larger one below, kept the same whether a notice or
+  // the buttons follow. The stack's own gap is part of what lies below, so it is taken off.
+  .card-page-header {
+    row-gap: space(5);
+    margin-block-end: calc(#{space(7)} - #{space(3)});
+  }
+
   > .notice {
-    margin-block: space(4) space(5);
+    margin-block: 0 space(5);
   }
 
   > .form__actions {
