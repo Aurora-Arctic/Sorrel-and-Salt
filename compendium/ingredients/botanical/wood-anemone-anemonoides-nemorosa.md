@@ -81,8 +81,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: d8aef5ae7a305a577d6aadc21aff4812ae0b4b263e8657e782f0b52f60ad6330
-overwriteEditor: true
 ---
 
 # Wood Anemone
