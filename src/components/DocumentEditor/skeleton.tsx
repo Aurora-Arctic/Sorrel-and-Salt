@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-import { ButtonFace } from '../ActionFace';
 import { RichTextEditorSkeleton } from '../RichTextEditor/skeleton';
 import Skeleton from '../Skeleton';
 import { FieldFace } from '../Skeleton/field';
@@ -16,7 +15,9 @@ export const DocumentEditorSkeleton = (): ReactElement => (
       <FieldFace label="Title" required />
       <FieldFace label="Lede" required tip className="document-editor__lede-face" />
       <div className="form__actions">
-        <ButtonFace>Save Title and Lede</ButtonFace>
+        <button type="button" className="btn btn--solid" disabled>
+          Save Title and Lede
+        </button>
       </div>
     </div>
     <RichTextEditorSkeleton label="Document Text" />
