@@ -23,6 +23,7 @@ These supersede the "Proposed decision" column in the table below wherever they 
 - Death/Funeral Practices becomes **Funeral Rites** (Practice & Place). No category name joins two words with "&".
 - Consecrate/Bless becomes two categories, **Consecration** and **Blessing** (both Practice & Place). An entry under Kynes's joined "Consecrate/Bless" heading gets both.
 - New categories, with a one-line description written in step 2b for the owner to review: Prophetic Dreams, Awareness (Mind & Spirit); Youth, Energy (Wellbeing); Security, Snake Repelling (Protection & Defense); Relationships (Love & Connection).
+- New categories the owner created for M14.33: Hexing (Craft & Change), Power (Prosperity & Work), and Influence (Love & Connection). A source line about speaking with spirits is filed under Ancestor Work or Spirit Work, and one about bringing rain under Rain Magic; no Spirit Communication or Weather category exists.
 - Dream(s) maps to Dream Work. Wishes maps to Manifestation.
 - These mappings stand: Psychism, Centering, Eloquence, Travel, Anti-Confusion, Popularity, Defense, Happiness, Employment, Loss/Sorrow.
 - Left off, each with an Edit Notes line: Image Magic, Flying, Changing Sex (Persimmon), Elemental Power(s).
