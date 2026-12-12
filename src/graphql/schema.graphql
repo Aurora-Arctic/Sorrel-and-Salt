@@ -2053,6 +2053,11 @@ type Query {
   staffHelpArticles(after: String, before: String, first: Int, last: Int): QueryStaffHelpArticlesConnection!
 
   """
+  The keepers and curators a support request may be assigned to, bar those whose site access is paused, searched by name.
+  """
+  supportAssignees(after: String, before: String, first: Int, last: Int, query: String): QuerySupportAssigneesConnection!
+
+  """
   Open to a signed-out caller. The answer is about the caller alone, read under their own session.
   """
   supportDialogState: SupportDialogState!
@@ -2535,6 +2540,16 @@ type QueryStaffHelpArticlesConnection {
 type QueryStaffHelpArticlesConnectionEdge {
   cursor: String!
   node: HelpArticle!
+}
+
+type QuerySupportAssigneesConnection {
+  edges: [QuerySupportAssigneesConnectionEdge!]!
+  pageInfo: PageInfo!
+}
+
+type QuerySupportAssigneesConnectionEdge {
+  cursor: String!
+  node: User!
 }
 
 type QuerySupportRequestsConnection {

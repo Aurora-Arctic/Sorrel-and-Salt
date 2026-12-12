@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactElement, useMemo, useState } from 'react';
+import { type ReactElement, useMemo, useRef, useState } from 'react';
 import { fold } from '@/lib/text';
 import Combobox from '.';
 import type { ComboboxChoice, ComboboxOption, ComboboxTypeaheadProps } from './types';
@@ -19,6 +19,9 @@ export function ComboboxTypeahead({
   onChange,
   onSettle,
   onBlur,
+  onFocus,
+  onSearch,
+  pending = false,
   choices,
   placeholder,
   required,
@@ -28,6 +31,8 @@ export function ComboboxTypeahead({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
 }: ComboboxTypeaheadProps): ReactElement {
+  // The clear returns the focus to the box; that is not the person coming to it, so `onFocus` is not told.
+  const returning = useRef(false);
   const selected = choices.find((choice) => choice.value === value);
   const [text, setText] = useState(selected?.label ?? '');
   // A value set from outside writes its label into the box, unless the text already names it.
@@ -52,13 +57,14 @@ export function ComboboxTypeahead({
         key: choice.value,
         icon: choice.icon,
       })),
-      pending: false,
+      pending,
     }),
-    [choices, query, match],
+    [choices, query, match, pending],
   );
 
   const type = (next: string) => {
     setText(next);
+    onSearch?.(next);
     const named = choiceNamed(choices, next)?.value ?? '';
     if (named !== value) onChange(named);
   };
@@ -73,8 +79,13 @@ export function ComboboxTypeahead({
       onPick={(picked, option) => {
         if (!option?.key) return;
         setText(picked);
+        onSearch?.('');
         if (option.key !== value) onChange(option.key);
         onSettle?.(option.key);
+      }}
+      onFocus={() => {
+        if (returning.current) returning.current = false;
+        else onFocus?.();
       }}
       onBlur={() => {
         const named = choiceNamed(choices, text);
@@ -90,10 +101,13 @@ export function ComboboxTypeahead({
               empty: text === '' && value === '',
               onClear: () => {
                 setText('');
+                onSearch?.('');
                 if (value !== '') onChange('');
                 onSettle?.('');
                 // The pressed clear hides; the box keeps the focus.
+                returning.current = true;
                 document.getElementById(id)?.focus();
+                returning.current = false;
               },
             }
           : undefined

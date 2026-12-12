@@ -16,15 +16,16 @@ workflows pin — `ubuntu-26.04` alone — and `--pull=false`.
   `docker run` never reaches GHCR and the container `credentials:` block is a
   no-op — which is why `act-check` passes a dummy `GITHUB_TOKEN` rather than
   a real one.
-- `make act-cache-checkout` pre-clones this repo's `main` so the remote
-  `checkout-to-app@main` ref resolves offline.
+- `make act-cache-checkout` clones this repo at the commit the workflows pin
+  `checkout-to-app` to, so that remote ref resolves offline. It reads the
+  commit id from `checks.yml`, and keeps a clone that already exists for it.
 - **act does not apply `workflow_call` input defaults**, so a flag arrives
   empty under `-W`. `act-check` needs none passed: `checks.yml` resolves an
   empty flag to true precisely so a local run cannot quietly skip the work it
   was asked to do.
 - **`CHECK=build` and `CHECK=audit` are left out of `act-test`.** The audit
   leg is expected to fail locally: it wants a real PR to comment on. The build
-  leg failed because it wanted `actions/cache@v6` pre-cached the way
+  leg failed because it wanted `actions/cache` pre-cached the way
   `act-cache-checkout` pre-caches `checkout-to-app`; MB.235 removed that step,
   and nobody has run the leg under `act` since.
 - **`CHECK=destructive-ddl` scans nothing locally, and that is the honest

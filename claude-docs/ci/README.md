@@ -1,12 +1,17 @@
 # CI pipeline
 
-`.github/` holds the workflows and the composite actions they share. Nothing under `.github/workflows/` hardcodes a repository name except the callers of `checkout-to-app`; everything else derives from `github.repository`. A citation in code names the file below, not this page.
+`.github/` holds the workflows and the composite actions they share. Nothing under `.github/workflows/` hardcodes a repository name except the callers of `checkout-to-app`; everything else derives from `github.repository`. **Every remote action is pinned to a full commit id**, with its release as a trailing comment (`uses: actions/checkout@<commit id> # v7.0.1`). A tag or branch can be moved by its owner, and a job holding deploy secrets would then run whatever it points to. `tests/guards/workflow-action-pins.test.ts` fails on any other form, with no allowlist. A local `./` path is already fixed to the checkout's own commit.
+
+**Packages come from the lockfile, and are checked.** The Vercel CLI is a dev dependency, run as `npx --no vercel`, so no job installs it globally. The `audit` job in `checks.yml` runs `npm audit signatures` after its report and fails the job on a bad registry signature; `npm audit` itself reports and never fails.
+
+A citation in code names the file below, not this page.
 
 ## Files
 
 - `composite-actions.md`: the six composite actions in `.github/actions/`.
 - `reusable-checks.md`: the `workflow_call` workflows (`checks.yml`, vitest, playwright, gitflow) and the `merge-queue` input.
 - `aggregating-workflows.md`: the workflows that run the reusable ones, such as `pr-gate.yml`.
+- `security.md`: the secret scanner and CodeQL, how a false positive is allowed, and the repository settings read.
 - `pr-comments.md`: the one layout every CI comment uses, the shared Vitest and Playwright comments, and how concurrent jobs write them.
 - `deploy.md`: the CI-only Vercel deploy and the production migration step.
 - `database-image.md`: the Postgres image CI builds and why its password is never a build argument.

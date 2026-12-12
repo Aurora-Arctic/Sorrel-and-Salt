@@ -132,6 +132,7 @@ Users: "See All Results" ends the ingredient search's dropdown when there is ano
 - **A choice's `qualifier`** (a member's role) shows after the label, "Fixture B (Member)"; the text a pick writes and the match are the label alone. Qualifier and `icon` show only while the box reads the chosen label as written, not while it is typed over in another case.
 - **`clearable`** puts a clear before the chevron, offered while the box holds text or a choice, hidden otherwise with its room kept; it empties both and leaves the focus in the box. It is a filter's way back to every group.
 - **`onSettle`** hears the value once the person is done with the box, never while they type: on a pick (the choice's value), the clear (`''`), and leaving (the choice the text names in full, or `''`). It is called whether or not the value changed. A list filter applies on it, comparing with the choice the page shows, so typing "mock" opens no list on the way to "Mockish" ([`filter-form.md`](filter-form.md)). `onChange` still hears every change.
+- **A server-searched list** passes `onFocus` (heard when the person comes to the box, not when the clear returns the focus to it), `onSearch` (the typed text, `''` after a pick or the clear) and `pending` (a search is in flight, so the list shows its busy state). The caller holds the matching choices and the box still narrows them by label. The support assignee picker is the one caller ([`support-requests.md`](support-requests.md)).
 
 ## The multi-select box
 

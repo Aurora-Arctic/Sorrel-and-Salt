@@ -89,7 +89,7 @@ jobs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Both ends of the diff have to be in the clone.
           fetch-depth: 0
@@ -176,7 +176,7 @@ jobs:
     steps:
       # Ahead of the guard, ungated: a local action needs the repo on disk.
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check secrets
         id: guard
@@ -189,7 +189,7 @@ jobs:
 
       - name: Set up Node
         if: steps.guard.outputs.enabled == 'true'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Must match Docker/Dockerfile.node: Node 22's npm 10 cannot read
           # this npm-11 lockfile.
@@ -200,10 +200,6 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: npm ci
 
-      - name: Install Vercel CLI
-        if: steps.guard.outputs.enabled == 'true'
-        run: npm install --global vercel@59
-
       # Two pulls, one per target: `--git-branch` is what makes Vercel resolve
       # staging's branch-scoped DATABASE_URL on preview, and production
       # rejects the flag outright. Two steps rather than one optional flag so
@@ -211,7 +207,7 @@ jobs:
       # `== 'preview'` so an unknown environment fails by name.
       - name: Pull Vercel environment (preview)
         if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'preview'
-        run: vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
         env:
           # Through env: a hotfix branch name comes from a PR and may carry
           # shell metacharacters.
@@ -220,7 +216,7 @@ jobs:
 
       - name: Pull Vercel environment (production)
         if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'production'
-        run: vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 
@@ -302,7 +298,7 @@ jobs:
 
       - name: Build
         if: steps.guard.outputs.enabled == 'true'
-        run: vercel build ${{ needs.resolve-target.outputs.prod_flag }} --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel build ${{ needs.resolve-target.outputs.prod_flag }} --token="$VERCEL_DEPLOY_TOKEN"
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 
@@ -320,7 +316,7 @@ jobs:
           # a detached HEAD, so without it the deployment has no branch
           # association and resolves the Preview-wide DATABASE_URL. Production
           # ignores it. stdout is the URL and stderr the build log; keep them apart.
-          if vercel deploy --prebuilt --archive=tgz $PROD_FLAG \
+          if npx --no vercel deploy --prebuilt --archive=tgz $PROD_FLAG \
               --meta githubDeployment=1 --meta githubCommitRef="$GIT_BRANCH" \
               --token="$VERCEL_DEPLOY_TOKEN" \
               > deploy-url.txt 2> deploy.log; then
@@ -346,7 +342,7 @@ jobs:
           set -o pipefail
           scope_arg=""
           [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
-          if vercel alias set "$DEPLOY_URL" "$ALIAS" --token="$VERCEL_DEPLOY_TOKEN" $scope_arg 2>&1 | tee -a deploy.log; then
+          if npx --no vercel alias set "$DEPLOY_URL" "$ALIAS" --token="$VERCEL_DEPLOY_TOKEN" $scope_arg 2>&1 | tee -a deploy.log; then
             echo "url=https://$ALIAS" >> "$GITHUB_OUTPUT"
             echo "Aliased $ALIAS -> $DEPLOY_URL"
           else
@@ -394,7 +390,7 @@ jobs:
       # Only so the guard action resolves — nothing else in this job reads
       # the repo, hence the sparse checkout.
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: .github/actions
 
@@ -409,13 +405,14 @@ jobs:
 
       - name: Set up Node
         if: steps.guard.outputs.enabled == 'true'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.6.0
 
-      - name: Install Vercel CLI
+      - name: Install dependencies
         if: steps.guard.outputs.enabled == 'true'
-        run: npm install --global vercel@59
+        # No install scripts: the Vercel CLI needs none, and this job holds a deploy token.
+        run: npm ci --ignore-scripts
 
       - name: Remove preview alias
         if: steps.guard.outputs.enabled == 'true'
@@ -432,6 +429,6 @@ jobs:
           slug="${slug%-}"
           scope_arg=""
           [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
-          vercel alias rm "hotfix-${slug}.sorrelandsalt.com" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg || {
+          npx --no vercel alias rm "hotfix-${slug}.sorrelandsalt.com" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg || {
             echo "::notice::alias hotfix-${slug}.sorrelandsalt.com already gone"
           }
