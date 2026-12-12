@@ -15,7 +15,7 @@
 
 ## Loading
 
-`index.tsx` loads `editor.tsx` with `next/dynamic`, so the editor's code is fetched only on this page and never reaches a public page's bundle. While it loads, `skeleton.tsx` draws the title, the Title and Lede form, `RichTextEditorSkeleton` and the buttons.
+`index.tsx` loads `editor.tsx` with `next/dynamic`, so the editor's code is fetched only on this page and never reaches a public page's bundle. While it loads, `skeleton.tsx` draws the title, the Title and Lede form (real label rows with their required marks, the Lede's ⓘ, a block each with the Lede as tall as its two-row text area, and the disabled Save Title and Lede as a `ButtonFace` in `form__actions`), `RichTextEditorSkeleton` and the buttons. The fields come from `Skeleton/field.tsx`.
 
 ## Not here
 

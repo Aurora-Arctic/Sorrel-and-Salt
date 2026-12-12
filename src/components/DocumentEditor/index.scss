@@ -40,3 +40,8 @@
 .document-editor__heading {
   margin-block-end: space(4);
 }
+
+// The Lede stand-in is as tall as its two-row text area.
+.document-editor__lede-face .skeleton__shapes .skeleton__box {
+  block-size: calc(2lh + #{space(2)} * 2);
+}
