@@ -28,7 +28,7 @@ references:
       - folkNames
 variants:
   - form: Bark
-    description: Grieve gives the inner bark of the tree and the root as parts used. She calls the bark antispasmodic, cardiac depressant and astringent, says the bark has a nauseating, bitter taste and a sickening odour when fresh, and says that in China it is popular for dysentery and other bowel complaints. She adds that the resin purges but rarely acts as an anthelmintic.
+    description: Grieve gives the inner bark of the tree and the root as parts used. She calls the bark antispasmodic, cardiac depressant, and astringent, says the bark has a nauseating, bitter taste and a sickening odour when fresh, and says that in China it is popular for dysentery and other bowel complaints. She adds that the resin purges but rarely acts as an anthelmintic.
     safetyNotes: Grieve says the vapours of the evaporating extract have a prostrating effect and that the powder or extract is disagreeable and nauseating.
     references:
       - source: grieve-tree-of-heaven
@@ -43,4 +43,4 @@ variants:
 
 # Tree of Heaven
 
-Tree of heaven is a fast-growing deciduous tree native to China and Taiwan, widely planted elsewhere as a shade and street tree and now naturalised in many regions. Wikipedia lists Ailanthus glandulosa among its synonyms and notes it is sometimes called Chinese sumac, though that name is also applied to other species. Grieve describes a large, handsome tree of rapid growth with leaves one to two feet long and greenish flowers of a disagreeable odour, introduced to England in 1751. She says it is cultivated in France to feed the ailanthus silk moth, calls the bark antispasmodic, cardiac depressant and astringent, and notes its use in China for dysentery.
+Tree of heaven is a fast-growing deciduous tree native to China and Taiwan, widely planted elsewhere as a shade and street tree and now naturalised in many regions. Wikipedia lists Ailanthus glandulosa among its synonyms and notes it is sometimes called Chinese sumac, though that name is also applied to other species. Grieve describes a large, handsome tree of rapid growth with leaves one to two feet long and greenish flowers of a disagreeable odour, introduced to England in 1751. She says it is cultivated in France to feed the ailanthus silk moth, calls the bark antispasmodic, cardiac depressant, and astringent, and notes its use in China for dysentery.

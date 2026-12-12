@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Taraxacum officinale
-safetyNotes: AHPA lists dandelion leaf and root as a diuretic. Because dandelion promotes the flow of bile, caution has been suggested for people with gallstones. Kynes advises avoiding it during pregnancy and breastfeeding, with gallbladder problems and during antibiotic treatment, and warns that the white latex throughout the plant may cause a reaction in people allergic to the daisy family.
+safetyNotes: AHPA lists dandelion leaf and root as a diuretic. Because dandelion promotes the flow of bile, caution has been suggested for people with gallstones. Kynes advises avoiding it during pregnancy and breastfeeding, with gallbladder problems, and during antibiotic treatment, and warns that the white latex throughout the plant may cause a reaction in people allergic to the daisy family.
 elements:
   - air
 celestialBodies:
@@ -117,7 +117,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham dries, roasts and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.
+    description: Cunningham dries, roasts, and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.
     safetyNotes: Cunningham's health codes say the root should not be taken internally by anyone with blocked bile ducts or blocked intestines, and mark it as a "Gi irritant".
     references:
       - source: cunningham-herbs
@@ -194,7 +194,7 @@ variants:
           - description
           - colours
   - form: Seed
-    description: The seed head is for wishes and messages. Cunningham blows the seeds towards a loved one while picturing the message, and Kynes picks a seed head on a moonlit night so the moon will aid the wish; a single drifting seed was caught, wished upon and let go.
+    description: The seed head is for wishes and messages. Cunningham blows the seeds towards a loved one while picturing the message, and Kynes picks a seed head on a moonlit night so the moon will aid the wish. A single drifting seed was caught, wished upon, and let go.
     references:
       - source: cunningham-herbs
         locator: under "Dandelion" (Taraxacum officinale)
@@ -208,10 +208,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 54dd386160a4d154189ecbfdc86e2d111508a980d759d062f53154225aabf23f
-overwriteEditor: true
 ---
 
 # Dandelion
 
-The common dandelion is a hardy perennial of the daisy family, native to Europe and Asia and first carried to America as a food crop; it is now naturalised across North America, southern Africa, South America, Australia, New Zealand and India. A long taproot sends up a rosette of jagged, deeply toothed leaves and hollow, leafless stalks, each bearing one yellow flower head that ripens into a round ball of seeds on silky white parachutes, the "clock" that children puff away. The whole plant runs with a milky latex. Its name is the French for lion's tooth, after the leaves, while the French pissenlit and the English piss-a-bed point to its long use as a diuretic. Cursed as a lawn weed, it is also an early source of pollen for insects. The leaves are eaten as greens, the flowers make wine, jam and a honey-like syrup, and the roasted root has stood in for coffee; Northcote tells of Minorcans who lived on the root after locusts ate their harvest. Blowing the seed head is an old way of reading fate: Cunningham counts the seeds that remain to learn the hour or the years left in a life, and in the British Isles a wish made as the seeds flew was expected to come true. Kynes adds that in parts of England the drifting seeds were called fairies, and that dandelions gathered on Midsummer's Eve kept witches away.
+The common dandelion is a hardy perennial of the daisy family, native to Europe and Asia and first carried to America as a food crop; it is now naturalised across North America, southern Africa, South America, Australia, New Zealand, and India. A long taproot sends up a rosette of jagged, deeply toothed leaves and hollow, leafless stalks, each bearing one yellow flower head that ripens into a round ball of seeds on silky white parachutes, the "clock" that children puff away. The whole plant runs with a milky latex. Its name is the French for lion's tooth, after the leaves, while the French pissenlit and the English piss-a-bed point to its long use as a diuretic. Cursed as a lawn weed, it is also an early source of pollen for insects. The leaves are eaten as greens, the flowers make wine, jam, and a honey-like syrup, and the roasted root has stood in for coffee. Northcote tells of Minorcans who lived on the root after locusts ate their harvest. Blowing the seed head is an old way of reading fate: Cunningham counts the seeds that remain to learn the hour or the years left in a life, and in the British Isles a wish made as the seeds flew was expected to come true. Kynes adds that in parts of England the drifting seeds were called fairies, and that dandelions gathered on Midsummer's Eve kept witches away.

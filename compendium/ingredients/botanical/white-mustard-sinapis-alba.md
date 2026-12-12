@@ -28,7 +28,7 @@ references:
       - safetyNotes
 variants:
   - form: Seed
-    description: Grieve gives the dried ripe seeds as the part used, and says the ground seeds form a pungent powder much weaker than that of black mustard, with rubefacient properties used in poultices. She records old use as a laxative and in digestive disorders, and an infusion for bronchitis, rheumatism and as a gargle.
+    description: Grieve gives the dried ripe seeds as the part used, and says the ground seeds form a pungent powder much weaker than that of black mustard, with rubefacient properties used in poultices. She records old use as a laxative and in digestive disorders, and an infusion for bronchitis, rheumatism, and as a gargle.
     safetyNotes: AHPA says plasters made from mustards left on the skin for more than 15 to 30 minutes can cause blistering and necrosis. Grieve says large quantities of the seeds have caused inflammation of the stomach and intestinal canal.
     references:
       - source: grieve-mustards
@@ -43,10 +43,8 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 2540101e18793e04a9e0f94d9ecfe1bc2133356f5c66dfe613c7782dba6674b3
-overwriteEditor: true
 ---
 
 # White Mustard
 
-White mustard, also called yellow mustard, is an annual of the cabbage family, native to the Mediterranean region and Europe and now widespread. Wikipedia says it grows to about 70 centimetres, with stalkless pinnate leaves, yellow four-petalled flowers and short pods, and is grown for its seeds, which make the condiment mustard, and as a fodder and green manure crop. Grieve describes it as a native of Europe common by roadsides and cultivated, closely resembling black mustard but smaller and less pungent, and records the seeds as rubefacient, used in poultices, and formerly as a fashionable laxative for old people.
+White mustard, also called yellow mustard, is an annual of the cabbage family, native to the Mediterranean region and Europe and now widespread. Wikipedia says it grows to about 70 centimetres, with stalkless pinnate leaves, yellow four-petalled flowers, and short pods, and is grown for its seeds, which make the condiment mustard, and as a fodder and green manure crop. Grieve describes it as a native of Europe common by roadsides and cultivated, closely resembling black mustard but smaller and less pungent, and records the seeds as rubefacient, used in poultices, and formerly as a fashionable laxative for old people.

@@ -25,7 +25,7 @@ references:
       - safetyNotes
 variants:
   - form: Herb
-    description: Grieve gives the herb as the part used. She calls it astringent and expectorant, useful in checking bleeding of the mouth, nose and wounds, and in obstinate diarrhoea, and says a gargle of it finds use in relaxed throat and quinsy.
+    description: Grieve gives the herb as the part used. She calls it astringent and expectorant, useful in checking bleeding of the mouth, nose, and wounds, and in obstinate diarrhoea, and says a gargle of it finds use in relaxed throat and quinsy.
     references:
       - source: grieve-loosetrife-yellow
         nameBasis: stated

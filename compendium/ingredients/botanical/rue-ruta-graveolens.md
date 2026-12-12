@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ruta graveolens
-safetyNotes: "AHPA: not to be used in pregnancy except under a qualified practitioner's supervision, since it has traditionally been used to cause abortion and stimulates menstruation. Avoid long exposure to sunlight after taking it, and note that its furanocoumarins can inflame the skin (phytophotodermatitis) when skin it has touched is then exposed to sunlight. At normal therapeutic doses it has been linked with low mood, poor sleep, drowsiness, dizziness and cramps, and it can irritate the stomach; its safety while breastfeeding has not been established. Cunningham warns against taking it internally in pregnancy, with kidney problems or with blood-thinning medication, and says it may increase sensitivity to sunlight (health codes P, K, B, S). Kynes adds that it may cause dermatitis and that it is unsafe to burn."
+safetyNotes: "AHPA says it is not to be used in pregnancy except under a qualified practitioner's supervision, since it has traditionally been used to cause abortion and stimulates menstruation. AHPA says long exposure to sunlight is avoided after taking it, because rue is photosensitising, and that its furanocoumarins can inflame the skin (phytophotodermatitis) when skin it has touched is then exposed to sunlight. At normal therapeutic doses it has been linked with low mood, poor sleep, drowsiness, dizziness, and cramps, and it can irritate the stomach. Its safety while breastfeeding has not been established. Cunningham warns against taking it internally in pregnancy, with kidney problems, or with blood-thinning medication, and says it may increase sensitivity to sunlight (health codes P, K, B, S). Kynes adds that it may cause dermatitis and that it is unsafe to burn."
 elements:
   - fire
 celestialBodies:
@@ -132,7 +132,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: The bitter leaves can flavour eggs, cheese and fish in small amounts. Grieve and Cunningham both lay fresh leaves on the forehead or temples for headache, and Grieve applies bruised leaves to sciatica. Cunningham rubs fresh leaves on the floorboards to send back ill spells; Kynes strews crumbled dried leaves to prepare an outdoor space for ritual.
+    description: The bitter leaves can flavour eggs, cheese, and fish in small amounts. Grieve and Cunningham both lay fresh leaves on the forehead or temples for headache, and Grieve applies bruised leaves to sciatica. Cunningham rubs fresh leaves on the floorboards to send back ill spells; Kynes strews crumbled dried leaves to prepare an outdoor space for ritual.
     references:
       - source: wikipedia-ruta-graveolens
         nameBasis: stated
@@ -197,10 +197,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 5bcd1ff87a0ae0a353f86201b245faf7b75933c873b64d11c3acaa7c3f3f1505
-overwriteEditor: true
 ---
 
 # Rue
 
-Rue is a small, woody, evergreen shrub of the family Rutaceae, native to the Mediterranean and southern Europe and grown in gardens far beyond for its bluish-green, finely divided leaves, which smell strongly when bruised and taste intensely bitter. Its small flowers are dull or greenish yellow, with four or five petals. It flavoured Roman and Near Eastern cooking and is still used sparingly, in Italian grappa and some Mediterranean dishes. Grieve counts it among England's oldest garden plants: Hippocrates praised it, Mithridates put it in his antidote to poison, holy water was once sprinkled from brushes of rue, which is said to have earned it the name herb of grace, and judges at the assizes kept sprigs on the bench against gaol fever. It has long been a charm against the evil eye, among the Romans, in Italy and in Sephardic tradition, and it is the national herb of Lithuania. Kynes recalls the herb that freed Ulysses's companions from Circe's enchantment, and an English belief that no witch could enter a house whose floors had been washed with rue. Cunningham gives it to Mars and fire, and to healing and love: rue in the bath breaks hexes, hung at the door it protects, and a sprig sprinkles salt water to clear a house of negativity. Kynes adds Saturn, the Sun, three signs, and powers that include banishing, divination, purification and wisdom.
+Rue is a small, woody, evergreen shrub of the family Rutaceae, native to the Mediterranean and southern Europe and grown in gardens far beyond for its bluish-green, finely divided leaves, which smell strongly when bruised and taste intensely bitter. Its small flowers are dull or greenish yellow, with four or five petals. It flavoured Roman and Near Eastern cooking and is still used sparingly, in Italian grappa and some Mediterranean dishes. Grieve counts it among England's oldest garden plants: Hippocrates praised it, Mithridates put it in his antidote to poison, holy water was once sprinkled from brushes of rue, which is said to have earned it the name herb of grace, and judges at the assizes kept sprigs on the bench against gaol fever. It has long been a charm against the evil eye, among the Romans, in Italy, and in Sephardic tradition, and it is the national herb of Lithuania. Kynes recalls the herb that freed Ulysses's companions from Circe's enchantment, and an English belief that no witch could enter a house whose floors had been washed with rue. Cunningham gives it to Mars and fire, and to healing and love: rue in the bath breaks hexes, hung at the door it protects, and a sprig sprinkles salt water to clear a house of negativity. Kynes adds Saturn, the Sun, three signs, and powers that include banishing, divination, purification, and wisdom.

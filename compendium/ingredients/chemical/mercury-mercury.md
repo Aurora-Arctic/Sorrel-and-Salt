@@ -3,7 +3,7 @@ status: approved
 nomenclature: chemical
 canonicalName: Mercury
 toxic: true
-safetyNotes: Mercury is toxic. Wikipedia states that exposure to it harms the nervous and immune systems and the kidneys, and Cunningham warns that it is dangerous to breathe, to swallow or even to touch for long, and asks readers not to use it in magic.
+safetyNotes: Mercury is toxic. Wikipedia states that exposure to it harms the nervous and immune systems and the kidneys, and Cunningham warns that it is dangerous to breathe, to swallow, or even to touch for long, and asks readers not to use it in magic.
 elements:
   - earth
   - water
@@ -51,10 +51,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: c19576d28728a04bbe0bbbdbdc6cd70723c561236f79dc6d09ce48eb64c94f12
-overwriteEditor: true
 ---
 
 # Mercury
 
-Mercury is the chemical element Hg, atomic number 80, commonly called quicksilver: a heavy, silvery metal and the only metallic element known to be liquid at ordinary temperature and pressure. It is found in deposits around the world, mostly as cinnabar, mercury sulphide, which ground fine gives the red pigment vermilion. It was long used in thermometers, barometers and similar instruments, though concern over its toxicity has driven much of it out of them. Cunningham gives it to the planet Mercury and calls it both projective and receptive. He rules it by earth for its weight, by water because it is liquid and by air for its quick movement. He records pools of it once held in the hand, or sealed in clear glass spheres, for scrying; a gambling talisman of a hollowed nutmeg filled with mercury and sealed, carried for luck at cards, dice and horses; and a modern protective witch bottle printed in The Witches' Almanac in 1976 or 1977, in which a small bottle of mercury sat inside bottles of water, sand, rocks and shells. He then urges readers not to use it at all, since safer and cheaper metals serve as well.
+Mercury is the chemical element Hg, atomic number 80, commonly called quicksilver: a heavy, silvery metal and the only metallic element known to be liquid at ordinary temperature and pressure. It is found in deposits around the world, mostly as cinnabar, mercury sulphide, which ground fine gives the red pigment vermilion. It was long used in thermometers, barometers, and similar instruments, though concern over its toxicity has driven much of it out of them. Cunningham gives it to the planet Mercury and calls it both projective and receptive. He rules it by earth for its weight, by water because it is liquid, and by air for its quick movement. He records pools of it once held in the hand, or sealed in clear glass spheres, for scrying; a gambling talisman of a hollowed nutmeg filled with mercury and sealed, carried for luck at cards, dice, and horses; and a modern protective witch bottle printed in The Witches' Almanac in 1976 or 1977, in which a small bottle of mercury sat inside bottles of water, sand, rocks, and shells. He then urges readers not to use it at all, since safer and cheaper metals serve as well.

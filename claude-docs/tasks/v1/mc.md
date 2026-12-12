@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 and MC.83 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1660,22 +1660,35 @@ _Starts after:_ MC.66, MC.67, and MC.68 have merged.
 
 _Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
 
-A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/`. It changes nothing else: no fact, no author, and no frontmatter field other than `seedUpdate` and `overwriteEditor`. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does eight things the voice rules and the seed rules ask for:
+
+- It splits a run-on sentence into sentences of one idea each (269 files). Each piece keeps the author the whole sentence had.
+- It applies the comma and sentence rules to the safety notes, the `safetyNotes` field of an entry and of its forms (131 files). No warning is softened.
+- It names the author in 124 sentences that state an effect or a use, each only where a source that was opened says it. The sentences that gained no author are listed in MC.82.
+- It writes the British spelling where an entry had the American one: "diarrhoea", "foetus", "oesophageal", and "a herb".
+- It writes "%" where an entry had "per cent" or "percent", with the number in digits.
+- It takes out of seven safety notes a claim that the plant is safe, or a safety class that only says "safe", and keeps every warning (`claude-docs/compendium/compendium-seed/README.md`, "An entry, field by field").
+- It rewrites each safety note written as a command to the reader ("Do not exceed the recommended dose") as a statement that names its source: 20 sentences in 18 files. The statement gives the reason where the source that was read gives one. Belladonna's warning about cuts on the hands now names Grieve, whose page says it.
+- It rewrites each restriction written with no verb ("Not for use in pregnancy…", "For external use only.") as a full statement that names its source: 66 passages in 60 files. A reason already in the note is kept, and none is added, because the sources state these restrictions without one.
+
+It changes no fact, and no frontmatter field other than `safetyNotes` and a form's `description`. An edited file carries neither `seedUpdate` nor `overwriteEditor` until it is marked. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
 
 **Waits on the owner before `seed:mark`.** The owner approves each pull request before the agent marks its files.
 
 _Acceptance criteria:_
 
-- Every list of three or more in a description has the Oxford comma, and no description holds a contraction or a curly quotation mark, except inside a quotation from a source.
-- No fact, author, or sentence order changes, and each description stays between 100 and 250 words.
-- Every edited file has `overwriteEditor: true`.
+- Every list of three or more in a description, a form's description, or a safety note has the Oxford comma, and none holds a contraction or a curly quotation mark, except inside a quotation from a source.
+- No fact or sentence order changes, and each description stays between 100 and 250 words.
+- A sentence gains an author only where a source that was opened says it, and a sentence split in two keeps its author in each piece that states an effect.
+- No safety note is a command to the reader or a restriction with no verb, and no warning is weakened. The "should" sentences are unchanged.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - It is written as stacked pull requests by folder, botanical first, each layer under 400 changed lines.
-- After the owner approves a pull request, the agent runs `npm run seed:mark` on each file in it and commits the marks, and the seed guard passes.
+- After the owner approves a pull request, the agent adds `overwriteEditor: true` to each file in it, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - The lines MC.66 wrote saying that an older description gains the comma "when that passage is next edited" are corrected.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
+_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the 28 files MC.69 edits (its 25 entries, and wood anemone, zacatechichi, and boneset, which it marks Toxic), which MC.69 brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
 
@@ -1748,6 +1761,34 @@ _Acceptance criteria:_
 - The three branches are gone from the Neon console.
 - `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
 - `npm run format:check` and `npm run lint` pass.
+
+**MC.83 — Find Sources For The Unsourced Safety Sentences In The Compendium** · 40h
+
+_Story:_ As a reader of the Compendium, I want each hazard or safety sentence to name the source that says it, so that no warning, and no reassurance, stands in an entry with nobody behind it.
+
+750 sentences in 280 entries state a hazard, a dose limit, a drug interaction, or a warning for pregnancy or nursing, and name no source. They sit in an entry's `safetyNotes` and in the `safetyNotes` of its forms. The list is in [`mc-83-sentences.md`](mc-83-sentences.md), by file, because it is too long for an issue body.
+
+The American Herbal Products Association's botanical safety handbook (`ahpa-safety`) is readable as text under `/app/.library/text/`, so this task starts there. A safety sentence is checked against it first, then against the other sources that MC.82 uses where a hazard is also a folk claim: Grieve, Wikipedia at its pinned revision, and the references already in the entry.
+
+Each sentence is checked against the sources it might come from. Where a source says it, the sentence names the author, under the voice rules. Where none does, the owner decides between cutting the sentence and keeping it with an honest hedge; the task proposes and does not choose. **A safety warning is never cut, softened, or hedged without the owner's say**, and a sentence that no source supports is listed for the owner with the nearest thing a source does say.
+
+Where a source says something different from the sentence (a lower dose, a wider group at risk), the task reports it to the owner and changes nothing until the owner chooses.
+
+_Acceptance criteria:_
+
+- Each of the 750 sentences is either given an author, because a source that was opened says it, or listed for the owner as unsupported, with what the closest source says.
+- A sentence gains an author only where a source that was opened says it, and the task records the source and page for each.
+- No sentence is cut, softened, hedged, or made less specific without the owner's recorded choice, and no warning is removed to make a source fit.
+- A sentence where a source disagrees (a different dose, group, or severity) is listed separately for the owner, and its text is unchanged until the owner chooses.
+- Every edited sentence follows the voice rules (`.claude/rules/voice.md`).
+- No edited file has `seedUpdate` or `overwriteEditor` before marking, and after the owner approves a pull request the files in it are marked and the seed guard passes.
+- It changes no fact in a description, and no frontmatter field other than `safetyNotes` and a form's `safetyNotes`.
+- No test or lint rule checks wording.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the sentences MC.82 lists, which state an effect or a use and not a hazard; rewriting a description to the voice rules, which MC.76 does.
+
+_Starts after:_ MC.76 and MC.69 have merged.
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 

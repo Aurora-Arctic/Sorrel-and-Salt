@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: 'Erythrophleum couminga'
-safetyNotes: 'The article says the foliage is poisonous to cattle, the flowers and bark are even more toxic, and a bark extract in larger quantities is a powerful cardiac poison causing shortness of breath, convulsions and cardiac arrest.'
+safetyNotes: 'The article says the foliage is poisonous to cattle, the flowers and bark are even more toxic, and a bark extract in larger quantities is a powerful cardiac poison causing shortness of breath, convulsions, and cardiac arrest.'
 toxic: true
 references:
   - source: wikipedia-erythrophleum-couminga

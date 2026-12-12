@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Dioscorea communis
 toxic: true
-safetyNotes: Grieve heads the page "Poison!" and says the plant ranks as a dangerous irritant poison; an overdose of the root can cause death, and the berries act as an emetic, so children should be warned against them. Wikipedia says all parts of the plant, including the tubers, are poisonous because of their saponin content, and that topical use may cause painful blisters.
+safetyNotes: Grieve heads the page "Poison!" and says the plant ranks as a dangerous irritant poison. Grieve says an overdose of the root can cause death, and the berries act as an emetic, so children should be warned against them. Wikipedia says all parts of the plant, including the tubers, are poisonous because of their saponin content, and that topical use may cause painful blisters.
 folkNames:
   - Blackeye Root
 categories:

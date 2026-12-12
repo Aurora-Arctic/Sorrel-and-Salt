@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Peumus boldus
-safetyNotes: AHPA safety class 2d. Not for use in persons with obstruction of the bile duct or serious liver conditions; in persons with gallstones only under the supervision of a qualified practitioner. An anaphylactic reaction to boldo has been reported, as has hepatotoxicity after a laxative was reformulated to contain boldo. Wikipedia reports the European Medicines Agency noting that the leaf contains the alkaloid boldine and that the constituent ascaridole is highly toxic. Grieve says boldine in toxic doses causes convulsions and death from respiratory paralysis.
+safetyNotes: AHPA puts it in safety class 2d. It says it is not for use in persons with obstruction of the bile duct or serious liver conditions; in persons with gallstones only under the supervision of a qualified practitioner. An anaphylactic reaction to boldo has been reported, as has hepatotoxicity after a laxative was reformulated to contain boldo. Wikipedia reports the European Medicines Agency noting that the leaf contains the alkaloid boldine and that the constituent ascaridole is highly toxic. Grieve says boldine in toxic doses causes convulsions and death from respiratory paralysis.
 toxic: true
 folkNames:
   - Boldu
@@ -31,7 +31,7 @@ references:
       - toxic
 variants:
   - form: Leaf
-    description: The dried leaves are opposite, about two inches long and red-brown, with a prominent midrib and small surface glands. They smell strongly and unpleasantly when crushed and yield about two per cent of an aromatic oil on distillation.
+    description: The dried leaves are opposite, about two inches long and red-brown, with a prominent midrib and small surface glands. They smell strongly and unpleasantly when crushed and yield about 2% of an aromatic oil on distillation.
     references:
       - source: grieve-boldo
         nameBasis: stated
@@ -44,8 +44,6 @@ variants:
         supports:
           - form
           - safetyNotes
-seedUpdate: dd660a3a87fb36e1829a65b88f253abe98497de3d0de6df08c30afc70c197722
-overwriteEditor: true
 ---
 
 # Boldo

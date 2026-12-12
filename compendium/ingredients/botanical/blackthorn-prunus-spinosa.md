@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Prunus spinosa
-safetyNotes: The seeds hold cyanogenic glycosides; Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
+safetyNotes: The seeds hold cyanogenic glycosides. Kynes warns that in Prunus species the seeds and leaves release cyanide once swallowed, and Wikipedia notes trace hydrogen cyanide in the seed. Cunningham marks the seeds as not for internal use and the plant as not for long-term or excessive internal use. It is a diuretic. Safety in pregnancy and while nursing has not been established.
 elements:
   - fire
   - earth
@@ -94,7 +94,7 @@ references:
       - safetyNotes
 variants:
   - form: Fruit
-    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran and other liqueurs and makes jams and wines; a sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
+    description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran, and other liqueurs and makes jams and wines. A sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.
     colours:
       - black
     references:
@@ -165,7 +165,7 @@ variants:
           - form
           - description
   - form: Flower
-    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides and bowels.
+    description: Culpeper prized a water distilled from the flowers, first steeped overnight in sack, as a certain remedy for griping pains in the stomach, sides, and bowels.
     safetyNotes: The fresh flower holds cyanogenic glycosides, and Cunningham marks fresh flowers as not for internal use.
     references:
       - source: ahpa-safety
@@ -189,8 +189,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: df3b884afc94c8e5f87ad3248020ccd0aa44e049415e8fa5de0665588f3b551f
-overwriteEditor: true
 ---
 
 # Blackthorn
