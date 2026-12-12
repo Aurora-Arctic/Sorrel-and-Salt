@@ -15,11 +15,15 @@ references:
       - folkNames
 variants:
   - form: Fruit
+    categories:
+      - Funeral Rites
     references:
       - source: wikipedia-hyphaene-thebaica
         nameBasis: stated
         supports:
           - form
+          - categories
+overwriteEditor: true
 ---
 
 # Doum Palm

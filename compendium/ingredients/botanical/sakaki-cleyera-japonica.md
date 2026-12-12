@@ -6,6 +6,8 @@ folkNames:
   - Sakaki
 deities:
   - Amaterasu
+categories:
+  - Purification
 references:
   - source: wikipedia-cleyera-japonica
     nameBasis: stated
@@ -14,6 +16,7 @@ references:
       - description
       - folkNames
       - deities
+      - categories
 variants:
   - form: Whole
     references:
@@ -21,6 +24,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Sakaki

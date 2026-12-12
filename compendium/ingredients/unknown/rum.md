@@ -6,12 +6,15 @@ colours:
   - 'brown'
   - 'black'
   - 'red'
+categories:
+  - Warding
 references:
   - source: wikipedia-rum
     supports:
       - nomenclature
       - description
       - colours
+      - categories
   - source: wikipedia-list-of-substances-used-in-rituals
     locator: 'Haitian Vodou line on alcoholic drinks such as rum'
     supports:
@@ -22,6 +25,7 @@ variants:
       - source: wikipedia-rum
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Rum

@@ -9,6 +9,8 @@ folkNames:
   - Shan Zhu Yu
   - Asiatic Cornel
   - Japanese Cornel
+categories:
+  - Cleansing
 references:
   - source: ahpa-safety
     locator: pp. 273–274
@@ -24,6 +26,7 @@ references:
       - canonicalName
       - description
       - folkNames
+      - categories
 variants:
   - form: Herb
     references:
@@ -40,6 +43,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Asiatic Cornelian Cherry

@@ -5,6 +5,9 @@ canonicalName: Lophophora williamsii
 safetyNotes: Peyote can have strong emetic effects, and one death has been attributed to oesophageal bleeding caused by vomiting after ingestion, in a patient with a history of alcohol abuse. People with pre-existing mental health problems are more likely to have adverse reactions.
 folkNames:
   - Hikuri
+categories:
+  - Healing
+  - Spirit Work
 references:
   - source: wikipedia-peyote
     nameBasis: stated
@@ -14,6 +17,7 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - categories
 variants:
   - form: Whole
     description: The dried crown of the cactus, the peyote button, is eaten or brewed. A typical dose is roughly 10 to 20 g of dried buttons, though potency varies a great deal between samples.
@@ -25,6 +29,7 @@ variants:
           - form
           - description
           - safetyNotes
+overwriteEditor: true
 ---
 
 # Peyote
