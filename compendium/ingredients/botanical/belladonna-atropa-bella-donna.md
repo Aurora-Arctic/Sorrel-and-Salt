@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Atropa bella-donna
 toxic: true
-safetyNotes: 'Poisonous in every part: it is never taken internally or put on the skin, since Kynes says it is extremely toxic and fatal if ingested. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. An overdose brings on anticholinergic poisoning: a flushed face, widened pupils, a racing heart, a dry mouth, agitation, hallucinations, and meaningless speech. The sweet berries are the commonest cause of poisoning in children. Kynes says touching the plant can irritate the skin, so it is handled with gloves. Grieve says no part of it should be handled if there are any cuts or abrasions on the hands, as every part is extremely poisonous. Its alkaloid atropine crosses the placenta quickly. Cats and dogs are very susceptible to it.'
+safetyNotes: 'Poisonous in every part: it is never taken internally or put on the skin, since Kynes says it is extremely toxic and fatal if ingested. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. An overdose brings on anticholinergic poisoning: a flushed face, widened pupils, a racing heart, a dry mouth, agitation, hallucinations, and meaningless speech. The sweet berries are the commonest cause of poisoning in children. Kynes says touching the plant can irritate the skin. Wikipedia says it is not handled without gloves, because of its toxicity. Grieve says no part of it should be handled if there are any cuts or abrasions on the hands, as every part is extremely poisonous. Its alkaloid atropine crosses the placenta quickly. Cats and dogs are very susceptible to it.'
 elements:
   - water
 celestialBodies:
