@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Taxus baccata
 toxic: true
-safetyNotes: 'Highly poisonous. Every part of the tree except the red flesh around the seed is toxic: the seeds and foliage can be fatal if eaten, and the toxins can also be taken in through the skin and by breathing. Its taxine alkaloids act on the heart, and swallowing leaves or seeds needs urgent medical attention; there is no known antidote. Livestock are often killed by eating it.'
+safetyNotes: 'Highly poisonous. Every part of the tree except the red flesh around the seed is toxic: the seeds and foliage can be fatal if eaten, and the toxins can also be taken in through the skin and by breathing. Its taxine alkaloids act on the heart, and swallowing leaves or seeds needs urgent medical attention. There is no known antidote. Livestock are often killed by eating it.'
 elements:
   - water
   - air
@@ -122,13 +122,11 @@ variants:
           - form
           - safetyNotes
           - toxic
-seedUpdate: a65e30647ce53fbbf1e3324363273fcc2cee8da536b5da4c65554ca1c327f792
-overwriteEditor: true
 ---
 
 # Yew
 
-Yew is an evergreen conifer of the family Taxaceae, native to much of Europe and to parts of West Asia, the Caucasus and north-west Africa. It is a small to medium tree, often with several trunks, thin reddish-brown bark that flakes away, and flat, glossy, dark green needles that are paler beneath. Each seed sits almost enclosed in a soft, bright red cup, the aril, which ripens in autumn. Yews can live for many centuries, and some British trees are thought to be older than the tenth century; they are a familiar sight in the churchyards of Britain, Ireland and Normandy. The wood was prized for longbows and lutes. Kynes traces its long tie to death and the underworld among the Greeks and Romans, alongside hope and rebirth; its sacredness to the Celts of Gaul and the Druids; yew branches carried at French funerals; amulets of yew worn against bewitchment in Germanic lands; and Welsh and Scottish lore of faeries seen beneath it. Cunningham places it under Saturn and water and says it is used to call up the spirits of the dead, though rarely, because it is so poisonous. Kynes adds air and fire, Jupiter, Mars and Capricorn, and ties it to ancestors, divination and protection.
+Yew is an evergreen conifer of the family Taxaceae, native to much of Europe and to parts of West Asia, the Caucasus, and north-west Africa. It is a small to medium tree, often with several trunks, thin reddish-brown bark that flakes away, and flat, glossy, dark green needles that are paler beneath. Each seed sits almost enclosed in a soft, bright red cup, the aril, which ripens in autumn. Yews can live for many centuries, and some British trees are thought to be older than the tenth century. They are a familiar sight in the churchyards of Britain, Ireland, and Normandy. The wood was prized for longbows and lutes. Kynes traces its long tie to death and the underworld among the Greeks and Romans, alongside hope and rebirth; its sacredness to the Celts of Gaul and the Druids; yew branches carried at French funerals; amulets of yew worn against bewitchment in Germanic lands; and Welsh and Scottish lore of faeries seen beneath it. Cunningham places it under Saturn and water and says it is used to call up the spirits of the dead, though rarely, because it is so poisonous. Kynes adds air and fire, Jupiter, Mars, and Capricorn, and ties it to ancestors, divination, and protection.
 
 #### Edit Notes for Claude
 

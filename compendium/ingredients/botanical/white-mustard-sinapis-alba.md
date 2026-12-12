@@ -43,10 +43,8 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 2540101e18793e04a9e0f94d9ecfe1bc2133356f5c66dfe613c7782dba6674b3
-overwriteEditor: true
 ---
 
 # White Mustard
 
-White mustard, also called yellow mustard, is an annual of the cabbage family, native to the Mediterranean region and Europe and now widespread. Wikipedia says it grows to about 70 centimetres, with stalkless pinnate leaves, yellow four-petalled flowers and short pods, and is grown for its seeds, which make the condiment mustard, and as a fodder and green manure crop. Grieve describes it as a native of Europe common by roadsides and cultivated, closely resembling black mustard but smaller and less pungent, and records the seeds as rubefacient, used in poultices, and formerly as a fashionable laxative for old people.
+White mustard, also called yellow mustard, is an annual of the cabbage family, native to the Mediterranean region and Europe and now widespread. Wikipedia says it grows to about 70 centimetres, with stalkless pinnate leaves, yellow four-petalled flowers, and short pods, and is grown for its seeds, which make the condiment mustard, and as a fodder and green manure crop. Grieve describes it as a native of Europe common by roadsides and cultivated, closely resembling black mustard but smaller and less pungent, and records the seeds as rubefacient, used in poultices, and formerly as a fashionable laxative for old people.

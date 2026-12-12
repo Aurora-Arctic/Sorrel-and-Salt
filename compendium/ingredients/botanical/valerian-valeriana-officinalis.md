@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Valeriana officinalis
-safetyNotes: Cunningham urges against driving while under the effects of valerian used internally. The American Herbal Products Association cautions against use with barbiturates, benzodiazepines and other sedatives, because it speculates that valerian may add to their effect. It reports liver-associated adverse events in case reports, and gastrointestinal disturbance, diarrhoea and headache, and describes one overdose case with 20 g of powder. Wikipedia discourages use in pregnancy, citing possible toxicity in the foetus and liver damage in the mother, and says headache and diarrhoea occurred among subjects in clinical studies.
+safetyNotes: Cunningham urges against driving while under the effects of valerian used internally. The American Herbal Products Association cautions against use with barbiturates, benzodiazepines and other sedatives, because it speculates that valerian may add to their effect. It reports liver-associated adverse events in case reports, and gastrointestinal disturbance, diarrhoea, and headache, and describes one overdose case with 20 g of powder. Wikipedia discourages use in pregnancy, citing possible toxicity in the foetus and liver damage in the mother, and says headache and diarrhoea occurred among subjects in clinical studies.
 elements:
   - water
 celestialBodies:
@@ -124,7 +124,7 @@ variants:
 
 # Valerian
 
-Valerian is an herbaceous perennial of the family Caprifoliaceae, native to Europe and southwestern Asia, grown for its root. Wikipedia says valerian is sold as capsules and standardised extracts, and discourages its use in pregnancy. Cunningham calls it feminine, with Venus and water, and lists love, sleep, purification and protection. He has the powdered root put in protective sachets and pillows, and urges against driving while under the effects of valerian used internally. Kynes gives water, Scorpio and Virgo, Mercury and Venus, and the deities Epona and Kupala. Her powers include healing, peace, prosperity, protection, purification and truth, and she sells an essential oil, a flower essence, cut or ground root and seeds. The American Herbal Products Association covers Valeriana officinalis, with three other species, in one monograph headed Valeriana spp. The hazards the sources record are set out in the safety notes.
+Valerian is an herbaceous perennial of the family Caprifoliaceae, native to Europe and southwestern Asia, grown for its root. Wikipedia says valerian is sold as capsules and standardised extracts, and discourages its use in pregnancy. Cunningham calls it feminine, with Venus and water, and lists love, sleep, purification, and protection. He has the powdered root put in protective sachets and pillows, and urges against driving while under the effects of valerian used internally. Kynes gives water, Scorpio and Virgo, Mercury and Venus, and the deities Epona and Kupala. Her powers include healing, peace, prosperity, protection, purification, and truth, and she sells an essential oil, a flower essence, cut or ground root, and seeds. The American Herbal Products Association covers Valeriana officinalis, with three other species, in one monograph headed Valeriana spp. The hazards the sources record are set out in the safety notes.
 
 #### Edit Notes for Claude
 
