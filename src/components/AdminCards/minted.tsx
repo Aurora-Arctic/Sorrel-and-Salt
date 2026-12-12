@@ -99,7 +99,7 @@ const MintedCards = ({
       </div>
       {guard.asking && (
         <ConfirmQuestion
-          question="You haven't downloaded the PDF. These cards can't be printed later."
+          question="You have not downloaded the PDF. These cards cannot be printed later."
           details={<p>The cards stay minted. To cancel them, revoke the batch from the list.</p>}
           confirmLabel="Close Anyway"
           keepLabel="Keep Open"

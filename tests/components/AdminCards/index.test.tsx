@@ -701,10 +701,10 @@ describe('AdminCards', () => {
     await mintTwo();
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Close' }));
-    expect(screen.getByText(/You haven't downloaded the PDF/)).toBeInTheDocument();
+    expect(screen.getByText(/You have not downloaded the PDF/)).toBeInTheDocument();
     expect(screen.getByText(/revoke the batch from the list/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Keep Open' }));
-    expect(screen.queryByText(/You haven't downloaded the PDF/)).toBeNull();
+    expect(screen.queryByText(/You have not downloaded the PDF/)).toBeNull();
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Download PDF' }));
     await waitFor(() => expect(buildCardSheetsPdf).toHaveBeenCalled());
@@ -712,7 +712,7 @@ describe('AdminCards', () => {
       expect(within(dialog()).getByRole('button', { name: 'Download Again' })).toBeEnabled(),
     );
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Close' }));
-    expect(screen.queryByText(/You haven't downloaded the PDF/)).toBeNull();
+    expect(screen.queryByText(/You have not downloaded the PDF/)).toBeNull();
   });
 });
 
@@ -1027,7 +1027,7 @@ describe('AdminArrivals filter', () => {
   const SUBJECT: FilterFormSubject = {
     label: 'Filter Card Sign-Ups',
     path: PATH,
-    searchLabel: 'Name, Email or Batch',
+    searchLabel: 'Name, Email, or Batch',
     push: router.push,
     none: { list: <AdminArrivals arrivals={[]} />, sends: 'query=' },
     shown: {
@@ -1050,7 +1050,7 @@ describe('AdminArrivals filter', () => {
     render(<AdminArrivals arrivals={[]} filter={{ query: 'wort' }} />);
 
     expect(screen.getAllByRole('searchbox')).toHaveLength(1);
-    const box = screen.getByRole('searchbox', { name: 'Name, Email or Batch' });
+    const box = screen.getByRole('searchbox', { name: 'Name, Email, or Batch' });
     expect(box).toHaveValue('wort');
     expect(box).toHaveAccessibleDescription(/batch/i);
   });

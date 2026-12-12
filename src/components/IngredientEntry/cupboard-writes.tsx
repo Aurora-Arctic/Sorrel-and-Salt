@@ -47,7 +47,7 @@ export function MakeItOursQuestion({ name }: { name: string }): ReactElement {
 }
 
 export const MAKE_IT_OURS_DETAILS =
-  "You get a copy with your annotations. Your jars and spells move to the copy. Updates in the Compendium won't affect it.";
+  'You get a copy with your annotations. Your jars and spells move to the copy. Updates in the Compendium will not reach it.';
 
 export function RemoveFromCupboardQuestion({ name }: { name: string }): ReactElement {
   return (

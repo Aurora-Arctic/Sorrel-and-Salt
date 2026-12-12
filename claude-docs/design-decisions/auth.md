@@ -1133,7 +1133,7 @@ browser can tell a paused member from a stranger and say when the pause ends. A 
 only someone who holds a seat learns the coven is there.
 
 The pause is checked before the permission, so a paused member is told they are paused whatever they asked for, rather than
-"your role doesn't allow that" for a write and "paused" for a read.
+"your role does not allow that" for a write and "paused" for a read.
 
 ### The member keeps the seat; every other coven is unaffected
 
@@ -1175,7 +1175,7 @@ the same words as a person with no seat, "That person is not a member of this co
 
 ### A steward cannot be paused
 
-Pausing a steward, the caller included, is refused with `Forbidden`: "An owner's access can't be paused. Change their role
+Pausing a steward, the caller included, is refused with `Forbidden`: "A Steward's access cannot be paused. Change their role
 first if they should be paused." This keeps someone in every coven who can lift a pause.
 
 ### Who is refused, and how

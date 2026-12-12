@@ -94,7 +94,7 @@ export const States: Story = {
             <TextField<Values>
               name="name"
               label="Name"
-              hint="What the ingredient is called in this compendium. Its formal name is its identity."
+              hint="What the ingredient is called in this Compendium. Its formal name is its identity."
               autoComplete="off"
             />
           </Form>
@@ -167,7 +167,7 @@ export const States: Story = {
             <TextField<Values>
               name="name"
               label="Name"
-              after={<p>A similar name is held in the compendium.</p>}
+              after={<p>A similar name is held in the Compendium.</p>}
             />
           </Form>
         ),

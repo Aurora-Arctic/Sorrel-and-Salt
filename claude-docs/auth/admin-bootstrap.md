@@ -315,7 +315,7 @@ verification window, and three hours at most. The argument is
   purpose: verified, it would take an implicit link from any provider
   vouching for its address, into a row that is a keeper until it is demoted.
 - **The refusal.** `account_not_linked` maps in `src/lib/sign-in.ts` to one
-  sentence whatever the cause: _"We couldn't sign you in this way. Use the
+  sentence whatever the cause: _"You were not signed in this way. Use the
   sign-in method you used before, then add this one on your account page."_ A squatted address and a provider that never vouches
   share the code, and naming either would confirm the address is taken.
 - **A change never unverifies a row.** An established account asking for a

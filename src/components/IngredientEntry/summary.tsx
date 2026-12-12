@@ -1,5 +1,6 @@
 import { hasText } from '@/lib/text';
 import { covenPath } from '@/lib/coven-path';
+import { joinList } from '@/lib/join-list';
 import type { ReactElement } from 'react';
 import FormIcon from '../FormIcon';
 import { SafetyNoteWithDisclaimer } from '../SafetyNote';
@@ -19,10 +20,7 @@ import { PendingLink } from '../../lib/navigation';
 // own blocks and leaving out what is empty (claude-docs/components/ingredient-entry.md, "The details modal").
 
 function formsCarrying(labels: readonly string[]): string {
-  const named =
-    labels.length === 1
-      ? labels[0]
-      : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
+  const named = joinList(labels, 'and');
   return labels.length === 1
     ? `The ${named} form carries its own caution; the ingredient's page shows it.`
     : `The ${named} forms carry their own cautions; the ingredient's page shows them.`;

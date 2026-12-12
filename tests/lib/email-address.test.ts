@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { normaliseEmail, validateEmailAddress } from '@/lib/email-address';
+import {
+  PLACEHOLDER_ADDRESS_MESSAGE,
+  normaliseEmail,
+  validateEmailAddress,
+} from '@/lib/email-address';
 import { EmailAddress } from '@/lib/email-address-schema';
 
 // The empty, over-long and reserved-domain refusals are tests/modules/identity/services/email.test.ts's.
@@ -37,6 +41,6 @@ describe('EmailAddress', () => {
   it('keeps the message that says an address cannot receive mail', () => {
     const result = EmailAddress.safeParse('ada@example.invalid');
     expect(result.success).toBe(false);
-    if (!result.success) expect(result.error.issues[0]?.message).toMatch(/can't receive mail/);
+    if (!result.success) expect(result.error.issues[0]?.message).toBe(PLACEHOLDER_ADDRESS_MESSAGE);
   });
 });

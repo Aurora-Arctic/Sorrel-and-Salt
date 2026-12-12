@@ -7,7 +7,7 @@ import type { QuickLinkRow } from './help-quick-links-types';
 /** The articles the help front page links beside its search box, by their shipped titles, which its skeleton draws; each is read at its slug, and the finder answers the title and address shown. */
 export const HELP_QUICK_LINKS: readonly string[] = [
   'Accept an Invitation',
-  'Steward, Practitioner and Observer',
+  'Steward, Practitioner, and Observer',
   'Track Stock',
   'Build a Spell',
   'I Cannot Sign In',

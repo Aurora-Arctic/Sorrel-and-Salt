@@ -36,7 +36,8 @@ import { NO_SUCH_USER } from './admin-changes';
 // The session's verified address admits (claude-docs/db/invitations.md, "Invitation acceptance details"). No message names a workspace, as the reader is not yet a member.
 
 export const INVITATION_REFUSAL_MESSAGES: Readonly<Record<InvitationRefusal, string>> = {
-  invalid: "This invitation link isn't valid. Check that you opened the whole link from the email.",
+  invalid:
+    'This invitation link is not valid. Check that you opened the whole link from the email.',
   accepted: 'This invitation has already been accepted.',
   'used-by-you': "You've already used this card. You can start a coven from your account.",
   'used-another-card':
@@ -45,18 +46,19 @@ export const INVITATION_REFUSAL_MESSAGES: Readonly<Record<InvitationRefusal, str
     'This invitation was declined. If you change your mind, ask whoever sent it for a new one.',
   revoked: 'This invitation was withdrawn. Ask whoever sent it for a new one.',
   expired: 'This invitation has expired. Ask whoever sent it for a new one.',
-  closed: "The coven this invitation was for has been deleted, so it can't be accepted.",
+  closed: 'The coven this invitation was for has been deleted, so it cannot be accepted.',
   'different-address':
     'This invitation was sent to a different email address. Sign in with the account that uses that address.',
   unverified: `${UNCONFIRMED_EMAIL} Confirm it, then open this link again to accept.`,
-  paused: "Keeper changes are paused, so this invitation can't be accepted until they are resumed.",
+  paused:
+    'Keeper changes are paused, so this invitation cannot be accepted until they are resumed.',
 };
 
 const JOIN_BY_INVITATION = 'You can still join by invitation: ask a coven to invite you.';
 
 // A card has no email and no sender, so the three refusals that point at either are worded for a printed card.
 export const CARD_REFUSAL_MESSAGES: Readonly<Partial<Record<InvitationRefusal, string>>> = {
-  invalid: `That code doesn't match a card. Check the link or the QR code printed on the card and try again. ${JOIN_BY_INVITATION}`,
+  invalid: `No card matches that code. Check the link or the QR code printed on the card and try again. ${JOIN_BY_INVITATION}`,
   revoked: `This card has been withdrawn. ${JOIN_BY_INVITATION}`,
   expired: `This card has expired. ${JOIN_BY_INVITATION}`,
 };

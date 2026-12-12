@@ -1,6 +1,6 @@
 # SpellWorkings
 
-`src/components/SpellWorkings/` is the Workings section of the recipe page. It lists a spell's workings, newest `workedOn` first, in the order the connection returns them. An empty list reads "This spell has not been worked yet."
+`src/components/SpellWorkings/` is the Workings section of the recipe page. It lists a spell's workings, newest `workedOn` first, in the order the connection returns them. An empty list reads "No one has set to work on this spell yet."
 
 ## Where it sits
 

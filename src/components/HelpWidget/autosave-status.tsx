@@ -2,6 +2,7 @@
 
 import { useId, type ReactElement } from 'react';
 import { RETRY_DELAYS_MS, type AutosaveStatus } from '@/lib/autosave';
+import { joinList } from '@/lib/join-list';
 import SaveStatus from '../SaveStatus';
 
 // The spell builder's real save line in each state, beside the retry delays the autosave hook waits on
@@ -35,7 +36,7 @@ const SAVED_AT = new Date(2026, 0, 1, 14, 2);
 
 function seconds(delays: readonly number[]): string {
   const words = delays.map((delay) => String(delay / 1000));
-  return `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]} seconds`;
+  return `${joinList(words, 'and')} seconds`;
 }
 
 const nothing = (): void => {};

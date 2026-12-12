@@ -82,7 +82,8 @@ function latestToday(): string {
 }
 
 function assertDayHasCome(workedOn: string): void {
-  if (workedOn > latestToday()) throw new Forbidden("A working can't be completed before its day.");
+  if (workedOn > latestToday())
+    throw new Forbidden('A working cannot be completed before its day.');
 }
 
 function assertSpellComplete(spell: SpellRow, doing: string): void {
