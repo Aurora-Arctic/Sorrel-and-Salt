@@ -87,11 +87,6 @@ references:
       - canonicalName
       - nomenclature
       - safetyNotes
-  - source: northcote-herbs
-    locator: pp. 183–184
-    nameBasis: unaudited
-    supports:
-      - description
   - source: wikipedia-sambucus
     nameBasis: stated
     supports:
@@ -152,7 +147,7 @@ variants:
           - description
           - colours
   - form: Wood
-    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Sticks kept about the house guard against robbers and snakes; Northcote records a tradition that the Elder Mother gave a child laid in an elder-wood cradle no peace until it was lifted out.
+    description: Magicians have long cut wands from elder wood, and its branches make flutes to call spirits. Many fear to burn it, and in Oxfordshire burning it was thought to bring bewitchment. Sticks kept about the house guard against robbers and snakes.
     references:
       - source: cunningham-herbs
         locator: under "Elder, American" (Sambucus)
@@ -166,13 +161,7 @@ variants:
         supports:
           - form
           - description
-      - source: northcote-herbs
-        locator: p. 184
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-seedUpdate: a90d240eb538718395d875f1d800d326a173590f9590f682f10a1c6c535b2002
+seedUpdate: cf233a6fd242bc70dfe7aabd0e8efbeb835940b8810d886f8af168031e948b95
 overwriteEditor: true
 ---
 

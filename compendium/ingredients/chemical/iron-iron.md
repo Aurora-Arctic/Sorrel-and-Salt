@@ -10,7 +10,6 @@ colours:
   - grey
 deities:
   - Selene
-  - Ogun
 categories:
   - Protection
   - Strength
@@ -34,12 +33,6 @@ references:
       - nomenclature
       - description
       - colours
-  - source: wikipedia-hoodoo-spirituality
-    nameBasis: unaudited
-    supports:
-      - description
-      - deities
-      - categories
 variants:
   - form: Metal
     references:
@@ -61,20 +54,10 @@ variants:
         supports:
           - form
           - description
-      - source: wikipedia-witch-bottle
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-      - source: wikipedia-hoodoo-spirituality
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-seedUpdate: e31d30d71f9ba36dc6e392bea6e0b9155336040674be674f39e125cd42fbe98b
+seedUpdate: ec5e893865a5f797c32c8081a4b03122a9d8260fa77d26fdbdc7636b4ec62c41
 overwriteEditor: true
 ---
 
 # Iron
 
-Iron is the chemical element Fe, atomic number 26: by mass the commonest element on the planet, making up much of its core, and the fourth most abundant in its crust. Bare metallic iron is rare at the surface because it rusts, and the first iron people worked came from meteorites; beads of meteoric iron from Gerzeh in Egypt date to 3500 BC or earlier. Smelting it from ore took hotter furnaces than copper needed and spread from the second millennium BC, opening the Iron Age. Clean iron is a silvery grey, and the symbol of Mars has stood for it since antiquity. Cunningham gives iron to Mars, fire and the goddess Selene and calls its energy projective. Many peoples kept it out of sacred work, from Greek temples to herbs cut with knives of other metals, yet it was also thought to frighten demons, ghosts and fairies: pieces were set in every room or buried at the corners of a property for protection, and iron was worn for strength, healing and grounding. In Hoodoo, reverence for iron goes back to the Yoruba orisha Ogun, and horseshoes, metal tools and bundles holding iron were used to protect people and keep spirits out.
+Iron is the chemical element Fe, atomic number 26: by mass the commonest element on the planet, making up much of its core, and the fourth most abundant in its crust. Bare metallic iron is rare at the surface because it rusts, and the first iron people worked came from meteorites; beads of meteoric iron from Gerzeh in Egypt date to 3500 BC or earlier. Smelting it from ore took hotter furnaces than copper needed and spread from the second millennium BC, opening the Iron Age. Clean iron is a silvery grey, and the symbol of Mars has stood for it since antiquity. Cunningham gives iron to Mars, fire and the goddess Selene and calls its energy projective. Many peoples kept it out of sacred work, from Greek temples to herbs cut with knives of other metals, yet it was also thought to frighten demons, ghosts and fairies: pieces were set in every room or buried at the corners of a property for protection, and iron was worn for strength, healing and grounding.

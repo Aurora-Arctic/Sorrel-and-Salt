@@ -65,11 +65,6 @@ references:
       - description
       - safetyNotes
       - toxic
-  - source: ahpa-safety
-    locator: pp. 5–6; p. xxii
-    nameBasis: unaudited
-    supports:
-      - safetyNotes
   - source: northcote-herbs
     locator: p. 173, which prints Aconitum Napellus
     nameBasis: stated
@@ -108,7 +103,7 @@ variants:
           - form
           - description
           - toxic
-seedUpdate: 14a8726ac8465e3942864150da7174589826eaffaf3ba4d0a8fec6c1476e0c6b
+seedUpdate: 13bede33454d1b41a8ad5286497e37b017b3c673c5cc4b7399e91c946cb611b4
 overwriteEditor: true
 ---
 

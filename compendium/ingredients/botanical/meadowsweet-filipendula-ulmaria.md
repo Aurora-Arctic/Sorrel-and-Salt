@@ -26,7 +26,6 @@ folkNames:
   - Meadow Queen
   - Dollof
   - Meadsweet
-  - Reinette
 deities:
   - Aine
   - Blodeuwedd
@@ -80,12 +79,6 @@ references:
       - canonicalName
       - folkNames
       - safetyNotes
-  - source: northcote-herbs
-    locator: pp. 127–128
-    nameBasis: unaudited
-    supports:
-      - folkNames
-      - description
   - source: wikipedia-filipendula-ulmaria
     nameBasis: stated
     supports:
@@ -129,7 +122,7 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 0b68fd73d90a54a5274b5301a596129df3046fe2663406332569d42c23753467
+seedUpdate: 35c8f8d85e90ff2ae2267236d5d98944f05e92a7304acdf36b9a7d2b5183df03
 overwriteEditor: true
 ---
 

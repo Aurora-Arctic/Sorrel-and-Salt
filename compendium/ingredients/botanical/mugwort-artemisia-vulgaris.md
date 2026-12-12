@@ -100,12 +100,6 @@ references:
       - canonicalName
       - safetyNotes
       - toxic
-  - source: northcote-herbs
-    locator: pp. 138–139
-    nameBasis: unaudited
-    supports:
-      - deities
-      - description
   - source: wikipedia-artemisia-vulgaris
     nameBasis: stated
     supports:
@@ -137,10 +131,10 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 0648f4496277d9399bf13d93ddf943f9377b8b32dbe19717e3f8f58bb5b44ce6
+seedUpdate: d37337a1101991e60cea1009b24b31bc397dcd8efed9fdd223c7667d8d09bc66
 overwriteEditor: true
 ---
 
 # Mugwort
 
-Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from fatigue, sunstroke and wild beasts, and traced the name of its genus to Artemis. In several European countries it was hung from the rafters against witches, lightning and plague, and at Midsummer it was worn, hung up or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.
+Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from sunstroke and wild beasts. In several European countries it was hung from the rafters against witches, lightning and plague, and at Midsummer it was worn, hung up or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.

@@ -97,11 +97,6 @@ references:
       - folkNames
       - safetyNotes
       - toxic
-  - source: northcote-herbs
-    locator: pp. 181–182
-    nameBasis: unaudited
-    supports:
-      - description
   - source: grieve-foxglove
     locator: prints Digitalis purpurea
     nameBasis: stated
@@ -144,7 +139,7 @@ variants:
         supports:
           - form
           - description
-seedUpdate: bc247904bcfd29378aa5bef2e2dd896fe94ff32a80f3dbce5ca0fd0ab58496c8
+seedUpdate: 4f798071fc821bc1bb2e603f199036379aab4c928e778d09e6365b2e622db562
 overwriteEditor: true
 ---
 

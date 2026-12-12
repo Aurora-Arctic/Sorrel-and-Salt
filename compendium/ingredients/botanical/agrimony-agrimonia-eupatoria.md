@@ -69,23 +69,12 @@ references:
       - canonicalName
       - folkNames
       - safetyNotes
-  - source: culpeper-herbal
-    locator: under "Agrimony"
-    nameBasis: unaudited
-    supports:
-      - celestialBodies
-      - zodiacSigns
   - source: grieve-agrimony
     locator: prints Agrimonia Eupatoria
     nameBasis: stated
     supports:
       - canonicalName
       - folkNames
-      - description
-  - source: northcote-herbs
-    locator: p. 135
-    nameBasis: unaudited
-    supports:
       - description
   - source: wikipedia-agrimonia-eupatoria
     nameBasis: stated
@@ -128,7 +117,7 @@ variants:
           - form
           - description
           - categories
-seedUpdate: e09213a99e16bcbe574b8894bc38e053e7f90f49ffd89c456000ce0b8e570560
+seedUpdate: 6ea61f18b968ad3f378865cb753e6585fd340a91bd5b8e8b2753fcb23672ce90
 overwriteEditor: true
 ---
 

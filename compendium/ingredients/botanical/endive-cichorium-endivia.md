@@ -56,16 +56,7 @@ variants:
         nameBasis: stated
         supports:
           - form
-  - form: Seed
-    description: De Gubernatis, as Northcote reports, found endive seed sold as a love philtre in Germany and in Rome, the plant being uprooted for this with a piece of gold or a stag's horn rather than by hand.
-    references:
-      - source: northcote-herbs
-        locator: p. 182
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-seedUpdate: 3ba615a31dd983998f1edf740d6b4f721c5bf20449907080598937a1a2675a8f
+seedUpdate: 8c41d82d2ab55082b88f8b8fbc4becd482537a0a12cb4a22cc19ed3fddb8e857
 overwriteEditor: true
 ---
 
