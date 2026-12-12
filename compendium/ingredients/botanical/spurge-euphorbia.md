@@ -84,7 +84,7 @@ variants:
           - toxic
   - form: Sap
     description: Kynes says both plants contain a milky latex sap. Wikipedia says the name spurge comes from the use of the plant's sap as a purgative. Cunningham says the milky white juice is sometimes used in magical oils and salves.
-    safetyNotes: Kynes says the white sap can be toxic to the skin and eyes. Wikipedia says the latex is caustic and poisonous and can cause extremely painful inflammation of the eyes, nose and mouth. Cunningham says the juice is extremely poisonous and should not be used carelessly.
+    safetyNotes: Kynes says the white sap can be toxic to the skin and eyes. Wikipedia says the latex is caustic and poisonous and can cause extremely painful inflammation of the eyes, nose, and mouth. Cunningham says the juice is extremely poisonous and should not be used carelessly.
     toxic: true
     references:
       - source: cunningham-herbs

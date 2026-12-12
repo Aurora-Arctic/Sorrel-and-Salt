@@ -70,8 +70,6 @@ variants:
           - form
           - safetyNotes
           - description
-seedUpdate: f1d2af5145410eb37459ac0d671eab5e6ac7590cd4a4983126b7ce599e7f9699
-overwriteEditor: true
 ---
 
 # Pepper Tree

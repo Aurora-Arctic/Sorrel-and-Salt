@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Opuntia
-safetyNotes: The small hairlike spines called glochids stay in the skin and can lodge in the throat, lips and tongue if the fruit is not peeled carefully. The pointed hairs should not be eaten, and similar species with milky sap are suspect.
+safetyNotes: The small hairlike spines called glochids stay in the skin and can lodge in the throat, lips, and tongue if the fruit is not peeled carefully. The pointed hairs should not be eaten, and similar species with milky sap are suspect.
 folkNames:
   - Nopal
   - Paddle Cactus
@@ -21,7 +21,7 @@ references:
 variants:
   - form: Fruit
     description: The fruit, called tuna, is edible once the glochids are removed. The Navajo made a reddish dye from it.
-    safetyNotes: The glochids can lodge in the throat, lips and tongue if the fruit is not peeled carefully.
+    safetyNotes: The glochids can lodge in the throat, lips, and tongue if the fruit is not peeled carefully.
     references:
       - source: wikipedia-opuntia
         nameBasis: stated

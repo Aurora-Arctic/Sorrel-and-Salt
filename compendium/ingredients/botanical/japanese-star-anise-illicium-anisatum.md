@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Illicium anisatum
 toxic: true
-safetyNotes: The plant is highly toxic and the fruit is not edible. Japanese star anise cannot be told from Chinese star anise by appearance once dried or processed, and Chinese star anise tea contaminated with it has put people in hospital with epilepsy, hallucinations and nausea. It is unsuitable for internal use.
+safetyNotes: The plant is highly toxic and the fruit is not edible. Japanese star anise cannot be told from Chinese star anise by appearance once dried or processed, and Chinese star anise tea contaminated with it has put people in hospital with epilepsy, hallucinations, and nausea. It is unsuitable for internal use.
 folkNames:
   - Shikimi
   - Aniseed Tree

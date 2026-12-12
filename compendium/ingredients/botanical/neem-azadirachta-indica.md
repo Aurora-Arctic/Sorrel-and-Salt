@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Azadirachta indica
-safetyNotes: Neem oil is toxic in small children and can lead to death. Neem may also cause miscarriages, infertility and low blood sugar.
+safetyNotes: Neem oil is toxic in small children and can lead to death. Neem may also cause miscarriages, infertility, and low blood sugar.
 toxic: true
 colours:
   - white

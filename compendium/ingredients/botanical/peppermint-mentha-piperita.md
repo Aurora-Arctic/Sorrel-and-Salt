@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Mentha × piperita
-safetyNotes: Wikipedia says skin rashes, irritation or allergic reactions may result from applying peppermint oil to the skin, and that its use on the face or chest of young children may cause side effects if the menthol is inhaled. It says a common side effect of taking peppermint oil or capsules by mouth is heartburn, and that some peppermint products may be contaminated.
+safetyNotes: Wikipedia says skin rashes, irritation, or allergic reactions may result from applying peppermint oil to the skin, and that its use on the face or chest of young children may cause side effects if the menthol is inhaled. It says a common side effect of taking peppermint oil or capsules by mouth is heartburn, and that some peppermint products may be contaminated.
 elements:
   - fire
 celestialBodies:
@@ -89,7 +89,7 @@ variants:
           - description
   - form: Oil
     description: Kynes sells the essential oil and sprinkles it on a sachet to purify ritual tools. Wikipedia records effects of the oil on the skin and, taken by mouth, heartburn.
-    safetyNotes: Wikipedia says skin rashes, irritation or allergic reactions may result from applying peppermint oil to the skin, and that a common side effect of taking it by mouth is heartburn.
+    safetyNotes: Wikipedia says skin rashes, irritation, or allergic reactions may result from applying peppermint oil to the skin, and that a common side effect of taking it by mouth is heartburn.
     references:
       - source: kynes-plants
         locator: under "Mint"

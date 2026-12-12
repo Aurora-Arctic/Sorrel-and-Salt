@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Calophyllum inophyllum
-safetyNotes: The mature fruit is poisonous to humans, the leaves contain coumarin derivatives poisonous to fish, and the sap is poisonous.
+safetyNotes: The mature fruit is poisonous to humans. The leaves contain coumarin derivatives poisonous to fish, and the sap is poisonous.
 toxic: true
 folkNames:
   - Oil-Nut

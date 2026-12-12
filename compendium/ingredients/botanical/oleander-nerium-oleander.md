@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Nerium oleander
 toxic: true
-safetyNotes: Cunningham marks oleander Poison, meaning it is never to be used internally or on the skin. Wikipedia calls it a highly poisonous plant and says ingestion of larger amounts may cause nausea, vomiting, excess salivation, abdominal pain, bloody diarrhoea, and irregular heart rhythm. It says prolonged contact with the sap may cause skin irritation, eye inflammation and dermatitis.
+safetyNotes: Cunningham marks oleander Poison, meaning it is never to be used internally or on the skin. Wikipedia calls it a highly poisonous plant and says ingestion of larger amounts may cause nausea, vomiting, excess salivation, abdominal pain, bloody diarrhoea, and irregular heart rhythm. It says prolonged contact with the sap may cause skin irritation, eye inflammation, and dermatitis.
 elements:
   - earth
 celestialBodies:

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Mercurialis perennis
 toxic: true
-safetyNotes: Grieve says the plant is extremely acrid, poisonous to animals fresh, fatal to sheep, and that boiled and eaten in error for Good King Henry it produced sickness, drowsiness and twitching. Wikipedia says all parts are highly poisonous.
+safetyNotes: Grieve says the plant is extremely acrid, poisonous to animals fresh, fatal to sheep, and that boiled and eaten in error for Good King Henry it produced sickness, drowsiness, and twitching. Wikipedia says all parts are highly poisonous.
 celestialBodies:
   - Venus
 folkNames:

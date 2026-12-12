@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Prunus persica
 toxic: true
-safetyNotes: Cunningham marks the seed, leaf and bark X, meaning not recommended for internal use. Kynes cautions that the seeds and leaves of Prunus species produce cyanide in the digestive tract. Wikipedia says peach seeds contain cyanogenic glycosides, mainly amygdalin, and that large consumption from any source is potentially hazardous.
+safetyNotes: Cunningham marks the seed, leaf, and bark X, meaning not recommended for internal use. Kynes cautions that the seeds and leaves of Prunus species produce cyanide in the digestive tract. Wikipedia says peach seeds contain cyanogenic glycosides, mainly amygdalin, and that large consumption from any source is potentially hazardous.
 elements:
   - water
 celestialBodies:

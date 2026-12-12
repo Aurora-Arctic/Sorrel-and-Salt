@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Narcissus
 toxic: true
-safetyNotes: Cunningham marks the daffodil as poison, and Kynes warns that every part is toxic if eaten, the bulb most of all. Every Narcissus species contains the alkaloid lycorine. Handling the plants commonly causes "daffodil itch", a dry, cracked, scaling and reddened rash on the hands of flower pickers, florists and gardeners, blamed on substances in the sap.
+safetyNotes: Cunningham marks the daffodil as poison, and Kynes warns that every part is toxic if eaten, the bulb most of all. Every Narcissus species contains the alkaloid lycorine. Handling the plants commonly causes "daffodil itch", a dry, cracked, scaling, and reddened rash on the hands of flower pickers, florists, and gardeners, blamed on substances in the sap.
 elements:
   - water
 celestialBodies:

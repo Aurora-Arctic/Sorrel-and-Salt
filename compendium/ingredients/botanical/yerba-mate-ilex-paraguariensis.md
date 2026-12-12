@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ilex paraguariensis
-safetyNotes: The American Herbal Products Association says that in large amounts mate can cause insomnia, nervousness and other effects of too much caffeine, and cautions people with heart disorders or psychological disorders. It says caffeine taken with other stimulants may cause nervousness, insomnia, convulsions, or heart arrhythmias. It reports studies linking heavy, very hot mate drinking with oral, oesophageal, lung, bladder, and other cancers. Wikipedia says the International Agency for Research on Cancer rated hot mate, above 65 degrees Celsius, as probably causing oesophageal and oral cancer.
+safetyNotes: The American Herbal Products Association says that in large amounts mate can cause insomnia, nervousness, and other effects of too much caffeine, and cautions people with heart disorders or psychological disorders. It says caffeine taken with other stimulants may cause nervousness, insomnia, convulsions, or heart arrhythmias. It reports studies linking heavy, very hot mate drinking with oral, oesophageal, lung, bladder, and other cancers. Wikipedia says the International Agency for Research on Cancer rated hot mate, above 65 degrees Celsius, as probably causing oesophageal and oral cancer.
 folkNames:
   - Mate
   - Paraguay Tea

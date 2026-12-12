@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Phytolacca americana
 toxic: true
-safetyNotes: Cunningham marks poke Poison and says not to drink the infusion. Kynes says pokeweed is highly toxic if ingested and can be fatal, and that the toxins can be absorbed through the skin. Wikipedia says the plant is poisonous to humans, that the berries are poisonous, and that shoots and leaves become poisonous later in the summer. The American Herbal Products Association says poke is not for use except under the supervision of an expert qualified in its use, that it is contraindicated in pregnancy, and that poisonings with gastroenteritis, severe abdominal cramping, repeated vomiting and frothy diarrhoea have been reported after ingestion of fresh, dried or cooked root, leaf or stem.
+safetyNotes: Cunningham marks poke Poison and says not to drink the infusion. Kynes says pokeweed is highly toxic if ingested and can be fatal, and that the toxins can be absorbed through the skin. Wikipedia says the plant is poisonous to humans, that the berries are poisonous, and that shoots and leaves become poisonous later in the summer. The American Herbal Products Association says poke is not for use except under the supervision of an expert qualified in its use, that it is contraindicated in pregnancy, and that poisonings with gastroenteritis, severe abdominal cramping, repeated vomiting, and frothy diarrhoea have been reported after ingestion of fresh, dried, or cooked root, leaf, or stem.
 elements:
   - fire
 celestialBodies:
@@ -78,7 +78,7 @@ variants:
   - form: Root
     description: Kynes sells cut, dried root and has a small pouch of it carried to bolster courage. Cunningham has it used at the new Moon to break hexes. The American Herbal Products Association lists the root as its part and records poisonings from it.
     toxic: true
-    safetyNotes: The American Herbal Products Association says poke root is not for use except under the supervision of an expert qualified in its use, and that poisonings have been reported after ingestion of fresh, dried or cooked root.
+    safetyNotes: The American Herbal Products Association says poke root is not for use except under the supervision of an expert qualified in its use, and that poisonings have been reported after ingestion of fresh, dried, or cooked root.
     references:
       - source: cunningham-herbs
         locator: under "Poke"

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Punica granatum
-safetyNotes: Cunningham marks the root and stem of pomegranate X, meaning not recommended for internal use. The American Herbal Products Association says pomegranate fruit husk is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for use in the early stages of diarrhoea or dysentery, and not for use in excess of 14 days. It reports allergic reactions to the fruit, including anaphylaxis, and says that in the normal dose range a decoction of the husk has caused nausea, vomiting, diarrhoea, abdominal pain, dizziness, tinnitus, and tremors, and that overdose has been associated with vertigo, headache, blurred vision and, in severe cases, death from respiratory paralysis.
+safetyNotes: Cunningham marks the root and stem of pomegranate X, meaning not recommended for internal use. The American Herbal Products Association says pomegranate fruit husk is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for use in the early stages of diarrhoea or dysentery, and not for use in excess of 14 days. It reports allergic reactions to the fruit, including anaphylaxis, and says that in the normal dose range a decoction of the husk has caused nausea, vomiting, diarrhoea, abdominal pain, dizziness, tinnitus, and tremors, and that overdose has been associated with vertigo, headache, blurred vision, and, in severe cases, death from respiratory paralysis.
 elements:
   - earth
   - fire

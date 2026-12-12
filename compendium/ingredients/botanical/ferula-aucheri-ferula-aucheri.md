@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ferula aucheri
 toxic: true
-safetyNotes: 'The page says an extract of the plant injected into albino mice had hepatotoxic effects: liver tissue necrosis, inflammation, cholestasis and raised liver enzymes ALP, ALT and AST.'
+safetyNotes: 'The page says an extract of the plant injected into albino mice had hepatotoxic effects: liver tissue necrosis, inflammation, cholestasis, and raised liver enzymes ALP, ALT, and AST.'
 folkNames:
   - Dorema aucheri
   - bilhar

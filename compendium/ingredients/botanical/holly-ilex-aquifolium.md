@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Ilex aquifolium
 toxic: true
-safetyNotes: Kynes says holly is toxic if ingested. Wikipedia reports that holly berries contain alkaloids, theobromine and saponins and are generally regarded as toxic to humans.
+safetyNotes: Kynes says holly is toxic if ingested. Wikipedia reports that holly berries contain alkaloids, theobromine, and saponins and are generally regarded as toxic to humans.
 elements:
   - fire
   - air
@@ -112,7 +112,7 @@ variants:
   - form: Berry
     description: Wikipedia reports that holly berries are generally regarded as toxic to humans.
     toxic: true
-    safetyNotes: Wikipedia reports that the berries contain alkaloids, theobromine and saponins and are generally regarded as toxic to humans.
+    safetyNotes: Wikipedia reports that the berries contain alkaloids, theobromine, and saponins and are generally regarded as toxic to humans.
     references:
       - source: wikipedia-ilex-aquifolium
         nameBasis: stated

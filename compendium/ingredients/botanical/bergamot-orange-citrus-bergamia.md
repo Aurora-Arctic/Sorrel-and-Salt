@@ -56,7 +56,7 @@ variants:
           - colours
   - form: Oil
     description: 'The essential oil is the form Kynes works with most: a little diffused in the room helps one reach and talk with spirits, and the scent worn on the body guards against psychic harm. It flavours Earl Grey and Lady Grey teas and is among the commonest ingredients in perfumery.'
-    safetyNotes: Bergamot oil on the skin followed by sunlight has caused phototoxic rashes, and repeated use in perfumes or cosmetics has caused allergic contact dermatitis. Use on the skin may be unsafe, particularly for children and pregnant women. A man who drank about four litres of Earl Grey tea a day developed muscle cramps, twitching and blurred vision, which cleared when he stopped.
+    safetyNotes: Bergamot oil on the skin followed by sunlight has caused phototoxic rashes, and repeated use in perfumes or cosmetics has caused allergic contact dermatitis. Use on the skin may be unsafe, particularly for children and pregnant women. A man who drank about four litres of Earl Grey tea a day developed muscle cramps, twitching, and blurred vision, which cleared when he stopped.
     references:
       - source: kynes-plants
         locator: under "Bergamot"

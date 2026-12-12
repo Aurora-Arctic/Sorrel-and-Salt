@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Valeriana officinalis
-safetyNotes: Cunningham urges against driving while under the effects of valerian used internally. The American Herbal Products Association cautions against use with barbiturates, benzodiazepines and other sedatives, because it speculates that valerian may add to their effect. It reports liver-associated adverse events in case reports, and gastrointestinal disturbance, diarrhoea, and headache, and describes one overdose case with 20 g of powder. Wikipedia discourages use in pregnancy, citing possible toxicity in the foetus and liver damage in the mother, and says headache and diarrhoea occurred among subjects in clinical studies.
+safetyNotes: Cunningham urges against driving while under the effects of valerian used internally. The American Herbal Products Association cautions against use with barbiturates, benzodiazepines, and other sedatives, because it speculates that valerian may add to their effect. It reports liver-associated adverse events in case reports, and gastrointestinal disturbance, diarrhoea, and headache, and describes one overdose case with 20 g of powder. Wikipedia discourages use in pregnancy, citing possible toxicity in the foetus and liver damage in the mother, and says headache and diarrhoea occurred among subjects in clinical studies.
 elements:
   - water
 celestialBodies:

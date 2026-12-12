@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Datura wrightii
-safetyNotes: All parts of Datura plants contain dangerous levels of anticholinergic tropane alkaloids and may be fatal if eaten by humans, livestock or pets. In this species the roots are the most potent and alkaloid-rich part. In some places buying, selling or growing Datura is prohibited.
+safetyNotes: All parts of Datura plants contain dangerous levels of anticholinergic tropane alkaloids and may be fatal if eaten by humans, livestock, or pets. In this species the roots are the most potent and alkaloid-rich part. In some places buying, selling, or growing Datura is prohibited.
 toxic: true
 categories:
   - Luck

@@ -3,7 +3,7 @@ status: approved
 nomenclature: chemical
 canonicalName: Lead(II,IV) oxide
 toxic: true
-safetyNotes: The page says red lead is toxic when ingested, irritates the lungs when inhaled, can be absorbed through the skin, and can cause lead poisoning, with chronic poisoning showing as agitation, irritability, vision disorders, hypertension and a greyish facial hue.
+safetyNotes: The page says red lead is toxic when ingested, irritates the lungs when inhaled, can be absorbed through the skin, and can cause lead poisoning, with chronic poisoning showing as agitation, irritability, vision disorders, hypertension, and a greyish facial hue.
 folkNames:
   - Lead Tetroxide
   - Minium

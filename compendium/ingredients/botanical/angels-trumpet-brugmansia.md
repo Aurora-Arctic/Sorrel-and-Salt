@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Brugmansia
-safetyNotes: Every part of Brugmansia is potentially poisonous, the seeds and leaves especially. Its tropane alkaloids (scopolamine, hyoscyamine, and others) can cause delirium, hallucinations, confusion, a fast heartbeat, paralysis of smooth muscle and death. Internal use carries inherent dangers.
+safetyNotes: Every part of Brugmansia is potentially poisonous, the seeds and leaves especially. Its tropane alkaloids (scopolamine, hyoscyamine, and others) can cause delirium, hallucinations, confusion, a fast heartbeat, paralysis of smooth muscle, and death. Internal use carries inherent dangers.
 toxic: true
 categories:
   - Divination

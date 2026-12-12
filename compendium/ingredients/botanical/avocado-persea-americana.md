@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Persea americana
 toxic: true
-safetyNotes: 'The leaves, branches and seeds are not for internal use. Some people are allergic to avocado: people allergic to tree pollen can react in the mouth and throat soon after eating it, and in latex-fruit syndrome, linked to latex allergy, the reaction can include hives over the body, stomach pain and vomiting, and is occasionally life-threatening. The leaves, bark, skin and stone can badly harm or kill many animals, among them cats, dogs, horses, cattle, goats, rabbits, birds, and fish; the leaves hold a toxin, persin, to which birds seem especially sensitive.'
+safetyNotes: 'The leaves, branches, and seeds are not for internal use. Some people are allergic to avocado: people allergic to tree pollen can react in the mouth and throat soon after eating it, and in latex-fruit syndrome, linked to latex allergy, the reaction can include hives over the body, stomach pain, and vomiting, and is occasionally life-threatening. The leaves, bark, skin, and stone can badly harm or kill many animals, among them cats, dogs, horses, cattle, goats, rabbits, birds, and fish; the leaves hold a toxin, persin, to which birds seem especially sensitive.'
 elements:
   - water
   - earth

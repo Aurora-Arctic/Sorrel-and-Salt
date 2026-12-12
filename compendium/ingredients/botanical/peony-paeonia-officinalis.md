@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Paeonia officinalis
 toxic: true
-safetyNotes: Kynes says the roots, flowers and seeds of peony are toxic if ingested. The American Herbal Products Association says contact dermatitis from European peony has been reported in people occupationally exposed to the plants.
+safetyNotes: Kynes says the roots, flowers, and seeds of peony are toxic if ingested. The American Herbal Products Association says contact dermatitis from European peony has been reported in people occupationally exposed to the plants.
 elements:
   - fire
 celestialBodies:

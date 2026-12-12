@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Butea monosperma
-safetyNotes: The fixed oil in the seed and the glucoside butrin in the flower sap are considered poisonous. Consumption may cause dizziness, headache and low blood pressure.
+safetyNotes: The fixed oil in the seed and the glucoside butrin in the flower sap are considered poisonous. Consumption may cause dizziness, headache, and low blood pressure.
 toxic: true
 colours:
   - orange
