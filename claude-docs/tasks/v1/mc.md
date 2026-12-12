@@ -1526,7 +1526,7 @@ _Starts after:_ MC.66 has merged. Parts 2 and 3 also wait on the two checklist i
 
 _Story:_ As the owner, I want a list of the Compendium entries that have no category, so that I can decide what happens to them.
 
-An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. A count on `staging` at commit 8e5d190 gave 399 of the 1,089 approved entries; the script's own count replaces it.
+An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. The script lists every such entry: 350 approved entries when it was written.
 
 **Its last step waits on the owner (decision D2).**
 
