@@ -9,7 +9,7 @@ import { settled } from '../../lib/auth-call';
 import type { AuthFailure } from '../../lib/types';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { isPlaceholderAddress } from '../../lib/email-address';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { newPasswordRefusal, PASSWORD_CHECK_UNAVAILABLE } from '../../lib/password-refusals';
@@ -63,7 +63,11 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
       refresh();
     },
     onError: (failure) => {
-      const { field, alert } = readGraphqlFailure(failure, ['newPassword']);
+      const { field, alert } = readGraphqlFailure(
+        failure,
+        ['newPassword'],
+        notDone('The password', 'set'),
+      );
       setProblem({ chosen: field?.message, alert });
       settle();
     },

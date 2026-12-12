@@ -7,6 +7,7 @@ import { NAME_MAX_LENGTH, NameInput } from '@/modules/identity/validation/name';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { FormActions, PlainTextField } from '../Field';
+import { notDone } from '../../lib/graphql-failure';
 import { useNameField } from '../Field/use-name-field';
 import Notice from '../Notice';
 import type { NameFormProps } from './types';
@@ -24,7 +25,7 @@ const SetNameDocument = graphql(`
 
 const NameForm = ({ name }: NameFormProps): ReactElement => {
   const [saved, setSaved] = useState(name);
-  const field = useNameField(saved, NameInput.shape.name);
+  const field = useNameField(saved, NameInput.shape.name, notDone('The name', 'saved'));
   const { value, setValue, alert, setAlert, fieldError, changed } = field;
   const [savedMessage, setSavedMessage] = useState(false);
   const { ref, settle } = useResultFocus<HTMLFormElement>();

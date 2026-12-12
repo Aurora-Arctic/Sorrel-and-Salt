@@ -6,6 +6,7 @@ import { type FormEvent, type ReactElement, useEffect, useRef, useState } from '
 import { graphql } from '@/lib/graphql-document';
 import { emailFailure } from '../../lib/email-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { useFormSend } from '../../lib/use-form-send';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { EmailField, FormActions, RadioGroupField } from '../Field';
@@ -64,8 +65,9 @@ const InviteFields = ({ workspaceId, close }: InviteFieldsProps): ReactElement =
     }
     const address = email.trim();
 
-    const sent = await send(() =>
-      graphqlRequest(CreateInvitationDocument, { workspaceId, email: address, role }),
+    const sent = await send(
+      () => graphqlRequest(CreateInvitationDocument, { workspaceId, email: address, role }),
+      notDone('The invitation', 'sent'),
     );
     if (!sent) return settle();
     setSentTo(address);

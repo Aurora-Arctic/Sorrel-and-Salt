@@ -5,6 +5,7 @@ import type { WorkspaceRole } from '@/modules/coven';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { RadioGroupField } from '../Field';
+import { notDone } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import { WORKSPACE_ROLE_ACCESS, workspaceRoleLabel } from './roles';
 import type { RoleControlProps } from './types';
@@ -70,6 +71,7 @@ const RoleControl = ({
       closeOnSent
       inModal={inModal}
       refusalInModal="callout"
+      fallback={notDone('The role', 'changed')}
       busy={promoting ? 'Promoting' : 'Demoting'}
       confirmClass={promoting ? 'btn btn--solid' : 'btn btn--destructive'}
       announcement={`${name} is now ${workspaceRoleLabel(chosen)}.`}

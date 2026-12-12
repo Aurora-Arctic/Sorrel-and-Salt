@@ -10,13 +10,16 @@ import { useClickFeedback } from '../ClickFeedback';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import { passkeyLabel } from './label';
 import { PasskeyRow } from './passkey-row';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
-import { refusal } from './refusal';
+import { notDone } from '../../lib/graphql-failure';
+import { REMOVE_FAILED, RENAME_FAILED, refusal } from './refusal';
 import type { PasskeysProps } from './types';
 
 // Every call is the passkey plugin's own route (claude-docs/components/passkeys.md).
 
 const ADD = 'Add a Passkey';
+const LIST_FAILED = notDone('The passkey was added, but the list', 'loaded', {
+  next: 'Reload the page.',
+});
 export const ADD_FAILED = 'No passkey was added. Try again, or add one from another device.';
 
 const listed = (rows: readonly { id: string; name?: string | null; createdAt: Date | string }[]) =>
@@ -44,7 +47,7 @@ const Passkeys = ({ passkeys }: PasskeysProps): ReactElement => {
       : await passkeyActions.listUserPasskeys().catch(() => undefined);
     setAdding(false);
     if (!fresh?.data) {
-      add.report(result?.error ? ADD_FAILED : GENERIC_FAILURE);
+      add.report(result?.error ? ADD_FAILED : LIST_FAILED);
       return;
     }
     setRows(listed(fresh.data));
@@ -54,7 +57,7 @@ const Passkeys = ({ passkeys }: PasskeysProps): ReactElement => {
 
   const handleRename = async (target: AccountPasskey, name: string) => {
     const result = await settled(passkeyActions.updatePasskey({ id: target.id, name }));
-    if (result?.error) return refusal(result.error.code);
+    if (result?.error) return refusal(result.error.code, RENAME_FAILED);
     setRows((current) => current.map((row) => (row.id === target.id ? { ...row, name } : row)));
     refresh();
     announce(`${passkeyLabel(target.name)} was renamed ${name}.`);
@@ -63,7 +66,7 @@ const Passkeys = ({ passkeys }: PasskeysProps): ReactElement => {
 
   const handleRemove = async (target: AccountPasskey): Promise<void> => {
     const result = await settled(passkeyActions.deletePasskey({ id: target.id }));
-    if (result?.error) throw new Error(refusal(result.error.code));
+    if (result?.error) throw new Error(refusal(result.error.code, REMOVE_FAILED));
     setRows((current) => current.filter((row) => row.id !== target.id));
     refresh();
     announce(`${passkeyLabel(target.name)} was removed from your passkeys.`);
