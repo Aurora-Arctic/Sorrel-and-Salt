@@ -19,7 +19,7 @@ export const FAQ_ENTRIES = [
   faq(
     4,
     'Why was I sent to the terms page?',
-    'You have not yet agreed to the current terms of use. The page at `/account/terms` shows the version and its last updated date, and lists what changed under "Updated Since You Last Agreed". Choose "Agree & Continue" and you go on to where you were headed.',
+    'You have not yet agreed to the current terms of use. The page at `/account/terms` shows the version and its last updated date, and lists what changed under **Updated Since You Last Agreed**. Choose **Agree & Continue** and you go on to where you were headed.',
   ),
   faq(
     5,
@@ -39,7 +39,7 @@ export const FAQ_ENTRIES = [
   faq(
     8,
     "Why can't a complete spell go back to private or draft?",
-    'A complete spell\'s visibility only widens, and it never returns to a draft. To change it, use "Duplicate" to make a private draft copy.',
+    "A complete spell's visibility only widens, and it never returns to a draft. To change it, use **Duplicate** to make a private draft copy.",
   ),
   faq(
     9,
@@ -49,12 +49,12 @@ export const FAQ_ENTRIES = [
   faq(
     10,
     'Can I undo a change in a form?',
-    'Yes. The spell builder, the ingredient form, the Annotate form and the group forms have "Undo" and "Redo" buttons. Ctrl or Cmd with Z undoes, with Shift redoes, and Ctrl with Y redoes. Typing counts as one step until you pause for half a second, and the list keeps 100 steps. "Restore Original" in the Annotate form is a different thing: it puts back the Compendium\'s text for that one field.',
+    "Yes. The spell builder, the ingredient form, the Annotate form, and the group forms have **Undo** and **Redo** buttons. Ctrl or Cmd with Z undoes, with Shift redoes, and Ctrl with Y redoes. Typing counts as one step until you pause for half a second, and the list keeps 100 steps. **Restore Original** in the Annotate form is a different thing: it puts back the Compendium's text for that one field.",
   ),
   faq(
     11,
     'Why does my spell say a step is short?',
-    'A step that names an ingredient is checked against your jar. "Not Enough" means the jar holds less than the step needs, "Out" means it is empty, "Units Differ" means the units cannot be compared, and "Low" means the jar is at or below its Low mark. "Steps and Units" lists all six results.',
+    'A step that names an ingredient is checked against your jar. **Not Enough** means the jar holds less than the step needs, **Out** means it is empty, **Units Differ** means the units cannot be compared, and **Low** means the jar is at or below its Low mark. "Steps and Units" lists all six results.',
   ),
   faq(
     12,
@@ -69,7 +69,7 @@ export const FAQ_ENTRIES = [
   faq(
     14,
     "I'm locked out of my password",
-    'Five wrong passwords lock password sign-in for a while. Choose "Forgot Password?" to get a reset link, which goes to a verified address and lasts 15 minutes. Signing in with Discord, Google, Microsoft or a passkey is never locked.',
+    'Five wrong passwords lock password sign-in for a while. Choose "Forgot Password?" to get a reset link, which goes to a verified address and lasts 15 minutes. Signing in with Discord, Google, Microsoft, or a passkey is never locked.',
   ),
   faq(
     15,
@@ -84,6 +84,6 @@ export const FAQ_ENTRIES = [
   faq(
     17,
     'How do I ask for help or report an accessibility bug?',
-    `Send a [[Support Request|support request]]. Pick the topic that fits, such as Accessibility ("Something you cannot use or read.") or Bug ("Something is broken or wrong."), give a subject and a message, and choose **Send Request**. You can send one without signing in; we reply to the email address you give.`,
+    `Send a [[Support Request|support request]]. Pick the topic that fits, such as Accessibility ("Something you cannot use or read.") or Bug ("Something is broken or wrong."), give a subject, and a message, and choose **Send Request**. You can send one without signing in; we reply to the email address you give.`,
   ),
 ];

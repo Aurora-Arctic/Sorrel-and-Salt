@@ -4,9 +4,9 @@ const gettingStarted = guide(
   1,
   'Getting Started',
   'How to sign in, what the Demo Coven is, and how invitations and printed cards bring you into a coven.',
-  `Sorrel & Salt is by invitation. Signing in by any method gives you an account and an [[Observer]] seat in the [[Demo Coven]], and nothing else. The [[Compendium]] is the one store of entries anyone can read without an account; this help, Support and the site's documents are open too.
+  `Sorrel & Salt is by invitation. Signing in by any method gives you an account and an [[Observer]] seat in the [[Demo Coven]], and nothing else. The [[Compendium]] is the one store of entries anyone can read without an account; this help, Support, and the site's documents are open too.
 
-The sub pages below cover signing in, the Demo Coven, accepting an invitation, redeeming a printed card and searching this help. If something is not working, the Troubleshooting section lists the usual causes.`,
+The sub pages below cover signing in, the Demo Coven, accepting an invitation, redeeming a printed card, and searching this help. If something is not working, the Troubleshooting section lists the usual causes.`,
 );
 const gettingStartedPages = [
   subPage(
@@ -16,7 +16,7 @@ const gettingStartedPages = [
     'The ways to sign in or create an account.',
     `Choose **Sign In** to sign in or create an account. You can use:
 
-- **Continue with Discord**, **Continue with Google** or **Continue with Microsoft**.
+- **Continue with Discord**, **Continue with Google**, or **Continue with Microsoft**.
 - **Sign In with a Passkey**.
 - **Continue with Email**, then **Sign In with Email** for an existing account or **Create an Account with Email** for a new one.
 
@@ -53,7 +53,7 @@ An invitation lasts seven days, and it never lowers a role you already hold. If 
 
 Open the link, or scan the QR code, and sign in if asked. When the card is accepted you land on the **Create Coven** page with the note "Your card is accepted: you can now start a coven." and you will be the coven's [[Steward]]. See **Create a Coven** for the next step.
 
-A card you have already used says so and points you to your account to start a coven. If you have already used one card, a second is refused and stays free for someone else. A card that is not valid, has been withdrawn or has expired is refused too, and the page says which. **My Invitation Link Does Not Work** gives the wording.`,
+A card you have already used says so and points you to your account to start a coven. If you have already used one card, a second is refused and stays free for someone else. A card that is not valid, has been withdrawn, or has expired is refused too, and the page says which. **My Invitation Link Does Not Work** gives the wording.`,
   ),
   subPage(
     gettingStarted,
@@ -74,7 +74,7 @@ const compendium = guide(
   'The shared reference of ingredients, readable by anyone.',
   `The [[Compendium]] is the global reference of what exists, curated by the site's [[Keeper|Keepers]] and [[Curator|Curators]]. Its pages are readable without an account. Nothing about any [[Coven|coven]] follows you out of it.
 
-Each entry has a [[Formal Name|formal name]], which identifies it, and may list folk names, a description, safety notes, a toxic mark, correspondences and the sources it rests on. You cannot edit an entry, but you can add it to your coven's Ingredients.`,
+Each entry has a [[Formal Name|formal name]], which identifies it, and may list folk names, a description, safety notes, a toxic mark, correspondences, and the sources it rests on. You cannot edit an entry, but you can add it to your coven's Ingredients.`,
 );
 const compendiumPages = [
   subPage(
@@ -86,11 +86,11 @@ const compendiumPages = [
 
 - Categories, with **Match** set to All (an entry must be in every chosen [[Category|category]]) or Any (in at least one).
 - Forms.
-- Toxic: Any, Toxic or Not Toxic.
-- Source: All, Local or [[Compendium]].
+- Toxic: Any, Toxic, or Not Toxic.
+- Source: All, Local, or [[Compendium]].
 - In Stock, and Low Stock Only.
 - **In My Covens**, which keeps the entries your [[Coven|covens]] hold.
-- Elements, Celestial Bodies, Zodiac and Deities.
+- Elements, Celestial Bodies, Zodiac, and Deities.
 
 Some filters, such as Reviewed, are for [[Curator|Curators]] only.`,
   ),
@@ -99,11 +99,11 @@ Some filters, such as Reviewed, are for [[Curator|Curators]] only.`,
     2,
     'Read an Entry and Its Sources',
     'What an entry page shows and where its claims come from.',
-    `An entry's page shows its [[Formal Name|formal name]], folk names, description, safety notes, correspondences and categories, and each form it comes in as its own [[Variant|variant]] beneath it.
+    `An entry's page shows its [[Formal Name|formal name]], folk names, description, safety notes, correspondences, and categories, and each form it comes in as its own [[Variant|variant]] beneath it.
 
 What the [[Compendium]] says, it sources. A source is a [[Reference|reference]]: a work with a locator pointing to where in it the claim is found. A reference can also say what it supports, and the basis of a name.
 
-![The Rosemary entry page in the Compendium, signed out, showing its formal name, a Reviewed By Curator mark, its description, correspondences, folk names and categories, its two forms, Herb and Oil, with a caution on the oil, and its references](/help/screens/compendium-entry.png "An entry page, read without signing in.")`,
+![The Rosemary entry page in the Compendium, signed out, showing its formal name, a Reviewed By Curator mark, its description, correspondences, folk names, and categories, its two forms, Herb, and Oil, with a caution on the oil, and its references](/help/screens/compendium-entry.png "An entry page, read without signing in.")`,
   ),
   subPage(
     compendium,
@@ -121,18 +121,18 @@ The Toxic filter keeps an entry flagged on itself or on any live form.`,
 const yourCoven = guide(
   3,
   'Your Coven',
-  'Roles, invitations, pauses, and joining, leaving or deleting a coven.',
-  `A [[Coven|coven]] is a group that shares ingredients and a [[Grimoire|grimoire]]. Every member has one of three roles, shown as [[Steward]], [[Practitioner]] or [[Observer]].`,
+  'Roles, invitations, pauses, and joining, leaving, or deleting a coven.',
+  `A [[Coven|coven]] is a group that shares ingredients and a [[Grimoire|grimoire]]. Every member has one of three roles, shown as [[Steward]], [[Practitioner]], or [[Observer]].`,
 );
 const yourCovenPages = [
   subPage(
     yourCoven,
     1,
-    'Steward, Practitioner and Observer',
+    'Steward, Practitioner, and Observer',
     'What each coven role can do.',
-    `- **[[Observer]]**: reads ingredients, stock, spells and workings, and the [[Coven|coven]] itself. Writes nothing.
-- **[[Practitioner]]**: adds, edits and removes ingredients, spells and workings, reads and updates stock, and sees the other members.
-- **[[Steward]]**: everything a Practitioner can do, plus seeing members' email addresses, renaming the coven, inviting, changing and removing members, pausing a member, and deleting the coven.
+    `- **[[Observer]]**: reads ingredients, stock, spells, and workings, and the [[Coven|coven]] itself. Writes nothing.
+- **[[Practitioner]]**: adds, edits, and removes ingredients, spells, and workings, reads and updates stock, and sees the other members.
+- **[[Steward]]**: everything a Practitioner can do, plus seeing members' email addresses, renaming the coven, inviting, changing, and removing members, pausing a member, and deleting the coven.
 
 The table shows each thing a role may do, from the rules the app checks:
 
@@ -211,7 +211,7 @@ const ingredientPages = [
     1,
     'Add an Ingredient',
     'The two ways an ingredient joins your list.',
-    `Choose **Add Ingredient**. The form asks for a classification and a [[Formal Name|formal name]], then folk names, a description, safety notes, a toxic mark, an element, celestial bodies, zodiac signs and categories. It is grouped into Identity, Details & Care, Correspondences, Relations and Sources. Correspondences also holds Colours and Deities, and Relations holds Categories and Substitute Ingredients.
+    `Choose **Add Ingredient**. The form asks for a classification and a [[Formal Name|formal name]], then folk names, a description, safety notes, a toxic mark, an element, celestial bodies, zodiac signs, and categories. It is grouped into Identity, Details & Care, Correspondences, Relations, and Sources. Correspondences also holds Colours and Deities, and Relations holds Categories and Substitute Ingredients.
 
 If the formal name matches a [[Compendium]] entry, the form offers **Add to My Ingredients:** <name> so you can hold the shared entry instead of a duplicate.
 
@@ -232,26 +232,26 @@ An ingredient can also list folk names. A folk name can replace the displayed na
     ingredients,
     3,
     'Track Stock',
-    'How quantity, units and the low-stock badge work.',
-    `Each form has one stock jar per [[Coven|coven]]. A jar holds a **Quantity** (which may be blank), a **Unit** and a **Low Stock At** level. A Practitioner or Steward chooses **Edit Stock** on an ingredient to change it.
+    'How quantity, units, and the low-stock badge work.',
+    `Each form has one stock jar per [[Coven|coven]]. A jar holds a **Quantity** (which may be blank), a **Unit**, and a **Low Stock At** level. A Practitioner or Steward chooses **Edit Stock** on an ingredient to change it.
 
 **Low Stock At** sets the amount at or below which the jar is badged Low Stock, and zero turns the badge off. A jar at zero shows Out of Stock; a jar with no quantity shows no badge. If you set no threshold, a counted unit defaults to 3, and grams and millilitres to 10 g or 15 ml; a jar without a unit has none.
 
-Units are milligrams, grams, kilograms, ounces and pounds for weight; millilitres, litres, teaspoons, tablespoons, UK and US fluid ounces and cups for volume; and pieces, drops and pinches for counts. Changing the unit keeps the numbers as typed. It does not convert them.`,
+Units are milligrams, grams, kilograms, ounces, and pounds for weight; millilitres, litres, teaspoons, tablespoons, UK and US fluid ounces, and cups for volume; and pieces, drops, and pinches for counts. Changing the unit keeps the numbers as typed. It does not convert them.`,
   ),
   subPage(
     ingredients,
     4,
     'Find Ingredients',
-    'Finding ingredients by name, category and stock.',
-    `Use **Filter Ingredients** to narrow your list by category, form, toxic mark and stock.`,
+    'Finding ingredients by name, category, and stock.',
+    `Use **Filter Ingredients** to narrow your list by category, form, toxic mark, and stock.`,
   ),
   subPage(
     ingredients,
     5,
     'Annotate an Entry or Make It Ours',
     'Changing how your coven sees a Compendium entry.',
-    `A [[Compendium]] entry your [[Coven|coven]] holds has a menu with Edit Stock, Annotate, Make It Ours and Remove. Only a Practitioner or Steward sees these; an Observer reads only.
+    `A [[Compendium]] entry your [[Coven|coven]] holds has a menu with Edit Stock, Annotate, Make It Ours, and Remove. Only a Practitioner or Steward sees these; an Observer reads only.
 
 **Annotate** opens a form with seven fields: Label, Description, Safety Notes, Elements, and lists of celestial bodies, zodiac signs and colours. Each field has **Restore Original** to go back to the Compendium's text. The Label stands in for the Compendium's name on your pages, and a label must be unlike every other label and every ingredient name in your coven. The form saves itself as you work.
 
@@ -263,7 +263,7 @@ const grimoire = guide(
   5,
   'Grimoire',
   "Your coven's spells: what you make.",
-  `The [[Grimoire]] is your [[Coven|coven]]'s list of spells. A spell has a title, an intent, a jar description, seal wax, steps, optional timing and notes, and categories. Writing here needs a Practitioner or Steward seat; an Observer reads only.`,
+  `The [[Grimoire]] is your [[Coven|coven]]'s list of spells. A spell has a title, an intent, a jar description, seal wax, steps, optional timing, and notes, and categories. Writing here needs a Practitioner or Steward seat; an Observer reads only.`,
 );
 const grimoirePages = [
   subPage(
@@ -271,9 +271,9 @@ const grimoirePages = [
     1,
     'Build a Spell',
     'The parts of a spell and where each goes.',
-    `In the spell builder, fill in **Title**, **Intent**, **Jar Description** and **Seal Wax**. Add steps. Under **When to Work It**, pick **Moon Phase** and **Day**; these are suggestions. Add a note under Notes, and assign categories.
+    `In the spell builder, fill in **Title**, **Intent**, **Jar Description**, and **Seal Wax**. Add steps. Under **When to Work It**, pick **Moon Phase** and **Day**; these are suggestions. Add a note under Notes, and assign categories.
 
-![The spell builder open on a draft spell, Hearth Protection Jar, with every section open and three steps: Rosemary, Bay Laurel and Selenite](/help/screens/spell-builder.png "The spell builder, every section open.")`,
+![The spell builder open on a draft spell, Hearth Protection Jar, with every section open and three steps: Rosemary, Bay Laurel, and Selenite](/help/screens/spell-builder.png "The spell builder, every section open.")`,
   ),
   subPage(
     grimoire,
@@ -305,7 +305,7 @@ The **Category Match** panel compares them in three rows: Carried (intended and 
   subPage(
     grimoire,
     4,
-    'Drafts, Private and Shared',
+    'Drafts, Private, and Shared',
     'The status and visibility of a spell.',
     `A spell is a draft or complete. It is private, seen by its author alone, or shared with the [[Coven|coven]], seen by every member including [[Observer|Observers]]. A complete spell needs a title.
 
@@ -318,7 +318,7 @@ The page says: "Duplicate it to get a private copy you can change, or delete it 
     5,
     'Duplicate a Spell',
     'Making a private draft copy.',
-    `A Practitioner or Steward can choose **Duplicate**. The copy's title gets " (Copy)", and it is a private draft. The recipe is copied; workings, the revision count and history stay behind. A category that has been deleted is not carried over.`,
+    `A Practitioner or Steward can choose **Duplicate**. The copy's title gets " (Copy)", and it is a private draft. The recipe is copied; workings, the revision count, and history stay behind. A category that has been deleted is not carried over.`,
   ),
   subPage(
     grimoire,
@@ -336,11 +336,11 @@ On a spell's page, the preview has a **Screen Awake** toggle, with the tips **Ke
     7,
     'Your Spell Saves Itself',
     'How autosave works and what its messages mean.',
-    `The spell builder, the ingredient form and the Annotate form each save as you work. This is [[Autosave]].
+    `The spell builder, the ingredient form, and the Annotate form each save as you work. This is [[Autosave]].
 
 A save starts 3 seconds after your last change, and at most 30 seconds into a long run of changes. It also saves when the tab is hidden or focus leaves the form. A copy is kept in your browser until the server confirms the save, and the browser asks before the tab closes with an unsaved change.
 
-The status shows **Saving…**, then **Saved** <time>, or "Draft saved <time>" for a draft. If a save fails it tries again after 2, 5 and 15 seconds. After that it stops at "Could not save." with **Retry**. If someone else changed the same thing first, you can choose **Reload Latest** or **Keep My Version**. Each state looks like this:
+The status shows **Saving…**, then **Saved** <time>, or "Draft saved <time>" for a draft. If a save fails it tries again after 2, 5, and 15 seconds. After that it stops at "Could not save." with **Retry**. If someone else changed the same thing first, you can choose **Reload Latest** or **Keep My Version**. Each state looks like this:
 
 ::widget[autosave-status]
 
@@ -367,7 +367,7 @@ const workingPages = [
     2,
     'Complete a Working and Take Stock Out',
     'What completing does to your jars.',
-    `A Practitioner or Steward chooses **Complete Working**. The dialog lists the Deductions it will take from your jars: for each, how much it takes, how much the jar holds and what is left. To change a jar first, choose its **Edit Stock**. The summary says "Completing takes nothing from the jars for N ingredient(s)." for any ingredient it skips. It skips one when the units differ, the jar has no amount, the step has no amount, the ingredient is not in stock, or it is a one-off ingredient.
+    `A Practitioner or Steward chooses **Complete Working**. The dialog lists the Deductions it will take from your jars: for each, how much it takes, how much the jar holds, and what is left. To change a jar first, choose its **Edit Stock**. The summary says "Completing takes nothing from the jars for N ingredient(s)." for any ingredient it skips. It skips one when the units differ, the jar has no amount, the step has no amount, the ingredient is not in stock, or it is a one-off ingredient.
 
 The recorder or a named participant can complete it. A jar short of stock goes to zero and the shortfall is recorded. If a deduction fails, the working stays a draft and nothing is taken. Deleting a working never puts stock back, and only its recorder can delete it. A completed working's visibility only widens.`,
   ),
@@ -376,16 +376,16 @@ The recorder or a named participant can complete it. A jar short of stock goes t
 const account = guide(
   7,
   'Account and Security',
-  'Passwords, lockout, passkeys, two-factor sign-in and your email.',
-  `Your account's **Sign-In** tab has four sections: **Sign-In Methods**, **Password**, **Two-Factor Sign-In** and **Passkeys**. You cannot remove the last way you have to sign in.`,
+  'Passwords, lockout, passkeys, two-factor sign-in, and your email.',
+  `Your account's **Sign-In** tab has four sections: **Sign-In Methods**, **Password**, **Two-Factor Sign-In**, and **Passkeys**. You cannot remove the last way you have to sign in.`,
 );
 const accountPages = [
   subPage(
     account,
     1,
     'Passwords and Lockout',
-    'Password rules, resets and what locks an account.',
-    `A password is 15 to 128 characters, and a password known from a data breach is refused. Five wrong passwords lock password sign-in for 1 minute, and each following lock lasts 5, 15 and then 60 minutes, which repeats. A quiet 24 hours restarts the count. While locked, even the right password is refused. Provider and passkey sign-in are never locked.
+    'Password rules, resets, and what locks an account.',
+    `A password is 15 to 128 characters, and a password known from a data breach is refused. Five wrong passwords lock password sign-in for 1 minute, and each following lock lasts 5, 15, and then 60 minutes, which repeats. A quiet 24 hours restarts the count. While locked, even the right password is refused. Provider and passkey sign-in are never locked.
 
 **Forgot Password?** then **Send Reset Link** mails a link that lasts 15 minutes, to a verified address only. Resetting a password signs out every session, so you sign in again afterwards.`,
   ),
@@ -403,7 +403,7 @@ Under Passkeys, choose **Add a Passkey**. You can **Rename** or **Remove** one. 
     3,
     'Turn On Two-Factor Sign-In',
     'Two-factor sign-in with a code from an app.',
-    `Choose **Turn On Two-Factor** and confirm with **Confirm Your Password**. You get a key you can copy (**Copy Key**) and ten backup codes, each usable once, which you can **Copy**, **Download** or **Print**. The codes are shown once. **Turn Off Two-Factor** turns it off.
+    `Choose **Turn On Two-Factor** and confirm with **Confirm Your Password**. You get a key you can copy (**Copy Key**) and ten backup codes, each usable once, which you can **Copy**, **Download**, or **Print**. The codes are shown once. **Turn Off Two-Factor** turns it off.
 
 Two-factor guards password sign-ins only. An account with no password is told to **Set a Password** first. Too many wrong codes lock this step for 15 minutes.`,
   ),
@@ -428,7 +428,7 @@ const supportPages = [
     1,
     'Send a Support Request',
     'The request form.',
-    `Both forms ask **What Is This About?**, which is required. The signed-in form then asks for the Page, a Subject and a Message. The signed-out form asks your email address ("We reply to this address."), a Subject and a Message. Choose **Send Request**. The signed-in form offers Accessibility, Bug, Account & Sign-In, [[Compendium]] Entry, Privacy & Data, Feedback and Question. The signed-out form offers Accessibility, Bug, Account & Sign-In, Privacy & Data and Question.
+    `Both forms ask **What Is This About?**, which is required. The signed-in form then asks for the Page, a Subject, and a Message. The signed-out form asks your email address ("We reply to this address."), a Subject, and a Message. Choose **Send Request**. The signed-in form offers Accessibility, Bug, Account & Sign-In, [[Compendium]] Entry, Privacy & Data, Feedback, and Question. The signed-out form offers Accessibility, Bug, Account & Sign-In, Privacy & Data, and Question.
 
 A request you sent while signed out moves to your account once the account has that address verified.`,
   ),
@@ -474,7 +474,7 @@ const troubleshootingPages = [
     1,
     'I Cannot Sign In',
     'Why a sign-in is refused.',
-    `- A password sign-in that fails five times locks for 1 minute, then 5, 15 and 60 minutes. While locked, even the right password is refused. A passkey or provider sign-in still works. See **Passwords and Lockout**.
+    `- A password sign-in that fails five times locks for 1 minute, then 5, 15, and 60 minutes. While locked, even the right password is refused. A passkey or provider sign-in still works. See **Passwords and Lockout**.
 - A password under 15 characters, or one known from a data breach, is refused when you set it.
 - If you turned on two-factor sign-in, the next step asks for **Code From Your App**. Choose **Use a Backup Code** if you have lost the app.
 - A provider button is greyed when this copy of the site has no credentials for it. Use another method.`,
@@ -507,11 +507,11 @@ The reason "Keeper changes are paused" applies to invitations from a [[Keeper]] 
     4,
     'I Cannot Convert a Unit',
     'Why a conversion is refused.',
-    `Conversion works within one dimension only: weight to weight, or volume to volume. A weight cannot become a volume, because no table of densities exists. A count (pieces, drops and pinches) cannot be converted at all. The refusal is given as a result, never a guess. Try a conversion here; it uses the same rule as the app:
+    `Conversion works within one dimension only: weight to weight, or volume to volume. A weight cannot become a volume, because no table of densities exists. A count (pieces, drops, and pinches) cannot be converted at all. The refusal is given as a result, never a guess. Try a conversion here; it uses the same rule as the app:
 
 ::widget[unit-converter]
 
-Within volume, a teaspoon is 5 ml, a tablespoon is 15 ml and a cup is 250 ml. Changing the unit on a jar keeps the numbers as typed and does not convert them.`,
+Within volume, a teaspoon is 5 ml, a tablespoon is 15 ml, and a cup is 250 ml. Changing the unit on a jar keeps the numbers as typed and does not convert them.`,
   ),
   subPage(
     troubleshooting,

@@ -13,11 +13,11 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Steward',
-    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses and removes members and deletes the coven.',
+    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses and removes members, and deletes the coven.',
   ),
   term(
     'Practitioner',
-    'A coven role that can add and change ingredients, spells and workings and update stock.',
+    'A coven role that can add and change ingredients, spells and workings, and update stock.',
   ),
   term(
     'Observer',
@@ -25,7 +25,7 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Keeper',
-    'A site role for those who run the site: they curate the Compendium and the site documents, review support requests and grant site roles.',
+    'A site role for those who run the site: they curate the Compendium and the site documents, review support requests, and grant site roles.',
   ),
   term(
     'Curator',
@@ -33,7 +33,7 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Spell',
-    "A recipe in a coven's Grimoire: a title, an intent, steps, optional timing and categories.",
+    "A recipe in a coven's Grimoire: a title, an intent, steps, optional timing, and categories.",
   ),
   term(
     'Working',
