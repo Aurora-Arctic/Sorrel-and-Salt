@@ -102,9 +102,11 @@ Minted on 2026-10-11 with MB.240 ([`ingredients.md`, "A researched, sourced comp
 
 **It checks the safety notes across every shard** (the owner, 2026-10-21). Two rules hold over the whole seed, and this task shows they do. A `safetyNotes` value records a hazard only: none, on an entry or a form, says the thing is safe, generally regarded as safe (GRAS), non-toxic or free of known hazards, and where a source says only that the field is empty. A note that mixes a safe claim with a hazard ("generally regarded as safe; avoid in pregnancy") keeps the hazard and loses the safe clause. And a note and the `toxic` flag agree: an entry or form whose note says it is poisonous, toxic or fatal if swallowed is flagged. Both can be checked by a test over the full `COMPENDIUM` rather than by reading: a note that makes a safety claim fails, whether or not a hazard sits beside it, while a phrase that states a hazard ("not safe in pregnancy") is not a safety claim and passes; and a note matching poison-wording on an unflagged entry or form fails. The task chooses the patterns and names their few exceptions in the PR body. Any entry an earlier part left in breach is repaired here, by the route the staging repair below takes, since the seed writes an entry once; the repair drops the safe clause from a mixed note and keeps the hazard text, and a note that only says "safe" becomes empty.
 
-**Staging is brought back in line with the literal.** The seed writes an entry once and skips it, with everything beneath it, on every later run (`claude-docs/compendium/compendium-seed/README.md`, "Write-once, and how a correction lands"). So an edit to a shard's literal made after a deploy seeded that entry never reaches staging. Two edits made during MB.115 are of that kind: commit `2aa282b5` rewrote 1,078 seed locator lines from "s.v." to "under", and `f007a51b` relinked Almond's Nut form from Apricot as a whole to Apricot's Seed form, since a form's linked substitute now names a form ([`ingredients.md`, "A form's linked substitute names a form"](../../design-decisions/ingredients.md#a-forms-linked-substitute-names-a-form)). Any entry staging seeded before those commits still holds the old locators and the whole-ingredient link. This task lists what differs on staging and repairs it, by one of two routes, chosen and argued in the PR body: a correction list a keeper works through on staging's compendium page, which is the README's own rule for a correction, or a one-off step that re-applies those two edits to entries already present. Staging's database has not been read for this entry, so the size of the drift is unknown until the task lists it.
+**What counts as a safety claim** (the owner, 2026-12-12). An AHPA "safety class 1" or "interaction class A" is a safety claim and comes out, with the hazard AHPA records kept. "Edible" is not a safety claim and stays, and "not edible" states a hazard. The task settles the Toxic mark for every entry or form its test finds, the owner deciding each one, the four that MC.69 once listed included.
 
-**The deploy and the seed say what they did.** `.github/workflows/deploy.yml` re-seeds only when a file on its watch list changed, and the list omits `src/db/seed/standard.ts`, which `compendium.ts` and `compendium/guard.ts` import `identityOf` from; the task adds it. `scripts/db-seed.ts` prints one fixed line for the compendium, so a deploy log cannot tell how many entries a run added; the seed prints the entries it inserted and the entries it skipped. And a seeded entry can stay out of the public pages for up to an hour, because the compendium reads are cached under the `compendium` tag for `COMPENDIUM_REVALIDATE_SECONDS` (3600, `src/lib/compendium-cache.ts`) and only a keeper write clears the tag; the tag is revalidated after a seed run, and how is part of this task's scoping.
+**Staging is brought back in line by marks and a forced seed run.** The seed changes a present entry only from a file marked with `npm run seed:mark`, and a forced run of "Seed an environment" (`.github/workflows/seed-environment.yml`, `force` on) also overwrites an entry a person worked on (`claude-docs/compendium/compendium-seed/README.md`, "Write-once, and how a correction lands"). The two MB.115 edits are in the files: no locator reads "s.v.", and Almond's Nut form names Apricot's Seed form. The task proves staging holds them with a forced dry run that lists no entry to update, and names that route in the PR body.
+
+**The deploy re-seeds when a file the seed reads changes.** `.github/workflows/deploy.yml` re-seeds only when a file on its watch list changed. The list omits `src/db/seed/coven-content.ts`, which the compendium seed imports `identityOf` from, and `src/lib/text.ts`. The task adds both, with a test that fails when the seed imports a file under `src/db/seed/` or `src/lib/` that the list does not cover. A seed run already prints how many entries it inserted and skipped (`src/db/seed/compendium/report.ts`). An entry a deploy's seed adds shows at once, because the compendium cache key holds the deployment id (`src/lib/compendium-cache.ts`). A hand-started seed run does not deploy, so its changes can take up to `COMPENDIUM_REVALIDATE_SECONDS` (3600) to show, and `claude-docs/ci/deploy.md` says so.
 
 **It closes the addendum too** (the owner, 2026-10-23). The roster widened to 1,111 rows (M14.14), and the reconciliation, the left-out view and the final count cover the addendum shards M14.16 to M14.21 as well, so it starts after each of their final parts has merged.
 
@@ -113,22 +115,24 @@ The hours were re-estimated on review on 2026-10-12, from 1: the staging repair,
 Tests are written first:
 
 - every seeded entry has at least one live `reference_links` row on its `ingredient_id`
-- the seeded entries reconcile against `claude-docs/compendium/compendium-seed/candidates.md`, each candidate row seeded or listed as left out in `compendium/left-out.md`, read from the doc itself (no test reads it today)
-- no seeded `safetyNotes` value, on an entry or a form, makes a safety claim (safe, GRAS, non-toxic or free of known hazards), whether or not it also names a hazard; a phrase that states a hazard, such as "not safe in pregnancy", passes
-- no seeded entry or form is unflagged while its `safetyNotes` value says it is poisonous, toxic or fatal if swallowed
+- every row of `claude-docs/compendium/compendium-seed/candidates.md` has an `approved` entry file or is named in `compendium/left-out.md`, read from the two docs themselves
+- no `safetyNotes` value, on an entry or a form, makes a safety claim (safe, GRAS, non-toxic, free of known hazards, an AHPA safety class 1 or an interaction class A), whether or not it also names a hazard; a phrase that states a hazard, such as "not safe in pregnancy" or "not edible", passes
+- no entry or form is unflagged while its `safetyNotes` value says it is poisonous, toxic or fatal if swallowed
 - the "runs after the standard scenario" test in `tests/db/seed/compendium.test.ts`, which runs `seedCompendium` once, runs it twice and asserts the second run inserts nothing
+- every file the compendium seed imports under `src/db/seed/` and `src/lib/` is covered by the watch list in `.github/workflows/deploy.yml`
 
 _Acceptance criteria:_
 
-- The seeded, left-out and candidate counts are recorded and reconcile, the addendum shards M14.16 to M14.21 included
-- The entries and forms flagged toxic are counted beside them
-- Across every shard, no `safetyNotes` value makes a safety claim, and a mixed note keeps its hazard text with the safe clause removed; every entry or form whose note calls it poisonous, toxic or fatal if swallowed is flagged `toxic`
-- The tests above are green over the full `COMPENDIUM`
-- On staging, the admin compendium page's unsourced filter shows no seeded entry
-- On staging, every entry seeded before MB.115's two edits carries the literal's locators and links, and the PR body names the route taken
-- `src/db/seed/standard.ts` is on the deploy's re-seed watch list
-- A compendium seed run prints how many entries it inserted and how many it skipped
-- An entry a seed run adds shows on the public compendium without waiting for the hour's revalidation
+- Does the seed README record the candidate, seeded and left-out counts, the addendum shards M14.16 to M14.21 included, and do they add up?
+- Does the seed README record how many entries and how many forms are flagged toxic?
+- Does no `safetyNotes` value make a safety claim, with each mixed note keeping its hazard text?
+- Is every entry or form whose note calls it poisonous, toxic or fatal if swallowed flagged `toxic`, or named in the PR body as an exception the owner decided?
+- Are the tests above green over the `approved` files?
+- On staging, does the keepers' compendium page list no seeded entry with "No Refs" on?
+- On staging, does a forced dry run of "Seed an environment" list no entry to update, and does the PR body name that route?
+- Are `src/db/seed/coven-content.ts` and `src/lib/text.ts` on the deploy's re-seed watch list?
+- Does `claude-docs/commands.md` say that `npm run db:seed:compendium` fills a local compendium, beside `SEED_SCENARIO` and `db:reset`?
+- Does `claude-docs/ci/deploy.md` say what a refused seed leaves behind, and that a hand-started seed run can take up to an hour to show?
 - Per-file coverage of the touched `src/` directories not below the previous run's `.reports/coverage/coverage-summary.json`, or the exception named in the PR body
 
 **MB.250 — Retired into M14.14 on 2026-10-23.** The roster addendum it described is M14.14's work, widened by the owner from 614 to 1,111 rows. Its branch `feature/mb.250-compendium-roster-addendum` (commit 1c8ac0cbe) is superseded, and its mineral rule and notes were carried into the candidate list and `compendium/left-out.md`.
