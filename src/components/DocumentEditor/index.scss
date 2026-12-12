@@ -41,7 +41,7 @@
   margin-block-end: space(4);
 }
 
-// The Lede stand-in is as tall as the text area's own minimum height.
+// The Lede stand-in is as tall as a text area at its least height.
 .document-editor__lede-face .skeleton__shapes .skeleton__box {
-  block-size: 6rem;
+  block-size: $textarea-min-height;
 }
