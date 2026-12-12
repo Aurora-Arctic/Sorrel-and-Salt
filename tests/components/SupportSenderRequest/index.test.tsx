@@ -3,13 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { REPLY_NOT_SENT } from '@/components/SupportSenderRequest/reply-box';
-import { REQUEST_NOT_RESOLVED } from '@/components/SupportSenderRequest/resolve-button';
 import SupportSenderRequest from '@/components/SupportSenderRequest';
 import { senderStatusLabel } from '@/components/SupportSenderRequest/status';
 import type { SupportSenderRequestEntry } from '@/components/SupportSenderRequest/types';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
+import { REPLY_NOT_SENT, REQUEST_NOT_RESOLVED } from '@/lib/graphql-failure';
 
 const request = (over: Partial<SupportSenderRequestEntry> = {}): SupportSenderRequestEntry => ({
   id: 'r1',

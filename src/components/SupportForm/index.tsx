@@ -2,7 +2,7 @@
 
 import { type FormEvent, type ReactElement, type ReactNode, useId, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { REQUEST_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useFormSend } from '../../lib/use-form-send';
 import { PATH_MAX_LENGTH } from '../../modules/support/validation/limits';
@@ -21,8 +21,6 @@ import { subjectAndMessageProblems } from './problems';
 import { PAGE_NOT_ON_SITE, SUPPORT_ABOUTS, isSitePage } from '../../lib/support-path';
 import type { SupportAbout, SupportFormProps } from './types';
 import { PendingLink } from '../../lib/navigation';
-
-export const REQUEST_NOT_SENT = notDone('The request', 'sent');
 
 // The limits are the service's, said here so they are met before sending (claude-docs/components/support-form.md).
 

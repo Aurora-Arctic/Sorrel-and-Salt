@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import ImpersonationBanner from '@/components/ImpersonationBanner';
-import { STOP_FAILED } from '@/components/ImpersonationBanner';
+import ImpersonationBanner, { STOP_FAILED } from '@/components/ImpersonationBanner';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 
 // claude-docs/components/impersonation-banner.md

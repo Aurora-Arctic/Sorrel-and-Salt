@@ -7,7 +7,7 @@ import { amountOf } from '@/lib/quantity';
 import { graphql } from '@/lib/graphql-document';
 
 import { graphqlQuery } from '../../lib/graphql-client';
-import { notDone } from '../../lib/graphql-failure';
+import { INGREDIENT_NOT_LOADED } from '../../lib/graphql-failure';
 import { headingOf } from '../IngredientEntry/details-parts';
 import { detailsHeading, detailsMarks } from '../IngredientEntry/details';
 import { pendingHeading } from './quick-look-head';
@@ -20,8 +20,6 @@ import ModalLoading from '../Modal/loading';
 import { applyCupboardEntry } from '@/modules/ingredients/validation/cupboard-merge';
 import type { IngredientDetail } from '@/modules/ingredients';
 import type { Looked } from './types';
-
-export const INGREDIENT_NOT_LOADED = notDone('The ingredient', 'loaded');
 
 // The Quick Look a duplicate row the coven already holds opens: the entry's details modal over the
 // Add Ingredient form, read through /api/graphql so nothing typed is lost to a navigation

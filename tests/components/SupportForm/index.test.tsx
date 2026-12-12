@@ -12,7 +12,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { REQUEST_NOT_SENT } from '@/components/SupportForm';
+import { REQUEST_NOT_SENT } from '@/lib/graphql-failure';
 
 const subject = () => screen.getByRole('textbox', { name: /Subject/ });
 const message = () => screen.getByRole('textbox', { name: /Message/ });

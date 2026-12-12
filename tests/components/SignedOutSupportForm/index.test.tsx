@@ -10,9 +10,9 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { REQUEST_NOT_SENT } from '@/components/SignedOutSupportForm';
 import { EMAIL_FORMAT_MESSAGE, emailAddressProblem } from '@/lib/email-address';
 import { ABOUT_REQUIRED, MESSAGE_REQUIRED, SUBJECT_REQUIRED } from '@/lib/support-messages';
+import { REQUEST_NOT_SENT } from '@/lib/graphql-failure';
 
 const aboutGroup = () => screen.getByRole('group', { name: /What Is This About/ });
 const box = (name: RegExp) => screen.getByRole('textbox', { name });

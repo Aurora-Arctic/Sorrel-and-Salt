@@ -8,7 +8,7 @@ import { reportLeaving, PendingLink } from '../../lib/navigation';
 import { TOO_MANY_ATTEMPTS, WRONG_CREDENTIALS, rateLimited } from '../../lib/auth-messages';
 import { newPasswordRefusal } from '../../lib/password-refusals';
 import { validateEmailAddress } from '../../lib/email-address';
-import { signInPath } from '../../lib/sign-in';
+import { GENERIC_SIGN_IN_ERROR, signInPath } from '../../lib/sign-in';
 import { useResultFocus } from '../../lib/use-result-focus';
 import BusyButton from '../BusyButton';
 import { EmailField, PlainTextField } from '../Field';
@@ -24,7 +24,6 @@ import type { Refusal } from './types';
 // (claude-docs/components/sign-in-panel.md, "Contracts").
 
 export const SIGN_UP_UNAVAILABLE = 'Your account was not created just now. Try again later.';
-const GENERIC_PASSWORD_SIGN_IN_ERROR = 'You were not signed in. Try again.';
 export const GENERIC_SIGN_UP_ERROR = 'Your account was not created. Try again.';
 
 const FIELD_ERRORS: Record<string, { field: 'email' | 'password'; message: string }> = {
@@ -41,7 +40,7 @@ function refusal(mode: SignInMode, failure: AuthFailure): Refusal {
   if (failure.code === 'PASSWORD_COMPROMISED') return { password: failure.message };
   if (rateLimited(failure)) return { alert: TOO_MANY_ATTEMPTS };
   if (mode === 'sign-in') {
-    return { alert: failure.status === 401 ? WRONG_CREDENTIALS : GENERIC_PASSWORD_SIGN_IN_ERROR };
+    return { alert: failure.status === 401 ? WRONG_CREDENTIALS : GENERIC_SIGN_IN_ERROR };
   }
   // A 500 at sign-up is the breached-password check unreachable, which refuses rather than waves through.
   return { alert: failure.status === 500 ? SIGN_UP_UNAVAILABLE : GENERIC_SIGN_UP_ERROR };

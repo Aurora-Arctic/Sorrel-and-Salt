@@ -30,11 +30,10 @@ import {
   mockGraphQLPendingMutation,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOTE_NOT_ADDED, REPLY_NOT_SENT } from '@/components/SupportRequests/reply-form';
+import { NOTE_NOT_ADDED } from '@/components/SupportRequests/reply-form';
 import { ISSUE_LINK_NOT_SAVED } from '@/components/SupportRequests/issue-panel';
 import {
   REQUEST_NOT_ASSIGNED,
-  REQUEST_NOT_RESOLVED,
   REQUEST_VISIBILITY_NOT_CHANGED,
 } from '@/components/SupportRequests/detail';
 import { choose, typeIn } from '../../support/interact';
@@ -42,6 +41,7 @@ import { renderWithQuery } from '../../support/render-with-query';
 import { filterForm } from '../../support/filter-form';
 import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
+import { REPLY_NOT_SENT, REQUEST_NOT_RESOLVED } from '@/lib/graphql-failure';
 
 // claude-docs/components/support-requests.md
 

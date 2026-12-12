@@ -3,7 +3,7 @@
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { notDone } from '../../lib/graphql-failure';
+import { ROLE_NOT_CHANGED } from '../../lib/graphql-failure';
 import { ADMIN_CHANGES_PAUSED_REFUSAL, PRIMARY_ADMIN_REFUSAL } from '../../lib/primary-admin';
 import type { UserRole } from '../../lib/session';
 import { RadioGroupField } from '../Field';
@@ -13,8 +13,6 @@ import { outranks, SITE_ROLES } from '../../lib/site-roles';
 import { roleLabel, SITE_ROLE_ACCESS } from './roles';
 import { unverifiedWarning } from './warning';
 import type { RoleControlProps } from './types';
-
-export const ROLE_NOT_CHANGED = notDone('The role', 'changed');
 
 // The user modal's Change Role: asks which role, with an optional ledger reason. Kept in view but locked for the
 // primary keeper's and while admin changes are paused (claude-docs/components/user-list.md).

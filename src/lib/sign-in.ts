@@ -173,14 +173,12 @@ const UNLINK_ERROR_MESSAGES: Record<string, string> = {
 /** Not a `notDone` sentence, whose subject is a thing: the one for a sign-out that got no answer. */
 export const SIGN_OUT_FAILED = 'You were not signed out. Try again.';
 
-/** A removal that got no answer; a refusal with an unknown code keeps `GENERIC_UNLINK_ERROR`. */
+/** A removal that got no answer; a refusal with an unknown code keeps `UNLINK_NOT_DONE`. */
 export const UNLINK_NOT_DONE = notDone('The sign-in method', 'removed');
 
-export const GENERIC_UNLINK_ERROR = 'That sign-in method was not removed. Try again.';
-
-const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, GENERIC_UNLINK_ERROR);
+const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, UNLINK_NOT_DONE);
 
 /** Unlike a callback's lookup a missing code still has a sentence, since the call was refused either way. */
 export function unlinkErrorMessage(code: string | undefined): string {
-  return unlinkLookup(code) ?? GENERIC_UNLINK_ERROR;
+  return unlinkLookup(code) ?? UNLINK_NOT_DONE;
 }

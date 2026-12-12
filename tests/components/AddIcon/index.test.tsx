@@ -13,11 +13,11 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INGREDIENT_NOT_ADDED } from '@/components/AddIcon';
 import { server } from '../../support/msw/server';
 import { ADD, HELD_MARK } from '../../support/cupboard-wording';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import { INGREDIENT_NOT_ADDED } from '@/lib/graphql-failure';
 
 // Label in Name, WCAG 2.5.3 (claude-docs/components/add-icon.md, "Contracts").
 

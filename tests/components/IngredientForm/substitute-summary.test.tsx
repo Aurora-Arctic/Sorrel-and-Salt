@@ -1,10 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
-import {
-  EntryHrefContext,
-  INGREDIENT_NOT_LOADED,
-} from '@/components/IngredientForm/substitute-summary';
+import { EntryHrefContext } from '@/components/IngredientForm/substitute-summary';
 import { LookupListField, useSubstituteSuggestions } from '@/components/IngredientForm/suggestions';
 import type {
   IngredientFormInput,
@@ -16,6 +13,7 @@ import type { IngredientSummaryQuery, IngredientSummaryQueryVariables } from '@/
 import { renderWithQuery } from '../../support/render-with-query';
 import { mockGraphQLError, mockGraphQLNoAnswer, mockGraphQLQuery } from '../../support/msw/graphql';
 import { WORKSPACE_ID } from '../../support/msw/ingredient-lookups';
+import { INGREDIENT_NOT_LOADED } from '@/lib/graphql-failure';
 
 // Panel open and shut is Combobox's (tests/components/Combobox/index.test.tsx, "with a summary").
 

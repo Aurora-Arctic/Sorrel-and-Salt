@@ -7,7 +7,7 @@ import { graphqlRequest } from '../../lib/graphql-client';
 import { CHECK_INBOX } from '../../lib/sign-in';
 import BusyButton from '../BusyButton';
 import ConfirmEmailLink from '../ConfirmEmailLink';
-import { notDone } from '../../lib/graphql-failure';
+import { INVITATION_NOT_ACCEPTED } from '../../lib/graphql-failure';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import Notice from '../Notice';
 import PageHeader from '../PageHeader';
@@ -15,8 +15,6 @@ import SignInDialog from '../SignInDialog';
 import { ADDRESS_LEDES } from './ledes';
 import type { InvitationAcceptanceProps } from './types';
 import type { PageHeaderProps } from '../PageHeader/types';
-
-export const INVITATION_NOT_ACCEPTED = notDone('The invitation', 'accepted');
 
 // `/invite/[token]` and `/i/[token]` share this panel: the page reads where the visitor stands, Accept sends the mutation, and
 // a refusal shows in the service's words (claude-docs/components/invitation-acceptance.md).

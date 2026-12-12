@@ -2,7 +2,7 @@
 
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { notDone, REQUEST_NOT_RESOLVED } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmedAction from '../ConfirmedAction';
@@ -21,7 +21,6 @@ import SenderName from './sender-name';
 import SupportFacts from './facts';
 import SupportThread from './thread';
 
-export const REQUEST_NOT_RESOLVED = notDone('The request', 'resolved');
 export const REQUEST_NOT_ASSIGNED = notDone('The request', 'assigned');
 export const REQUEST_VISIBILITY_NOT_CHANGED = notDone("The request's visibility", 'changed');
 

@@ -13,7 +13,6 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INGREDIENT_NOT_DELETED } from '@/components/IngredientForm';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -24,6 +23,7 @@ import {
   acceptCovenUpdate,
   offerNothing,
 } from '../../support/msw/ingredient-lookups';
+import { INGREDIENT_NOT_DELETED } from '@/lib/graphql-failure';
 
 const FOLK_ID = '5a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c03';
 

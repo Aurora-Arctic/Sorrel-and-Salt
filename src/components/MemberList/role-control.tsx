@@ -5,12 +5,10 @@ import type { WorkspaceRole } from '@/modules/coven';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { RadioGroupField } from '../Field';
-import { notDone } from '../../lib/graphql-failure';
+import { ROLE_NOT_CHANGED } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import { WORKSPACE_ROLE_ACCESS, workspaceRoleLabel } from './roles';
 import type { RoleControlProps } from './types';
-
-export const ROLE_NOT_CHANGED = notDone('The role', 'changed');
 
 // The members page's Change Role: a modal asking which role the member moves to, then
 // `updateMemberRole`. Stewards only; the service refuses leaving no steward, said in a callout

@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useEffect, useRef, useState } from 'react';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, notDone } from '../../lib/graphql-failure';
+import { failureMessage, INGREDIENT_NOT_ADDED } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { useClickFeedback } from '../ClickFeedback';
 import { useFade } from '../ClickFeedback/fade';
@@ -15,8 +15,6 @@ import { HoldingCount, holdingText } from './holding';
 import type { NamedAddIconProps } from './types';
 import { ADD, HELD_MARK } from './wording';
 import type { Added } from './types';
-
-export const INGREDIENT_NOT_ADDED = notDone('The ingredient', 'added');
 
 // Add to My Ingredients as an icon, at a compendium card's bottom right and beside the entry page's
 // pencil. Tip and accessible name are ADD then the entry's name; a client component of its own so the

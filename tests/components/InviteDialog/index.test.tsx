@@ -7,11 +7,11 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INVITATION_NOT_SENT } from '@/components/InviteDialog';
 import { router } from '../../support/next-navigation';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { expectSaidInRegionFrom, statusRegionsNow } from '../../support/click-feedback';
 import { expectFocusOnError } from '../../support/error-summary';
+import { INVITATION_NOT_SENT } from '@/lib/graphql-failure';
 
 // claude-docs/components/invite-dialog.md
 

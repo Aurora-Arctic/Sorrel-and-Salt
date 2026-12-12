@@ -24,7 +24,6 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { INGREDIENT_NOT_LOADED } from '@/components/IngredientForm/quick-look';
 import { server } from '../../support/msw/server';
 import {
   WORKSPACE_ID,
@@ -33,6 +32,7 @@ import {
 } from '../../support/msw/ingredient-lookups';
 import type { DuplicateNode } from './types';
 import { router } from '../../support/next-navigation';
+import { INGREDIENT_NOT_LOADED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-form.md, "Stories and tests"
 

@@ -4,10 +4,8 @@ import PendingInvitations from '@/components/PendingInvitations';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
-import {
-  INVITATION_NOT_REMOVED,
-  INVITATION_NOT_REVOKED,
-} from '@/components/PendingInvitations/invitation-action';
+import { INVITATION_NOT_REMOVED } from '@/components/PendingInvitations/invitation-action';
+import { INVITATION_NOT_REVOKED } from '@/lib/graphql-failure';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));

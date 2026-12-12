@@ -20,11 +20,10 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INVITATION_NOT_SENT } from '@/components/AdminInvitations/invite-form';
-import { INVITATION_NOT_REVOKED } from '@/components/AdminInvitations';
 import type { FilterFormSubject } from '../../support/types';
 import { limitMessage } from '@/lib/formats';
 import { REASON_LIMIT } from '@/modules/identity/validation/reason';
+import { INVITATION_NOT_SENT, INVITATION_NOT_REVOKED } from '@/lib/graphql-failure';
 
 // claude-docs/components/admin-invitations.md
 

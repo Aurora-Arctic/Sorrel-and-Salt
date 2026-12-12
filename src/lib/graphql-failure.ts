@@ -14,6 +14,18 @@ export function notDone(thing: string, done: string, options: NotDoneOptions = {
   return `${thing} ${plural ? 'were' : 'was'} not ${done}. ${next}`;
 }
 
+// The failure sentences more than one screen says, each written once.
+export const INGREDIENT_NOT_ADDED = notDone('The ingredient', 'added');
+export const INGREDIENT_NOT_DELETED = notDone('The ingredient', 'deleted');
+export const INGREDIENT_NOT_LOADED = notDone('The ingredient', 'loaded');
+export const INVITATION_NOT_ACCEPTED = notDone('The invitation', 'accepted');
+export const INVITATION_NOT_REVOKED = notDone('The invitation', 'revoked');
+export const INVITATION_NOT_SENT = notDone('The invitation', 'sent');
+export const REPLY_NOT_SENT = notDone('The reply', 'sent');
+export const REQUEST_NOT_RESOLVED = notDone('The request', 'resolved');
+export const REQUEST_NOT_SENT = notDone('The request', 'sent');
+export const ROLE_NOT_CHANGED = notDone('The role', 'changed');
+
 /** A VALIDATION issue whose path starts with one of `fields` is a `field`; any other failure is an `alert`. */
 export function readGraphqlFailure(
   error: unknown,

@@ -2,13 +2,11 @@
 
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { REQUEST_NOT_RESOLVED } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import BusyButton from '../BusyButton';
 import Notice from '../Notice';
 import { useSupportAction } from '../SupportRequests/use-support-action';
-
-export const REQUEST_NOT_RESOLVED = notDone('The request', 'resolved');
 
 const ResolveDocument = graphql(`
   mutation ResolveMySupportRequest($id: ID!) {

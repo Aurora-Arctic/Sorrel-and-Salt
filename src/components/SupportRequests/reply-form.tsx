@@ -2,7 +2,7 @@
 
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { notDone, REPLY_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { ChoiceChip } from '../FacetPanel/choice-chip';
 import { SwitchField } from '../Field';
@@ -13,7 +13,6 @@ import SupportReplyShell from './reply-shell';
 import { useSupportAction } from './use-support-action';
 import type { Mode } from './types';
 
-export const REPLY_NOT_SENT = notDone('The reply', 'sent');
 export const NOTE_NOT_ADDED = notDone('The note', 'added');
 
 // Reply on a request, or an internal note nobody is mailed; it opens on Internal Note so a reply is always chosen. A

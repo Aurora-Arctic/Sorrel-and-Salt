@@ -6,7 +6,13 @@ import { useOnEachSubmit } from './on-submit';
 import { createPortal, flushSync } from 'react-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, notDone, placeServerIssues } from '../../lib/graphql-failure';
+import {
+  failureMessage,
+  notDone,
+  placeServerIssues,
+  INGREDIENT_NOT_ADDED,
+  INGREDIENT_NOT_DELETED,
+} from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { BinButton } from '../IconTip';
 import { ConfirmQuestion, useModalHeaderNote } from '../Modal';
@@ -76,8 +82,6 @@ import type {
   SectionKey,
 } from './types';
 
-export const INGREDIENT_NOT_ADDED = notDone('The ingredient', 'added');
-export const INGREDIENT_NOT_DELETED = notDone('The ingredient', 'deleted');
 import {
   EMPTY_VALUES,
   SECTION_KEYS,

@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createContext, type ReactElement, type ReactNode, useContext } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlQuery } from '../../lib/graphql-client';
-import { notDone } from '../../lib/graphql-failure';
+import { INGREDIENT_NOT_LOADED } from '../../lib/graphql-failure';
 import FormIcon from '../FormIcon';
 import Skeleton from '../Skeleton';
 import ReadFailure from './read-failure';
@@ -16,8 +16,6 @@ import { ELEMENT_OPTIONS, NOMENCLATURE_OPTIONS } from './options';
 import { labelOf } from '@/lib/options';
 import type { EntryHref, SubstituteListEntry, SubstituteSummaryProps } from './types';
 import { tierOf } from './values';
-
-export const INGREDIENT_NOT_LOADED = notDone('The ingredient', 'loaded');
 
 // A linked substitute's summary: what the ingredient is, read when its chip is pressed and not
 // before, through /api/graphql (claude-docs/components/ingredient-form.md, "A linked substitute's

@@ -2,7 +2,7 @@
 
 import { type FormEvent, type ReactElement, useId, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { REQUEST_NOT_SENT } from '../../lib/graphql-failure';
 import type { SupportAbout } from '../../gql/graphql';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { emailAddressProblem, normaliseEmail } from '../../lib/email-address';
@@ -21,8 +21,6 @@ import { BotTrapField } from '../SupportForm/bot-trap-field';
 import { SupportMessageFields } from '../SupportForm/message-fields';
 import { subjectAndMessageProblems } from '../SupportForm/problems';
 import type { SignedOutSupportFormProps } from './types';
-
-export const REQUEST_NOT_SENT = notDone('The request', 'sent');
 
 // Sends `sendSignedOutSupportRequest`; the reply comes by email alone.
 

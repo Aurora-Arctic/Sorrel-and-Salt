@@ -13,8 +13,8 @@ import {
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
 import { REQUEST_NOT_LOADED } from '@/components/SupportRequestByLink';
-import { REPLY_NOT_SENT } from '@/components/SupportViewReplyForm';
 import { server } from '../../support/msw/server';
+import { REPLY_NOT_SENT } from '@/lib/graphql-failure';
 
 // claude-docs/design-decisions/support.md, "A signed-out sender reaches their request by a mailed link"
 

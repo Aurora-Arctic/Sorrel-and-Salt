@@ -13,10 +13,10 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INVITATION_NOT_ACCEPTED } from '@/components/InvitationAcceptance';
 import { router } from '../../support/next-navigation';
 import { expectBefore, fillSignUp } from '../../support/interact';
 import { PASSWORD } from '../../support/constants';
+import { INVITATION_NOT_ACCEPTED } from '@/lib/graphql-failure';
 
 // claude-docs/components/invitation-acceptance.md
 

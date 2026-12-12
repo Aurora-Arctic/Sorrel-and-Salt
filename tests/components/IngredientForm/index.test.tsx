@@ -35,7 +35,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INGREDIENT_NOT_ADDED, INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
+import { INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
 import {
   WORKSPACE_ID,
   acceptCreate,
@@ -53,6 +53,7 @@ import {
 import { server } from '../../support/msw/server';
 import type { CategoryNode, DuplicateNode } from './types';
 import { CATEGORIES, pickCategory } from '../CategoryPicker/field-harness';
+import { INGREDIENT_NOT_ADDED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-form.md
 

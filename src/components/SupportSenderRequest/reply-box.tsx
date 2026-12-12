@@ -2,15 +2,13 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { notDone } from '../../lib/graphql-failure';
+import { REPLY_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import Notice from '../Notice';
 import TimedOutSentence from '../SupportRequests/timed-out-sentence';
 import SupportReplyShell from '../SupportRequests/reply-shell';
 import { useSupportAction } from '../SupportRequests/use-support-action';
 import type { SupportSenderReplyBoxProps } from './types';
-
-export const REPLY_NOT_SENT = notDone('The reply', 'sent');
 
 // While they are timed out the box and the button are shut; the service refuses the message too.
 

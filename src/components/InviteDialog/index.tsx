@@ -6,7 +6,7 @@ import { type FormEvent, type ReactElement, useEffect, useRef, useState } from '
 import { graphql } from '@/lib/graphql-document';
 import { emailFailure } from '../../lib/email-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { notDone } from '../../lib/graphql-failure';
+import { INVITATION_NOT_SENT } from '../../lib/graphql-failure';
 import { useFormSend } from '../../lib/use-form-send';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { EmailField, FormActions, RadioGroupField } from '../Field';
@@ -14,8 +14,6 @@ import { WORKSPACE_ROLE_ACCESS, workspaceRoleLabel } from '../MemberList/roles';
 import { DiscardQuestion, ModalButton, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import type { InviteFieldsProps, InviteDialogProps, InviteRole } from './types';
-
-export const INVITATION_NOT_SENT = notDone('The invitation', 'sent');
 
 // A steward's Invite: a dialog taking an address and a role, sent as `createInvitation`, which mails
 // the link. No link or copy control is drawn, since the browser never holds the token

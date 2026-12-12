@@ -4,7 +4,7 @@ import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import StackTable from '../DataTable';
-import { notDone } from '../../lib/graphql-failure';
+import { INVITATION_NOT_REVOKED } from '../../lib/graphql-failure';
 import { emptyList, noMatchText } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import ConfirmedAction from '../ConfirmedAction';
@@ -23,8 +23,6 @@ import type {
   AdminInvitationsProps,
   InviteAdminProps,
 } from './types';
-
-export const INVITATION_NOT_REVOKED = notDone('The invitation', 'revoked');
 
 // The People page's Invitations tab, `/keepers/invitations`: a filter, a page of pending invitations
 // (address, site role, reason, expiry, Revoke), the pager, and the invite form `?invite` opens. While

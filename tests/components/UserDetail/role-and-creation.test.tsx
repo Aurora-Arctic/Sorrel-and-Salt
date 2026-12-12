@@ -11,8 +11,8 @@ import {
   CREATION_NOT_APPROVED,
   CREATION_NOT_REVOKED,
 } from '@/components/UserList/creation-control';
-import { ROLE_NOT_CHANGED } from '@/components/UserList/role-control';
 import { router } from '../../support/next-navigation';
+import { ROLE_NOT_CHANGED } from '@/lib/graphql-failure';
 
 // claude-docs/components/user-detail.md
 

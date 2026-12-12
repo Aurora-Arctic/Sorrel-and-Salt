@@ -5,12 +5,10 @@ import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import BusyButton from '../BusyButton';
-import { notDone } from '../../lib/graphql-failure';
+import { INVITATION_NOT_ACCEPTED } from '../../lib/graphql-failure';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import type { AcceptControlProps } from './types';
 import { covenPath } from '@/lib/coven-path';
-
-export const INVITATION_NOT_ACCEPTED = notDone('The invitation', 'accepted');
 
 // A received invitation's Accept: it sends `acceptInvitationById`, which checks the address match
 // and decides. The landing is the coven; a refusal shows in a floating callout so a phone card does

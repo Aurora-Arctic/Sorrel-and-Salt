@@ -3,12 +3,7 @@ import type { ReactElement } from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import SignInMethods from '@/components/SignInMethods';
-import {
-  GENERIC_LINK_ERROR,
-  GENERIC_UNLINK_ERROR,
-  SIGN_OUT_FAILED,
-  UNLINK_NOT_DONE,
-} from '@/lib/sign-in';
+import { GENERIC_LINK_ERROR, SIGN_OUT_FAILED, UNLINK_NOT_DONE } from '@/lib/sign-in';
 import type { LinkedAccount, ProviderId } from '@/lib/types';
 
 // Mocked wholesale, as in SignInPanel's test: a link assigns
@@ -411,7 +406,7 @@ describe('SignInMethods', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(/\S/);
-    expect(alert).not.toHaveTextContent(GENERIC_UNLINK_ERROR);
+    expect(alert).not.toHaveTextContent(UNLINK_NOT_DONE);
     expect(within(row('Microsoft')).getByRole('alert')).toBe(alert);
     await expectCalloutUnder(remove, alert.textContent ?? '');
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
@@ -430,7 +425,7 @@ describe('SignInMethods', () => {
 
     await removeAndConfirm(screen.getByRole('button', { name: 'Remove Discord' }));
 
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(GENERIC_UNLINK_ERROR));
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(UNLINK_NOT_DONE));
   });
 
   it('says the sign-in method was not removed when the removal got no answer, and clears it at the next press', async () => {

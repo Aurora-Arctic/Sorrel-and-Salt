@@ -3,11 +3,10 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { notDone } from '../../lib/graphql-failure';
+import { notDone, INVITATION_NOT_REVOKED } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import type { InvitationActionProps } from './types';
 
-export const INVITATION_NOT_REVOKED = notDone('The invitation', 'revoked');
 export const INVITATION_NOT_REMOVED = notDone('The invitation', 'removed');
 
 // A declined row's Remove and a pending row's Revoke send the same mutation: the page draws Revoke for

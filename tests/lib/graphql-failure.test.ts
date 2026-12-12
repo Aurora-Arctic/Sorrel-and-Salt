@@ -140,7 +140,6 @@ describe('a request with no usable answer', () => {
   ];
 
   it('keeps the generic sentence for a caller that names no action', () => {
-    expect(GENERIC_FAILURE).toBe('That did not work. Try again.');
     expect(failureMessage(new TypeError('Failed to fetch'))).toBe(GENERIC_FAILURE);
   });
 

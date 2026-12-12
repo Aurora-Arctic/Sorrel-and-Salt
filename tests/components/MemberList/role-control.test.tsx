@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
+import { ROLE_NOT_CHANGED } from '@/lib/graphql-failure';
 import { GraphQLClientError } from '@/lib/graphql-client-error';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
@@ -10,8 +11,7 @@ import { router } from '../../support/next-navigation';
 const graphqlRequest = vi.fn();
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
 
-const { default: RoleControl, ROLE_NOT_CHANGED } =
-  await import('@/components/MemberList/role-control');
+const { default: RoleControl } = await import('@/components/MemberList/role-control');
 
 const renderControl = () =>
   render(<RoleControl workspaceId="w" userId="u" name="Testwort" currentRole="viewer" />, {

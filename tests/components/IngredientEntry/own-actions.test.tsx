@@ -13,12 +13,12 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INGREDIENT_NOT_DELETED } from '@/components/IngredientEntry/delete-entry';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { ingredientFormModule } from '@/components/IngredientEntry/lazy-forms';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import { INGREDIENT_NOT_DELETED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-entry.md
 

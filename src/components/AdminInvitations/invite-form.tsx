@@ -4,7 +4,7 @@ import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { emailFailure } from '../../lib/email-failure';
-import { notDone } from '../../lib/graphql-failure';
+import { INVITATION_NOT_SENT } from '../../lib/graphql-failure';
 import { useFormSend } from '../../lib/use-form-send';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { EmailField, FormActions, RadioGroupField, ReasonField, useReasonNote } from '../Field';
@@ -12,8 +12,6 @@ import { DiscardQuestion, RouteModal, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import { roleLabel, SITE_ROLE_ACCESS } from '../UserList/roles';
 import type { InvitableSiteRole, InviteFieldsProps, InviteFormProps } from './types';
-
-export const INVITATION_NOT_SENT = notDone('The invitation', 'sent');
 
 // The modal New Invitation opens at `?invite`: an address, the site role and an optional reason, sent as
 // `createAdminInvitation`, which mails the link and answers none. Closing re-reads the tab so the new invitation

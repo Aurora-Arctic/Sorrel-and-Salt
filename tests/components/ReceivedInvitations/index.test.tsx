@@ -15,9 +15,9 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { INVITATION_NOT_ACCEPTED } from '@/components/ReceivedInvitations/accept-control';
 import { INVITATION_NOT_DECLINED } from '@/components/ReceivedInvitations/decline-control';
 import { router } from '../../support/next-navigation';
+import { INVITATION_NOT_ACCEPTED } from '@/lib/graphql-failure';
 
 // claude-docs/components/received-invitations.md
 

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { clockTime } from '../../lib/utc';
 import Notice from '../Notice';
 import Spinner from '../Spinner';
+import { SAVE_FAILED } from './messages';
 import type { SaveStatusProps } from './types';
 import { cx } from '@/lib/class-names';
 import type { Seen } from './types';
@@ -26,7 +27,7 @@ const SaveStatus = ({
   conflictInto,
   className,
   example = false,
-  failedMessage = 'Could not save.',
+  failedMessage = SAVE_FAILED,
 }: SaveStatusProps): ReactElement => {
   const saved = savedAt ? `${draft ? 'Draft saved' : 'Saved'} ${clockTime(savedAt)}` : '';
 
