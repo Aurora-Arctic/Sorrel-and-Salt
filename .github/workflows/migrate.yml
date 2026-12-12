@@ -82,16 +82,12 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: npm ci
 
-      - name: Install Vercel CLI
-        if: steps.guard.outputs.enabled == 'true'
-        run: npm install --global vercel@59
-
       # Two pulls, one per target: `--git-branch` resolves the branch-scoped
       # DATABASE_URL on preview and production rejects the flag. Two steps so
       # each arm's condition names the target its command is legal on.
       - name: Pull Vercel environment (preview)
         if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'preview'
-        run: vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
         env:
           # Through env: a hotfix branch name comes from a PR and may carry
           # shell metacharacters.
@@ -100,7 +96,7 @@ jobs:
 
       - name: Pull Vercel environment (production)
         if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'production'
-        run: vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 

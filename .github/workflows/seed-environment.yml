@@ -84,21 +84,17 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: npm ci
 
-      - name: Install Vercel CLI
-        if: steps.guard.outputs.enabled == 'true'
-        run: npm install --global vercel@59
-
       # As migrate.yml: `--git-branch` on preview only, since production
       # rejects the flag (MB.45).
       - name: Pull Vercel environment (preview)
         if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'preview'
-        run: vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_DEPLOY_TOKEN"
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 
       - name: Pull Vercel environment (production)
         if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'production'
-        run: vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
+        run: npx --no vercel pull --yes --environment=production --token="$VERCEL_DEPLOY_TOKEN"
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 

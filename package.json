@@ -176,6 +176,7 @@
     "stylelint-plugin-use-baseline": "^1.4.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "vercel": "59.26.0",
     "vite": "^8.3.2",
     "vitest": "^5.1.0",
     "web-features": "^3.45.0",
