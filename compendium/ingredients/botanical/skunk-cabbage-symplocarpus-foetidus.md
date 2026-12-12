@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Symplocarpus foetidus
-safetyNotes: "AHPA applies specific use restrictions: do not exceed the recommended dose, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says not to take it internally if you have kidney stones."
+safetyNotes: "AHPA applies specific use restrictions: do not exceed the recommended dose, and anyone with a history of kidney stones should use it with caution. Large doses have been linked with nausea, vomiting, headache, dizziness, and dimmed vision. The plant holds needle-like calcium oxalate crystals that burn the lips and mouth when eaten and can bring swelling, blistering, hoarseness, and difficulty swallowing. Its safety in pregnancy and while nursing has not been established. Cunningham's health code says not to take it internally if you have kidney stones."
 elements:
   - water
 celestialBodies:
@@ -82,9 +82,8 @@ variants:
         nameBasis: stated
         supports:
           - description
-seedUpdate: 56daa673850afeb42bc086f634723ebbbeb21cb01f9cc4121c165c4fdc388399
 ---
 
 # Skunk Cabbage
 
-Skunk cabbage is a low-growing plant of the arum family, native to the wetlands and damp hill slopes of eastern North America, from Nova Scotia across to Manitoba and south to Tennessee and North Carolina. It rises from a thick rhizome, and early in spring, often while snow and ice still lie, it sends up a spathe, yellowish green when young and smeared with purple as it ages, around a spadix that carries the flowers. The spadix makes its own heat, enough to melt a way up through frozen ground. Bruised, the plant gives off the rank smell that names it, and that carrion-like smell draws the blowflies that pollinate it. Many Native American peoples used it as a medicine, a seasoning and a talisman, the Winnebago and Dakota among them to loosen phlegm in asthma, and from 1820 to 1882 it was sold in pharmacy as the drug dracontium. Grieve calls it antispasmodic, expectorant and narcotic, tried for asthma, catarrh, rheumatism and dropsy, and counts the seeds stronger than the root. Cunningham makes it a feminine herb of Saturn and water whose power is legal matters: a little of it wrapped in a bay leaf on a Sunday makes a talisman that draws good fortune, and it is said to help in court cases.
+Skunk cabbage is a low-growing plant of the arum family, native to the wetlands and damp hill slopes of eastern North America, from Nova Scotia across to Manitoba and south to Tennessee and North Carolina. It rises from a thick rhizome, and early in spring, often while snow and ice still lie, it sends up a spathe, yellowish green when young and smeared with purple as it ages, around a spadix that carries the flowers. The spadix makes its own heat, enough to melt a way up through frozen ground. Bruised, the plant gives off the rank smell that names it, and that carrion-like smell draws the blowflies that pollinate it. Many Native American peoples used it as a medicine, a seasoning, and a talisman, the Winnebago and Dakota among them to loosen phlegm in asthma, and from 1820 to 1882 it was sold in pharmacy as the drug dracontium. Grieve calls it antispasmodic, expectorant, and narcotic, tried for asthma, catarrh, rheumatism, and dropsy, and counts the seeds stronger than the root. Cunningham makes it a feminine herb of Saturn and water whose power is legal matters: a little of it wrapped in a bay leaf on a Sunday makes a talisman that draws good fortune, and it is said to help in court cases.

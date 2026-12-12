@@ -171,7 +171,7 @@ variants:
           - form
           - description
   - form: Leaf
-    description: 'Grieve gives the leaves as a second part used: full of gummy matter, one or two stirred into half a pint of cold water make a bland mucilage once given for infant cholera, diarrhoea, dysentery and bladder complaints. Wikipedia notes the mature leaves used in West Africa as a laxative and against dysentery and cholera.'
+    description: 'Grieve gives the leaves as a second part used: full of gummy matter, one or two stirred into half a pint of cold water make a bland mucilage once given for infant cholera, diarrhoea, dysentery, and bladder complaints. Wikipedia notes the mature leaves used in West Africa as a laxative and against dysentery and cholera.'
     references:
       - source: grieve-benne
         nameBasis: resolved
@@ -185,9 +185,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ed2b36e8f6b8c19537c48a368f324165a457646ad74559a24c865caffdf847a0
 ---
 
 # Sesame
 
-Sesame is an upright plant with opposite, lance-shaped leaves and tubular flowers of white, pink or purple, followed by capsules that split open with a pop when ripe to release small, flattened seeds. Charred remains show it was domesticated in the Indian subcontinent at least 5,500 years ago, and it is counted the oldest oilseed crop; today it grows naturalised through the tropics, prized as a hardy crop that survives drought where others fail, with India, Myanmar and Sudan the largest producers. It is listed among the drugs of Egypt's Ebers Papyrus, and baskets of it lay among Tutankhamun's grave goods. The seeds and oil run through the cooking of the world, from the West African soups and puddings that enslaved Africans carried to colonial America to Japanese gomashio and Indian chikki. Its lore is as old: Mesopotamians used the oil for offerings and anointing, Hindu legend makes Yama, the god of death, its creator, and Greeks offered cakes of sesame and honey to Demeter and Persephone at the Thesmophoria and served sesame cakes at weddings as a sign of fertility. The 'open sesame' of Ali Baba may echo the popping pods. Cunningham gives it to the Sun, fire and Ganesha, for money and lust, keeping an open jar of seeds in the house to draw cash; Kynes adds the Moon and uses it for banishing, fertility, healing, prosperity and truth.
+Sesame is an upright plant with opposite, lance-shaped leaves and tubular flowers of white, pink, or purple, followed by capsules that split open with a pop when ripe to release small, flattened seeds. Charred remains show it was domesticated in the Indian subcontinent at least 5,500 years ago, and it is counted the oldest oilseed crop; today it grows naturalised through the tropics, prized as a hardy crop that survives drought where others fail, with India, Myanmar, and Sudan the largest producers. It is listed among the drugs of Egypt's Ebers Papyrus, and baskets of it lay among Tutankhamun's grave goods. The seeds and oil run through the cooking of the world, from the West African soups and puddings that enslaved Africans carried to colonial America to Japanese gomashio and Indian chikki. Its lore is as old: Mesopotamians used the oil for offerings and anointing, Hindu legend makes Yama, the god of death, its creator, and Greeks offered cakes of sesame and honey to Demeter and Persephone at the Thesmophoria and served sesame cakes at weddings as a sign of fertility. The 'open sesame' of Ali Baba may echo the popping pods. Cunningham gives it to the Sun, fire, and Ganesha, for money and lust, keeping an open jar of seeds in the house to draw cash; Kynes adds the Moon and uses it for banishing, fertility, healing, prosperity, and truth.

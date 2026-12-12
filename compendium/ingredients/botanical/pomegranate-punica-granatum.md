@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Punica granatum
-safetyNotes: Cunningham marks the root and stem of pomegranate X, meaning not recommended for internal use. The American Herbal Products Association says pomegranate fruit husk is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for use in the early stages of diarrhoea or dysentery, and not for use in excess of 14 days. It reports allergic reactions to the fruit, including anaphylaxis, and says that in the normal dose range a decoction of the husk has caused nausea, vomiting, diarrhoea, abdominal pain, dizziness, tinnitus and tremors, and that overdose has been associated with vertigo, headache, blurred vision and, in severe cases, death from respiratory paralysis.
+safetyNotes: Cunningham marks the root and stem of pomegranate X, meaning not recommended for internal use. The American Herbal Products Association says pomegranate fruit husk is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for use in the early stages of diarrhoea or dysentery, and not for use in excess of 14 days. It reports allergic reactions to the fruit, including anaphylaxis, and says that in the normal dose range a decoction of the husk has caused nausea, vomiting, diarrhoea, abdominal pain, dizziness, tinnitus, and tremors, and that overdose has been associated with vertigo, headache, blurred vision and, in severe cases, death from respiratory paralysis.
 elements:
   - earth
   - fire
@@ -187,9 +187,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 904cd7df00684aba58a11eb5f2fae48af3fc0198749a52e90c6cbecdf2f8e0e1
 ---
 
 # Pomegranate
 
-The pomegranate is a deciduous shrub of the Lythraceae family whose fruit is full of juicy seeds. Wikipedia says it originated across the Caucasus and the Iranian plateau and was first domesticated by ancient Iranians about 5,000 years ago. Cunningham calls it masculine, with Mercury and fire, gives the deities Persephone and Ceres, and lists divination, fertility, wealth, luck and wishes. He says the seeds are eaten, and the skin carried, to increase fertility, a wish should be made before eating the fruit, a branch finds hidden wealth, and branches over doorways guard against evil. Kynes records its use by Assyrians, Greeks and Romans as a symbol of fertility, and of death and rebirth in the myth of Demeter and Persephone. The American Herbal Products Association records allergic and other hazards, set out in the safety notes.
+The pomegranate is a deciduous shrub of the Lythraceae family whose fruit is full of juicy seeds. Wikipedia says it originated across the Caucasus and the Iranian plateau and was first domesticated by ancient Iranians about 5,000 years ago. Cunningham calls it masculine, with Mercury and fire, gives the deities Persephone and Ceres, and lists divination, fertility, wealth, luck, and wishes. He says the seeds are eaten, and the skin carried, to increase fertility, a wish should be made before eating the fruit, a branch finds hidden wealth, and branches over doorways guard against evil. Kynes records its use by Assyrians, Greeks, and Romans as a symbol of fertility, and of death and rebirth in the myth of Demeter and Persephone. The American Herbal Products Association records allergic and other hazards, set out in the safety notes.

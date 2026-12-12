@@ -165,12 +165,11 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ed1a3c4c1b96df38b7a83238a9dee20b5e1c781be2270e22186b8547193b6596
 ---
 
 # Sage
 
-Common sage is an evergreen subshrub of the mint family, native to the Mediterranean and now naturalised widely, with woody stems, wrinkled grey-green leaves that are softly hairy beneath, and whorls of blue to purple flowers in late spring or summer. Grieve found it growing wild on the limestone hills along the Adriatic, where gathering it was a cottage industry in Dalmatia. Its genus name comes from the Latin salvere, to be saved, a nod to its healing fame: the Romans called it a holy herb, Charlemagne had it grown, and an old saying asked why anyone should die while sage grows in the garden. It is a staple of European cooking, from Italian saltimbocca to British sage and onion stuffing, and has long been drunk as a tea and used as a gargle for sore throats. Folklore sowed it on graves to soften grief and held that it thrived or withered with its owner's business. In magic Cunningham gives it to Jupiter and air, for longevity, wisdom and protection, quoting the rhyme that whoever would live for ever must eat sage in May, and has it carried for wisdom; Kynes adds earth and Mercury, uses it for divination, healing, purification and psychic work, and notes that common sage now often stands in for white sage in smoke cleansing.
+Common sage is an evergreen subshrub of the mint family, native to the Mediterranean and now naturalised widely, with woody stems, wrinkled grey-green leaves that are softly hairy beneath, and whorls of blue to purple flowers in late spring or summer. Grieve found it growing wild on the limestone hills along the Adriatic, where gathering it was a cottage industry in Dalmatia. Its genus name comes from the Latin salvere, to be saved, a nod to its healing fame: the Romans called it a holy herb, Charlemagne had it grown, and an old saying asked why anyone should die while sage grows in the garden. It is a staple of European cooking, from Italian saltimbocca to British sage and onion stuffing, and has long been drunk as a tea and used as a gargle for sore throats. Folklore sowed it on graves to soften grief and held that it thrived or withered with its owner's business. In magic Cunningham gives it to Jupiter and air, for longevity, wisdom, and protection, quoting the rhyme that whoever would live for ever must eat sage in May, and has it carried for wisdom; Kynes adds earth and Mercury, uses it for divination, healing, purification, and psychic work, and notes that common sage now often stands in for white sage in smoke cleansing.
 
 #### Edit Notes for Claude
 

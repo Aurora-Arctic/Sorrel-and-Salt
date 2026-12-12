@@ -33,7 +33,7 @@ references:
       - safetyNotes
 variants:
   - form: Herb
-    description: Grieve gives the whole herb and leaves as the parts used. She calls it stimulant, diuretic, diaphoretic and emmenagogue, gives a cold water infusion for gravel, colds and coughs, and says the fresh leaves, bruised with mayweed and a few drops of oil of turpentine, make a speedy vesicant (a blistering agent).
+    description: Grieve gives the whole herb and leaves as the parts used. She calls it stimulant, diuretic, diaphoretic, and emmenagogue, gives a cold water infusion for gravel, colds and coughs, and says the fresh leaves, bruised with mayweed and a few drops of oil of turpentine, make a speedy vesicant (a blistering agent).
     safetyNotes: Grieve calls the plant's medicinal properties irritant.
     references:
       - source: grieve-smartweed
@@ -56,4 +56,4 @@ variants:
 
 # Smartweed
 
-Smartweed, or water pepper, is an annual herb of the knotweed family found in damp places and shallow water across Europe, temperate Asia, North America, Australia and New Zealand. Wikipedia says it grows 20 to 70 centimetres tall with narrow leaves, nodding spikes of tiny white-pink flowers and a pungent taste from the sesquiterpenoids polygodial and warburganal, and that wild plants produce oils that irritate the skin. Cultivated plants are eaten in Japan as tade, and the plant is used in traditional Chinese medicine. Grieve calls it stimulant, diuretic and diaphoretic, notes its irritant action and its 3 to 4 per cent tannin, and records the old belief that a handful under a horse's saddle prevents hunger and thirst.
+Smartweed, or water pepper, is an annual herb of the knotweed family found in damp places and shallow water across Europe, temperate Asia, North America, Australia, and New Zealand. Wikipedia says it grows 20 to 70 centimetres tall with narrow leaves, nodding spikes of tiny white-pink flowers, and a pungent taste from the sesquiterpenoids polygodial and warburganal, and that wild plants produce oils that irritate the skin. Cultivated plants are eaten in Japan as tade, and the plant is used in traditional Chinese medicine. Grieve calls it stimulant, diuretic, and diaphoretic, notes its irritant action and its 3 to 4 per cent tannin, and records the old belief that a handful under a horse's saddle prevents hunger and thirst.

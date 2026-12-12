@@ -173,7 +173,7 @@ variants:
           - form
           - description
   - form: Fruit
-    description: The hips are the rose's fruit, red in the wild roses Kynes describes, high in vitamin C and edible once the irritant hairs are removed; they make jam, jelly, syrup, soup and tea. Cunningham strings them as beads to attract love and uses them in healing; Kynes wears a string of them for support in divination and spirit work, and crumbles dried hips onto the ground in banishing.
+    description: The hips are the rose's fruit, red in the wild roses Kynes describes, high in vitamin C and edible once the irritant hairs are removed; they make jam, jelly, syrup, soup, and tea. Cunningham strings them as beads to attract love and uses them in healing; Kynes wears a string of them for support in divination and spirit work, and crumbles dried hips onto the ground in banishing.
     safetyNotes: The small hairs on whole fresh or dried hips can irritate the mouth and throat; commercial processing removes them. Allergic reactions to rose fruit have been reported.
     colours:
       - red
@@ -228,7 +228,7 @@ variants:
           - description
           - categories
   - form: Water
-    description: Rose water, a product made alongside rose oil, is used in cooking, especially Middle Eastern, Persian and South Asian sweets, and in cosmetics, medicine and religious rites; Grieve notes it as the base of cold cream. Cunningham adds it to love baths and lays a cloth soaked in it on the temples for headache.
+    description: Rose water, a product made alongside rose oil, is used in cooking, especially Middle Eastern, Persian, and South Asian sweets, and in cosmetics, medicine, and religious rites; Grieve notes it as the base of cold cream. Cunningham adds it to love baths and lays a cloth soaked in it on the temples for headache.
     categories:
       - Love
     references:
@@ -278,9 +278,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 79592549ba56f262bdd6b3488e40ea1004e2d4cb5757275e804a85e5cd03a74a
 ---
 
 # Rose
 
-Roses are the woody perennial shrubs and climbers of the genus Rosa, in the family Rosaceae, with more than three hundred species and tens of thousands of cultivars. Most species come from Asia, with fewer from Europe, North America and north-west Africa; many carry sharp prickles on their stems, and their flowers, five-petalled in most species, are usually white or pink. Grieve traces the cultivated rose to Persia, whence it reached Greece and then southern Italy; the Romans strewed its petals at banquets, and a rose hung over a table once meant that what was said there stayed secret. The petals yield rose oil, or attar, for perfume, and rose water for cooking, cosmetics, medicine and worship, while the hips, rich in vitamin C, make jams, syrups and tea. The flower belonged to Aphrodite in Greece and later to the Virgin Mary. Kynes tells of petals scattered on Roman graves at the Rosalia, of dried rose hips as a charm against enchantment in medieval Germany, Belgium and France, and of the Germanic name Frigg's thorn. Cunningham and Kynes both give it to Venus and water, and to love, healing, protection, psychic powers and divination; Cunningham's uses include chaplets of roses in love spells and rose water in love baths, and Kynes adds Cancer, Libra, Sagittarius and Taurus, and banishing, communication and dream work.
+Roses are the woody perennial shrubs and climbers of the genus Rosa, in the family Rosaceae, with more than three hundred species and tens of thousands of cultivars. Most species come from Asia, with fewer from Europe, North America, and north-west Africa; many carry sharp prickles on their stems, and their flowers, five-petalled in most species, are usually white or pink. Grieve traces the cultivated rose to Persia, whence it reached Greece and then southern Italy; the Romans strewed its petals at banquets, and a rose hung over a table once meant that what was said there stayed secret. The petals yield rose oil, or attar, for perfume, and rose water for cooking, cosmetics, medicine, and worship, while the hips, rich in vitamin C, make jams, syrups, and tea. The flower belonged to Aphrodite in Greece and later to the Virgin Mary. Kynes tells of petals scattered on Roman graves at the Rosalia, of dried rose hips as a charm against enchantment in medieval Germany, Belgium, and France, and of the Germanic name Frigg's thorn. Cunningham and Kynes both give it to Venus and water, and to love, healing, protection, psychic powers, and divination; Cunningham's uses include chaplets of roses in love spells and rose water in love baths, and Kynes adds Cancer, Libra, Sagittarius, and Taurus, and banishing, communication, and dream work.

@@ -137,7 +137,7 @@ variants:
           - description
           - categories
   - form: Flower
-    description: The small flowers grow in twos and threes along the branches and are pale blue in Grieve and Kynes; Wikipedia adds white, pink, purple and deep blue. Kynes hangs a sachet of the dried flowers from the bedhead to help remember dreams.
+    description: The small flowers grow in twos and threes along the branches and are pale blue in Grieve and Kynes; Wikipedia adds white, pink, purple, and deep blue. Kynes hangs a sachet of the dried flowers from the bedhead to help remember dreams.
     colours:
       - blue
       - white
@@ -223,9 +223,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e408793f8a4ab8c274931016e74e350825fcf54b6fb0c342d4091fe5df375672
 ---
 
 # Rosemary
 
-Rosemary is an evergreen shrub of the mint family, Lamiaceae, with fragrant, needle-like leaves, green above and pale beneath, and small flowers that are commonly pale blue or purple, sometimes white or pink. It is native to the Mediterranean region, Portugal and north-west Spain; long known as Rosmarinus officinalis, it was moved into the sage genus, Salvia, in 2017. The leaves flavour stews, roasts and marinades, its oil goes into perfumes and household products, and Hungary water, one of Europe's first alcohol-based perfumes, was distilled mainly from it. Grieve records its old fame for strengthening the memory, which made it an emblem of fidelity between lovers: it was woven into bridal wreaths, given to wedding guests and used at funerals, and burned with juniper berries in sickrooms and French hospitals. Kynes adds that it was laid in graves and carried by mourners, and used across Europe in love magic and against witches, demons and the evil eye. Cunningham calls it one of the oldest incenses, burned to cleanse a place before magic, put under the pillow against nightmares and hung at the door against thieves; he gives it to the Sun and fire, and to protection, love, lust, purification, healing and sleep. Kynes adds Mercury and the Moon, five signs, and powers that include clarity, creativity, dream work and fidelity.
+Rosemary is an evergreen shrub of the mint family, Lamiaceae, with fragrant, needle-like leaves, green above and pale beneath, and small flowers that are commonly pale blue or purple, sometimes white or pink. It is native to the Mediterranean region, Portugal, and north-west Spain; long known as Rosmarinus officinalis, it was moved into the sage genus, Salvia, in 2017. The leaves flavour stews, roasts, and marinades, its oil goes into perfumes and household products, and Hungary water, one of Europe's first alcohol-based perfumes, was distilled mainly from it. Grieve records its old fame for strengthening the memory, which made it an emblem of fidelity between lovers: it was woven into bridal wreaths, given to wedding guests, used at funerals, and burned with juniper berries in sickrooms and French hospitals. Kynes adds that it was laid in graves and carried by mourners, and used across Europe in love magic and against witches, demons, and the evil eye. Cunningham calls it one of the oldest incenses, burned to cleanse a place before magic, put under the pillow against nightmares, and hung at the door against thieves; he gives it to the Sun and fire, and to protection, love, lust, purification, healing, and sleep. Kynes adds Mercury and the Moon, five signs, and powers that include clarity, creativity, dream work, and fidelity.

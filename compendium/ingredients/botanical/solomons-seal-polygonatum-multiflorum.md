@@ -74,7 +74,7 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The rootstock is thick, white, twisted and knotted, marked at intervals with the round scars of old leaf stems; Grieve has it dug in autumn and dried. Cunningham places pieces of root at the four quarters of a house to guard it and sprinkles an infusion of the roots to clear a place of evil, and Kynes has a piece held during meditation to draw out inner wisdom.
+    description: The rootstock is thick, white, twisted, and knotted, marked at intervals with the round scars of old leaf stems; Grieve has it dug in autumn and dried. Cunningham places pieces of root at the four quarters of a house to guard it and sprinkles an infusion of the roots to clear a place of evil, and Kynes has a piece held during meditation to draw out inner wisdom.
     colours:
       - white
     references:
@@ -97,7 +97,7 @@ variants:
           - form
           - description
   - form: Powder
-    description: Kynes sells the root powdered and has it sprinkled around the outside of a home to keep negative energy away. Grieve says the powdered roots make an excellent poultice for bruises, piles, inflammations and tumours.
+    description: Kynes sells the root powdered and has it sprinkled around the outside of a home to keep negative energy away. Grieve says the powdered roots make an excellent poultice for bruises, piles, inflammations, and tumours.
     references:
       - source: kynes-plants
         locator: under "Solomon's Seal"
@@ -128,9 +128,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: eb76124eb7bbe777cb097371245889a4d4588919822f536d2da8efb23c90cc8e
 ---
 
 # Solomon's Seal
 
-Solomon's seal is a rhizomatous perennial of the family Asparagaceae, native to Europe and temperate Asia, and one of three species of its genus native to Britain. Its arching stems, up to about ninety centimetres tall, carry alternate oval leaves along their upper half, with small tubular white flowers tipped with green hanging beneath them in clusters of two to seven, followed by pea-sized blackish-blue berries. It likes light soil and shade, spreading readily through woodland by its creeping rootstock. The name is usually traced to the round scars on the rootstock, said to look like the impression of a seal, or to marks like Hebrew letters seen when the root is cut across. Grieve records the root as astringent, demulcent and tonic, laid on bruises and black eyes and given in wine to help broken bones knit, while the young shoots were boiled and eaten like asparagus in Turkey. Kynes tells how medieval Europeans prized the root as an amulet if King Solomon's seal could be made out on it, how Germans called it a key to underground treasure chambers, and how in France and Belgium its fronds were hung on houses and barns for luck on May Day. Cunningham and Kynes both give it to Saturn and water; Cunningham names it for protection and exorcism and adds it to offertory incenses.
+Solomon's seal is a rhizomatous perennial of the family Asparagaceae, native to Europe and temperate Asia, and one of three species of its genus native to Britain. Its arching stems, up to about ninety centimetres tall, carry alternate oval leaves along their upper half, with small tubular white flowers tipped with green hanging beneath them in clusters of two to seven, followed by pea-sized blackish-blue berries. It likes light soil and shade, spreading readily through woodland by its creeping rootstock. The name is usually traced to the round scars on the rootstock, said to look like the impression of a seal, or to marks like Hebrew letters seen when the root is cut across. Grieve records the root as astringent, demulcent, and tonic, laid on bruises and black eyes and given in wine to help broken bones knit, while the young shoots were boiled and eaten like asparagus in Turkey. Kynes tells how medieval Europeans prized the root as an amulet if King Solomon's seal could be made out on it, how Germans called it a key to underground treasure chambers, and how in France and Belgium its fronds were hung on houses and barns for luck on May Day. Cunningham and Kynes both give it to Saturn and water; Cunningham names it for protection and exorcism and adds it to offertory incenses.

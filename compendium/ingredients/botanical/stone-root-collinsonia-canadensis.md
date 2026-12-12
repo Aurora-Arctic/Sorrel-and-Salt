@@ -28,7 +28,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Grieve gives the whole plant and the fresh root as the parts used, and says the chief virtue is in the root, which should always be used fresh. She calls it sedative, antispasmodic, astringent, tonic, diaphoretic and diuretic, says a decoction of the fresh root has been given for catarrh of the bladder, leucorrhoea, gravel and dropsy, and gives a fluid extract dose of 15 to 60 drops.
+    description: Grieve gives the whole plant and the fresh root as the parts used, and says the chief virtue is in the root, which should always be used fresh. She calls it sedative, antispasmodic, astringent, tonic, diaphoretic, and diuretic, says a decoction of the fresh root has been given for catarrh of the bladder, leucorrhoea, gravel, and dropsy, and gives a fluid extract dose of 15 to 60 drops.
     references:
       - source: grieve-stone-root
         nameBasis: stated
