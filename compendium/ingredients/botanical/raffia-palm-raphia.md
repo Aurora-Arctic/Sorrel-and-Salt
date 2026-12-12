@@ -4,6 +4,9 @@ nomenclature: botanical
 canonicalName: 'Raphia'
 folkNames:
   - 'Raffia'
+categories:
+  - Warding
+  - Protection
 references:
   - source: wikipedia-raffia-palm
     nameBasis: stated
@@ -12,6 +15,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: gruca-van-andel-balslev-2014-palms-ritual
+    locator: Tables 1 and 2, rows for Raphia vinifera
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Leaf
     references:
@@ -19,6 +27,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 133182761aeaa1c6a9e8d6b27a406b95feffb9a340bad23bbbe9318d47a6f0d4
 ---
 
 # Raffia Palm

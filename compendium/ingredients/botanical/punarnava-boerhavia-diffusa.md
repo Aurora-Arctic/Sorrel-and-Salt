@@ -9,6 +9,8 @@ folkNames:
   - Spreading Hogweed
   - Tarvine
   - Punarnava
+categories:
+  - Healing
 references:
   - source: wikipedia-boerhavia-diffusa
     locator: lead; Description; Chemistry
@@ -18,6 +20,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: era-uttarakhand-2022
+    locator: p. 4, Table 2; p. 12, Discussion
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Herb
     references:
@@ -31,6 +38,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: d33ee05864f20eb45116aa546b322990ed49d4b3c6ef35be818170c0fa29409c
 ---
 
 # Punarnava

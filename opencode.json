@@ -3,7 +3,7 @@
   "model": "llama/qwen3.8",
   "enabled_providers": ["llama", "claude-agent"],
   "instructions": ["CLAUDE.md", ".opencode/rule-index.md"],
-  "plugins": ["@plannotator/opencode@0.29.26"],
+  "plugins": ["@plannotator/opencode@0.29.29"],
   "providers": {
     "llama": {
       "name": "Llama",

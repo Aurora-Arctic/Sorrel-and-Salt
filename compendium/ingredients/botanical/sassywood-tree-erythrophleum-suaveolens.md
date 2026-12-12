@@ -8,6 +8,9 @@ folkNames:
   - 'Ordeal Tree'
 colours:
   - 'yellow'
+categories:
+  - Protection
+  - Love
 references:
   - source: wikipedia-erythrophleum-suaveolens
     nameBasis: stated
@@ -19,6 +22,11 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: prota4u-erythrophleum-suaveolens
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     references:
@@ -26,6 +34,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: fb436d7fa583fe230d42da92f6fe7d283eb98aea65cb9cfa250ad8b2b4fdf68d
 ---
 
 # Sassywood Tree

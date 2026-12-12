@@ -13,6 +13,8 @@ folkNames:
   - Devil's Tree
   - Saptaparni
   - Chhaatim
+categories:
+  - Healing
 references:
   - source: wikipedia-alstonia-scholaris
     locator: lead; Description; Toxicity; Culture; taxobox
@@ -24,6 +26,11 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: abbott-1932-keys-of-power
+    locator: pp. 328, 370
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     toxic: true
@@ -45,6 +52,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 8185765eb5d6724b882c08a604479ed7637e91848ab5724c96afda583f610e89
 ---
 
 # Saptaparna

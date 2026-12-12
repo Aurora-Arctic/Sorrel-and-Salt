@@ -4,6 +4,10 @@ nomenclature: botanical
 canonicalName: 'Tabernanthe iboga'
 safetyNotes: 'The article says ibogaine carries a risk of potentially fatal cardiac arrhythmias, is considered cardiotoxic in high doses, and has caused serious comorbidities when used with opioids or prescription drugs.'
 toxic: true
+categories:
+  - Divination
+  - Ancestor Work
+  - Spirit Work
 references:
   - source: wikipedia-tabernanthe-iboga
     nameBasis: stated
@@ -13,6 +17,11 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: prota4u-tabernanthe-iboga
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     references:
@@ -20,6 +29,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 7940dc4f7f04c250c8c6f34efd18a2e0524c3f528d4b5a784d3bad26f7f009f3
 ---
 
 # Iboga

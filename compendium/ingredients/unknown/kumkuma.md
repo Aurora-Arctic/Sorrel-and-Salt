@@ -14,6 +14,8 @@ deities:
   - Shakti
   - Shiva
   - Vishnu
+categories:
+  - Protection
 references:
   - source: wikipedia-kumkuma
     locator: lead; Religious significance
@@ -23,12 +25,18 @@ references:
       - folkNames
       - deities
       - colours
+  - source: abbott-1932-keys-of-power
+    locator: pp. 282-283
+    supports:
+      - categories
 variants:
   - form: Powder
     references:
       - source: wikipedia-kumkuma
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 0cc5cf8cb7d3e9c03405b7db2f0a6d46f3d8859236cc500df2ec4acf7a18f12d
 ---
 
 # Kumkuma

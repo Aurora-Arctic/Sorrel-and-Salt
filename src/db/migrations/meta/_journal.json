@@ -1016,6 +1016,13 @@
       "when": 1794295412456,
       "tag": "0144_support-error-detail",
       "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1797046087554,
+      "tag": "0145_compendium-show-categorised-entries",
+      "breakpoints": true
     }
   ]
 }

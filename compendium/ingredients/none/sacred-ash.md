@@ -10,6 +10,10 @@ folkNames:
   - Tirunīru
 deities:
   - Shiva
+categories:
+  - Warding
+  - Banishing
+  - Healing
 references:
   - source: wikipedia-vibhuti
     locator: lead; Preparation
@@ -19,12 +23,26 @@ references:
       - folkNames
       - deities
       - colours
+  - source: abbott-1932-keys-of-power
+    locator: p. 181
+    supports:
+      - categories
+  - source: enthoven-1923-folklore-of-bombay
+    locator: pp. 225-226, 271-272
+    supports:
+      - categories
+  - source: thurston-1912-omens
+    locator: Chapter VI, Charms, p. 182
+    supports:
+      - categories
 variants:
   - form: Ash
     references:
       - source: wikipedia-vibhuti
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 24d1e47ed98780403b8112217295ef6546696b225a4b6dceb1c88618c50404c6
 ---
 
 # Sacred Ash

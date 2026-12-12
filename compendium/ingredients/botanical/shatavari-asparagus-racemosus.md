@@ -6,6 +6,8 @@ colours:
   - green
 folkNames:
   - Asparagus Fern
+categories:
+  - Protection
 references:
   - source: wikipedia-asparagus-racemosus
     locator: lead; Description; Uses; Constituents
@@ -15,6 +17,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: sharma-pegu-2011-mising-dobur-uie
+    locator: Results, under "Asparagus racemosus"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     references:
@@ -22,6 +29,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 32f01ade44f5eee39043b7c1097721c7f104358b915c6b2a381489bd8a3a618e
 ---
 
 # Shatavari

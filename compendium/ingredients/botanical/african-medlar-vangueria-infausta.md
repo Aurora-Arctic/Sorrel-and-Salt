@@ -4,6 +4,8 @@ nomenclature: botanical
 canonicalName: 'Vangueria infausta'
 folkNames:
   - 'Medlar'
+categories:
+  - Protection
 references:
   - source: wikipedia-vangueria-infausta
     nameBasis: stated
@@ -12,6 +14,16 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 298, entry 8351
+    nameBasis: stated
+    supports:
+      - categories
+  - source: mongalo-makhafola-2018-blouberg
+    locator: Table 2, row "Vangueria infausta Burch."
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Fruit
     references:
@@ -19,6 +31,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 4892b5fd71d44156e9c7e1cdd22bf9c3c54b70cdff155e7bed1e67390278691d
 ---
 
 # African Medlar

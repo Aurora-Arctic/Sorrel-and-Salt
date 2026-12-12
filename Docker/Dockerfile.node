@@ -72,7 +72,7 @@ fetch() { curl -fsSL --retry 3 -o "$2" "$1" && echo "$3  $2" | sha256sum -c -; }
 # package once a point release replaces it.
 DEBIAN=https://snapshot.debian.org/archive/debian/20261118T000000Z/pool/main/g
 DIFFT=https://github.com/Wilfred/difftastic/releases/download/0.72.0
-PLANNOTATOR=https://github.com/backnotprop/plannotator/releases/download/v0.29.26
+PLANNOTATOR=https://github.com/backnotprop/plannotator/releases/download/v0.29.29
 case "$TARGETARCH" in
   arm64)
     TRIPLET=aarch64-linux-gnu LOADER=usr/lib/ld-linux-aarch64.so.1 ASSET=plannotator-linux-arm64
@@ -81,8 +81,8 @@ case "$TARGETARCH" in
     fetch "$DEBIAN/gcc-14/libstdc%2B%2B6_14.2.0-19_arm64.deb" libstdc++6.deb 6669b0c52a2e7c6af9adfdabce3ff6e286065cdfbc7b85280862b5f799daebee
     # No musl build for aarch64; the glibc one runs on the base's libc6-compat.
     fetch "$DIFFT/difft-0.72.0-aarch64-unknown-linux-gnu.tar.gz" difft.tar.gz 0993a82a6708a24adc6c6b8de366924728ed08f537a5b488940082c8edc79353
-    fetch "$PLANNOTATOR/$ASSET" "$ASSET" b40d0ef49d197bffa0f9bdb21603be845c7d2fae4d8551f1d9834fed9e2e4f59
-    fetch "$PLANNOTATOR/$ASSET.sha256" plannotator.sha256 f6c7c406c1ed0519b72c9b10ffd280a835b54423e2c4a98e80dbec79e3176c9c
+    fetch "$PLANNOTATOR/$ASSET" "$ASSET" edae534cc7df146613ba9d6e6ae84eebc6dbfaf6baef21289fbcc7f12294a815
+    fetch "$PLANNOTATOR/$ASSET.sha256" plannotator.sha256 74f5ea46d99be41c2318faf3725225aa7bfa6ba895a4e7f1323c1dcc8283729c
     ;;
   amd64)
     TRIPLET=x86_64-linux-gnu LOADER=usr/lib64/ld-linux-x86-64.so.2 ASSET=plannotator-linux-x64
@@ -90,8 +90,8 @@ case "$TARGETARCH" in
     fetch "$DEBIAN/gcc-14/libgcc-s1_14.2.0-19_amd64.deb" libgcc-s1.deb 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
     fetch "$DEBIAN/gcc-14/libstdc%2B%2B6_14.2.0-19_amd64.deb" libstdc++6.deb ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
     fetch "$DIFFT/difft-0.72.0-x86_64-unknown-linux-musl.tar.gz" difft.tar.gz 27b9c1fe038a95682eed241265a3cacb781227730f106104b617e10067d38ff4
-    fetch "$PLANNOTATOR/$ASSET" "$ASSET" a6c4ae0b3b24738bacceb4acbf7c9ff5f7ed82d07da993bd4b11053182742f24
-    fetch "$PLANNOTATOR/$ASSET.sha256" plannotator.sha256 4b0feade6e5f0cbf4529cabef89709cbe4ef27bd8de167962912a41e025d9a7e
+    fetch "$PLANNOTATOR/$ASSET" "$ASSET" 85201b1b6e2d45fa121158187ec44094784037d1ec230a5da0b2ce5dafa02bc5
+    fetch "$PLANNOTATOR/$ASSET.sha256" plannotator.sha256 24c7e55e20c668cf67d55114ef227d6ccd20b7a96c610251d2689e8268ec9248
     ;;
   *)
     echo "review-tools: no build for $TARGETARCH" >&2

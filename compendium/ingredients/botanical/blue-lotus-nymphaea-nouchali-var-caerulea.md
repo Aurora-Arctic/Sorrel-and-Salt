@@ -5,6 +5,9 @@ canonicalName: 'Nymphaea nouchali var. caerulea'
 folkNames:
   - 'Blue Water Lily'
   - 'Nymphaea Caerulea'
+categories:
+  - Love
+  - Divination
 references:
   - source: wikipedia-nymphaea-nouchali-var-caerulea
     nameBasis: stated
@@ -13,6 +16,16 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 97, entry 2513
+    nameBasis: stated
+    supports:
+      - categories
+  - source: van-wyk-gericke-2000-peoples-plants
+    locator: p. 170
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -20,6 +33,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: fb5f3b7a92402307eb972595b65882e5606cc94b8d689e2b6fc12d29ae196ec7
 ---
 
 # Blue Lotus

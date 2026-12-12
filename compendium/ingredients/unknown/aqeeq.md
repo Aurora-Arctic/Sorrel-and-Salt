@@ -1,6 +1,11 @@
 ---
 status: approved
 nomenclature: unknown
+categories:
+  - Warding
+  - Protection
+  - Luck
+  - Peace
 references:
   - source: wikipedia-aqeeq
     locator: lead
@@ -8,6 +13,26 @@ references:
       - name
       - nomenclature
       - description
+  - source: westermarck-1968-ritual-belief-morocco-v1
+    locator: p. 439
+    supports:
+      - categories
+  - source: kunz-1913-curious-lore-of-precious-stones
+    locator: pp. 51, 63, 106
+    supports:
+      - categories
+  - source: iranica-casm-zakm
+    locator: section "Modern folk practice"
+    supports:
+      - categories
+  - source: westermarck-1968-ritual-belief-morocco-v2
+    locator: p. 419
+    supports:
+      - categories
+  - source: budge-1930-amulets-and-superstitions
+    locator: about p. 310
+    supports:
+      - categories
 variants:
   - form: Stone
     references:
@@ -15,6 +40,8 @@ variants:
         locator: Jewellery preparation
         supports:
           - form
+overwriteEditor: true
+seedUpdate: a2063db7a139b5d0f9bc6ddcf8a6a6af472c4cedd830f796fbb20d0098e13109
 ---
 
 # Aqeeq

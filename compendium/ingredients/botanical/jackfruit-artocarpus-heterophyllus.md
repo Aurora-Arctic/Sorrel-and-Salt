@@ -12,6 +12,8 @@ folkNames:
   - Kathal
   - Phanas
   - Nangka
+categories:
+  - Fertility
 references:
   - source: wikipedia-jackfruit
     locator: lead; Description; Etymology; Uses
@@ -21,6 +23,13 @@ references:
       - description
       - folkNames
       - colours
+  - source: enthoven-1923-folklore-of-bombay
+    locator: p. 290
+    nameBasis: resolved
+    headedAs: Jack-fruit tree (Artocarpus integrifolia)
+    resolvedBy: wikipedia-jackfruit
+    supports:
+      - categories
 variants:
   - form: Fruit
     references:
@@ -40,6 +49,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 41b38c6361df03cf9cfe1e03aeda09440a1c949b176592a2e42465633452f2fb
 ---
 
 # Jackfruit

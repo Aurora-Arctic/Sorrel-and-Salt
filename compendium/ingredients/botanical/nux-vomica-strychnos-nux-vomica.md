@@ -12,6 +12,9 @@ folkNames:
   - Poison Fruit
   - Semen Strychnos
   - Quaker Buttons
+categories:
+  - Warding
+  - Hexing
 references:
   - source: wikipedia-strychnos-nux-vomica
     locator: lead; Description; Toxicity
@@ -23,6 +26,18 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: abbott-1932-keys-of-power
+    locator: pp. 316, 325
+    nameBasis: resolved
+    headedAs: Nux vomica
+    resolvedBy: wikipedia-strychnos-nux-vomica
+    supports:
+      - categories
+  - source: thurston-1912-omens
+    locator: Chapter IX, Magic and Magicians, p. 248
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Seed
     toxic: true
@@ -40,6 +55,8 @@ variants:
         supports:
           - form
           - toxic
+overwriteEditor: true
+seedUpdate: da45394d2a81f44d44e4f6da415e9198164abd4c90c37434dbfdc1318a9b4535
 ---
 
 # Nux-Vomica

@@ -5,6 +5,10 @@ canonicalName: 'Cola nitida'
 folkNames:
   - 'Kola'
   - 'Cola'
+categories:
+  - Protection
+  - Love
+  - Divination
 references:
   - source: wikipedia-cola-nitida
     nameBasis: stated
@@ -13,6 +17,27 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: dennett-1906-at-the-back-of-the-black-mans-mind
+    locator: about pp. 130-131
+    nameBasis: resolved
+    headedAs: Kola nut
+    resolvedBy: wikipedia-cola-nitida
+    supports:
+      - categories
+  - source: tremearne-ban-of-the-bori
+    locator: pp. 163, 180
+    nameBasis: resolved
+    headedAs: kola-nut
+    resolvedBy: wikipedia-cola-nitida
+    supports:
+      - categories
+  - source: dennett-1910-nigerian-studies
+    locator: about p. 115
+    nameBasis: resolved
+    headedAs: kola nut
+    resolvedBy: wikipedia-cola-nitida
+    supports:
+      - categories
 variants:
   - form: Nut
     references:
@@ -20,6 +45,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 9ce810bc415d955a21f7e633e741a3bb5f41638a9d042064e5e672bcf6942cc4
 ---
 
 # Kola Nut

@@ -10,6 +10,8 @@ folkNames:
   - 'iBhathatha'
 colours:
   - 'pink'
+categories:
+  - Banishing
 references:
   - source: wikipedia-rumex-sagittatus
     nameBasis: stated
@@ -24,6 +26,11 @@ references:
     supports:
       - description
       - folkNames
+  - source: prota4u-rumex-sagittatus
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     references:
@@ -31,6 +38,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 065021600d4268e26d33a523919a02a8b29d30152c32152c0607eff59d457a35
 ---
 
 # Turkey Rhubarb

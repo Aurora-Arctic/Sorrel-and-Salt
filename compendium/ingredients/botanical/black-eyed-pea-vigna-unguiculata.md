@@ -5,6 +5,10 @@ canonicalName: 'Vigna unguiculata'
 folkNames:
   - 'Black-Eyed Bean'
   - 'Cowpea'
+categories:
+  - Protection
+  - Luck
+  - Love
 references:
   - source: wikipedia-black-eyed-pea
     nameBasis: stated
@@ -18,6 +22,23 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: plantzafrica-vigna-unguiculata
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: puckett-1926-folk-beliefs-southern-negro
+    locator: p. 351, section "New Years Day"
+    nameBasis: resolved
+    headedAs: black-eyed peas
+    resolvedBy: wikipedia-black-eyed-pea
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 146, entry 3905
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Seed
     references:
@@ -25,6 +46,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: a3f6126d2146e6952dc5db20f85fe450265956e0d1de0ada191e022db8f66e98
 ---
 
 # Black-Eyed Pea
