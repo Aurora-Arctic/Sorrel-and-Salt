@@ -1,7 +1,7 @@
 ---
 key: code-of-ethics
 title: Code of Ethics
-lede: What Sorrel & Salt values, and how it handles the cultures, sourcing and access questions its subject raises.
+lede: What Sorrel & Salt values, and how it handles the questions about cultures, sourcing, and access that its subject raises.
 published: 2026-11-02
 ---
 
@@ -22,14 +22,14 @@ This code is part of the [Terms of Use](/terms). Its section **What Everyone Agr
 
 The [Terms of Use](/terms) make this section part of what every account agrees to. It is kept short on purpose. The sections after it say why each rule is here; the three at the end add to it for Curators, Keepers, and the site's owner, and bind whoever holds that role.
 
-- Treat everyone here with respect. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or lack thereof, and every other kind of bigotry have no place on the site, in a coven, or in a support request.
+- Treat everyone here with respect. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or against having none, and every other kind of bigotry have no place on the site, in a coven, or in a support request.
 - Read the [Disclaimer](/disclaimer) before you act on anything the Compendium says.
 
 ### What We Value
 
 Sorrel & Salt is a grimoire for covens: a place for small groups of people to keep what they know, what they have, and what they make. These are the values the people who run it hold themselves to, and ask of everyone who joins.
 
-- **Everyone is welcome.** Witches, folk practitioners, the curious, and the sceptical, of every race, nation, faith and none, every gender and every sexuality. Transgender, non-binary, and queer practitioners are welcome here as themselves, without question or qualification. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or lack thereof, and every other kind of bigotry have no place here.
+- **Everyone is welcome.** Witches, folk practitioners, the curious, and the sceptical, of every race, every nation, every gender, and every sexuality, and of any faith or none. Transgender, non-binary, and queer practitioners are welcome here as themselves, without question or qualification. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or against having none, and every other kind of bigotry have no place here.
 - **Witchcraft's history is a gendered history.** Between about 1400 and 1775, Europe and its colonies executed an estimated 40,000 to 60,000 people for witchcraft, and roughly four in five of them were women, in a period that held women to be less intelligent than men and more open to sin.[^2] A site about witchcraft that is not feminist has forgotten whose history it is handling. Feminism here means the plain thing: that women, including trans women, are people whose knowledge, work, and bodies are their own.
 - **Community over profit.** The site shows no advertising and sells no data. It will charge, fairly: enough to cover its costs and to pay the people who work on it a fair, living wage. It is run by people, for people, and the covens on it are run by their own members. We would rather the site stay small and honest than grow by exploiting anyone, and we hold that what is shared should be shared fairly and decided together.
 - **Honesty.** The site says what it does and does not do, in plain words, in its [privacy policy](/privacy) and its [disclaimer](/disclaimer). Where it is unsure, it says so.
