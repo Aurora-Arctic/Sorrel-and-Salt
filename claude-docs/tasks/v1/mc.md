@@ -1606,14 +1606,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D14: whether the sun and moon knotwork marks become the site's mark and favicon.
-- [ ] D15: approve the four proposed wordmark rules.
-- [ ] D16: a profile picture and a banner for social accounts.
-- [ ] D17: which social networks and handles, and how often to post.
+- D14 moved to N8.1, which designs the site mark and favicon.
+- [x] D15: approve the four proposed wordmark rules. Decided: approved; the rules go into `claude-docs/styling.md` under MC.84.
+- D16 and D17 moved to N9.1, which holds them open until the owner plans the launch.
 
 _Acceptance criteria:_
 
-- The owner has answered D14 to D17, and each answer that needs work is filed as its own task.
+- The owner has answered D15, and each answer that needs work is filed as its own task.
 
 **MC.75 — Sweep The Site's Text To The Voice Rules** · 8h
 
