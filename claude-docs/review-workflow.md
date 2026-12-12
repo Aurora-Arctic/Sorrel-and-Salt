@@ -1,6 +1,6 @@
 # The local code review workflow
 
-This is how code that an agent wrote is reviewed by hand, on your own machine. No model does the review: you read the code, and the tools only show you what changed, what it reaches, and where your notes go. An agent may run the commands and explain the output, and a guide may put the diff in a reading order (step 7), but the judgement of the code is yours.
+This is how code that an agent wrote is reviewed by hand, on your own machine. No model does the review: you read the code, and the tools only show you what changed, what it reaches, and where your notes go. An agent may run the commands and explain the output, and a guide may put the diff in a reading order (step 6), but the judgement of the code is yours.
 
 Who does what:
 
@@ -14,11 +14,10 @@ The loop, in one screen:
 2. The tests for those criteria come first, as the first commit of the task's first pull request, and you review them before the implementation is written.
 3. The implementation is one pull request, or, when the diff is over 400 changed lines, a stack of layers, each reviewable in about 30 minutes.
 4. The pull request, or each layer of a stack, is submitted, and you read it when the gate is green: on a stack, the top layer's gate.
-5. You open the impact graph of the layer, to see which modules it reaches.
-6. When a symbol is unfamiliar, you explore it.
-7. You read the diff.
-8. You annotate, and send the notes back to the agent once per layer.
-9. The stack is merged whole, lowest layer first.
+5. When a symbol is unfamiliar, you explore it.
+6. You read the diff.
+7. You annotate, and send the notes back to the agent once per layer.
+8. The stack is merged whole, lowest layer first.
 
 Rules that apply to every step:
 
@@ -132,27 +131,7 @@ The agent must not call `gh stack submit` or `link` itself: those write pull req
 
 **Done when.** The pull requests are open, linked to their task, and the top layer's required checks are green.
 
-## Step 5. The impact graph
-
-**What it is for.** To show which modules the change reaches, so you read the diff knowing what depends on it.
-
-**By hand.**
-
-```
-BASE=origin/staging npm run review:affected
-```
-
-It writes `.review/affected.md`, a Mermaid graph (a diagram written as text) of the changed modules and the modules that reach them. Open the file in the editor's Markdown preview. `.review/` is ignored by git. The graph is advisory: it never fails the gate, and it does not check import rules (Oxlint and `tests/guards/` do). A good result: you can name each module under `src/modules/` that the change touches.
-
-**With an agent.** Paste:
-
-> Run `BASE=origin/staging npm run review:affected` and read `.review/affected.md`. List the modules the change touches and the modules that reach them. Do not judge whether the change is correct and do not edit anything. Stop and wait for me.
-
-The agent must not offer an opinion on the code. It only lists.
-
-**Done when.** You can list the modules the layer reaches.
-
-## Step 6. Explore an unfamiliar symbol
+## Step 5. Explore an unfamiliar symbol
 
 **What it is for.** To look up what a function, type, or module connects to, without reading the whole codebase.
 
@@ -172,7 +151,7 @@ The agent uses the Graphify MCP tools (`query_graph`, `shortest_path`, `get_node
 
 **Done when.** You can say what the symbol does and what uses it, or you decided it does not matter for the review.
 
-## Step 7. Read the diff
+## Step 6. Read the diff
 
 **What it is for.** To read the change itself, line by line, and form your own view.
 
@@ -193,9 +172,9 @@ The agent must not review, approve, or summarise the change as "fine". It only s
 
 **Done when.** You have read every changed file of the layer.
 
-**A guide, as a reading aid.** In the Plannotator review page (step 8), **Guide** has a model sort the diff into chapters, the heart of the change first, each with a short overview beside the real diff. Use it to choose the order you read in, on a layer too large to hold in your head. It does not replace reading every changed file, and its overview is not a finding. It consumes Claude usage, at least the size of the diff, so open the review against the layer's base first: a guide on a review opened against `main` reads everything `staging` has as well.
+**A guide, as a reading aid.** In the Plannotator review page (step 7), **Guide** has a model sort the diff into chapters, the heart of the change first, each with a short overview beside the real diff. Use it to choose the order you read in, on a layer too large to hold in your head. It does not replace reading every changed file, and its overview is not a finding. It consumes Claude usage, at least the size of the diff, so open the review against the layer's base first: a guide on a review opened against `main` reads everything `staging` has as well.
 
-## Step 8. Annotate and send notes back
+## Step 7. Annotate and send notes back
 
 **What it is for.** To record what you found, and send it to the coding agent once per layer, because each send uses Claude usage.
 
@@ -211,7 +190,7 @@ The agent must not push, merge, or resolve a review thread on GitHub itself.
 
 **Done when.** Each note is resolved or answered, and you have re-read the changes.
 
-## Step 9. Merge the whole stack
+## Step 8. Merge the whole stack
 
 **What it is for.** To land the layers in order, lowest first, so each lands on a base that has already been checked.
 
@@ -237,8 +216,7 @@ What an agent does without being asked, in any task, not only in a review:
 | It needs a piece of text: a string, a class name, a config key                            | Searches with `grep`. The graph holds code structure, not text.                                                                                                                                                                   |
 | It finishes a plan                                                                        | Leaves plan mode, which opens the plan in Plannotator (step 1).                                                                                                                                                                   |
 | It has a question that does not stop the rest of the work                                 | Posts it to the Plannotator Inbox, a standing page where questions from every session wait for you, and carries on. The answer arrives in its session as a message. A question that blocks everything is still asked in the chat. |
-| It is told to open something for review                                                   | Sends a diff to its Inbox thread as a guided review (`submit_guide` with `review: true`, step 8), and opens a document with `plannotator annotate <file>`.                                                                        |
-| It wants the shape of a change before reading it                                          | Runs `BASE=<ref> npm run review:affected` and reads `.review/affected.md` (step 5).                                                                                                                                               |
+| It is told to open something for review                                                   | Sends a diff to its Inbox thread as a guided review (`submit_guide` with `review: true`, step 7), and opens a document with `plannotator annotate <file>`.                                                                        |
 
 The agent never starts a guide, Ask AI, or a Review Agent in the Plannotator review page: those spend usage on the reviewer's behalf, and only the reviewer presses them. The Inbox is at `http://localhost:43501` on the host; it starts with the container, and `/plannotator-inbox` starts it again and prints its address if it has stopped (`claude-docs/commands.md`, "The local review").
 
@@ -264,20 +242,16 @@ Each tool comes out on its own, with no effect on the app.
 
 These checks prove the setup works. The container rows were run after a full container rebuild; **the GitHub rows, and `gh stack view`, have not been run**, because they need a stack of three test layers. Each row records pass or fail in the last column, with the actual output on a fail. A failed row stops the run and is reported, not worked around. The test stack is closed without merging, and its branches are deleted.
 
-| Where     | Check                                                       | Passes when                                                                                                      | Result                                                                                                                           |
-| --------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Container | `BASE=origin/staging npm run review:affected` on a branch   | `.review/affected.md` renders a Mermaid graph of the changed modules and the modules that reach them             | Pass, against `origin/main`; this branch changes nothing under `src/`, so against `origin/staging` the command stops and says so |
-| GitHub    | Open the three-layer test stack                             | The top layer runs the full gate on the whole stack's diff; the two layers below run only format, lint and types |                                                                                                                                  |
-| GitHub    | Push a test layer above the size limit                      | The pull request gets the `oversized` label, and loses it when a later push brings it under                      |                                                                                                                                  |
-| Container | `gh stack view` on the test stack                           | All layers are listed                                                                                            |                                                                                                                                  |
-| Container | `/plannotator-review` in Claude Code                        | The review opens in the host browser on a port from 19432 to 19436                                               | Pass                                                                                                                             |
-| Container | `git status` after a review run                             | Nothing under `.review/` is tracked or listed as untracked                                                       | Pass                                                                                                                             |
-| Container | `graph_stats` through the MCP server                        | Counts, not "graph.json not found"                                                                               | Pass                                                                                                                             |
-| Container | Commit a small change, then check `graphify-out/graph.json` | The file's modified time is after the commit; the watch service does this, not a git hook                        | Pass: rebuilt 36 seconds after a source file was added                                                                           |
+| Where     | Check                                                       | Passes when                                                                                                      | Result                                                 |
+| --------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| GitHub    | Open the three-layer test stack                             | The top layer runs the full gate on the whole stack's diff; the two layers below run only format, lint and types |                                                        |
+| GitHub    | Push a test layer above the size limit                      | The pull request gets the `oversized` label, and loses it when a later push brings it under                      |                                                        |
+| Container | `gh stack view` on the test stack                           | All layers are listed                                                                                            |                                                        |
+| Container | `/plannotator-review` in Claude Code                        | The review opens in the host browser on a port from 19432 to 19436                                               | Pass                                                   |
+| Container | `graph_stats` through the MCP server                        | Counts, not "graph.json not found"                                                                               | Pass                                                   |
+| Container | Commit a small change, then check `graphify-out/graph.json` | The file's modified time is after the commit; the watch service does this, not a git hook                        | Pass: rebuilt 36 seconds after a source file was added |
 
 Rows from the original brief that are not run, and why:
 
-- `npm run depcruise:check`, and "push a layer that adds a circular import": Oxlint and `tests/guards/` own the import rules, so the gate has no dependency-cruiser rule.
-- "The gate runs on both layers, including the dependency-cruiser step": replaced by the row that runs the full gate on the top layer only.
 - "Commit from a host terminal with no hook error": the sidecar installs no Graphify git hook.
 - `graphify --version` and `graphify explain`: the Graphify command line is not installed, and no `explain` tool exists in the MCP server.

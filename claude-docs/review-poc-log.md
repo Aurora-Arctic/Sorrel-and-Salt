@@ -257,9 +257,9 @@ Rule: keep if the graph was consulted on at least 1 in 4 reviews.
 
 Top-only saved minutes in 7 of the 12 stacks and in total: 2,302 run minutes against about 2,906 for one full run per layer per push, about 600 minutes (heuristic). The comparison uses the mean length of the top layer's completed runs, so it is a scale, not a measurement. In stacks where lower layers ran the full gate anyway, the saving is small or negative; those runs came from the stack-step fault above, since fixed, so the saving understates what the gate does now.
 
-## Follow-on tasks
+## Removals
 
-Each part to drop is removed by its own task, or, on the owner's call, in the pull request that wrote this document.
+Both parts the evaluation drops were removed in the pull request that wrote this document, on the owner's call, rather than in follow-on tasks.
 
-- **Remove the impact graph.** Awaiting the owner's decision. Rollback, from the Rollback table in `review-workflow.md`: revert the pull request that added it, which takes out the `review:affected` script in `package.json`, `scripts/review-affected.mjs` and `scripts/review-affected.d.mts`, `.dependency-cruiser.cjs`, the `dependency-cruiser` dev dependency, and their tests `tests/scripts/review-affected.test.ts` and `tests/dependency-cruiser-config.test.ts`. Also remove the text of step 5 and the impact-graph rows from `review-workflow.md` and `commands.md`.
-- **Remove difftastic.** Done in the pull request that wrote this document, by the owner's call. It took difftastic and the `git dft` alias out of `Docker/Dockerfile.node`, its mention out of `.devcontainer/docker-compose.yml`, and the `git dft` text out of `review-workflow.md`, `commands.md`, and `docker.md`, and lowered the download count in `tests/guards/download-checks.test.ts`.
+- **The impact graph.** The removal took out the `review:affected` script in `package.json`, `scripts/review-affected.mjs` and `scripts/review-affected.d.mts`, `.dependency-cruiser.cjs`, the `dependency-cruiser` dev dependency, their tests `tests/scripts/review-affected.test.ts` and `tests/dependency-cruiser-config.test.ts`, and the impact graph step and rows in `review-workflow.md` and `commands.md`. On one ordinary change (#1926, 11 changed files) the graph held 825 files and 2,630 arrows, too many for Mermaid's default limit of 500 arrows to draw.
+- **difftastic.** The removal took difftastic and the `git dft` alias out of `Docker/Dockerfile.node`, its mention out of `.devcontainer/docker-compose.yml`, and the `git dft` text out of `review-workflow.md`, `commands.md`, and `docker.md`, and lowered the download count in `tests/guards/download-checks.test.ts`.
