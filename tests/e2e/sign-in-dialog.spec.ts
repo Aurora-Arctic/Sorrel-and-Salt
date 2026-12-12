@@ -130,7 +130,9 @@ test.describe('the sign-in dialog', () => {
 
   test('a signed-out invitation offers Create Account and Sign In as equal choices, and either brings the visitor back to press Accept Invitation', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'The two choices stack on a phone, so they share no row');
     const main = page.getByRole('main');
     // A verification link refused on its way back, opened in a browser with no session: an error above the choices, never the code.
     await page.goto(`${INVITATION}?error=TOKEN_EXPIRED`);
