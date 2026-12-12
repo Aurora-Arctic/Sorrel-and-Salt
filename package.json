@@ -241,6 +241,9 @@
     },
     "@vercel/static-config": {
       "ajv": "8.20.0"
+    },
+    "glob": {
+      "minimatch": "11.0.12"
     }
   }
 }
