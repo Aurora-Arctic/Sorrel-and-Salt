@@ -29,7 +29,7 @@ and intro are the page's, not the component's.
 As in EmailForm ([`email-form.md`](email-form.md), "Two error surfaces"), a
 `VALIDATION` issue pathed to `name` lands beneath the input. Anything else, such as
 the `FORBIDDEN` a provisional account would meet, goes to the `role="alert"`
-region in the server's words, or to `GENERIC_FAILURE` when there are none.
+region in the server's words, or to the `fallback` sentence the form gives `useNameField` (`GENERIC_FAILURE` where none) when there are none.
 The reading is the shared `readGraphqlFailure(error, ['name'])`
 (`src/lib/graphql-failure.ts`), and both notices are the `Notice` component
 ([`notice.md`](notice.md)).
