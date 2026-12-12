@@ -14,7 +14,7 @@ import { PendingLink } from '../../lib/navigation';
 
 // The first reset spends the token and signs out every session the account held (claude-docs/components/reset-password-form.md).
 
-export const GENERIC_RESET_ERROR = "We couldn't set your new password. Try again.";
+export const GENERIC_RESET_ERROR = 'Your new password was not set. Try again.';
 
 const ResetPasswordForm = ({ token }: ResetPasswordFormProps): ReactElement => {
   const [password, setPassword] = useState('');

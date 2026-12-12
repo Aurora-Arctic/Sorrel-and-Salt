@@ -96,7 +96,7 @@ export const UNCONFIRMED_EMAIL = "Your email address isn't confirmed yet.";
 /** What an unconfirmed person is told to do; the caller adds where the link leads. */
 export const CHECK_INBOX = `${UNCONFIRMED_EMAIL} Check your inbox for our message, or press Confirm Your Email to send a new one.`;
 
-export const GENERIC_SIGN_IN_ERROR = "We couldn't sign you in. Try again.";
+export const GENERIC_SIGN_IN_ERROR = 'You were not signed in. Try again.';
 
 // Better Auth's own OAuth callback error codes (node_modules/better-auth/dist/oauth2/errors.mjs) plus providers' own. Every
 // sentence is ours: the callback's `error_description` is provider-controlled text and is never echoed.
@@ -109,7 +109,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   issuer_mismatch: GENERIC_SIGN_IN_ERROR,
   invalid_code: 'That sign-in expired. Try again.',
   nonce_binding_missing: 'That sign-in expired. Try again.',
-  unable_to_get_user_info: "We couldn't get your details from the provider. Try again.",
+  unable_to_get_user_info: 'The provider did not send us your details. Try again.',
   no_callback_url: GENERIC_SIGN_IN_ERROR,
   // One sentence whatever the cause: a lapsing unverified account holding the
   // address and a provider that never vouches over an existing row share the
@@ -158,7 +158,7 @@ const LINK_ERROR_MESSAGES: Record<string, string> = {
 };
 
 /** Also what SignInMethods shows when `/link-social` itself fails, before any redirect. */
-export const GENERIC_LINK_ERROR = "That sign-in method couldn't be added. Try again.";
+export const GENERIC_LINK_ERROR = 'That sign-in method was not added. Try again.';
 
 export const linkErrorMessage = messageLookup(LINK_ERROR_MESSAGES, GENERIC_LINK_ERROR);
 
@@ -176,7 +176,7 @@ export const SIGN_OUT_FAILED = 'You were not signed out. Try again.';
 /** A removal that got no answer; a refusal with an unknown code keeps `GENERIC_UNLINK_ERROR`. */
 export const UNLINK_NOT_DONE = notDone('The sign-in method', 'removed');
 
-export const GENERIC_UNLINK_ERROR = "That sign-in method couldn't be removed. Try again.";
+export const GENERIC_UNLINK_ERROR = 'That sign-in method was not removed. Try again.';
 
 const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, GENERIC_UNLINK_ERROR);
 

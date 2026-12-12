@@ -22,7 +22,7 @@ export const CODE_LOCKED =
   'Too many wrong codes. Your account is locked for 15 minutes; try again after that.';
 export const CHALLENGE_EXPIRED =
   'Your sign-in timed out or had too many wrong codes. Enter your password again.';
-const GENERIC_CODE_ERROR = "We couldn't check that code. Try again.";
+const GENERIC_CODE_ERROR = 'We could not check that code. Try again.';
 
 function refusal(failure: AuthFailure): Refusal | 'restart' {
   if (failure.code === 'INVALID_TWO_FACTOR_COOKIE') return 'restart';

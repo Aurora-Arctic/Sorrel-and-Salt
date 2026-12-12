@@ -6,7 +6,7 @@ import type { Failure, HeldBy, NotDoneOptions, ValidationIssue } from './types';
 // The shape it reads is in claude-docs/graphql/errors.md, "Errors".
 
 /** The one sentence for a request that got no usable answer: a network fault, a crash, a refusal with no message. */
-export const GENERIC_FAILURE = "That didn't work. Try again.";
+export const GENERIC_FAILURE = 'That did not work. Try again.';
 
 /** The sentence for an action that got no usable answer: "The spell was not saved. Try again." `thing` opens the sentence. */
 export function notDone(thing: string, done: string, options: NotDoneOptions = {}): string {

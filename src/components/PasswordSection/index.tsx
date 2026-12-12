@@ -26,7 +26,7 @@ export const PASSWORD_NOT_SET = notDone('The password', 'set');
 // `setPassword`, as its endpoint for that answers only on the server (claude-docs/components/password-section.md).
 
 export const WRONG_CURRENT_PASSWORD = "That isn't your current password.";
-export const GENERIC_CHANGE_ERROR = "We couldn't change your password. Try again.";
+export const GENERIC_CHANGE_ERROR = 'Your password was not changed. Try again.';
 
 const SetPasswordDocument = graphql(`
   mutation SetPassword($newPassword: String!) {
