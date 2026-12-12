@@ -5,7 +5,14 @@
 import { COMPENDIUM_ROOT, loadCompendium } from '../src/db/seed/compendium/load.ts';
 import { uncategorisedFiles } from '../src/db/seed/compendium/uncategorised.ts';
 
-const listed = uncategorisedFiles(loadCompendium(COMPENDIUM_ROOT).files);
+const loaded = loadCompendium(COMPENDIUM_ROOT);
+const listed = uncategorisedFiles(loaded.files);
 for (const { path, status } of listed) console.log(`${path}\t${status}`);
 console.log(`total ${listed.length}`);
 console.log(`approved ${listed.filter(({ status }) => status === 'approved').length}`);
+if (loaded.issues.length > 0) {
+  console.error(
+    `The loader could not read ${loaded.issues.length} file(s):\n- ${loaded.issues.join('\n- ')}`,
+  );
+  process.exitCode = 1;
+}
