@@ -13,6 +13,7 @@ import Notice from '../Notice';
 import ConfirmedAction from '../ConfirmedAction';
 import RichTextEditor, { markdownOf, useRichTextEditor } from '../RichTextEditor';
 import { editorValueToMarkdown, markdownToEditorValue } from '../RichTextEditor/markdown';
+import DocumentTitleForm from './title-form';
 import type { DocumentEditorProps } from './types';
 
 export const DRAFT_NOT_SAVED = notDone('The draft', 'saved');
@@ -84,6 +85,7 @@ const DocumentEditor = ({
   const editor = useRichTextEditor(body);
   const [revision, setRevision] = useState(openRevision);
   const [dirty, setDirty] = useState(false);
+  const [headingDirty, setHeadingDirty] = useState(false);
   const [markdown, setMarkdown] = useState(() => markdownOf(editor));
   const [publishing, setPublishing] = useState(false);
   // Bumped when a publish fails with text still unsaved, so the autosave sees that text as a fresh change.
@@ -137,7 +139,7 @@ const DocumentEditor = ({
     revision: openRevision,
   });
   const saving = autosave.status === 'saving';
-  const guard = useDiscardGuard(dirty && !saving && !publishing);
+  const guard = useDiscardGuard((dirty && !saving && !publishing) || headingDirty);
   // A document with no public version pages names no version, as the number means nothing there.
   const versionShown = !(UNVERSIONED_DOCUMENT_KEYS as ReadonlySet<string>).has(documentKey);
   const status = dirty
@@ -191,7 +193,12 @@ const DocumentEditor = ({
   return (
     <div className="document-editor">
       <h2>{title}</h2>
-      <p className="lede">{lede}</p>
+      <DocumentTitleForm
+        documentId={documentId}
+        title={title}
+        lede={lede}
+        onDirtyChange={setHeadingDirty}
+      />
       <RichTextEditor
         editor={editor}
         label="Document Text"

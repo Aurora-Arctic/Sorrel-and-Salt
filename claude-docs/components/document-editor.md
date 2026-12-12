@@ -11,10 +11,11 @@
 - **Publish** is yellow (`.btn--caution`), on the button and its confirm. It opens a confirmation, then publishes the draft as the next version (saving first when there are unsaved changes). It is disabled while any save, autosave or Save Draft, is in flight, so it never publishes a draft that is still being written. The confirmation for the terms says that every account will be asked to agree again; no other document's confirmation says so. Leaving with unsaved text asks first, through the discard question, and a save or publish in flight is not asked about. The page is read again once a publish lands.
 - **Restore Published Version** sits beside Save Draft and Publish: a quiet button labelled Restore (its accessible name is the full Restore Published Version) that opens a confirmation whose own button, named Restore Published Version, is red. It is available only when a draft is open or there is unsaved text. Confirming with a draft open soft-deletes the draft at the revision the editor holds (`discardDocumentDraft`); with none open it sends nothing. Either way the editor shows `publishedBody` again, with nothing unsaved and no autosave pending. Readers see no change.
 - A save, a publish and a restore send the draft's `revision`. A second keeper's save in between makes the next one fail with an explaining message rather than overwrite it.
+- **A title and lede are changed in their own form** (`title-form.tsx`), above the text, with their own **Save Title and Lede**. It sends `updateDocument` with the shared `DocumentInput`, which refuses a blank title or lede on **Save** and tidies each field on leaving. They sit on the document's row, so the change shows on the public page at once, makes no new version and asks no account to agree again; the page is read again after the save. The button is off only while nothing differs from what was saved. The form's unsaved change joins the editor's leave guard, so leaving asks first.
 
 ## Loading
 
-`index.tsx` loads `editor.tsx` with `next/dynamic`, so the editor's code is fetched only on this page and never reaches a public page's bundle. While it loads, `skeleton.tsx` draws the title, the lede, `RichTextEditorSkeleton` and the buttons.
+`index.tsx` loads `editor.tsx` with `next/dynamic`, so the editor's code is fetched only on this page and never reaches a public page's bundle. While it loads, `skeleton.tsx` draws the title, the Title and Lede form, `RichTextEditorSkeleton` and the buttons.
 
 ## Not here
 

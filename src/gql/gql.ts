@@ -31,6 +31,7 @@ type Documents = {
     "\n  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {\n    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {\n      id\n      revision\n    }\n  }\n": typeof types.SaveDocumentDraftDocument,
     "\n  mutation DiscardDocumentDraft($documentId: ID!, $expectedRevision: Int!) {\n    discardDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision)\n  }\n": typeof types.DiscardDocumentDraftDocument,
     "\n  mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {\n    publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {\n      number\n    }\n  }\n": typeof types.PublishDocumentDraftDocument,
+    "\n  mutation UpdateDocument($id: ID!, $input: DocumentInput!) {\n    updateDocument(id: $id, input: $input) {\n      id\n      title\n      lede\n    }\n  }\n": typeof types.UpdateDocumentDocument,
     "\n  mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {\n    emailDocumentsToEveryAccount(summaries: $summaries) {\n      canSend\n    }\n  }\n": typeof types.EmailDocumentsToEveryAccountDocument,
     "\n  mutation ResumeDocumentMailing($mailingId: ID!) {\n    resumeDocumentMailing(mailingId: $mailingId) {\n      canSend\n    }\n  }\n": typeof types.ResumeDocumentMailingDocument,
     "\n  mutation SetEmail($email: String!, $next: String) {\n    setEmail(email: $email, next: $next) {\n      id\n      email\n    }\n  }\n": typeof types.SetEmailDocument,
@@ -173,6 +174,7 @@ const documents: Documents = {
     "\n  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {\n    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {\n      id\n      revision\n    }\n  }\n": types.SaveDocumentDraftDocument,
     "\n  mutation DiscardDocumentDraft($documentId: ID!, $expectedRevision: Int!) {\n    discardDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision)\n  }\n": types.DiscardDocumentDraftDocument,
     "\n  mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {\n    publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {\n      number\n    }\n  }\n": types.PublishDocumentDraftDocument,
+    "\n  mutation UpdateDocument($id: ID!, $input: DocumentInput!) {\n    updateDocument(id: $id, input: $input) {\n      id\n      title\n      lede\n    }\n  }\n": types.UpdateDocumentDocument,
     "\n  mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {\n    emailDocumentsToEveryAccount(summaries: $summaries) {\n      canSend\n    }\n  }\n": types.EmailDocumentsToEveryAccountDocument,
     "\n  mutation ResumeDocumentMailing($mailingId: ID!) {\n    resumeDocumentMailing(mailingId: $mailingId) {\n      canSend\n    }\n  }\n": types.ResumeDocumentMailingDocument,
     "\n  mutation SetEmail($email: String!, $next: String) {\n    setEmail(email: $email, next: $next) {\n      id\n      email\n    }\n  }\n": types.SetEmailDocument,
@@ -363,6 +365,10 @@ export function graphql(source: "\n  mutation DiscardDocumentDraft($documentId: 
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {\n    publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {\n      number\n    }\n  }\n"): typeof import('./graphql').PublishDocumentDraftDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateDocument($id: ID!, $input: DocumentInput!) {\n    updateDocument(id: $id, input: $input) {\n      id\n      title\n      lede\n    }\n  }\n"): typeof import('./graphql').UpdateDocumentDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

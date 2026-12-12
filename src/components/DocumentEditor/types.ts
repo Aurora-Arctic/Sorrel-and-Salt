@@ -10,3 +10,16 @@ export interface DocumentEditorProps {
   /** The version a publish would make, shown beside the title. */
   nextNumber: number;
 }
+
+export interface DocumentTitleFormProps {
+  documentId: string;
+  title: string;
+  lede: string;
+  /** Told whenever the title or lede differs from what was saved, so the editor's leave guard holds it too. */
+  onDirtyChange: (dirty: boolean) => void;
+}
+
+export interface HeadingValues {
+  title: string;
+  lede: string;
+}

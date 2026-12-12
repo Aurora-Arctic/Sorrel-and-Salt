@@ -118,6 +118,11 @@ export type DeityTraditionInput = {
   name: string;
 };
 
+export type DocumentInput = {
+  lede: string;
+  title: string;
+};
+
 /** What changed in one pending document, in the keeper’s words. */
 export type DocumentMailingSummaryInput = {
   summary: string;
@@ -724,6 +729,14 @@ export type PublishDocumentDraftMutationVariables = Exact<{
 
 
 export type PublishDocumentDraftMutation = { publishDocumentDraft: { number: number } };
+
+export type UpdateDocumentMutationVariables = Exact<{
+  id: string | number;
+  input: DocumentInput;
+}>;
+
+
+export type UpdateDocumentMutation = { updateDocument: { id: string, title: string, lede: string } };
 
 export type EmailDocumentsToEveryAccountMutationVariables = Exact<{
   summaries: Array<DocumentMailingSummaryInput> | DocumentMailingSummaryInput;
@@ -2018,6 +2031,15 @@ export const PublishDocumentDraftDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<PublishDocumentDraftMutation, PublishDocumentDraftMutationVariables>;
+export const UpdateDocumentDocument = new TypedDocumentString(`
+    mutation UpdateDocument($id: ID!, $input: DocumentInput!) {
+  updateDocument(id: $id, input: $input) {
+    id
+    title
+    lede
+  }
+}
+    `) as unknown as TypedDocumentString<UpdateDocumentMutation, UpdateDocumentMutationVariables>;
 export const EmailDocumentsToEveryAccountDocument = new TypedDocumentString(`
     mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {
   emailDocumentsToEveryAccount(summaries: $summaries) {
