@@ -38,7 +38,7 @@ function CovenInvitation({
     h(
       Paragraph,
       null,
-      `${inviterName} has invited you to join ${covenName} on Sorrel & Salt as ${ROLE_PROSE[role]}.`,
+      `${inviterName} has invited you to take a place at the table in ${covenName} on Sorrel & Salt, as ${ROLE_PROSE[role]}.`,
     ),
     h(
       Paragraph,

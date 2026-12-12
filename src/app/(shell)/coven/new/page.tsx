@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CREATE_COVEN_LEDE, CREATE_COVEN_TITLE } from './head';
+import { CARD_ACCEPTED_NOTICE, CREATE_COVEN_LEDE, CREATE_COVEN_TITLE } from './head';
 import { pageTitle } from '@/lib/page-metadata';
 import { getMe } from '@/modules/identity';
 import CreateWorkspaceForm from '@/components/CreateWorkspaceForm';
@@ -40,7 +40,7 @@ export default async function NewCovenPage({
     >
       {fromCard && me.canCreateWorkspace && (
         <Notice kind="success" quiet>
-          Your card is accepted: you can now start a coven.
+          {CARD_ACCEPTED_NOTICE}
         </Notice>
       )}
       {me.canCreateWorkspace ? (

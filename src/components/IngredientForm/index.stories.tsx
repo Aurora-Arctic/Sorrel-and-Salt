@@ -601,7 +601,7 @@ function saveRefusal(operation: string, variables: Record<string, unknown>) {
   }
   if (/refuse/i.test(name)) {
     return refusal({
-      message: `You can't add ${field === 'title' ? 'sources' : 'ingredients'} to this coven`,
+      message: `You cannot add ${field === 'title' ? 'sources' : 'ingredients'} to this coven`,
       code: 'FORBIDDEN',
     });
   }

@@ -2,7 +2,7 @@ import type { Route } from 'next';
 import type { ReactElement } from 'react';
 import { publicGuidePath } from '../../lib/help-paths';
 import { PendingLink } from '../../lib/navigation';
-import { emptyList, NO_MATCH_HINT } from '../../lib/text';
+import { NO_MATCH_HINT } from '../../lib/text';
 import { NEW_SPELL_TITLE } from '../AppShell/add-href';
 import EmptyState from '../EmptyState';
 import { buildSearchSentence } from '../IngredientSearch/sentence';
@@ -31,7 +31,9 @@ const EmptyGrimoire = ({ status, filter, canCreate, path }: EmptyGrimoireProps):
         detail={canCreate ? undefined : 'A Practitioner or Steward of this coven can write them.'}
         action={<PendingLink href={GRIMOIRE_GUIDE}>Learn More</PendingLink>}
       >
-        {drafts ? emptyList('drafts') : blankPages(canCreate)}
+        {drafts
+          ? 'There are no spells still seeking their meaning: no drafts await you.'
+          : blankPages(canCreate)}
       </EmptyState>
     );
   }

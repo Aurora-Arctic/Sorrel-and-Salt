@@ -39,7 +39,8 @@ const SITE_GRANTS = {
   admin: "You've been invited to be a Keeper of Sorrel & Salt.",
 } as const;
 
-const WORKSPACE_GRANT = "You've been invited to join a coven on Sorrel & Salt.";
+const WORKSPACE_GRANT =
+  "You've been invited to join a coven on Sorrel & Salt, where a place is set for you.";
 
 const SIGNED_OUT_GRANT =
   "You've been invited to Sorrel & Salt. Create an account or sign in. Its email address must be the one this invitation was sent to.";
@@ -54,12 +55,12 @@ const UNVERIFIED_GRANT = `${CHECK_INBOX} Its link brings you back here to accept
 
 /** When a verification link came back refused, whatever the reason, by the state it comes back to. */
 const LINK_FAILED = {
-  'signed-out': "That link has expired or isn't valid. Sign in to get a new one.",
-  unverified: "That link has expired or isn't valid. Press Confirm Your Email to get a new one.",
+  'signed-out': 'That link has expired or is not valid. Sign in to get a new one.',
+  unverified: 'That link has expired or is not valid. Press Confirm Your Email to get a new one.',
 } as const;
 
 /** What the heading says over a refusal. */
-const REFUSED_GRANT = "This invitation can't be used, and the reason is below.";
+const REFUSED_GRANT = 'This invitation cannot be used, and the reason is below.';
 
 /** The sentence under the heading; a refusal says why in its alert below, and here only that it was refused. */
 function grantOf(props: InvitationAcceptanceProps): ReactNode {
@@ -70,7 +71,7 @@ function grantOf(props: InvitationAcceptanceProps): ReactNode {
   if (props.tier === 'card') return CARD_GRANT;
   if (props.tier === 'site') return SITE_GRANTS[props.siteRole];
   return props.covenName
-    ? `You've been invited to join ${props.covenName} on Sorrel & Salt.`
+    ? `You've been invited to join ${props.covenName} on Sorrel & Salt, where a place is set for you.`
     : WORKSPACE_GRANT;
 }
 

@@ -264,7 +264,7 @@ test('the Workings heading has a Record a Working button that opens the dialog, 
   await signInAgainAs(page, A);
   await page.goto(`/coven/${coven.slug}/grimoire/${spellId}`);
   const section = page.getByRole('region', { name: 'Workings' });
-  await expect(section.getByText('This spell has not been worked yet.')).toBeVisible();
+  await expect(section.getByText('No one has set to work on this spell yet.')).toBeVisible();
   const button = section.getByRole('button', { name: 'Record a Working' });
   await button.click();
   await expect(page.getByRole('dialog', { name: 'Record a Working' })).toBeVisible();

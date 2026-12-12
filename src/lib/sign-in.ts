@@ -91,7 +91,7 @@ function stateExpired(sentence: string) {
 // One sentence for every failure that trying again can fix: a callback that broke partway, a pre-redirect failure that
 // never reaches a `?error=` code, and the fallback for a code the map does not name.
 /** The opening every notice about an unconfirmed address shares, so the fact is worded once. */
-export const UNCONFIRMED_EMAIL = "Your email address isn't confirmed yet.";
+export const UNCONFIRMED_EMAIL = 'Your email address is not confirmed yet.';
 
 /** What an unconfirmed person is told to do; the caller adds where the link leads. */
 export const CHECK_INBOX = `${UNCONFIRMED_EMAIL} Check your inbox for our message, or press Confirm Your Email to send a new one.`;
@@ -104,7 +104,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   access_denied:
     'Signing in was cancelled before it finished. Choose a sign-in method to try again.',
   no_code: GENERIC_SIGN_IN_ERROR,
-  oauth_provider_not_found: "That sign-in method isn't available right now.",
+  oauth_provider_not_found: 'That sign-in method is unavailable right now.',
   issuer_missing: GENERIC_SIGN_IN_ERROR,
   issuer_mismatch: GENERIC_SIGN_IN_ERROR,
   invalid_code: 'That sign-in expired. Try again.',
@@ -115,7 +115,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   // address and a provider that never vouches over an existing row share the
   // code, and a sentence naming either would confirm the address is taken.
   account_not_linked:
-    "We couldn't sign you in this way. Use the sign-in method you used before, then add this one on your account page.",
+    'You were not signed in this way. Use the sign-in method you used before, then add this one on your account page.',
   // At a sign-in, only a failed write of the account row. The link flow's
   // own codes land on /account/sign-in instead (`linkErrorMessage`).
   unable_to_link_account: GENERIC_SIGN_IN_ERROR,
@@ -164,7 +164,7 @@ export const linkErrorMessage = messageLookup(LINK_ERROR_MESSAGES, GENERIC_LINK_
 
 const UNLINK_ERROR_MESSAGES: Record<string, string> = {
   // The page offers no Remove with one method left; two tabs can still race.
-  FAILED_TO_UNLINK_LAST_ACCOUNT: "Your only sign-in method can't be removed. Add another first.",
+  FAILED_TO_UNLINK_LAST_ACCOUNT: 'Your only sign-in method cannot be removed. Add another first.',
   // The endpoint wants a session younger than Better Auth's `freshAge`, a day.
   SESSION_NOT_FRESH:
     'Removing a sign-in method needs a recent sign-in. Sign out and sign back in, then remove it.',

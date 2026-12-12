@@ -219,7 +219,7 @@ the shape.
   check runs, read from the variable at each check by `isPrimaryAdmin` (in
   `user-role.ts`, over `src/lib/primary-admin.ts`), compared
   case-insensitively. The refusal is a `Forbidden` in plain words that name no
-  variable, the words its row shows: "You can't revoke the primary keeper. The
+  variable, the words its row shows: "You cannot revoke the primary keeper. The
   site's configuration sets who that is." How to change it is below, and in
   [`admin-bootstrap.md`](admin-bootstrap.md).
 - **The count is the fallback.** Leaving `admin`, for `curator` or `user`, locks

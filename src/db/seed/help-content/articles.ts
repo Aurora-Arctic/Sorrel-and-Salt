@@ -51,7 +51,7 @@ An invitation lasts seven days, and it never lowers a role you already hold. If 
     'What a printed card does and how to use it.',
     `A printed card is handed to you by a [[Keeper]]. It carries a link and a QR code. Unlike an [[Invitation|invitation]], it is tied to no email address and seats you in no [[Coven|coven]], and it grants no role. What it does is let your account create a coven, once per account.
 
-Open the link, or scan the QR code, and sign in if asked. When the card is accepted you land on the **Create Coven** page with the note "Your card is accepted: you can now start a coven." and you will be the coven's [[Steward]]. See **Create a Coven** for the next step.
+Open the link, or scan the QR code, and sign in if asked. When the card is accepted you land on the **Create Coven** page with the note "Your card is accepted and you are over the threshold: you can now start a coven." and you will be the coven's [[Steward]]. See **Create a Coven** for the next step.
 
 A card you have already used says so and points you to your account to start a coven. If you have already used one card, a second is refused and stays free for someone else. A card that is not valid, has been withdrawn, or has expired is refused too, and the page says which. **My Invitation Link Does Not Work** gives the wording.`,
   ),
@@ -147,7 +147,7 @@ A Steward renames a coven in the **Rename Coven** section of its page. The addre
     'How to start a coven of your own.',
     `Starting a [[Coven|coven]] needs permission. You get it by accepting an [[Invitation|invitation]], by redeeming a printed card, or when a [[Keeper]] grants it. Only a Keeper takes it away, and covens you already made stay.
 
-With permission, choose **Create Coven** in the coven switcher. The page says "Start a coven of your own. You will be its Steward." Enter a **Name** and choose **Create Coven**. You become the coven's [[Steward]].
+With permission, choose **Create Coven** in the coven switcher. The page says "Start a coven of your own, and you'll hold its keys as its Steward." Enter a **Name** and choose **Create Coven**. You become the coven's [[Steward]].
 
 Without permission, the page says: "Creating a coven needs an invitation from someone already using Sorrel & Salt, or a Keeper's approval."`,
   ),
@@ -255,7 +255,7 @@ Units are milligrams, grams, kilograms, ounces, and pounds for weight; millilitr
 
 **Annotate** opens a form with seven fields: Label, Description, Safety Notes, Elements, and lists of celestial bodies, zodiac signs, and colours. Each field has **Restore Original** to go back to the Compendium's text. The Label stands in for the Compendium's name on your pages, and a label must be unlike every other label and every ingredient name in your coven. The form saves itself as you work.
 
-**Make It Ours** asks "Make <name> your coven's own?" and explains: "You get a copy with your annotations. Your jars and spells move to the copy. Updates in the Compendium won't affect it." Choose **Make It Ours** to confirm.`,
+**Make It Ours** asks "Make <name> your coven's own?" and explains: "You get a copy with your annotations. Your jars and spells move to the copy. Updates in the Compendium will not reach it." Choose **Make It Ours** to confirm.`,
   ),
 ];
 
@@ -286,7 +286,7 @@ A step that names an ingredient is checked against your jars. There are six resu
 
 - **Out**: "The jar is empty, so there is nothing to put in."
 - **Not Enough**: "The jar holds less than this step needs."
-- **Units Differ**: "The units don't match, so it can't tell if you have enough."
+- **Units Differ**: "The units differ, so the amounts cannot be compared."
 - **Low**: "The jar is at or below the coven's Low mark."
 - **One-Off**: "Used in this spell only; not kept in your cupboard."
 - **No jar**: the ingredient has no jar, and the **In the Cupboard** panel says you have no jar.
@@ -495,7 +495,7 @@ The reason "Keeper changes are paused" applies to invitations from a [[Keeper]] 
     3,
     'I Cannot Complete a Working',
     'Why "Complete Working" is refused.',
-    `- "A working can't be completed before its day."
+    `- "A working cannot be completed before its day."
 - "This working is already complete."
 - The spell is a draft: "A spell takes workings once the spell is complete."
 - Only the person who recorded a working, or someone named on it, can change it. Only its recorder can delete it.

@@ -206,7 +206,7 @@ function defineKind<Input extends object>({
 }
 
 const USED_DELETE_NOTE =
-  "You can't delete it while a Compendium entry uses it. Covens' ingredients keep what they wrote, as their own value.";
+  "You cannot delete it while a Compendium entry uses it. Covens' ingredients keep what they wrote, as their own value.";
 
 const USED_RENAME_NOTE = 'Saving renames it on every Compendium entry that uses it.';
 

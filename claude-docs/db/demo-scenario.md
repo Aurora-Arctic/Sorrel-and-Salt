@@ -89,8 +89,8 @@ Making someone a keeper seats them as `owner` of the demo coven, in the same `wi
 
 Each throws `Forbidden` with a message that explains it, and holds even when another steward exists, so the last-owner guard is not what stops them.
 
-- `deleteWorkspace` refuses a workspace with `demo = true`: "The demo coven can't be deleted."
-- `removeMember` and `updateMemberRole` refuse `BOOTSTRAP_USER_ID`: "The system user's seat can't be changed."
+- `deleteWorkspace` refuses a workspace with `demo = true`: "The demo coven cannot be deleted."
+- `removeMember` and `updateMemberRole` refuse `BOOTSTRAP_USER_ID`: "The system user's seat cannot be changed."
 
 ### Where it runs
 

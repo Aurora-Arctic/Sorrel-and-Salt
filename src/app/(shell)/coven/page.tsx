@@ -35,7 +35,7 @@ export default async function CovenLandingPage() {
           title={viewer.canCreate ? 'Start a Coven' : 'Join a Coven'}
           lede={
             viewer.canCreate
-              ? 'You are not in a coven yet, but you can start one of your own and invite others to it.'
+              ? 'You are not in a coven yet, but the hearth is laid: start one of your own and invite others to it.'
               : 'Your account is ready. Sorrel & Salt is by invitation, so the next step is to join a coven.'
           }
         />

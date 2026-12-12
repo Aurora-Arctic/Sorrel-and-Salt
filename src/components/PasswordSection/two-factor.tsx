@@ -96,7 +96,7 @@ function printCodes(codes: string[], email: string | undefined): void {
   add('h1', `${SITE_NAME} Backup Codes`);
   if (email) add('p', email);
   add('p', longDayInZone(new Date()));
-  add('p', "Each code signs you in once, if you can't use your authenticator app.");
+  add('p', 'Each code signs you in once, if you cannot use your authenticator app.');
   const list = add('ul', '');
   for (const backupCode of codes) add('code', backupCode, add('li', '', list));
   page.focus();
@@ -239,7 +239,7 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
           <Modal title={warning.title} onClose={() => setWarning(undefined)}>
             {(close) => (
               <>
-                <p>Your backup codes won&apos;t be shown again.</p>
+                <p>Your backup codes are shown only this once.</p>
                 <div className="modal__actions">
                   <button
                     type="button"
@@ -293,7 +293,7 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
             <li>
               <p>
                 Save these backup codes somewhere safe. Each one signs you in once if you lose your
-                app. They won&apos;t be shown again.
+                app. They are shown only this once.
               </p>
               <ul className="two-factor__codes two-factor__well" aria-label="Backup Codes">
                 {enrolment.backupCodes.map((backupCode) => (

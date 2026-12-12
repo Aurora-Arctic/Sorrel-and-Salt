@@ -1360,7 +1360,7 @@ Sub page 3. Title "Write Help and Documents". Summary "Rules for help entries an
 
 Write help to the reader as "you", and say what to do. Set each button and field name in bold.
 
-Write an FAQ question as the reader would ask it. It takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+Write an FAQ question as the reader would ask it. A question takes a capital only on its first word and on names. An article's title takes a capital on each main word.
 
 ## Documents
 

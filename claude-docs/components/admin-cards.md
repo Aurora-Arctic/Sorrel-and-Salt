@@ -59,7 +59,7 @@ A link to `?mint`, which opens a modal.
   - The answer carries each token once, and the tokens live only in that dialog's state. The PDF prints the batch name small on each back and, in each sheet's margin outside the trim, "Batch 7c2d0000, sheet 2 of 3, fronts" (or "backs").
   - The modal offers **Download PDF** and **Done**, and nothing per card.
   - A warn notice says the PDF is the only copy. Once a download has been made it becomes a success notice in a polite live region ("Saved as cards-<batch>.pdf. Keep that file: it is the only copy of these cards."), and the button reads **Download Again**. `src/lib/save-file.ts` is the one helper that hands a file to the browser; it releases the object URL after a minute.
-  - Until the PDF is downloaded, Close, Escape and the backdrop ask "You haven't downloaded the PDF. These cards can't be printed later.", adding that the cards stay minted and the batch can be revoked from the list (Close Anyway, Keep Open). After it, Close is quiet.
+  - Until the PDF is downloaded, Close, Escape and the backdrop ask "You have not downloaded the PDF. These cards cannot be printed later.", adding that the cards stay minted and the batch can be revoked from the list (Close Anyway, Keep Open). After it, Close is quiet.
 - **`src/lib/invitation-cards/limits.ts`** holds `CARDS_PER_SHEET`, `MAX_SHEETS_PER_BATCH` and `DEFAULT_EXPIRY_DAYS`, in a file with no imports so a client file can read it. The service rejects anything past the cap whatever the form allows.
 
 ### Card Sign-Ups (`arrivals.tsx`)

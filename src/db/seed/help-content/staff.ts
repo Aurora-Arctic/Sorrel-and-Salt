@@ -278,7 +278,7 @@ const voice = guide(
 
 ## Plain
 
-Say what a thing is and what happens, in everyday words. Keep a sentence under 25 words, with one idea in it. Use British spelling: practise as a verb, sceptical, centre, recognised.
+Say what a thing is and what happens, in everyday words. Keep a sentence under 25 words, with one idea in it. Use British spelling: practise as a verb, sceptical, centre, recognised. Spell out a negative contraction: write "cannot" and "did not", as the emails do, because some readers misread "can't" as its opposite. A positive contraction such as "you'll" is fine. Five stay: the two FAQ questions in faq.ts, WRONG_PASSWORD in two-factor.tsx, WRONG_CURRENT_PASSWORD in PasswordSection/index.tsx, "If you can't scan it" in two-factor.tsx, and "can't" in code-of-ethics.md.
 
 ## Sourced
 
