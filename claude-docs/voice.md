@@ -38,7 +38,7 @@ The voice stays the same and the tone moves with the reader's situation.
 
 ## Before and after
 
-Each "before" line was written to show a common mistake. None is from the site. "[Author]" stands for the entry's real source.
+Each "before" line was written to show a common mistake. None is from the site. Testwort is the invented plant the repository uses for its own examples. "[Author]" stands for the entry's real source.
 
 | Before                                                                         | After                                                                                                                      | Rule it shows                                               |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -48,11 +48,23 @@ Each "before" line was written to show a common mistake. None is from the site. 
 | To keep your job, eat the pecans slowly and hide the shells at your workplace. | [Author] gives a spell for keeping a job, in which shelled pecans are eaten slowly and the shells hidden at the workplace. | Report a source's spell in the third person.                |
 | WARNING!!! Foxglove is extremely dangerous, never go near it!                  | [Author] says every part of the plant is poisonous if swallowed.                                                           | One sentence: the source and the hazard.                    |
 | Lavender is completely safe to use.                                            | Leave the safety note empty.                                                                                               | A safety note records a hazard only.                        |
+| Generally regarded as safe; avoid in pregnancy.                                | [Author] says to avoid it in pregnancy.                                                                                    | A mixed note keeps the hazard and loses the safe clause.    |
+| For external use only.                                                         | [Author] says it is for external use only.                                                                                 | A safety note is a full statement, with its verb.           |
+| Everyone knows testwort is sacred to Hecate.                                   | [Author] links testwort with Hecate.                                                                                       | The source is the authority, not the page.                  |
 | Oops! The spirits are restless. Try again later.                               | The spell was not saved. Try again.                                                                                        | Say what happened. No joke in a failure.                    |
 | Click "Create Coven" to begin.                                                 | Choose **Create Coven**.                                                                                                   | A control name is set in bold.                              |
 | Ask one of our curators.                                                       | Ask one of our Curators.                                                                                                   | Role names take a capital.                                  |
 | Hark, seeker! Thy grimoire awaits.                                             | The pages are blank. Add your first spell with New Spell.                                                                  | No mock-archaic language. An empty list says what to do.    |
 | Welcome, fellow witches, to our Celtic herb library!                           | Welcome to the Compendium. It covers ingredients from many traditions, each named by its own people or religion.           | No assumed identity, fixed nouns, traditions named exactly. |
+
+## Wording a Compendium entry
+
+What each field of an entry holds, how it is sourced, and what stays out are in [`compendium/compendium-seed/README.md`](compendium/compendium-seed/README.md). How a sentence names its author is in `.claude/rules/voice.md`, "Sourced". These rules are the ones neither states:
+
+- **Where two sources disagree, the description gives both, each with its author.**
+- **A safety note is a full statement.** It is never a command, and never a fragment with no verb, such as "For external use only."
+- **A mixed note keeps the hazard and loses the safe clause.** A note that would only say "safe" stays empty.
+- **A figure takes "%", not "per cent"**, as everything written here does (`.claude/rules/writing.md`).
 
 ## What we say about the site
 

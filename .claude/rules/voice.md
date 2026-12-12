@@ -26,6 +26,7 @@ Each of these has one home. Read it there.
 - The Oxford comma, which covers screens and Compendium descriptions too, and "%": `.claude/rules/writing.md`.
 - A Compendium description's length, spelling, and first sentence, and what a safety note may say: `claude-docs/compendium/compendium-seed/README.md`.
 - A tradition is a people or a religion, never a region: `claude-docs/design/data-model.md`.
+- Two sources that disagree, a safety note as a full statement, and a mixed safety note: `claude-docs/voice.md`, "Wording a Compendium entry".
 
 ## Plain
 
