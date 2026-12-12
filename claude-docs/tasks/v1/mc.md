@@ -1489,6 +1489,7 @@ MC.76 leaves these 25 files, and the three Part 3 marks, to this task. So this t
 - Every list of three or more, in a description, a form's description, or a safety note, has the Oxford comma.
 - A sentence that states an effect names its author where a source that was opened says it: the two clove sentences and the grains of paradise sentence name Cunningham.
 - The horseradish entry says the root is dried, then grated or ground.
+- A safety note written as a command to the reader becomes a statement that names its source: 3 sentences in 2 files, seneca snakeroot and slippery elm. A restriction written with no verb becomes a full statement: 2 passages in seneca snakeroot. A reason is given only where the source that was read gives one.
 
 **Part 2: the author named in three entries. MC.76 does this part, because the three files are MC.76's.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
 
@@ -1518,6 +1519,7 @@ _Acceptance criteria:_
 - In each rewritten sentence every fact, every author, and the order of the sentences are kept. A sentence split in two keeps its author in each piece that states an effect.
 - Every list of three or more in the 28 edited files has the Oxford comma, in the description, in a form's description, and in a safety note.
 - A sentence gains an author only where a source that was opened says it.
+- No safety note in the 28 files is a command to the reader or a restriction with no verb, and no warning is weakened.
 - `toxic: true` is set on exactly the entries the owner named in D1, and the reference that supports the safety note lists `toxic` among what it supports. In those three files the only other change is the Oxford comma.
 - Each edited description stays between 100 and 250 words and promises nothing.
 - No frontmatter field changes other than `toxic` and its `supports` line (Part 3), a form's `description`, and the commas in `safetyNotes`; the Edit Notes and Questions sections are unchanged.
