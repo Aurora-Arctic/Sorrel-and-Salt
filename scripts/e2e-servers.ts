@@ -4,7 +4,7 @@
 // Usage: npm run e2e:servers. Run through `tsx` because the server list is TypeScript (tests/e2e/servers.ts).
 
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { mkdirSync, openSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { SERVERS_READY, allServers, slotServers } from '../tests/e2e/servers.ts';
 
 // Each server's output, one file per port, kept off the runner's console. Outside `.reports/test-results/`,
@@ -16,6 +16,36 @@ const SERVER_LOGS = '.reports/e2e-servers';
 const forPlaywright = process.argv.includes('--playwright');
 // Read by its literal name, which the .env.example guard scans for; tests/e2e/servers.ts sets it as `SLOTS_ONLY`.
 const servers = forPlaywright && process.env.E2E_SLOT_SERVERS_ONLY ? slotServers : allServers;
+
+// Written when this script starts servers, so a later run can tell this checkout's warm servers from
+// something else on the same port. Under `.reports/`, which is per checkout and git-ignored.
+const MARKER = `${SERVER_LOGS}/owner.json`;
+
+/** True when the marker names this checkout and a process that is still running. */
+function ownMarkerIsLive(): boolean {
+  if (!existsSync(MARKER)) return false;
+  try {
+    const marker = JSON.parse(readFileSync(MARKER, 'utf8')) as { pid: number; checkout: string };
+    if (marker.checkout !== process.cwd()) return false;
+    process.kill(marker.pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** What answers on a port, for the refusal message: its `Server` header, else that it sent none. */
+async function describeAnswer(url: string): Promise<string> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(2_000) });
+    const header = response.headers.get('server');
+    return header
+      ? `a server that sends "Server: ${header}"`
+      : 'a server that sends no Server header';
+  } catch {
+    return 'something that did not finish answering';
+  }
+}
 
 const READY_TIMEOUT_MS = 60_000;
 const [first] = servers;
@@ -41,7 +71,16 @@ async function waitUntilUp(url: string): Promise<void> {
 // The build always runs, so "restart after a code change" also rebuilds and a
 // stale build cannot be served. It takes the first slot's environment, as the
 // config's `npm run build && npm run start` does.
-if (forPlaywright && !process.env.CI && (await answers(first.url))) {
+const firstAnswers = !process.env.CI && (await answers(first.url));
+if (firstAnswers && !ownMarkerIsLive()) {
+  // Building under a stranger's server would test whatever it serves, so stop before the build.
+  console.error(
+    `${first.url} already answers with ${await describeAnswer(first.url)}, and this checkout did not start it.\n` +
+      'Stop whatever holds that port, or choose another E2E_PORT_BASE, then run again.',
+  );
+  process.exit(1);
+}
+if (forPlaywright && firstAnswers) {
   console.log('Servers already up, build skipped');
 } else {
   console.log('Building .next-e2e ...');
@@ -55,7 +94,9 @@ if (forPlaywright && !process.env.CI && (await answers(first.url))) {
 // Each server is its own process group, so one signal reaches `next` and not
 // only the `npm` that started it.
 const children: ChildProcess[] = [];
+let wroteMarker = false;
 function stopAll(code: number): never {
+  if (wroteMarker) rmSync(MARKER, { force: true });
   for (const child of children) {
     try {
       if (child.pid) process.kill(-child.pid, 'SIGTERM');
@@ -84,6 +125,10 @@ const results = await Promise.allSettled(
       env: { ...process.env, ...server.env },
     });
     children.push(child);
+    if (!wroteMarker) {
+      writeFileSync(MARKER, JSON.stringify({ pid: process.pid, checkout: process.cwd() }));
+      wroteMarker = true;
+    }
     child.on('exit', (code) => {
       console.error(`${server.url}  exited (${code}); stopping the rest`);
       stopAll(1);

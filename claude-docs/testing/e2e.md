@@ -126,10 +126,13 @@ line per server and waits; stop it with Ctrl-C. While it is up, `npm run e2e`
 and `npm run test:stories` attach to the servers (`reuseExistingServer`, on
 whenever `CI` is unset), which skips the build and the boots. Nothing watches
 the code, so after a change stop it and start it again, which rebuilds; a run
-against servers left over from older code tests that older code. The servers
-are shared by every checkout on the machine, because the ports are fixed: a
-run from another worktree attaches to them and tests this checkout's build, so
-stop them before switching.
+against servers left over from older code tests that older code. The ports are fixed, so
+only one checkout can hold them. The script writes
+`.reports/e2e-servers/owner.json` (its pid and checkout) when it starts
+servers, and a run attaches only when that file names this checkout and a live
+process. When something else answers on the first port, the script exits
+non-zero before building and prints the port and the answering server's
+`Server` header; stop that server, or set another `E2E_PORT_BASE`.
 
 ### The two extra servers
 
