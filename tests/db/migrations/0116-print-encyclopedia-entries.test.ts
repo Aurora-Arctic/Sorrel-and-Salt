@@ -60,7 +60,6 @@ function jujubeOnly(): LoadedCompendium {
     shards: [
       { name: 'compendium', sources: COMPENDIUM.sources, entries: files.map((file) => file.entry) },
     ],
-    unaudited: [],
   };
 }
 

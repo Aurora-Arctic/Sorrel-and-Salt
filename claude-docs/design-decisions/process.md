@@ -220,7 +220,7 @@ The owner wants:
 | 12  | Split status gate: the seed writes `approved` only; CI fails a `draft` file on staging/main and any `approved` file breaking a rule; `needs-review` is allowed anywhere and is the owner's queue.                                                           |
 | 13  | A refused entry is skipped and the rest of the run applies; the run exits 1 at the end **and a dev is told** (see D, "Reporting").                                                                                                                          |
 | 14  | **A keeper or curator editing an entry on the site marks it reviewed**; they can switch it back to "needs review" with the control.                                                                                                                         |
-| 15  | Converted citations carry `nameBasis: unaudited` under a shrink-only ratchet list.                                                                                                                                                                          |
+| 15  | The seed's files accept `nameBasis: stated` and `resolved` only.                                                                                                                                                                                            |
 | 16  | The seven per-shard docs move to `claude-docs/archive/` in the cutover PR.                                                                                                                                                                                  |
 
 **Assumption stated for the owner (from 14):** an `overwriteEditor` seed update that lands **clears** the curator mark, because the seed is not a curator and the content is no longer what was reviewed. Correct me at review if you want it kept.
@@ -259,11 +259,11 @@ The owner wants:
 - Key order in a file is free; the converter writes one fixed order with `status` first.
 - `supports` vocabulary = `CompendiumEntryField` / `CompendiumVariantField` with `colours` in place of `colors`; `name` is the H1.
 - **Citation provenance (the formal-name rule, per citation):**
-  - `nameBasis: stated | resolved | unresolved | unaudited`.
+  - `nameBasis: stated | resolved | unresolved`.
   - `stated`: the source prints this entry's formal name under the cited heading.
   - `resolved`: the source heads a common name; `headedAs` (required) is that heading and `resolvedBy` (required, a registered source handle other than the citing one) is the authority that maps the heading to exactly this formal name.
   - `unresolved`: doubt remains; blocks `approved`, and the doubt is written under `#### Questions for the Curator`.
-  - `unaudited`: conversion only (F, ratchet).
+  - `unaudited`: not accepted in a seed file.
   - Required on every citation of an entry that has a `canonicalName`; entries without one are exempt.
 
 #### Sources
@@ -348,7 +348,7 @@ New:
 - **Status gate (decision 12):** seed writes `approved` only; CI guard test fails `draft` on staging/main (branch from `GITHUB_BASE_REF`/`GITHUB_REF`), fails any rule-breaking `approved` file, allows `needs-review`.
 - **`seedUpdate`:** if present it must equal the current hash (stale = CI failure: re-run `seed:mark` or remove it). `overwriteEditor` only beside `seedUpdate`, only `true`.
 - **`nameBasis`:** required on every citation when `canonicalName` is set; `resolved` needs `headedAs` and a registered `resolvedBy` ≠ the citing source; `unresolved` forbids `approved`.
-- **Legacy ratchet (decision 15):** `unaudited` accepted only for files listed in `compendium/unaudited.txt`, written once by the converter; a listed file with no `unaudited` citation fails (stale list); the list may only shrink. A test asserts the count never rises (sweep-task rule: impossible for new files, absent for legacy).
+- **`unaudited` (decision 15):** a seed file that carries it fails to parse, and the loader reports it by path.
 
 ### G. Curator review
 

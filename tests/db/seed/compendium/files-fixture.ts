@@ -101,7 +101,6 @@ export function loadedOf(
     files: loaded,
     sources,
     shards: [{ name: 'compendium', sources, entries: loaded.map((file) => file.entry) }],
-    unaudited: [],
     issues: [],
   };
 }
