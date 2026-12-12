@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 and MC.84 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1748,6 +1748,21 @@ _Acceptance criteria:_
 - The three branches are gone from the Neon console.
 - `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
 - `npm run format:check` and `npm run lint` pass.
+
+**MC.84 — Bring The Brand Doc Into The Repo** · 2h
+
+_Story:_ As the site's owner, I want the brand Doc's content in the repo, so that every later decision updates one source and the Doc no longer goes out of date.
+
+Applies the decisions D6 to D17 recorded under MC.72 → MC.74. Items still open stay marked open.
+
+_Acceptance criteria:_
+
+- The messaging framework is a new section, "What we say about the site", in `claude-docs/voice.md`. It holds the lede, the second line, the statement, and the 48-word and 160-word descriptions
+- The curator writing guide's rules that `claude-docs/voice.md` lacks are added to it, each written once, including "a safety note is a full statement, never a command or a fragment" and "write %, not per cent"
+- The four wordmark rules are in `claude-docs/styling.md`
+- The beta recruitment kit and the social and announcement drafts are in a new folder, `claude-docs/brand/`, and its README says the folder is outside the rule that a doc holds only what a feature needs
+- Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
+- No fact is written in two places
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
