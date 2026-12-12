@@ -191,7 +191,8 @@ test(
 test(
   'only the pane scrolls while it is open, and its Close scrolls away with the content',
   { tag: '@story-85' },
-  async ({ page }) => {
+  async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Mouse wheel is not supported in mobile WebKit');
     await page.setViewportSize({ width: PHONE_WIDTH, height: 844 });
     const pane = await longSpell(page, 'story-85-lock');
     const close = pane.getByRole('button', { name: 'Close' });

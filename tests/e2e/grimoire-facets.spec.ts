@@ -160,7 +160,9 @@ const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
 test('at 375px the page behind the open Filters sheet does not scroll, and scrolls again once it shuts', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'Mouse wheel is not supported in mobile WebKit');
   await page.setViewportSize({ width: PHONE_WIDTH, height: 500 });
   const coven = await seedLongGrimoire(page, 'Fixture Coven Scroll', 'grimoire-scroll.test');
   await page.goto(`/coven/${coven.slug}/grimoire`);
