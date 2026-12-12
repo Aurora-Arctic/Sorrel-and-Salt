@@ -1,0 +1,15 @@
+# Findings of the full-history scan that are not secrets, one fingerprint per
+# line (commit:file:rule:line). The scanner's own config is .gitleaks.toml.
+
+# A made-up token in a test fixture.
+4e9786a0fbe2c1aa4a2828b7325aaaa8cf88e5f2:tests/lib/jobs/run-arguments.test.ts:generic-api-key:56
+
+# The alphabet the printed-card token is drawn from, a public constant.
+c3f04fe85f1445671ebe6579e192b37ec5de025e:src/lib/invitation-token.ts:generic-api-key:15
+
+# Content hashes in compendium/.converted-hashes.json, a file to be deleted once production has adopted them.
+3154e80479470ddfb84d6ead1197029e071cd159:compendium/.converted-hashes.json:generic-api-key:30
+3154e80479470ddfb84d6ead1197029e071cd159:compendium/.converted-hashes.json:generic-api-key:309
+
+# An Asana project id in a one-off migration script; the project is archived and the id grants nothing.
+338e5854855437c11c0475dc2027ed3e86a59e83:scripts/migrate-asana-to-github.mjs:asana-client-id:41
