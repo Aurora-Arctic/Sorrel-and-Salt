@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Brugmansia
-safetyNotes: Every part of Brugmansia is potentially poisonous, the seeds and leaves especially. Its tropane alkaloids (scopolamine, hyoscyamine and others) can cause delirium, hallucinations, confusion, a fast heartbeat, paralysis of smooth muscle and death. Internal use carries inherent dangers.
+safetyNotes: Every part of Brugmansia is potentially poisonous, the seeds and leaves especially. Its tropane alkaloids (scopolamine, hyoscyamine, and others) can cause delirium, hallucinations, confusion, a fast heartbeat, paralysis of smooth muscle and death. Internal use carries inherent dangers.
 toxic: true
 categories:
   - Divination
@@ -31,16 +31,15 @@ variants:
           - safetyNotes
           - toxic
   - form: Flower
-    description: The flowers are long, pendulous trumpets in white, yellow, pink, orange, green or red. Most have a strong, pleasing scent, most noticeable in the evening, and may be single, double or more.
+    description: The flowers are long, pendulous trumpets in white, yellow, pink, orange, green, or red. Most have a strong, pleasing scent, most noticeable in the evening, and may be single, double or more.
     references:
       - source: wikipedia-brugmansia
         nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: ff1706f56a9b943d32a744642590dcb312bf81f4e1c1049ccbf0c56e19b3b332
 ---
 
 # Angel's Trumpet
 
-Brugmansia is a genus of seven species of woody trees and shrubs in the nightshade family, Solanaceae, with large, fragrant, pendulous trumpet-shaped flowers in white, yellow, pink, orange, green or red, which give the angel's trumpets their name. Unlike the related Datura, nicknamed devil's trumpet, their fruit carries no spines. All seven species are known only in cultivation or as escapes from it, and no wild plant has been confirmed, so the IUCN Red List lists them as Extinct in the Wild. Indigenous cultures of South America have used them in medicines, mostly as external poultices, tinctures and ointments, and as an entheogen, a plant taken in religious and spiritual ceremonies. The Urarina use Brugmansia in their rituals. The plant is dangerous: every part is potentially poisonous, and its tropane alkaloids can cause delirium, hallucinations and death.
+Brugmansia is a genus of seven species of woody trees and shrubs in the nightshade family, Solanaceae, with large, fragrant, pendulous trumpet-shaped flowers in white, yellow, pink, orange, green, or red, which give the angel's trumpets their name. Unlike the related Datura, nicknamed devil's trumpet, their fruit carries no spines. All seven species are known only in cultivation or as escapes from it, and no wild plant has been confirmed, so the IUCN Red List lists them as Extinct in the Wild. Indigenous cultures of South America have used them in medicines, mostly as external poultices, tinctures, and ointments, and as an entheogen, a plant taken in religious and spiritual ceremonies. The Urarina use Brugmansia in their rituals. The plant is dangerous: every part is potentially poisonous, and its tropane alkaloids can cause delirium, hallucinations, and death.

@@ -34,9 +34,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b1d16a0d4193abb309c31b35ec8b4158afa4a8a72495a8b83a5dc36527bd6386
 ---
 
 # Achiote
 
-Achiote, Bixa orellana, is a shrub or small evergreen tree native to Mexico and Central and South America, now grown in many countries. Clusters of white or pink flowers, like single wild roses, give way to spiny red-brown pods, each holding 30 to 45 cone-shaped seeds coated in a waxy blood-red aril. That coating is the source of annatto, an orange-red dye and condiment whose colour is mostly bixin, which is red, with some norbixin, which is yellow. Indigenous peoples of North, Central and South America used the seeds to make red body paint and lipstick, which earned the plant the name lipstick tree. The page records body, face and hair paint worn for decoration or as omens to ward off evil spirits and illnesses, and says the Aztecs apparently used the pigment as red ink for manuscripts. The ground seeds also season dishes across Latin America, the Caribbean and the Philippines.
+Achiote, Bixa orellana, is a shrub or small evergreen tree native to Mexico and Central and South America, now grown in many countries. Clusters of white or pink flowers, like single wild roses, give way to spiny red-brown pods, each holding 30 to 45 cone-shaped seeds coated in a waxy blood-red aril. That coating is the source of annatto, an orange-red dye and condiment whose colour is mostly bixin, which is red, with some norbixin, which is yellow. Indigenous peoples of North, Central, and South America used the seeds to make red body paint and lipstick, which earned the plant the name lipstick tree. The page records body, face, and hair paint worn for decoration or as omens to ward off evil spirits and illnesses, and says the Aztecs apparently used the pigment as red ink for manuscripts. The ground seeds also season dishes across Latin America, the Caribbean, and the Philippines.

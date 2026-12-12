@@ -126,10 +126,8 @@ variants:
           - form
           - toxic
           - safetyNotes
-seedUpdate: 5d9ff3486fd9fad57f96f6383e9222ee2345a326fb63e6c6f1150044e1b0c54d
-overwriteEditor: true
 ---
 
 # Blue Flag
 
-Blue flag is a North American iris of sedge meadows, marshes and streambanks in the eastern United States and Canada. Wikipedia lists harlequin blueflag, larger blue flag, northern blue flag and poison flag among its common names, and purple iris in Great Britain and Ireland. Cunningham calls it feminine, with Venus and water, and lists money. He has the root carried for financial gain and placed in cash registers to increase business. Kynes names blue flag within her Iris heading, which also covers the common flag iris and the yellow iris, and gives prosperity and money for blue flag alone. Her other powers, her signs, her deities and her water element are given for the whole heading. Cunningham, Kynes, Wikipedia and the American Herbal Products Association all record hazards, set out in the safety notes.
+Blue flag is a North American iris of sedge meadows, marshes, and streambanks in the eastern United States and Canada. Wikipedia lists harlequin blueflag, larger blue flag, northern blue flag, and poison flag among its common names, and purple iris in Great Britain and Ireland. Cunningham calls it feminine, with Venus and water, and lists money. He has the root carried for financial gain and placed in cash registers to increase business. Kynes names blue flag within her Iris heading, which also covers the common flag iris and the yellow iris, and gives prosperity and money for blue flag alone. Her other powers, her signs, her deities, and her water element are given for the whole heading. Cunningham, Kynes, Wikipedia, and the American Herbal Products Association all record hazards, set out in the safety notes.

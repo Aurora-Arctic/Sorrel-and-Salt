@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Caulophyllum thalictroides
-safetyNotes: In high doses, as when used as an abortifacient, it can cause symptoms like nicotine poisoning, including nausea, vomiting, headache, dizziness, muscle fasciculations, a fast heartbeat, hypertension, seizure and respiratory failure.
+safetyNotes: In high doses, as when used as an abortifacient, it can cause symptoms like nicotine poisoning, including nausea, vomiting, headache, dizziness, muscle fasciculations, a fast heartbeat, hypertension, seizure, and respiratory failure.
 toxic: true
 references:
   - source: wikipedia-caulophyllum-thalictroides

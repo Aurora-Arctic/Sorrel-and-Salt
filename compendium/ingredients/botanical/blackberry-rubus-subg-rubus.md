@@ -105,7 +105,7 @@ references:
       - description
 variants:
   - form: Berry
-    description: The ripe fruit goes into jams, jellies, pies, wine and liqueurs, and the London Pharmacopoeia of 1696 counted the berries a great cordial. In magic Cunningham uses them, like the leaves, in wealth spells; Kynes suggests eating a handful before magical work to go deeper in consciousness, and dressing candles with the juice when contacting spirits. She notes that Bretons often left them uneaten, since the faeries resented people taking their magical fruit.
+    description: The ripe fruit goes into jams, jellies, pies, wine, and liqueurs, and the London Pharmacopoeia of 1696 counted the berries a great cordial. In magic Cunningham uses them, like the leaves, in wealth spells; Kynes suggests eating a handful before magical work to go deeper in consciousness, and dressing candles with the juice when contacting spirits. She notes that Bretons often left them uneaten, since the faeries resented people taking their magical fruit.
     colours:
       - black
     references:
@@ -177,7 +177,7 @@ variants:
           - form
           - description
   - form: Stem
-    description: A bramble cane that arches over and roots its tip makes a loop credited with healing. Cunningham has the sufferer crawl backwards and then forwards through it three times, east to west, against boils, rheumatism and whooping cough; Grieve records children passed through it for hernia, and Northcote cites Markham drawing shrew-struck cattle under one. Kynes makes a wreath of prickly canes for protection, as one was hung in the rafters of a Guernsey barn to scratch any witch flying in, and notes canes laid on English graves to keep the dead in place.
+    description: A bramble cane that arches over and roots its tip makes a loop credited with healing. Cunningham has the sufferer crawl backwards and then forwards through it three times, east to west, against boils, rheumatism, and whooping cough; Grieve records children passed through it for hernia, and Northcote cites Markham drawing shrew-struck cattle under one. Kynes makes a wreath of prickly canes for protection, as one was hung in the rafters of a Guernsey barn to scratch any witch flying in, and notes canes laid on English graves to keep the dead in place.
     references:
       - source: cunningham-herbs
         locator: under "Blackberry"
@@ -227,9 +227,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b75772d924fd78b45f75a6f5058b29b1eec946729657bfd3a3117ff177a22cea
 ---
 
 # Blackberry
 
-Blackberries are the fruit of a large and tangled group of brambles in the rose family, more than 375 species; because they hybridise freely and include many closely related microspecies, botanists have often grouped them as aggregates. They are native across Europe, north-west Africa, the temperate west and centre of Asia, and both Americas. The plant is a perennial whose arching, prickly canes live two years, flowering and fruiting in the second, with white to pink five-petalled flowers; the fruit is not a true berry but a cluster of small drupelets, red before it turns black. Grieve derives 'bramble' from an old word for prickly. People have eaten blackberries for a very long time: a Danish bog body about 2,500 years old had them in her stomach. Folklore in Britain and Ireland forbids picking them after 11 October, Old Michaelmas Day, by which time a púca or the devil is said to have spoiled them, and some traditions say Christ was crowned with bramble thorns. Culpeper places it under Venus, in Aries. Cunningham says it was sacred to old Pagan gods and that some Wiccans bake blackberry pies at Lughnasadh for the harvest; in magic it serves healing, protection and wealth.
+Blackberries are the fruit of a large and tangled group of brambles in the rose family, more than 375 species; because they hybridise freely and include many closely related microspecies, botanists have often grouped them as aggregates. They are native across Europe, north-west Africa, the temperate west and centre of Asia, and both Americas. The plant is a perennial whose arching, prickly canes live two years, flowering and fruiting in the second, with white to pink five-petalled flowers; the fruit is not a true berry but a cluster of small drupelets, red before it turns black. Grieve derives 'bramble' from an old word for prickly. People have eaten blackberries for a very long time: a Danish bog body about 2,500 years old had them in her stomach. Folklore in Britain and Ireland forbids picking them after 11 October, Old Michaelmas Day, by which time a púca or the devil is said to have spoiled them, and some traditions say Christ was crowned with bramble thorns. Culpeper places it under Venus, in Aries. Cunningham says it was sacred to old Pagan gods and that some Wiccans bake blackberry pies at Lughnasadh for the harvest; in magic it serves healing, protection, and wealth.
