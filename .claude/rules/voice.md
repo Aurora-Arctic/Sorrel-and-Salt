@@ -62,6 +62,10 @@ Each of these has one home. Read it there.
 - **It sits beside the plain sentence and never replaces it.**
 - **Never in a refusal, a failure message, a safety note, or a legal document.**
 
+## A failure message
+
+- **A failure message names what was not done, then says "Try again."**: "The spell was not saved. Try again." It has no "Please" and no apology. A caller builds the sentence with `notDone` (`src/lib/graphql-failure.ts`) and hands it to the mechanism as its `fallback`; the server's own message still wins. Where there is nothing to try again with, `notDone` takes the step in place of "Try again.".
+
 ## Capitals
 
 - **Compendium, Ingredients, and Grimoire take a capital when they name a part of the site**: "the Compendium is open to all". A coven's own ingredients and grimoire, as things it holds, are lower case, and so is "coven". The help entries are the model.
