@@ -117,7 +117,7 @@ variants:
         supports:
           - substitutes
   - form: Oil
-    description: Almond oil is pressed from the dried kernels of sweet and bitter almonds alike, though Grieve holds that oil meant for the skin must come from sweet almonds only. Aromatherapists and cosmetic makers use sweet almond oil to carry other oils, and it has long gone into soap and been rubbed on chapped hands; bitter almond oil, which contains benzaldehyde, flavours food and scents perfume. In magic a dab on the third eye opens the awareness for divination or for speaking with spirits.
+    description: Almond oil is pressed from the dried kernels of sweet and bitter almonds alike, though Grieve holds that oil meant for the skin must come from sweet almonds only. Aromatherapists and cosmetic makers use sweet almond oil to carry other oils, and it has long gone into soap and been rubbed on chapped hands. Bitter almond oil, which contains benzaldehyde, flavours food and scents perfume. In magic a dab on the third eye opens the awareness for divination or for speaking with spirits.
     references:
       - source: wikipedia-almond
         nameBasis: stated
@@ -150,10 +150,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 32eaa964ece3acb34f8a299a78050de4607dc7d596e86879c23013416d48d752
-overwriteEditor: true
 ---
 
 # Almond
 
-The almond, Prunus amygdalus, is a deciduous tree of the plum and cherry genus, grouped with the peach in the subgenus Amygdalus, and grows three to four and a half metres tall. Its scented flowers, white to pale pink with five petals, open in early spring ahead of the leaves. The fruit is a drupe: a leathery grey-green hull around a hard shell, inside which lies the edible seed that is commonly called a nut. Wild almonds are mostly bitter, and picking out the sweet kind began the tree's domestication; it was among the first fruit trees farmed, with Early Bronze Age evidence from the Middle East, though its homeland is disputed, placed anywhere from Central Asia and Iran to the lands between Mongolia and Uzbekistan. In the Bible, Aaron's rod put out almond blossom, and the Hebrew name for the tree plays on a word for watching. Greek myth tells of Phyllis, turned into an almond tree, which burst into flower when her returning lover embraced it. The Greeks used crushed almonds in water to stand for the seed of Zeus and scattered them at weddings for fertility, and almonds were long eaten to ward off drunkenness. In magic the nuts, leaves and wood serve prosperity and money spells, climbing the tree is said to bring success in business, a pocketful of almonds is said to lead to treasure, and almond milk is poured as a libation.
+The almond, Prunus amygdalus, is a deciduous tree of the plum and cherry genus, grouped with the peach in the subgenus Amygdalus, and grows three to four and a half metres tall. Its scented flowers, white to pale pink with five petals, open in early spring ahead of the leaves. The fruit is a drupe: a leathery grey-green hull around a hard shell, inside which lies the edible seed that is commonly called a nut. Wild almonds are mostly bitter, and picking out the sweet kind began the tree's domestication. It was among the first fruit trees farmed, with Early Bronze Age evidence from the Middle East, though its homeland is disputed, placed anywhere from Central Asia and Iran to the lands between Mongolia and Uzbekistan. In the Bible, Aaron's rod put out almond blossom, and the Hebrew name for the tree plays on a word for watching. Greek myth tells of Phyllis, turned into an almond tree, which burst into flower when her returning lover embraced it. The Greeks used crushed almonds in water to stand for the seed of Zeus and scattered them at weddings for fertility. Grieve says the ancients valued almonds chiefly for preventing drunkenness. Cunningham says the nuts, leaves, and wood are used in prosperity and money spells. Cunningham says climbing the tree is said to bring success in business. A pocketful of almonds is said to lead to treasure. Almond milk is poured as a libation.
