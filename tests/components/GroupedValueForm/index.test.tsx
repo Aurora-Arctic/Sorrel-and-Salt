@@ -1,4 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
 import GroupedValueForm from '@/components/GroupedValueForm';
@@ -853,5 +855,13 @@ describe('GroupedValueForm, its undo and redo', () => {
     ));
 
     expect(screen.getByRole('button', { name: 'Undo' }).closest('form')).toBeNull();
+  });
+});
+
+describe('GroupedValueForm’s character counts', () => {
+  it('counts down to the name’s limit as it nears it', () => {
+    renderForm({ kind: 'category', groups: CATEGORY_GROUPS });
+
+    expectCountNearLimit(name(), TITLE_MAX_LENGTH);
   });
 });

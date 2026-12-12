@@ -1,4 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import { describe, expect, it } from 'vitest';
 import type { SpellBuilderProps, SpellBuilderSpell } from '@/components/SpellBuilder/types';
 import type {
@@ -270,5 +272,14 @@ describe('the spell builder’s step text', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove Testwort' }));
     expect(rows()).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Add Instruction' })).toHaveFocus();
+  });
+});
+
+describe('the spell builder’s step text, its character count', () => {
+  it('counts down to an instruction’s limit as it nears it', () => {
+    renderBuilder();
+    addStep();
+
+    expectCountNearLimit(instructions()[0], TEXT_MAX_LENGTH);
   });
 });
