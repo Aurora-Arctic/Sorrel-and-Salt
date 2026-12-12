@@ -7,7 +7,7 @@ import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import ConfirmDialog from '../ConfirmDialog';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import CovenChoice from './lazy-coven-choice';
 import type { CupboardQuestionProps, CupboardWritesOptions, CupboardWrites } from './types';
 import { covenPath } from '@/lib/coven-path';
@@ -131,6 +131,7 @@ export function useCupboardWrites({
       else refresh();
     },
     onRefused: refused,
+    fallback: notDone('The ingredient', 'removed'),
   });
   const makeOurs = useMutation({
     mutationFn: () => graphqlRequest(MakeItOursDocument, { workspaceId, ingredientId }),
@@ -138,7 +139,8 @@ export function useCupboardWrites({
       const href = covenPath(covenSlug, 'ingredients', entry.id);
       navigate(href as Route);
     },
-    onError: (error) => refused(failureMessage(error)),
+    onError: (error) =>
+      refused(failureMessage(error, notDone('The ingredient', "made your coven's own"))),
   });
   return {
     remove: {

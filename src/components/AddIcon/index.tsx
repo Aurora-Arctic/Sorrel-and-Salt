@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useEffect, useRef, useState } from 'react';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { useClickFeedback } from '../ClickFeedback';
 import { useFade } from '../ClickFeedback/fade';
@@ -62,7 +62,7 @@ const AddIcon = ({
       refresh();
     },
     // No fields of its own, so the reader always answers with an alert.
-    onError: (error) => feedback.report(failureMessage(error)),
+    onError: (error) => feedback.report(failureMessage(error, notDone('The ingredient', 'added'))),
   });
   const refused = add.isError;
   useEffect(() => {

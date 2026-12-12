@@ -7,6 +7,7 @@ import { amountOf } from '@/lib/quantity';
 import { graphql } from '@/lib/graphql-document';
 
 import { graphqlQuery } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { headingOf } from '../IngredientEntry/details-parts';
 import { detailsHeading, detailsMarks } from '../IngredientEntry/details';
 import { pendingHeading } from './quick-look-head';
@@ -184,7 +185,11 @@ export function DuplicateQuickLook({
   if (error) {
     return (
       <Modal {...pendingHeading(entry, false)} onClose={onClose} returnTo={returnTo}>
-        <ReadFailure error={error} onRetry={() => void refetch()} />
+        <ReadFailure
+          error={error}
+          onRetry={() => void refetch()}
+          fallback={notDone('The ingredient', 'loaded')}
+        />
       </Modal>
     );
   }

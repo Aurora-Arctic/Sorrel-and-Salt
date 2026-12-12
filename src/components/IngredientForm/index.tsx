@@ -5,7 +5,7 @@ import { useOnEachSubmit } from './on-submit';
 import { createPortal, flushSync } from 'react-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, placeServerIssues } from '../../lib/graphql-failure';
+import { failureMessage, notDone, placeServerIssues } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { BinButton } from '../IconTip';
 import { ConfirmQuestion, useModalHeaderNote } from '../Modal';
@@ -107,6 +107,15 @@ const isPanelState = (name: string): boolean => /(^|\.)referencePanelOpen$/.test
 
 /** The error path of the refusal when a write would end another entry's redirect. */
 const END_REDIRECT = 'endRedirect';
+
+const INGREDIENT_NOT_SAVED = notDone('The ingredient', 'saved');
+const REVIEW_MARK_AFTER_SAVE = 'The ingredient was saved, but the review mark was not. Try again.';
+
+/** The sentence for a review mark refused after its entry was saved: the server's own words behind a prefix, else a fixed sentence. */
+const reviewMarkRefusal = (error: unknown): string => {
+  const said = failureMessage(error, '');
+  return said ? `Saved, but the review mark was not: ${said}` : REVIEW_MARK_AFTER_SAVE;
+};
 
 const IngredientForm = ({
   workspaceId,
@@ -325,7 +334,7 @@ const IngredientForm = ({
           await graphqlRequest(SetCompendiumEntryReviewedDocument, { id: row.id, reviewed });
           setReviewedSaved(reviewed);
         } catch (error) {
-          reviewRefusal = `Saved, but the review mark was not: ${failureMessage(error)}`;
+          reviewRefusal = reviewMarkRefusal(error);
         }
       }
       if (mirror) clearMirror(mirror);
@@ -360,11 +369,16 @@ const IngredientForm = ({
       // setError, as the resolver's own errors are set: the next submit or an
       // edit to the field clears them the same way. The end-redirect refusal is a
       // question rather than an error: it asks before the save goes again.
-      placeServerIssues(error, setError, ({ path, message }) => {
-        if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
-        setQuestion({ message, input });
-        return false;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        ({ path, message }) => {
+          if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
+          setQuestion({ message, input });
+          return false;
+        },
+        INGREDIENT_NOT_SAVED,
+      );
       return false;
     }
   };
@@ -402,7 +416,7 @@ const IngredientForm = ({
       return true;
     } catch (error) {
       // Nothing sent comes from the name now, so every issue is said at the form's head.
-      placeServerIssues(error, setError, () => undefined);
+      placeServerIssues(error, setError, () => undefined, notDone('The ingredient', 'added'));
       return false;
     }
   };
@@ -487,11 +501,16 @@ const IngredientForm = ({
       });
     } catch (error) {
       if (error instanceof GraphQLClientError && !(error instanceof StaleWriteError)) {
-        placeServerIssues(error, setError, ({ path, message }) => {
-          if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
-          setQuestion({ message, input: toInput(sent.fields) });
-          return false;
-        });
+        placeServerIssues(
+          error,
+          setError,
+          ({ path, message }) => {
+            if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
+            setQuestion({ message, input: toInput(sent.fields) });
+            return false;
+          },
+          INGREDIENT_NOT_SAVED,
+        );
       }
       throw error;
     }
@@ -503,7 +522,7 @@ const IngredientForm = ({
         });
         setReviewedSaved(sent.reviewed);
       } catch (error) {
-        setRefusal('Saved, but the review mark was not: ' + failureMessage(error));
+        setRefusal(reviewMarkRefusal(error));
       }
     }
     if (shownField) setShownSaved(sent.shown);
@@ -934,6 +953,7 @@ const IngredientForm = ({
                     busyLabel="Saving Ingredient"
                     busy={mutation.isPending}
                     onConfirm={endRedirect}
+                    fallback={INGREDIENT_NOT_SAVED}
                     onKeep={() => setQuestion(null)}
                   />
                 ) : (
@@ -949,6 +969,7 @@ const IngredientForm = ({
                     details={compendium && entry ? <DeleteUsers id={entry.id} /> : undefined}
                     busy={remove.isPending}
                     onConfirm={confirmDelete}
+                    fallback={notDone('The ingredient', 'deleted')}
                     onKeep={() => setDeleting(false)}
                     onRefused={(message) => {
                       setDeleting(false);

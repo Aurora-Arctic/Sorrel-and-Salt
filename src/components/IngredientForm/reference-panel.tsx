@@ -26,7 +26,7 @@ import type {
   SavedReference,
 } from './types';
 import { useReportPanelChanges } from './panel-changes';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import { CreateReferenceDocument, UpdateReferenceDocument, ReferenceDocument } from './documents';
 import {
   EMPTY_REFERENCE,
@@ -147,11 +147,18 @@ function PanelForm({
       onSaved(await mutation.mutateAsync(input));
     } catch (error) {
       const visible = shownFor(kind);
-      placeServerIssues(error, setError, ({ path: [field, ...rest] }) => {
-        if (rest.length > 0) return undefined;
-        if (field === 'kind') return 'kind';
-        return visible.has(field as ReferenceFieldName) ? (field as ReferenceFieldName) : undefined;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        ({ path: [field, ...rest] }) => {
+          if (rest.length > 0) return undefined;
+          if (field === 'kind') return 'kind';
+          return visible.has(field as ReferenceFieldName)
+            ? (field as ReferenceFieldName)
+            : undefined;
+        },
+        notDone('The reference', 'saved'),
+      );
     }
   };
   const submit = () => void handleSubmit(save)();
