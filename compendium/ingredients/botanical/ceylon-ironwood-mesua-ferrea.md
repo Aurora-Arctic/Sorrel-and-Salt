@@ -12,6 +12,8 @@ folkNames:
   - Nahor
   - Naagappoo
   - Vagai
+categories:
+  - Fertility
 references:
   - source: wikipedia-mesua-ferrea
     locator: lead; vernacular names; wood; uses; Theravada paragraph
@@ -21,6 +23,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: enthoven-1923-folklore-of-bombay
+    locator: p. 290
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Wood
     references:
@@ -28,6 +35,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 0f48ed58359592c53eddcec479d99dae19e8aceeade176cc583818913bcec557
 ---
 
 # Ceylon Ironwood

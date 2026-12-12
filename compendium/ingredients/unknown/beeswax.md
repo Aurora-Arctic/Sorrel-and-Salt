@@ -1,18 +1,24 @@
 ---
 status: approved
 nomenclature: unknown
+categories:
+  - Hexing
 references:
   - source: wikipedia-beauty-and-cosmetics-in-ancient-egypt
     supports:
       - nomenclature
       - description
+  - source: puckett-1926-folk-beliefs-southern-negro
+    locator: p. 244, Chapter IV, section "Images"
+    supports:
+      - categories
 variants:
   - form: Wax
     references:
       - source: wikipedia-beauty-and-cosmetics-in-ancient-egypt
         supports:
           - form
-seedUpdate: eb087ebe0638ead7dd617db89ebf101fb51a10c1084779e4d1b98589417af14d
+seedUpdate: 828aa888488b012be14b38adcb8f555a948cb1696fb0f0d56c163ed7ef48e4fb
 overwriteEditor: true
 ---
 

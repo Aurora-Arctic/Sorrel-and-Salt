@@ -6,6 +6,8 @@ folkNames:
   - bible hyssop
   - Biblical-hyssop
   - Lebanese oregano
+categories:
+  - Snake Repelling
 references:
   - source: wikipedia-origanum-syriacum
     locator: lead
@@ -16,6 +18,13 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: crowfoot-baldensperger-1932-from-cedar-to-hyssop
+    locator: p. 77
+    nameBasis: resolved
+    headedAs: Za'tar (Origanum maru, L.)
+    resolvedBy: wikipedia-origanum-syriacum
+    supports:
+      - categories
 variants:
   - form: Leaf
     references:
@@ -24,6 +33,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: a79a9e1cd8557cf9a76ca82496fdcf2fec8510d2fa25a642dffcd513a6cf6955
 ---
 
 # Syrian Oregano

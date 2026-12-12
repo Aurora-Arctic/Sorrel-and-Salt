@@ -13,6 +13,9 @@ folkNames:
   - Rudraksha
 deities:
   - Shiva
+categories:
+  - Warding
+  - Banishing
 references:
   - source: wikipedia-elaeocarpus-angustifolius
     locator: lead; Etymology; Uses; Taxonomy
@@ -23,6 +26,13 @@ references:
       - folkNames
       - deities
       - colours
+  - source: gupta-plant-myths-and-traditions-in-india
+    locator: scan leaf 34, which shows no printed page number
+    nameBasis: resolved
+    headedAs: ELAEOCARPUS GANITRUS
+    resolvedBy: wikipedia-elaeocarpus-angustifolius
+    supports:
+      - categories
 variants:
   - form: Seed
     references:
@@ -36,6 +46,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 53ee95aeadf76d0e3408c2f6a2434ac0c39969d86693f62377dbb15679979ed9
 ---
 
 # Rudraksha

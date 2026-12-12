@@ -1,18 +1,32 @@
 ---
 status: approved
 nomenclature: unknown
+categories:
+  - Warding
+  - Protection
+  - Healing
 references:
   - source: wikipedia-bdellium
     supports:
       - name
       - nomenclature
       - description
+  - source: sushruta-samhita-bhishagratna-v1
+    locator: about pp. 40-41, Sutrasthanam, chapter V
+    supports:
+      - categories
+  - source: bloomfield-1897-hymns-of-the-atharva-veda
+    locator: about p. 40, hymn XIX, 38
+    supports:
+      - categories
 variants:
   - form: Resin
     references:
       - source: wikipedia-bdellium
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 0acf3fa60fac1858cd36e351d7b0ee9e126d55293d598db9f6204d513635159f
 ---
 
 # Bdellium

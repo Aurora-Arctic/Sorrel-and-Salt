@@ -4,6 +4,9 @@ nomenclature: botanical
 canonicalName: 'Tarchonanthus camphoratus'
 folkNames:
   - 'Leleshwa'
+categories:
+  - Warding
+  - Luck
 references:
   - source: wikipedia-tarchonanthus-camphoratus
     nameBasis: stated
@@ -12,6 +15,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: prota4u-tarchonanthus-camphoratus
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Leaf
     references:
@@ -19,6 +27,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 8903439050c8a4a6ee32a084fb46f944e178f8e146d2a3287dc4afc6a72257aa
 ---
 
 # Camphor Bush

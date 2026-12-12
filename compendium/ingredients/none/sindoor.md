@@ -9,6 +9,9 @@ deities:
   - Parvati
   - Shiva
   - Krishna
+categories:
+  - Banishing
+  - Luck
 references:
   - source: wikipedia-sindoor
     locator: lead; Composition; History; Culture
@@ -18,12 +21,22 @@ references:
       - deities
       - colours
       - safetyNotes
+  - source: dubois-1906-hindu-manners
+    locator: about p. 148
+    supports:
+      - categories
+  - source: russell-1916-tribes-and-castes-central-provinces-v4
+    locator: about p. 99
+    supports:
+      - categories
 variants:
   - form: Powder
     references:
       - source: wikipedia-sindoor
         supports:
           - form
+overwriteEditor: true
+seedUpdate: d69f431a2cca667c23afce85a4c886e1e37207079ea75f04209ba0fcc8da6b96
 ---
 
 # Sindoor

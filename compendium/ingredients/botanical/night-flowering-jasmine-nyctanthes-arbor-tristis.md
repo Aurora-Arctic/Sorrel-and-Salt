@@ -18,6 +18,9 @@ deities:
   - Durga
   - Krishna
   - Indra
+categories:
+  - Purification
+  - Peace
 references:
   - source: wikipedia-nyctanthes-arbor-tristis
     locator: lead; Uses; Culture; taxobox
@@ -28,6 +31,11 @@ references:
       - folkNames
       - deities
       - colours
+  - source: era-buragohain-sivasagar-2026
+    locator: p. 11, table
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -41,6 +49,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: b457279fbb8ca2ce4b028f59683928bc593c53243d6ab01ae13485924eb5cdab
 ---
 
 # Night-Flowering Jasmine

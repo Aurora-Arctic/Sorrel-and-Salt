@@ -12,6 +12,8 @@ folkNames:
   - Guruchi
   - Amrita
   - Heart-Leaved Moonseed
+categories:
+  - Healing
 references:
   - source: wikipedia-tinospora-cordifolia
     locator: lead; Description; Adverse effects
@@ -23,6 +25,11 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: era-uttarakhand-2022
+    locator: p. 7, Table 2
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Stem
     safetyNotes: Use can lead to potentially fatal herb-induced liver injury.
@@ -34,6 +41,8 @@ variants:
           - form
           - safetyNotes
           - toxic
+overwriteEditor: true
+seedUpdate: 71e3b9c75415d2325b1ab04fdc6e9b0386716fe06086eb61fa5e7411e82af86b
 ---
 
 # Guduchi

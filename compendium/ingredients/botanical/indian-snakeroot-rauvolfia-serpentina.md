@@ -8,6 +8,8 @@ folkNames:
   - Serpentine Wood
   - Sarpagandha
   - Chandrika
+categories:
+  - Banishing
 references:
   - source: wikipedia-rauvolfia-serpentina
     locator: lead; Uses; Potential adverse effects
@@ -17,6 +19,13 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: sushruta-samhita-bhishagratna-v3
+    locator: about pp. 380-382, Uttara-tantra
+    nameBasis: resolved
+    headedAs: Sarpa-gandha
+    resolvedBy: wikipedia-rauvolfia-serpentina
+    supports:
+      - categories
 variants:
   - form: Root
     safetyNotes: Reserpine is associated with vomiting, diarrhoea, dizziness, headache, anxiety and hypersensitivity reactions.
@@ -26,6 +35,8 @@ variants:
         supports:
           - form
           - safetyNotes
+overwriteEditor: true
+seedUpdate: 68bea943fa69d4c9b6e15141b127cc67e9f18022fc2f9b301766110902e70a9a
 ---
 
 # Indian Snakeroot

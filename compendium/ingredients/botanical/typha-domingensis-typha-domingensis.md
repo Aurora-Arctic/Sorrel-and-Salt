@@ -5,6 +5,8 @@ canonicalName: Typha domingensis
 folkNames:
   - southern cattail
   - cumbungi
+categories:
+  - Protection
 references:
   - source: wikipedia-typha-domingensis
     locator: lead
@@ -15,6 +17,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: era-uttarakhand-2022
+    locator: p. 7, Table 2
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -23,6 +30,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 3c33809f7382506730c013a5034f3e3e4ebe4e7929a0fe26fed6ba6b35c263dc
 ---
 
 # Typha domingensis

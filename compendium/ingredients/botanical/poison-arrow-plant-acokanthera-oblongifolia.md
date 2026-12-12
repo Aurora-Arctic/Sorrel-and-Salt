@@ -11,6 +11,8 @@ folkNames:
 colours:
   - 'white'
   - 'pink'
+categories:
+  - Banishing
 references:
   - source: wikipedia-acokanthera-oblongifolia
     nameBasis: stated
@@ -21,6 +23,11 @@ references:
       - folkNames
       - colours
       - safetyNotes
+  - source: prota4u-acokanthera-oblongifolia
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Whole
     references:
@@ -28,6 +35,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: f9e1a99f0916520600c429d635cfc5b71f2364923359a82736c6c886c65fdf0f
 ---
 
 # Poison Arrow Plant

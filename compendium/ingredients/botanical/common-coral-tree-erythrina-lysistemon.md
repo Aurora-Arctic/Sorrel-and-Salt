@@ -11,6 +11,10 @@ folkNames:
   - 'Kanniedood'
   - 'Mokhungwane'
   - 'Mutiti'
+categories:
+  - Luck
+  - Purification
+  - Power
 references:
   - source: wikipedia-erythrina-lysistemon
     nameBasis: stated
@@ -24,6 +28,16 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: plantzafrica-erythrina-lysistemon
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 145, entry 3870
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     references:
@@ -32,6 +46,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 4cd0fedfccd8dd1be8a3be372b8249d74d924d25531034ab365e8724490256d9
 ---
 
 # Common Coral Tree

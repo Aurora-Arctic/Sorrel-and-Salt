@@ -12,6 +12,8 @@ folkNames:
 deities:
   - Hestia
   - Vesta
+categories:
+  - Healing
 references:
   - source: wikipedia-vitex-agnus-castus
     nameBasis: stated
@@ -22,6 +24,13 @@ references:
       - description
       - folkNames
       - deities
+  - source: pliny-natural-history-bostock-riley-v5
+    locator: p. 435, Book XXX, chapter 12
+    nameBasis: resolved
+    headedAs: vitex
+    resolvedBy: wikipedia-vitex-agnus-castus
+    supports:
+      - categories
 variants:
   - form: Berry
     references:
@@ -29,6 +38,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 870d5de00a03b5fdcad8be2ce9924f8ab0262277631392b21fa89c6bb7e827f4
 ---
 
 # Chaste Tree

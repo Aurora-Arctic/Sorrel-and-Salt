@@ -4,6 +4,14 @@ nomenclature: botanical
 canonicalName: 'Boophone disticha'
 safetyNotes: 'The article calls the plants of the genus very poisonous to livestock and says injuries result from the toxicity of Boophone disticha.'
 toxic: true
+categories:
+  - Banishing
+  - Protection
+  - Luck
+  - Nightmare Protection
+  - Divination
+  - Ancestor Work
+  - Rain Magic
 references:
   - source: wikipedia-boophone
     nameBasis: stated
@@ -13,6 +21,37 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: prota4u-boophone-disticha
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: hutchings-1996-zulu-medicinal-plants
+    locator: p. 49, entry 1168
+    nameBasis: resolved
+    headedAs: Boophane disticha
+    resolvedBy: wikipedia-boophone
+    supports:
+      - categories
+  - source: van-wyk-gericke-2000-peoples-plants
+    locator: pp. 156, 164
+    nameBasis: resolved
+    headedAs: Boophane disticha
+    resolvedBy: wikipedia-boophone
+    supports:
+      - categories
+  - source: nyazema-chanyandura-egan-2024-psychoactive-plants
+    locator: section "The most commonly used plants", under "Boophone disticha"
+    nameBasis: stated
+    supports:
+      - categories
+  - source: sobiecki-reader-in-ethnobotany-culture-and-science
+    locator: p. 172
+    nameBasis: resolved
+    headedAs: Boophane disticha
+    resolvedBy: wikipedia-boophone
+    supports:
+      - categories
 variants:
   - form: Bulb
     references:
@@ -20,6 +59,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: f98d6c5565ae96e4053567ba4f8457cc80bd434c0557cb229968ffbfe40d4fb0
 ---
 
 # Boophone
