@@ -2,6 +2,7 @@
 
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmedAction from '../ConfirmedAction';
@@ -162,6 +163,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
                   confirmClass="btn btn--solid"
                   announcement="Request resolved."
                   inModal
+                  fallback={notDone('The request', 'resolved')}
                   send={() => graphqlRequest(ResolveDocument, { id: request.id })}
                 />
               )
@@ -179,6 +181,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
               void assign.run(
                 () => graphqlRequest(AssignDocument, { id: request.id, assigneeId }),
                 assigneeId ? 'Request assigned.' : 'Request unassigned.',
+                notDone('The request', 'assigned'),
               )
             }
           />
@@ -195,6 +198,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
                 checked
                   ? 'Request shared with Curators.'
                   : 'Request no longer shared with Curators.',
+                notDone("The request's visibility", 'changed'),
               )
             }
           />

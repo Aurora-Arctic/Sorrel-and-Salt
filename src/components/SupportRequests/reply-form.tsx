@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { ChoiceChip } from '../FacetPanel/choice-chip';
 import { SwitchField } from '../Field';
@@ -78,6 +79,7 @@ const ReplyForm = ({
                 waitingOnSender: canWait && waiting,
               }),
         note ? 'Note added.' : 'Reply sent.',
+        note ? notDone('The note', 'added') : notDone('The reply', 'sent'),
       )
     ) {
       setBody('');

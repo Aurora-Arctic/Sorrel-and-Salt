@@ -6,7 +6,7 @@ import { graphql } from '@/lib/graphql-document';
 
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
-import { GENERIC_FAILURE, failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import BusyButton from '../BusyButton';
 import JarLine from '../JarLine';
@@ -162,7 +162,9 @@ export default function WorkingCompletion({
   if (preview.isError) {
     return (
       <div className="form">
-        <Notice kind="error">{GENERIC_FAILURE}</Notice>
+        <Notice kind="error">
+          {notDone('The stock preview', 'loaded', { next: 'Go back, then try again.' })}
+        </Notice>
         <div className="modal__actions">
           <button type="button" className="btn btn--quiet" onClick={onBack}>
             Back

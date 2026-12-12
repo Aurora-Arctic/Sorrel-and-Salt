@@ -5,7 +5,7 @@ import { type ReactElement, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import type { RecordWorkingSetupQuery } from '../../gql/graphql';
 import { graphqlQuery } from '../../lib/graphql-client';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { preloadOnIntent, usePreloadWhenIdle } from '../../lib/use-lazy-module';
 import { RecordButton } from '../IconTip';
@@ -78,7 +78,9 @@ function CardRecordWorkingDialog({
             close={close}
           />
         ) : setup.isError ? (
-          <Notice kind="error">{GENERIC_FAILURE}</Notice>
+          <Notice kind="error">
+            {notDone('The form', 'loaded', { next: 'Close this and open it again.' })}
+          </Notice>
         ) : (
           <Skeleton shape="block" count={4} />
         )

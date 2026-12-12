@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useFormSend } from '../../lib/use-form-send';
 import { BotTrapField } from '../SupportForm/bot-trap-field';
@@ -23,12 +24,14 @@ const SupportViewReplyForm = ({ token, onSent }: SupportViewReplyFormProps): Rea
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const sent = await send(() =>
-      graphqlRequest(ReplyByViewTokenDocument, {
-        token,
-        body: body.trim(),
-        ...(website !== '' && { website }),
-      }),
+    const sent = await send(
+      () =>
+        graphqlRequest(ReplyByViewTokenDocument, {
+          token,
+          body: body.trim(),
+          ...(website !== '' && { website }),
+        }),
+      notDone('The reply', 'sent'),
     );
     if (!sent) return;
     setBody('');
