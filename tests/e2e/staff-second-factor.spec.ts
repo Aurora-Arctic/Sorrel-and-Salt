@@ -4,7 +4,7 @@ import { assertNoAccessibilityViolations } from './axe';
 import { recreateE2eDatabase, withE2eSql } from './database';
 import { signInAs } from './session';
 
-// Where a held-back staff browser lands, and what it can do there (claude-docs/tasks/v1/mc.md, MC.57).
+// Where a held-back staff browser lands, and what it can do there (claude-docs/auth/two-factor.md, "Staff need a second step").
 
 test.beforeAll(async () => {
   await recreateE2eDatabase();
