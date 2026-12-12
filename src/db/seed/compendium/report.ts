@@ -7,6 +7,7 @@ export function emptyReport(): SeedCompendiumReport {
     inserted: 0,
     hidden: 0,
     skipped: 0,
+    edited: [],
     updated: [],
     pending: [],
     retired: [],
