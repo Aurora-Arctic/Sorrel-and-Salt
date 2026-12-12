@@ -2206,21 +2206,25 @@ _Acceptance criteria:_
 - Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
 - No fact is written in two places
 
-**MC.85 — Edit a Document's Title and Lede in the Keepers Area** · 2h
+**MC.85 — Draft and Publish a Document's Title and Lede with Its Text** · 5h
 
-_Story:_ As a Keeper, I want to change a site document's title and lede in the Keepers area, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
+_Story:_ As a Keeper, I want to change a site document's title and lede in the same form as its text, saved and published with it, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
 
-`/keepers/documents/[key]` edits a document's text only. The title and the lede (the line under the title) are on the `documents` row. `updateDocument` in `src/modules/documents/services/editing.ts` changes them, and the `updateDocument` GraphQL mutation reaches it, but no screen calls it. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task adds **Title** and **Lede** fields to the document editor's page, with their own **Save**.
+`/keepers/documents/[key]` edits a document's text only, and only the text is versioned: the title and the lede (the line under the title) are on the `documents` row. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task makes each version hold its own title and lede, so the editor's one form drafts all three and Publish makes them live together. The owner chose to land the table change in this task's PR rather than in a table task of its own.
 
 _Acceptance criteria:_
 
-- On `/keepers/documents/[key]`, a Keeper can change the **Title** and the **Lede** and save them, and the public document page then shows the new title and lede
-- Saving them makes no new document version and asks no account to agree to the terms again
-- A blank title or lede is refused on **Save** with a field error, from the server's own rules (`DocumentInput`), with no rule copied into the form
+- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags nothing
+- On `/keepers/documents/[key]` the **Title**, the **Lede** and the text are one form, with no save of their own
+- **Save Draft**, autosave and the save before **Publish** send the title, the lede and the text in one call, and a change to the title or lede alone enables **Save Draft** and starts autosave
+- A draft's title and lede never reach a reader; publishing copies the published version's title and lede onto the document in the same transaction, and the public page then shows them
+- **Restore Published Version** brings back the published title and lede with the text
+- A save against a stale revision is refused for the title and lede as it is for the text
+- A blank title or lede is refused on **Save Draft** with a field error, from the server's own rules, with no rule copied into the form
 - Leaving the page with an unsaved title or lede change asks first, as the document text does
-- A Curator and an account with no site role are refused by the mutation when they send a document's id directly
-- An e2e spec signs in as a Keeper, changes a lede, saves, and finds the new lede on the public page
-- `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how to change a title and a lede, and that the change shows at once
+- A Curator and an account with no site role are refused by the draft mutation when they send a document's id directly
+- An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
+- The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
