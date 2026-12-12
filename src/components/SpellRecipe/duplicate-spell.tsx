@@ -3,6 +3,7 @@
 import type { Route } from 'next';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 
 // Duplicate: `duplicateSpell` makes a private draft copy, and the page leaves for the Drafts tab
@@ -38,6 +39,7 @@ export function useDuplicateSpell(
       navigate(href);
     },
     onRefused: onError,
+    fallback: notDone('The spell', 'duplicated'),
   });
   return { duplicate: copy.run, duplicating: copy.pending };
 }

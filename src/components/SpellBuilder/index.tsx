@@ -15,7 +15,7 @@ import {
   useAutosave,
 } from '../../lib/autosave';
 import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
   FormHistoryButtons,
@@ -212,20 +212,25 @@ const SpellBuilder = ({
   const [jarReady, setJarReady] = useState(stepsRead === undefined);
 
   const placeIssues = (error: unknown) => {
-    placeServerIssues(error, setError, ({ path: [field, ...rest] }) => {
-      if (field === 'categoryIds') {
-        return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
-      }
-      if (rest.length === 0 && isField(field)) return field;
-      const [index, part] = rest;
-      if (
-        field === 'steps' &&
-        typeof index === 'number' &&
-        (part === 'quantity' || part === 'unit')
-      )
-        return `steps.${index}.${part}` as const;
-      return undefined;
-    });
+    placeServerIssues(
+      error,
+      setError,
+      ({ path: [field, ...rest] }) => {
+        if (field === 'categoryIds') {
+          return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
+        }
+        if (rest.length === 0 && isField(field)) return field;
+        const [index, part] = rest;
+        if (
+          field === 'steps' &&
+          typeof index === 'number' &&
+          (part === 'quantity' || part === 'unit')
+        )
+          return `steps.${index}.${part}` as const;
+        return undefined;
+      },
+      notDone('The spell', 'saved'),
+    );
     openErred();
   };
 

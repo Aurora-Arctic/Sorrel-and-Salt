@@ -5,7 +5,7 @@ import { labelOf } from '@/lib/options';
 import { type ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, readGraphqlFailureCode } from '../../lib/graphql-failure';
+import { failureMessage, notDone, readGraphqlFailureCode } from '../../lib/graphql-failure';
 import { SUPPORT_ABOUTS } from '../../lib/support-path';
 import Notice from '../Notice';
 import PageHeader from '../PageHeader';
@@ -92,7 +92,7 @@ const SupportRequestByLink = (): ReactElement => {
         writeStored(null);
         return { phase: 'missing' };
       }
-      return { phase: 'failed', message: failureMessage(error) };
+      return { phase: 'failed', message: failureMessage(error, notDone('The request', 'loaded')) };
     }
   }, []);
 
