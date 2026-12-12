@@ -91,7 +91,6 @@ const SupportRequests = ({
   nextHref,
   position,
   opened,
-  assignees = [],
 }: SupportRequestsProps): ReactElement => {
   const userHref =
     viewer.role === 'admin'
@@ -235,13 +234,7 @@ const SupportRequests = ({
               focusTitle: true,
             },
             body: () => (
-              <SupportDetail
-                key={opened.id}
-                request={opened}
-                viewer={viewer}
-                assignees={assignees}
-                userHref={userHref}
-              />
+              <SupportDetail key={opened.id} request={opened} viewer={viewer} userHref={userHref} />
             ),
           }
         }

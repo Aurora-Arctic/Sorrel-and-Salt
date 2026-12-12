@@ -7,6 +7,7 @@ import { supportHref, supportViewTabs } from '@/components/SupportRequests/href'
 import TabbedPage from '@/components/TabbedPage';
 import type {
   SupportRequestDetailEntry,
+  SupportPerson,
   SupportRequestEntry,
   SupportViewer,
 } from '@/components/SupportRequests/types';
@@ -26,8 +27,10 @@ import {
   mockGraphQLError,
   mockGraphQLMutation,
   mockGraphQLPendingMutation,
+  mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { choose } from '../../support/interact';
+import { choose, typeIn } from '../../support/interact';
+import { renderWithQuery } from '../../support/render-with-query';
 import { filterForm } from '../../support/filter-form';
 import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
@@ -75,15 +78,11 @@ const DETAIL: SupportRequestDetailEntry = {
   timeouts: [],
 };
 
+// Under a query client, as the app's providers put it: the assignee picker asks /api/graphql as a keeper types.
 const open = (viewer: SupportViewer, detail: Partial<SupportRequestDetailEntry> = {}) =>
-  render(
+  renderWithQuery(
     <StatusRegionProvider>
-      <SupportRequests
-        requests={[ROW]}
-        viewer={viewer}
-        opened={{ ...DETAIL, ...detail }}
-        assignees={[{ id: 'curator-1', name: 'Curtis' }]}
-      />
+      <SupportRequests requests={[ROW]} viewer={viewer} opened={{ ...DETAIL, ...detail }} />
     </StatusRegionProvider>,
   );
 
@@ -98,14 +97,61 @@ const timeOutSubmit = () => within(dialog()).getByRole('button', { name: 'Time O
 const confirmTimeOut = () => fireEvent.click(screen.getByRole('button', { name: 'Time Out' }));
 const resolveQuestion = () => screen.findByRole('group', { name: /sender sees it as resolved/ });
 
-// The assignee is the select-only combobox: opened by its label, chosen from its list.
+// The assignee is a search box: what is typed is asked of /api/graphql, and a match is chosen from its list.
 const assigneeBox = () => within(dialog()).getByRole('combobox', { name: 'Assignee' });
-const assigneeList = () => screen.getByRole('listbox', { name: 'Assignee choices' });
-const assigneeOptions = (name: RegExp) => within(assigneeList()).queryAllByRole('option', { name });
-const chooseAssignee = (name: string) => {
-  fireEvent.click(assigneeBox());
-  fireEvent.click(within(assigneeList()).getByRole('option', { name }));
+// The dialog's own outcome region is the status with no name; a combobox's result count is named after its box.
+const dialogStatus = () => {
+  const own = within(dialog())
+    .getAllByRole('status')
+    .filter((region) => !region.hasAttribute('aria-label'));
+  expect(own).toHaveLength(1);
+  return own[0]!;
 };
+const assigneeList = () => screen.getByRole('listbox', { name: 'Assignee choices' });
+const assigneeOption = (name: string) =>
+  within(assigneeList()).findByRole('option', { name: new RegExp(`^${name}`) });
+
+const CURTIS: SupportPerson = { id: 'curator-1', name: 'Curtis' };
+
+// The server's keepers and curators, sorted by name. It answers a page of `PAGE` matches for the text typed, as the
+// cursor helper would, so a person past them is reached only by typing their name.
+const STAFF: SupportPerson[] = [
+  { id: 'keeper-1', name: 'Agnes Testwort' },
+  { id: 'keeper-3', name: 'Bryony Testwort' },
+  CURTIS,
+  { id: 'curator-9', name: 'Zinnia Farwort' },
+];
+const PAGE = 2;
+
+/** Answers the picker's search from `staff`, and returns the variables of every search asked. */
+function offerAssignees(staff: readonly SupportPerson[] = STAFF): Record<string, unknown>[] {
+  const asked: Record<string, unknown>[] = [];
+  mockGraphQLQuery('SupportAssignees', (variables: Record<string, unknown>) => {
+    asked.push(variables);
+    const typed = String(variables.query ?? '')
+      .trim()
+      .toLowerCase();
+    const matches = staff.filter((person) => person.name.toLowerCase().includes(typed));
+    return {
+      supportAssignees: {
+        edges: matches
+          .slice(0, PAGE)
+          .map((node) => ({ cursor: node.id, node: { __typename: 'User', ...node } })),
+        pageInfo: { hasNextPage: matches.length > PAGE, endCursor: matches[PAGE - 1]?.id ?? null },
+      },
+    };
+  });
+  return asked;
+}
+
+/** Types into the picker as a keeper does, focusing it first, and picks the match the server answers. */
+async function chooseAssignee(name: string, typed: string = name): Promise<void> {
+  const box = assigneeBox();
+  act(() => box.focus());
+  fireEvent.click(box);
+  typeIn(box, typed);
+  fireEvent.click(await assigneeOption(name));
+}
 
 const BASE = { id: 'u0', name: 'Bea Hollis', email: 'bea@example.test' };
 
@@ -1066,7 +1112,7 @@ describe('Unsaved input in the dialog', () => {
 });
 
 describe('Status line in the dialog', () => {
-  const status = () => within(dialog()).getByRole('status');
+  const status = () => dialogStatus();
 
   it('announces a reply sent', async () => {
     mockGraphQLMutation<ReplyToSupportRequestMutation, ReplyToSupportRequestMutationVariables>(
@@ -1089,7 +1135,10 @@ describe('Status line in the dialog', () => {
     mockGraphQLMutation(operation, () => ({ saved: { __typename: 'Saved', id: 'r1' } }));
     open(ADMIN);
     const d = within(dialog());
-    if (action === 'assign') chooseAssignee('Curtis');
+    if (action === 'assign') {
+      offerAssignees();
+      await chooseAssignee('Curtis');
+    }
     if (action === 'share')
       fireEvent.click(d.getByRole('switch', { name: 'Shared With Curators' }));
     if (action === 'link') {
@@ -1105,14 +1154,9 @@ describe('Status line in the dialog', () => {
     mockGraphQLMutation('ResolveSupportRequest', () => ({
       saved: { __typename: 'Saved', id: 'r1' },
     }));
-    render(
+    renderWithQuery(
       <StatusRegionProvider>
-        <SupportRequests
-          requests={[ROW]}
-          viewer={ADMIN}
-          opened={DETAIL}
-          assignees={[{ id: 'curator-1', name: 'Curtis' }]}
-        />
+        <SupportRequests requests={[ROW]} viewer={ADMIN} opened={DETAIL} />
       </StatusRegionProvider>,
     );
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Resolve' }));
@@ -1342,9 +1386,7 @@ describe('The composer', () => {
     });
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Add Note' }));
     await waitFor(() => expect(notes).toEqual([{ requestId: 'r1', body: 'Check the log' }]));
-    await waitFor(() =>
-      expect(within(dialog()).getByRole('status')).toHaveTextContent('Note added.'),
-    );
+    await waitFor(() => expect(dialogStatus()).toHaveTextContent('Note added.'));
   });
 
   it('shows a note on the thread with an Internal tag and a public reply without one', () => {
@@ -1444,47 +1486,75 @@ describe('The assignee picker', () => {
     return sent;
   }
 
-  it('still shows a paused assignee the picker no longer offers, chosen and not choosable again, beside the offered ones', async () => {
+  it('asks the server nothing until the keeper goes to the box', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const asked = offerAssignees();
+      open(ADMIN);
+      expect(assigneeBox()).toBeInTheDocument();
+      // Longer than the typing debounce, so a search sent on opening would have arrived.
+      await act(() => vi.advanceTimersByTimeAsync(400));
+      expect(asked).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('asks the server for the typed name and offers its matches, a person past the first matches among them', async () => {
+    const asked = offerAssignees();
+    open(ADMIN);
+    const box = assigneeBox();
+    act(() => box.focus());
+    fireEvent.click(box);
+    // The precondition: before anything is typed, the server's first matches do not hold the person.
+    await assigneeOption(STAFF[0]!.name);
+    expect(within(assigneeList()).queryByRole('option', { name: /Zinnia Farwort/ })).toBeNull();
+
+    typeIn(box, 'zinn');
+
+    expect(await assigneeOption('Zinnia Farwort')).toBeInTheDocument();
+    expect(asked[asked.length - 1]).toMatchObject({ query: 'zinn' });
+    expect(within(assigneeList()).queryByRole('option', { name: /Agnes Testwort/ })).toBeNull();
+  });
+
+  it('assigns a person found by typing who was not among the first matches, by id', async () => {
+    offerAssignees();
+    const sent = sentAssigns();
+    open(ADMIN);
+
+    await chooseAssignee('Zinnia Farwort', 'farwort');
+
+    await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: 'curator-9' }]));
+  });
+
+  it('shows the assignee in the box when a request that has one opens', () => {
+    open(ADMIN, { assignee: { ...CURTIS, paused: false } });
+    expect(assigneeBox()).toHaveValue(CURTIS.name);
+  });
+
+  it('shows the box empty when a request with no assignee opens', () => {
+    open(ADMIN);
+    expect(assigneeBox()).toHaveValue('');
+  });
+
+  it('still shows a paused assignee the search no longer offers, and assigns another in their place', async () => {
+    offerAssignees();
     const sent = sentAssigns();
     open(ADMIN, { assignee: PAUSED });
 
-    expect(assigneeBox()).toHaveTextContent(PAUSED.name);
-    fireEvent.click(assigneeBox());
-    // The precondition: the assignee is not among those offered, so only the paused mark can put them in the list.
-    expect(assigneeOptions(/Curtis/)).toHaveLength(1);
-    const paused = assigneeOptions(new RegExp(PAUSED.name));
-    expect(paused).toHaveLength(1);
-    expect(paused[0]).toHaveAttribute('aria-selected', 'true');
-    expect(paused[0]).toHaveAttribute('aria-disabled', 'true');
-    expect(assigneeOptions(/Curtis/)[0]).not.toHaveAttribute('aria-disabled', 'true');
-    expect(assigneeOptions(/Unassigned/)[0]).not.toHaveAttribute('aria-disabled', 'true');
-
-    fireEvent.click(within(assigneeList()).getByRole('option', { name: 'Curtis' }));
-    await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: 'curator-1' }]));
+    expect(assigneeBox()).toHaveValue(PAUSED.name);
+    await chooseAssignee('Curtis');
+    await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: CURTIS.id }]));
   });
 
-  it('shows an unpaused assignee once, as one of those offered, chosen and choosable', () => {
-    open(ADMIN, { assignee: { id: 'curator-1', name: 'Curtis', paused: false } });
-    expect(assigneeBox()).toHaveTextContent('Curtis');
-    fireEvent.click(assigneeBox());
-    const named = assigneeOptions(/Curtis/);
-    expect(named).toHaveLength(1);
-    expect(named[0]).toHaveAttribute('aria-selected', 'true');
-    expect(named[0]).not.toHaveAttribute('aria-disabled', 'true');
-    expect(within(assigneeList()).getAllByRole('option')).toHaveLength(2);
-  });
-
-  it('sends the chosen assignee by id, and Unassigned as none', async () => {
+  it('unassigns a request when the keeper clears the box', async () => {
     const sent = sentAssigns();
-    open(ADMIN);
-    expect(assigneeBox()).toHaveTextContent('Unassigned');
-    chooseAssignee('Curtis');
-    await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: 'curator-1' }]));
+    open(ADMIN, { assignee: { ...CURTIS, paused: false } });
+    // The precondition: the request has an assignee to clear.
+    expect(assigneeBox()).toHaveValue(CURTIS.name);
 
-    cleanup();
-    sent.length = 0;
-    open(ADMIN, { assignee: { id: 'curator-1', name: 'Curtis', paused: false } });
-    chooseAssignee('Unassigned');
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Clear Assignee' }));
+
     await waitFor(() => expect(sent).toEqual([{ id: 'r1', assigneeId: null }]));
   });
 });
