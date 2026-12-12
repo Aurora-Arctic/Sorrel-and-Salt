@@ -14,6 +14,9 @@ import { seedAstrology } from '@/db/seed/astrology';
 import { seedCategories } from '@/db/seed/categories';
 import { seedCompendium, seedCompendiumContent } from '@/db/seed/compendium';
 import type { SeedCompendiumOptions } from '@/db/seed/types';
+import type { SeedCompendiumReport } from '@/db/seed/compendium/types';
+import { loadCompendium } from '@/db/seed/compendium/load';
+import { seed } from '@/db/seed';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
 import { emptyReport, formatReport, hasRefusals } from '@/db/seed/compendium/report';
 import { asManualFix } from '../../support/db/privileges';
@@ -1422,5 +1425,43 @@ describe('the update path', () => {
     expect(report.updated).toEqual([PATH]);
     expect(await compendiumRows()).toEqual(before);
     expect((await testwortRow()).seed_content_hash).toBe(parsed(fileOf(TESTWORT)).hash);
+  });
+});
+
+describe('seedCompendium over the real files, after the standard scenario', () => {
+  let first: SeedCompendiumReport;
+  const seedKeys = loadCompendium(fromRoot('compendium'))
+    .files.filter((file) => file.status === 'approved')
+    .map((file) => identityOf(file.entry));
+
+  beforeAll(async () => {
+    await truncateAllTables(sql);
+    await seed(db, { scenario: 'standard' });
+    first = await seedCompendium(db);
+  });
+
+  afterAll(seedSharedVocabularies);
+
+  it('gives every entry it seeded a live reference link', async () => {
+    const seeded = await sql<{ seed_key: string; linked: boolean }[]>`
+      select i.seed_key, exists (
+        select 1 from reference_links l where l.ingredient_id = i.id and l.deleted_at is null
+      ) as linked
+      from ingredients i
+      where i.deleted_at is null and i.workspace_id is null and i.seed_key = any(${seedKeys})`;
+
+    expect(first.inserted).toBeGreaterThan(0);
+    expect(seeded.length).toBeGreaterThanOrEqual(first.inserted);
+    expect(seeded.filter((row) => !row.linked).map((row) => row.seed_key)).toEqual([]);
+  });
+
+  it('inserts nothing and changes nothing on a second run', async () => {
+    const before = await compendiumRows();
+
+    const second = await seedCompendium(db);
+
+    expect(first.inserted).toBeGreaterThan(0);
+    expect(second.inserted).toBe(0);
+    expect(await compendiumRows()).toEqual(before);
   });
 });

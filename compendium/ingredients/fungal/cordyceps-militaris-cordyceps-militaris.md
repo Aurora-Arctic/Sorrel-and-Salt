@@ -3,6 +3,7 @@ status: approved
 nomenclature: fungal
 canonicalName: Cordyceps militaris
 safetyNotes: A protein in the fungus, CMP18, is thought to be toxic when eaten; cooking destroys it. North American field guides consider the fungus inedible or only probably edible.
+toxic: true
 folkNames:
   - Caterpillar Fungus
 references:
@@ -13,6 +14,7 @@ references:
       - description
       - folkNames
       - safetyNotes
+      - toxic
 variants:
   - form: Mushroom
     references:
@@ -20,6 +22,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 4d21d03002e54fc585fe9d16f62c017873f6b802dc36320acd70721525664faa
+overwriteEditor: true
 ---
 
 # Cordyceps militaris

@@ -1472,9 +1472,9 @@ _Starts after:_ MC.66 has merged.
 
 **MC.69 — Compendium Entries In The Voice** · 5h
 
-_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named, and to carry the Toxic mark where a source says so.
+_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named.
 
-The work is in three parts. **Part 1 waits on nothing. Parts 2 and 3 wait on the owner's answers before their files change.** Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+The work is in two parts. **Part 1 waits on nothing. Part 2 waits on the owner's answers before its files change.** The Toxic mark on entries whose safety note says toxic or poisonous is MB.249's ([`mb.md`](mb.md)). Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
 
 **Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
 
@@ -1492,16 +1492,6 @@ They were found by the words "you", "your", or "yourself" between the `# Name` h
 
 Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
 
-**Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
-
-| File                                      | What its safety note says                                                                                      |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `wood-anemone-anemonoides-nemorosa.md`    | "Kynes says anemones are toxic if ingested and may irritate the skin." Her heading covers anemones in general. |
-| `hounds-tongue-cynoglossum-officinale.md` | "Wikipedia says the plant contains tumorigenic pyrrolizidine alkaloids and is toxic to cows".                  |
-| `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
-| `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
-
-- [ ] D1: the owner names which of the four take the Toxic mark.
 - [ ] The owner names the source behind each sentence in Part 2.
 
 _Acceptance criteria:_
@@ -1509,9 +1499,8 @@ _Acceptance criteria:_
 - The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
 - In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
 - Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
-- `toxic: true` is set on exactly the entries the owner named in D1, and nothing else in those files changes.
 - Each edited description stays between 100 and 250 words and promises nothing.
-- No frontmatter field changes other than `toxic` (Part 3), `overwriteEditor`, and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
+- No frontmatter field changes other than `overwriteEditor` and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
 - Every edited file has `overwriteEditor: true`.
 - The PR body lists each sentence before and after.
 - After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.

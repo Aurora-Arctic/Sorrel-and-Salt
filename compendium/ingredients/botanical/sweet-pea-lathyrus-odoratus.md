@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Lathyrus odoratus
 safetyNotes: "Cunningham's health key marks sweet pea D+ and X: he says not to take it internally in high doses, and does not recommend it for internal use. Wikipedia says there is evidence that seeds of members of the genus Lathyrus are toxic if eaten in quantity, and that a related species, Lathyrus sativus, causes a disease called lathyrism when it makes up much of the diet."
+toxic: true
 elements:
   - water
 celestialBodies:
@@ -30,6 +31,7 @@ references:
       - canonicalName
       - nomenclature
       - safetyNotes
+      - toxic
       - description
 variants:
   - form: Flower
@@ -41,7 +43,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: a88888bd539f8cca9c5e4cc10ec71e07c290ec3b8abc1b17dbc783afcb61c260
+seedUpdate: 81f52a85f6474a2c2dc30002d5e4673fc17c376520e2ab06c4302aef480901ea
+overwriteEditor: true
 ---
 
 # Sweet Pea

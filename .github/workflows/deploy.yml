@@ -124,6 +124,7 @@ jobs:
             src/db/seed/compendium.ts \
             src/db/seed/demo-coven.ts \
             src/db/seed/demo-coven-content.ts \
+            src/db/seed/coven-content.ts \
             src/db/bootstrap.ts \
             src/db/seed/compendium/ \
             compendium/ \
@@ -133,6 +134,9 @@ jobs:
             src/db/seed/help-content/ \
             src/db/seed/idempotent.ts \
             src/lib/citation.ts \
+            src/lib/text.ts \
+            src/lib/support-sender.ts \
+            src/lib/system-actor.ts \
             claude-docs/compendium/deity-vocabulary-seed.md \
             claude-docs/compendium/astrology-vocabulary-seed.md \
             src/db/seed/flat-vocabulary.ts \
