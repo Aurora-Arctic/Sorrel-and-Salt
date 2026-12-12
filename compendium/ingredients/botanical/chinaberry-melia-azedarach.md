@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Melia azedarach
 toxic: true
-safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
+safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
 elements:
   - earth
 celestialBodies:
@@ -92,7 +92,7 @@ variants:
   - form: Bark
     description: Kynes sells cut dried bark.
     toxic: true
-    safetyNotes: Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association lists dizziness, headache, nausea, vomiting, drowsiness and abdominal pain as side effects of the bark or root bark.
+    safetyNotes: Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association lists dizziness, headache, nausea, vomiting, drowsiness, and abdominal pain as side effects of the bark or root bark.
     references:
       - source: kynes-plants
         locator: under "Chinaberry"
@@ -112,7 +112,7 @@ variants:
   - form: Fruit
     description: The American Herbal Products Association describes the fruit, which it names as the most toxic part of the plant.
     toxic: true
-    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
+    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
     references:
       - source: ahpa-safety
         locator: pp. 554m–556m
