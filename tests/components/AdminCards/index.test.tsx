@@ -21,7 +21,13 @@ import { FILTER_ROWS, filterForm, sent } from '../../support/filter-form';
 import { Navigating } from '../../support/navigating';
 import type { FilterFormSubject } from '../../support/types';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
@@ -537,6 +543,44 @@ describe('AdminCards', () => {
     fireEvent.click(confirm);
 
     await waitFor(() => expect(calls).toEqual([{ batchId: BATCH_ONE }]));
+  });
+
+  it('says the attempts were not loaded when their read got no answer', async () => {
+    mockGraphQLNoAnswer('InvitationCardAttempts');
+    render(<AdminCards batches={BATCHES} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^View Refused Opens/ }));
+    const list = await screen.findByRole('dialog', { name: 'Refused Opens, Batch b1111111' });
+
+    expect(await within(list).findByRole('alert')).toHaveTextContent(NOT_DONE.attemptsLoaded);
+  });
+
+  it('says the cards were not minted when the mint got no answer', async () => {
+    mockGraphQLNoAnswer('CreateInvitationCards');
+    render(<AdminCards batches={[]} minting />);
+    fireEvent.change(within(dialog()).getByRole('spinbutton', { name: /Number of Sheets/ }), {
+      target: { value: '1' },
+    });
+    pickFirstOfFebruary();
+    fireEvent.click(mint());
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.cardsMinted);
+  });
+
+  it('says the batch was not revoked when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeInvitationCardBatch');
+    render(
+      <StatusRegionProvider>
+        <AdminCards batches={BATCHES} />
+      </StatusRegionProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Revoke Batch b1111111/ }));
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Revoke Batch' }),
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.batchRevoked);
   });
 
   const sent: CreateInvitationCardsMutationVariables[] = [];

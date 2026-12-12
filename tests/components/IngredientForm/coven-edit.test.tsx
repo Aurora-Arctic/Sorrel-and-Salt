@@ -8,7 +8,12 @@ import type {
   DeleteWorkspaceIngredientMutation,
   DeleteWorkspaceIngredientMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -160,6 +165,20 @@ describe("IngredientForm editing a coven's own entry", () => {
 
     await waitFor(() => expect(onDeleted).toHaveBeenCalledOnce());
     expect(calls).toEqual([{ id: ENTRY_ID, workspaceId: WORKSPACE_ID }]);
+  });
+
+  it('says the ingredient was not deleted when the delete got no answer', async () => {
+    mockGraphQLNoAnswer('DeleteWorkspaceIngredient');
+    const onDeleted = vi.fn();
+    renderEdit({ onDeleted });
+
+    press('Delete Ingredient');
+    await act(async () => {
+      press('Delete');
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientDeleted);
+    expect(onDeleted).not.toHaveBeenCalled();
   });
 
   it('places a refusal beside the field it names, and keeps what was typed', async () => {

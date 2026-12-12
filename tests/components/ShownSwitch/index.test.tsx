@@ -107,6 +107,27 @@ describe('ShownSwitch, saving each press', () => {
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
+  it.each([
+    [true, 'Testwort was not hidden. Try again.'],
+    [false, 'Testwort was not shown. Try again.'],
+  ])(
+    'says the sentence for the pressed position when a save from shown=%s got no answer',
+    async (shown, sentence) => {
+      const control = renderSwitch({
+        shown,
+        save: vi.fn(async () => {
+          throw new TypeError('Failed to fetch');
+        }),
+        failure: (on) =>
+          on ? 'Testwort was not shown. Try again.' : 'Testwort was not hidden. Try again.',
+      });
+
+      fireEvent.click(control);
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(sentence);
+    },
+  );
+
   it('follows a new `shown` from the page', () => {
     const saveCallback = vi.fn(async () => undefined);
     const { rerender } = render(

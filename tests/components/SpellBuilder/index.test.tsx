@@ -8,7 +8,10 @@ import type {
 } from '@/gql/graphql';
 import type { SpellBuilderProps } from '@/components/SpellBuilder/types';
 import { VISIBILITY_LABELS } from '@/components/GrimoireList/params';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { HttpResponse } from 'msw/http';
+import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { server } from '../../support/msw/server';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
@@ -332,6 +335,18 @@ describe('SpellBuilder', () => {
       'role',
       'alert',
     );
+    expect(save()).toBeEnabled();
+  });
+
+  // A fetch that never completes is the save status line's to report; a gateway's empty answer reaches the form.
+  it('says the spell was not saved when the save got no answer', async () => {
+    server.use(graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })));
+    renderBuilder();
+
+    typeInField('Title', 'Fixture Working');
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellSaved);
     expect(save()).toBeEnabled();
   });
 

@@ -465,3 +465,6 @@ export interface SearchCut {
   text: string;
   cut: boolean;
 }
+
+/** How `notDone` ends its sentence: `plural` says "were", `next` replaces "Try again.". */
+export type NotDoneOptions = { plural?: boolean; next?: string };

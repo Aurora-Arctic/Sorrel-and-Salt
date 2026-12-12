@@ -1,6 +1,6 @@
 import type { ErrorOption } from 'react-hook-form';
 import { GraphQLClientError } from './graphql-client-error';
-import type { Failure, HeldBy, ValidationIssue } from './types';
+import type { Failure, HeldBy, NotDoneOptions, ValidationIssue } from './types';
 
 // One reader for a failed GraphQL request from the browser, so no form or button unpacks the error itself. Client-safe.
 // The shape it reads is in claude-docs/graphql/errors.md, "Errors".
@@ -8,8 +8,21 @@ import type { Failure, HeldBy, ValidationIssue } from './types';
 /** The one sentence for a request that got no usable answer: a network fault, a crash, a refusal with no message. */
 export const GENERIC_FAILURE = "That didn't work. Please try again.";
 
+/** The sentence for an action that got no usable answer: "The spell was not saved. Try again." `thing` opens the sentence. */
+export function notDone(thing: string, done: string, options: NotDoneOptions = {}): string {
+  void thing;
+  void done;
+  void options;
+  throw new Error('Not implemented');
+}
+
 /** A VALIDATION issue whose path starts with one of `fields` is a `field`; any other failure is an `alert`. */
-export function readGraphqlFailure(error: unknown, fields: readonly string[] = []): Failure {
+export function readGraphqlFailure(
+  error: unknown,
+  fields: readonly string[] = [],
+  fallback: string = GENERIC_FAILURE,
+): Failure {
+  void fallback;
   if (!(error instanceof GraphQLClientError)) return { alert: GENERIC_FAILURE };
   const first = error.errors?.[0];
   const extensions = first?.extensions as
@@ -30,7 +43,11 @@ export function readGraphqlFailureCode(error: unknown): string | undefined {
 }
 
 /** A VALIDATION refusal gives its own list; anything else is one issue with no path. */
-export function readGraphqlIssues(error: unknown): ValidationIssue[] {
+export function readGraphqlIssues(
+  error: unknown,
+  fallback: string = GENERIC_FAILURE,
+): ValidationIssue[] {
+  void fallback;
   if (error instanceof GraphQLClientError) {
     const extensions = error.errors?.[0]?.extensions as
       { code?: string; fieldErrors?: ValidationIssue[] } | undefined;
@@ -42,7 +59,8 @@ export function readGraphqlIssues(error: unknown): ValidationIssue[] {
 }
 
 /** The one sentence to show for a failed request: the first issue of a VALIDATION refusal, else the error's own message, else GENERIC_FAILURE. */
-export function failureMessage(error: unknown): string {
+export function failureMessage(error: unknown, fallback: string = GENERIC_FAILURE): string {
+  void fallback;
   return readGraphqlIssues(error)[0].message;
 }
 
@@ -59,7 +77,9 @@ export function placeServerIssues<Name extends string>(
   error: unknown,
   setError: (name: Name | 'root', error: ErrorOption) => void,
   toField: (issue: ValidationIssue) => NoInfer<Name> | undefined | false,
+  fallback: string = GENERIC_FAILURE,
 ): boolean {
+  void fallback;
   let placed = false;
   const unplaced: string[] = [];
   for (const issue of readGraphqlIssues(error)) {

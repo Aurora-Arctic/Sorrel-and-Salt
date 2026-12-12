@@ -8,7 +8,8 @@ import type { CreateReferenceMutation, CreateReferenceMutationVariables } from '
 import { chooseKind, inPanel, labelled, referencePanel } from '../../support/ingredient-form';
 import { press, typeIn } from '../../support/interact';
 import { renderWithQuery } from '../../support/render-with-query';
-import { graphqlLink, mockGraphQLError } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLError, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import {
   NEW_REFERENCE_ID,
   WORKSPACE_ID,
@@ -262,6 +263,18 @@ describe('ReferencePanel', () => {
     saveReference();
 
     expect(await within(panel()).findByRole('alert')).toBeVisible();
+  });
+
+  it('says the reference was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('CreateReference');
+    renderPanel();
+
+    chooseKind('Book');
+    typeIn(inPanel('Title'), 'The Testwort Herbal');
+    typeIn(inPanel('Published'), '1901');
+    saveReference();
+
+    expect(await within(panel()).findByRole('alert')).toHaveTextContent(NOT_DONE.referenceSaved);
   });
 
   it('saves a new source to this coven, handing back what was saved', async () => {

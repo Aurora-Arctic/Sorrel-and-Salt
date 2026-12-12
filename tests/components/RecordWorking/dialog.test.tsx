@@ -15,14 +15,17 @@ import {
   graphqlLink,
   mockGraphQLError,
   mockGraphQLMutation,
+  mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { server } from '../../support/msw/server';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 import { type } from '../../support/interact';
+import { answer } from '../../support/discard-guard';
 
 // claude-docs/components/record-working.md
 
@@ -230,6 +233,29 @@ describe('Record a Working', () => {
     expect(within(dialog()).queryByRole('list', { name: 'Deductions' })).toBeNull();
     answer();
     expect(await within(dialog()).findByRole('list', { name: 'Deductions' })).toBeInTheDocument();
+  });
+
+  // A read that never reached the server is asked twice more, a second and then two apart, before it fails.
+  it('says the stock preview was not loaded when its read got no answer', async () => {
+    const calls = mockRecording();
+    mockGraphQLNoAnswer('WorkingDeductionPreview');
+    openButton();
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Complete' }));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(await within(dialog()).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
+      NOT_DONE.stockPreviewLoaded,
+    );
+    expect(within(dialog()).getByRole('button', { name: 'Back' })).toBeInTheDocument();
+  }, 10_000);
+
+  it('says the working was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('RecordWorking');
+    openButton();
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.workingSaved);
+    expect(router.refresh).not.toHaveBeenCalled();
   });
 
   it('shuts Participants with the other fields while the save is on its way, so no name is lost', async () => {
@@ -531,6 +557,30 @@ describe('Edit Working', () => {
       input: { note: 'Second try', participants: [{ userId: 'u1' }] },
     });
     await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  it('says the working was not deleted when the delete got no answer', async () => {
+    const onClose = vi.fn();
+    renderWithQuery(
+      <RecordWorkingDialog
+        workspaceId={WORKSPACE_ID}
+        spellId={SPELL}
+        spellVisibility="workspace"
+        steps={STEPS}
+        working={working}
+        deleteWorking={{
+          name: '1 October 2026',
+          remove: () => Promise.reject(new TypeError('Failed to fetch')),
+        }}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.click(within(dialog()).getByRole('button', { name: /^Delete Working/ }));
+    const question = (await waitFor(() => answer('Cancel'))).closest('fieldset')!;
+    fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.workingDeleted);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('draws no Delete Working when recording a new working', () => {

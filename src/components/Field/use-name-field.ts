@@ -8,7 +8,8 @@ import { readGraphqlFailure } from '../../lib/graphql-failure';
  * The state of a form that holds one name: the typed value, the schema's refusal under the field, and an alert for what the server
  * refused otherwise. `saved` is the name now stored; outer whitespace is no change, as the server trims it.
  */
-export function useNameField(saved: string, schema?: ZodType<string>) {
+export function useNameField(saved: string, schema?: ZodType<string>, fallback?: string) {
+  void fallback;
   const [value, setValueState] = useState(saved);
   const [alert, setAlert] = useState<string>();
   const [fieldError, setFieldError] = useState<string>();

@@ -5,7 +5,12 @@ import NameForm from '@/components/NameForm';
 import { characterCountText } from '@/components/Field/character-count';
 import { NAME_MAX_LENGTH, NameInput } from '@/modules/identity/validation/name';
 import type { SetNameMutation, SetNameMutationVariables } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
@@ -109,6 +114,17 @@ describe('NameForm', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Confirm your email address first');
   });
+
+  it('says the name was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('SetName');
+    renderForm(<NameForm name="Ada Fixture" />);
+
+    fireEvent.change(nameField(), { target: { value: 'Ada Renamed' } });
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.nameSaved);
+  });
+
   it('marks the name as required', () => {
     renderForm(<NameForm name="Ada Fixture" />);
 

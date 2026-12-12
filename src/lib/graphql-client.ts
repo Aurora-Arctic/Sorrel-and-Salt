@@ -118,11 +118,15 @@ export function useRefusableMutation<Variables = void, Result = unknown>({
   request,
   onDone,
   onRefused,
+  fallback,
 }: {
   request: (variables: Variables) => Promise<Result>;
   onDone: (result: Result, variables: Variables) => void;
   onRefused: (message: string) => void;
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }): { run: (variables: Variables) => void; pending: boolean; reset: () => void } {
+  void fallback;
   const write = useMutation({
     mutationFn: request,
     onSuccess: onDone,

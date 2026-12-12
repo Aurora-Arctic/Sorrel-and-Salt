@@ -2,7 +2,13 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveDocumentDraftMutation, SaveDocumentDraftMutationVariables } from '@/gql/graphql';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -145,6 +151,18 @@ describe('autosave', () => {
     const sent = acceptSaves();
     await wait(AUTOSAVE_DELAY_MS * 2);
     expect(sent).toEqual([]);
+  });
+});
+
+describe('autosave with no answer', () => {
+  it('says the draft was not saved when the autosave got no answer', async () => {
+    mockGraphQLNoAnswer('SaveDocumentDraft');
+    const text = await renderEditor({ revision: 4 });
+    await change(text);
+
+    await wait(AUTOSAVE_DELAY_MS + 100);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.draftSaved);
   });
 });
 

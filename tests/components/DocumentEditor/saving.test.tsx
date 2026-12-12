@@ -8,7 +8,8 @@ import type {
   SaveDocumentDraftMutationVariables,
 } from '@/gql/graphql';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLMutation } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -112,6 +113,17 @@ describe('publishing', () => {
     // Precondition: the publish was sent, with the open draft's revision.
     await waitFor(() => expect(sent).toEqual([{ documentId: 'd1', expectedRevision: 3 }]));
     await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
+  });
+
+  it('says the draft was not published when the publish got no answer', async () => {
+    mockGraphQLNoAnswer('PublishDocumentDraft');
+    await renderOnPage({ revision: 3 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
+    const question = await screen.findByRole('dialog', { name: 'Publish Disclaimer' });
+    fireEvent.click(within(question).getByRole('button', { name: 'Publish' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.draftPublished);
   });
 });
 

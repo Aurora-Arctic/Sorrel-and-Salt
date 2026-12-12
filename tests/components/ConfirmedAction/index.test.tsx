@@ -167,4 +167,17 @@ describe('ConfirmedAction', () => {
     fireEvent.click(opener());
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
+
+  it("says the caller's sentence when the write got no usable answer", async () => {
+    const send = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    render(
+      <ConfirmedAction {...props({ send, fallback: 'The coven was not approved. Try again.' })} />,
+    );
+
+    fireEvent.click(opener());
+    fireEvent.click(confirmButton());
+
+    const said = await expectRefusalUnder(opener(), NAME);
+    expect(said).toContain('The coven was not approved. Try again.');
+  });
 });

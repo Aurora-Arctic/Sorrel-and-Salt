@@ -2,7 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import SupportSenderRequest from '@/components/SupportSenderRequest';
 import { senderStatusLabel } from '@/components/SupportSenderRequest/status';
 import type { SupportSenderRequestEntry } from '@/components/SupportSenderRequest/types';
@@ -172,6 +173,14 @@ describe('SupportSenderRequest', () => {
     expect(sent).toEqual([{ requestId: 'r1', body: 'The red one.' }]);
   });
 
+  it('says the reply was not sent when the reply got no answer', async () => {
+    mockGraphQLNoAnswer('SendSupportMessage');
+    render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your Reply' }), 'The red one.');
+    await userEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
+  });
+
   it('keeps a reply past the limit, and holds the Reply button shut', () => {
     render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
     const box = screen.getByRole('textbox', { name: 'Your Reply' });
@@ -241,6 +250,13 @@ describe('senderStatusLabel', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Resolve' }));
       await waitFor(() => expect(router.refresh).toHaveBeenCalled());
       expect(sent).toEqual([{ id: 'r1' }]);
+    });
+
+    it('says the request was not resolved when the resolve got no answer', async () => {
+      mockGraphQLNoAnswer('ResolveMySupportRequest');
+      render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
+      await userEvent.click(screen.getByRole('button', { name: 'Resolve' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestResolved);
     });
 
     it('is offered on an open request too', () => {

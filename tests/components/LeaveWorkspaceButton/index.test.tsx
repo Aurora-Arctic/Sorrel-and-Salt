@@ -4,6 +4,7 @@ import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import LeaveWorkspaceButton from '@/components/LeaveWorkspaceButton';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -36,8 +37,8 @@ describe('LeaveWorkspaceButton', () => {
     expect(announced()).toBe('');
   });
 
-  it('stays on the page and says why under the button when the service refuses', async () => {
-    graphqlRequest.mockRejectedValue(new Error('Forbidden'));
+  it('stays on the page and says the person did not leave under the button when the request got no answer', async () => {
+    graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
     render(<LeaveWorkspaceButton workspaceId={ID} name="Fixture Coven" />);
     fireEvent.click(screen.getByRole('button', { name: /^Leave Coven/ }));
     const dialog = await screen.findByRole('dialog');
@@ -46,7 +47,11 @@ describe('LeaveWorkspaceButton', () => {
       fireEvent.click(within(dialog).getByRole('button', { name: 'Leave Coven' }));
     });
 
-    await expectRefusalUnder(screen.getByRole('button', { name: 'Leave Coven' }), 'Leave Coven');
+    const said = await expectRefusalUnder(
+      screen.getByRole('button', { name: 'Leave Coven' }),
+      'Leave Coven',
+    );
+    expect(said).toContain(NOT_DONE.covenLeft);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

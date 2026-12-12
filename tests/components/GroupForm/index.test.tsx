@@ -23,7 +23,12 @@ import type {
 } from '@/gql/graphql';
 import { pairedColor } from '@/lib/group-colors';
 import { FORM_GROUP_ICONS } from '@/modules/vocabulary/schema/form-group-icons';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { choose, press, redo, typeIn, undo } from '../../support/interact';
 import {
   answer,
@@ -328,6 +333,17 @@ describe('GroupForm, for a category group', () => {
           },
         },
       ]);
+    });
+
+    it('says the group was not saved when the save got no answer, and stays open', async () => {
+      mockGraphQLNoAnswer('UpdateCategoryGroup');
+      const onDone = renderForm({ group: WARDS });
+
+      typeIn(name(), 'Fixture Shields');
+      press('Save Group');
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.groupSaved);
+      expect(onDone).not.toHaveBeenCalled();
     });
 
     it("lands the server's refusal beside the field it names", async () => {

@@ -11,7 +11,12 @@ import type {
   UpdateCompendiumIngredientMutation,
   UpdateCompendiumIngredientMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -199,6 +204,16 @@ describe('promoting a folk name in the compendium form', () => {
       expect(textbox('Name')).toHaveValue('Testwort');
       expect(chip('Hedge Fixture')).toBeInTheDocument();
       expect(promoteButton('Hedge Fixture')).toBeEnabled();
+    });
+
+    it('says the folk name was not made the display name when the promotion got no answer', async () => {
+      mockGraphQLNoAnswer('PromoteFolkName');
+      renderForm();
+
+      press(promoteButton('Hedge Fixture') as HTMLElement);
+      press('Promote');
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.folkNamePromoted);
     });
   });
 
