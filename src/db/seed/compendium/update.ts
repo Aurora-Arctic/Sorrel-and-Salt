@@ -3,7 +3,6 @@ import { applyAudit } from '../../audit';
 import { BOOTSTRAP_SESSION, touched } from '../bootstrap-admin';
 import { insertStamped } from '../idempotent';
 import { insertMissingReferences } from '../reference-rows';
-import { identityOf } from '../coven-content';
 import {
   categoryRows,
   citing,
@@ -144,22 +143,6 @@ function touchedChild(state: PresentState): string | null {
     ['reference_links', state.links],
   ];
   return tables.find(([, rows]) => rows.some(touched))?.[0] ?? null;
-}
-
-/** The row and every child bootstrap-stamped and live: what adoption requires. */
-function wholeAndUntouched(state: PresentState): boolean {
-  const children = [
-    ...state.variants,
-    ...state.folkNames,
-    ...state.deities,
-    ...state.substitutes,
-    ...state.links,
-  ];
-  return (
-    !touched(state.row) &&
-    children.every((row) => row.deletedAt === null) &&
-    touchedChild(state) === null
-  );
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -428,34 +411,26 @@ export function decide(item: SeedItem, state: PresentState, ctx: UpdateContext):
   if (row.deletedAt !== null) return { outcome: { kind: 'retired' } };
 
   const plan = planUpdate(item, state, ctx);
-  let stored = row.seedContentHash;
-  let adopt: Decision['adopt'];
-  if (stored === null) {
-    const manifest = ctx.manifest?.[identityOf(item.entry)];
-    if (manifest !== undefined && wholeAndUntouched(state)) {
-      adopt = { hash: manifest, differs: plan.differs };
-      stored = manifest;
-    } else if (!ctx.force) {
-      return { outcome: { kind: 'refused', reason: REASONS.noBaseline, differs: plan.differs } };
-    }
-    // Forced with no baseline: `stored` stays null, so the entry goes on to
-    // the mark check below as an edit, never a skip.
+  const stored = row.seedContentHash;
+  // Forced with no baseline: `stored` stays null, so the entry goes on to
+  // the mark check below as an edit, never a skip.
+  if (stored === null && !ctx.force) {
+    return { outcome: { kind: 'refused', reason: REASONS.noBaseline, differs: plan.differs } };
   }
   // A matching hash: a row matching its file is skipped; one differing because a person worked on it is kept and named, as the file has not changed since.
   // Only the run's --force goes past that skip; the file's overwriteEditor does not. One differing with nobody's work on it is drift and goes on as a changed file does.
   if (stored === item.hash) {
-    if (plan.differs.length === 0) return { adopt, outcome: { kind: 'skip' } };
+    if (plan.differs.length === 0) return { outcome: { kind: 'skip' } };
     const worked = row.curatorReviewedAt !== null || touched(row) || touchedChild(state) !== null;
     if (worked && !ctx.force) {
-      return { adopt, outcome: { kind: 'edited', differs: plan.differs } };
+      return { outcome: { kind: 'edited', differs: plan.differs } };
     }
   }
   if (item.seedUpdate !== item.hash) {
-    return { adopt, outcome: { kind: 'pending', differs: plan.differs } };
+    return { outcome: { kind: 'pending', differs: plan.differs } };
   }
 
   const refused = (reason: string): Decision => ({
-    adopt,
     outcome: { kind: 'refused', reason, differs: plan.differs },
   });
   if (plan.identityChange) return refused(REASONS.identity);
@@ -466,12 +441,7 @@ export function decide(item: SeedItem, state: PresentState, ctx: UpdateContext):
     if (child !== null) return refused(`child ${REASONS.edited}: ${child}`);
   }
   if (plan.formInUse) return refused(REASONS.formInUse);
-  return { adopt, outcome: { kind: 'update', plan } };
-}
-
-/** Stores `hash` as the row's baseline and nothing else: the trigger ignores the column, so the stamps stay. */
-export async function adoptHash(tx: SeedTransaction, id: string, hash: string): Promise<void> {
-  await tx.update(ingredients).set({ seedContentHash: hash }).where(eq(ingredients.id, id));
+  return { outcome: { kind: 'update', plan } };
 }
 
 /** The seed's one soft delete: the delete stamps, by the bootstrap user. */

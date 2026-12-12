@@ -174,7 +174,7 @@ describe('the demo coven seed', () => {
 // test database holds only the standard fixtures.
 
 const compendium = loadCompendium(fromRoot('compendium'));
-const seedReference = () => seedReferenceData(drizzle(sql), { compendium, manifest: null });
+const seedReference = () => seedReferenceData(drizzle(sql), { compendium });
 
 const namedCompendium = (content: DemoCovenContent) => {
   const found = new Map<string, { name: string; canonicalName?: string | null }>();

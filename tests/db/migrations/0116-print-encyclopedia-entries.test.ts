@@ -215,7 +215,7 @@ describe('0116', () => {
     await seedAstrology(db);
     await seedDeities(db);
     await seedSources(db);
-    await seedCompendium(db, jujubeOnly(), { manifest: null });
+    await seedCompendium(db, jujubeOnly());
     // The row as the seed wrote it from the file before it carried a place, a publisher and the title page's wording.
     const [{ id }] = await sql<{ id: string }[]>`
       update "references" set seed_key = ${OLD_V4_KEY}, place = null, publisher = null, scholarly = false, note = ${OLD_V4.note}
@@ -224,7 +224,7 @@ describe('0116', () => {
     await run();
     expect((await seedKeyOf(id)).seed_key).toBe(NEW_V4_KEY);
 
-    await seedCompendium(db, jujubeOnly(), { manifest: null });
+    await seedCompendium(db, jujubeOnly());
     const rows = await sql`
       select id, seed_key, scholarly, place, publisher from "references"
       where workspace_id is null and deleted_at is null and url = ${OLD_V4.url ?? null}`;

@@ -148,8 +148,7 @@ jobs:
             --file "$RESOLVED_ENV_FILE"
 
       # migrate.yml's order, in one transaction (src/db/seed/reference-data.ts).
-      # `--adopt` only lists the ADOPTED lines; the seed adopts a baseline
-      # either way. A refused compendium entry exits 1.
+      # A refused compendium entry exits 1.
       - name: Seed the reference data
         id: seed
         if: steps.guard.outputs.enabled == 'true'
@@ -158,9 +157,9 @@ jobs:
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
           set -o pipefail
-          npm run db:seed:reference -- --adopt $DRY_RUN $FORCE 2>&1 | tee seed.log
+          npm run db:seed:reference -- $DRY_RUN $FORCE 2>&1 | tee seed.log
 
-      # Every UPDATED, REFUSED, ADOPTED, RETIRED and PENDING line, each
+      # Every UPDATED, REFUSED, RETIRED and PENDING line, each
       # entry's `differs:` line, and the totals, whatever the outcome: the
       # job-summary action below tails the log only on failure.
       - name: List what the seed did
@@ -178,7 +177,7 @@ jobs:
             echo "- Branch: \`$GIT_BRANCH\`"
             echo
             echo '```text'
-            grep -E '^(UPDATED|REFUSED|ADOPTED|RETIRED|PENDING|SKIPPED|KEPT) |^  differs:|^inserted ' seed.log \
+            grep -E '^(UPDATED|REFUSED|RETIRED|PENDING|SKIPPED|KEPT) |^  differs:|^inserted ' seed.log \
               || echo 'The compendium seed listed nothing: it failed first, or wrote no line.'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
