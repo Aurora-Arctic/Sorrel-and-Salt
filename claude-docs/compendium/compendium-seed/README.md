@@ -560,6 +560,10 @@ The owner has settled these doubts, and each stands as written in its entry file
 - AHPA's "Gossypium spp." stays on the Bark form of Cotton (Gossypium barbadense),
   whose safety note says the monograph covers the genus and names two other
   species.
+- AHPA's "Hepatica spp." stays on Liverwort (Anemone hepatica) and its Herb
+  form. It is the source of the entry's safety note.
+- Cunningham's "Phaseolus spp." stays on Bean (Phaseolus vulgaris) and its Seed
+  form.
 - GBIF's record is the authority that maps "Liatris odoratissima" to
   Carphephorus odoratissimus.
 
