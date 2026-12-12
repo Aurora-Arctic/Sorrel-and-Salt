@@ -1541,6 +1541,28 @@ _Acceptance criteria:_
 
 _Not in it:_ acting on D2. Whatever the owner decides becomes its own task.
 
+**MC.81 — Find Sourced Categories For The Uncategorised Entries** · 3.5h
+
+_Story:_ As the owner, I want each of the 350 approved Compendium entries with no category to gain categories its sources give, so that a Curator can show it.
+
+The list comes from `scripts/compendium-uncategorised.ts` (MC.70), which prints the approved entries under `compendium/ingredients/` whose frontmatter and variants have no category. A Fable agent writes the content. A category goes on only where a cited source gives the magical use in so many words, under the rules in `claude-docs/compendium/compendium-seed/README.md`. An entry with no such source gets no category and stays hidden.
+
+Adding a category to the file does not show the entry: the seed sets the hidden flag once, when it inserts the row, so a Curator chooses **Show** in the app for each entry the task leaves with a category (README, "Shown or hidden"). Choosing Show is not part of this task.
+
+_Acceptance criteria:_
+
+- Every entry the script lists is checked, and the PR body gives the count of entries that gained a category and the count that did not.
+- A category is added to an entry or a form only where a source cited in that file gives the magical use in so many words, and the category's wording matches the table in the README.
+- No entry gains a category from a common name, from a guess, or from a source the file does not cite.
+- An entry with no such source is unchanged and stays hidden.
+- No entry's `approved` status, formal name, or hidden flag changes.
+- Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ showing any entry, which a Curator does in the app; entries that already have a category; an entry whose only source is a common name.
+
+_Starts after:_ MC.70 has merged and the owner has answered D2.
+
 **MC.71 — Update Staging And Production With Claude In Chrome** · 3h
 
 _Story:_ As the owner, I want the help entries and documents that the seed does not update corrected on staging and production, so that the live site matches the repository.
