@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
+import { ROLE_NOT_CHANGED } from '@/lib/graphql-failure';
 import { GraphQLClientError } from '@/lib/graphql-client-error';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
@@ -39,6 +40,19 @@ describe('RoleControl', () => {
     const name = 'Change Role for Testwort';
     const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
     expect(said).toBe('A coven needs at least one owner.');
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the role was not changed under the control when the change got no answer', async () => {
+    graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
+    renderControl();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Change Role for Testwort' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Promote' }));
+
+    const name = 'Change Role for Testwort';
+    const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(said).toContain(ROLE_NOT_CHANGED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 

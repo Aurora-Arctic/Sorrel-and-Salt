@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Aquilegia
 toxic: true
-safetyNotes: Cunningham marks the seed as poison, and Kynes warns that every part of the plant is toxic if eaten. Columbines contain cyanogenic glycosides. One person who ate about 20 grams of fresh Aquilegia vulgaris leaves suffered convulsions, breathing difficulty and heart failure; a child who ate twelve flowers had weak limbs, bluish skin and drowsiness for some hours; and the ripe seeds and roots hold toxins dangerous to the heart. The flowers were once eaten as a garnish, until deaths from overdose were reported.
+safetyNotes: Cunningham marks the seed as poison, and Kynes warns that every part of the plant is toxic if eaten. Columbines contain cyanogenic glycosides. One person who ate about 20 grams of fresh Aquilegia vulgaris leaves suffered convulsions, breathing difficulty, and heart failure. A child who ate twelve flowers had weak limbs, bluish skin, and drowsiness for some hours. The ripe seeds and roots hold toxins dangerous to the heart. The flowers were once eaten as a garnish, until deaths from overdose were reported.
 elements:
   - water
 celestialBodies:
@@ -112,10 +112,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 6b9d42abf38f6622913873e4f0f40dd9ad8da1b7b7d0f4035d03b5f89039ad03
-overwriteEditor: true
 ---
 
 # Columbine
 
-Columbines make up the genus Aquilegia, perennials of the buttercup family whose wild species range across the Northern Hemisphere and which cross so readily that gardens hold a great many varieties. They rise from slender woody rootstocks, with leaves divided into threes and nodding flowers whose five petals usually end in hollow, nectar-filled spurs pointing backwards. European species run to blue and purple, North American ones to red and yellow. The flowers name the plant: the Latin aquila, eagle, for the talon-like spurs, and columba, dove, for flowers likened to doves. The Saxons called it culverwort for the same reason. Greek and Roman tradition linked it to Aphrodite and Venus, but its horn-shaped spurs later made it an emblem of cuckoldry in England, where giving a woman columbine was an insult, and Ophelia includes it among the flowers she hands out in Hamlet. Several North American peoples, by contrast, put the seeds in love charms. Its old name lion's herb comes from the belief that lions ate it for courage. Magically it is carried, or rubbed on the hands, for daring, and the crushed seeds serve as a love perfume or are kept in a pocket to steady the emotions.
+Columbines make up the genus Aquilegia, perennials of the buttercup family whose wild species range across the Northern Hemisphere and which cross so readily that gardens hold a great many varieties. They rise from slender woody rootstocks, with leaves divided into threes and nodding flowers whose five petals usually end in hollow, nectar-filled spurs pointing backwards. European species run to blue and purple, North American ones to red and yellow. The flowers name the plant: the Latin aquila, eagle, for the talon-like spurs, and columba, dove, for flowers likened to doves. The Saxons called it culverwort for the same reason. Greek and Roman tradition linked it to Aphrodite and Venus, but its horn-shaped spurs later made it an emblem of cuckoldry in England, where giving a woman columbine was an insult. Ophelia includes it among the flowers she hands out in Hamlet. Several North American peoples, by contrast, put the seeds in love charms. Its old name lion's herb comes from the belief that lions ate it for courage. Magically it is carried, or rubbed on the hands, for daring, and the crushed seeds serve as a love perfume or are kept in a pocket to steady the emotions.

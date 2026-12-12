@@ -81,7 +81,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham has the root burned to overcome evil spells, used in love powders, sachets and incenses, added to the bath in a sachet, and placed in the cash register to increase business. The American Herbal Products Association lists the root as the part it covers.
+    description: Cunningham has the root burned to overcome evil spells, used in love powders, sachets, and incenses, added to the bath in a sachet, and placed in the cash register to increase business. The American Herbal Products Association lists the root as the part it covers.
     safetyNotes: The American Herbal Products Association says the root is not for use in pregnancy except under supervision, and describes it as an abortifacient.
     references:
       - source: cunningham-herbs
@@ -107,9 +107,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ce824ef5ffc2d6812288d99c61235f07d2440869565fe2f0eee54a91b3c00f4f
 ---
 
 # Vetiver
 
-Vetiver is a perennial bunchgrass of the grass family, Poaceae, commonly known as vetiver and khus, according to Wikipedia, which lists Andropogon zizanioides, Phalaris zizanioides and Vetiveria zizanioides among its older names. Cunningham heads his entry Vetivert under two of those older names, and calls it feminine, with Venus and earth. He lists love and hex-breaking, among others, and has the root burned to overcome evil spells, used in love powders, sachets and incenses, and put in a sachet in the bathwater. Kynes gives earth and fire, Capricorn, Libra and Taurus, and Jupiter, Saturn and Venus, with the deities Ganesh, Oshun, Shiva and Yemaya. Her powers include love, peace, prosperity and protection. She sells an essential oil, a hydrosol, incense and a basket. The American Herbal Products Association says the root is not for use in pregnancy except under supervision, as set out in the safety notes.
+Vetiver is a perennial bunchgrass of the grass family, Poaceae, commonly known as vetiver and khus, according to Wikipedia, which lists Andropogon zizanioides, Phalaris zizanioides, and Vetiveria zizanioides among its older names. Cunningham heads his entry Vetivert under two of those older names, and calls it feminine, with Venus and earth. He lists love and hex-breaking, among others, and has the root burned to overcome evil spells, used in love powders, sachets, and incenses, and put in a sachet in the bathwater. Kynes gives earth and fire, Capricorn, Libra, and Taurus, and Jupiter, Saturn, and Venus, with the deities Ganesh, Oshun, Shiva, and Yemaya. Her powers include love, peace, prosperity, and protection. She sells an essential oil, a hydrosol, incense, and a basket. The American Herbal Products Association says the root is not for use in pregnancy except under supervision, as set out in the safety notes.

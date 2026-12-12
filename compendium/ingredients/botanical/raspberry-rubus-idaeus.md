@@ -74,7 +74,7 @@ references:
       - folkNames
 variants:
   - form: Leaf
-    description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.
+    description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels, and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.
     references:
       - source: ahpa-safety
         locator: p. 754, which prints Rubus idaeus
@@ -100,7 +100,7 @@ variants:
           - form
           - description
   - form: Fruit
-    description: The red fruit is an aggregate of drupelets, sweet yet tart, ripening in summer or early autumn. Grieve makes it into a cooling vinegar drink, a home-made wine and a syrup, and notes its use in dyeing. Kynes has partners share a bowl of raspberries as they pledge themselves to one another.
+    description: The red fruit is an aggregate of drupelets, sweet yet tart, ripening in summer or early autumn. Grieve makes it into a cooling vinegar drink, a home-made wine, and a syrup, and notes its use in dyeing. Kynes has partners share a bowl of raspberries as they pledge themselves to one another.
     colours:
       - red
     references:
@@ -137,10 +137,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 1d9320e23f9123944d235d87c6a3b067d022e039d555174e0b2da370b42d2ff8
-overwriteEditor: true
 ---
 
 # Raspberry
 
-Raspberry is a shrub of the rose family, native to Europe and northern Asia and cultivated throughout temperate regions; in the wild it forms stands in woods and clearings. A perennial root sends up canes that live for two years: the first year's shoot grows tall and leafy, and the second year's side shoots carry small white five-petalled flowers in late spring, followed by sweet but sharp red fruits. These are not true berries but clusters of tiny drupelets that come away from the core when picked, leaving the fruit hollow. The species name points to Mount Ida, and Kynes retells the legend that the fruit was white until the nymph Ida, nursing the infant Zeus, scratched herself and stained it with her blood. Grieve records raspberry vinegar as a cooling summer drink and gargle, a home-made wine, a dye from the fruit, and the leaf infusion as a gargle, a wash for wounds, a remedy for loose bowels and a warm drink in childbirth. In magic Cunningham gives it to Venus and water: the bramble branches hung at doors and windows protect the house, and after a death keep the departed spirit from coming back in, while the fruit is served to kindle love. Kynes adds fertility and fidelity, and notes its use for luck and faithfulness in hoodoo.
+Raspberry is a shrub of the rose family, native to Europe and northern Asia and cultivated throughout temperate regions; in the wild it forms stands in woods and clearings. A perennial root sends up canes that live for two years: the first year's shoot grows tall and leafy, and the second year's side shoots carry small white five-petalled flowers in late spring, followed by sweet but sharp red fruits. These are not true berries but clusters of tiny drupelets that come away from the core when picked, leaving the fruit hollow. The species name points to Mount Ida, and Kynes retells the legend that the fruit was white until the nymph Ida, nursing the infant Zeus, scratched herself and stained it with her blood. Grieve records raspberry vinegar as a cooling summer drink and gargle, a home-made wine, a dye from the fruit, and the leaf infusion as a gargle, a wash for wounds, a remedy for loose bowels, and a warm drink in childbirth. In magic Cunningham gives it to Venus and water: the bramble branches hung at doors and windows protect the house, and after a death keep the departed spirit from coming back in, while the fruit is served to kindle love. Kynes adds fertility and fidelity, and notes its use for luck and faithfulness in hoodoo.

@@ -3,8 +3,12 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ShownSwitch from '../ShownSwitch';
 import type { ShownToggleProps } from './types';
+
+export const ENTRY_NOT_SHOWN = notDone('The entry', 'shown');
+export const ENTRY_NOT_HIDDEN = notDone('The entry', 'hidden');
 
 const SetCompendiumEntryShownDocument = graphql(`
   mutation SetCompendiumEntryShown($id: ID!, $shown: Boolean!) {
@@ -27,6 +31,7 @@ export default function ShownToggle({
     <ShownSwitch
       shown={shown}
       onChange={onChange}
+      failure={(on) => (on ? ENTRY_NOT_SHOWN : ENTRY_NOT_HIDDEN)}
       save={
         ingredientId === undefined
           ? undefined

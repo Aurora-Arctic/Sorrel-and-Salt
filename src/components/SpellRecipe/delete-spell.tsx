@@ -3,10 +3,13 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import ConfirmDialog from '../ConfirmDialog';
 import type { DeleteSpellActionProps } from './types';
 import type { SpellVisibility } from '@/modules/grimoire';
+
+export const SPELL_NOT_DELETED = notDone('The spell', 'deleted');
 
 // Delete Spell: the question naming the spell, asked in a dialog before `deleteSpell` runs. Confirmed,
 // the page leaves for the grimoire list, replacing the history entry so Back does not return to a 404.
@@ -41,6 +44,7 @@ export function useDeleteSpell({
       onClosed();
       onRefused(message);
     },
+    fallback: SPELL_NOT_DELETED,
   });
   return { remove: () => remove.run(), pending: remove.pending };
 }

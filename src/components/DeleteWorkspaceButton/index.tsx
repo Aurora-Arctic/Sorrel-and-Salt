@@ -4,8 +4,11 @@ import { useLeaveCoven } from '../../lib/navigation';
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import type { DeleteWorkspaceButtonProps } from './types';
+
+export const COVEN_NOT_DELETED = notDone('The coven', 'deleted');
 
 // The page shows it only to a role holding `workspace: delete` (claude-docs/components/delete-workspace-button.md).
 
@@ -38,6 +41,7 @@ const DeleteWorkspaceButton = ({
       busy="Deleting"
       confirmClass="btn btn--destructive"
       inModal={inModal}
+      fallback={COVEN_NOT_DELETED}
       send={() => graphqlRequest(DeleteWorkspaceDocument, { workspaceId })}
       // The coven is gone for this user too.
       onSent={leaveCoven}

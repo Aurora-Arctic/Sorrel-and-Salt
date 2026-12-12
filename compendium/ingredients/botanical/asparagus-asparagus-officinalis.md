@@ -60,10 +60,8 @@ variants:
           - description
           - safetyNotes
           - toxic
-seedUpdate: 8a8620badc7406b00e7cde261e44555fe9648f24605c91057df0d4a9502ab81b
-overwriteEditor: true
 ---
 
 # Asparagus
 
-Asparagus is a perennial of Eurasia, grown across the world for its young spring shoots. It is herbaceous, usually 100 to 150 centimetres tall, with stout stems, feathery foliage of needle-like cladodes, and a fibrous crown below ground. Grieve says it grows wild on the coast of south-west England, in Anglesey, and over the steppes of southern Russia and Poland, and that the Greeks and Romans prized it; Cato is said to have grown it two centuries before Christ, and forced asparagus reached London markets in 1670. It was valued as a diuretic and laxative, and its fresh juice was taken for gravel and dropsy. Culpeper boiled the root in wine to clear the sight and ease toothache. Its small red berry is toxic to humans.
+Asparagus is a perennial of Eurasia, grown across the world for its young spring shoots. It is herbaceous, usually 100 to 150 centimetres tall, with stout stems, feathery foliage of needle-like cladodes, and a fibrous crown below ground. Grieve says it grows wild on the coast of south-west England, in Anglesey, and over the steppes of southern Russia and Poland, and that the Greeks and Romans prized it. Cato is said to have grown it two centuries before Christ, and forced asparagus reached London markets in 1670. It was valued as a diuretic and laxative, and its fresh juice was taken for gravel and dropsy. Culpeper boiled the root in wine to clear the sight and ease toothache. Its small red berry is toxic to humans.

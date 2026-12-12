@@ -8,7 +8,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, saveRequest } from '../../lib/graphql-client';
-import { heldByOf } from '../../lib/graphql-failure';
+import { heldByOf, notDone } from '../../lib/graphql-failure';
 import { PendingLink } from '../../lib/navigation';
 import type { HeldBy } from '../../lib/types';
 import { compendiumHref } from '../CompendiumList/href';
@@ -42,6 +42,11 @@ import type {
   GroupedValueKindSpec,
   GroupedValueValues,
 } from './types';
+
+export const valueNotSaved = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'saved');
+export const valueNotDeleted = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'deleted');
 
 // The admin's form for a curated value, grouped (category, ingredient form, deity) or flat (celestial
 // body, zodiac sign): a name, a description and, if grouped, the group, validated by the shared schema
@@ -350,6 +355,7 @@ const GroupedValueForm = ({
     save: (input) => spec.save(input, value?.id),
     onDone,
     asking: confirming,
+    fallback: valueNotSaved(kind),
     toField: ({ path: [key, ...rest] }) => {
       if (key === 'otherNames' && typeof rest[0] === 'number') {
         return `folkNames.${rest[0]}.value` as const;
@@ -477,6 +483,7 @@ const GroupedValueForm = ({
             }
             busy={remove.isPending}
             onConfirm={confirmDelete}
+            fallback={valueNotDeleted(kind)}
             onKeep={() => setConfirming(false)}
             onRefused={(refusal, error) => {
               setConfirming(false);

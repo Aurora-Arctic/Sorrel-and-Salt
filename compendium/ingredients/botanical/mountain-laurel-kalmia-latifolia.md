@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Kalmia latifolia
 toxic: true
-safetyNotes: Grieve says the leaves possess narcotic poisoning properties, that the leaves, shoots and berries are dangerous to cattle, that the flowers yield a honey said to be deleterious, and that a poisonous glucoside, asebotoxin, is found in the plant. Wikipedia says all parts of the plant are poisonous, and that the green parts, flowers, twigs and pollen are all toxic, including toxic honey.
+safetyNotes: Grieve says the leaves possess narcotic poisoning properties, that the leaves, shoots, and berries are dangerous to cattle, that the flowers yield a honey said to be deleterious, and that a poisonous glucoside, asebotoxin, is found in the plant. Wikipedia says all parts of the plant are poisonous, and that the green parts, flowers, twigs, and pollen are all toxic, including toxic honey.
 folkNames:
   - Broad-leafed Laurel
   - Calico Bush

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Artemisia vulgaris
 toxic: true
-safetyNotes: 'Not for use in pregnancy except under the supervision of a qualified healthcare practitioner: it has been reported as an abortifacient and is classed as an emmenagogue (AHPA safety class 2b). Its safety while nursing has not been established. Mugwort is a relatively common cause of contact dermatitis, and allergic reactions have been reported, including cross-reactivity in people allergic to pine nut or lettuce. It can be toxic if swallowed in large quantities.'
+safetyNotes: 'AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, because it has been reported as an abortifacient and is classed as an emmenagogue (safety class 2b). Its safety while nursing has not been established. Mugwort is a relatively common cause of contact dermatitis, and allergic reactions have been reported, including cross-reactivity in people allergic to pine nut or lettuce. It can be toxic if swallowed in large quantities.'
 elements:
   - earth
   - air
@@ -131,10 +131,8 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: d37337a1101991e60cea1009b24b31bc397dcd8efed9fdd223c7667d8d09bc66
-overwriteEditor: true
 ---
 
 # Mugwort
 
-Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from sunstroke and wild beasts. In several European countries it was hung from the rafters against witches, lightning and plague, and at Midsummer it was worn, hung up or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.
+Mugwort is an aromatic perennial that can reach about one and a half metres, with angular, purplish stems and deeply cut leaves that are dark green above and pale and woolly beneath. Small yellowish or reddish flower heads open from midsummer into early autumn. It is native to temperate Europe, Asia, North Africa, and Alaska, has naturalised in North America, where some treat it as an invasive weed, and spreads chiefly through its creeping rhizomes. Before hops were adopted, it flavoured English beer and gruit ales, and it is still a cooking herb in Germany. Older writers credited it with keeping the traveller safe from sunstroke and wild beasts. In several European countries it was hung from the rafters against witches, lightning, and plague, and at Midsummer it was worn, hung up, or thrown on the bonfire for protection. In magical practice it belongs to dreams and seeing: it is stuffed into pillows for prophetic dreams, burned during scrying, drunk as a honeyed infusion before divination, and used to wash crystal balls and magic mirrors.

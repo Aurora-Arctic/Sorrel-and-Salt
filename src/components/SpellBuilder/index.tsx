@@ -16,7 +16,7 @@ import {
   useAutosave,
 } from '../../lib/autosave';
 import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
   FormHistoryButtons,
@@ -74,6 +74,8 @@ import {
   STEPS_FAILED,
   RELOAD_FAILED,
 } from './values';
+
+export const SPELL_NOT_SAVED = notDone('The spell', 'saved');
 
 // The spell builder: four folding sections inside the dialog (./spell-dialog.tsx). It autosaves (./autosave.ts) and
 // Close saves first (./save-on-close.ts) (claude-docs/components/spell-builder.md, "The builder's sections and autosave").
@@ -213,20 +215,25 @@ const SpellBuilder = ({
   const [jarReady, setJarReady] = useState(stepsRead === undefined);
 
   const placeIssues = (error: unknown) => {
-    placeServerIssues(error, setError, ({ path: [field, ...rest] }) => {
-      if (field === 'categoryIds') {
-        return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
-      }
-      if (rest.length === 0 && isField(field)) return field;
-      const [index, part] = rest;
-      if (
-        field === 'steps' &&
-        typeof index === 'number' &&
-        (part === 'quantity' || part === 'unit')
-      )
-        return `steps.${index}.${part}` as const;
-      return undefined;
-    });
+    placeServerIssues(
+      error,
+      setError,
+      ({ path: [field, ...rest] }) => {
+        if (field === 'categoryIds') {
+          return rest.length === 0 ? 'categoryIds' : `categoryIds.${Number(rest[0])}`;
+        }
+        if (rest.length === 0 && isField(field)) return field;
+        const [index, part] = rest;
+        if (
+          field === 'steps' &&
+          typeof index === 'number' &&
+          (part === 'quantity' || part === 'unit')
+        )
+          return `steps.${index}.${part}` as const;
+        return undefined;
+      },
+      SPELL_NOT_SAVED,
+    );
     openErred();
   };
 
@@ -640,6 +647,7 @@ const SpellBuilder = ({
               draft={defaultValues?.status !== 'complete'}
               conflictMessage="This spell was changed elsewhere."
               conflictInto={headerNote}
+              failedMessage={SPELL_NOT_SAVED}
               onRetry={autosave.retry}
               onReload={() => void reloadLatest()}
               onKeepMine={() => void autosave.resolveConflict('keep-mine').catch(() => undefined)}

@@ -8,10 +8,15 @@ import type {
   RecordCardAttemptMutation,
   RecordCardAttemptMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import { router } from '../../support/next-navigation';
 import { expectBefore, fillSignUp } from '../../support/interact';
 import { PASSWORD } from '../../support/constants';
+import { INVITATION_NOT_ACCEPTED } from '@/lib/graphql-failure';
 
 // claude-docs/components/invitation-acceptance.md
 
@@ -418,6 +423,28 @@ describe('InvitationAcceptance', () => {
     expect(button).toHaveFocus();
     expect(button).toHaveAccessibleDescription(`Last try failed: ${REFUSED}`);
     expect(button).not.toHaveAttribute('aria-disabled');
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not accepted when the accept got no answer', async () => {
+    mockGraphQLNoAnswer('AcceptInvitation');
+    render(
+      <InvitationAcceptance
+        status="acceptable"
+        token="abc"
+        tier="site"
+        siteRole="admin"
+        landing="/keepers"
+      />,
+    );
+    const button = accept();
+
+    await act(async () => {
+      button.focus();
+      fireEvent.click(button);
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(INVITATION_NOT_ACCEPTED);
     expect(router.push).not.toHaveBeenCalled();
   });
 

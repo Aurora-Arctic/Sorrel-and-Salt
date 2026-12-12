@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Tamarindus indica
 toxic: true
-safetyNotes: Wikipedia says tamarind is toxic to dogs, with potential for causing acute kidney injury. The symptoms it lists include vomiting or diarrhoea within 6 to 12 hours of eating it, lethargy and dehydration.
+safetyNotes: Wikipedia says tamarind is toxic to dogs, with potential for causing acute kidney injury. The symptoms it lists include vomiting or diarrhoea within 6 to 12 hours of eating it, lethargy, and dehydration.
 elements:
   - water
 celestialBodies:
@@ -48,4 +48,4 @@ variants:
 
 # Tamarind
 
-Tamarind is a leguminous tree bearing an edible fruit, indigenous to tropical Africa and naturalised in Asia. Wikipedia says the fruit is sour when young and sweeter as it ripens, and the young pulp is used in savoury dishes and as a pickling agent. Cunningham gives it a feminine, Saturn, water character, the folk names Tamarindo, Sampalok, Tchwa and Mkwayu, and one power, love: the tamarind is carried to attract love. Wikipedia also says tamarind is toxic to dogs, with potential for acute kidney injury, which is set out in the safety notes and is the reason for the toxic flag. Kynes has no entry of her own for it.
+Tamarind is a leguminous tree bearing an edible fruit, indigenous to tropical Africa and naturalised in Asia. Wikipedia says the fruit is sour when young and sweeter as it ripens, and the young pulp is used in savoury dishes and as a pickling agent. Cunningham gives it a feminine, Saturn, water character, the folk names Tamarindo, Sampalok, Tchwa, and Mkwayu, and one power, love: the tamarind is carried to attract love. Wikipedia also says tamarind is toxic to dogs, with potential for acute kidney injury, which is set out in the safety notes and is the reason for the toxic flag. Kynes has no entry of her own for it.

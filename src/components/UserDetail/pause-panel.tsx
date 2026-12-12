@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactElement, useState } from 'react';
-import { failureMessage } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { PendingLink, usePendingNavigation } from '../../lib/navigation';
 import { CollapsibleSection } from '../CollapsibleSection';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
@@ -13,6 +13,9 @@ import ConfirmedAction from '../ConfirmedAction';
 import Until from '../LocalTime/until';
 import { Ledger, PauseFields, endOf, pauseReady } from './access-pause-parts';
 import type { PausePanelProps, PauseSpan, StandingPause } from './types';
+
+export const PAUSE_NOT_LIFTED = notDone('The pause', 'lifted');
+export const ACCESS_NOT_PAUSED = notDone('The access', 'paused');
 
 // A pause on someone's access, inside a modal: the one that stands with Lift Pause, or the form that sets one, and the
 // earlier ones beneath. The user modal's Site Access and the member modal's Coven Access are both this, each with its
@@ -52,7 +55,7 @@ const StandingCard = ({
         confirmClass="btn btn--destructive"
         announcement={copy.lifted}
         inModal
-        refusal={failureMessage}
+        fallback={PAUSE_NOT_LIFTED}
         send={lift}
         onSent={() => {
           onChanged?.();
@@ -117,7 +120,7 @@ const PauseForm = ({
           confirmClass="btn btn--destructive"
           announcement={copy.paused}
           inModal
-          refusal={failureMessage}
+          fallback={ACCESS_NOT_PAUSED}
           send={() => {
             const until = endOf(span, day, new Date());
             if (until === undefined) return Promise.reject(new Error('No end chosen'));

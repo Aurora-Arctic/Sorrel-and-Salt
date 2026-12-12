@@ -6,7 +6,7 @@ import { graphql } from '@/lib/graphql-document';
 
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
-import { GENERIC_FAILURE, failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import BusyButton from '../BusyButton';
 import JarLine from '../JarLine';
@@ -17,6 +17,10 @@ import { formatQuantity } from '@/lib/quantity';
 import type { WorkingCompletionProps } from './types';
 import { SKIP_REASON } from './warnings';
 import type { PreviewRow } from './types';
+
+export const STOCK_PREVIEW_NOT_LOADED = notDone('The stock preview', 'loaded', {
+  next: 'Go back, then try again.',
+});
 
 // The step before a working is completed: the preview from `workingDeductionPreview`, then `completeWorking`. Both
 // share one plan on the server (claude-docs/components/record-working.md).
@@ -162,7 +166,7 @@ export default function WorkingCompletion({
   if (preview.isError) {
     return (
       <div className="form">
-        <Notice kind="error">{GENERIC_FAILURE}</Notice>
+        <Notice kind="error">{STOCK_PREVIEW_NOT_LOADED}</Notice>
         <div className="modal__actions">
           <button type="button" className="btn btn--quiet" onClick={onBack}>
             Back

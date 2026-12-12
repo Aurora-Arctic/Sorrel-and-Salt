@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Fagopyrum esculentum
-safetyNotes: Wikipedia says severe allergic reactions to buckwheat have been reported, that buckwheat allergy is especially common in Japan, and that fluorescent phototoxic fagopyrins can cause fagopyrism in people eating large amounts of sprouts, flowers or fagopyrin-rich extracts.
+safetyNotes: Wikipedia says severe allergic reactions to buckwheat have been reported, that buckwheat allergy is especially common in Japan, and that fluorescent phototoxic fagopyrins can cause fagopyrism in people eating large amounts of sprouts, flowers, or fagopyrin-rich extracts.
 elements:
   - earth
 celestialBodies:

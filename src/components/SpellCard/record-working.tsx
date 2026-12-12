@@ -5,7 +5,7 @@ import { type ReactElement, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import type { RecordWorkingSetupQuery } from '../../gql/graphql';
 import { graphqlQuery } from '../../lib/graphql-client';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { preloadOnIntent, usePreloadWhenIdle } from '../../lib/use-lazy-module';
 import { RecordButton } from '../IconTip';
@@ -16,6 +16,10 @@ import { UNAVAILABLE_INGREDIENT } from '../RecordWorking/warnings';
 import type { WorkingStep } from '../RecordWorking';
 import Skeleton from '../Skeleton';
 import type { SpellCardRecordWorkingProps } from './types';
+
+export const WORKING_FORM_NOT_LOADED = notDone('The form', 'loaded', {
+  next: 'Close this and open it again.',
+});
 
 // Record a Working on a card: the dialog reads the spell's steps when it opens, as a list draws
 // many cards and most are never recorded from
@@ -78,7 +82,7 @@ function CardRecordWorkingDialog({
             close={close}
           />
         ) : setup.isError ? (
-          <Notice kind="error">{GENERIC_FAILURE}</Notice>
+          <Notice kind="error">{WORKING_FORM_NOT_LOADED}</Notice>
         ) : (
           <Skeleton shape="block" count={4} />
         )
