@@ -35,6 +35,15 @@ const STAFF_ARTICLE = /* GraphQL */ `
     }
   }
 `;
+// The needs-review filter is a curator-only read.
+const NEEDS_REVIEW = /* GraphQL */ `
+  query {
+    compendium(reviewed: false, first: 1) {
+      totalCount
+    }
+  }
+`;
+
 const STAFF_SLUG = 'testwort-second-step-notes';
 
 beforeAll(async () => {
@@ -144,26 +153,35 @@ describe('a staff account without a second factor', () => {
 });
 
 describe('a staff read by direct slug over GraphQL', () => {
-  it('answers a curator without a second factor SECOND_FACTOR_REQUIRED, and the article once two-factor is on', async () => {
-    const gated = await sessionOf(CURATOR);
+  it('lets a curator without a second factor read a staff article', async () => {
+    const [row] = await sql`select role, two_factor_enabled from users where id = ${CURATOR}`;
+    expect(row).toEqual({ role: 'curator', two_factor_enabled: false });
 
-    const refused = await run<{ staffHelpArticle: { audience: string } }>(gated, STAFF_ARTICLE, {
-      slug: STAFF_SLUG,
-    });
-
-    expect(refused.data?.staffHelpArticle ?? null).toBeNull();
-    expect(refused.errors?.[0]?.extensions?.code).toBe('SECOND_FACTOR_REQUIRED');
-
-    // The control: with two-factor on, the same call reads the row.
-    await setTwoFactor(CURATOR, true);
-    const admitted = await run<{ staffHelpArticle: { slug: string; audience: string } }>(
+    const read = await run<{ staffHelpArticle: { slug: string; audience: string } }>(
       await sessionOf(CURATOR),
       STAFF_ARTICLE,
       { slug: STAFF_SLUG },
     );
 
+    expect(read.errors).toBeUndefined();
+    expect(read.data?.staffHelpArticle).toEqual({ slug: STAFF_SLUG, audience: 'staff' });
+  });
+
+  it('answers a curator-only read SECOND_FACTOR_REQUIRED without a second factor, and the data once two-factor is on', async () => {
+    const refused = await run(await sessionOf(CURATOR), NEEDS_REVIEW, {});
+
+    expect(refused.errors?.[0]?.extensions?.code).toBe('SECOND_FACTOR_REQUIRED');
+
+    // The control: with two-factor on, the same call reads.
+    await setTwoFactor(CURATOR, true);
+    const admitted = await run<{ compendium: { totalCount: number } }>(
+      await sessionOf(CURATOR),
+      NEEDS_REVIEW,
+      {},
+    );
+
     expect(admitted.errors).toBeUndefined();
-    expect(admitted.data?.staffHelpArticle).toEqual({ slug: STAFF_SLUG, audience: 'staff' });
+    expect(typeof admitted.data?.compendium.totalCount).toBe('number');
   });
 
   it('still answers a user who holds no staff role FORBIDDEN', async () => {
