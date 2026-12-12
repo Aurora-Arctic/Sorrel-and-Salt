@@ -9,7 +9,7 @@ import { supportTimeouts } from '../../modules/support/schema/support-timeouts';
 import type { SiteAdmin } from '@/modules/identity';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../lib/types';
 import { findMany, findPage, findPageCount } from './finders';
-import { newestFirst, notSoftDeleted } from './predicates';
+import { containsText, newestFirst, notSoftDeleted } from './predicates';
 import { existsByKey, selectFrom, whenIds } from './select';
 import { nameOrEmailHolds, notStandIn } from './user-filters';
 import { timeoutStands } from './support';
@@ -189,6 +189,8 @@ function userArms({
   query,
   awaitingApproval,
   role,
+  roles,
+  nameQuery,
   timedOut,
   paused,
   unpaused,
@@ -197,6 +199,8 @@ function userArms({
     query ? nameOrEmailHolds(query) : undefined,
     awaitingApproval ? eq(users.canCreateWorkspace, false) : undefined,
     role ? eq(users.role, role) : undefined,
+    roles ? inArray(users.role, roles) : undefined,
+    nameQuery ? containsText(users.name, nameQuery) : undefined,
     // Semi-joins by the column reads' own test, so the filter and the marks agree and paging stays in SQL.
     timedOut
       ? existsByKey(supportTimeouts, supportTimeouts.userId, users.id, timeoutStands)

@@ -80,6 +80,10 @@ const PROBES: Record<string, ScopeProbe> = {
   ok: { source: '{ ok }', outcome: 'answers' },
   me: { source: '{ me { id } }', outcome: 'refuses' },
   users: { source: '{ users(first: 1) { edges { node { id } } } }', outcome: 'refuses' },
+  supportAssignees: {
+    source: '{ supportAssignees(first: 1) { edges { node { id } } } }',
+    outcome: 'refuses',
+  },
   privilegeChanges: {
     source: '{ privilegeChanges(first: 1) { edges { node { id } } } }',
     outcome: 'refuses',
@@ -957,6 +961,7 @@ describe('a curator at every keeper write, and at the people page’s reads', ()
 
   it.each([
     'users',
+    'supportAssignees',
     'privilegeChanges',
     'userAccessPauses',
     'documentForEditing',
