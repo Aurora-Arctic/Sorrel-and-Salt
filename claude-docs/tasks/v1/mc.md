@@ -1590,15 +1590,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D9: whether the price list is final, and when it goes public.
-- [ ] D10: what the public launch opens, and its date.
-- [ ] D11: which postal address goes on the practitioner email.
-- [ ] D12: whether a scholar is credited for a correction.
-- [ ] D13: the gap between a tester accepting a card and the feedback request.
+- D9 and D10 moved to N9.1, which holds them open until the owner plans the launch.
+- [x] D11: which postal address goes on the practitioner email. Decided: decide later; no promotional email is sent until then.
+- [x] D13: the gap between a tester accepting a card and the feedback request. Decided: two weeks.
 
 _Acceptance criteria:_
 
-- The owner has answered D9 to D13, and each answer that needs work is filed as its own task.
+- The owner has answered D11 and D13, and each answer that needs work is filed as its own task.
 
 **MC.74 — Decide The Brand Mark And Social Accounts** · 0.5h
 
