@@ -69,7 +69,7 @@ const publicParams = (params: PublicCompendiumSearchParams): PublicCompendiumSea
 };
 
 const LIST_DESCRIPTION =
-  'Browse the Sorrel & Salt compendium of ingredients for spellwork: formal and folk names, categories, deities, forms, and sources.';
+  'Browse the Sorrel & Salt Compendium of ingredients for spellwork: formal and folk names, categories, deities, forms, and sources.';
 
 const isFiltered = (params: PublicCompendiumSearchParams) =>
   JSON.stringify(COMPENDIUM_PARAMS.read(publicParams(params))) !==
