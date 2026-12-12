@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Juglans regia
-safetyNotes: 'Cunningham marks it "Lt": do not abuse, internally; not for long-term use. AHPA, in its monograph headed Juglans nigra (black walnut), reports contact dermatitis from English walnut (Juglans regia) hulls, and says the juice of fresh walnut hulls holds juglone, regarded as a strong skin irritant that may cause itching or burning.'
+safetyNotes: 'Cunningham marks it "Lt", meaning it is not to be abused internally and is not for long-term use. AHPA, in its monograph headed Juglans nigra (black walnut), reports contact dermatitis from English walnut (Juglans regia) hulls, and says the juice of fresh walnut hulls holds juglone, regarded as a strong skin irritant that may cause itching or burning.'
 elements:
   - fire
 celestialBodies:

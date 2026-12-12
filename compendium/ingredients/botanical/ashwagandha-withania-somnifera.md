@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Withania somnifera
 toxic: true
-safetyNotes: Avoid during pregnancy and in people with hormone-sensitive conditions. The most common side effects are diarrhoea, headache, sedation, and nausea. It can cause liver toxicity and has been linked to herb-induced liver injury, particularly in people with preexisting liver conditions. It may raise testosterone, which could interact with cancer medicines.
+safetyNotes: It is not taken during pregnancy or by people with hormone-sensitive conditions. The most common side effects are diarrhoea, headache, sedation, and nausea. It can cause liver toxicity and has been linked to herb-induced liver injury, particularly in people with preexisting liver conditions. It may raise testosterone, which could interact with cancer medicines.
 folkNames:
   - Indian Ginseng
   - Winter Cherry

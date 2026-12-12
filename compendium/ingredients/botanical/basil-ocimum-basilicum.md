@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ocimum basilicum
-safetyNotes: 'AHPA safety class 2b: avoid in pregnancy unless a qualified healthcare practitioner is supervising. The caution concerns the larger doses taken as medicine, not the amounts used in cooking. Safety while nursing has not been established, and Kynes advises avoiding therapeutic doses both in pregnancy and while breastfeeding. One allergic reaction to basil is on record. Basil may lower blood sugar, so people with diabetes should monitor theirs and consult a practitioner first. Cunningham codes it, in more than ordinary food amounts, as not to be taken internally in pregnancy or while nursing, and not for internal use by infants and toddlers.'
+safetyNotes: 'AHPA safety class 2b: not for use in pregnancy unless a qualified healthcare practitioner is supervising. The caution concerns the larger doses taken as medicine, not the amounts used in cooking. Safety while nursing has not been established, and Kynes advises avoiding therapeutic doses both in pregnancy and while breastfeeding. One allergic reaction to basil is on record. Basil may lower blood sugar, so people with diabetes should monitor theirs and consult a practitioner first. Cunningham codes it, in more than ordinary food amounts, as not to be taken internally in pregnancy or while nursing, and not for internal use by infants and toddlers.'
 elements:
   - fire
 celestialBodies:

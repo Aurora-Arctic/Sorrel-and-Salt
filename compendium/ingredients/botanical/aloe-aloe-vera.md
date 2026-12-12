@@ -85,7 +85,7 @@ references:
 variants:
   - form: Leaf
     description: The fresh leaf holds the clear gel used on burns, wounds, and dry skin. Dried and powdered, the leaves are sprinkled round the base of a white candle at an esbat to help draw down the wisdom of the Moon.
-    safetyNotes: Take other medicines an hour before it or several hours after, as it may slow their absorption; contact dermatitis has been reported in some people after putting it on the skin.
+    safetyNotes: AHPA says other medicines are taken an hour before it or several hours after, as it may slow their absorption; contact dermatitis has been reported in some people after putting it on the skin.
     references:
       - source: grieve-aloes
         nameBasis: unaudited

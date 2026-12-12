@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Yucca
-safetyNotes: 'AHPA: do not exceed the recommended dose. Allergic reactions to yucca have been reported. Safety while nursing is not established.'
+safetyNotes: 'AHPA: not to be taken above the recommended dose. Allergic reactions to yucca have been reported. Safety while nursing is not established.'
 elements:
   - fire
   - earth
