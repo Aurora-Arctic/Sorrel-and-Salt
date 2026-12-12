@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 and MC.83 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -1691,3 +1691,31 @@ _Acceptance criteria:_
 _Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the 28 files MC.69 edits (its 25 entries, and wood anemone, zacatechichi, and boneset, which it marks Toxic), which MC.69 brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
+
+**MC.83 — Find Sources For The Unsourced Safety Sentences In The Compendium** · 40h
+
+_Story:_ As a reader of the Compendium, I want each hazard or safety sentence to name the source that says it, so that no warning, and no reassurance, stands in an entry with nobody behind it.
+
+750 sentences in 280 entries state a hazard, a dose limit, a drug interaction, or a warning for pregnancy or nursing, and name no source. They sit in an entry's `safetyNotes` and in the `safetyNotes` of its forms. The list is in [`mc-83-sentences.md`](mc-83-sentences.md), by file, because it is too long for an issue body.
+
+The American Herbal Products Association's botanical safety handbook (`ahpa-safety`) is readable as text under `/app/.library/text/`, so this task starts there. A safety sentence is checked against it first, then against the other sources that MC.82 uses where a hazard is also a folk claim: Grieve, Wikipedia at its pinned revision, and the references already in the entry.
+
+Each sentence is checked against the sources it might come from. Where a source says it, the sentence names the author, under the voice rules. Where none does, the owner decides between cutting the sentence and keeping it with an honest hedge; the task proposes and does not choose. **A safety warning is never cut, softened, or hedged without the owner's say**, and a sentence that no source supports is listed for the owner with the nearest thing a source does say.
+
+Where a source says something different from the sentence (a lower dose, a wider group at risk), the task reports it to the owner and changes nothing until the owner chooses.
+
+_Acceptance criteria:_
+
+- Each of the 750 sentences is either given an author, because a source that was opened says it, or listed for the owner as unsupported, with what the closest source says.
+- A sentence gains an author only where a source that was opened says it, and the task records the source and page for each.
+- No sentence is cut, softened, hedged, or made less specific without the owner's recorded choice, and no warning is removed to make a source fit.
+- A sentence where a source disagrees (a different dose, group, or severity) is listed separately for the owner, and its text is unchanged until the owner chooses.
+- Every edited sentence follows the voice rules (`.claude/rules/voice.md`).
+- No edited file has `seedUpdate` or `overwriteEditor` before marking, and after the owner approves a pull request the files in it are marked and the seed guard passes.
+- It changes no fact in a description, and no frontmatter field other than `safetyNotes` and a form's `safetyNotes`.
+- No test or lint rule checks wording.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the sentences MC.82 lists, which state an effect or a use and not a hazard; rewriting a description to the voice rules, which MC.76 does.
+
+_Starts after:_ MC.76 and MC.69 have merged.
