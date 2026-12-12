@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Melia azedarach
 toxic: true
-safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
+safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
 elements:
   - earth
 celestialBodies:
@@ -112,7 +112,7 @@ variants:
   - form: Fruit
     description: The American Herbal Products Association describes the fruit, which it names as the most toxic part of the plant.
     toxic: true
-    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
+    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
     references:
       - source: ahpa-safety
         locator: pp. 554m–556m
@@ -126,4 +126,4 @@ variants:
 
 # Chinaberry
 
-Chinaberry is a deciduous tree of the mahogany family, native to Indomalaya and Australasia, and also called pride of India, bead tree, Persian lilac, and Indian lilac. Cunningham, who spells the epithet "azederach", marks it Poison and uses the seeds as luck charms and carries them to bring a change into your life. Kynes gives earth, Taurus, and Saturn, and the powers of banishing, change and healing. In India the tree was seen as the female counterpart to the Bodhi tree, and strings of the seeds hung in doorways to ward off illness. She has you hold a bead necklace while you meditate on healing. Every part of the plant is toxic, the fruit most of all.
+Chinaberry is a deciduous tree of the mahogany family, native to Indomalaya and Australasia, and also called pride of India, bead tree, Persian lilac and Indian lilac. Cunningham, who spells the epithet "azederach", marks it Poison and uses the seeds as luck charms and carries them to bring a change into your life. Kynes gives earth, Taurus and Saturn, and the powers of banishing, change and healing. In India the tree was seen as the female counterpart to the Bodhi tree, and strings of the seeds hung in doorways to ward off illness. She has you hold a bead necklace while you meditate on healing. Every part of the plant is toxic, the fruit most of all.
