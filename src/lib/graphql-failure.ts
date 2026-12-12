@@ -10,10 +10,8 @@ export const GENERIC_FAILURE = "That didn't work. Please try again.";
 
 /** The sentence for an action that got no usable answer: "The spell was not saved. Try again." `thing` opens the sentence. */
 export function notDone(thing: string, done: string, options: NotDoneOptions = {}): string {
-  void thing;
-  void done;
-  void options;
-  throw new Error('Not implemented');
+  const { plural = false, next = 'Try again.' } = options;
+  return `${thing} ${plural ? 'were' : 'was'} not ${done}. ${next}`;
 }
 
 /** A VALIDATION issue whose path starts with one of `fields` is a `field`; any other failure is an `alert`. */
@@ -22,8 +20,7 @@ export function readGraphqlFailure(
   fields: readonly string[] = [],
   fallback: string = GENERIC_FAILURE,
 ): Failure {
-  void fallback;
-  if (!(error instanceof GraphQLClientError)) return { alert: GENERIC_FAILURE };
+  if (!(error instanceof GraphQLClientError)) return { alert: fallback };
   const first = error.errors?.[0];
   const extensions = first?.extensions as
     { code?: string; fieldErrors?: { path: (string | number)[]; message: string }[] } | undefined;
@@ -33,7 +30,7 @@ export function readGraphqlFailure(
     );
     if (issue) return { field: { name: String(issue.path[0]), message: issue.message } };
   }
-  return { alert: first?.message || GENERIC_FAILURE };
+  return { alert: first?.message || fallback };
 }
 
 /** The code a refused request carries (`NOT_FOUND`, `VALIDATION`, ...), or undefined for any other failure. */
@@ -47,7 +44,6 @@ export function readGraphqlIssues(
   error: unknown,
   fallback: string = GENERIC_FAILURE,
 ): ValidationIssue[] {
-  void fallback;
   if (error instanceof GraphQLClientError) {
     const extensions = error.errors?.[0]?.extensions as
       { code?: string; fieldErrors?: ValidationIssue[] } | undefined;
@@ -55,13 +51,12 @@ export function readGraphqlIssues(
       return extensions.fieldErrors;
     }
   }
-  return [{ path: [], message: readGraphqlFailure(error).alert ?? GENERIC_FAILURE }];
+  return [{ path: [], message: readGraphqlFailure(error, [], fallback).alert ?? fallback }];
 }
 
-/** The one sentence to show for a failed request: the first issue of a VALIDATION refusal, else the error's own message, else GENERIC_FAILURE. */
+/** The one sentence to show for a failed request: the first issue of a VALIDATION refusal, else the error's own message, else `fallback` (default GENERIC_FAILURE). */
 export function failureMessage(error: unknown, fallback: string = GENERIC_FAILURE): string {
-  void fallback;
-  return readGraphqlIssues(error)[0].message;
+  return readGraphqlIssues(error, fallback)[0].message;
 }
 
 /** The compendium list's filter an IN_USE refusal carries for the entries holding the row; `undefined` for any other failure. */
@@ -79,10 +74,9 @@ export function placeServerIssues<Name extends string>(
   toField: (issue: ValidationIssue) => NoInfer<Name> | undefined | false,
   fallback: string = GENERIC_FAILURE,
 ): boolean {
-  void fallback;
   let placed = false;
   const unplaced: string[] = [];
-  for (const issue of readGraphqlIssues(error)) {
+  for (const issue of readGraphqlIssues(error, fallback)) {
     const field = toField(issue);
     if (field === false) continue;
     if (field === undefined) {
