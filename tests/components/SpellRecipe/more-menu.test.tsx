@@ -10,7 +10,13 @@ import type {
   DuplicateSpellMutationVariables,
 } from '@/gql/graphql';
 import { press } from '../../support/interact';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { SPELL_NOT_DUPLICATED } from '@/components/SpellRecipe/duplicate-spell';
+import { SPELL_NOT_DELETED } from '@/components/SpellRecipe/delete-spell';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -165,6 +171,16 @@ describe('SpellMoreMenu', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
+  it('says the spell was not duplicated when the duplicate got no answer', async () => {
+    mockGraphQLNoAnswer('DuplicateSpell');
+    renderMenu();
+
+    choose('Duplicate');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DUPLICATED);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
   it('asks before deleting, deletes nothing on Cancel, and gives the dots the focus back', async () => {
     const calls: DeleteSpellMutationVariables[] = [];
     mockGraphQLMutation<DeleteSpellMutation, DeleteSpellMutationVariables>(
@@ -246,5 +262,16 @@ describe('SpellMoreMenu', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
     expect(dots()).toHaveFocus();
+  });
+
+  it('says the spell was not deleted when the delete got no answer', async () => {
+    mockGraphQLNoAnswer('DeleteSpell');
+    renderMenu();
+
+    choose('Delete');
+    press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DELETED);
+    expect(router.replace).not.toHaveBeenCalled();
   });
 });

@@ -49,7 +49,7 @@ As in NameForm ([`name-form.md`](name-form.md), "Two error surfaces"), a
 through `aria-describedby` and sets `aria-invalid`. Anything else, such as the
 `FORBIDDEN` a user without the right meets, goes to the `role="alert"` notice
 in the server's words, or to the general failure sentence when there are
-none. The reading is the shared `readGraphqlFailure(error, ['name'])`.
+none. The reading is the shared `readGraphqlFailure(error, ['name'], notDone('The coven', 'created'))`, whose fallback is "The coven was not created. Try again.".
 
 ## The field
 

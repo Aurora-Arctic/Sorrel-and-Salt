@@ -9,7 +9,7 @@ import { settled } from '../../lib/auth-call';
 import type { AuthFailure } from '../../lib/types';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { isPlaceholderAddress } from '../../lib/email-address';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { newPasswordRefusal, PASSWORD_CHECK_UNAVAILABLE } from '../../lib/password-refusals';
@@ -20,11 +20,13 @@ import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
 import type { Refusal } from './types';
 
+export const PASSWORD_NOT_SET = notDone('The password', 'set');
+
 // The account page's Password section: change through Better Auth's client, or set a first password through
 // `setPassword`, as its endpoint for that answers only on the server (claude-docs/components/password-section.md).
 
 export const WRONG_CURRENT_PASSWORD = "That isn't your current password.";
-export const GENERIC_CHANGE_ERROR = "We couldn't change your password. Please try again.";
+export const GENERIC_CHANGE_ERROR = 'Your password was not changed. Try again.';
 
 const SetPasswordDocument = graphql(`
   mutation SetPassword($newPassword: String!) {
@@ -63,7 +65,7 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
       refresh();
     },
     onError: (failure) => {
-      const { field, alert } = readGraphqlFailure(failure, ['newPassword']);
+      const { field, alert } = readGraphqlFailure(failure, ['newPassword'], PASSWORD_NOT_SET);
       setProblem({ chosen: field?.message, alert });
       settle();
     },

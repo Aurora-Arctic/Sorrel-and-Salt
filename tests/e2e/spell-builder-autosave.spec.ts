@@ -71,8 +71,9 @@ test('the save status is accessible when the save failed, with Retry', async ({ 
   const dialog = await startDraft(page, 'axe-failed');
   await refuseSaves(page, 'FORBIDDEN');
   await dialog.getByRole('button', { name: 'Save Spell' }).click();
-  await expect(dialog.getByText(/Could not save/)).toBeVisible();
-  await expect(dialog.getByRole('button', { name: 'Retry' })).toBeVisible();
+  await expect(
+    dialog.getByRole('alert').filter({ has: page.getByRole('button', { name: 'Retry' }) }),
+  ).toBeVisible();
   // Sweep gap: the spell dialog's save line after a refused save, with Retry.
   await assertNoAccessibilityViolations(page);
 });

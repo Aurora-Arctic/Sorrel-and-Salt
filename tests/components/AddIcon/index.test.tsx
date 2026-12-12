@@ -7,11 +7,17 @@ import { HeldMark } from '@/components/CompendiumCards/held-mark';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import type { AddCupboardEntryMutation, AddCupboardEntryMutationVariables } from '@/gql/graphql';
 import { expectRefusalUnder } from '../../support/click-feedback';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
 import { ADD, HELD_MARK } from '../../support/cupboard-wording';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import { INGREDIENT_NOT_ADDED } from '@/lib/graphql-failure';
 
 // Label in Name, WCAG 2.5.3 (claude-docs/components/add-icon.md, "Contracts").
 
@@ -269,6 +275,16 @@ describe('the add icon among several covens', () => {
     expect(plus).not.toHaveAttribute('aria-disabled');
     expect(plus).not.toHaveAttribute('aria-busy');
     expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the ingredient was not added when the add got no answer', async () => {
+    mockGraphQLNoAnswer('AddCupboardEntry');
+    renderWithQuery(<Plus covens={[ONE]} heldIn={[]} />);
+
+    fireEvent.click(screen.getByRole('button', PLUS));
+
+    const plus = await screen.findByRole('button', PLUS);
+    expect(await expectRefusalUnder(plus, PLUS.name)).toContain(INGREDIENT_NOT_ADDED);
   });
 });
 

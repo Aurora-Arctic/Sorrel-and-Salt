@@ -4,7 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished,
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { buildCardSheetsPdf } from '@/lib/invitation-cards';
 import AdminCards, { MintCards } from '@/components/AdminCards';
-import { SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
+import { CARDS_NOT_MINTED, SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
 import AdminArrivals, { ArrivalsActions } from '@/components/AdminCards/arrivals';
 import type {
   CreateInvitationCardsMutation,
@@ -21,7 +21,14 @@ import { FILTER_ROWS, filterForm, sent } from '../../support/filter-form';
 import { Navigating } from '../../support/navigating';
 import type { FilterFormSubject } from '../../support/types';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { ATTEMPTS_NOT_LOADED } from '@/components/AdminCards/attempts';
+import { BATCH_NOT_REVOKED } from '@/components/AdminCards';
 import { server } from '../../support/msw/server';
 import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
@@ -537,6 +544,44 @@ describe('AdminCards', () => {
     fireEvent.click(confirm);
 
     await waitFor(() => expect(calls).toEqual([{ batchId: BATCH_ONE }]));
+  });
+
+  it('says the attempts were not loaded when their read got no answer', async () => {
+    mockGraphQLNoAnswer('InvitationCardAttempts');
+    render(<AdminCards batches={BATCHES} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^View Refused Opens/ }));
+    const list = await screen.findByRole('dialog', { name: 'Refused Opens, Batch b1111111' });
+
+    expect(await within(list).findByRole('alert')).toHaveTextContent(ATTEMPTS_NOT_LOADED);
+  });
+
+  it('says the cards were not minted when the mint got no answer', async () => {
+    mockGraphQLNoAnswer('CreateInvitationCards');
+    render(<AdminCards batches={[]} minting />);
+    fireEvent.change(within(dialog()).getByRole('spinbutton', { name: /Number of Sheets/ }), {
+      target: { value: '1' },
+    });
+    pickFirstOfFebruary();
+    fireEvent.click(mint());
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(CARDS_NOT_MINTED);
+  });
+
+  it('says the batch was not revoked when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeInvitationCardBatch');
+    render(
+      <StatusRegionProvider>
+        <AdminCards batches={BATCHES} />
+      </StatusRegionProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Revoke Batch b1111111/ }));
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Revoke Batch' }),
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(BATCH_NOT_REVOKED);
   });
 
   const sent: CreateInvitationCardsMutationVariables[] = [];

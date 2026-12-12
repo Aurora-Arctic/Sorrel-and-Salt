@@ -5,7 +5,13 @@ import StockDialog, { StockDialogModal, StockJarButton } from '@/components/Stoc
 import type { StockDialogProps } from '@/components/StockDialog/types';
 import type { SaveStockMutation, SaveStockMutationVariables } from '@/gql/graphql';
 import { choose, press, typeIn } from '../../support/interact';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { STOCK_NOT_SAVED } from '@/components/StockDialog/form';
 import { server } from '../../support/msw/server';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { router } from '../../support/next-navigation';
@@ -429,6 +435,18 @@ describe('StockDialog', () => {
     expect(quantity('Oil')).toHaveValue('40');
     expect(router.refresh).not.toHaveBeenCalled();
     expect(saveStock()).toBeEnabled();
+  });
+
+  it('says the stock was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('SaveStock');
+    open();
+
+    chooseJar('Oil');
+    typeIn(quantity('Oil'), '40');
+    press(saveStock());
+
+    expect(await inDialog().findByRole('alert')).toHaveTextContent(STOCK_NOT_SAVED);
+    expect(router.refresh).not.toHaveBeenCalled();
   });
 
   it('marks every form a refusal names, chooses the first, and places each issue beside its field', async () => {

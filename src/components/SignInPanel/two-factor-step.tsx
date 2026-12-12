@@ -19,10 +19,10 @@ import type { Method, Refusal } from './two-factor-step-types';
 // (claude-docs/components/sign-in-panel.md, "Contracts").
 
 export const CODE_LOCKED =
-  'Too many wrong codes. Your account is locked for 15 minutes; please try again after that.';
+  'Too many wrong codes. Your account is locked for 15 minutes; try again after that.';
 export const CHALLENGE_EXPIRED =
-  'Your sign-in timed out or had too many wrong codes. Please enter your password again.';
-const GENERIC_CODE_ERROR = "We couldn't check that code. Please try again.";
+  'Your sign-in timed out or had too many wrong codes. Enter your password again.';
+const GENERIC_CODE_ERROR = 'We could not check that code. Try again.';
 
 function refusal(failure: AuthFailure): Refusal | 'restart' {
   if (failure.code === 'INVALID_TWO_FACTOR_COOKIE') return 'restart';
