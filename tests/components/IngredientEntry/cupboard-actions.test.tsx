@@ -17,7 +17,10 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import {
+  INGREDIENT_NOT_MADE_OURS,
+  INGREDIENT_NOT_REMOVED,
+} from '@/components/IngredientEntry/cupboard-writes';
 import { server } from '../../support/msw/server';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { cupboardEntryFormModule } from '@/components/IngredientEntry/lazy-forms';
@@ -472,7 +475,7 @@ describe('CupboardActions', () => {
     choose('Remove');
     press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Remove' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientRemoved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_REMOVED);
   });
 
   it("says the ingredient was not made the coven's own when Make It Ours got no answer", async () => {
@@ -482,7 +485,7 @@ describe('CupboardActions', () => {
     choose('Make It Ours');
     press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Make It Ours' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientMadeOurs);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_MADE_OURS);
     expect(router.push).not.toHaveBeenCalled();
   });
 

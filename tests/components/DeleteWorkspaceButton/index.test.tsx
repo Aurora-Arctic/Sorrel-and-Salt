@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { router } from '../../support/next-navigation';
 import DeleteWorkspaceButton from '@/components/DeleteWorkspaceButton';
 import { expectRefusalUnder } from '../../support/click-feedback';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { COVEN_NOT_DELETED } from '@/components/DeleteWorkspaceButton';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -49,7 +49,7 @@ describe('DeleteWorkspaceButton', () => {
       screen.getByRole('button', { name: 'Delete Coven' }),
       'Delete Coven',
     );
-    expect(said).toContain(NOT_DONE.covenDeleted);
+    expect(said).toContain(COVEN_NOT_DELETED);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

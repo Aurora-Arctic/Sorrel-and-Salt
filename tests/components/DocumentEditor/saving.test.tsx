@@ -9,7 +9,7 @@ import type {
 } from '@/gql/graphql';
 import { HttpResponse } from 'msw/http';
 import { graphqlLink, mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { DRAFT_NOT_PUBLISHED } from '@/components/DocumentEditor/editor';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -123,7 +123,7 @@ describe('publishing', () => {
     const question = await screen.findByRole('dialog', { name: 'Publish Disclaimer' });
     fireEvent.click(within(question).getByRole('button', { name: 'Publish' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.draftPublished);
+    expect(await screen.findByRole('alert')).toHaveTextContent(DRAFT_NOT_PUBLISHED);
   });
 });
 

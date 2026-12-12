@@ -13,6 +13,9 @@ import SupportReplyShell from './reply-shell';
 import { useSupportAction } from './use-support-action';
 import type { Mode } from './types';
 
+export const REPLY_NOT_SENT = notDone('The reply', 'sent');
+export const NOTE_NOT_ADDED = notDone('The note', 'added');
+
 // Reply on a request, or an internal note nobody is mailed; it opens on Internal Note so a reply is always chosen. A
 // reply to a timed-out sender asks first, since they cannot answer until the time-out ends.
 
@@ -79,7 +82,7 @@ const ReplyForm = ({
                 waitingOnSender: canWait && waiting,
               }),
         note ? 'Note added.' : 'Reply sent.',
-        note ? notDone('The note', 'added') : notDone('The reply', 'sent'),
+        note ? NOTE_NOT_ADDED : REPLY_NOT_SENT,
       )
     ) {
       setBody('');

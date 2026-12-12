@@ -16,7 +16,11 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import {
+  KEEPER_CHANGES_NOT_PAUSED,
+  KEEPER_CHANGES_NOT_RESUMED,
+} from '@/components/UserList/pause-control';
+import { impersonationRefusal } from '@/components/UserList/impersonation';
 import type { FilterFormSubject } from '../../support/types';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
@@ -379,6 +383,22 @@ describe('UserList impersonation', () => {
     expect(assignMock).not.toHaveBeenCalled();
   });
 
+  it('names the row’s user in the refusal when the endpoint gave no answer', async () => {
+    impersonateUserMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    stubLocationAssign(assignMock);
+    render(<UserList {...props({ canImpersonate: true })} />);
+
+    openFor(BO.name);
+    fireEvent.click(within(asking()).getByRole('button', { name: 'Impersonate' }));
+
+    const said = await expectRefusalUnder(
+      screen.getByRole('button', { name: `Impersonate ${BO.name}` }),
+      `Impersonate ${BO.name}`,
+    );
+    expect(said).toContain(impersonationRefusal(BO.name));
+    expect(assignMock).not.toHaveBeenCalled();
+  });
+
   // The bar and the busy hint stay up through a full page load only when the page reports it is leaving first.
   it('reports the page is leaving before it opens the site as the row’s user', async () => {
     const leaving = leavingAtEachLoad(assignMock);
@@ -659,7 +679,7 @@ describe('UserList keeper changes switch', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pause Keeper Changes' }));
     fireEvent.click(within(confirming()).getByRole('button', { name: 'Pause Keeper Changes' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.keeperChangesPaused);
+    expect(await screen.findByRole('alert')).toHaveTextContent(KEEPER_CHANGES_NOT_PAUSED);
   });
 
   it('says keeper changes were not resumed when the resume got no answer', async () => {
@@ -671,7 +691,7 @@ describe('UserList keeper changes switch', () => {
     fireEvent.click(resume);
 
     const said = await expectRefusalUnder(resume, 'Resume Keeper Changes');
-    expect(said).toContain(NOT_DONE.keeperChangesResumed);
+    expect(said).toContain(KEEPER_CHANGES_NOT_RESUMED);
   });
 
   // Only the primary keeper may pause, so another keeper is shown no switch at all.

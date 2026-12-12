@@ -13,7 +13,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INVITATION_NOT_ACCEPTED } from '@/components/InvitationAcceptance';
 import { router } from '../../support/next-navigation';
 import { expectBefore, fillSignUp } from '../../support/interact';
 import { PASSWORD } from '../../support/constants';
@@ -444,7 +444,7 @@ describe('InvitationAcceptance', () => {
       fireEvent.click(button);
     });
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.invitationAccepted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INVITATION_NOT_ACCEPTED);
     expect(router.push).not.toHaveBeenCalled();
   });
 

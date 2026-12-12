@@ -9,6 +9,8 @@ import ConfirmDialog from '../ConfirmDialog';
 import type { DeleteSpellActionProps } from './types';
 import type { SpellVisibility } from '@/modules/grimoire';
 
+export const SPELL_NOT_DELETED = notDone('The spell', 'deleted');
+
 // Delete Spell: the question naming the spell, asked in a dialog before `deleteSpell` runs. Confirmed,
 // the page leaves for the grimoire list, replacing the history entry so Back does not return to a 404.
 // Not a `ConfirmQuestion`, which asks over a form and the More menu has none (claude-docs/components/spell-recipe.md, "The actions row").
@@ -42,7 +44,7 @@ export function useDeleteSpell({
       onClosed();
       onRefused(message);
     },
-    fallback: notDone('The spell', 'deleted'),
+    fallback: SPELL_NOT_DELETED,
   });
   return { remove: () => remove.run(), pending: remove.pending };
 }

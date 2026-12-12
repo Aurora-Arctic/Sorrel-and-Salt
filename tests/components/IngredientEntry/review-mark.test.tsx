@@ -11,7 +11,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REVIEW_MARK_NOT_SAVED } from '@/components/IngredientEntry/review-mark';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 
@@ -111,7 +111,7 @@ describe('ReviewMark', () => {
 
     press(toggle());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.reviewMarkSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REVIEW_MARK_NOT_SAVED);
   });
 });
 

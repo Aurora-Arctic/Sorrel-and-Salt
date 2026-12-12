@@ -28,7 +28,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { GROUP_NOT_SAVED } from '@/components/GroupForm';
 import { choose, press, redo, typeIn, undo } from '../../support/interact';
 import {
   answer,
@@ -342,7 +342,7 @@ describe('GroupForm, for a category group', () => {
       typeIn(name(), 'Fixture Shields');
       press('Save Group');
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.groupSaved);
+      expect(await screen.findByRole('alert')).toHaveTextContent(GROUP_NOT_SAVED);
       expect(onDone).not.toHaveBeenCalled();
     });
 

@@ -8,7 +8,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { COVEN_NOT_RENAMED } from '@/components/RenameWorkspaceForm';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
@@ -163,7 +163,7 @@ describe('RenameWorkspaceForm', () => {
     fireEvent.change(nameField(), { target: { value: 'Fixture Renamed' } });
     submitForm();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.covenRenamed);
+    expect(await screen.findByRole('alert')).toHaveTextContent(COVEN_NOT_RENAMED);
     expect(router.push).not.toHaveBeenCalled();
   });
 });

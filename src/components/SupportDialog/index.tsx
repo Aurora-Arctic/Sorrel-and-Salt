@@ -29,6 +29,10 @@ import type { SupportPanelState } from '../SupportPanel/types';
 import type { SupportDialogState } from './types';
 import { PendingLink } from '../../lib/navigation';
 
+export const SUPPORT_FORM_NOT_LOADED = notDone('The support form', 'loaded', {
+  next: 'Close this and open it again.',
+});
+
 // Drawn once by the root layout, which reads nothing for it (claude-docs/components/support-form.md).
 
 const SupportDialogStateDocument = graphql(`
@@ -86,9 +90,7 @@ function Dialog(): ReactElement | null {
         body: (done) =>
           state === null || panelState === null ? (
             answer.isError ? (
-              <Notice kind="error">
-                {notDone('The support form', 'loaded', { next: 'Close this and open it again.' })}
-              </Notice>
+              <Notice kind="error">{SUPPORT_FORM_NOT_LOADED}</Notice>
             ) : (
               <Skeleton shape="block" count={4} />
             )

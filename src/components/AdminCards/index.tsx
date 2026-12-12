@@ -22,6 +22,8 @@ import { NO_CARDS_FILTER, cardsHref } from './href';
 import MintForm, { MINT_TITLE } from './mint-form';
 import type { AdminCardsProps, CardsFilter, MintCardsProps } from './types';
 
+export const BATCH_NOT_REVOKED = notDone('The batch', 'revoked');
+
 // (claude-docs/components/admin-cards.md)
 
 const RevokeCardBatchDocument = graphql(`
@@ -141,7 +143,7 @@ const AdminCards = ({
                     confirmClass="btn btn--destructive"
                     announcement={`Batch ${batchName(batch.batchId)} is revoked.`}
                     send={() => graphqlRequest(RevokeCardBatchDocument, { batchId: batch.batchId })}
-                    fallback={notDone('The batch', 'revoked')}
+                    fallback={BATCH_NOT_REVOKED}
                   />
                 ) : null,
             },

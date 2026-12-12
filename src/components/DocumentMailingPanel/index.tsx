@@ -12,6 +12,9 @@ import Notice from '../Notice';
 import type { DocumentMailingPanelProps, MailingProgressProps } from './types';
 import { plural } from '@/lib/text';
 
+export const MAILING_NOT_RESUMED = notDone('The mailing', 'resumed');
+export const EMAIL_NOT_SENT = notDone('The email', 'sent');
+
 // The service is the guard (claude-docs/components/document-mailing-panel.md).
 
 const EmailDocumentsToEveryAccountDocument = graphql(`
@@ -78,7 +81,7 @@ const MailingProgress = ({ mailing }: MailingProgressProps): ReactElement => {
           busy="Resuming"
           confirmClass="btn btn--primary"
           send={() => graphqlRequest(ResumeDocumentMailingDocument, { mailingId: mailing.id })}
-          fallback={notDone('The mailing', 'resumed')}
+          fallback={MAILING_NOT_RESUMED}
         />
       )}
     </div>
@@ -160,7 +163,7 @@ const DocumentMailingPanel = ({ overview }: DocumentMailingPanelProps): ReactEle
                 })),
               })
             }
-            fallback={notDone('The email', 'sent')}
+            fallback={EMAIL_NOT_SENT}
           />
         </>
       )}

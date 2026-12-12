@@ -15,6 +15,8 @@ import { DiscardQuestion, ModalButton, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import type { InviteFieldsProps, InviteDialogProps, InviteRole } from './types';
 
+export const INVITATION_NOT_SENT = notDone('The invitation', 'sent');
+
 // A steward's Invite: a dialog taking an address and a role, sent as `createInvitation`, which mails
 // the link. No link or copy control is drawn, since the browser never holds the token
 // (claude-docs/components/invite-dialog.md).
@@ -67,7 +69,7 @@ const InviteFields = ({ workspaceId, close }: InviteFieldsProps): ReactElement =
 
     const sent = await send(
       () => graphqlRequest(CreateInvitationDocument, { workspaceId, email: address, role }),
-      notDone('The invitation', 'sent'),
+      INVITATION_NOT_SENT,
     );
     if (!sent) return settle();
     setSentTo(address);

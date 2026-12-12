@@ -46,6 +46,8 @@ import type {
   GroupValues,
 } from './types';
 
+export const GROUP_NOT_SAVED = notDone('The group', 'saved');
+
 // The admin's form for a group, for both group vocabularies and the deity traditions: a name, a
 // description and, for a category group, its chip's two colours, validated by the shared schema and the
 // service. Delete Group asks which group takes the rows (claude-docs/components/group-form.md).
@@ -272,7 +274,7 @@ const GroupForm = ({
     save: (input) => spec.save(input, group?.id),
     onDone,
     asking: step.at !== 'idle',
-    fallback: notDone('The group', 'saved'),
+    fallback: GROUP_NOT_SAVED,
     toField: ({ path: [field, ...rest] }) =>
       rest.length === 0 && isField(field) ? field : undefined,
   });

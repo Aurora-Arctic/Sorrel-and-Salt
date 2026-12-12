@@ -103,7 +103,7 @@ const hasDrafts = (drafts: Record<string, string>): boolean =>
 
 const LIST_BOX = ['celestialBodies', 'zodiacSigns', 'colors'] as const;
 
-const ANNOTATION_NOT_SAVED = notDone('The annotation', 'saved');
+export const ANNOTATION_NOT_SAVED = notDone('The annotation', 'saved');
 
 const CupboardEntryForm = ({
   workspaceId,

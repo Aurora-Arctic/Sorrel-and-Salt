@@ -10,6 +10,8 @@ import { ConfirmQuestion } from '../Modal';
 import { DiscardAskingContext } from './remove-question';
 import type { PromotedIngredient, PromoteFolkNameQuestionProps, Step } from './types';
 
+export const FOLK_NAME_NOT_PROMOTED = notDone('The folk name', 'made the display name');
+
 // Making a folk name the ingredient's display name: the mutation, the hook that sends it and the
 // question that always comes first, for either tier. The swap is the server's, in one transaction
 // (claude-docs/components/ingredient-form.md, "Promoting a folk name").
@@ -123,7 +125,7 @@ export function PromoteFolkNameQuestion({
       }
       onKeep={onKeep}
       onRefused={onRefused}
-      fallback={notDone('The folk name', 'made the display name')}
+      fallback={FOLK_NAME_NOT_PROMOTED}
     />
   );
 }

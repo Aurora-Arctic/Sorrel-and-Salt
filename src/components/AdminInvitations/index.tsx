@@ -24,6 +24,8 @@ import type {
   InviteAdminProps,
 } from './types';
 
+export const INVITATION_NOT_REVOKED = notDone('The invitation', 'revoked');
+
 // The People page's Invitations tab, `/keepers/invitations`: a filter, a page of pending invitations
 // (address, site role, reason, expiry, Revoke), the pager, and the invite form `?invite` opens. While
 // keeper changes are paused both are locked for any keeper but the primary (claude-docs/components/admin-invitations.md).
@@ -76,7 +78,7 @@ const Revoke = ({ invitation, locked }: RevokeInvitationProps): ReactElement => 
       confirmClass="btn btn--destructive"
       announcement={`The invitation to ${invitation.email} is revoked.`}
       send={() => graphqlRequest(RevokeAdminInvitationDocument, { id: invitation.id })}
-      fallback={notDone('The invitation', 'revoked')}
+      fallback={INVITATION_NOT_REVOKED}
     />
   );
 };

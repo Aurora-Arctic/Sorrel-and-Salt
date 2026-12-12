@@ -13,7 +13,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_DELETED } from '@/components/IngredientForm';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -177,7 +177,7 @@ describe("IngredientForm editing a coven's own entry", () => {
       press('Delete');
     });
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientDeleted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_DELETED);
     expect(onDeleted).not.toHaveBeenCalled();
   });
 

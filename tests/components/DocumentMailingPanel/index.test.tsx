@@ -4,7 +4,7 @@ import { router } from '../../support/next-navigation';
 import DocumentMailingPanel from '@/components/DocumentMailingPanel';
 
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { EMAIL_NOT_SENT, MAILING_NOT_RESUMED } from '@/components/DocumentMailingPanel';
 import type { Overview, Mailing } from './types';
 
 // The mailing page's panel for emailing every account about every document changed since the last email: a summary box for each
@@ -161,7 +161,7 @@ describe('DocumentMailingPanel, with documents changed since the last email', ()
 
     fireEvent.click(sendButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.emailSent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(EMAIL_NOT_SENT);
   });
 });
 
@@ -264,6 +264,6 @@ describe('DocumentMailingPanel, with nothing to send', () => {
     const dialog = screen.getByRole('dialog', { name: 'Resume Mailing' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Resume Mailing' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.mailingResumed);
+    expect(await screen.findByRole('alert')).toHaveTextContent(MAILING_NOT_RESUMED);
   });
 });

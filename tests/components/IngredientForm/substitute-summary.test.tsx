@@ -1,7 +1,10 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
-import { EntryHrefContext } from '@/components/IngredientForm/substitute-summary';
+import {
+  EntryHrefContext,
+  INGREDIENT_NOT_LOADED,
+} from '@/components/IngredientForm/substitute-summary';
 import { LookupListField, useSubstituteSuggestions } from '@/components/IngredientForm/suggestions';
 import type {
   IngredientFormInput,
@@ -12,7 +15,6 @@ import { EMPTY_VALUES, ingredientResolver } from '@/components/IngredientForm/va
 import type { IngredientSummaryQuery, IngredientSummaryQueryVariables } from '@/gql/graphql';
 import { renderWithQuery } from '../../support/render-with-query';
 import { mockGraphQLError, mockGraphQLNoAnswer, mockGraphQLQuery } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
 import { WORKSPACE_ID } from '../../support/msw/ingredient-lookups';
 
 // Panel open and shut is Combobox's (tests/components/Combobox/index.test.tsx, "with a summary").
@@ -160,8 +162,6 @@ describe('a substitute list’s chips', () => {
 
     fireEvent.click(opener());
 
-    expect(await within(summary()).findByRole('alert')).toHaveTextContent(
-      NOT_DONE.ingredientLoaded,
-    );
+    expect(await within(summary()).findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_LOADED);
   });
 });

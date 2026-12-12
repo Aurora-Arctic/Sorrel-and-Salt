@@ -13,6 +13,8 @@ import Notice from '../Notice';
 import { roleLabel, SITE_ROLE_ACCESS } from '../UserList/roles';
 import type { InvitableSiteRole, InviteFieldsProps, InviteFormProps } from './types';
 
+export const INVITATION_NOT_SENT = notDone('The invitation', 'sent');
+
 // The modal New Invitation opens at `?invite`: an address, the site role and an optional reason, sent as
 // `createAdminInvitation`, which mails the link and answers none. Closing re-reads the tab so the new invitation
 // is listed. The service is the guard; a refused address is said beside the field (claude-docs/components/admin-invitations.md).
@@ -72,7 +74,7 @@ const InviteFields = ({ onSent, close }: InviteFieldsProps): ReactElement => {
           siteRole,
           note: reason.note.trim() || undefined,
         }),
-      notDone('The invitation', 'sent'),
+      INVITATION_NOT_SENT,
     );
     if (!sent) return settle();
     onSent(address);

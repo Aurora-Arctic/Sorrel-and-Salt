@@ -29,6 +29,8 @@ import {
 } from '../../lib/invitation-cards/limits';
 import type { MintFieldsProps, MintFormProps } from './types';
 
+export const CARDS_NOT_MINTED = notDone('The cards', 'minted', { plural: true });
+
 // The answer carries each token once, so the modal then shows the codes and stays until closed; closing re-reads the tab.
 
 const CreateInvitationCardsDocument = graphql(`
@@ -128,18 +130,15 @@ const MintFields = ({ close }: MintFieldsProps): ReactElement => {
       setFailure({});
       return;
     }
-    await send(
-      async () => {
-        const answer = await graphqlRequest(CreateInvitationCardsDocument, {
-          sheets: wanted,
-          expiresAt: expiryOf(day),
-          beta,
-          note: note.trim() || undefined,
-        });
-        setMinted(answer.createInvitationCards);
-      },
-      notDone('The cards', 'minted', { plural: true }),
-    );
+    await send(async () => {
+      const answer = await graphqlRequest(CreateInvitationCardsDocument, {
+        sheets: wanted,
+        expiresAt: expiryOf(day),
+        beta,
+        note: note.trim() || undefined,
+      });
+      setMinted(answer.createInvitationCards);
+    }, CARDS_NOT_MINTED);
   }
 
   if (minted) {

@@ -7,6 +7,8 @@ import { notDone } from '../../lib/graphql-failure';
 import ConfirmedAction from '../ConfirmedAction';
 import type { RemoveControlProps } from './types';
 
+export const MEMBER_NOT_REMOVED = notDone('The member', 'removed');
+
 // The members page's Remove: it asks first, naming the member, then sends `removeMember`. Stewards
 // only; the service refuses removing the last steward, said in a callout
 // (claude-docs/components/member-list.md).
@@ -39,7 +41,7 @@ const RemoveMemberControl = ({
     confirmClass="btn btn--destructive"
     announcement={`${name} is removed.`}
     inModal={inModal}
-    fallback={notDone('The member', 'removed')}
+    fallback={MEMBER_NOT_REMOVED}
     onSent={onSent}
     send={() => graphqlRequest(RemoveMemberDocument, { workspaceId, userId })}
   />

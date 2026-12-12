@@ -6,6 +6,9 @@ import { graphqlRequest } from '../../lib/graphql-client';
 import { notDone } from '../../lib/graphql-failure';
 import ShownSwitch from '../ShownSwitch';
 
+export const ARTICLE_NOT_SHOWN = notDone('The article', 'shown');
+export const ARTICLE_NOT_HIDDEN = notDone('The article', 'hidden');
+
 export const SetHelpArticleShownDocument = graphql(`
   mutation SetHelpArticleShown($id: ID!, $shown: Boolean!) {
     setHelpArticleShown(id: $id, shown: $shown) {
@@ -42,7 +45,7 @@ export default function HelpShownSwitch({
       }
       tip={(on) => (on ? 'Shown to Readers' : 'Hidden from Readers')}
       announcement={(on) => (on ? 'Shown to readers.' : 'Hidden from readers.')}
-      failure={(on) => notDone('The article', on ? 'shown' : 'hidden')}
+      failure={(on) => (on ? ARTICLE_NOT_SHOWN : ARTICLE_NOT_HIDDEN)}
       label={label}
       accessibleName={`Shown to Readers: ${title}`}
     />

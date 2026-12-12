@@ -17,7 +17,7 @@ import type { PasskeysProps } from './types';
 // Every call is the passkey plugin's own route (claude-docs/components/passkeys.md).
 
 const ADD = 'Add a Passkey';
-const LIST_FAILED = notDone('The passkey was added, but the list', 'loaded', {
+export const LIST_FAILED = notDone('The passkey was added, but the list', 'loaded', {
   next: 'Reload the page.',
 });
 export const ADD_FAILED = 'No passkey was added. Try again, or add one from another device.';

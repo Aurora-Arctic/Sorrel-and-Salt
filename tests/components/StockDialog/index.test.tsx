@@ -11,7 +11,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { STOCK_NOT_SAVED } from '@/components/StockDialog/form';
 import { server } from '../../support/msw/server';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { router } from '../../support/next-navigation';
@@ -445,7 +445,7 @@ describe('StockDialog', () => {
     typeIn(quantity('Oil'), '40');
     press(saveStock());
 
-    expect(await inDialog().findByRole('alert')).toHaveTextContent(NOT_DONE.stockSaved);
+    expect(await inDialog().findByRole('alert')).toHaveTextContent(STOCK_NOT_SAVED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 

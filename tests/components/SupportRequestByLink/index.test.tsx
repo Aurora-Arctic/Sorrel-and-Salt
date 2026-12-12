@@ -12,7 +12,8 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REQUEST_NOT_LOADED } from '@/components/SupportRequestByLink';
+import { REPLY_NOT_SENT } from '@/components/SupportViewReplyForm';
 import { server } from '../../support/msw/server';
 
 // claude-docs/design-decisions/support.md, "A signed-out sender reaches their request by a mailed link"
@@ -131,7 +132,7 @@ describe('SupportRequestByLink', () => {
 
     render(<SupportRequestByLink />);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestLoaded);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_LOADED);
     expect(screen.queryByRole('heading', { name: SUBJECT })).toBeNull();
   });
 
@@ -146,7 +147,7 @@ describe('SupportRequestByLink', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REPLY_NOT_SENT);
   });
 
   it('counts a reply as unsaved only when it has more than whitespace', async () => {

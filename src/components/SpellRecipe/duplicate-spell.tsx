@@ -6,6 +6,8 @@ import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
 import { notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 
+export const SPELL_NOT_DUPLICATED = notDone('The spell', 'duplicated');
+
 // Duplicate: `duplicateSpell` makes a private draft copy, and the page leaves for the Drafts tab
 // with the copy open in the builder. The recipe page's button and the builder's Duplicate both
 // use it (claude-docs/components/spell-recipe.md, "The actions row").
@@ -39,7 +41,7 @@ export function useDuplicateSpell(
       navigate(href);
     },
     onRefused: onError,
-    fallback: notDone('The spell', 'duplicated'),
+    fallback: SPELL_NOT_DUPLICATED,
   });
   return { duplicate: copy.run, duplicating: copy.pending };
 }

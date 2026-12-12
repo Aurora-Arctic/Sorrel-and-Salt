@@ -8,6 +8,8 @@ import { LeaveWorkspaceDocument } from './documents';
 import OwnerExit from './owner-exit';
 import type { LeaveWorkspaceButtonProps } from './types';
 
+export const COVEN_NOT_LEFT = 'You did not leave the coven. Try again.';
+
 // Leave on the coven index page, for every role: it asks first, sends the leave, and goes to the
 // coven landing. The service refuses the last steward, shown in a callout; the only steward gets
 // `owner-exit.tsx` instead (claude-docs/components/leave-workspace-button.md).
@@ -37,7 +39,7 @@ const LeaveWorkspaceButton = ({
       warning="Your own entries stay with the coven."
       busy="Leaving"
       confirmClass="btn btn--destructive"
-      fallback="You did not leave the coven. Try again."
+      fallback={COVEN_NOT_LEFT}
       send={() => graphqlRequest(LeaveWorkspaceDocument, { workspaceId })}
       // The coven is closed to this user now, so the page cannot be read again.
       onSent={leaveCoven}

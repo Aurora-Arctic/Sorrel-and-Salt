@@ -7,6 +7,7 @@ import EmailForm, {
   NO_EMAIL_STATUS,
   UNVERIFIED_STATUS,
   VERIFIED_STATUS,
+  EMAIL_NOT_CHANGED,
 } from '@/components/EmailForm';
 import type { SetEmailMutation, SetEmailMutationVariables } from '@/gql/graphql';
 import { EMAIL_FORMAT_MESSAGE, validateEmailAddress } from '@/lib/email-address';
@@ -15,7 +16,6 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
 import { expectFocusOnError } from '../../support/error-summary';
 
 // MSW answers the mutation in /api/graphql's shape (tests/support/msw/graphql.ts), so the component reads the route's own error mapping (claude-docs/components/email-form.md).
@@ -254,7 +254,7 @@ describe('EmailForm', () => {
 
     fireEvent.submit(submit().closest('form') as HTMLFormElement);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.emailChanged);
+    expect(await screen.findByRole('alert')).toHaveTextContent(EMAIL_NOT_CHANGED);
   });
 
   it('clears the last outcome when a new submit starts', async () => {

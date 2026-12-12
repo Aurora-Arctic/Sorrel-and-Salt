@@ -18,7 +18,8 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { STOCK_PREVIEW_NOT_LOADED } from '@/components/RecordWorking/completion';
+import { WORKING_NOT_DELETED, WORKING_NOT_SAVED } from '@/components/RecordWorking/form';
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { server } from '../../support/msw/server';
 import { WORKSPACE_ID } from '../../support/constants';
@@ -243,7 +244,7 @@ describe('Record a Working', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Complete' }));
     await waitFor(() => expect(calls).toHaveLength(1));
     expect(await within(dialog()).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
-      NOT_DONE.stockPreviewLoaded,
+      STOCK_PREVIEW_NOT_LOADED,
     );
     expect(within(dialog()).getByRole('button', { name: 'Back' })).toBeInTheDocument();
   }, 10_000);
@@ -254,7 +255,7 @@ describe('Record a Working', () => {
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.workingSaved);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(WORKING_NOT_SAVED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -579,7 +580,7 @@ describe('Edit Working', () => {
     const question = (await waitFor(() => answer('Cancel'))).closest('fieldset')!;
     fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.workingDeleted);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(WORKING_NOT_DELETED);
     expect(onClose).not.toHaveBeenCalled();
   });
 

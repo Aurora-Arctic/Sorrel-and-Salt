@@ -10,7 +10,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { AGREEMENT_NOT_RECORDED } from '@/components/TermsAgreement';
 import { server } from '../../support/msw/server';
 import { leavingAtEachLoad } from '../../support/location';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -166,7 +166,7 @@ describe('TermsAgreement', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Agree & Continue' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.termsAgreed);
+    expect(await screen.findByRole('alert')).toHaveTextContent(AGREEMENT_NOT_RECORDED);
     expect(assign).not.toHaveBeenCalled();
   });
 

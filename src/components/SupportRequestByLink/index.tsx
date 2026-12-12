@@ -19,6 +19,8 @@ import { SUPPORT_VIEW_TOKEN_KEY } from './storage';
 import type { LinkedRequest, LinkState } from './types';
 import { PendingLink } from '../../lib/navigation';
 
+export const REQUEST_NOT_LOADED = notDone('The request', 'loaded');
+
 // The token is in the URL fragment, which the browser never sends: it is read here, kept in sessionStorage and dropped from the address bar.
 
 const SupportRequestByViewTokenDocument = graphql(`
@@ -92,7 +94,7 @@ const SupportRequestByLink = (): ReactElement => {
         writeStored(null);
         return { phase: 'missing' };
       }
-      return { phase: 'failed', message: failureMessage(error, notDone('The request', 'loaded')) };
+      return { phase: 'failed', message: failureMessage(error, REQUEST_NOT_LOADED) };
     }
   }, []);
 

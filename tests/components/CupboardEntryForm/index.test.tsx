@@ -15,7 +15,7 @@ import type { AnnotateCupboardEntryMutation } from '@/gql/graphql';
 import { press, typeIn } from '../../support/interact';
 import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { ANNOTATION_NOT_SAVED } from '@/components/CupboardEntryForm';
 import type { Variables } from './index.types';
 
 // claude-docs/components/cupboard-entry-form.md
@@ -198,7 +198,7 @@ describe('CupboardEntryForm', () => {
     typeIn(label(), 'Fixture Wort');
     await act(async () => fireEvent.click(saveAnnotation()));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.annotationSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ANNOTATION_NOT_SAVED);
   });
 
   it('tidies a label when it is left, and keeps a description’s line breaks', () => {

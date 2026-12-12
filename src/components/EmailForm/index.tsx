@@ -17,6 +17,8 @@ import PageHeader from '../PageHeader';
 import type { EmailFormProps } from './types';
 import { PendingLink } from '../../lib/navigation';
 
+export const EMAIL_NOT_CHANGED = notDone('The email address', 'changed');
+
 // The `/account/email` page's form and the account page's Email section (`embedded`): the address, its
 // verification state, and a new one. Every submit sends mail rather than writing the row, so success
 // names what was typed (claude-docs/components/email-form.md).
@@ -99,11 +101,7 @@ const EmailForm = ({
       setCooldownUntil(Date.now() + RESEND_DELAY_SECONDS * 1000);
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(
-        failure,
-        ['email'],
-        notDone('The email address', 'changed'),
-      );
+      const { field, alert: message } = readGraphqlFailure(failure, ['email'], EMAIL_NOT_CHANGED);
       setFieldError(field?.message);
       setAlert(message);
       settle();

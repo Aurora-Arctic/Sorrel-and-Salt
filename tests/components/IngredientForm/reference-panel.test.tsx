@@ -11,7 +11,7 @@ import { chooseKind, inPanel, labelled, referencePanel } from '../../support/ing
 import { press, typeIn } from '../../support/interact';
 import { renderWithQuery } from '../../support/render-with-query';
 import { graphqlLink, mockGraphQLError, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REFERENCE_NOT_SAVED } from '@/components/IngredientForm/reference-panel';
 import {
   NEW_REFERENCE_ID,
   WORKSPACE_ID,
@@ -276,7 +276,7 @@ describe('ReferencePanel', () => {
     typeIn(inPanel('Published'), '1901');
     saveReference();
 
-    expect(await within(panel()).findByRole('alert')).toHaveTextContent(NOT_DONE.referenceSaved);
+    expect(await within(panel()).findByRole('alert')).toHaveTextContent(REFERENCE_NOT_SAVED);
   });
 
   it('saves a new source to this coven, handing back what was saved', async () => {

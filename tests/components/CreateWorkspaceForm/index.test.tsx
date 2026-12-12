@@ -11,7 +11,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { COVEN_NOT_CREATED } from '@/components/CreateWorkspaceForm';
 
 const { default: CreateWorkspaceForm } = await import('@/components/CreateWorkspaceForm');
 const { NavigationProvider, usePendingNavigation } = await import('@/lib/navigation');
@@ -179,7 +179,7 @@ describe('CreateWorkspaceForm', () => {
     fireEvent.change(nameField(), { target: { value: 'Fixture Coven' } });
     submit();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.covenCreated);
+    expect(await screen.findByRole('alert')).toHaveTextContent(COVEN_NOT_CREATED);
     expect(router.push).not.toHaveBeenCalled();
   });
 

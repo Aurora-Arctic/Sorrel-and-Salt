@@ -19,7 +19,7 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { ARTICLE_NOT_DELETED, ARTICLE_NOT_SAVED } from '@/components/HelpArticleForm/form';
 import { answer } from '../../support/discard-guard';
 import { byLabel, choose, press, type } from '../../support/interact';
 import { Navigating } from '../../support/navigating';
@@ -877,7 +877,7 @@ describe('HelpArticleForm, renaming', () => {
     type('Title', 'Fixture Renamed Guide');
     press('Save Guide');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_SAVED);
     expect(calls).toHaveLength(0);
   });
 
@@ -1068,7 +1068,7 @@ describe('HelpArticleForm, saving and leaving', () => {
     type('Body', 'A changed body.');
     press('Save FAQ Entry');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_SAVED);
     expect(router.push).not.toHaveBeenCalled();
   });
 });
@@ -1124,7 +1124,7 @@ describe('HelpArticleForm, deleting', () => {
     press('Delete FAQ Entry');
     press(answer('Delete'));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.articleDeleted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_DELETED);
     expect(router.push).not.toHaveBeenCalled();
   });
 

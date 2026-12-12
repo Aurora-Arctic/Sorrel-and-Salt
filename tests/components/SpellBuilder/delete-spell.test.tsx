@@ -14,7 +14,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SPELL_NOT_DELETED } from '@/components/SpellRecipe/delete-spell';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -156,7 +156,7 @@ describe('Delete in the spell builder', () => {
     fireEvent.click(del()!);
     const question = await asked();
     fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDeleted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DELETED);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

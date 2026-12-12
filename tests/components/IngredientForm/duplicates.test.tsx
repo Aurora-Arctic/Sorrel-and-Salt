@@ -24,7 +24,7 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_LOADED } from '@/components/IngredientForm/quick-look';
 import { server } from '../../support/msw/server';
 import {
   WORKSPACE_ID,
@@ -912,7 +912,7 @@ describe('NameField, with useDuplicateWarning', () => {
       await warned();
       press(eye());
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientLoaded);
+      expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_LOADED);
     });
 
     it("closes alone on Escape, over the form's dialog, the focus back on its eye and the name as typed", async () => {

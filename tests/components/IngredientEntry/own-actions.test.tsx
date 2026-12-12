@@ -13,7 +13,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_DELETED } from '@/components/IngredientEntry/delete-entry';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { ingredientFormModule } from '@/components/IngredientEntry/lazy-forms';
 import { WORKSPACE_ID } from '../../support/constants';
@@ -147,7 +147,7 @@ describe('OwnEntryActions', () => {
     askDelete();
     press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientDeleted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_DELETED);
     expect(router.replace).not.toHaveBeenCalled();
   });
 

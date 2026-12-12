@@ -10,7 +10,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REQUEST_NOT_SENT } from '@/components/SignedOutSupportForm';
 import { EMAIL_FORMAT_MESSAGE, emailAddressProblem } from '@/lib/email-address';
 import { ABOUT_REQUIRED, MESSAGE_REQUIRED, SUBJECT_REQUIRED } from '@/lib/support-messages';
 
@@ -142,7 +142,7 @@ describe('SignedOutSupportForm', () => {
 
     fireEvent.click(send());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestSent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_SENT);
     expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('Cannot sign in');
   });
 

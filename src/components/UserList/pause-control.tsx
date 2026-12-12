@@ -11,6 +11,9 @@ import Notice from '../Notice';
 import ConfirmedAction from '../ConfirmedAction';
 import type { PauseControlProps } from './types';
 
+export const KEEPER_CHANGES_NOT_RESUMED = notDone('Keeper changes', 'resumed', { plural: true });
+export const KEEPER_CHANGES_NOT_PAUSED = notDone('Keeper changes', 'paused', { plural: true });
+
 // The primary keeper's switch on keeper grants and revokes: a warning while paused and the control
 // that flips it. Every keeper sees the warning; only the primary keeper is shown the control. Pause asks first; Resume acts at once. The service is the guard
 // (claude-docs/components/user-list.md).
@@ -34,7 +37,7 @@ const STATES = {
       'Keeper changes are paused.',
     label: 'Resume Keeper Changes',
     done: 'Keeper changes are resumed.',
-    fallback: notDone('Keeper changes', 'resumed', { plural: true }),
+    fallback: KEEPER_CHANGES_NOT_RESUMED,
     busy: 'Resuming',
     // Red and full size like Pause, so the control
     // keeps its look as it flips.
@@ -45,7 +48,7 @@ const STATES = {
     state: undefined,
     label: 'Pause Keeper Changes',
     done: 'Keeper changes are paused.',
-    fallback: notDone('Keeper changes', 'paused', { plural: true }),
+    fallback: KEEPER_CHANGES_NOT_PAUSED,
     busy: 'Pausing',
     // Big and red: it stops every other keeper.
     buttonClass: 'btn btn--destructive',

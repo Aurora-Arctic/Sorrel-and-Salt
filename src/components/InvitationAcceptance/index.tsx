@@ -16,6 +16,8 @@ import { ADDRESS_LEDES } from './ledes';
 import type { InvitationAcceptanceProps } from './types';
 import type { PageHeaderProps } from '../PageHeader/types';
 
+export const INVITATION_NOT_ACCEPTED = notDone('The invitation', 'accepted');
+
 // `/invite/[token]` and `/i/[token]` share this panel: the page reads where the visitor stands, Accept sends the mutation, and
 // a refusal shows in the service's words (claude-docs/components/invitation-acceptance.md).
 
@@ -81,7 +83,7 @@ const Accept = ({
   const { navigate } = usePendingNavigation();
   const { anchorRef, run, pending, feedback } = useGuardedAction({
     name: 'Accept Invitation',
-    fallback: notDone('The invitation', 'accepted'),
+    fallback: INVITATION_NOT_ACCEPTED,
     action: async () => {
       await graphqlRequest(AcceptInvitationDocument, { token });
       // A success is the landing itself, so nothing is announced.

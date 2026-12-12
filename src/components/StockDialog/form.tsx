@@ -34,6 +34,8 @@ import {
 import type { StockDialogFormProps, StockDialogValues, StockForm, StockRow } from './types';
 import type { PickProps, JarProps } from './types';
 
+export const STOCK_NOT_SAVED = notDone('The stock', 'saved');
+
 // The dialog's form, loaded apart from its openers (claude-docs/components/stock-dialog.md, "The button and the dialog").
 
 const SaveStockDocument = graphql(`
@@ -271,7 +273,7 @@ const StockDialogForm = ({
           if (field) marked.push(rowOf(field));
           return field;
         },
-        notDone('The stock', 'saved'),
+        STOCK_NOT_SAVED,
       );
       if (marked.length > 0) {
         const first = values[Math.min(...marked)];

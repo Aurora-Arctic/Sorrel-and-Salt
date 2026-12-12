@@ -17,6 +17,8 @@ import { labelOf } from '@/lib/options';
 import type { EntryHref, SubstituteListEntry, SubstituteSummaryProps } from './types';
 import { tierOf } from './values';
 
+export const INGREDIENT_NOT_LOADED = notDone('The ingredient', 'loaded');
+
 // A linked substitute's summary: what the ingredient is, read when its chip is pressed and not
 // before, through /api/graphql (claude-docs/components/ingredient-form.md, "A linked substitute's
 // summary").
@@ -82,7 +84,7 @@ function SubstituteSummary({ link, variantId, workspaceId }: SubstituteSummaryPr
         <ReadFailure
           error={error}
           onRetry={() => void refetch()}
-          fallback={notDone('The ingredient', 'loaded')}
+          fallback={INGREDIENT_NOT_LOADED}
         />
       </div>
     );

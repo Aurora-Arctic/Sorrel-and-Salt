@@ -3,7 +3,7 @@ import { HttpResponse } from 'msw/http';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupportDialogStateQuery } from '@/gql/graphql';
 import { graphqlLink, mockGraphQLNoAnswer, mockGraphQLQuery } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SUPPORT_FORM_NOT_LOADED } from '@/components/SupportDialog';
 import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -66,7 +66,7 @@ describe('SupportDialog', () => {
     open();
     const dialog = screen.getByRole('dialog', { name: 'Contact Support' });
     expect(await within(dialog).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
-      NOT_DONE.supportFormLoaded,
+      SUPPORT_FORM_NOT_LOADED,
     );
     expect(within(dialog).queryByRole('radio')).toBeNull();
   }, 10_000);

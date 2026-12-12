@@ -41,6 +41,8 @@ import type {
 } from './types';
 import type { RenameEffects } from './types';
 
+export const ARTICLE_NOT_DELETED = notDone('The article', 'deleted');
+
 // The keeper's full-page form for a help row: the text in a column on the left, and the row's facts (kind, shown, parent, sub
 // pages, audience, position) in a card beside it that stays in view as the body scrolls. The card comes before the Save row in
 // the page's order, so the phone and a screen reader meet the facts before saving (claude-docs/components/help-article-form.md).
@@ -84,7 +86,7 @@ const HelpRenameEffectsDocument = graphql(`
 `);
 
 /** The sentence for a save that got no usable answer. */
-const ARTICLE_NOT_SAVED = notDone('The article', 'saved');
+export const ARTICLE_NOT_SAVED = notDone('The article', 'saved');
 
 const FIELDS: readonly string[] = [
   'kind',
@@ -579,7 +581,7 @@ const HelpArticleForm = ({
             question={<>Delete &quot;{article?.title}&quot;?</>}
             busy={remove.isPending}
             onConfirm={confirmDelete}
-            fallback={notDone('The article', 'deleted')}
+            fallback={ARTICLE_NOT_DELETED}
             onKeep={() => setDeleting(false)}
             onRefused={(refusal) => {
               setDeleting(false);

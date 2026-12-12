@@ -11,7 +11,7 @@ import {
 } from '../../support/preload';
 import { renderWithQuery } from '../../support/render-with-query';
 import { mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { WORKING_FORM_NOT_LOADED } from '@/components/SpellCard/record-working';
 
 // The date field's calendar is kept out of the compendium's and a coven's first-load scripts, and starts
 // loading before Record a Working opens: once the page is idle, and when a person points at, focuses or
@@ -78,7 +78,7 @@ describe('Record a Working on a spell card, once its dialog opens', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Record a Working' });
     expect(await within(dialog).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
-      NOT_DONE.workingFormLoaded,
+      WORKING_FORM_NOT_LOADED,
     );
   }, 10_000);
 });

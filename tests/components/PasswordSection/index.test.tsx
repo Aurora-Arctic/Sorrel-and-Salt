@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PasswordSection, {
   GENERIC_CHANGE_ERROR,
   WRONG_CURRENT_PASSWORD,
+  PASSWORD_NOT_SET,
 } from '@/components/PasswordSection';
 import { TOO_MANY_ATTEMPTS } from '@/lib/auth-messages';
 import type { SetPasswordMutation, SetPasswordMutationVariables } from '@/gql/graphql';
@@ -13,7 +14,6 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 
@@ -284,6 +284,6 @@ describe('PasswordSection, setting a first password', () => {
 
     await press(set());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passwordSet);
+    expect(await screen.findByRole('alert')).toHaveTextContent(PASSWORD_NOT_SET);
   });
 });

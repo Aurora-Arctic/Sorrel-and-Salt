@@ -2,10 +2,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import type { ReactElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
-import Passkeys, { ADD_FAILED } from '@/components/Passkeys';
-import { LAST_WAY_IN } from '@/components/Passkeys/refusal';
+import Passkeys, { ADD_FAILED, LIST_FAILED } from '@/components/Passkeys';
+import { LAST_WAY_IN, REMOVE_FAILED, RENAME_FAILED } from '@/components/Passkeys/refusal';
 import type { AccountPasskey } from '@/lib/types';
-import { NOT_DONE } from '../../support/failure-sentences';
 
 const addMock = vi.fn();
 const listMock = vi.fn();
@@ -88,7 +87,7 @@ describe('Passkeys', () => {
 
     await press(screen.getByRole('button', { name: 'Add a Passkey' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyListAfterAdd);
+    expect(await screen.findByRole('alert')).toHaveTextContent(LIST_FAILED);
     expect(listMock).toHaveBeenCalledTimes(1);
   });
 
@@ -132,7 +131,7 @@ describe('Passkeys', () => {
     });
     await press(within(dialog).getByRole('button', { name: 'Save Name' }));
 
-    expect(await within(dialog).findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyRenamed);
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(RENAME_FAILED);
     expect(listed()).toEqual(['Laptop']);
   });
 
@@ -188,7 +187,7 @@ describe('Passkeys', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Remove Passkey' });
     await press(within(dialog).getByRole('button', { name: 'Remove' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passkeyRemoved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REMOVE_FAILED);
     expect(listed()).toEqual(['Laptop']);
   });
 });

@@ -7,7 +7,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INVITATION_NOT_SENT } from '@/components/InviteDialog';
 import { router } from '../../support/next-navigation';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { expectSaidInRegionFrom, statusRegionsNow } from '../../support/click-feedback';
@@ -301,7 +301,7 @@ describe('InviteDialog', () => {
     typeAddress('ada@example.test');
     fireEvent.click(send());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.invitationSent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INVITATION_NOT_SENT);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

@@ -12,6 +12,9 @@ import CovenChoice from './lazy-coven-choice';
 import type { CupboardQuestionProps, CupboardWritesOptions, CupboardWrites } from './types';
 import { covenPath } from '@/lib/coven-path';
 
+export const INGREDIENT_NOT_REMOVED = notDone('The ingredient', 'removed');
+export const INGREDIENT_NOT_MADE_OURS = notDone('The ingredient', "made your coven's own");
+
 // Make It Ours and Remove, the two writes a coven's member makes to a compendium entry it holds,
 // shared by the entry page and the Annotate dialog so the two ask the same confirmation and land in
 // the same place (claude-docs/components/ingredient-entry.md, "What the cupboard actions draw").
@@ -131,7 +134,7 @@ export function useCupboardWrites({
       else refresh();
     },
     onRefused: refused,
-    fallback: notDone('The ingredient', 'removed'),
+    fallback: INGREDIENT_NOT_REMOVED,
   });
   const makeOurs = useMutation({
     mutationFn: () => graphqlRequest(MakeItOursDocument, { workspaceId, ingredientId }),
@@ -139,8 +142,7 @@ export function useCupboardWrites({
       const href = covenPath(covenSlug, 'ingredients', entry.id);
       navigate(href as Route);
     },
-    onError: (error) =>
-      refused(failureMessage(error, notDone('The ingredient', "made your coven's own"))),
+    onError: (error) => refused(failureMessage(error, INGREDIENT_NOT_MADE_OURS)),
   });
   return {
     remove: {

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveDocumentDraftMutation, SaveDocumentDraftMutationVariables } from '@/gql/graphql';
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { PUBLISHED_NOT_RESTORED } from '@/components/DocumentEditor/editor';
 import { warmImport } from '../../support/warm-import';
 import type { DiscardVariables } from './types';
 
@@ -159,7 +159,7 @@ describe('Restore Published Version', () => {
 
     await restoreAndConfirm();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.publishedRestored);
+    expect(await screen.findByRole('alert')).toHaveTextContent(PUBLISHED_NOT_RESTORED);
   });
 
   it('sends nothing when the admin cancels the question', async () => {

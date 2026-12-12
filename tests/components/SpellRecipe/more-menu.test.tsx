@@ -15,7 +15,8 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SPELL_NOT_DUPLICATED } from '@/components/SpellRecipe/duplicate-spell';
+import { SPELL_NOT_DELETED } from '@/components/SpellRecipe/delete-spell';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -176,7 +177,7 @@ describe('SpellMoreMenu', () => {
 
     choose('Duplicate');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDuplicated);
+    expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DUPLICATED);
     expect(router.push).not.toHaveBeenCalled();
   });
 
@@ -270,7 +271,7 @@ describe('SpellMoreMenu', () => {
     choose('Delete');
     press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDeleted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DELETED);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

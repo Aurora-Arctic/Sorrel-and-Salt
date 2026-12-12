@@ -14,6 +14,8 @@ import { roleLabel, SITE_ROLE_ACCESS } from './roles';
 import { unverifiedWarning } from './warning';
 import type { RoleControlProps } from './types';
 
+export const ROLE_NOT_CHANGED = notDone('The role', 'changed');
+
 // The user modal's Change Role: asks which role, with an optional ledger reason. Kept in view but locked for the
 // primary keeper's and while admin changes are paused (claude-docs/components/user-list.md).
 
@@ -93,7 +95,7 @@ const RoleControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(SetUserRoleDocument, { userId, role: chosen, note })}
-      fallback={notDone('The role', 'changed')}
+      fallback={ROLE_NOT_CHANGED}
     />
   );
 };

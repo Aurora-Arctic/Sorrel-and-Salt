@@ -17,6 +17,10 @@ import type { WorkingStep } from '../RecordWorking';
 import Skeleton from '../Skeleton';
 import type { SpellCardRecordWorkingProps } from './types';
 
+export const WORKING_FORM_NOT_LOADED = notDone('The form', 'loaded', {
+  next: 'Close this and open it again.',
+});
+
 // Record a Working on a card: the dialog reads the spell's steps when it opens, as a list draws
 // many cards and most are never recorded from
 // (claude-docs/components/spell-card.md, "Contracts").
@@ -78,9 +82,7 @@ function CardRecordWorkingDialog({
             close={close}
           />
         ) : setup.isError ? (
-          <Notice kind="error">
-            {notDone('The form', 'loaded', { next: 'Close this and open it again.' })}
-          </Notice>
+          <Notice kind="error">{WORKING_FORM_NOT_LOADED}</Notice>
         ) : (
           <Skeleton shape="block" count={4} />
         )

@@ -9,6 +9,8 @@ import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmDialog from '../ConfirmDialog';
 import type { CupboardQuestionProps, CupboardWrite, DeleteEntryOptions } from './types';
 
+export const INGREDIENT_NOT_DELETED = notDone('The ingredient', 'deleted');
+
 // Delete Ingredient asked in a dialog, for a coven's own entry: the entry page's bin and a list
 // card's More share it (claude-docs/components/ingredient-entry.md, "Structure").
 
@@ -65,7 +67,7 @@ export function useDeleteEntry({
       onSettle();
       onRefused(message);
     },
-    fallback: notDone('The ingredient', 'deleted'),
+    fallback: INGREDIENT_NOT_DELETED,
   });
   return { run: () => remove.run(), pending: remove.pending };
 }

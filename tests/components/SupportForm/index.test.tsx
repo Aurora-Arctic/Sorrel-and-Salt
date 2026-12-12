@@ -12,7 +12,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REQUEST_NOT_SENT } from '@/components/SupportForm';
 
 const subject = () => screen.getByRole('textbox', { name: /Subject/ });
 const message = () => screen.getByRole('textbox', { name: /Message/ });
@@ -356,7 +356,7 @@ describe('SupportForm', () => {
     fillForm();
     fireEvent.click(send());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestSent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_SENT);
     expect(subject()).toHaveValue(' Cannot read the menu ');
   });
 

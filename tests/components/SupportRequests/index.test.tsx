@@ -30,7 +30,13 @@ import {
   mockGraphQLPendingMutation,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { NOTE_NOT_ADDED, REPLY_NOT_SENT } from '@/components/SupportRequests/reply-form';
+import { ISSUE_LINK_NOT_SAVED } from '@/components/SupportRequests/issue-panel';
+import {
+  REQUEST_NOT_ASSIGNED,
+  REQUEST_NOT_RESOLVED,
+  REQUEST_VISIBILITY_NOT_CHANGED,
+} from '@/components/SupportRequests/detail';
 import { choose, typeIn } from '../../support/interact';
 import { renderWithQuery } from '../../support/render-with-query';
 import { filterForm } from '../../support/filter-form';
@@ -278,7 +284,7 @@ describe('Reply', () => {
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Reply' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(REPLY_NOT_SENT);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -713,7 +719,7 @@ describe('Issue', () => {
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Issue' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.issueLinkSaved);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(ISSUE_LINK_NOT_SAVED);
   });
 });
 
@@ -861,7 +867,7 @@ describe('Resolve', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Resolve' }));
     fireEvent.click(within(await resolveQuestion()).getByRole('button', { name: 'Resolve' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestResolved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_RESOLVED);
   });
 });
 
@@ -1435,7 +1441,7 @@ describe('The composer', () => {
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Add Note' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.noteAdded);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOTE_NOT_ADDED);
   });
 
   it('shows a note on the thread with an Internal tag and a public reply without one', () => {
@@ -1613,7 +1619,7 @@ describe('The assignee picker', () => {
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Clear Assignee' }));
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.requestAssigned);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(REQUEST_NOT_ASSIGNED);
   });
 });
 
@@ -1625,7 +1631,7 @@ describe('Shared With Curators', () => {
     fireEvent.click(within(dialog()).getByRole('switch', { name: 'Shared With Curators' }));
 
     expect(await within(dialog()).findByRole('alert')).toHaveTextContent(
-      NOT_DONE.requestVisibilityChanged,
+      REQUEST_VISIBILITY_NOT_CHANGED,
     );
   });
 });

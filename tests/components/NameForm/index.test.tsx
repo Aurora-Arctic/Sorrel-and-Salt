@@ -10,7 +10,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { NAME_NOT_SAVED } from '@/components/NameForm';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
@@ -122,7 +122,7 @@ describe('NameForm', () => {
     fireEvent.change(nameField(), { target: { value: 'Ada Renamed' } });
     submitForm();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.nameSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(NAME_NOT_SAVED);
   });
 
   it('marks the name as required', () => {

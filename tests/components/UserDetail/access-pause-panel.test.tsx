@@ -10,7 +10,7 @@ import type {
   PauseUserAccessMutationVariables,
 } from '@/gql/graphql';
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { ACCESS_NOT_PAUSED, PAUSE_NOT_LIFTED } from '@/components/UserDetail/pause-panel';
 import { choose } from '../../support/interact';
 import { router } from '../../support/next-navigation';
 
@@ -257,7 +257,7 @@ describe('UserDetail, Site Access', () => {
     fireEvent.click(within(section()).getByRole('button', { name: 'Pause Access' }));
     fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.accessPaused);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ACCESS_NOT_PAUSED);
   });
 
   it('says the pause was not lifted when the lift got no answer', async () => {
@@ -267,7 +267,7 @@ describe('UserDetail, Site Access', () => {
     fireEvent.click(within(section()).getByRole('button', { name: 'Lift Pause' }));
     fireEvent.click(screen.getByRole('button', { name: 'Lift' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.pauseLifted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(PAUSE_NOT_LIFTED);
   });
 
   it('lists lifted and run-out pauses as earlier ones, naming who set and who lifted each, and offers the form again', () => {

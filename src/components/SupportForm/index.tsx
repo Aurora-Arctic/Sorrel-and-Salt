@@ -22,6 +22,8 @@ import { PAGE_NOT_ON_SITE, SUPPORT_ABOUTS, isSitePage } from '../../lib/support-
 import type { SupportAbout, SupportFormProps } from './types';
 import { PendingLink } from '../../lib/navigation';
 
+export const REQUEST_NOT_SENT = notDone('The request', 'sent');
+
 // The limits are the service's, said here so they are met before sending (claude-docs/components/support-form.md).
 
 const SendSupportRequestDocument = graphql(`
@@ -102,7 +104,7 @@ const SupportForm = ({
             ...(errorDetail && { errorDetail }),
           },
         }),
-      notDone('The request', 'sent'),
+      REQUEST_NOT_SENT,
     );
     if (!done) return;
     setSentSubject(subject.trim());

@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import LeaveWorkspaceButton from '@/components/LeaveWorkspaceButton';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
-import { NOT_DONE } from '../../support/failure-sentences';
+import {
+  STEWARD_NOT_MADE,
+  stewardMadeButNotLeft,
+} from '@/components/LeaveWorkspaceButton/owner-exit';
 
 // The requests are mocked; what the service decides is its own tests'.
 
@@ -142,7 +145,7 @@ describe('LeaveWorkspaceButton for the only owner', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
-      NOT_DONE.leftAfterSuccessor('Fixture B'),
+      stewardMadeButNotLeft('Fixture B'),
     );
     expect(graphqlRequest).toHaveBeenCalledTimes(2);
     expect(router.replace).not.toHaveBeenCalled();
@@ -156,7 +159,7 @@ describe('LeaveWorkspaceButton for the only owner', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
     const alert = await within(dialog).findByRole('alert');
-    expect(alert).toHaveTextContent(NOT_DONE.successorMade);
+    expect(alert).toHaveTextContent(STEWARD_NOT_MADE);
     expectBefore(alert, handOver(dialog));
     expect(graphqlRequest).toHaveBeenCalledTimes(1);
     expect(router.replace).not.toHaveBeenCalled();

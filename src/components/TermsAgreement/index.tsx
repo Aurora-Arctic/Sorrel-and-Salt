@@ -14,6 +14,8 @@ import PageHeader from '../PageHeader';
 import type { TermsAgreementProps } from './types';
 import { reportLeaving } from '../../lib/navigation';
 
+export const AGREEMENT_NOT_RECORDED = notDone('Your agreement', 'recorded');
+
 // The server refuses a version no longer in force (claude-docs/auth/admin-bootstrap.md, "The terms page").
 
 const DOCUMENT_TITLES: Record<AgreementDocumentKey, string> = {
@@ -49,7 +51,7 @@ const TermsAgreement = ({
       window.location.assign(destination);
     },
     onRefused: setAlert,
-    fallback: notDone('Your agreement', 'recorded'),
+    fallback: AGREEMENT_NOT_RECORDED,
   });
 
   // Busy through the navigation too: the page stays up until the next one loads, and a second press would ask again.

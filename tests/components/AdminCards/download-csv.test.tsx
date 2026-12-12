@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { onTestFinished, describe, expect, it, vi } from 'vitest';
 import DownloadCsv from '@/components/AdminCards/download-csv';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { CSV_NOT_DOWNLOADED } from '@/components/AdminCards/download-csv';
 
 // Download CSV reads the arrivals, then hands the browser the file. The read is a server round trip,
 // so the button is busy, with its place in the tab order kept, until the download starts.
@@ -55,6 +55,6 @@ describe('DownloadCsv', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Download CSV' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.csvDownloaded);
+    expect(await screen.findByRole('alert')).toHaveTextContent(CSV_NOT_DOWNLOADED);
   });
 });

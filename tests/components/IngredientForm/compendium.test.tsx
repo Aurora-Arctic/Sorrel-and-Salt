@@ -32,7 +32,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REVIEW_MARK_AFTER_SAVE } from '@/components/IngredientForm';
 import {
   answer,
   expectAnswered,
@@ -470,7 +470,7 @@ describe('IngredientForm on the compendium', () => {
         fireEvent.click(reviewSwitch());
         press('Save Ingredient');
 
-        expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.reviewMarkAfterSave);
+        expect(await screen.findByRole('alert')).toHaveTextContent(REVIEW_MARK_AFTER_SAVE);
         expect(saves).toHaveLength(1);
       });
 

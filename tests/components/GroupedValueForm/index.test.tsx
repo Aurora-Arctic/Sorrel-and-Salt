@@ -25,7 +25,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { valueNotDeleted, valueNotSaved } from '@/components/GroupedValueForm';
 import { ADDING, DELETING, EDITING } from '../../support/grouped-value-form';
 import { choose, press, typeIn, undo } from '../../support/interact';
 import type { GroupedValueFormSubject } from '../../support/types';
@@ -828,7 +828,7 @@ describe.each(NO_ANSWER)(
       typeIn(description(), 'A changed description');
       press(`Save ${noun}`);
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.groupedValueSaved[kind]);
+      expect(await screen.findByRole('alert')).toHaveTextContent(valueNotSaved(kind));
       expect(onDone).not.toHaveBeenCalled();
     });
 
@@ -839,9 +839,7 @@ describe.each(NO_ANSWER)(
       press(`Delete ${noun}`);
       press('Delete');
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(
-        NOT_DONE.groupedValueDeleted[kind],
-      );
+      expect(await screen.findByRole('alert')).toHaveTextContent(valueNotDeleted(kind));
       expect(onDone).not.toHaveBeenCalled();
     });
   },

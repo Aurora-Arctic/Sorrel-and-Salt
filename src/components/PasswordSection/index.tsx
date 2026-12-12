@@ -20,6 +20,8 @@ import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
 import type { Refusal } from './types';
 
+export const PASSWORD_NOT_SET = notDone('The password', 'set');
+
 // The account page's Password section: change through Better Auth's client, or set a first password through
 // `setPassword`, as its endpoint for that answers only on the server (claude-docs/components/password-section.md).
 
@@ -63,11 +65,7 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
       refresh();
     },
     onError: (failure) => {
-      const { field, alert } = readGraphqlFailure(
-        failure,
-        ['newPassword'],
-        notDone('The password', 'set'),
-      );
+      const { field, alert } = readGraphqlFailure(failure, ['newPassword'], PASSWORD_NOT_SET);
       setProblem({ chosen: field?.message, alert });
       settle();
     },

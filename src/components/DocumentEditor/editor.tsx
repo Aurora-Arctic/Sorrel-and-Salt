@@ -15,6 +15,10 @@ import RichTextEditor, { markdownOf, useRichTextEditor } from '../RichTextEditor
 import { editorValueToMarkdown, markdownToEditorValue } from '../RichTextEditor/markdown';
 import type { DocumentEditorProps } from './types';
 
+export const DRAFT_NOT_SAVED = notDone('The draft', 'saved');
+export const DRAFT_NOT_PUBLISHED = notDone('The draft', 'published');
+export const PUBLISHED_NOT_RESTORED = notDone('The published version', 'restored');
+
 // The keeper's editor for one site document: the text as the public page will draw it, saved as a draft only its admin
 // sees (by the shared autosave, or at once by Save Draft), then published as the next version. A save, a publish and a
 // restore send the draft's revision, so a second keeper's save in between is refused rather than overwritten (claude-docs/components/document-editor.md).
@@ -117,7 +121,7 @@ const DocumentEditor = ({
         id: saveDocumentDraft.id,
       };
     } catch (error) {
-      setFailure(failureMessage(error, notDone('The draft', 'saved')));
+      setFailure(failureMessage(error, DRAFT_NOT_SAVED));
       throw error;
     } finally {
       sendingRef.current = null;
@@ -218,7 +222,7 @@ const DocumentEditor = ({
           confirmClass="btn btn--caution"
           disabled={(revision === null && !dirty) || saving}
           send={publish}
-          fallback={notDone('The draft', 'published')}
+          fallback={DRAFT_NOT_PUBLISHED}
           closeOnSent
         />
         <ConfirmedAction
@@ -237,7 +241,7 @@ const DocumentEditor = ({
           confirmClass="btn btn--destructive"
           disabled={(revision === null && !dirty) || saving || publishing}
           send={restore}
-          fallback={notDone('The published version', 'restored')}
+          fallback={PUBLISHED_NOT_RESTORED}
           closeOnSent
         />
         {status && <p className="document-editor__status">{status}</p>}

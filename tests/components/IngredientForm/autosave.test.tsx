@@ -8,7 +8,7 @@ import { mirrorKey, readMirror, writeMirror } from '@/lib/autosave';
 import { ViewerIdProvider } from '@/lib/viewer-id';
 import { server } from '../../support/msw/server';
 import { graphqlLink, mockGraphQLError } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { renderInModal } from '../../support/discard-guard';
@@ -201,7 +201,7 @@ describe('a save that does not get through', () => {
     type('Name', 'Mockwort');
     await wait(3100);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_SAVED);
   });
 });
 

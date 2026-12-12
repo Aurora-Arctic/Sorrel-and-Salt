@@ -16,6 +16,8 @@ import type { NamedAddIconProps } from './types';
 import { ADD, HELD_MARK } from './wording';
 import type { Added } from './types';
 
+export const INGREDIENT_NOT_ADDED = notDone('The ingredient', 'added');
+
 // Add to My Ingredients as an icon, at a compendium card's bottom right and beside the entry page's
 // pencil. Tip and accessible name are ADD then the entry's name; a client component of its own so the
 // card stays a server component (claude-docs/components/compendium-cards.md, "Contracts").
@@ -62,7 +64,7 @@ const AddIcon = ({
       refresh();
     },
     // No fields of its own, so the reader always answers with an alert.
-    onError: (error) => feedback.report(failureMessage(error, notDone('The ingredient', 'added'))),
+    onError: (error) => feedback.report(failureMessage(error, INGREDIENT_NOT_ADDED)),
   });
   const refused = add.isError;
   useEffect(() => {

@@ -20,7 +20,8 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INVITATION_NOT_SENT } from '@/components/AdminInvitations/invite-form';
+import { INVITATION_NOT_REVOKED } from '@/components/AdminInvitations';
 import type { FilterFormSubject } from '../../support/types';
 import { limitMessage } from '@/lib/formats';
 import { REASON_LIMIT } from '@/modules/identity/validation/reason';
@@ -225,7 +226,7 @@ describe('AdminInvitations', () => {
     });
     fireEvent.click(send());
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.invitationSent);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(INVITATION_NOT_SENT);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -290,7 +291,7 @@ describe('AdminInvitations', () => {
     });
 
     const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
-    expect(said).toContain(NOT_DONE.invitationRevoked);
+    expect(said).toContain(INVITATION_NOT_REVOKED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 

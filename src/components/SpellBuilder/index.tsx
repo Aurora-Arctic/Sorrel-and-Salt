@@ -75,6 +75,8 @@ import {
   RELOAD_FAILED,
 } from './values';
 
+export const SPELL_NOT_SAVED = notDone('The spell', 'saved');
+
 // The spell builder: four folding sections inside the dialog (./spell-dialog.tsx). It autosaves (./autosave.ts) and
 // Close saves first (./save-on-close.ts) (claude-docs/components/spell-builder.md, "The builder's sections and autosave").
 
@@ -230,7 +232,7 @@ const SpellBuilder = ({
           return `steps.${index}.${part}` as const;
         return undefined;
       },
-      notDone('The spell', 'saved'),
+      SPELL_NOT_SAVED,
     );
     openErred();
   };

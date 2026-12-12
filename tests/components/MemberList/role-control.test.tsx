@@ -4,14 +4,14 @@ import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { GraphQLClientError } from '@/lib/graphql-client-error';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
-import { NOT_DONE } from '../../support/failure-sentences';
 
 // The modal closes when the answer comes back, since the member's row survives the re-read and does not replace it.
 
 const graphqlRequest = vi.fn();
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
 
-const { default: RoleControl } = await import('@/components/MemberList/role-control');
+const { default: RoleControl, ROLE_NOT_CHANGED } =
+  await import('@/components/MemberList/role-control');
 
 const renderControl = () =>
   render(<RoleControl workspaceId="w" userId="u" name="Testwort" currentRole="viewer" />, {
@@ -52,7 +52,7 @@ describe('RoleControl', () => {
 
     const name = 'Change Role for Testwort';
     const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
-    expect(said).toContain(NOT_DONE.roleChanged);
+    expect(said).toContain(ROLE_NOT_CHANGED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 

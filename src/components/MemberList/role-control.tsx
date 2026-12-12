@@ -10,6 +10,8 @@ import ConfirmedAction from '../ConfirmedAction';
 import { WORKSPACE_ROLE_ACCESS, workspaceRoleLabel } from './roles';
 import type { RoleControlProps } from './types';
 
+export const ROLE_NOT_CHANGED = notDone('The role', 'changed');
+
 // The members page's Change Role: a modal asking which role the member moves to, then
 // `updateMemberRole`. Stewards only; the service refuses leaving no steward, said in a callout
 // (claude-docs/components/member-list.md).
@@ -71,7 +73,7 @@ const RoleControl = ({
       closeOnSent
       inModal={inModal}
       refusalInModal="callout"
-      fallback={notDone('The role', 'changed')}
+      fallback={ROLE_NOT_CHANGED}
       busy={promoting ? 'Promoting' : 'Demoting'}
       confirmClass={promoting ? 'btn btn--solid' : 'btn btn--destructive'}
       announcement={`${name} is now ${workspaceRoleLabel(chosen)}.`}

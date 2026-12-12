@@ -10,6 +10,8 @@ import Notice from '../Notice';
 import ReviewRow from './review-row';
 import type { ReviewMarkProps } from './types';
 
+export const REVIEW_MARK_NOT_SAVED = notDone('The review mark', 'saved');
+
 // The curator's Reviewed switch on a compendium entry: it saves on flip. A switch, not a button that flips its label,
 // so the state is the control's own to a screen reader. The service is the guard
 // (claude-docs/components/ingredient-entry.md, "Structure").
@@ -60,7 +62,7 @@ export default function ReviewMark({
       refresh();
     } catch (error) {
       setSent(undefined);
-      setRefusal(failureMessage(error, notDone('The review mark', 'saved')));
+      setRefusal(failureMessage(error, REVIEW_MARK_NOT_SAVED));
     } finally {
       setBusy(false);
     }

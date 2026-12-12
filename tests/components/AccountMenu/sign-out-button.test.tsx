@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SignOutButton from '@/components/AccountMenu/sign-out-button';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SIGN_OUT_FAILED } from '@/lib/sign-in';
 import { leavingAtEachLoad } from '../../support/location';
 
 // Mocked wholesale: a real call reaches /api/auth and navigates, which happy-dom cannot follow.
@@ -57,10 +57,10 @@ describe('SignOutButton', () => {
       button.focus();
       await press(button);
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.signedOut);
+      expect(await screen.findByRole('alert')).toHaveTextContent(SIGN_OUT_FAILED);
       expect(button).toHaveFocus();
       expect(button).not.toHaveAttribute('aria-disabled');
-      expect(button).toHaveAccessibleDescription(expect.stringContaining(NOT_DONE.signedOut));
+      expect(button).toHaveAccessibleDescription(expect.stringContaining(SIGN_OUT_FAILED));
       expect(assignMock).not.toHaveBeenCalled();
     },
   );

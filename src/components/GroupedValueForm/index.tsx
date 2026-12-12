@@ -43,6 +43,11 @@ import type {
   GroupedValueValues,
 } from './types';
 
+export const valueNotSaved = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'saved');
+export const valueNotDeleted = (kind: GroupedValueKind): string =>
+  notDone(`The ${LIST_KINDS[kind].noun}`, 'deleted');
+
 // The admin's form for a curated value, grouped (category, ingredient form, deity) or flat (celestial
 // body, zodiac sign): a name, a description and, if grouped, the group, validated by the shared schema
 // and the service. No rename moves an entry's address (claude-docs/components/grouped-value-form.md).
@@ -320,7 +325,6 @@ const GroupedValueForm = ({
 }: GroupedValueFormProps): ReactElement => {
   const id = useId();
   const spec = KINDS[kind];
-  const thing = `The ${LIST_KINDS[kind].noun}`;
   const { noun, group, deleteNote, renameNote } = spec;
   const methods = useForm<GroupedValueValues>({
     defaultValues: value
@@ -351,7 +355,7 @@ const GroupedValueForm = ({
     save: (input) => spec.save(input, value?.id),
     onDone,
     asking: confirming,
-    fallback: notDone(thing, 'saved'),
+    fallback: valueNotSaved(kind),
     toField: ({ path: [key, ...rest] }) => {
       if (key === 'otherNames' && typeof rest[0] === 'number') {
         return `folkNames.${rest[0]}.value` as const;
@@ -479,7 +483,7 @@ const GroupedValueForm = ({
             }
             busy={remove.isPending}
             onConfirm={confirmDelete}
-            fallback={notDone(thing, 'deleted')}
+            fallback={valueNotDeleted(kind)}
             onKeep={() => setConfirming(false)}
             onRefused={(refusal, error) => {
               setConfirming(false);

@@ -40,6 +40,8 @@ import {
 } from './reference-fields';
 import { PanelHead, HowToCite, ReferenceDayField, ScholarlyField } from './reference-panel-parts';
 
+export const REFERENCE_NOT_SAVED = notDone('The reference', 'saved');
+
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
 // A fieldset running its own react-hook-form, as a <form> cannot nest in the ingredient's; opened
 // on a recorded source it edits that one (claude-docs/components/ingredient-form.md, "The new reference panel").
@@ -158,7 +160,7 @@ function PanelForm({
             ? (field as ReferenceFieldName)
             : undefined;
         },
-        notDone('The reference', 'saved'),
+        REFERENCE_NOT_SAVED,
       );
     }
   };

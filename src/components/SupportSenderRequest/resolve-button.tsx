@@ -8,6 +8,8 @@ import BusyButton from '../BusyButton';
 import Notice from '../Notice';
 import { useSupportAction } from '../SupportRequests/use-support-action';
 
+export const REQUEST_NOT_RESOLVED = notDone('The request', 'resolved');
+
 const ResolveDocument = graphql(`
   mutation ResolveMySupportRequest($id: ID!) {
     resolveMySupportRequest(id: $id) {
@@ -30,7 +32,7 @@ const SupportSenderResolveButton = ({ requestId }: { requestId: string }): React
           void run(
             () => graphqlRequest(ResolveDocument, { id: requestId }),
             'Request resolved.',
-            notDone('The request', 'resolved'),
+            REQUEST_NOT_RESOLVED,
           )
         }
       >

@@ -4,7 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished,
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { buildCardSheetsPdf } from '@/lib/invitation-cards';
 import AdminCards, { MintCards } from '@/components/AdminCards';
-import { SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
+import { CARDS_NOT_MINTED, SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
 import AdminArrivals, { ArrivalsActions } from '@/components/AdminCards/arrivals';
 import type {
   CreateInvitationCardsMutation,
@@ -27,7 +27,8 @@ import {
   mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { ATTEMPTS_NOT_LOADED } from '@/components/AdminCards/attempts';
+import { BATCH_NOT_REVOKED } from '@/components/AdminCards';
 import { server } from '../../support/msw/server';
 import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
@@ -552,7 +553,7 @@ describe('AdminCards', () => {
     fireEvent.click(screen.getByRole('button', { name: /^View Refused Opens/ }));
     const list = await screen.findByRole('dialog', { name: 'Refused Opens, Batch b1111111' });
 
-    expect(await within(list).findByRole('alert')).toHaveTextContent(NOT_DONE.attemptsLoaded);
+    expect(await within(list).findByRole('alert')).toHaveTextContent(ATTEMPTS_NOT_LOADED);
   });
 
   it('says the cards were not minted when the mint got no answer', async () => {
@@ -564,7 +565,7 @@ describe('AdminCards', () => {
     pickFirstOfFebruary();
     fireEvent.click(mint());
 
-    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.cardsMinted);
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(CARDS_NOT_MINTED);
   });
 
   it('says the batch was not revoked when the revoke got no answer', async () => {
@@ -580,7 +581,7 @@ describe('AdminCards', () => {
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Revoke Batch' }),
     );
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.batchRevoked);
+    expect(await screen.findByRole('alert')).toHaveTextContent(BATCH_NOT_REVOKED);
   });
 
   const sent: CreateInvitationCardsMutationVariables[] = [];

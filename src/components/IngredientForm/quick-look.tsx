@@ -21,6 +21,8 @@ import { applyCupboardEntry } from '@/modules/ingredients/validation/cupboard-me
 import type { IngredientDetail } from '@/modules/ingredients';
 import type { Looked } from './types';
 
+export const INGREDIENT_NOT_LOADED = notDone('The ingredient', 'loaded');
+
 // The Quick Look a duplicate row the coven already holds opens: the entry's details modal over the
 // Add Ingredient form, read through /api/graphql so nothing typed is lost to a navigation
 // (claude-docs/components/ingredient-form.md, "The duplicate warning").
@@ -188,7 +190,7 @@ export function DuplicateQuickLook({
         <ReadFailure
           error={error}
           onRetry={() => void refetch()}
-          fallback={notDone('The ingredient', 'loaded')}
+          fallback={INGREDIENT_NOT_LOADED}
         />
       </Modal>
     );

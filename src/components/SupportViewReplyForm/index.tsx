@@ -9,6 +9,8 @@ import { BotTrapField } from '../SupportForm/bot-trap-field';
 import SupportReplyShell from '../SupportRequests/reply-shell';
 import type { SupportViewReplyFormProps } from './types';
 
+export const REPLY_NOT_SENT = notDone('The reply', 'sent');
+
 // Sends `replyToSupportRequestByViewToken`, which needs no session: the token is the proof.
 
 const ReplyByViewTokenDocument = graphql(`
@@ -31,7 +33,7 @@ const SupportViewReplyForm = ({ token, onSent }: SupportViewReplyFormProps): Rea
           body: body.trim(),
           ...(website !== '' && { website }),
         }),
-      notDone('The reply', 'sent'),
+      REPLY_NOT_SENT,
     );
     if (!sent) return;
     setBody('');

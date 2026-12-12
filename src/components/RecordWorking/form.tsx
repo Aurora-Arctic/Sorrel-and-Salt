@@ -29,6 +29,9 @@ import { completeReason } from './day';
 import { DeleteWorkingQuestion } from '../SpellWorkings/delete-working';
 import type { RecordWorkingDialogProps, WorkingParticipantValue } from './types';
 
+export const WORKING_NOT_SAVED = notDone('The working', 'saved');
+export const WORKING_NOT_DELETED = notDone('The working', 'deleted');
+
 // The form inside the Record a Working dialog. Inside the modal so its discard guard reaches Close, Escape and the
 // backdrop (claude-docs/components/record-working.md).
 
@@ -229,7 +232,7 @@ export default function RecordWorkingForm({
       } else close();
     } catch (error) {
       setSubmitting(false);
-      setFailure(readGraphqlFailure(error, FIELDS, notDone('The working', 'saved')));
+      setFailure(readGraphqlFailure(error, FIELDS, WORKING_NOT_SAVED));
     }
   }
 
@@ -381,7 +384,7 @@ export default function RecordWorkingForm({
             close();
           }}
           onKeep={() => setDeleting(false)}
-          fallback={notDone('The working', 'deleted')}
+          fallback={WORKING_NOT_DELETED}
           onRefused={(message) => {
             setDeleting(false);
             setFailure({ alert: message });

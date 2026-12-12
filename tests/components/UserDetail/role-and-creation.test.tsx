@@ -7,7 +7,11 @@ import type { UserDetailProps, UserDetailUser } from '@/components/UserDetail/ty
 import { PRIMARY_ADMIN_REFUSAL } from '@/lib/primary-admin';
 import { announced } from '../../support/click-feedback';
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import {
+  CREATION_NOT_APPROVED,
+  CREATION_NOT_REVOKED,
+} from '@/components/UserList/creation-control';
+import { ROLE_NOT_CHANGED } from '@/components/UserList/role-control';
 import { router } from '../../support/next-navigation';
 
 // claude-docs/components/user-detail.md
@@ -155,7 +159,7 @@ describe('UserDetail coven creation', () => {
     fireEvent.click(approve());
     fireEvent.click(within(asking('Bo Fixturewort')).getByRole('button', { name: 'Approve' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.creationApproved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(CREATION_NOT_APPROVED);
   });
 
   it('says coven creation was not revoked when the revoke got no answer', async () => {
@@ -165,7 +169,7 @@ describe('UserDetail coven creation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Revoke approval for Bo Fixturewort' }));
     fireEvent.click(within(asking('Bo Fixturewort')).getByRole('button', { name: 'Revoke' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.creationRevoked);
+    expect(await screen.findByRole('alert')).toHaveTextContent(CREATION_NOT_REVOKED);
   });
 });
 
@@ -225,7 +229,7 @@ describe('UserDetail site role', () => {
     fireEvent.click(screen.getByRole('radio', { name: /^Curator/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Promote' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.roleChanged);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ROLE_NOT_CHANGED);
   });
 
   it('demotes a keeper to a curator with no reason', async () => {

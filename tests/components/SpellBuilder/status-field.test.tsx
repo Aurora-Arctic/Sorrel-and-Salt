@@ -16,7 +16,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SPELL_NOT_DUPLICATED } from '@/components/SpellRecipe/duplicate-spell';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -276,7 +276,7 @@ describe('SpellBuilder status', () => {
 
       fireEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDuplicated);
+      expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_DUPLICATED);
       expect(router.push).not.toHaveBeenCalled();
     });
   });

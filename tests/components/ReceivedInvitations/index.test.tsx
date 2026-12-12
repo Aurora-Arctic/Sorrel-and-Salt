@@ -15,7 +15,8 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INVITATION_NOT_ACCEPTED } from '@/components/ReceivedInvitations/accept-control';
+import { INVITATION_NOT_DECLINED } from '@/components/ReceivedInvitations/decline-control';
 import { router } from '../../support/next-navigation';
 
 // claude-docs/components/received-invitations.md
@@ -214,7 +215,7 @@ describe('ReceivedInvitations', () => {
     fireEvent.click(button);
 
     const said = await expectRefusalUnder(button, 'Accept the invitation to Fixture Coven');
-    expect(said).toContain(NOT_DONE.invitationAccepted);
+    expect(said).toContain(INVITATION_NOT_ACCEPTED);
     expect(router.push).not.toHaveBeenCalled();
   });
 
@@ -230,7 +231,7 @@ describe('ReceivedInvitations', () => {
       declineFor('Fixture Coven'),
       'Decline the invitation to Fixture Coven',
     );
-    expect(said).toContain(NOT_DONE.invitationDeclined);
+    expect(said).toContain(INVITATION_NOT_DECLINED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

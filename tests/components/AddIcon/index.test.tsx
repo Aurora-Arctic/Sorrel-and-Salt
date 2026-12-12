@@ -13,7 +13,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_ADDED } from '@/components/AddIcon';
 import { server } from '../../support/msw/server';
 import { ADD, HELD_MARK } from '../../support/cupboard-wording';
 import { router } from '../../support/next-navigation';
@@ -284,7 +284,7 @@ describe('the add icon among several covens', () => {
     fireEvent.click(screen.getByRole('button', PLUS));
 
     const plus = await screen.findByRole('button', PLUS);
-    expect(await expectRefusalUnder(plus, PLUS.name)).toContain(NOT_DONE.ingredientAdded);
+    expect(await expectRefusalUnder(plus, PLUS.name)).toContain(INGREDIENT_NOT_ADDED);
   });
 });
 

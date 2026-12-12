@@ -4,7 +4,10 @@ import PendingInvitations from '@/components/PendingInvitations';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
-import { NOT_DONE } from '../../support/failure-sentences';
+import {
+  INVITATION_NOT_REMOVED,
+  INVITATION_NOT_REVOKED,
+} from '@/components/PendingInvitations/invitation-action';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -135,7 +138,7 @@ describe('PendingInvitations', () => {
 
     const name = 'Revoke the invitation to fern@fixture.test';
     const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
-    expect(said).toContain(NOT_DONE.invitationRevoked);
+    expect(said).toContain(INVITATION_NOT_REVOKED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -148,7 +151,7 @@ describe('PendingInvitations', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }));
 
     const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
-    expect(said).toContain(NOT_DONE.invitationRemoved);
+    expect(said).toContain(INVITATION_NOT_REMOVED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

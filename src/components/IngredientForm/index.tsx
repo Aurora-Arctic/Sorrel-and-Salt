@@ -75,6 +75,9 @@ import type {
   SavedIngredient,
   SectionKey,
 } from './types';
+
+export const INGREDIENT_NOT_ADDED = notDone('The ingredient', 'added');
+export const INGREDIENT_NOT_DELETED = notDone('The ingredient', 'deleted');
 import {
   EMPTY_VALUES,
   SECTION_KEYS,
@@ -109,13 +112,16 @@ const isPanelState = (name: string): boolean => /(^|\.)referencePanelOpen$/.test
 /** The error path of the refusal when a write would end another entry's redirect. */
 const END_REDIRECT = 'endRedirect';
 
-const INGREDIENT_NOT_SAVED = notDone('The ingredient', 'saved');
-const REVIEW_MARK_AFTER_SAVE = 'The ingredient was saved, but the review mark was not. Try again.';
+export const INGREDIENT_NOT_SAVED = notDone('The ingredient', 'saved');
+export const REVIEW_MARK_AFTER_SAVE =
+  'The ingredient was saved, but the review mark was not. Mark it for review from its page.';
 
 /** The sentence for a review mark refused after its entry was saved: the server's own words behind a prefix, else a fixed sentence. */
 const reviewMarkRefusal = (error: unknown): string => {
   const said = failureMessage(error, '');
-  return said ? `Saved, but the review mark was not: ${said}` : REVIEW_MARK_AFTER_SAVE;
+  return said
+    ? `Saved, but the review mark was not: ${said}`
+    : 'The ingredient was saved, but the review mark was not. Try again.';
 };
 
 const IngredientForm = ({
@@ -417,7 +423,7 @@ const IngredientForm = ({
       return true;
     } catch (error) {
       // Nothing sent comes from the name now, so every issue is said at the form's head.
-      placeServerIssues(error, setError, () => undefined, notDone('The ingredient', 'added'));
+      placeServerIssues(error, setError, () => undefined, INGREDIENT_NOT_ADDED);
       return false;
     }
   };
@@ -976,7 +982,7 @@ const IngredientForm = ({
                     details={compendium && entry ? <DeleteUsers id={entry.id} /> : undefined}
                     busy={remove.isPending}
                     onConfirm={confirmDelete}
-                    fallback={notDone('The ingredient', 'deleted')}
+                    fallback={INGREDIENT_NOT_DELETED}
                     onKeep={() => setDeleting(false)}
                     onRefused={(message) => {
                       setDeleting(false);

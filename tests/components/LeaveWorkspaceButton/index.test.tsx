@@ -4,7 +4,7 @@ import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import LeaveWorkspaceButton from '@/components/LeaveWorkspaceButton';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { COVEN_NOT_LEFT } from '@/components/LeaveWorkspaceButton';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -51,7 +51,7 @@ describe('LeaveWorkspaceButton', () => {
       screen.getByRole('button', { name: 'Leave Coven' }),
       'Leave Coven',
     );
-    expect(said).toContain(NOT_DONE.covenLeft);
+    expect(said).toContain(COVEN_NOT_LEFT);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

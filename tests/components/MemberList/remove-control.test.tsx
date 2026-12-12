@@ -5,7 +5,7 @@ import RemoveMemberControl from '@/components/MemberList/remove-control';
 import { GraphQLClientError } from '@/lib/graphql-client-error';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { router } from '../../support/next-navigation';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { MEMBER_NOT_REMOVED } from '@/components/MemberList/remove-control';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -112,7 +112,7 @@ describe('RemoveMemberControl, where the focus lands', () => {
     graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
     await confirmFrom(render(<Roll present />, { wrapper: StatusRegionProvider }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.memberRemoved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(MEMBER_NOT_REMOVED);
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('button', { name: 'Remove Fixture Member' })).toHaveFocus();
   });

@@ -21,6 +21,10 @@ import SenderName from './sender-name';
 import SupportFacts from './facts';
 import SupportThread from './thread';
 
+export const REQUEST_NOT_RESOLVED = notDone('The request', 'resolved');
+export const REQUEST_NOT_ASSIGNED = notDone('The request', 'assigned');
+export const REQUEST_VISIBILITY_NOT_CHANGED = notDone("The request's visibility", 'changed');
+
 const AssignDocument = graphql(`
   mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {
     assignSupportRequest(id: $id, assigneeId: $assigneeId) {
@@ -163,7 +167,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
                   confirmClass="btn btn--solid"
                   announcement="Request resolved."
                   inModal
-                  fallback={notDone('The request', 'resolved')}
+                  fallback={REQUEST_NOT_RESOLVED}
                   send={() => graphqlRequest(ResolveDocument, { id: request.id })}
                 />
               )
@@ -181,7 +185,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
               void assign.run(
                 () => graphqlRequest(AssignDocument, { id: request.id, assigneeId }),
                 assigneeId ? 'Request assigned.' : 'Request unassigned.',
-                notDone('The request', 'assigned'),
+                REQUEST_NOT_ASSIGNED,
               )
             }
           />
@@ -198,7 +202,7 @@ const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactEle
                 checked
                   ? 'Request shared with Curators.'
                   : 'Request no longer shared with Curators.',
-                notDone("The request's visibility", 'changed'),
+                REQUEST_VISIBILITY_NOT_CHANGED,
               )
             }
           />

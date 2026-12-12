@@ -3,8 +3,12 @@ import type { ReactElement } from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import SignInMethods from '@/components/SignInMethods';
-import { NOT_DONE } from '../../support/failure-sentences';
-import { GENERIC_LINK_ERROR, GENERIC_UNLINK_ERROR } from '@/lib/sign-in';
+import {
+  GENERIC_LINK_ERROR,
+  GENERIC_UNLINK_ERROR,
+  SIGN_OUT_FAILED,
+  UNLINK_NOT_DONE,
+} from '@/lib/sign-in';
 import type { LinkedAccount, ProviderId } from '@/lib/types';
 
 // Mocked wholesale, as in SignInPanel's test: a link assigns
@@ -300,7 +304,7 @@ describe('SignInMethods', () => {
     await act(async () => fail(new Error('offline')));
 
     expect(again).not.toHaveAttribute('aria-disabled');
-    await expectCalloutUnder(again, NOT_DONE.signedOut);
+    await expectCalloutUnder(again, SIGN_OUT_FAILED);
   });
 
   it('asks before removing, naming the provider, and Cancel sends nothing', async () => {
@@ -444,7 +448,7 @@ describe('SignInMethods', () => {
     remove.focus();
 
     await removeAndConfirm(remove);
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.signInMethodRemoved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(UNLINK_NOT_DONE);
     expect(remove).toHaveFocus();
 
     await press(remove);

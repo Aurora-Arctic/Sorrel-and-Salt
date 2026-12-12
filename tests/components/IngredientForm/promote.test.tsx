@@ -2,7 +2,11 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import IngredientForm from '@/components/IngredientForm';
-import { PromoteFolkNameQuestion, usePromoteFolkName } from '@/components/IngredientForm/promote';
+import {
+  FOLK_NAME_NOT_PROMOTED,
+  PromoteFolkNameQuestion,
+  usePromoteFolkName,
+} from '@/components/IngredientForm/promote';
 import type { IngredientFormValues } from '@/components/IngredientForm/types';
 import { EMPTY_VALUES } from '@/components/IngredientForm/values';
 import type {
@@ -16,7 +20,6 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -213,7 +216,7 @@ describe('promoting a folk name in the compendium form', () => {
       press(promoteButton('Hedge Fixture') as HTMLElement);
       press('Promote');
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.folkNamePromoted);
+      expect(await screen.findByRole('alert')).toHaveTextContent(FOLK_NAME_NOT_PROMOTED);
     });
   });
 

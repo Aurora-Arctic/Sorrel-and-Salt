@@ -10,6 +10,8 @@ import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import type { AcceptControlProps } from './types';
 import { covenPath } from '@/lib/coven-path';
 
+export const INVITATION_NOT_ACCEPTED = notDone('The invitation', 'accepted');
+
 // A received invitation's Accept: it sends `acceptInvitationById`, which checks the address match
 // and decides. The landing is the coven; a refusal shows in a floating callout so a phone card does
 // not wrap round it (claude-docs/components/received-invitations.md).
@@ -31,7 +33,7 @@ const AcceptControl = ({
   // callout of a refusal is read from it.
   const { anchorRef, run, pending, feedback } = useGuardedAction({
     name: `Accept the invitation to ${covenName}`,
-    fallback: notDone('The invitation', 'accepted'),
+    fallback: INVITATION_NOT_ACCEPTED,
     action: async () => {
       await graphqlRequest(AcceptInvitationByIdDocument, { id });
       // Busy until the coven replaces this page. A cast: the built routes

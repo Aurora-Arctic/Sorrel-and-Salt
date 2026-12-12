@@ -13,7 +13,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { ENTRY_NOT_HIDDEN, ENTRY_NOT_SHOWN } from '@/components/IngredientEntry/shown-toggle';
 import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -111,7 +111,7 @@ describe('ShownToggle', () => {
 
     press(screen.getByRole('switch', { name: 'Shown in Compendium: Testwort' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.entryHidden);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ENTRY_NOT_HIDDEN);
   });
 
   it('says the entry was not shown when showing it got no answer', async () => {
@@ -120,7 +120,7 @@ describe('ShownToggle', () => {
 
     press(screen.getByRole('switch', { name: 'Shown in Compendium: Testwort' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.entryShown);
+    expect(await screen.findByRole('alert')).toHaveTextContent(ENTRY_NOT_SHOWN);
   });
 
   it('only reports the flip when given onChange, sending nothing', async () => {

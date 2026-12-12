@@ -10,6 +10,9 @@ import LockedControl from './locked-control';
 import { unverifiedWarning } from './warning';
 import type { CreationControlProps } from './types';
 
+export const CREATION_NOT_APPROVED = notDone('Coven creation', 'approved');
+export const CREATION_NOT_REVOKED = notDone('Coven creation', 'revoked');
+
 // The user modal's Approve or Revoke: lets a user with no invitation create a coven, or stops them, behind
 // a confirmation with an optional ledger reason. A success re-reads the page. Approving an
 // unverified address warns first and still approves.
@@ -67,7 +70,7 @@ const CreationControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(GrantWorkspaceCreationDocument, { userId, note })}
-      fallback={notDone('Coven creation', 'approved')}
+      fallback={CREATION_NOT_APPROVED}
     />
   ) : (
     <ConfirmedAction
@@ -87,7 +90,7 @@ const CreationControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(RevokeWorkspaceCreationDocument, { userId, note })}
-      fallback={notDone('Coven creation', 'revoked')}
+      fallback={CREATION_NOT_REVOKED}
     />
   );
 

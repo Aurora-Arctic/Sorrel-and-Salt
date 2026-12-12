@@ -21,6 +21,8 @@ import { issueLabel } from './issue-link';
 import type { SupportRequestDetailEntry } from './types';
 import { useSupportAction } from './use-support-action';
 
+export const ISSUE_LINK_NOT_SAVED = notDone('The issue link', 'saved');
+
 // A keeper tracks a bug in GitHub by hand and pastes the issue's address here to link it. Nothing is
 // copied from the request into GitHub, as its message could hold private information.
 
@@ -61,7 +63,7 @@ const IssuePanel = ({
     void run(
       () => graphqlRequest(SetIssueUrlDocument, { id: request.id, issueUrl: link }),
       link ? 'Issue address saved.' : 'Issue address removed.',
-      notDone('The issue link', 'saved'),
+      ISSUE_LINK_NOT_SAVED,
     );
   }
 

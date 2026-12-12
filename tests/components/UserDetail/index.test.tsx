@@ -4,7 +4,7 @@ import Modal from '@/components/Modal';
 import UserDetail from '@/components/UserDetail';
 import type { UserCoven, UserDetailProps, UserDetailUser } from '@/components/UserDetail/types';
 import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { impersonationRefusal } from '@/components/UserList/impersonation';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
@@ -364,14 +364,16 @@ describe('UserDetail', () => {
     expect(screen.queryByRole('button', { name: 'Impersonate' })).not.toBeInTheDocument();
   });
 
-  it('says the impersonation was not started when the endpoint gave no answer', async () => {
+  it('names the person who was not impersonated when the endpoint gave no answer', async () => {
     impersonateUserMock.mockRejectedValue(new TypeError('Failed to fetch'));
     renderDetail({ canImpersonate: true });
     fireEvent.click(screen.getByRole('button', { name: 'Impersonate Bo Fixturewort' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Impersonate' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.impersonationStarted);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      impersonationRefusal('Bo Fixturewort'),
+    );
     expect(assignMock).not.toHaveBeenCalled();
   });
 });

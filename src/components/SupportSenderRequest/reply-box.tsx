@@ -10,6 +10,8 @@ import SupportReplyShell from '../SupportRequests/reply-shell';
 import { useSupportAction } from '../SupportRequests/use-support-action';
 import type { SupportSenderReplyBoxProps } from './types';
 
+export const REPLY_NOT_SENT = notDone('The reply', 'sent');
+
 // While they are timed out the box and the button are shut; the service refuses the message too.
 
 const SendDocument = graphql(`
@@ -34,7 +36,7 @@ const SupportSenderReplyBox = ({
       await run(
         () => graphqlRequest(SendDocument, { requestId, body: body.trim() }),
         'Reply sent.',
-        notDone('The reply', 'sent'),
+        REPLY_NOT_SENT,
       )
     ) {
       setBody('');

@@ -14,6 +14,8 @@ import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import { covenPath } from '@/lib/coven-path';
 
+export const COVEN_NOT_CREATED = notDone('The coven', 'created');
+
 // A plain controlled input, not react-hook-form: every refusal is the server's, the creation gate's
 // included (claude-docs/components/create-workspace-form.md).
 
@@ -45,11 +47,7 @@ const CreateWorkspaceForm = (): ReactElement => {
       refresh();
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(
-        failure,
-        ['name'],
-        notDone('The coven', 'created'),
-      );
+      const { field, alert: message } = readGraphqlFailure(failure, ['name'], COVEN_NOT_CREATED);
       setFieldError(field?.message);
       setAlert(message);
     },

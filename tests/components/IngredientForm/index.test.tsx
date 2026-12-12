@@ -35,7 +35,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { INGREDIENT_NOT_ADDED, INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
 import {
   WORKSPACE_ID,
   acceptCreate,
@@ -479,7 +479,7 @@ describe('IngredientForm', () => {
       type('Name', 'Testwort');
       saveIngredient();
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientSaved);
+      expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_SAVED);
     });
 
     it('clears on the next submit', async () => {
@@ -1016,7 +1016,7 @@ describe('IngredientForm', () => {
         renderInCoven();
         await addClaw();
 
-        expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientAdded);
+        expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_ADDED);
       });
     });
   });

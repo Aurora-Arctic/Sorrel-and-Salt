@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { REPLY_NOT_SENT } from '@/components/SupportSenderRequest/reply-box';
+import { REQUEST_NOT_RESOLVED } from '@/components/SupportSenderRequest/resolve-button';
 import SupportSenderRequest from '@/components/SupportSenderRequest';
 import { senderStatusLabel } from '@/components/SupportSenderRequest/status';
 import type { SupportSenderRequestEntry } from '@/components/SupportSenderRequest/types';
@@ -178,7 +179,7 @@ describe('SupportSenderRequest', () => {
     render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
     await userEvent.type(screen.getByRole('textbox', { name: 'Your Reply' }), 'The red one.');
     await userEvent.click(screen.getByRole('button', { name: 'Reply' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
+    expect(await screen.findByRole('alert')).toHaveTextContent(REPLY_NOT_SENT);
   });
 
   it('keeps a reply past the limit, and holds the Reply button shut', () => {
@@ -256,7 +257,7 @@ describe('senderStatusLabel', () => {
       mockGraphQLNoAnswer('ResolveMySupportRequest');
       render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
       await userEvent.click(screen.getByRole('button', { name: 'Resolve' }));
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestResolved);
+      expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_RESOLVED);
     });
 
     it('is offered on an open request too', () => {

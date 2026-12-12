@@ -22,6 +22,8 @@ import { SupportMessageFields } from '../SupportForm/message-fields';
 import { subjectAndMessageProblems } from '../SupportForm/problems';
 import type { SignedOutSupportFormProps } from './types';
 
+export const REQUEST_NOT_SENT = notDone('The request', 'sent');
+
 // Sends `sendSignedOutSupportRequest`; the reply comes by email alone.
 
 const SendSignedOutSupportRequestDocument = graphql(`
@@ -90,7 +92,7 @@ const SignedOutSupportForm = ({
             ...(website !== '' && { website }),
           },
         }),
-      notDone('The request', 'sent'),
+      REQUEST_NOT_SENT,
     );
     if (done) setSent(true);
   }

@@ -14,11 +14,12 @@ import { RETRY_DELAYS_MS } from '@/lib/autosave';
 import { HttpResponse } from 'msw/http';
 import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { SPELL_NOT_SAVED } from '@/components/SpellBuilder';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
 import { save, submitForm } from '../../support/interact';
+import { formAlerts, saveLine } from '../../support/save-line';
 
 const { default: SpellBuilder } = await import('@/components/SpellBuilder');
 
@@ -318,9 +319,7 @@ describe('SpellBuilder', () => {
     expect(field('Title')).toHaveAccessibleDescription(
       'Error: Give the spell a title before marking it complete',
     );
-    expect(
-      screen.queryAllByRole('alert').filter((a) => !/Could not save/.test(a.textContent ?? '')),
-    ).toEqual([]);
+    expect(formAlerts()).toEqual([]);
     expect(save()).toBeEnabled();
   });
 
@@ -354,12 +353,34 @@ describe('SpellBuilder', () => {
       typeInField('Title', 'Fixture Working');
       submitForm();
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellSaved);
+      expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_SAVED);
       await act(() =>
         vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0)),
       );
       await waitFor(() => expect(save()).toBeEnabled());
-      expect(screen.getByText(NOT_DONE.spellSaved)).toHaveAttribute('role', 'alert');
+      expect(formAlerts()).toEqual([expect.objectContaining({ textContent: SPELL_NOT_SAVED })]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('names the spell in the save line once the autosave gives up', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      server.use(
+        graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })),
+      );
+      renderBuilder();
+
+      typeInField('Title', 'Fixture Working');
+      submitForm();
+      await screen.findByRole('alert');
+      await act(() =>
+        vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0)),
+      );
+
+      await waitFor(() => expect(saveLine()).toBeDefined());
+      expect(saveLine()).toHaveTextContent(SPELL_NOT_SAVED);
     } finally {
       vi.useRealTimers();
     }

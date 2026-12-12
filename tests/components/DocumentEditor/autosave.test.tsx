@@ -8,7 +8,7 @@ import {
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
-import { NOT_DONE } from '../../support/failure-sentences';
+import { DRAFT_NOT_SAVED } from '@/components/DocumentEditor/editor';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -162,7 +162,7 @@ describe('autosave with no answer', () => {
 
     await wait(AUTOSAVE_DELAY_MS + 100);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.draftSaved);
+    expect(await screen.findByRole('alert')).toHaveTextContent(DRAFT_NOT_SAVED);
   });
 });
 
