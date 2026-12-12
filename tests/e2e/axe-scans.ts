@@ -36,6 +36,7 @@ export const ROUTE_SCANS = [
   { route: '/account/support', as: ['user'] },
   { route: '/account/email', as: ['unverified'] },
   { route: '/account/terms', as: ['unagreed'] },
+  { route: '/account/second-factor-required', as: ['heldBackKeeper'] },
   { route: '/access-paused', as: ['pausedAccount'] },
   { route: '/coven-paused/[slug]', as: ['pausedMember'] },
 
