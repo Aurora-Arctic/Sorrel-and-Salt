@@ -115,7 +115,7 @@ variants:
           - form
           - safetyNotes
   - form: Flower
-    description: Because witches were thought to hate them, the blue flowers were worn as a charm against sorcery and witchcraft, as Cunningham, Kynes and Northcote all record. Kynes lists the dried stalks with their flowers among what can be bought.
+    description: Because witches were thought to hate them, the blue flowers were worn as a charm against sorcery and witchcraft, as Cunningham, Kynes, and Northcote all record. Kynes lists the dried stalks with their flowers among what can be bought.
     colours:
       - blue
     references:
@@ -152,7 +152,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 1677e801ab50ea89eb2d398a7075ffee84b5fba6b1ca0eda5b509bae2986d54e
 ---
 
 # Flax

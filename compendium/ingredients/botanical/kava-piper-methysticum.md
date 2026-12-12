@@ -108,9 +108,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 81b767380a1ff8ebf74de0677ccba1f144891d7e04adca113f04d8047b317f9d
 ---
 
 # Kava
 
-Kava, or kava kava, is a plant of the pepper family native to the Pacific Islands, whose name is Tongan and Marquesan for bitter. Wikipedia says the root is ground, mixed with water and strained to make a ceremonial and recreational drink in Polynesia, Micronesia and Melanesia, and that it gives a numbing sensation in the mouth. Kynes records that it was part of Hawaiian initiations, naming ceremonies and marriages, that priests divined by reading the bubbles on the drink, and that it was used to invoke ancestral spirits. Cunningham calls it feminine, ruled by Saturn and water, and says an infusion of the root is drunk against evil and for good luck, or left overnight to enhance psychic powers and induce visions. Kynes places kava roots on the altar at Samhain to commune with ancestors. Kynes advises that pregnant or breastfeeding women should not ingest it. The AHPA handbook (Safety Classes 2b and 2c) reports rare but severe liver injury linked to kava use.
+Kava, or kava kava, is a plant of the pepper family native to the Pacific Islands, whose name is Tongan and Marquesan for bitter. Wikipedia says the root is ground, mixed with water, and strained to make a ceremonial and recreational drink in Polynesia, Micronesia, and Melanesia, and that it gives a numbing sensation in the mouth. Kynes records that it was part of Hawaiian initiations, naming ceremonies, and marriages, that priests divined by reading the bubbles on the drink, and that it was used to invoke ancestral spirits. Cunningham calls it feminine, ruled by Saturn and water, and says an infusion of the root is drunk against evil and for good luck, or left overnight to enhance psychic powers and induce visions. Kynes places kava roots on the altar at Samhain to commune with ancestors. Kynes advises that pregnant or breastfeeding women should not ingest it. The AHPA handbook (Safety Classes 2b and 2c) reports rare but severe liver injury linked to kava use.

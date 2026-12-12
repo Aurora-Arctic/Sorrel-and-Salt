@@ -37,7 +37,7 @@ references:
       - safetyNotes
 variants:
   - form: Herb
-    description: Grieve lists the herb among the parts used, and calls the plant a drastic cathartic and emetic with diuretic properties, used for dropsy, scrofula, chronic liver affections and jaundice.
+    description: Grieve lists the herb among the parts used, and calls the plant a drastic cathartic and emetic with diuretic properties, used for dropsy, scrofula, chronic liver affections, and jaundice.
     safetyNotes: Said to be poisonous in large doses.
     toxic: true
     references:
@@ -64,4 +64,4 @@ variants:
 
 # Hedge Hyssop
 
-Hedge hyssop is a rhizomatous perennial native to Europe, which Wikipedia lists with the names gratiole, grace of God and herb of grace. Grieve says it grows in meadows and moist grounds in the south of Europe, from a creeping, scaly rhizome to six to twelve inches, with opposite, stalkless, lance-shaped leaves and whitish or reddish flowers. She says it has no smell and a bitter, nauseous, somewhat acrid taste, and that it was formerly an official drug. Its active constituent is the bitter glucoside gratiolin. She calls it a drastic cathartic and emetic, also diuretic, and says that in large doses it is said to be poisonous. Culpeper makes it a herb of Mars and a violent purge.
+Hedge hyssop is a rhizomatous perennial native to Europe, which Wikipedia lists with the names gratiole, grace of God, and herb of grace. Grieve says it grows in meadows and moist grounds in the south of Europe, from a creeping, scaly rhizome to six to twelve inches, with opposite, stalkless, lance-shaped leaves and whitish or reddish flowers. She says it has no smell and a bitter, nauseous, somewhat acrid taste, and that it was formerly an official drug. Its active constituent is the bitter glucoside gratiolin. She calls it a drastic cathartic and emetic, also diuretic, and says that in large doses it is said to be poisonous. Culpeper makes it a herb of Mars and a violent purge.

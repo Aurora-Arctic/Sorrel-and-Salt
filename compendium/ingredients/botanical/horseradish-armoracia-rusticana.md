@@ -28,7 +28,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham sprinkles the dried, grated or ground root around the house, in corners, on outside steps and on doorsills.
+    description: Cunningham sprinkles the dried, grated or ground root around the house, in corners, on outside steps, and on doorsills.
     references:
       - source: cunningham-herbs
         locator: under "Horseradish"
@@ -36,7 +36,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: cf48a6817d82ecb81f0f8f8637558b22f0688e7aed8eab7b1764563a622110de
 ---
 
 # Horseradish
