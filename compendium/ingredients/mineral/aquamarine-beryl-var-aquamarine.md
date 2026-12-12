@@ -27,7 +27,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 74–75; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
     supports:
       - canonicalName
       - elements
@@ -38,13 +40,16 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Aquamarine"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-aquamarine-gem
-    nameBasis: unaudited
+    locator: prints Aquamarine
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -61,11 +66,14 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Aquamarine"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Aquamarine
+        resolvedBy: wikipedia-aquamarine-gem
         supports:
           - form
       - source: wikipedia-aquamarine-gem
-        nameBasis: unaudited
+        locator: prints Aquamarine
+        nameBasis: stated
         supports:
           - form
   - form: Bead
@@ -73,11 +81,13 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 74
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Aquamarine
+        resolvedBy: wikipedia-aquamarine-gem
         supports:
           - form
           - description
-seedUpdate: 4fda5e90a823b962ce4c8d27c9e5c10e48aa57ca0f80494cf9f5efc2270e5c78
+seedUpdate: c322ae86fcbea2c0fdb1a9f7a08c4028465d6eeb33f4c6341b7eb6e9de7353f1
 overwriteEditor: true
 ---
 

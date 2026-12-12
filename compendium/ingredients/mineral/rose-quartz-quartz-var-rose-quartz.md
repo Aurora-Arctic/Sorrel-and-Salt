@@ -21,13 +21,17 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 91
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rose Quartz
+    resolvedBy: wikipedia-rose-quartz
     supports:
       - categories
       - description
   - source: hall-crystal-bible
     locator: 'under "Quartz: Rose Quartz"'
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Quartz: Rose Quartz'
+    resolvedBy: wikipedia-rose-quartz
     supports:
       - colours
       - categories
@@ -44,7 +48,9 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: 'under "Quartz: Rose Quartz"'
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Quartz: Rose Quartz'
+        resolvedBy: wikipedia-rose-quartz
         supports:
           - form
       - source: wikipedia-rose-quartz
@@ -56,7 +62,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 91
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rose Quartz
+        resolvedBy: wikipedia-rose-quartz
         supports:
           - form
           - description

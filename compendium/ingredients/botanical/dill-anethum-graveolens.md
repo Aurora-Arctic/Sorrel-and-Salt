@@ -80,15 +80,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 61–62; p. xxii
-    nameBasis: unaudited
+    locator: pp. 61–62, which prints Anethum graveolens; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 212–213
-    nameBasis: unaudited
+    locator: pp. 212–213, which prints Anethum graveolens
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -96,16 +96,16 @@ references:
       - description
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 23–24
-    nameBasis: unaudited
+    locator: pp. 23–24, which prints Anethum graveolens
+    nameBasis: stated
     supports:
       - description
 variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 61
-        nameBasis: unaudited
+        locator: p. 61, which prints Anethum graveolens
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -119,14 +119,14 @@ variants:
     description: The seeds taste like caraway but are smaller, flatter and lighter. Northcote reports the belief that the name comes from a Norse word meaning to dull, because the seeds were given to babies to send them to sleep, and in India they have traditionally been taken to encourage milk in nursing mothers. Because the plant sets so much seed, Cunningham uses dill in money spells.
     references:
       - source: northcote-herbs
-        locator: p. 23
-        nameBasis: unaudited
+        locator: p. 23, which prints Anethum graveolens
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 61–62
-        nameBasis: unaudited
+        locator: pp. 61–62, which prints Anethum graveolens
+        nameBasis: stated
         supports:
           - form
           - description
@@ -139,8 +139,8 @@ variants:
           - form
           - description
       - source: kynes-remedies
-        locator: p. 213
-        nameBasis: unaudited
+        locator: p. 213, which prints Anethum graveolens
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -170,11 +170,12 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 62
-        nameBasis: unaudited
+        locator: p. 62, which prints Anethum graveolens
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: 12fe4f3a24c9c6fb5be3fc10afa7d1c596c69fee42762665a5af303ab5ecadc7
+seedUpdate: 13d4911b3ee90fba3b6981713de459de59959fbe5ae8997cd9323312c50ea565
+overwriteEditor: true
 ---
 
 # Dill

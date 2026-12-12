@@ -17,7 +17,9 @@ categories:
 references:
   - source: cunningham-crystals
     locator: p. 68
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: ALUM
+    resolvedBy: wikipedia-potassium-alum
     supports:
       - description
       - elements
@@ -37,7 +39,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 68
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: ALUM
+        resolvedBy: wikipedia-potassium-alum
         supports:
           - form
       - source: wikipedia-potassium-alum

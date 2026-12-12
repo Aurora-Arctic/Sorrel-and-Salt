@@ -28,8 +28,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 891–892; p. xxii
-    nameBasis: unaudited
+    locator: pp. 891–892, which prints Ulmus rubra Muhl.; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -40,7 +40,9 @@ references:
       - description
       - folkNames
   - source: grieve-elm-slippery
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+    resolvedBy: wikipedia-ulmus-rubra
     supports:
       - description
       - folkNames
@@ -51,8 +53,8 @@ variants:
       - red
     references:
       - source: ahpa-safety
-        locator: p. 891
-        nameBasis: unaudited
+        locator: p. 891, which prints Ulmus rubra Muhl.
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -64,7 +66,9 @@ variants:
           - form
           - description
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description
@@ -78,7 +82,9 @@ variants:
     description: 'The powdered bark comes in two grades: a coarse powder for poultices and a fine one for a thickening drink. Grieve says good powder is greyish or fawn, that dark or reddish powder gives poor results, and that it is often bulked out with spoilt flour and other starches. Mixed with hot water and spread on cloth, it made a poultice she counts among the best for wounds, boils, burns, and inflammation; stirred into boiling water or milk, it made Slippery Elm Food, a gruel for weak stomachs and coughs.'
     references:
       - source: grieve-elm-slippery
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Elm, Slippery (Botanical: Ulmus fulva)'
+        resolvedBy: wikipedia-ulmus-rubra
         supports:
           - form
           - description

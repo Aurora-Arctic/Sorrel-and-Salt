@@ -29,8 +29,8 @@ substitutes:
   - name: Amazonite
 references:
   - source: cunningham-crystals
-    locator: p. 76; p. 190
-    nameBasis: unaudited
+    locator: p. 76, which prints AVENTURINE; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -40,13 +40,14 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Aventurine"
-    nameBasis: unaudited
+    nameBasis: stated
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-aventurine
-    nameBasis: unaudited
+    locator: prints Aventurine
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -57,22 +58,24 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Aventurine"
-        nameBasis: unaudited
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-aventurine
-        nameBasis: unaudited
+        locator: prints Aventurine
+        nameBasis: stated
         supports:
           - form
   - form: Bead
     description: Wikipedia says the bulk of aventurine is worked into beads and small carved figures; only the finest pieces become polished cabochons set in jewellery.
     references:
       - source: wikipedia-aventurine
-        nameBasis: unaudited
+        locator: prints Aventurine
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 2ebc08e769b42a5818b251533a41b44542b195004fbb0e12017f140d5a106220
+seedUpdate: e978ed3658491ddf5be121b8c727845fba42a9993124757c7faf81f620d6a892
 overwriteEditor: true
 ---
 

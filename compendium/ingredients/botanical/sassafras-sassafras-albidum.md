@@ -30,8 +30,8 @@ categories:
   - Negativity
 references:
   - source: cunningham-herbs
-    locator: under "Sassafras"; p. 266
-    nameBasis: unaudited
+    locator: under "Sassafras" (S. albidum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -41,8 +41,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Sassafras"
-    nameBasis: unaudited
+    locator: under "Sassafras" (Sassafras albidum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -53,8 +53,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: p. 786; p. xxii
-    nameBasis: unaudited
+    locator: p. 786, which prints Sassafras albidum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -65,7 +65,9 @@ references:
       - description
       - folkNames
   - source: grieve-sassafras
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Sassafras (Botanical: Sassafras officinale)'
+    resolvedBy: wikipedia-sassafras-albidum
     supports:
       - canonicalName
       - description
@@ -79,19 +81,21 @@ variants:
       - Protection
     references:
       - source: ahpa-safety
-        locator: p. 786
-        nameBasis: unaudited
+        locator: p. 786, which prints Sassafras albidum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-sassafras
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Sassafras (Botanical: Sassafras officinale)'
+        resolvedBy: wikipedia-sassafras-albidum
         supports:
           - form
           - description
           - colours
       - source: kynes-plants
-        locator: under "Sassafras"
-        nameBasis: unaudited
+        locator: under "Sassafras" (Sassafras albidum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -105,12 +109,14 @@ variants:
           - form
           - description
       - source: grieve-sassafras
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Sassafras (Botanical: Sassafras officinale)'
+        resolvedBy: wikipedia-sassafras-albidum
         supports:
           - form
       - source: kynes-plants
-        locator: under "Sassafras"
-        nameBasis: unaudited
+        locator: under "Sassafras" (Sassafras albidum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,15 +126,17 @@ variants:
     safetyNotes: The essential oil is about 80% safrole (AHPA). Grieve records that a teaspoonful caused vomiting, dilated pupils, stupor and collapse in a young man, that the oil can cause fatal narcotic poisoning, and that its use has caused abortion.
     references:
       - source: grieve-sassafras
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Sassafras (Botanical: Sassafras officinale)'
+        resolvedBy: wikipedia-sassafras-albidum
         supports:
           - form
           - description
           - safetyNotes
           - toxic
       - source: ahpa-safety
-        locator: p. 786
-        nameBasis: unaudited
+        locator: p. 786, which prints Sassafras albidum
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: wikipedia-sassafras-albidum
@@ -136,7 +144,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 2c300459e9200feb15a2a5f1ed829efc3189d77c845184809644a55a8794a69a
+seedUpdate: c9f75141ff72a4a80d72793767e3b21814b622156b5f766b42f429ae63b7817b
+overwriteEditor: true
 ---
 
 # Sassafras

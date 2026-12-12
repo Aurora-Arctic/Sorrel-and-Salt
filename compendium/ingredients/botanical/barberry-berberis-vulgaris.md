@@ -32,8 +32,8 @@ categories:
   - Negativity
 references:
   - source: kynes-plants
-    locator: under "Barberry and Oregon Grape"
-    nameBasis: unaudited
+    locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -45,23 +45,18 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: pp. 130–131; p. xxii
-    nameBasis: unaudited
+    locator: pp. 130–131, which prints Berberis vulgaris; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-barberry-common
-    nameBasis: unaudited
+    locator: prints Berberis vulgaris
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
-      - description
-  - source: culpeper-herbal
-    locator: under "Barberry"
-    nameBasis: unaudited
-    supports:
-      - celestialBodies
       - description
   - source: wikipedia-berberis-vulgaris
     nameBasis: stated
@@ -73,33 +68,28 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 130
-        nameBasis: unaudited
+        locator: p. 130, which prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Barberry and Oregon Grape"
-        nameBasis: unaudited
+        locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+        nameBasis: stated
         supports:
           - form
   - form: Bark
-    description: The bark of the stems and of the root is the part Grieve names for use. Shaved and dried, it is bitter, turns the saliva yellow when chewed, and with alum dyes linen a fine yellow. Culpeper boiled the inner rind in white wine and took a little each morning to cleanse the body of choler.
+    description: The bark of the stems and of the root is the part Grieve names for use. Shaved and dried, it is bitter, turns the saliva yellow when chewed, and with alum dyes linen a fine yellow.
     safetyNotes: The root bark holds about 6.1% berberine, against about 0.4% in the woody part of the root.
     references:
       - source: grieve-barberry-common
-        nameBasis: unaudited
-        supports:
-          - form
-          - description
-      - source: culpeper-herbal
-        locator: under "Barberry"
-        nameBasis: unaudited
+        locator: prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 130
-        nameBasis: unaudited
+        locator: p. 130, which prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -112,19 +102,21 @@ variants:
           - form
           - description
       - source: grieve-barberry-common
-        nameBasis: unaudited
+        locator: prints Berberis vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Barberry and Oregon Grape"
-        nameBasis: unaudited
+        locator: under "Barberry and Oregon Grape" (Berberis vulgaris)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: f5eba9f8b58bb22a8d4243fc08e11ba8a60d227f6896a0c03e672acd43c1a41d
+seedUpdate: 5590806ee30df0f4d4d20b95a5945bee98e1d31ea1000bec0280936d776be1df
+overwriteEditor: true
 ---
 
 # Barberry
 
-Barberry is a thorny deciduous shrub of up to four metres. It grows wild from southern England across central and southern Europe to north-west Africa and western Asia, and has naturalised in northern Europe and in North America. Its small oval leaves, finely toothed, grow in clusters above three-pronged spines; drooping sprays of yellow flowers open in late spring, and oblong red berries follow, edible but sharply sour. The berries have long gone into jams, jellies and comfits, and in Iran the dried fruit, zereshk, is cooked with rice. Roots and bark were used to dye wool, leather and linen yellow. The shrub hosts wheat stem rust, which bears out the long-held belief of English and French farmers that it spoiled nearby grain, and a medieval French law barred planting it near grain fields. The Greeks, Romans and Egyptians used it as medicine, and Culpeper set it under Mars as a purge for choler. In medieval Europe it was believed to keep evil away, in England felling the bush was thought to break a spell, and Italians called it Holy Thorn, believing Christ's crown of thorns was made from it. In magic a dried root is worn for protection as a talisman, or several are laid around a property to drive off negative energy and draw abundance.
+Barberry is a thorny deciduous shrub of up to four metres. It grows wild from southern England across central and southern Europe to north-west Africa and western Asia, and has naturalised in northern Europe and in North America. Its small oval leaves, finely toothed, grow in clusters above three-pronged spines; drooping sprays of yellow flowers open in late spring, and oblong red berries follow, edible but sharply sour. The berries have long gone into jams, jellies and comfits, and in Iran the dried fruit, zereshk, is cooked with rice. Roots and bark were used to dye wool, leather and linen yellow. The shrub hosts wheat stem rust, which bears out the long-held belief of English and French farmers that it spoiled nearby grain, and a medieval French law barred planting it near grain fields. The Greeks, Romans and Egyptians used it as medicine. In medieval Europe it was believed to keep evil away, in England felling the bush was thought to break a spell, and Italians called it Holy Thorn, believing Christ's crown of thorns was made from it. In magic a dried root is worn for protection as a talisman, or several are laid around a property to drive off negative energy and draw abundance.

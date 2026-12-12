@@ -48,7 +48,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Lavender"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Lavender (Lavendula officinale or L. vera)
+    resolvedBy: wikipedia-lavandula-angustifolia
     supports:
       - elements
       - celestialBodies
@@ -56,8 +58,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Lavender"
-    nameBasis: unaudited
+    locator: under "Lavender" (Lavandula angustifolia)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -67,21 +69,22 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 503–504; p. xxii
-    nameBasis: unaudited
+    locator: pp. 503–504, which prints Lavandula angustifolia; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 233–234
-    nameBasis: unaudited
+    locator: pp. 233–234, which prints Lavandula angustifolia
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - safetyNotes
   - source: nccih-lavender
-    nameBasis: unaudited
+    locator: prints Lavandula angustifolia
+    nameBasis: stated
     supports:
       - safetyNotes
   - source: wikipedia-lavandula-angustifolia
@@ -96,18 +99,20 @@ variants:
       - purple
     references:
       - source: ahpa-safety
-        locator: p. 503
-        nameBasis: unaudited
+        locator: p. 503, which prints Lavandula angustifolia
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
         locator: under "Lavender"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Lavender (Lavendula officinale or L. vera)
+        resolvedBy: wikipedia-lavandula-angustifolia
         supports:
           - form
       - source: kynes-plants
-        locator: under "Lavender"
-        nameBasis: unaudited
+        locator: under "Lavender" (Lavandula angustifolia)
+        nameBasis: stated
         supports:
           - form
           - colours
@@ -119,14 +124,14 @@ variants:
     description: The narrow, slightly fuzzy leaves are grey-green or silvery green, and are used alongside the flowers in herbal medicine. Kynes suggests burning dried leaves to release negativity or for protection.
     references:
       - source: kynes-plants
-        locator: under "Lavender"
-        nameBasis: unaudited
+        locator: under "Lavender" (Lavandula angustifolia)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-remedies
-        locator: p. 234
-        nameBasis: unaudited
+        locator: p. 234, which prints Lavandula angustifolia
+        nameBasis: stated
         supports:
           - form
           - description
@@ -139,13 +144,15 @@ variants:
     safetyNotes: Allergic contact dermatitis, confirmed by patch testing, has been reported in people exposed to lavender essential oil. Aromatherapy with the oil may cause headache or coughing.
     references:
       - source: kynes-plants
-        locator: under "Lavender"
-        nameBasis: unaudited
+        locator: under "Lavender" (Lavandula angustifolia)
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
         locator: under "Lavender"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Lavender (Lavendula officinale or L. vera)
+        resolvedBy: wikipedia-lavandula-angustifolia
         supports:
           - form
           - description
@@ -154,15 +161,17 @@ variants:
         supports:
           - description
       - source: ahpa-safety
-        locator: pp. 503–504
-        nameBasis: unaudited
+        locator: pp. 503–504, which prints Lavandula angustifolia
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: nccih-lavender
-        nameBasis: unaudited
+        locator: prints Lavandula angustifolia
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: a9dbcdda08ac9de3b99dec3e79527056c1bc387097dd34e7103bdf99d5350bc0
+seedUpdate: fad883491b3f4be989376c3f9c97e342cb13da967e14d8f495f79d26f0095e98
+overwriteEditor: true
 ---
 
 # Lavender

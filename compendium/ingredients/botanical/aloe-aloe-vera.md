@@ -42,8 +42,8 @@ categories:
   - Home Blessing
 references:
   - source: cunningham-herbs
-    locator: under "Aloe"; p. 266
-    nameBasis: unaudited
+    locator: under "Aloe" (Aloe vera); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -53,8 +53,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Aloe"
-    nameBasis: unaudited
+    locator: under "Aloe" (Aloe Vera)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -64,14 +64,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 44, 47; p. xxii
-    nameBasis: unaudited
+    locator: pp. 44, 47, which prints Aloe vera; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
   - source: grieve-aloes
-    nameBasis: unaudited
+    locator: prints Aloe vera
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -88,18 +89,19 @@ variants:
     safetyNotes: Take other medicines an hour before it or several hours after, as it may slow their absorption; contact dermatitis has been reported in some people after putting it on the skin.
     references:
       - source: grieve-aloes
-        nameBasis: unaudited
+        locator: prints Aloe vera
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Aloe"
-        nameBasis: unaudited
+        locator: under "Aloe" (Aloe Vera)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 47–48; p. xxii
-        nameBasis: unaudited
+        locator: pp. 47–48, which prints Aloe vera; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -113,20 +115,21 @@ variants:
     safetyNotes: 'AHPA safety class 2b, 2c and 2d for the dried latex: not for use in pregnancy or while nursing except under a qualified practitioner, nor during menstruation, by children under twelve, or for more than eight days. Not to be taken with intestinal obstruction, abdominal pain of unknown cause, inflammatory bowel conditions, haemorrhoids, liver or kidney disease, or severe dehydration. Long use can deplete potassium and other salts and harm the colon and kidneys, which makes antiarrhythmic heart drugs and plants with cardiac glycosides more toxic; overdose has caused bleeding diarrhoea and perforation of the colon. Kynes warns that the yellow sap should be neither put on the skin nor swallowed.'
     references:
       - source: kynes-plants
-        locator: under "Aloe"
-        nameBasis: unaudited
+        locator: under "Aloe" (Aloe Vera)
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: ahpa-safety
-        locator: pp. 44–45; p. xxii
-        nameBasis: unaudited
+        locator: pp. 44–45, which prints Aloe vera; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: grieve-aloes
-        nameBasis: unaudited
+        locator: prints Aloe vera
+        nameBasis: stated
         supports:
           - form
           - description
@@ -135,7 +138,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c8a0cd2fbb621829b724e819a385bb556b72b65d42d99348953468b44ff513e4
+seedUpdate: edbcd350fc84418c0b704d816da4589d25d1a07203564ede25697bd31fef2fee
+overwriteEditor: true
 ---
 
 # Aloe

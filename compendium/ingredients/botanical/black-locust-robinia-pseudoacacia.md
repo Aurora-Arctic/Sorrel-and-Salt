@@ -30,8 +30,8 @@ categories:
   - Secrets
 references:
   - source: kynes-plants
-    locator: under "Locust"
-    nameBasis: unaudited
+    locator: under "Locust" (Robinia pseudoacacia)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -43,7 +43,9 @@ references:
       - safetyNotes
       - toxic
   - source: grieve-acacia-false
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Acacia (false) (Botanical: Robinia pseudacacia)'
+    resolvedBy: wikipedia-robinia-pseudoacacia
     supports:
       - folkNames
       - description
@@ -61,7 +63,9 @@ variants:
     safetyNotes: Sawdust and shavings from the timber may bring on contact dermatitis in people sensitive to them.
     references:
       - source: grieve-acacia-false
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Acacia (false) (Botanical: Robinia pseudacacia)'
+        resolvedBy: wikipedia-robinia-pseudoacacia
         supports:
           - form
       - source: wikipedia-robinia-pseudoacacia
@@ -74,8 +78,8 @@ variants:
     description: The flat, smooth pods, five to ten centimetres long, usually hold four to eight seeds, which ripen in late autumn and stay on the tree until early spring. Kynes dries a few large seedpods to shake as rattles in dark-moon rituals.
     references:
       - source: kynes-plants
-        locator: under "Locust"
-        nameBasis: unaudited
+        locator: under "Locust" (Robinia pseudoacacia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -88,8 +92,8 @@ variants:
     description: 'On black locust the thorns are short spines, up to about two centimetres, set in pairs beside each leaf base, mostly on young trees and root suckers. Kynes uses locust thorns for protection: three laid on a windowsill pointing towards a threat, or three tucked under the front doormat to keep negative energy out of the home.'
     references:
       - source: kynes-plants
-        locator: under "Locust"
-        nameBasis: unaudited
+        locator: under "Locust" (Robinia pseudoacacia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,7 +102,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: e188145b2f2c5947eb42ccc58f2d59923116df2b82d56cf5fcc553a02797eeaf
+seedUpdate: c1faf1ae6dedb4875cc3a617129a2b63826e6328fed71e76f23e28b7d304ef28
+overwriteEditor: true
 ---
 
 # Black Locust

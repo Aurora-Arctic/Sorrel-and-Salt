@@ -11,7 +11,6 @@ export function emptyReport(): SeedCompendiumReport {
     updated: [],
     pending: [],
     retired: [],
-    adopted: [],
     refused: [],
     kept: [],
   };
@@ -24,12 +23,8 @@ export function hasRefusals(report: SeedCompendiumReport): boolean {
 
 /**
  * The run's lines: one per `UPDATED`, `PENDING`, `RETIRED`, `REFUSED` and edited-on-the-site `KEPT` entry (all but `UPDATED` and `RETIRED` followed by the fields that differ), one per `KEPT` citation or source and a totals line.
- * `ADOPTED` lines print only under `adopt`, which the deploy passes and `db:seed:compendium -- --adopt --dry-run` previews.
  */
-export function formatReport(
-  report: SeedCompendiumReport,
-  { adopt = false }: { adopt?: boolean } = {},
-): string {
+export function formatReport(report: SeedCompendiumReport): string {
   const lines: string[] = [];
   for (const where of report.updated) lines.push(`UPDATED ${where}`);
   for (const { where, differs } of report.edited) {
@@ -41,19 +36,13 @@ export function formatReport(
     if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
   }
   for (const where of report.retired) lines.push(`RETIRED ${where}`);
-  if (adopt) {
-    for (const { where, differs } of report.adopted) {
-      lines.push(`ADOPTED ${where}`);
-      if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
-    }
-  }
   for (const { where, reason, differs } of report.refused) {
     lines.push(`REFUSED ${where}: ${reason}`);
     if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
   }
   lines.push(...keptLines(report.kept));
   lines.push(
-    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, edited ${report.edited.length}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, adopted ${report.adopted.length}, refused ${report.refused.length}`,
+    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, edited ${report.edited.length}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, refused ${report.refused.length}`,
   );
   return lines.join('\n');
 }

@@ -49,8 +49,8 @@ references:
       - celestialBodies
       - categories
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Secale cereale)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -72,8 +72,8 @@ variants:
         supports:
           - form
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Secale cereale)
+        nameBasis: stated
         supports:
           - form
 ---

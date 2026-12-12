@@ -53,7 +53,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Rice"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: RICE (Oryza saliva)
+    resolvedBy: wikipedia-oryza-sativa
     supports:
       - description
       - elements
@@ -62,8 +64,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Grain"
-    nameBasis: unaudited
+    locator: under "Grain" (Oryza sativa)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,7 +82,8 @@ references:
       - description
       - folkNames
   - source: grieve-rice
-    nameBasis: unaudited
+    locator: prints Oryza sativa
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -95,7 +98,8 @@ variants:
       - red
     references:
       - source: grieve-rice
-        nameBasis: unaudited
+        locator: prints Oryza sativa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -106,8 +110,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Grain"
-        nameBasis: unaudited
+        locator: under "Grain" (Oryza sativa)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -115,7 +119,8 @@ variants:
     description: Rice water, a decoction of the grain, is recorded by Grieve from the Pharmacopoeia of India as a soothing, cooling drink in fevers and inflammatory illness, which might be sharpened with lime juice and sweetened, and also given as an enema for bowel complaints.
     references:
       - source: grieve-rice
-        nameBasis: unaudited
+        locator: prints Oryza sativa
+        nameBasis: stated
         supports:
           - form
           - description
@@ -123,11 +128,13 @@ variants:
     description: Rice flour, ground from the seeds and known as ground rice, could stand in for wheat flour, Grieve says, dusted on erysipelas, burns and scalds; a rice poultice could replace one of linseed meal.
     references:
       - source: grieve-rice
-        nameBasis: unaudited
+        locator: prints Oryza sativa
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 2004ea7040e046ee1fb179ba06146c483c95e047d888f10765529c42db5f0590
+seedUpdate: 91a8f94cd0e60275e57dade001b8cde3f6152c4a158edc1eea3c05b9cf10d235
+overwriteEditor: true
 ---
 
 # Rice

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Calea ternifolia
-safetyNotes: Known side effects include nausea and vomiting related to the taste and mild-to-severe allergic reaction. One study suggests it may have toxic properties towards the kidneys.
+safetyNotes: Known side effects include nausea and vomiting related to the taste and mild-to-severe allergic reaction. Mossoba and colleagues report that an extract of the herb was toxic to human kidney cells grown in a laboratory. They call the herb potentially nephrotoxic, and say an earlier study found ataxia and vomiting in cats.
 toxic: true
 folkNames:
   - Bitter-Grass
@@ -27,6 +27,10 @@ references:
       - safetyNotes
       - toxic
       - categories
+  - source: mossoba-2016-calea-zacatechichi-nephrotoxicity
+    nameBasis: stated
+    supports:
+      - safetyNotes
 variants:
   - form: Herb
     description: Smoked, drunk as a bitter tea, or placed under a pillow to induce divinatory or lucid dreams; brewing with Osmanthus flowers masks the bitterness.

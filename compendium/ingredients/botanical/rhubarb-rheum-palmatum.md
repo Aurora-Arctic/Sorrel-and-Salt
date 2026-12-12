@@ -31,8 +31,8 @@ categories:
   - Sexuality
 references:
   - source: cunningham-herbs
-    locator: under "Rhubarb"; p. 266
-    nameBasis: unaudited
+    locator: under "Rhubarb" (R. palmatum); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -41,8 +41,8 @@ references:
       - safetyNotes
       - categories
   - source: kynes-plants
-    locator: under "Rhubarb"
-    nameBasis: unaudited
+    locator: under "Rhubarb" (Rheum palmatum)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -54,8 +54,8 @@ references:
       - folkNames
       - categories
   - source: ahpa-safety
-    locator: pp. 736–737; p. xxii
-    nameBasis: unaudited
+    locator: pp. 736–737, which prints Rheum palmatum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -67,7 +67,8 @@ references:
       - description
       - folkNames
   - source: grieve-rhubarbs
-    nameBasis: unaudited
+    locator: prints Rheum palmatum
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,12 +81,13 @@ variants:
       - yellow
     references:
       - source: ahpa-safety
-        locator: p. 736
-        nameBasis: unaudited
+        locator: p. 736, which prints Rheum palmatum
+        nameBasis: stated
         supports:
           - form
       - source: grieve-rhubarbs
-        nameBasis: unaudited
+        locator: prints Rheum palmatum
+        nameBasis: stated
         supports:
           - form
           - description
@@ -96,8 +98,8 @@ variants:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Rhubarb"
-        nameBasis: unaudited
+        locator: under "Rhubarb" (R. palmatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -105,14 +107,14 @@ variants:
     safetyNotes: "The leaf blade is not used in medicine: AHPA notes that it contains oxalic acid, which can deposit calcium oxalate in the kidneys and cause kidney failure. Cunningham's codes for the greens say they are not for internal use, not with any inflammation of the intestines, and not for children under twelve."
     references:
       - source: ahpa-safety
-        locator: p. 736
-        nameBasis: unaudited
+        locator: p. 736, which prints Rheum palmatum
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: cunningham-herbs
-        locator: under "Rhubarb"; p. 266
-        nameBasis: unaudited
+        locator: under "Rhubarb" (R. palmatum); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -120,17 +122,19 @@ variants:
     description: Grieve lists the powdered root first among the medicinal preparations of rhubarb and judges it as effective and reliable as the tincture. Kynes sprinkles the powdered root outside the home to draw abundance.
     references:
       - source: grieve-rhubarbs
-        nameBasis: unaudited
+        locator: prints Rheum palmatum
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Rhubarb"
-        nameBasis: unaudited
+        locator: under "Rhubarb" (Rheum palmatum)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 4d4e565e081d19e965b17b82bce50711b277d6dbae7407b78780abb5a3e087dd
+seedUpdate: 42826e9c0b2798351226012e1d8e57fa825cb17426a0d37711fdf743002c2c8b
+overwriteEditor: true
 ---
 
 # Rhubarb

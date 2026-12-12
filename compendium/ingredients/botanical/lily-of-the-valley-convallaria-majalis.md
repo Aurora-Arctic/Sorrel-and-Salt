@@ -81,8 +81,8 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: p. 260; p. xxii
-    nameBasis: unaudited
+    locator: p. 260, which prints Convallaria majalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -97,8 +97,8 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 260
-        nameBasis: unaudited
+        locator: p. 260, which prints Convallaria majalis
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -128,7 +128,8 @@ variants:
         supports:
           - description
           - colours
-seedUpdate: ba1dc23c5a7a6c75f903f7f7dab9cec903e62bf97b28ff9078be1b1973e24d1f
+seedUpdate: ed499d30e3e1c4911f9b0fb8b1b2676461f9ba91fd01a6543057dcf99843ae57
+overwriteEditor: true
 ---
 
 # Lily of the Valley

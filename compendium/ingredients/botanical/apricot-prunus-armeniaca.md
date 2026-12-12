@@ -42,8 +42,8 @@ categories:
   - Transformation
 references:
   - source: cunningham-herbs
-    locator: under "Apricot"; p. 266
-    nameBasis: unaudited
+    locator: under "Apricot" (Prunus armeniaca); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -54,8 +54,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Apricot"
-    nameBasis: unaudited
+    locator: under "Apricot" (Prunus armeniaca)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -68,13 +68,14 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: p. 702
-    nameBasis: unaudited
+    locator: p. 702, which prints Prunus armeniaca
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
   - source: grieve-apricot
-    nameBasis: unaudited
+    locator: prints Prunus Armeniaca
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -92,13 +93,13 @@ variants:
       - orange
     references:
       - source: kynes-plants
-        locator: under "Apricot"
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca)
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Apricot"
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca)
+        nameBasis: stated
         supports:
           - form
       - source: wikipedia-prunus-armeniaca
@@ -113,14 +114,14 @@ variants:
       - pink
     references:
       - source: cunningham-herbs
-        locator: under "Apricot"
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Apricot"
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -135,20 +136,21 @@ variants:
     safetyNotes: 'AHPA safety class 3: the kernel is for use only with a qualified expert overseeing it, and should not be sold loose in bulk or given to children. Bitter kernels hold cyanide-forming glycosides (up to 8% amygdalin); sweet kernels hold very little, and the cautions concern the bitter kind. Fatal and non-fatal poisonings have followed eating apricot kernels: 10 to 20 kernels have been reported as a toxic dose for a child and 40 to 60 for an adult. Symptoms include nausea, vomiting, stomach pain, headache, dizziness, breathlessness and palpitations, and in severe cases coma and death from respiratory failure. Rats fed high-amygdalin kernel had fewer surviving young; safety while nursing is not established. Cunningham marks the seeds as not recommended for internal use.'
     references:
       - source: cunningham-herbs
-        locator: under "Apricot"; p. 266
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca); p. 266
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: grieve-apricot
-        nameBasis: unaudited
+        locator: prints Prunus Armeniaca
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: pp. 702–704; p. xxii
-        nameBasis: unaudited
+        locator: pp. 702–704, which prints Prunus armeniaca; p. xxii
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -158,13 +160,14 @@ variants:
     safetyNotes: The oil pressed from apricot kernels contains no cyanogenic glycosides.
     references:
       - source: grieve-apricot
-        nameBasis: unaudited
+        locator: prints Prunus Armeniaca
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Apricot"
-        nameBasis: unaudited
+        locator: under "Apricot" (Prunus armeniaca)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -173,11 +176,12 @@ variants:
         supports:
           - description
       - source: ahpa-safety
-        locator: p. 703
-        nameBasis: unaudited
+        locator: p. 703, which prints Prunus armeniaca
+        nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: ec0fc21bd3eb598bdc20293828010841f3997985c402ddf5e0dcc30f568e3381
+seedUpdate: 5777bb9a0a4547e473a299b2be97a19bde300729bd5e7c4147a1fefd0eeeb492
+overwriteEditor: true
 ---
 
 # Apricot

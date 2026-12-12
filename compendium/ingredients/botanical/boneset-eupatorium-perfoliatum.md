@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Eupatorium perfoliatum
-safetyNotes: Cunningham marks boneset X, meaning it is not recommended for internal use. Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration, and that the US National Library of Medicine describes it as an unapproved homeopathic medicine of unknown safety.
+safetyNotes: Cunningham marks boneset X, meaning it is not recommended for internal use. Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration, and that the US National Library of Medicine describes it as an unapproved homeopathic medicine of unknown safety. Wikipedia says tea made from the leaves may cause diarrhoea if drunk in large amounts.
 toxic: true
 elements:
   - water

@@ -17,8 +17,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 321–322
-    nameBasis: unaudited
+    locator: pp. 321–322, which prints Echinacea
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -41,8 +41,8 @@ variants:
   - form: Root
     references:
       - source: ahpa-safety
-        locator: p. 321
-        nameBasis: unaudited
+        locator: p. 321, which prints Echinacea spp.
+        nameBasis: stated
         supports:
           - form
       - source: grieve-echinacea
@@ -55,12 +55,13 @@ variants:
     safetyNotes: Allergic reactions are most likely with products made from the flowers or flowering tops, perhaps because of the pollen in them, since allergies to the pollens of the daisy family are common.
     references:
       - source: ahpa-safety
-        locator: p. 321
-        nameBasis: unaudited
+        locator: p. 321, which prints Echinacea spp.
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
-seedUpdate: 642e3e84df073706ad5b5fb24bd2320ba48fb605905bdea1bc4970af3a817c79
+seedUpdate: 6ab5b402b51761554883862e7a2f1d3e30c13002ea3aaf0e63b9b283fc209e0e
+overwriteEditor: true
 ---
 
 # Echinacea

@@ -30,8 +30,8 @@ categories:
   - Transformation
 references:
   - source: cunningham-herbs
-    locator: under "Morning Glory"; Part II, "How to Read the Entries"
-    nameBasis: unaudited
+    locator: under "Morning Glory" (Ipomoea); Part II, "How to Read the Entries"
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -42,8 +42,8 @@ references:
       - safetyNotes
       - toxic
   - source: kynes-plants
-    locator: under "Morning Glory and Moonflower"
-    nameBasis: unaudited
+    locator: under "Morning Glory and Moonflower" (Ipomoea)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -64,14 +64,14 @@ variants:
     safetyNotes: Seeds of Ipomoea tricolor and I. purpurea commonly contain ergine (LSA) and related lysergamides. In people, LSA has mild psychedelic effects with marked sedation, and nausea and narrowing of the blood vessels are frequent adverse effects.
     references:
       - source: kynes-plants
-        locator: under "Morning Glory and Moonflower"
-        nameBasis: unaudited
+        locator: under "Morning Glory and Moonflower" (Ipomoea)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Morning Glory"
-        nameBasis: unaudited
+        locator: under "Morning Glory" (Ipomoea)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -85,12 +85,13 @@ variants:
     description: Cunningham says the root may stand in for High John the Conqueror root.
     references:
       - source: cunningham-herbs
-        locator: under "Morning Glory"
-        nameBasis: unaudited
+        locator: under "Morning Glory" (Ipomoea)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 90b8e5942174931ce9b20c2679f91ed29fc4fa5d9763e02b0da9117e166e8e0e
+seedUpdate: a30286a957969946c06091121c74f084be4675a204314cf7b4c99f003748e5c3
+overwriteEditor: true
 ---
 
 # Morning Glory

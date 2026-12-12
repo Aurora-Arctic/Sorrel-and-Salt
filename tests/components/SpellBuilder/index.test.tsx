@@ -1,4 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type {
   CreateSpellMutation,
@@ -577,5 +579,25 @@ describe('SpellBuilder', () => {
       await waitFor(() => expect(save()).not.toHaveAttribute('aria-busy', 'true'));
       expect(tabCloseAsks()).toBe(false);
     });
+  });
+});
+
+describe('SpellBuilder’s character counts', () => {
+  it('counts down to the title’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Title'), TITLE_MAX_LENGTH);
+  });
+
+  it('counts down to the moon phase’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Moon Phase'), TEXT_MAX_LENGTH);
+  });
+
+  it('counts down to the day’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Day'), TEXT_MAX_LENGTH);
   });
 });

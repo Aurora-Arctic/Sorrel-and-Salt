@@ -531,12 +531,6 @@ export interface SeedHelpArticle {
 }
 
 export interface SeedCompendiumOptions {
-  /**
-   * The conversion manifest, identity to hash (load.ts). `seedCompendium`
-   * reads `compendium/.converted-hashes.json` when it is not given one;
-   * `seedCompendiumContent` adopts nothing unless given one.
-   */
-  manifest?: Record<string, string> | null;
   /** Decide and report, then roll the transaction back. */
   dryRun?: boolean;
   /** Updates every marked entry the guard would refuse (curator reviewed, edited on the site, a child edited, no baseline) as if it said `overwriteEditor: true`. */
@@ -602,10 +596,7 @@ export interface SeedCardRefusal {
   daysAgo: number;
 }
 
-export interface SeedReferenceDataOptions extends Pick<
-  SeedCompendiumOptions,
-  'manifest' | 'dryRun' | 'force'
-> {
+export interface SeedReferenceDataOptions extends Pick<SeedCompendiumOptions, 'dryRun' | 'force'> {
   /** The compendium files, by default those under `compendium/`. */
   compendium?: LoadedCompendium;
 }

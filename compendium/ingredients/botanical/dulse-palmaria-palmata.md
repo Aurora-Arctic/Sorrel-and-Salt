@@ -29,8 +29,8 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: p. 618; p. xxii
-    nameBasis: unaudited
+    locator: p. 618, which prints Palmaria palmata; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -48,8 +48,8 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 618
-        nameBasis: unaudited
+        locator: p. 618, which prints Palmaria palmata
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
@@ -59,7 +59,8 @@ variants:
         resolvedBy: wikipedia-palmaria-palmata
         supports:
           - form
-seedUpdate: e0e9c141989936cdccd19ad32a9310ec48b70979fa3e12938064c10c5725d60b
+seedUpdate: 584f054d1bc75eca5d547c27d5856a7038c542a1b14916e704a184585529035a
+overwriteEditor: true
 ---
 
 # Dulse

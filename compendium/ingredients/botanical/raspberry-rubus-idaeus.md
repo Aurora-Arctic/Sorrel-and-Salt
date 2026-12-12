@@ -31,8 +31,8 @@ categories:
   - Trust
 references:
   - source: cunningham-herbs
-    locator: under "Raspberry"; p. 266
-    nameBasis: unaudited
+    locator: under "Raspberry" (Rubus idaeus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -41,8 +41,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Raspberry"
-    nameBasis: unaudited
+    locator: under "Raspberry" (R. idaeus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -53,8 +53,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: pp. 754–755; p. xxii
-    nameBasis: unaudited
+    locator: pp. 754–755, which prints Rubus idaeus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -66,7 +66,8 @@ references:
       - description
       - folkNames
   - source: grieve-raspberry
-    nameBasis: unaudited
+    locator: prints Rubus idaeus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -76,24 +77,25 @@ variants:
     description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.
     references:
       - source: ahpa-safety
-        locator: p. 754
-        nameBasis: unaudited
+        locator: p. 754, which prints Rubus idaeus
+        nameBasis: stated
         supports:
           - form
       - source: grieve-raspberry
-        nameBasis: unaudited
+        locator: prints Rubus idaeus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Raspberry"
-        nameBasis: unaudited
+        locator: under "Raspberry" (Rubus idaeus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Raspberry"
-        nameBasis: unaudited
+        locator: under "Raspberry" (R. idaeus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -109,13 +111,14 @@ variants:
           - description
           - colours
       - source: grieve-raspberry
-        nameBasis: unaudited
+        locator: prints Rubus idaeus
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Raspberry"
-        nameBasis: unaudited
+        locator: under "Raspberry" (R. idaeus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -123,18 +126,19 @@ variants:
     description: 'The prickly canes are the brambles of the magical lore: Cunningham hangs the branches at doors and windows to guard the house, and after a death to stop the spirit returning, and Kynes sets a wreath woven from a cane on the altar as part of a protection spell.'
     references:
       - source: cunningham-herbs
-        locator: under "Raspberry"
-        nameBasis: unaudited
+        locator: under "Raspberry" (Rubus idaeus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Raspberry"
-        nameBasis: unaudited
+        locator: under "Raspberry" (R. idaeus)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 304be5d1537b915785ce7f19ad347f23f1e558e41ad29b1b1eda75020beeecba
+seedUpdate: 1d9320e23f9123944d235d87c6a3b067d022e039d555174e0b2da370b42d2ff8
+overwriteEditor: true
 ---
 
 # Raspberry
