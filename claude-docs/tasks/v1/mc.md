@@ -1482,7 +1482,7 @@ _Starts after:_ MC.66 has merged.
 
 _Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named.
 
-The work is in two parts. **Part 1 waits on nothing. Part 2 waits on the owner's answers before its files change.** The Toxic mark on entries whose safety note says toxic or poisonous is MB.249's ([`mb.md`](mb.md)). Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+The work is in three parts. **Part 1 waits on nothing. Part 2 moved to MC.76. Part 3 waits on the owner's answer before its files change.** A file this task edits, under `compendium/ingredients/`, carries neither `seedUpdate` nor `overwriteEditor` until it is marked. At marking it gains `overwriteEditor: true`, so the seed replaces the row even where a Curator reviewed it or a person edited it, and then `npm run seed:mark` writes its `seedUpdate`. A Fable agent writes each rewritten sentence.
 
 **Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
 
@@ -1490,7 +1490,16 @@ The files: `botanical/burnet-saxifrage-pimpinella-saxifraga.md`, `botanical/cara
 
 They were found by the words "you", "your", or "yourself" between the `# Name` heading and the first `####` heading. The task runs the same search first and tells the owner if the list differs.
 
-**Part 2: the author named in three entries.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
+MC.76 leaves these 25 files, and the three Part 3 marks, to this task. So this task also brings them to the other voice rules:
+
+- The description of a form loses the second person too.
+- A run-on sentence is split into sentences of one idea each, and each piece keeps the author the whole sentence had.
+- Every list of three or more, in a description, a form's description, or a safety note, has the Oxford comma.
+- A sentence that states an effect names its author where a source that was opened says it: the two clove sentences and the grains of paradise sentence name Cunningham.
+- The horseradish entry says the root is dried, then grated or ground.
+- A safety note written as a command to the reader becomes a statement that names its source: 3 sentences in 2 files, seneca snakeroot and slippery elm. A restriction written with no verb becomes a full statement: 2 passages in seneca snakeroot. A reason is given only where the source that was read gives one.
+
+**Part 2: the author named in three entries. MC.76 does this part, because the three files are MC.76's.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
 
 | File                                | The sentences                                                                                                                                                                                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1498,26 +1507,39 @@ They were found by the words "you", "your", or "yourself" between the `# Name` h
 | `sweet-woodruff-galium-odoratum.md` | "Carried, it brings money and prosperity and victory for athletes and warriors, and in a leather sachet it guards against harm."                                                                                                         |
 | `bamboo-bambusa-vulgaris.md`        | From "Many Asian cultures held bamboo sacred." to the end of the description. Two sentences state effects: "a clump grown by the house brings luck to all inside", and "It is carried, grown or burned as powdered wood to break hexes". |
 
-Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
+Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author.** MC.76 names the author of a sentence only where a source that was opened says it, and MC.82 lists the sentences still without one.
 
-- [ ] The owner names the source behind each sentence in Part 2.
+**Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
+
+| File                                      | What its safety note says                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `wood-anemone-anemonoides-nemorosa.md`    | "Kynes says anemones are toxic if ingested and may irritate the skin." Her heading covers anemones in general. |
+| `hounds-tongue-cynoglossum-officinale.md` | "Wikipedia says the plant contains tumorigenic pyrrolizidine alkaloids and is toxic to cows".                  |
+| `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
+| `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
+
+- [x] D1: the owner names which of the four take the Toxic mark. The branch marks wood anemone, zacatechichi, and boneset, and leaves hound's tongue unmarked.
+- [x] Part 2 needs no answer from the owner in this task: MC.76 does it.
 
 _Acceptance criteria:_
 
-- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
-- In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
-- Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
+- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files or of their forms, except inside a quotation from a source.
+- In each rewritten sentence every fact, every author, and the order of the sentences are kept. A sentence split in two keeps its author in each piece that states an effect.
+- Every list of three or more in the 28 edited files has the Oxford comma, in the description, in a form's description, and in a safety note.
+- A sentence gains an author only where a source that was opened says it.
+- No safety note in the 28 files is a command to the reader or a restriction with no verb, and no warning is weakened.
+- `toxic: true` is set on exactly the entries the owner named in D1, and the reference that supports the safety note lists `toxic` among what it supports. In those three files the only other change is the Oxford comma.
 - Each edited description stays between 100 and 250 words and promises nothing.
-- No frontmatter field changes other than `overwriteEditor` and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
-- Every edited file has `overwriteEditor: true`.
+- No frontmatter field changes other than `toxic` and its `supports` line (Part 3), a form's `description`, and the commas in `safetyNotes`; the Edit Notes and Questions sections are unchanged.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - The PR body lists each sentence before and after.
-- After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- After the owner approves the PR, the agent adds `overwriteEditor: true` to each edited file, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ any other entry, and the Oxford comma in sentences this task does not rewrite (MC.76).
+_Not in it:_ any other entry (MC.76), and the quince, sweet woodruff, and bamboo sentences of Part 2 (MC.76).
 
-_Starts after:_ MC.66 has merged. Parts 2 and 3 also wait on the two checklist items above.
+_Starts after:_ MC.66 has merged. Part 3 also waits on the D1 checklist item above.
 
 **MC.70 — List The Entries With No Category** · 2h
 
@@ -1780,6 +1802,349 @@ _Acceptance criteria:_
 - The three branches are gone from the Neon console.
 - `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
 - `npm run format:check` and `npm run lint` pass.
+
+**MC.82 — Find Sources For The Unsourced Compendium Sentences** · 6h
+
+_Story:_ As a reader of the Compendium, I want each sentence that states an effect or a use to name the source that says it, so that no entry gives folklore as fact with nobody behind it.
+
+MC.69 and MC.76 gave 125 such sentences a named source. The 113 below are left as they are, because the sources that could be opened did not support them: Cunningham's `cunningham-herbs` and `cunningham-crystals`, Northcote's `northcote-herbs`, Grieve's pages, Culpeper, and each cited Wikipedia page at its pinned revision. Most of these entries cite Kynes's plants book (`kynes-plants`), which could not be opened online: no scan was found on the Internet Archive and no readable text on Google Books. Kynes is the likely source for many of them, and none is credited to her until someone has read the page. Reading it needs a readable copy first, which the owner may have to supply. Sources never opened for this list are `kynes-remedies`, `ahpa-safety`, `hall-crystal-bible`, `nccih-*`, and `sobiecki-*`.
+
+A sentence marked "Part with no source" is supported in its other part by a source that was opened; that part is also unchanged, and the whole sentence is listed so the unsupported part is not lost.
+
+Each sentence is checked against the source it might come from. Where a source says it, the sentence names the author, under the voice rules. Where none does, the owner decides between cutting the sentence and keeping it with an honest hedge; the task proposes and does not choose.
+
+The sentences, by file:
+
+`compendium/ingredients/botanical/agrimony-agrimonia-eupatoria.md`
+
+- "The Anglo-Saxons used it to heal wounds and in an ointment against poison and evil spirits." Part with no source: The ointment against poison and evil spirits was not found in Grieve or Wikipedia. Cunningham says only that agrimony 'protects against goblins, evil and poison', with no Anglo-Saxon ointment.
+- "Medieval witches were said both to cast spells with it and to break them."
+- "It went into a potion, and a Tyrolean posy of herbs, that let the bearer see witches."
+- "In Scotland it cured elf shot."
+
+`compendium/ingredients/botanical/alder-alnus-glutinosa.md`
+
+- "Irish lore names it the forest's warrior witch and says faeries guard it and open their realm through it."
+- "In Denmark faeries were thought to live in or beneath it."
+- "Germans and Belgians hung its sprigs on houses and stables against witches, though they also believed witches used it to work the weather."
+
+`compendium/ingredients/botanical/alkanet-alkanna-tinctoria.md`
+
+- "Medieval Europeans carried the root as a luck charm."
+- "In hoodoo it goes into red fast luck oil."
+
+`compendium/ingredients/botanical/allspice-pimenta-dioica.md`
+
+- "It is used to promote healing, carried as a single dried berry for luck, and used to bless amulets, altars, and the space for a rite." Part with no source: The single dried berry carried for luck, and the blessing of amulets, altars, and ritual space, are not in Cunningham, Grieve, or Wikipedia.
+
+`compendium/ingredients/botanical/almond-prunus-amygdalus.md`
+
+- "The Greeks used crushed almonds in water to stand for the seed of Zeus and scattered them at weddings for fertility."
+
+`compendium/ingredients/botanical/aloe-aloe-vera.md`
+
+- "The Egyptians, who linked it with immortality, used it in embalming, and the Greeks and Romans dressed wounds with it."
+- "Aloe is recorded in healing texts from Sumer and Egypt." Part with no source: Sumer and Egypt are not named in Wikipedia, Grieve, or Cunningham.
+
+`compendium/ingredients/botanical/amaranth-amaranthus-hypochondriacus.md`
+
+- "Its seeds are scattered round an altar candle to help reach the spirits."
+
+`compendium/ingredients/botanical/angelica-angelica-archangelica.md`
+
+- "Anglo-Saxons wore the root on a string against spells, and it shielded cattle from elf shot."
+- "Lapland poets were crowned with it, and the Cherokee and Delaware used it against evil spirits." Part with no source: The Cherokee and Delaware use against evil spirits was not found (Cunningham has only a gambling talisman 'among some American Indian tribes').
+- "Burning the root breaks a hex and consecrates ritual space."
+
+`compendium/ingredients/botanical/anise-pimpinella-anisum.md`
+
+- "In medieval England it was believed to turn aside the evil eye."
+
+`compendium/ingredients/botanical/asarabacca-asarum-europaeum.md`
+
+- "The dried leaves were powdered into snuffs for headaches and weak eyes, and the herb was taken to clear mucus from the airways." Part with no source: 'The herb was taken to clear mucus from the airways' was not found in Grieve or Wikipedia (Wikipedia: 'used in snuff and also medicinally as an emetic and cathartic').
+
+`compendium/ingredients/botanical/aspen-populus-tremula.md`
+
+- "Russians laid an aspen rod on a suspected witch's grave or drove it through the heart."
+
+`compendium/ingredients/botanical/avocado-persea-americana.md`
+
+- "In magic the fruit is eaten to take on that lust and to draw a lover." Part with no source: 'And to draw a lover' is not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/bamboo-bambusa-vulgaris.md`
+
+- "The Chinese burned it and kept it as a charm to repel evil spirits, a power the Tibetans and Indonesians credited it with too." Part with no source: The burning, and the Tibetans and Indonesians, are not in Cunningham or Wikipedia.
+- "Divination tools are kept in a bamboo box."
+- "In China temple priests cast pieces or sticks of it to read omens, and the sticks later used for fortune telling were also called the Oracle of Kuan Yin." Part with no source: The fortune-telling sticks called the Oracle of Kuan Yin are not in Cunningham or Wikipedia. The file's other citation is kynes-plants.
+- "Many Asian cultures held bamboo sacred."
+
+`compendium/ingredients/botanical/barberry-berberis-vulgaris.md`
+
+- "In medieval Europe it was believed to keep evil away."
+- "In England felling the bush was thought to break a spell."
+
+`compendium/ingredients/botanical/bearberry-arctostaphylos-uva-ursi.md`
+
+- "The plant serves protection, intuition, and strength."
+
+`compendium/ingredients/botanical/beech-fagus-sylvatica.md`
+
+- "In England they were thought to give wisdom and were kept as amulets."
+
+`compendium/ingredients/botanical/bilberry-vaccinium-myrtillus.md`
+
+- "Irish custom read a heavy crop as the sign of a good harvest, and at Lughnasadh people in County Limerick laid bilberries and flowers on the cairn atop Knockfierna, the hill of a faery king."
+- "Patches where the berries grew were thought of as places where the faery folk might be met."
+
+`compendium/ingredients/botanical/birch-betula-pendula.md`
+
+- "In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors."
+- "Siberian shamans used it in rites of purification and initiation."
+
+`compendium/ingredients/botanical/bittersweet-nightshade-solanum-dulcamara.md`
+
+- "Its berries serve spells of release and of remembrance at Samhain."
+
+`compendium/ingredients/botanical/black-hellebore-helleborus-niger.md`
+
+- "Yet witches were believed to use it for hexes and flight, and French sorcerers to throw its powdered root into the air to become invisible." Part with no source: 'Flight' was not found. 'French' is in Grieve only ('In an old French romance, the sorcerer, to make himself invisible ... scatters powdered Hellebore in the air'). No source says 'root'.
+- "Wikipedia says that in the Middle Ages it was strewn on floors against evil and animals were blessed with it to keep witches' power away." The sentence names Wikipedia correctly, but Wikipedia marks its own sentence "citation needed". It is listed so a better source can be found.
+
+`compendium/ingredients/botanical/cardamom-elettaria-cardamomum.md`
+
+- "Seeds burn to strengthen love spells."
+- "Pods on the altar help clarity in divination and study."
+
+`compendium/ingredients/botanical/carnation-dianthus-caryophyllus.md`
+
+- "A carnation worn stimulates love interest."
+
+`compendium/ingredients/botanical/cedar-cedrus-libani.md`
+
+- "A cedarwood amulet is carried in legal matters."
+
+`compendium/ingredients/botanical/coltsfoot-tussilago-farfara.md`
+
+- "In parts of England witches were said to put it in love potions."
+- "The common name likens the leaf to a colt's hoof, and the genus name comes from the Latin for cough, a sign of the plant's long medicinal standing." Part with no source: The common name likening the leaf to a colt's hoof is not explained in Wikipedia, Northcote, or Cunningham.
+
+`compendium/ingredients/botanical/comfrey-symphytum-officinale.md`
+
+- "Its name comes from a Latin word meaning to heal, literally to boil together, and names such as knitbone and boneset recall its long use, from classical times through the Middle Ages, in poultices of leaf and root for sprains, bruises, and broken bones." Part with no source: 'From classical times through the Middle Ages' was not found; Wikipedia says 'ancient traditional medicine' and 'over centuries'.
+- "The root serves money spells, and burned it strengthens banishing and binding work." Part with no source: 'Burned it strengthens banishing and binding work' is not in Cunningham, Wikipedia, or the Northcote search.
+
+`compendium/ingredients/botanical/coriander-coriandrum-sativum.md`
+
+- "German magicians of the Middle Ages used it to call up spirits."
+- "Its seeds served in Europe as charms against witches and evil spirits."
+
+`compendium/ingredients/botanical/cowslip-primula-veris.md`
+
+- "Faeries were said to brew cowslip wine for their Midsummer Eve revels."
+
+`compendium/ingredients/botanical/crab-apple-malus-sylvestris.md`
+
+- "The fruit served in love divination and, eaten at bedtime with cucumber and cheese, was said to bring erotic dreams."
+
+`compendium/ingredients/botanical/dandelion-taraxacum-officinale.md`
+
+- "A single drifting seed was caught, wished upon, and let go."
+
+`compendium/ingredients/botanical/date-palm-phoenix-dactylifera.md`
+
+- "In medieval Europe a polished date stone was worn as an amulet against spells."
+
+`compendium/ingredients/botanical/devils-bit-scabious-succisa-pratensis.md`
+
+- "Across Europe its flowers or leaves were worn against every kind of evil."
+- "In Europe the flowers were worn as an amulet against evil."
+- "Irish and Scottish belief held that grasping the root while saying the right chant would summon a brownie to do the housework." It sat after a semicolon in a sentence that opened with Kynes, and lost its author when MC.76 split that sentence.
+
+`compendium/ingredients/botanical/dill-anethum-graveolens.md`
+
+- "In medieval Europe it went into love potions and was counted a magician's herb, worked in black magic yet also used to foil witches." Part with no source: Love potions and 'a magician's herb' in medieval Europe were not found in Northcote, Cunningham, or Wikipedia.
+- "A cup of dill tea was thought to strip a witch of her power, and in Germany bunches hung in byres at Walpurgis and fed to cattle kept witches and evil spirits away."
+
+`compendium/ingredients/botanical/dittany-of-crete-origanum-dictamnus.md`
+
+- "Because it gives off thick smoke when burned, European magicians used it to call up spirits and also to drive evil ones away." Part with no source: European magicians, and driving evil spirits away, are not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/dock-rumex.md`
+
+- "The Anglo-Saxons used dock against elf shot, the unseen weapon by which elves were thought to bring disease."
+- "In Scotland bitter dock went into charms to undo faery spells laid on children."
+
+`compendium/ingredients/botanical/dragons-blood-calamus-draco.md`
+
+- "In hoodoo it draws love and money and clears away negative energy."
+
+`compendium/ingredients/botanical/edelweiss-leontopodium-nivale.md`
+
+- "In Tyrol a wreath of it made the wearer invisible." Part with no source: 'In Tyrol' is not in Cunningham or Wikipedia.
+- "It served as a charm against lightning."
+
+`compendium/ingredients/botanical/figwort-scrophularia-nodosa.md`
+
+- "In England it was held in the smoke of the Midsummer bonfire before being hung indoors or worn for protection." Part with no source: 'In England' is not in Cunningham or Wikipedia. Cunningham has it worn ('hung from the neck') for health and against the evil eye, not after smoking.
+
+`compendium/ingredients/botanical/flax-linum-usitatissimum.md`
+
+- "In Norway and Denmark flax grown near the house kept ghosts away and seeds laid in a coffin stopped the dead from wandering."
+- "In the Basque country it went into shoes against bewitchment."
+- "Witches were believed to brew with the seeds yet to hate the flowers."
+
+`compendium/ingredients/botanical/forget-me-not-myosotis.md`
+
+- "Folklore counted it lucky in England and Europe and a guard against faery mischief, and in Germany it was a charm for finding hidden treasure."
+
+`compendium/ingredients/botanical/garlic-allium-sativum.md`
+
+- "Greeks and Romans used it as a cure-all and as a guard against magic and the restless dead, and Roman soldiers ate it for courage." Part with no source: Greeks and Romans using it as a cure-all and against magic and the restless dead was not found. Wikipedia has only Galen calling garlic the 'rustic's theriac' (cure-all).
+- "Central Europeans hung it against witches, demons, werewolves, and vampires." Part with no source: Wikipedia does not list witches.
+
+`compendium/ingredients/botanical/german-chamomile-matricaria-chamomilla.md`
+
+- "Across much of Germany a chamomile wreath hung on Midsummer's Eve kept thunderstorms from the house, and a sprig worn guarded against bewitchment."
+- "Small bunches hung from northern German ceilings were said to sway when a witch came in."
+
+`compendium/ingredients/botanical/goldenseal-hydrastis-canadensis.md`
+
+- "The Iroquois and Cherokee used it in healing and as ceremonial face paint, and Indigenous peoples dyed cloth with its yellow juice." Part with no source: The Iroquois are not named in Grieve or Wikipedia; Wikipedia names only the Cherokee (use 'as a cancer treatment'). 'Ceremonial' is not in either.
+
+`compendium/ingredients/botanical/gorse-ulex-europaeus.md`
+
+- "Because its flowers decorated Walpurgis celebrations in Germany, it gained a name for warding off evil."
+- "In Ireland a sprig was worn for luck and to keep a traveller from losing the way, and at Beltane a branch over the door held luck inside."
+- "The blossoms were called fairy gold, yet dropping them in a stream was thought to bring real gold."
+
+`compendium/ingredients/botanical/gum-arabic-senegalia-senegal.md`
+
+- "In the Sahel it stands for the purity of youth."
+
+`compendium/ingredients/botanical/hazel-corylus.md`
+
+- "The Greeks and Romans used hazelnuts in the mystic rites of Mercury and Apollo, and Germanic peoples dedicated the tree to Thor, seeing in it both the power of lightning and a shield against it."
+- "In England hazelnuts were thrown into the fire at Samhain for divination, while in Scotland and Ireland two nuts grown together were a good omen, carried as a charm against witchcraft."
+- "A pointed hazel stick was believed to fight off the spectral black dog, and in Scotland, Germany, and the Tyrol a hazel branch cut at Midsummer or Twelfth Night served as a divining rod for water or treasure."
+
+`compendium/ingredients/botanical/heather-calluna-vulgaris.md`
+
+- "White heather is lucky in Scotland, where it was thought to grow where faeries had rested, and another legend held that it stayed white because the blood of the Picts never stained it." Part with no source: Growing where faeries had rested, and the blood of the Picts, are not in Wikipedia or Cunningham.
+- "In Ireland a sprig given was a declaration of love, and in Germany heather flowers were hung on sheds and barns at Walpurgis to keep witches from the cattle."
+
+`compendium/ingredients/botanical/heliotrope-heliotropium-europaeum.md`
+
+- "A grimoire attributed to Albertus Magnus made an amulet of heliotrope and a wolf's tooth so that people would speak kindly of the wearer."
+
+`compendium/ingredients/botanical/hickory-carya.md`
+
+- "In nineteenth-century Pennsylvania a churn whose milk had been bewitched was thrashed with a hickory stick, which was believed to leave marks on the witch to blame."
+
+`compendium/ingredients/botanical/honesty-lunaria-annua.md`
+
+- "It was used to ward off evil, to open doors and break chains, and to un-shoe horses." Part with no source: Opening doors, breaking chains, and un-shoeing horses are not in Wikipedia.
+- "It was held to cure lunacy."
+
+`compendium/ingredients/botanical/ladys-mantle-alchemilla-vulgaris.md`
+
+- "A leaf held between the hands is said to focus the mind before divination, while its flowers are set on the altar for full-moon and healing rituals."
+
+`compendium/ingredients/botanical/ladys-smock-cardamine-pratensis.md`
+
+- "In English folklore the flowers were sacred to the fairies, said to be little dresses they had sewn, so they were left out of May Day garlands and kept out of the house, lest a fairy come in with them." Part with no source: 'English', the little dresses the fairies had sewn, and 'lest a fairy come in with them' are not in Wikipedia or Northcote.
+- "Other tales held that witches used them in spells."
+
+`compendium/ingredients/botanical/larch-larix.md`
+
+- "In fourteenth-century Germany a few larch planks were built into a house to guard it from fire, and twigs hung on the house kept off lightning."
+- "Slavic children wore larch amulets against the evil eye, and in the Austrian Tyrol offerings to deities were laid beneath the trees."
+
+`compendium/ingredients/botanical/lavender-lavandula-angustifolia.md`
+
+- "In Tuscany it guarded children against the evil eye, and in Wales a sprig was worn for luck and protection."
+
+`compendium/ingredients/botanical/lilac-syringa-vulgaris.md`
+
+- "English lore held it unlucky to wear white lilac on any day but May Day."
+- "In Norfolk purple lilac, a mourning colour, was unlucky too, and the flowers often lined coffins and decorated graves."
+- "White lilacs laid on the altar at an esbat amplify the Moon's energy."
+- "A white flower with five petals rather than four was a luck lilac, a gift from the fae."
+
+`compendium/ingredients/botanical/linden-tilia-europaea.md`
+
+- "In Germany witches were said to meet beneath lindens on Walpurgis, yet linden branches were hung to keep them from houses."
+- "In Poland a piece of the bark guarded against magic and witches."
+
+`compendium/ingredients/botanical/liquorice-glycyrrhiza-glabra.md`
+
+- "In Europe it went into love charms and charms to keep a lover faithful, while in hoodoo the root is used to dominate another person."
+
+`compendium/ingredients/botanical/lords-and-ladies-arum-maculatum.md`
+
+- "Fenland legend had its flowers glowing at night, and it serves as a fertility symbol in several of the sixteenth-century unicorn tapestries."
+
+`compendium/ingredients/botanical/maidenhair-fern-adiantum.md`
+
+- "Legend crowns faeries with it on festive days, yet in Norfolk it was thought unlucky to bring indoors."
+- "In Brazil a maidenhair that wilted under someone's gaze showed the evil eye at work."
+
+`compendium/ingredients/botanical/mallow-malva-sylvestris.md`
+
+- "In Germany it was used to cure someone bewitched, and on the Isle of Man to lift afflictions caused by faeries."
+
+`compendium/ingredients/botanical/maple-acer.md`
+
+- "Branches have long been cut for wands, and three seeds hung in a sachet on the bedpost are said to foster prophetic dreams." Part with no source: Three seeds in a sachet on the bedpost for prophetic dreams is not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/marjoram-origanum-majorana.md`
+
+- "In Germany it was hung over the door to keep witchcraft, ghosts, and goblins out of the house."
+- "The dried herb sprinkled at the corners of a house is said to bring security."
+
+`compendium/ingredients/botanical/marsh-marigold-caltha-palustris.md`
+
+- "On the Isle of Man it was called the herb of Beltane, used against faeries and witches on Beltane and as a protective charm all through May."
+- "In Scotland it protected the milk, and a flower kept in a jar of water was a charm against lightning."
+
+`compendium/ingredients/botanical/rose-rosa.md`
+
+- "The Romans strewed its petals at banquets, and a rose hung over a table once meant that what was said there stayed secret." It sat after a semicolon in a sentence that opened with Grieve, and lost its author when MC.76 split that sentence.
+
+`compendium/ingredients/botanical/rowan-sorbus-aucuparia.md`
+
+- "Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables, and byres, and twigs carried as amulets." Part with no source: 'Across Europe', houses, and stables are not in Wikipedia or Grieve. Cunningham has rowan 'used for protective purposes in Europe' and twig crosses carried, but does not name witches.
+
+`compendium/ingredients/botanical/sesame-sesamum-indicum.md`
+
+- "Greeks offered cakes of sesame and honey to Demeter and Persephone at the Thesmophoria and served sesame cakes at weddings as a sign of fertility."
+
+`compendium/ingredients/botanical/skullcap-scutellaria.md`
+
+- "In England common skullcap was given as a sedative for anything from headache to madness."
+- "Several Native American nations used skullcaps chiefly for menstrual complaints and in purification ceremonies for girls coming of age."
+
+`compendium/ingredients/botanical/sweetgrass-hierochloe-odorata.md`
+
+- "Among the peoples of the Great Plains and Canadian Prairies it is one of the four sacred medicines, and it is braided, burned as a smudge or incense to carry prayers and to purify, woven into baskets, and given to elders as a mark of respect." Part with no source: Carrying prayers, purifying, and gifts to elders are not on the cited revision. Braiding appears there only for basket making and for Sámi perfume.
+
+`compendium/ingredients/mineral/jet-jet.md`
+
+- "Romans wore it in amulets against the evil eye, and under Queen Victoria it became the fashion for mourning jewellery." Part with no source: Romans wearing it in amulets against the evil eye is not in Wikipedia or in Cunningham's jet entry. hall-crystal-bible was not opened.
+
+_Acceptance criteria:_
+
+- Every one of the 113 sentences above is checked against a source the file cites, and the PR body gives the counts that gained a named source, that were cut, and that were left for the owner.
+- A sentence gains a named source only where a source cited in that file says it in so many words, and the author is named in the sentence.
+- No sentence is credited to `kynes-plants` or any other source nobody has read for it.
+- No fact, formal name, status, or category changes, apart from the sentences above.
+- Each edited description stays between 100 and 250 words.
+- Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ sentences MC.69 and MC.76 already sourced; entries whose sentences state no effect or use.
+
+_Starts after:_ MC.69 and MC.76 have merged, and the owner has supplied a readable copy of `kynes-plants` or said to go without it.
 
 **MC.83 — Find Sources For The Unsourced Safety Sentences In The Compendium** · 40h
 
