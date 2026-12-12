@@ -3293,4 +3293,4 @@ B's production half and `preview/staging`'s one-off clean can start now. The hot
 
 ### 8. Build tasks
 
-The build tasks are drafted and wait for the owner's approval; none is minted. Once minted, their ids are in `claude-docs/tasks/v1/mc.md` and `claude-docs/TASKS.md`, and this section is not edited to list them.
+MC.77 (separate secrets), MC.78 (clear the staging copy), MC.79 (clear each new hotfix copy, after N7.1), and MC.80 (delete the three snapshots, which the owner chose on 2026-12-12), in `claude-docs/tasks/v1/mc.md`.
