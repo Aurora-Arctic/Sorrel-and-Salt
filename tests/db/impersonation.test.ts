@@ -122,6 +122,32 @@ describe('impersonating a user', () => {
     expect(await impersonationsOf(BOOTSTRAP_USER_ID)).toBe(0);
   });
 
+  // The plugin reads the caller's role from the stored row, so the staff second-step gate would not reach it
+  // (claude-docs/auth/two-factor.md, "Staff need a second step").
+  it('refuses a keeper with no second factor, where a keeper with two-factor on is handed the same user', async () => {
+    const [seeded] = await sql`select role, two_factor_enabled from users where id = ${E.id}`;
+    expect(seeded).toEqual({ role: 'admin', two_factor_enabled: true });
+    expect((await impersonate(await signedInAs(E.id), B.id)).status).toBe(200);
+
+    const bare = randomUUID();
+    await asManualFix(
+      sql,
+      (tx) => tx`
+        insert into users (id, name, email, email_verified, role, can_create_workspace, two_factor_enabled, created_by, updated_by)
+        values (${bare}, 'Keeper Testwort', ${`${bare}@impersonation.test`}, true, 'admin', true, false, ${bare}, ${bare})
+      `,
+    );
+    const [row] = await sql`select role, two_factor_enabled from users where id = ${bare}`;
+    expect(row).toEqual({ role: 'admin', two_factor_enabled: false });
+    const [{ count: passkeys }] =
+      await sql`select count(*)::int as count from passkeys where user_id = ${bare}`;
+    expect(passkeys).toBe(0);
+
+    const refused = await impersonate(await signedInAs(bare), B.id);
+    expect(refused.status).toBe(403);
+    expect(await impersonationsOf(B.id)).toBe(1);
+  });
+
   // A curator holds no permission in the plugin, whose admin roles
   // stay `['admin']`, so it impersonates no one. F curates, so the refusal is
   // the people page's check, not a session without a site role.
