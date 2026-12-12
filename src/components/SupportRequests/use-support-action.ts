@@ -21,8 +21,7 @@ export function useSupportAction(field?: string) {
     done: string,
     fallback?: string,
   ): Promise<boolean> {
-    void fallback;
-    const sent = await send(call);
+    const sent = await send(call, fallback);
     if (sent) {
       announce(done);
       refresh();
