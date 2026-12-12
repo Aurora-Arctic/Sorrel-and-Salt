@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Inula helenium
-safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile or echinacea, should take care, as cross-reactions are common; allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
+safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile, or echinacea, should take care, as cross-reactions are common; allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
 elements:
   - air
 celestialBodies:
@@ -85,7 +85,7 @@ references:
       - description
 variants:
   - form: Root
-    safetyNotes: Large doses may cause vomiting, diarrhoea, cramping and symptoms of paralysis.
+    safetyNotes: Large doses may cause vomiting, diarrhoea, cramping, and symptoms of paralysis.
     references:
       - source: ahpa-safety
         locator: p. 474
@@ -141,7 +141,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b1b022dc7a12268cf5fe7f27084091e4c175e99fb96439f5d6e782c22cb17f49
 ---
 
 # Elecampane

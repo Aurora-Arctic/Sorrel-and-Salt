@@ -78,10 +78,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c76c32f7c845beb40ae75d602809dc89289d611457eb6619028c0f7ea526e3bc
-overwriteEditor: true
 ---
 
 # Chilli Pepper
 
-Chilli pepper here is the hot pepper of the nightshade family, grown for its pungent fruit, which Wikipedia says comes in many colours and cultivars. Kynes lists cayenne, jalapeño and paprika as varieties of the one species under a single heading, told apart by how much capsaicin they hold. She gives fire, Aries and Mars, and powers that include courage, strength, love, loyalty, luck, protection, defence and sexuality. She records that a wreath or strand of chilli peppers is hung in Europe and the Americas to attract luck, that the peppers are regarded as an aphrodisiac because they are hot, and that in Hungary they were believed to protect from the evil eye and from vampires. In hoodoo, she says, cayenne is a hot-foot charm that keeps people away from a home. She adds chilli peppers to a love charm, scatters flakes at the corners of a property for defence, and hangs a strand as a talisman to attract luck and to help in overcoming problems.
+Chilli pepper here is the hot pepper of the nightshade family, grown for its pungent fruit, which Wikipedia says comes in many colours and cultivars. Kynes lists cayenne, jalapeño, and paprika as varieties of the one species under a single heading, told apart by how much capsaicin they hold. She gives fire, Aries, and Mars, and powers that include courage, strength, love, loyalty, luck, protection, defence, and sexuality. She records that a wreath or strand of chilli peppers is hung in Europe and the Americas to attract luck, that the peppers are regarded as an aphrodisiac because they are hot, and that in Hungary they were believed to protect from the evil eye and from vampires. In hoodoo, she says, cayenne is a hot-foot charm that keeps people away from a home. She adds chilli peppers to a love charm, scatters flakes at the corners of a property for defence, and hangs a strand as a talisman to attract luck and to help in overcoming problems.
