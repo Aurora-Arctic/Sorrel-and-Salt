@@ -9,7 +9,6 @@ import { readGraphqlFailure } from '../../lib/graphql-failure';
  * refused otherwise. `saved` is the name now stored; outer whitespace is no change, as the server trims it.
  */
 export function useNameField(saved: string, schema?: ZodType<string>, fallback?: string) {
-  void fallback;
   const [value, setValueState] = useState(saved);
   const [alert, setAlert] = useState<string>();
   const [fieldError, setFieldError] = useState<string>();
@@ -31,7 +30,7 @@ export function useNameField(saved: string, schema?: ZodType<string>, fallback?:
 
   /** Shows a failed write: a refusal of the name under the field, anything else as the alert. */
   const fail = (failure: unknown): void => {
-    const { field, alert: message } = readGraphqlFailure(failure, ['name']);
+    const { field, alert: message } = readGraphqlFailure(failure, ['name'], fallback);
     setFieldError(field?.message);
     setAlert(message);
   };
