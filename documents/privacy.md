@@ -44,7 +44,7 @@ Every change to a site role or to the right to create covens is also written to 
 
 ### What a Coven Holds
 
-A coven holds its name, its members with their roles and when each joined, its invitations (the invited email, the role offered, and any note), its ingredients, and their stock, and its grimoire: every spell, its steps, and its workings, with who wrote each. A spell marked private is shown only to the person who wrote it. Nobody else in the coven sees it, its Stewards included, though it is stored in the database. A working can be private too, even on a shared spell: it is shown only to the person who recorded it and to any coven member named on it.
+A coven holds its name, its members with their roles and when each joined, its invitations (the invited email, the role offered, and any note), its ingredients and their stock, and its grimoire: every spell, its steps and its workings, with who wrote each. A spell marked private is shown only to the person who wrote it. Nobody else in the coven sees it, its Stewards included, though it is stored in the database. A working can be private too, even on a shared spell: it is shown only to the person who recorded it and to any coven member named on it.
 
 A printed invitation card is bound to no email. When someone opens a card's link and is refused, the attempt is recorded against their account with the reason.
 
@@ -54,7 +54,7 @@ A support request keeps what you chose to write (its subject and message), the p
 
 ### Time-Outs and Pauses
 
-When a Keeper times you out of support, pauses your access to the site, or a coven Steward pauses your access to their coven, a record is kept about you. It holds the end date if there is one, who set it, the note they wrote, and the message they wrote to you, where they wrote one. You are emailed once when one is set, at the address on your account. The email carries the message and the end date, never the note, which only staff, or the coven's Stewards see. Lifting one sends no email.
+When a Keeper times you out of support, pauses your access to the site or a coven Steward pauses your access to their coven, a record is kept about you. It holds the end date if there is one, who set it, the note they wrote, and the message they wrote to you, where they wrote one. You are emailed once when one is set, at the address on your account. The email carries the message and the end date, never the note, which only staff or the coven's Stewards see. Lifting one sends no email.
 
 ### Emails About Document Changes
 
@@ -92,7 +92,7 @@ A support request closes by itself seven days after it is resolved. Twelve month
 Some rows are removed outright:
 
 - An account that signed in through a provider but never verified its email lapses an hour after its last verification mail, or three hours after it was created, whichever comes first. A background job started at sign-up removes the account, with its sessions and provider rows, once it lapses, and a daily check removes any lapsed account that job missed.
-- A row that only pairs two things, an ingredient with a category, or a spell with a category, is removed when the pairing is removed.
+- A row that only pairs two things, an ingredient with a category or a spell with a category, is removed when the pairing is removed.
 - A passkey you remove is removed.
 - The counters that slow down repeated sign-in attempts are removed once they are out of date.
 

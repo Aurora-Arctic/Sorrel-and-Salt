@@ -327,7 +327,7 @@ const voicePages = [
 - Name the author in every sentence that states an effect. An author named in the sentence before is not enough.
 - Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
 - Use no contractions.
-- In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
+- In a list of three or more, put a comma before the last "and" or "or".
 - Describe a closed practice in its own people's words.
 
 ## Safety Notes

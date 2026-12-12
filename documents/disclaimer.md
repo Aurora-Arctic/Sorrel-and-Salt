@@ -19,7 +19,7 @@ This disclaimer is part of the [Terms of Use](/terms): agreeing to the terms is 
 
 ### Information, Not Advice
 
-The Compendium records what traditions, books, and other sources say about ingredients: their correspondences, their folk names, the deities, and festivals they are linked with, and what those sources say about handling them. It records these things so that a coven can look them up and cite them. It does not tell you what to do with them.
+The Compendium records what traditions, books, and other sources say about ingredients: their correspondences, their folk names, the deities and festivals they are linked with, and what those sources say about handling them. It records these things so that a coven can look them up and cite them. It does not tell you what to do with them.
 
 If you are ill, pregnant, breastfeeding, taking medicine, or caring for someone who is, ask a doctor, pharmacist, or other qualified professional before you eat, drink, burn, inhale, or put on your skin anything described here. If you think you or someone else has been poisoned, contact your local poison centre or emergency service straight away.
 

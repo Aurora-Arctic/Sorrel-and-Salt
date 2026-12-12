@@ -22,15 +22,15 @@ This code is part of the [Terms of Use](/terms). Its section **What Everyone Agr
 
 The [Terms of Use](/terms) make this section part of what every account agrees to. It is kept short on purpose. The sections after it say why each rule is here; the three at the end add to it for Curators, Keepers, and the site's owner, and bind whoever holds that role.
 
-- Treat everyone here with respect. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith, or lack thereof, and every other kind of bigotry have no place on the site, in a coven, or in a support request.
+- Treat everyone here with respect. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or lack thereof, and every other kind of bigotry have no place on the site, in a coven, or in a support request.
 - Read the [Disclaimer](/disclaimer) before you act on anything the Compendium says.
 
 ### What We Value
 
 Sorrel & Salt is a grimoire for covens: a place for small groups of people to keep what they know, what they have, and what they make. These are the values the people who run it hold themselves to, and ask of everyone who joins.
 
-- **Everyone is welcome.** Witches, folk practitioners, the curious, and the sceptical, of every race, nation, faith, and none, every gender and every sexuality. Transgender, non-binary, and queer practitioners are welcome here as themselves, without question or qualification. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith, or lack thereof, and every other kind of bigotry have no place here.
-- **Witchcraft's history is a gendered history.** Between about 1400 and 1775, Europe, and its colonies executed an estimated 40,000 to 60,000 people for witchcraft, and roughly four in five of them were women, in a period that held women to be less intelligent than men and more open to sin.[^2] A site about witchcraft that is not feminist has forgotten whose history it is handling. Feminism here means the plain thing: that women, including trans women, are people whose knowledge, work, and bodies are their own.
+- **Everyone is welcome.** Witches, folk practitioners, the curious, and the sceptical, of every race, nation, faith and none, every gender and every sexuality. Transgender, non-binary, and queer practitioners are welcome here as themselves, without question or qualification. Racism, misogyny, transphobia, homophobia, ableism, antisemitism, bigotry against any faith or lack thereof, and every other kind of bigotry have no place here.
+- **Witchcraft's history is a gendered history.** Between about 1400 and 1775, Europe and its colonies executed an estimated 40,000 to 60,000 people for witchcraft, and roughly four in five of them were women, in a period that held women to be less intelligent than men and more open to sin.[^2] A site about witchcraft that is not feminist has forgotten whose history it is handling. Feminism here means the plain thing: that women, including trans women, are people whose knowledge, work, and bodies are their own.
 - **Community over profit.** The site shows no advertising and sells no data. It will charge, fairly: enough to cover its costs and to pay the people who work on it a fair, living wage. It is run by people, for people, and the covens on it are run by their own members. We would rather the site stay small and honest than grow by exploiting anyone, and we hold that what is shared should be shared fairly and decided together.
 - **Honesty.** The site says what it does and does not do, in plain words, in its [privacy policy](/privacy) and its [disclaimer](/disclaimer). Where it is unsure, it says so.
 
@@ -42,16 +42,16 @@ The site is built to be used by everyone: with a keyboard, with a screen reader,
 
 ### Closed Practices and Where Lore Comes From
 
-Much of what the Compendium contains was borrowed from somewhere. Some of it comes from open traditions that invite anyone to learn. Some of it comes from closed practices: traditions that belong to a people, are passed on by initiation, or by birth, and are not open to outsiders. Taking from a closed practice, without belonging to it, is appropriation, and it has a history of doing real harm.
+Much of what the Compendium contains was borrowed from somewhere. Some of it comes from open traditions that invite anyone to learn. Some of it comes from closed practices: traditions that belong to a people, are passed on by initiation or by birth, and are not open to outsiders. Taking from a closed practice, without belonging to it, is appropriation, and it has a history of doing real harm.
 
 - Smudging and the rites like it are ceremonies of particular Indigenous peoples of the Americas. Their purposes, their particulars, and the plants they use vary widely between nations, and a plant burned by one may be taboo to another. Until 1978, when the United States passed the American Indian Religious Freedom Act, many of these practices had been prohibited by law; the Act's own findings say ceremonies had been "intruded upon, interfered with, and in a few instances banned". Today, mass-market "smudging kits" are sold against traditional prohibitions on selling spiritual medicines such as white sage, and Native activists have protested this as cultural misappropriation.[^4][^5]
-- Hoodoo was created by enslaved African Americans in the Southern United States, drawing on Central, and West African spiritualities under slave codes that forbade them to gather. It was practised in secrecy, as a form of resistance, and by the twentieth century white drugstore owners and mail-order companies had appropriated it for profit. That appropriation remains a major concern for the people who hold the tradition.[^6]
+- Hoodoo was created by enslaved African Americans in the Southern United States, drawing on Central and West African spiritualities under slave codes that forbade them to gather. It was practised in secrecy, as a form of resistance, and by the twentieth century white drugstore owners and mail-order companies had appropriated it for profit. That appropriation remains a major concern for the people who hold the tradition.[^6]
 
 We ask you not to claim a closed practice as your own, and not to share what belongs to a people you are not part of.
 
 Here is what the site does today, and what it commits to:
 
-- The Compendium names a source for each piece of an ingredient's lore. It does not yet record which tradition the lore comes from, or whether that tradition is closed, so an entry can draw on a closed practice without saying so. Recording both is planned.
+- The Compendium names a source for each piece of an ingredient's lore. It does not yet record which tradition the lore comes from or whether that tradition is closed, so an entry can draw on a closed practice without saying so. Recording both is planned.
 - A warning on an entry whose practice is closed, and ethical warnings on ingredients, are planned for the Compendium and not yet built. Until they are, this page is the warning.
 - We commit to describing Indigenous, African diasporic, and other closed traditions in the words their own practitioners use, cited to those practitioners where a source exists, and never to repackaging them as generic "witchcraft".
 - If you belong to a tradition the Compendium describes and it gets your tradition wrong, tell us through the [support form](?support=compendium). Your account of your own practice outranks any sources we use and our Compendium entries.
@@ -60,7 +60,7 @@ Here is what the site does today, and what it commits to:
 
 An ingredient that is sacred, scarce, or both is not a commodity. The site asks every coven to take only what can be spared. Three plants sold for burning show why it matters.
 
-- **White sage** (_Salvia apiana_) is widely used by Native American peoples of the Pacific coast, and is being over-harvested for commercial smudging sticks, incense sticks, and cones. Over-harvesting is reducing its wild population and range, illegal harvest is believed to be happening on public land, and in 2018 four people were arrested for taking 400 pounds of it. It is not on the United States' endangered species list, but conservationists are concerned for its survival. Smudging with it is one of the closed ceremonies described above, and many Native Americans have asked non-Native people not to use it at all.[^4][^7] If you use it, grow your own, or buy from an ethical grower, never from a wild harvest you cannot trace.[^4][^7]
+- **White sage** (_Salvia apiana_) is widely used by Native American peoples of the Pacific coast, and is being over-harvested for commercial smudging sticks, incense sticks, and cones. Over-harvesting is reducing its wild population and range, illegal harvest is believed to be happening on public land, and in 2018 four people were arrested for taking 400 pounds of it. It is not on the United States' endangered species list, but conservationists are concerned for its survival. Smudging with it is one of the closed ceremonies described above, and many Native Americans have asked non-Native people not to use it at all.[^4][^7] If you use it, grow your own or buy from an ethical grower, never from a wild harvest you cannot trace.[^4][^7]
 - **Palo santo** is two trees. _Bursera graveolens_, the one burned as incense in Bolivia, Ecuador and Peru, is assessed as Least Concern by the IUCN, and Peru permits only the collection of naturally fallen or dead wood.[^8] _Bulnesia sarmientoi_, also called palo santo, has been listed as Endangered on the IUCN Red List since 2018 and in Appendix II of CITES since 2010, under pressure from deforestation of the Gran Chaco and global demand for its wood, extracts, and oils.[^9] Know which tree you are buying, and buy fallen wood.
 - **Indian sandalwood** (_Santalum album_), burned as incense and held sacred in Hinduism, is assessed as Vulnerable by the IUCN because over-exploitation has put its wild population at risk of extinction, and India has banned its export.[^10]
 - **Animal parts.** CITES, the treaty in force since 1975 that protects endangered plants and animals from the threats of international trade, covers over 40,900 species, subspecies, and populations: Appendix I lists those threatened with extinction and given the highest protection, Appendix II those whose trade must be controlled to avoid use incompatible with their survival.[^11] The law can make exceptions for Indigenous peoples' religious and cultural use. For example, in the United States, the government's National Eagle Repository gives eagle feathers and parts to enrolled members of federally recognised tribes "for spiritual and religious use".[^1] Outside such an exception, no bone, feather, fur, shell, or tooth of a listed species belongs in a working, and the site will not help you source one.
@@ -85,7 +85,7 @@ A Curator curates the Compendium, its vocabularies, and its references, and read
 - You describe a closed practice in its own people's words, cited to them where a source exists, and you do not describe its ceremonies.
 - You keep the Compendium's safety notes honest: you write what a source says, you mark what has not been checked, and you never soften a hazard.
 - A support request shows you what a requestor chose to write, without the requestor's email or the coven named in the page address. You read it only to help, and you repeat nothing to anyone who is not authorised to view it.
-- Your Curator role gives you nothing in any coven but your own. You do not use it, or ask a Keeper to use theirs, to reach another coven's ingredients or grimoire.
+- Your Curator role gives you nothing in any coven but your own. You do not use it or ask a Keeper to use theirs, to reach another coven's ingredients or grimoire.
 
 ### Keepers
 
@@ -103,7 +103,7 @@ A Keeper can do everything a Curator can, and also manages who uses the site: a 
 A developer writes and runs the site's code, and may be able to reach its database and servers. A developer agrees to everything above, and to this:
 
 - You look at people's data only to fix a problem with the site, and only as much of it as the problem needs.
-- You keep private things private in the code itself: the site checks who may see something before it fetches it, never after. When you change who can see what, you test that the wrong person really can't reach it.
+- You keep private things private in the code itself: the site checks who may see something before it fetches it, never after. When you change who can see what, you test that the wrong person really cannot reach it.
 - Every change to the site's data is recorded with the account that made it. You never add a way around that record.
 - You add no advertising. Analytics run only on the site's own servers, never in a visitor's browser, and the Privacy Policy names the analytics service and what each visit records before it starts.
 - When a change alters what the site stores, who can see it or how long it is kept, you update the Privacy Policy in the same change.
