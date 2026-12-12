@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { router } from '../../support/next-navigation';
 import DocumentMailingPanel from '@/components/DocumentMailingPanel';
 
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import type { Overview, Mailing } from './types';
 
 // The mailing page's panel for emailing every account about every document changed since the last email: a summary box for each
@@ -150,6 +151,18 @@ describe('DocumentMailingPanel, with documents changed since the last email', ()
       },
     ]);
   });
+
+  it('says the email was not sent when the mailing got no answer', async () => {
+    mockGraphQLNoAnswer('EmailDocumentsToEveryAccount');
+    render(<DocumentMailingPanel overview={overview()} />);
+    write('Fixture Policy', 'Policy changed.');
+    write('Fixture Terms', 'Terms changed.');
+    fireEvent.click(emailButton()!);
+
+    fireEvent.click(sendButton());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.emailSent);
+  });
 });
 
 describe('DocumentMailingPanel, with nothing to send', () => {
@@ -233,5 +246,24 @@ describe('DocumentMailingPanel, with nothing to send', () => {
 
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
     expect(sent).toEqual([{ mailingId: MAILING_ID }]);
+  });
+
+  it('says the mailing was not resumed when the resume got no answer', async () => {
+    mockGraphQLNoAnswer('ResumeDocumentMailing');
+    render(
+      <DocumentMailingPanel
+        overview={overview({
+          pending: [{ ...PRIVACY, inMailing: true }],
+          canSend: false,
+          open: [mailing({ state: 'paused' })],
+        })}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Resume Mailing' }));
+    const dialog = screen.getByRole('dialog', { name: 'Resume Mailing' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Resume Mailing' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.mailingResumed);
   });
 });

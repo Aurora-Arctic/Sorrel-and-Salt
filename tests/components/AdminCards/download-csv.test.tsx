@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { onTestFinished, describe, expect, it, vi } from 'vitest';
 import DownloadCsv from '@/components/AdminCards/download-csv';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 // Download CSV reads the arrivals, then hands the browser the file. The read is a server round trip,
 // so the button is busy, with its place in the tab order kept, until the download starts.
@@ -46,5 +47,14 @@ describe('DownloadCsv', () => {
     await waitFor(() => expect(started).toEqual(['card-sign-ups.csv']));
     expect(button).not.toHaveAttribute('aria-busy');
     expect(button).toHaveAccessibleName('Download CSV');
+  });
+
+  it('says the CSV was not downloaded when the read got no answer', async () => {
+    const read = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    render(<DownloadCsv read={read} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download CSV' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.csvDownloaded);
   });
 });

@@ -5,7 +5,12 @@ import type {
   SendSignedOutSupportRequestMutation,
   SendSignedOutSupportRequestMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { EMAIL_FORMAT_MESSAGE, emailAddressProblem } from '@/lib/email-address';
 import { ABOUT_REQUIRED, MESSAGE_REQUIRED, SUBJECT_REQUIRED } from '@/lib/support-messages';
 
@@ -127,6 +132,17 @@ describe('SignedOutSupportForm', () => {
     fireEvent.click(send());
 
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/too many requests/));
+    expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('Cannot sign in');
+  });
+
+  it('says the request was not sent when the send got no answer', async () => {
+    mockGraphQLNoAnswer('SendSignedOutSupportRequest');
+    render(<SignedOutSupportForm path="/support" />);
+    fillForm();
+
+    fireEvent.click(send());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestSent);
     expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('Cannot sign in');
   });
 

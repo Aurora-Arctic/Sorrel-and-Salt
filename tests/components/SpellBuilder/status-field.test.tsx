@@ -11,7 +11,12 @@ import type {
 } from '@/gql/graphql';
 import { VISIBILITY_LABELS } from '@/components/GrimoireList/params';
 import type { SpellBuilderProps, SpellBuilderSpell } from '@/components/SpellBuilder/types';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -262,6 +267,16 @@ describe('SpellBuilder status', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
 
       expect(await screen.findByText(/not allowed to create/i)).toBeVisible();
+      expect(router.push).not.toHaveBeenCalled();
+    });
+
+    it('says the spell was not duplicated when the copy got no answer', async () => {
+      mockGraphQLNoAnswer('DuplicateSpell');
+      renderBuilder({ spell: complete, copiedHrefOf });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDuplicated);
       expect(router.push).not.toHaveBeenCalled();
     });
   });

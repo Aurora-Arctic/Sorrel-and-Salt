@@ -9,7 +9,12 @@ import type {
 } from '@/gql/graphql';
 import { VISIBILITY_LABELS } from '@/components/GrimoireList/params';
 import type { SpellBuilderProps } from '@/components/SpellBuilder/types';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -142,6 +147,16 @@ describe('Delete in the spell builder', () => {
     fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
     expect(await screen.findByText('You cannot delete this spell')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  it('says the spell was not deleted when the delete got no answer', async () => {
+    mockGraphQLNoAnswer('DeleteSpell');
+    renderBuilder({ spell: SPELL, deletedHrefOf });
+    fireEvent.click(del()!);
+    const question = await asked();
+    fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.spellDeleted);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });

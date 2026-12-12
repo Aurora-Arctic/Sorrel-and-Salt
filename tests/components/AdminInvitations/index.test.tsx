@@ -15,7 +15,12 @@ import { FILTER_ROWS } from '../../support/filter-form';
 import { expectFocusOnError } from '../../support/error-summary';
 import { router } from '../../support/next-navigation';
 import { Navigating } from '../../support/navigating';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import type { FilterFormSubject } from '../../support/types';
 import { limitMessage } from '@/lib/formats';
 import { REASON_LIMIT } from '@/modules/identity/validation/reason';
@@ -211,6 +216,19 @@ describe('AdminInvitations', () => {
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
+  it('says the invitation was not sent when the send got no answer, and keeps the form open', async () => {
+    mockGraphQLNoAnswer('CreateAdminInvitation');
+    render(<AdminInvitations invitations={[]} inviting />);
+
+    fireEvent.change(within(dialog()).getByRole('textbox', { name: 'Email Address' }), {
+      target: { value: 'ada@example.test' },
+    });
+    fireEvent.click(send());
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(NOT_DONE.invitationSent);
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
   it('revokes an invitation after asking, naming the address, and says so', async () => {
     const calls: RevokeAdminInvitationMutationVariables[] = [];
     mockGraphQLMutation<RevokeAdminInvitationMutation, RevokeAdminInvitationMutationVariables>(
@@ -254,6 +272,25 @@ describe('AdminInvitations', () => {
     });
 
     await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not revoked under Revoke when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeAdminInvitation');
+    render(<AdminInvitations invitations={INVITATIONS} />);
+    const name = 'Revoke the invitation to ada@example.test';
+
+    fireEvent.click(screen.getByRole('button', { name }));
+    await act(async () => {
+      fireEvent.click(
+        within(screen.getByRole('dialog', { name: 'Revoke Invitation' })).getByRole('button', {
+          name: 'Revoke',
+        }),
+      );
+    });
+
+    const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(said).toContain(NOT_DONE.invitationRevoked);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 

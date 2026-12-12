@@ -8,7 +8,12 @@ import PasswordSection, {
 import { TOO_MANY_ATTEMPTS } from '@/lib/auth-messages';
 import type { SetPasswordMutation, SetPasswordMutationVariables } from '@/gql/graphql';
 import { PASSWORD_CHECK_UNAVAILABLE } from '@/lib/password-refusals';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 
@@ -270,5 +275,15 @@ describe('PasswordSection, setting a first password', () => {
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('Confirm your email address first');
     expect(alert).toHaveFocus();
+  });
+
+  it('says the password was not set when the request got no answer', async () => {
+    mockGraphQLNoAnswer('SetPassword');
+    renderSection(<PasswordSection hasPassword={false} />);
+    typeInField('New Password', CHOSEN);
+
+    await press(set());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.passwordSet);
   });
 });

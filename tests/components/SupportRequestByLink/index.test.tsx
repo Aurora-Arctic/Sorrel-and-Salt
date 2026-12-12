@@ -6,7 +6,13 @@ import type {
   SupportRequestByViewTokenQuery,
   SupportRequestByViewTokenQueryVariables,
 } from '@/gql/graphql';
-import { graphqlLink, mockGraphQLError, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 
 // claude-docs/design-decisions/support.md, "A signed-out sender reaches their request by a mailed link"
@@ -117,6 +123,30 @@ describe('SupportRequestByLink', () => {
 
     await waitFor(() => expect(window.sessionStorage.getItem(KEY)).toBeNull());
     expect(screen.queryByRole('heading', { name: SUBJECT })).toBeNull();
+  });
+
+  it('says the request was not loaded when its read got no answer', async () => {
+    mockGraphQLNoAnswer('SupportRequestByViewToken');
+    window.sessionStorage.setItem(KEY, 'stored-token');
+
+    render(<SupportRequestByLink />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestLoaded);
+    expect(screen.queryByRole('heading', { name: SUBJECT })).toBeNull();
+  });
+
+  it('says the reply was not sent when the reply by link got no answer', async () => {
+    answered();
+    mockGraphQLNoAnswer('ReplyToSupportRequestByViewToken');
+    window.sessionStorage.setItem(KEY, 'stored-token');
+    render(<SupportRequestByLink />);
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Your Reply' }), {
+      target: { value: 'It opened with warm water.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.replySent);
   });
 
   it('counts a reply as unsaved only when it has more than whitespace', async () => {

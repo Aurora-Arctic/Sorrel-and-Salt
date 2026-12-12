@@ -4,7 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TermsAgreement from '@/components/TermsAgreement';
 import type { TermsAgreementProps } from '@/components/TermsAgreement/types';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { server } from '../../support/msw/server';
 import { leavingAtEachLoad } from '../../support/location';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -151,6 +157,16 @@ describe('TermsAgreement', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Agree & Continue' }));
 
     expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it('says the agreement was not recorded when the record got no answer', async () => {
+    mockGraphQLNoAnswer('AgreeToTerms');
+    renderAgreement();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Agree & Continue' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.termsAgreed);
     expect(assign).not.toHaveBeenCalled();
   });
 

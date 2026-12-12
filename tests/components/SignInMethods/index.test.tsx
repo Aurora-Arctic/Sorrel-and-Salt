@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import SignInMethods from '@/components/SignInMethods';
-import { GENERIC_FAILURE } from '@/lib/graphql-failure';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { GENERIC_LINK_ERROR, GENERIC_UNLINK_ERROR } from '@/lib/sign-in';
 import type { LinkedAccount, ProviderId } from '@/lib/types';
 
@@ -300,7 +300,7 @@ describe('SignInMethods', () => {
     await act(async () => fail(new Error('offline')));
 
     expect(again).not.toHaveAttribute('aria-disabled');
-    await expectCalloutUnder(again, GENERIC_FAILURE);
+    await expectCalloutUnder(again, NOT_DONE.signedOut);
   });
 
   it('asks before removing, naming the provider, and Cancel sends nothing', async () => {
@@ -429,7 +429,7 @@ describe('SignInMethods', () => {
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(GENERIC_UNLINK_ERROR));
   });
 
-  it('says the generic removal sentence when the removal cannot be reached, and clears it at the next press', async () => {
+  it('says the sign-in method was not removed when the removal got no answer, and clears it at the next press', async () => {
     unlinkAccountMock.mockRejectedValueOnce(new Error('offline'));
     unlinkAccountMock.mockReturnValueOnce(new Promise(() => {}));
     render(
@@ -444,7 +444,7 @@ describe('SignInMethods', () => {
     remove.focus();
 
     await removeAndConfirm(remove);
-    expect(await screen.findByRole('alert')).toHaveTextContent(GENERIC_UNLINK_ERROR);
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.signInMethodRemoved);
     expect(remove).toHaveFocus();
 
     await press(remove);

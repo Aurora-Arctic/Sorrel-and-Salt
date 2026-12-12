@@ -27,7 +27,12 @@ import type {
   SetCompendiumEntryShownMutationVariables,
 } from '@/gql/graphql';
 import { DEBOUNCE_MS } from '@/lib/debounce';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import {
   answer,
   expectAnswered,
@@ -455,6 +460,18 @@ describe('IngredientForm on the compendium', () => {
         await waitFor(() => expect(review).toHaveLength(1));
         expect(creates).toHaveLength(1);
         expect(review[0]).toEqual({ id: REVIEW_ID, reviewed: true });
+      });
+
+      it('says the review mark was not saved after the entry was, when the mark got no answer', async () => {
+        mockGraphQLNoAnswer('SetCompendiumEntryReviewed');
+        const saves = acceptUpdate();
+        renderForm({ entry: { id: ENTRY_ID, values: TESTWORT }, review: { reviewed: false } });
+
+        fireEvent.click(reviewSwitch());
+        press('Save Ingredient');
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.reviewMarkAfterSave);
+        expect(saves).toHaveLength(1);
       });
 
       it('is not sent when it was left as the page had it', async () => {

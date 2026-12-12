@@ -10,7 +10,12 @@ import type {
   DeclineInvitationByIdMutationVariables,
 } from '@/gql/graphql';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 
 // claude-docs/components/received-invitations.md
@@ -197,6 +202,35 @@ describe('ReceivedInvitations', () => {
       'Decline the invitation to Fixture Coven',
     );
     expect(declineFor('Fixture Coven')).toBeEnabled();
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not accepted under Accept when the accept got no answer', async () => {
+    mockGraphQLNoAnswer('AcceptInvitationById');
+    show();
+    const button = acceptFor('Fixture Coven');
+
+    act(() => button.focus());
+    fireEvent.click(button);
+
+    const said = await expectRefusalUnder(button, 'Accept the invitation to Fixture Coven');
+    expect(said).toContain(NOT_DONE.invitationAccepted);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not declined under Decline when the decline got no answer', async () => {
+    mockGraphQLNoAnswer('DeclineInvitationById');
+    show();
+    fireEvent.click(declineFor('Fixture Coven'));
+    const dialog = await screen.findByRole('dialog');
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Decline' }));
+
+    const said = await expectRefusalUnder(
+      declineFor('Fixture Coven'),
+      'Decline the invitation to Fixture Coven',
+    );
+    expect(said).toContain(NOT_DONE.invitationDeclined);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 });

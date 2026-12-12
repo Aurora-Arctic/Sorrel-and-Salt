@@ -11,7 +11,8 @@ import type {
 import { EMPTY_VALUES, ingredientResolver } from '@/components/IngredientForm/values';
 import type { IngredientSummaryQuery, IngredientSummaryQueryVariables } from '@/gql/graphql';
 import { renderWithQuery } from '../../support/render-with-query';
-import { mockGraphQLError, mockGraphQLQuery } from '../../support/msw/graphql';
+import { mockGraphQLError, mockGraphQLNoAnswer, mockGraphQLQuery } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { WORKSPACE_ID } from '../../support/msw/ingredient-lookups';
 
 // Panel open and shut is Combobox's (tests/components/Combobox/index.test.tsx, "with a summary").
@@ -151,5 +152,16 @@ describe('a substitute list’s chips', () => {
     fireEvent.click(within(summary()).getByRole('button', { name: 'Try Again' }));
     await waitFor(() => expect(fact('Classification')).toHaveTextContent('Botanical'));
     expect(within(summary()).queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('says the ingredient was not loaded when the read got no answer', async () => {
+    mockGraphQLNoAnswer('IngredientSummary');
+    renderSubstitutes();
+
+    fireEvent.click(opener());
+
+    expect(await within(summary()).findByRole('alert')).toHaveTextContent(
+      NOT_DONE.ingredientLoaded,
+    );
   });
 });

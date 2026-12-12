@@ -8,6 +8,7 @@ import { mirrorKey, readMirror, writeMirror } from '@/lib/autosave';
 import { ViewerIdProvider } from '@/lib/viewer-id';
 import { server } from '../../support/msw/server';
 import { graphqlLink, mockGraphQLError } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { renderInModal } from '../../support/discard-guard';
@@ -186,6 +187,21 @@ describe('a save that does not get through', () => {
       ).toBeNull(),
     );
     expect(screen.queryByText(/Could not save\./)).toBeNull();
+  });
+
+  it('says the ingredient was not saved when the save got an answer with nothing in it', async () => {
+    server.use(
+      graphqlLink.mutation(
+        'UpdateWorkspaceIngredient',
+        () => new HttpResponse(null, { status: 502 }),
+      ),
+    );
+    renderForm({ entry: OPENED });
+
+    type('Name', 'Mockwort');
+    await wait(3100);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.ingredientSaved);
   });
 });
 

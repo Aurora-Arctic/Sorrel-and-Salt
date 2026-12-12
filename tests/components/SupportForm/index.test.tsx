@@ -7,7 +7,12 @@ import type {
   SendSupportRequestMutation,
   SendSupportRequestMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const subject = () => screen.getByRole('textbox', { name: /Subject/ });
 const message = () => screen.getByRole('textbox', { name: /Message/ });
@@ -343,6 +348,16 @@ describe('SupportForm', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(subject()).toHaveValue(' Cannot read the menu ');
     await waitFor(() => expect(send()).toBeEnabled());
+  });
+
+  it('says the request was not sent when the send got no answer', async () => {
+    mockGraphQLNoAnswer('SendSupportRequest');
+    render(<SupportForm path="/a" />);
+    fillForm();
+    fireEvent.click(send());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.requestSent);
+    expect(subject()).toHaveValue(' Cannot read the menu ');
   });
 
   it('closes from Cancel and, once sent, from Done', async () => {

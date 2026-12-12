@@ -6,7 +6,8 @@ import UserDetail from '@/components/UserDetail';
 import type { UserDetailProps, UserDetailUser } from '@/components/UserDetail/types';
 import { PRIMARY_ADMIN_REFUSAL } from '@/lib/primary-admin';
 import { announced } from '../../support/click-feedback';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { NOT_DONE } from '../../support/failure-sentences';
 import { router } from '../../support/next-navigation';
 
 // claude-docs/components/user-detail.md
@@ -146,6 +147,26 @@ describe('UserDetail coven creation', () => {
     expect(calls).toEqual([{ userId: BO.id, note: 'Runs the Tuesday circle' }]);
     expect(announced()).toContain(BO.name);
   });
+
+  it('says coven creation was not approved when the approval got no answer', async () => {
+    mockGraphQLNoAnswer('GrantWorkspaceCreation');
+    renderDetail();
+
+    fireEvent.click(approve());
+    fireEvent.click(within(asking('Bo Fixturewort')).getByRole('button', { name: 'Approve' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.creationApproved);
+  });
+
+  it('says coven creation was not revoked when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeWorkspaceCreation');
+    renderDetail({ user: { ...BO, canCreateWorkspace: true } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Revoke approval for Bo Fixturewort' }));
+    fireEvent.click(within(asking('Bo Fixturewort')).getByRole('button', { name: 'Revoke' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.creationRevoked);
+  });
 });
 
 describe('UserDetail site role', () => {
@@ -194,6 +215,17 @@ describe('UserDetail site role', () => {
     await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
     expect(calls).toEqual([{ userId: BO.id, role: 'admin', note: 'Curates the celestial bodies' }]);
     expect(announced()).toContain(BO.name);
+  });
+
+  it('says the role was not changed when the change got no answer', async () => {
+    mockGraphQLNoAnswer('SetUserRole');
+    renderDetail({ user: { ...BO, emailVerified: true } });
+
+    fireEvent.click(changeRole('Bo Fixturewort'));
+    fireEvent.click(screen.getByRole('radio', { name: /^Curator/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Promote' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NOT_DONE.roleChanged);
   });
 
   it('demotes a keeper to a curator with no reason', async () => {

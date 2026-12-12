@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { router } from '../../support/next-navigation';
 import DeleteWorkspaceButton from '@/components/DeleteWorkspaceButton';
 import { expectRefusalUnder } from '../../support/click-feedback';
+import { NOT_DONE } from '../../support/failure-sentences';
 
 const { graphqlRequest } = vi.hoisted(() => ({ graphqlRequest: vi.fn() }));
 vi.mock('@/lib/graphql-client', () => ({ graphqlRequest }));
@@ -39,12 +40,16 @@ describe('DeleteWorkspaceButton', () => {
     expect(graphqlRequest).toHaveBeenCalledWith(expect.anything(), { workspaceId: ID });
   });
 
-  it('stays on the page and says why under the button when the service refuses', async () => {
-    graphqlRequest.mockRejectedValue(new Error('Forbidden'));
+  it('stays on the page and says the coven was not deleted under the button when the request got no answer', async () => {
+    graphqlRequest.mockRejectedValue(new TypeError('Failed to fetch'));
 
     await openAndConfirm();
 
-    await expectRefusalUnder(screen.getByRole('button', { name: 'Delete Coven' }), 'Delete Coven');
+    const said = await expectRefusalUnder(
+      screen.getByRole('button', { name: 'Delete Coven' }),
+      'Delete Coven',
+    );
+    expect(said).toContain(NOT_DONE.covenDeleted);
     expect(router.replace).not.toHaveBeenCalled();
   });
 });
