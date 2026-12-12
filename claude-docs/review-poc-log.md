@@ -191,7 +191,7 @@ Rule: keep if there is no more than 1 wrong failure in 10 top-layer gate runs, a
 - Lower layers merged alone: 0.
 - Gate runs: across the 12 stacks, 124 runs completed (183 runs minus 59 cancelled), against 169 runs if every layer had run the full gate on every push. Run minutes were 2,302, against about 2,906 for that case (heuristic).
 - Billable minutes: 0, because the repository is public and no private run exists. The saving is run time, not money.
-- Finding: 43 of 146 runs on lower layers ran the full gate. The most likely cause is that GitHub attaches a pull request to its stack after the pull request opens, so the first run saw no stack. This was not checked run by run.
+- Finding: 43 of 146 runs on lower layers ran the full gate. All 43 ran on 2026-12-09, between 05:49 and 23:40 UTC. Three of their logs were read, and each shows the stack step finding no stack in the event, so it gave the run the full gate. On that day the gate read the stack only from the event, and GitHub often sends the event before it adds the pull request to its stack. MB.305, merged on 2026-12-10, starts a run when a pull request joins its stack and asks GitHub's API when the event carries none (`claude-docs/ci/aggregating-workflows.md`). No lower-layer run has happened since, so the fix has not yet been seen on a live stack.
 
 ### Tests-first layer: keep
 
@@ -255,11 +255,11 @@ Rule: keep if the graph was consulted on at least 1 in 4 reviews.
 | #1971             | M17.20 | 5      | 6         | 0         | 6    | 0     | 119         | 6                  | 94                                |
 | All 12            |        | 87     | 183       | 59        | 80   | 103   | 2,302       | 169                | 2,906                             |
 
-Top-only saved minutes in 7 of the 12 stacks and in total: 2,302 run minutes against about 2,906 for one full run per layer per push, about 600 minutes (heuristic). The comparison uses the mean length of the top layer's completed runs, so it is a scale, not a measurement. In stacks where lower layers ran the full gate anyway, the saving is small or negative.
+Top-only saved minutes in 7 of the 12 stacks and in total: 2,302 run minutes against about 2,906 for one full run per layer per push, about 600 minutes (heuristic). The comparison uses the mean length of the top layer's completed runs, so it is a scale, not a measurement. In stacks where lower layers ran the full gate anyway, the saving is small or negative; those runs came from the stack-step fault above, since fixed, so the saving understates what the gate does now.
 
 ## Follow-on tasks
 
-Each part to drop gets a task. The task ids are to be minted after the owner confirms. Nothing is removed in the task that wrote this document.
+Each part to drop is removed by its own task, or, on the owner's call, in the pull request that wrote this document.
 
-- **Remove the impact graph.** Task id: to be minted. Rollback, from the Rollback table in `review-workflow.md`: revert the pull request that added it, which takes out the `review:affected` script in `package.json`, `scripts/review-affected.mjs` and `scripts/review-affected.d.mts`, `.dependency-cruiser.cjs`, the `dependency-cruiser` dev dependency, and their tests `tests/scripts/review-affected.test.ts` and `tests/dependency-cruiser-config.test.ts`. Also remove the text of step 5 and the impact-graph rows from `review-workflow.md` and `commands.md`.
-- **Remove difftastic.** Task id: to be minted. Rollback: take difftastic out of the `review-tools` stage of `Docker/Dockerfile.node`, which includes the `git dft` alias written to `/etc/gitconfig`, and its mention in `.devcontainer/docker-compose.yml`, and fix the check in `tests/guards/download-checks.test.ts`. Remove the `git dft` text from step 7 of `review-workflow.md` and from `commands.md`.
+- **Remove the impact graph.** Awaiting the owner's decision. Rollback, from the Rollback table in `review-workflow.md`: revert the pull request that added it, which takes out the `review:affected` script in `package.json`, `scripts/review-affected.mjs` and `scripts/review-affected.d.mts`, `.dependency-cruiser.cjs`, the `dependency-cruiser` dev dependency, and their tests `tests/scripts/review-affected.test.ts` and `tests/dependency-cruiser-config.test.ts`. Also remove the text of step 5 and the impact-graph rows from `review-workflow.md` and `commands.md`.
+- **Remove difftastic.** Done in the pull request that wrote this document, by the owner's call. It took difftastic and the `git dft` alias out of `Docker/Dockerfile.node`, its mention out of `.devcontainer/docker-compose.yml`, and the `git dft` text out of `review-workflow.md`, `commands.md`, and `docker.md`, and lowered the download count in `tests/guards/download-checks.test.ts`.
