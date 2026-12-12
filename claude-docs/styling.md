@@ -204,6 +204,17 @@ Cormorant Unicase for display, Lexend for body — both SIL Open Font License 1.
 - **A followed link takes the body ink**, from a `:visited` inside `:where()`, so any class-level link colour still wins ("Buttons").
 - **A heading gathers four text roles**, all in `typography-base`: the `.eyebrow` above it, naming the section it sits in; `.meta`, a caption-size muted line tight under it (a formal name and form, a date, a count); `.binomial`, the italic of a botanical, fungal or zoological binomial, which the component adds only for those nomenclatures, since mineral and chemical names are set upright (`src/modules/ingredients/schema/ingredient-enums.ts`); and `.lede`, the muted sentence or two saying what the section is for, at body size because it is read. Wrapped in `.header`, the gap alone spaces them: `.header` zeroes its children's margins, because flex margins never collapse and a heading's bottom margin would otherwise add to the gap.
 
+## The wordmark
+
+The wordmark is the name, "Sorrel & Salt", set in Cormorant Unicase. Four rules hold wherever it is set, on the site, in print, and on a social profile:
+
+- **Set it in chalk on soot or in iron gall on parchment.** Use no other pairing.
+- **Keep clear space round it equal to the height of its capital S.**
+- **Do not stretch, outline, tilt, or add a shadow to it.**
+- **Do not set the name in Lexend where it stands alone as a title.**
+
+The site has no mark apart from the wordmark, and no favicon. Both are decided in a task of their own on the Sorrel & Salt V1.Next Project.
+
 ## Spacing
 
 Every margin, padding and gap takes a step from `space()`, eight steps on a 0.25rem base: 0.25, 0.5, 0.75, 1, 1.5, 2, 3 and 4rem. `space(4)` is 1rem. An unknown step fails to compile. The few lengths between steps (0.375, 0.625, 1.25rem) fold into a neighbour when their section is designed.
