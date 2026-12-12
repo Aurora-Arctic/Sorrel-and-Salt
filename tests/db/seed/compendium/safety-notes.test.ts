@@ -61,11 +61,6 @@ const TOXIC_EXCEPTIONS: readonly ToxicException[] = [
   exception('chemical/saltpetre-potassium-nitrate', 'entry', 'toxic fumes in a fire'),
   exception('botanical/fig-ficus-carica', 'entry', 'a listing in a database of poisonous plants'),
   exception(
-    'botanical/boneset-eupatorium-perfoliatum',
-    'entry',
-    'a listing in a database of poisonous plants',
-  ),
-  exception(
     'zoological/honey-apis-mellifera',
     'Honey',
     'poisoning from the nectar of particular plants',
