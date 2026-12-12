@@ -30,7 +30,7 @@ const FAQ: string[] = [
 
 /** The one article each widget lives in; every other page that needs it points there. */
 const WIDGET_HOMES: Record<string, string> = {
-  'role-permission-table': 'Steward, Practitioner and Observer',
+  'role-permission-table': 'Steward, Practitioner, and Observer',
   'autosave-status': 'Your Spell Saves Itself',
   'invitation-refusals': 'My Invitation Link Does Not Work',
   'unit-converter': 'I Cannot Convert a Unit',
@@ -68,7 +68,7 @@ const SECTIONS: { title: string; audience: Audience; children: (string | Expecte
     title: 'Your Coven',
     audience: 'public',
     children: [
-      'Steward, Practitioner and Observer',
+      'Steward, Practitioner, and Observer',
       'Create a Coven',
       'Invite Someone',
       "Pause and Lift a Member's Access",
@@ -94,7 +94,7 @@ const SECTIONS: { title: string; audience: Audience; children: (string | Expecte
       'Build a Spell',
       'Steps and Units',
       'Intent Against Derived Categories',
-      'Drafts, Private and Shared',
+      'Drafts, Private, and Shared',
       'Duplicate a Spell',
       'Find and Preview Spells',
       'Your Spell Saves Itself',
@@ -139,7 +139,7 @@ const SECTIONS: { title: string; audience: Audience; children: (string | Expecte
   {
     title: 'Curating a Compendium Entry',
     audience: 'staff',
-    children: ['Source an Entry With References', 'Formal Names, Common Names and Needs-Review'],
+    children: ['Source an Entry With References', 'Formal Names, Common Names, and Needs-Review'],
   },
   { title: 'Vocabularies and Categories', audience: 'staff', children: [] },
   {
@@ -169,7 +169,7 @@ const SECTIONS: { title: string; audience: Audience; children: (string | Expecte
     audience: 'keeper',
     children: [
       'The Help Article Form',
-      'Audiences, Parents and Sub Pages',
+      'Audiences, Parents, and Sub Pages',
       'Slugs and Addresses',
       'Who Reads What',
     ],

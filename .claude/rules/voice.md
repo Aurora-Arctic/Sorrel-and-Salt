@@ -32,7 +32,6 @@ Each of these has one home. Read it there.
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
 
 ## Sourced

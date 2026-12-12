@@ -118,8 +118,8 @@ test('the Card Sign-Ups tab is empty until a card is accepted, offers no CSV whi
 
   await expect(page.getByRole('button', { name: /Download CSV/ })).toBeDisabled();
 
-  await page.getByRole('searchbox', { name: 'Name, Email or Batch' }).fill('nobody');
-  await page.getByRole('searchbox', { name: 'Name, Email or Batch' }).press('Enter');
+  await page.getByRole('searchbox', { name: 'Name, Email, or Batch' }).fill('nobody');
+  await page.getByRole('searchbox', { name: 'Name, Email, or Batch' }).press('Enter');
   await expect(page).toHaveURL(/query=nobody/);
   await expect(page.getByText(/No sign-ups match/)).toBeVisible();
   // Sweep gap: a search with no matching sign-ups

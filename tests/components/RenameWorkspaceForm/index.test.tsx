@@ -166,4 +166,15 @@ describe('RenameWorkspaceForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(COVEN_NOT_RENAMED);
     expect(router.push).not.toHaveBeenCalled();
   });
+
+  it('says the coven was not renamed when the request got no answer, and goes nowhere', async () => {
+    mockGraphQLNoAnswer('RenameWorkspace');
+    renderForm();
+
+    fireEvent.change(nameField(), { target: { value: 'Fixture Renamed' } });
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(COVEN_NOT_RENAMED);
+    expect(router.push).not.toHaveBeenCalled();
+  });
 });
