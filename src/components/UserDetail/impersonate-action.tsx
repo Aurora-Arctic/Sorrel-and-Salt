@@ -6,7 +6,7 @@ import Notice from '../Notice';
 import {
   IMPERSONATION_LANDING,
   impersonationQuestion,
-  impersonationRefusal,
+  IMPERSONATION_REFUSAL,
   sendImpersonation,
 } from '../UserList/impersonation';
 import type { UserDetailUser } from './types';
@@ -59,7 +59,7 @@ const ImpersonateAction = ({ user }: { user: UserDetailUser }): ReactElement => 
         onKeep={() => setAsked(false)}
         onRefused={() => {
           setAsked(false);
-          setFailure(impersonationRefusal(user.name));
+          setFailure(IMPERSONATION_REFUSAL);
         }}
       />
     </>

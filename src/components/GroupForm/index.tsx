@@ -7,7 +7,7 @@ import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphql } from '@/lib/graphql-document';
 import { HEX_COLOR } from '../../lib/contrast';
 import { graphqlRequest, saveRequest } from '../../lib/graphql-client';
-import { readGraphqlIssues } from '../../lib/graphql-failure';
+import { notDone, readGraphqlIssues } from '../../lib/graphql-failure';
 import { pairedColor } from '../../lib/group-colors';
 import { capitalise, plural } from '../../lib/text';
 import type { GroupColorColumn } from '../../lib/types';
@@ -272,6 +272,7 @@ const GroupForm = ({
     save: (input) => spec.save(input, group?.id),
     onDone,
     asking: step.at !== 'idle',
+    fallback: notDone('The group', 'saved'),
     toField: ({ path: [field, ...rest] }) =>
       rest.length === 0 && isField(field) ? field : undefined,
   });

@@ -19,7 +19,7 @@ import {
 import { DiscardQuestion, RouteModal, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import MintedCards from './minted';
-import { fieldMessage } from '../../lib/graphql-failure';
+import { fieldMessage, notDone } from '../../lib/graphql-failure';
 import type { MintedBatch } from './types';
 import {
   CARDS_PER_SHEET,
@@ -128,15 +128,18 @@ const MintFields = ({ close }: MintFieldsProps): ReactElement => {
       setFailure({});
       return;
     }
-    await send(async () => {
-      const answer = await graphqlRequest(CreateInvitationCardsDocument, {
-        sheets: wanted,
-        expiresAt: expiryOf(day),
-        beta,
-        note: note.trim() || undefined,
-      });
-      setMinted(answer.createInvitationCards);
-    });
+    await send(
+      async () => {
+        const answer = await graphqlRequest(CreateInvitationCardsDocument, {
+          sheets: wanted,
+          expiresAt: expiryOf(day),
+          beta,
+          note: note.trim() || undefined,
+        });
+        setMinted(answer.createInvitationCards);
+      },
+      notDone('The cards', 'minted', { plural: true }),
+    );
   }
 
   if (minted) {

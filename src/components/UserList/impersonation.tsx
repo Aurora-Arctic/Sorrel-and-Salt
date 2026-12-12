@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { impersonateUser } from '../../lib/auth-client';
+import { notDone } from '../../lib/graphql-failure';
 
 // What Impersonate says and sends, once, for the two places that offer
 // it: the users list's row button and the user modal's action. One
@@ -14,8 +15,7 @@ export const impersonationQuestion = (name: string): ReactElement => (
   </>
 );
 
-export const impersonationRefusal = (name: string): string =>
-  `You couldn't impersonate ${name}. Please try again.`;
+export const IMPERSONATION_REFUSAL = notDone('The impersonation', 'started');
 
 /** Starts the impersonation. Better Auth answers a refusal rather than throwing it, so this throws it. */
 export async function sendImpersonation(userId: string): Promise<void> {

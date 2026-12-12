@@ -4,6 +4,7 @@ import { usePendingNavigation } from '../../lib/navigation';
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import Notice from '../Notice';
@@ -33,6 +34,7 @@ const STATES = {
       'Keeper changes are paused.',
     label: 'Resume Keeper Changes',
     done: 'Keeper changes are resumed.',
+    fallback: notDone('Keeper changes', 'resumed', { plural: true }),
     busy: 'Resuming',
     // Red and full size like Pause, so the control
     // keeps its look as it flips.
@@ -43,6 +45,7 @@ const STATES = {
     state: undefined,
     label: 'Pause Keeper Changes',
     done: 'Keeper changes are paused.',
+    fallback: notDone('Keeper changes', 'paused', { plural: true }),
     busy: 'Pausing',
     // Big and red: it stops every other keeper.
     buttonClass: 'btn btn--destructive',
@@ -59,6 +62,7 @@ const PauseControl = ({ paused, canToggle }: PauseControlProps): ReactElement =>
   const copy = STATES[paused ? 'paused' : 'open'];
   const { anchorRef, run, pending, announce, feedback } = useGuardedAction({
     name: copy.label,
+    fallback: copy.fallback,
     action: async () => {
       await copy.send();
       announce(copy.done);
@@ -108,6 +112,7 @@ const PauseControl = ({ paused, canToggle }: PauseControlProps): ReactElement =>
           confirmClass={copy.buttonClass}
           announcement={copy.done}
           send={copy.send}
+          fallback={copy.fallback}
         />
       )}
     </div>

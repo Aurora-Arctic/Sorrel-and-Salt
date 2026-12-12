@@ -3,6 +3,7 @@
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { ADMIN_CHANGES_PAUSED_REFUSAL, PRIMARY_ADMIN_REFUSAL } from '../../lib/primary-admin';
 import type { UserRole } from '../../lib/session';
 import { RadioGroupField } from '../Field';
@@ -92,6 +93,7 @@ const RoleControl = ({
       inModal={inModal}
       refusalInModal="callout"
       send={(note) => graphqlRequest(SetUserRoleDocument, { userId, role: chosen, note })}
+      fallback={notDone('The role', 'changed')}
     />
   );
 };

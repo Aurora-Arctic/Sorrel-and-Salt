@@ -8,7 +8,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, saveRequest } from '../../lib/graphql-client';
-import { heldByOf } from '../../lib/graphql-failure';
+import { heldByOf, notDone } from '../../lib/graphql-failure';
 import { PendingLink } from '../../lib/navigation';
 import type { HeldBy } from '../../lib/types';
 import { compendiumHref } from '../CompendiumList/href';
@@ -320,6 +320,7 @@ const GroupedValueForm = ({
 }: GroupedValueFormProps): ReactElement => {
   const id = useId();
   const spec = KINDS[kind];
+  const thing = `The ${LIST_KINDS[kind].noun}`;
   const { noun, group, deleteNote, renameNote } = spec;
   const methods = useForm<GroupedValueValues>({
     defaultValues: value
@@ -350,6 +351,7 @@ const GroupedValueForm = ({
     save: (input) => spec.save(input, value?.id),
     onDone,
     asking: confirming,
+    fallback: notDone(thing, 'saved'),
     toField: ({ path: [key, ...rest] }) => {
       if (key === 'otherNames' && typeof rest[0] === 'number') {
         return `folkNames.${rest[0]}.value` as const;
@@ -477,6 +479,7 @@ const GroupedValueForm = ({
             }
             busy={remove.isPending}
             onConfirm={confirmDelete}
+            fallback={notDone(thing, 'deleted')}
             onKeep={() => setConfirming(false)}
             onRefused={(refusal, error) => {
               setConfirming(false);
