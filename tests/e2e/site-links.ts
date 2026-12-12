@@ -30,3 +30,21 @@ export async function expectSiteLink(page: Page, name: string | RegExp): Promise
   // Closes the menu a narrow bar opened; the Escape key reaches nothing where the nav is in the bar.
   if (!(await siteNavInBar(page))) await page.keyboard.press('Escape');
 }
+
+/**
+ * A link in the Curator or Keepers section nav. The nav keeps its later tabs behind More when the row
+ * is too narrow for them, so this opens More when the link is not in the row. Call it once per link.
+ */
+export async function sectionNavLink(
+  page: Page,
+  navName: 'Curator' | 'Keepers',
+  name: string,
+): Promise<Locator> {
+  const nav = page.getByRole('navigation', { name: navName });
+  const inRow = nav.getByRole('link', { name, exact: true }).filter({ visible: true });
+  const more = nav.getByRole('button', { name: 'More', exact: true });
+  // The row is fitted after the first paint, so wait for it to settle on one of the two.
+  await expect.poll(async () => (await inRow.count()) > 0 || (await more.isVisible())).toBe(true);
+  if ((await inRow.count()) === 0) await more.click();
+  return inRow.first();
+}

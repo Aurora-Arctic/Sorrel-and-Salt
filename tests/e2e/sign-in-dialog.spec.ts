@@ -66,8 +66,9 @@ test.describe('the sign-in dialog', () => {
     test.skip(isMobile, 'Mouse wheel is not supported in mobile WebKit');
     await page.goto('/help/glossary?x=1');
     await page.mouse.wheel(0, 400);
-    // The wheel scrolls in a later frame; a reading before it would compare 0 with 0 and prove nothing.
-    await page.waitForFunction(() => window.scrollY > 0);
+    // The wheel scrolls in a later frame, and the root scrolls smoothly, so a reading before the wheel's whole
+    // distance is in would compare a point mid-scroll with the end of it (WebKit read 279, then 400).
+    await page.waitForFunction((distance) => window.scrollY === distance, 400);
     const at = await scrolled(page);
     const signIn = page.getByRole('banner').getByRole('link', { name: 'Sign In' });
     const dialog = page.getByRole('dialog', { name: 'Sign In' });
