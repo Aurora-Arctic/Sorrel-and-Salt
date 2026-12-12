@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Verbascum thapsus
 toxic: true
-safetyNotes: Kynes says the seeds and roots are toxic if ingested. The AHPA handbook (Safety Class 1) says the small hairs on the leaf may cause mechanical irritation in the mouth and throat if they are not filtered out of extracts before they are taken.
+safetyNotes: Kynes says the seeds and roots are toxic if ingested. The AHPA handbook says the small hairs on the leaf may cause mechanical irritation in the mouth and throat if they are not filtered out of extracts before they are taken.
 elements:
   - fire
 celestialBodies:

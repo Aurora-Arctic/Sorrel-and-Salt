@@ -53,7 +53,7 @@ variants:
         supports:
           - form
   - form: Nail
-    description: Iron nails carry several uses of the metal on their own. Cunningham describes old nails, warmed and pushed into a white candle, for a protection rite; a horseshoe nail bent into a ring for luck and healing; and a found horseshoe nail driven into a fireplace to call back something stolen. He records Scots pushing nails into food in a house of death, and Romans driving nails into their walls against plague. Wikipedia says nails go into witch bottles with urine and pins, and that bottles have been dug up in England and America. Wikipedia says that in Hoodoo iron nails were found in bundles left by enslaved people, and that researchers think they were meant to guard against whipping.
+    description: Iron nails alone carry several uses of the metal. Cunningham describes old nails, warmed and pushed into a white candle, for a protection rite; a horseshoe nail bent into a ring for luck and healing; and a found horseshoe nail driven into a fireplace to call back something stolen. He records Scots pushing nails into food in a house of death, and Romans driving nails into their walls against plague. Wikipedia says nails go into witch bottles with urine and pins, and that such bottles have been dug up in England and America. Wikipedia says that in Hoodoo iron nails were found in bundles left by enslaved people, and that researchers think they were meant to guard against whipping.
     references:
       - source: cunningham-crystals
         locator: pp. 159–160

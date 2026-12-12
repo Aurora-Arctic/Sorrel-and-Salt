@@ -175,7 +175,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: Fully ripe beechmast holds seventeen to twenty per cent oil, of the kind that does not dry, and Grieve names this oil as the part of the tree used. It was pressed in nineteenth-century England for cooking and lamps, is used on the Continent for cooking and burning, and in Silesia stood in for butter; the pressed cake fed cattle. Beechnut oil is still sold.
+    description: Fully ripe beechmast holds 17 to 20% oil, of the kind that does not dry, and Grieve names this oil as the part of the tree used. It was pressed in nineteenth-century England for cooking and lamps, is used on the Continent for cooking and burning, and in Silesia stood in for butter; the pressed cake fed cattle. Beechnut oil is still sold.
     references:
       - source: grieve-beech
         nameBasis: unaudited

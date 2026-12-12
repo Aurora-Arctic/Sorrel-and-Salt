@@ -101,7 +101,7 @@ variants:
   - form: Root
     description: The thick, whitish root entered English medicine only in 1860, as the base of a pain-relieving liniment. In Bukovina, in the Carpathians, a girl wishing to grow more attractive would dig up a root on a Shrovetide Sunday, leave bread, salt, and brandy in its place, and carry it home on her head, telling no one what it was.
     toxic: true
-    safetyNotes: The root is the most poisonous part of the plant, holding up to about 1.3 per cent tropane alkaloids by fresh weight.
+    safetyNotes: The root is the most poisonous part of the plant, holding up to about 1.3% tropane alkaloids by fresh weight.
     references:
       - source: grieve-nightshade-deadly
         nameBasis: unaudited

@@ -119,7 +119,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: Allspice oil is distilled from the fruit, which holds three to four and a half per cent of it. Grieve describes a yellow to yellowish-red liquid that darkens as it is kept, smelling much like oil of cloves, and made up largely of eugenol, sixty to seventy-five per cent. It has been used to scent soap and, two or three drops on sugar, as an old remedy for wind.
+    description: Allspice oil is distilled from the fruit, which holds 3 to 4.5% of it. Grieve describes a yellow to yellowish-red liquid that darkens as it is kept, smelling much like oil of cloves, and made up largely of eugenol, 60 to 75%. It has been used to scent soap and, two or three drops on sugar, as an old remedy for wind.
     references:
       - source: grieve-allspice
         nameBasis: resolved

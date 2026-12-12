@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Myrica cerifera
 toxic: true
-safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA safety class 1; excessive doses of bayberry may cause vomiting.
+safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA says excessive doses of bayberry may cause vomiting.
 folkNames:
   - Wax Myrtle
   - Candle Berry

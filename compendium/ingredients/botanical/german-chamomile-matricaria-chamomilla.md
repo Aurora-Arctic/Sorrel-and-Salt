@@ -109,7 +109,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: The flowers hold between 0.3 and 1.5 per cent essential oil, distilled mostly from fresh flower buds and stalks. Chamazulene turns it blue, which is why the plant is also called blue chamomile, and bisabolol makes up as much as a third of it.
+    description: The flowers hold between 0.3 and 1.5% essential oil, distilled mostly from fresh flower buds and stalks. Chamazulene turns it blue, which is why the plant is also called blue chamomile, and bisabolol makes up as much as a third of it.
     colours:
       - blue
     references:

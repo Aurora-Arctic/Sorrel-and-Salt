@@ -73,7 +73,7 @@ references:
       - folkNames
 variants:
   - form: Seed
-    description: What is sold as seed is botanically the whole fruit, a black achene. It holds roughly four to six per cent silymarin, almost all of it in the outer coat, and it is the part from which standardised extracts are made.
+    description: What is sold as seed is botanically the whole fruit, a black achene. It holds roughly 4 to 6% silymarin, almost all of it in the outer coat, and it is the part from which standardised extracts are made.
     colours:
       - black
     references:

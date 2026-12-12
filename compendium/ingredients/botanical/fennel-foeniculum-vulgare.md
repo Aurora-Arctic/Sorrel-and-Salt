@@ -148,7 +148,7 @@ variants:
           - description
   - form: Oil
     description: The essential oil carries the aromatic compounds of the fruit, among them anethole and estragole, and a 2016 study found it insecticidal.
-    safetyNotes: Estragole makes up 5 to 10 per cent of fennel essential oil. AHPA advises that the essential oil and alcohol extracts of fennel should not be used during pregnancy or while nursing.
+    safetyNotes: Estragole makes up 5 to 10% of fennel essential oil. AHPA advises that the essential oil and alcohol extracts of fennel should not be used during pregnancy or while nursing.
     references:
       - source: kynes-plants
         locator: under "Fennel"

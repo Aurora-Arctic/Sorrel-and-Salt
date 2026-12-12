@@ -28,7 +28,7 @@ references:
       - safetyNotes
 variants:
   - form: Leaf
-    description: The dried leaves are opposite, about two inches long and red-brown, with a prominent midrib and small surface glands. They smell strongly and unpleasantly when crushed and yield about two per cent of an aromatic oil on distillation.
+    description: The dried leaves are opposite, about two inches long and red-brown, with a prominent midrib and small surface glands. They smell strongly and unpleasantly when crushed and yield about 2% of an aromatic oil on distillation.
     references:
       - source: grieve-boldo
         nameBasis: stated

@@ -56,7 +56,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: Steam distillation draws roughly 15 per cent of a volatile oil from the dried berries. In Victorian and Edwardian England the oil served as an antiseptic, and in 2000 it was named on a published list of ingredients found in cigarettes.
+    description: Steam distillation draws roughly 15% of a volatile oil from the dried berries. In Victorian and Edwardian England the oil served as an antiseptic, and in 2000 it was named on a published list of ingredients found in cigarettes.
     references:
       - source: wikipedia-piper-cubeba
         nameBasis: stated

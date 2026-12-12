@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Cornus officinalis
-safetyNotes: AHPA safety class 1 (can be safely consumed when used appropriately) and interaction class A (no clinically relevant interactions expected), for the fruit. No contraindications, drug or supplement interactions, adverse events, or side effects are known. Use with caution in persons with painful or difficult urination. No information on use in pregnancy or lactation was identified. The review found no concerns, but safety has not been conclusively established.
+safetyNotes: AHPA, writing of the fruit, says no contraindications, drug or supplement interactions, adverse events, or side effects are known. Use with caution in persons with painful or difficult urination. No information on use in pregnancy or lactation was identified. The review found no concerns, but safety has not been conclusively established.
 folkNames:
   - Zhūyú
   - Asiatic Dogwood

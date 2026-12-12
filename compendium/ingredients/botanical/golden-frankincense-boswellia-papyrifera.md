@@ -25,7 +25,7 @@ references:
       - canonicalName
 variants:
   - form: Resin
-    description: The resin forms semi-translucent yellow tears with a fresh scent of lemon and pine that is highly valued. Studies of the oleo-gum resin found it rich in octyl acetate, about 57 to 66 per cent, which gives the citrus note, with some n-octanol, the diterpenes incensole and incensyl acetate, and alpha-boswellic acid. It is one of only three Boswellia species confirmed to hold significant amounts of boswellic acids, with B. sacra and B. serrata.
+    description: The resin forms semi-translucent yellow tears with a fresh scent of lemon and pine that is highly valued. Studies of the oleo-gum resin found it rich in octyl acetate, about 57 to 66%, which gives the citrus note, with some n-octanol, the diterpenes incensole and incensyl acetate, and alpha-boswellic acid. It is one of only three Boswellia species confirmed to hold significant amounts of boswellic acids, with B. sacra and B. serrata.
     colours:
       - yellow
     references:
