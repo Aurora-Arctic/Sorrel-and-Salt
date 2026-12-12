@@ -133,9 +133,8 @@ variants:
           - toxic
           - safetyNotes
           - description
-seedUpdate: 76340142cab21824856736b192463e9435c15bf383a74cc21e302aaa06d161c8
 ---
 
 # Pennyroyal
 
-European pennyroyal is a mint of Europe, North Africa and the Middle East whose crushed leaves smell strongly like spearmint. Wikipedia says it is a traditional folk remedy and culinary herb, but is toxic to the liver and has caused some deaths. Cunningham calls it masculine, with Mars and fire, gives the deity Demeter, and lists strength, protection and peace. He says it placed in the shoe prevents weariness on a journey, worn it acts against the evil eye, and given to quarrelling couples it ends their fighting. Kynes adds Hecate and Persephone, and says it may be the mint of the drink used at the Eleusinian Mysteries. Both Cunningham and Kynes warn of its poison, and the hazards are set out in the safety notes.
+European pennyroyal is a mint of Europe, North Africa, and the Middle East whose crushed leaves smell strongly like spearmint. Wikipedia says it is a traditional folk remedy and culinary herb, but is toxic to the liver and has caused some deaths. Cunningham calls it masculine, with Mars and fire, gives the deity Demeter, and lists strength, protection, and peace. He says it placed in the shoe prevents weariness on a journey, worn it acts against the evil eye, and given to quarrelling couples it ends their fighting. Kynes adds Hecate and Persephone, and says it may be the mint of the drink used at the Eleusinian Mysteries. Both Cunningham and Kynes warn of its poison, and the hazards are set out in the safety notes.

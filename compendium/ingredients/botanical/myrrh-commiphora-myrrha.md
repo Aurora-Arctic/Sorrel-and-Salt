@@ -111,7 +111,7 @@ references:
       - description
 variants:
   - form: Resin
-    safetyNotes: 'The AHPA handbook rates myrrh gum resin Safety Class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Kynes calls myrrh a potential abortifacient, and Cunningham marks it not to be taken internally in pregnancy. Doses above 2 to 4 grams may irritate the kidneys and cause diarrhoea. Contact dermatitis and wider allergic reactions have been reported, and its bitter taste may bring on nausea and vomiting in people with sensitive stomachs. Its safety while breastfeeding has not been established.'
+    safetyNotes: 'The AHPA handbook rates myrrh gum resin Safety Class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner. Kynes calls myrrh a potential abortifacient, and Cunningham marks it not to be taken internally in pregnancy. Doses above 2 to 4 grams may irritate the kidneys and cause diarrhoea. Contact dermatitis and wider allergic reactions have been reported, and its bitter taste may bring on nausea and vomiting in people with sensitive stomachs. Its safety while breastfeeding has not been established.'
     references:
       - source: ahpa-safety
         locator: p. 255, which prints Commiphora myrrha (Nees) Engl.
@@ -155,13 +155,11 @@ variants:
         nameBasis: stated
         supports:
           - description
-seedUpdate: 643af99ca53a76a02616bf2342af2183e9f2cd596dca79e9a264047f6b9fb85e
-overwriteEditor: true
 ---
 
 # Myrrh
 
-Myrrh is the aromatic gum resin of Commiphora myrrha, a very spiny tree of the Burseraceae family that grows to about five metres, with a papery outer bark over a green inner layer. It is native to Somalia, Djibouti, Eritrea, the Somali regions of Ethiopia and Kenya, and Yemen and Oman, where it favours arid slopes and thin limestone soils; Somalia is now the largest producer. Cuts in the bark release a pale yellow resin that sets into reddish-brown tears, bitter and aromatic to the taste, which darken further with age. Several other Commiphora species yield resin sold under the same name. Myrrh has been traded for more than three thousand years. The Egyptians embalmed with it and burned it to Ra and in the temples of Isis; the Hebrew Bible puts it in the holy anointing oil and the temple incense, the Gospel of Matthew names it among the gifts of the Magi, and Orthodox, Catholic and Anglican churches still burn it and use it in preparing chrism. Greek myth has Adonis born from a myrrh tree, and medieval Europe burned it to drive out unwanted spirits. Magical practice seldom burns it alone, pairing it with frankincense to purify a space, bring peace, consecrate tools and amulets, and lend strength to healing and protective work; it is said to add power to any incense it joins.
+Myrrh is the aromatic gum resin of Commiphora myrrha, a very spiny tree of the Burseraceae family that grows to about five metres, with a papery outer bark over a green inner layer. It is native to Somalia, Djibouti, Eritrea, the Somali regions of Ethiopia and Kenya, and Yemen and Oman, where it favours arid slopes and thin limestone soils; Somalia is now the largest producer. Cuts in the bark release a pale yellow resin that sets into reddish-brown tears, bitter and aromatic to the taste, which darken further with age. Several other Commiphora species yield resin sold under the same name. Myrrh has been traded for more than three thousand years. The Egyptians embalmed with it and burned it to Ra and in the temples of Isis. The Hebrew Bible puts it in the holy anointing oil and the temple incense, and the Gospel of Matthew names it among the gifts of the Magi. Orthodox, Catholic, and Anglican churches still burn it and use it in preparing chrism. Greek myth has Adonis born from a myrrh tree, and medieval Europe burned it to drive out unwanted spirits. Magical practice seldom burns it alone, pairing it with frankincense to purify a space, bring peace, consecrate tools, and amulets, and lend strength to healing and protective work; it is said to add power to any incense it joins.
 
 #### Edit Notes for Claude
 
