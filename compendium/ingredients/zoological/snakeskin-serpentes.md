@@ -56,7 +56,7 @@ variants:
           - form
           - description
   - form: Specimen
-    description: 'A whole snake, dried or steeped. A formerly enslaved person in Missouri recorded that conjurers ground dried snakes and frogs into powders to work against people: one such powder, put in a jar and buried under a target’s steps, was said to bring pain to the legs of whoever walked over it. In Chinese culture, snake wine is made by steeping whole snakes, and traditional Chinese medicine holds that it has medicinal uses.'
+    description: 'A whole snake, dried or steeped. A formerly enslaved person in Missouri recorded that conjurers ground dried snakes and frogs into powders to work against people: one such powder, put in a jar and buried under a target's steps, was said to bring pain to the legs of whoever walked over it. In Chinese culture, snake wine is made by steeping whole snakes, and traditional Chinese medicine holds that it has medicinal uses.'
     references:
       - source: wikipedia-hoodoo-spirituality
         nameBasis: unaudited
