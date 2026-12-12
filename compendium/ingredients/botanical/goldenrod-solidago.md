@@ -121,7 +121,6 @@ variants:
         resolvedBy: wikipedia-solidago
         supports:
           - colours
-overwriteEditor: true
 ---
 
 # Goldenrod

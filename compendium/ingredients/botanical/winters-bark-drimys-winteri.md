@@ -54,7 +54,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Winter's Bark

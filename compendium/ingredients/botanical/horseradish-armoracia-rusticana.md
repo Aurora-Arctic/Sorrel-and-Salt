@@ -36,7 +36,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Horseradish

@@ -60,7 +60,6 @@ variants:
         resolvedBy: wikipedia-grains-of-paradise
         supports:
           - form
-overwriteEditor: true
 ---
 
 # Grains of Paradise

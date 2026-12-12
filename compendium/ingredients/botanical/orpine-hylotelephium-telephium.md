@@ -67,7 +67,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Orpine

@@ -122,7 +122,6 @@ variants:
           - description
           - toxic
           - safetyNotes
-overwriteEditor: true
 ---
 
 # Chinaberry

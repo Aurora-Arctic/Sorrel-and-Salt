@@ -84,7 +84,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Orchid

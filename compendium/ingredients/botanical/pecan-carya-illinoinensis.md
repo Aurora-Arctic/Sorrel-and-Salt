@@ -82,7 +82,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Pecan

@@ -55,7 +55,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Burnet Saxifrage

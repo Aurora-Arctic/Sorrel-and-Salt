@@ -113,7 +113,6 @@ variants:
         supports:
           - form
           - description
-overwriteEditor: true
 ---
 
 # Clove
