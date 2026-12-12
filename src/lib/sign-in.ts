@@ -96,7 +96,7 @@ export const UNCONFIRMED_EMAIL = "Your email address isn't confirmed yet.";
 /** What an unconfirmed person is told to do; the caller adds where the link leads. */
 export const CHECK_INBOX = `${UNCONFIRMED_EMAIL} Check your inbox for our message, or press Confirm Your Email to send a new one.`;
 
-export const GENERIC_SIGN_IN_ERROR = "We couldn't sign you in. Please try again.";
+export const GENERIC_SIGN_IN_ERROR = "We couldn't sign you in. Try again.";
 
 // Better Auth's own OAuth callback error codes (node_modules/better-auth/dist/oauth2/errors.mjs) plus providers' own. Every
 // sentence is ours: the callback's `error_description` is provider-controlled text and is never echoed.
@@ -107,9 +107,9 @@ const ERROR_MESSAGES: Record<string, string> = {
   oauth_provider_not_found: "That sign-in method isn't available right now.",
   issuer_missing: GENERIC_SIGN_IN_ERROR,
   issuer_mismatch: GENERIC_SIGN_IN_ERROR,
-  invalid_code: 'That sign-in expired. Please try again.',
-  nonce_binding_missing: 'That sign-in expired. Please try again.',
-  unable_to_get_user_info: "We couldn't get your details from the provider. Please try again.",
+  invalid_code: 'That sign-in expired. Try again.',
+  nonce_binding_missing: 'That sign-in expired. Try again.',
+  unable_to_get_user_info: "We couldn't get your details from the provider. Try again.",
   no_callback_url: GENERIC_SIGN_IN_ERROR,
   // One sentence whatever the cause: a lapsing unverified account holding the
   // address and a provider that never vouches over an existing row share the
@@ -123,7 +123,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   // and the email page asks (src/lib/auth.ts, `orPlaceholder`).
   // Reached only if a provider ever requires verification; none does today.
   email_not_verified: `${UNCONFIRMED_EMAIL} Open the link we emailed you, or change the address on your email page.`,
-  ...stateExpired('That sign-in expired, or was started in another tab. Please start again here.'),
+  ...stateExpired('That sign-in expired, or was started in another tab. Start again here.'),
   // A verification link opened from a signed-out browser (src/lib/auth.ts):
   // the link still works, so the sentence says to open it again.
   sign_in_to_verify:
@@ -158,7 +158,7 @@ const LINK_ERROR_MESSAGES: Record<string, string> = {
 };
 
 /** Also what SignInMethods shows when `/link-social` itself fails, before any redirect. */
-export const GENERIC_LINK_ERROR = "That sign-in method couldn't be added. Please try again.";
+export const GENERIC_LINK_ERROR = "That sign-in method couldn't be added. Try again.";
 
 export const linkErrorMessage = messageLookup(LINK_ERROR_MESSAGES, GENERIC_LINK_ERROR);
 
@@ -176,7 +176,7 @@ export const SIGN_OUT_FAILED = 'You were not signed out. Try again.';
 /** A removal that got no answer; a refusal with an unknown code keeps `GENERIC_UNLINK_ERROR`. */
 export const UNLINK_NOT_DONE = notDone('The sign-in method', 'removed');
 
-export const GENERIC_UNLINK_ERROR = "That sign-in method couldn't be removed. Please try again.";
+export const GENERIC_UNLINK_ERROR = "That sign-in method couldn't be removed. Try again.";
 
 const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, GENERIC_UNLINK_ERROR);
 
