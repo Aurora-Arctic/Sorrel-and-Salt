@@ -441,12 +441,14 @@ export function decide(item: SeedItem, state: PresentState, ctx: UpdateContext):
     // Forced with no baseline: `stored` stays null, so the entry goes on to
     // the mark check below as an edit, never a skip.
   }
-  // A matching hash: a row matching its file is skipped; one differing because a person worked on it is skipped quietly, as the file has not changed since.
+  // A matching hash: a row matching its file is skipped; one differing because a person worked on it is kept and named, as the file has not changed since.
   // Only the run's --force goes past that skip; the file's overwriteEditor does not. One differing with nobody's work on it is drift and goes on as a changed file does.
   if (stored === item.hash) {
     if (plan.differs.length === 0) return { adopt, outcome: { kind: 'skip' } };
     const worked = row.curatorReviewedAt !== null || touched(row) || touchedChild(state) !== null;
-    if (worked && !ctx.force) return { adopt, outcome: { kind: 'skip' } };
+    if (worked && !ctx.force) {
+      return { adopt, outcome: { kind: 'edited', differs: plan.differs } };
+    }
   }
   if (item.seedUpdate !== item.hash) {
     return { adopt, outcome: { kind: 'pending', differs: plan.differs } };
