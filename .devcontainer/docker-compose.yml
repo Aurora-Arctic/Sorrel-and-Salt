@@ -23,7 +23,7 @@ services:
     build:
       context: ..
       dockerfile: Docker/Dockerfile.node
-      # `development` plus the review tools (difftastic, Plannotator); its own
+      # `development` plus the review tools (Plannotator); its own
       # tag, so the `app` service keeps the plain `development` image.
       target: devcontainer
     image: sorrel-node:devcontainer

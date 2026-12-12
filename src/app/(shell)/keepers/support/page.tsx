@@ -11,7 +11,7 @@ import { readPauseState } from '../(people)/pause-state';
 import { readOpenedUser } from '../(people)/users/opened-user';
 import UserDialogHost from '../(people)/users/user-dialog-host';
 import { readSupportPlace } from './filter';
-import { readAssignees, readOpened, readRequests, readViewCounts } from './reads';
+import { readOpened, readRequests, readViewCounts } from './reads';
 import type { SupportRequestsCursor } from '@/components/SupportRequests/types';
 import type { SupportPageProps } from './types';
 
@@ -22,12 +22,11 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
   const { filter, cursor, request, user } = readSupportPlace(await searchParams);
   // The user modal is the Users page's own, for a keeper; a curator reaches nothing on the People pages.
   const userId = session.role === 'admin' ? user : undefined;
-  const [{ requests, pageInfo, position }, counts, opened, assignees, openedUser, adminChanges] =
+  const [{ requests, pageInfo, position }, counts, opened, openedUser, adminChanges] =
     await Promise.all([
       readRequests(session, filter, cursor.after, cursor.before),
       readViewCounts(session, filter),
       request ? readOpened(session, request) : undefined,
-      readAssignees(session),
       userId ? readOpenedUser(session, userId) : undefined,
       userId ? readPauseState(session) : undefined,
     ]);
@@ -52,7 +51,6 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
         position={position}
         {...pagerHrefs(pageInfo, (turn: SupportRequestsCursor) => supportHref(filter, turn))}
         opened={opened}
-        assignees={assignees}
       />
       {/* Rendered whatever the address opens, after the request's, so it opens on top of it and Close
           leaves the request. */}

@@ -87,12 +87,7 @@ const OPENED: SupportRequestDetailEntry = {
 
 const Page = ({ opened }: { opened?: SupportRequestDetailEntry }): ReactElement => (
   <WorkshopNavigation.Provider value={() => undefined}>
-    <SupportRequests
-      requests={REQUESTS}
-      viewer={{ id: ADMIN.id, role: 'admin' }}
-      assignees={[ADMIN, CURATOR]}
-      opened={opened}
-    />
+    <SupportRequests requests={REQUESTS} viewer={{ id: ADMIN.id, role: 'admin' }} opened={opened} />
   </WorkshopNavigation.Provider>
 );
 

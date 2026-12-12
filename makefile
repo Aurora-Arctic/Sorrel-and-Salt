@@ -270,17 +270,20 @@ docker-codegen: playwright-server-up
 # token); checkout-to-app resolves by remote ref, so act needs a clone at its
 # cache path; `-j` names the one job to run.
 ACT_IMAGE := sorrel-and-salt-testing:local
-ACT_CHECKOUT_CACHE := $(HOME)/.cache/act/Aurora-Arctic-Sorrel-and-Salt-.github-actions-checkout-to-app@main
+# The commit id the workflows pin checkout-to-app to, read from them so it is written once.
+ACT_OWN_ACTION_SHA := $(shell grep -ho 'checkout-to-app@[0-9a-f]\{40\}' .github/workflows/checks.yml | head -1 | cut -d@ -f2)
+ACT_CHECKOUT_CACHE := $(HOME)/.cache/act/Aurora-Arctic-Sorrel-and-Salt-.github-actions-checkout-to-app@$(ACT_OWN_ACTION_SHA)
 CHECK ?= lint
 
 ## Build the Dockerfile.node testing image act runs the checks in
 act-image:
 	docker build -f Docker/Dockerfile.node --target testing -t $(ACT_IMAGE) .
 
-## Clone this repo's main to act's cache so checkout-to-app resolves offline
+## Clone this repo at the pinned checkout-to-app commit into act's cache so it resolves offline
 act-cache-checkout:
-	@[ -d "$(ACT_CHECKOUT_CACHE)" ] || \
-		git clone --branch main https://github.com/Aurora-Arctic/Sorrel-and-Salt "$(ACT_CHECKOUT_CACHE)"
+	@[ -d "$(ACT_CHECKOUT_CACHE)" ] || { \
+		git clone https://github.com/Aurora-Arctic/Sorrel-and-Salt "$(ACT_CHECKOUT_CACHE)" && \
+		git -C "$(ACT_CHECKOUT_CACHE)" checkout --quiet $(ACT_OWN_ACTION_SHA); }
 
 # The destructive-ddl leg scans nothing locally: its file list comes from
 # pr-gate.yml's paths-filter job. This proves the wiring, not the scan.

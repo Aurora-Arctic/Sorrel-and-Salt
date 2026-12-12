@@ -134,6 +134,7 @@ type Documents = {
     "\n  query SupportDialogState {\n    supportDialogState {\n      kind\n      until\n    }\n  }\n": typeof types.SupportDialogStateDocument,
     "\n  mutation SendSupportRequest($input: SupportRequestInput!) {\n    sendSupportRequest(input: $input) {\n      id\n    }\n  }\n": typeof types.SendSupportRequestDocument,
     "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n": typeof types.SupportRequestByViewTokenDocument,
+    "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n": typeof types.SupportAssigneesDocument,
     "\n  mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {\n    assignSupportRequest(id: $id, assigneeId: $assigneeId) {\n      id\n    }\n  }\n": typeof types.AssignSupportRequestDocument,
     "\n  mutation SetSupportRequestCuratorVisible($id: ID!, $visible: Boolean!) {\n    setSupportRequestCuratorVisible(id: $id, visible: $visible) {\n      id\n    }\n  }\n": typeof types.SetSupportRequestCuratorVisibleDocument,
     "\n  mutation ResolveSupportRequest($id: ID!) {\n    resolveSupportRequest(id: $id) {\n      id\n    }\n  }\n": typeof types.ResolveSupportRequestDocument,
@@ -275,6 +276,7 @@ const documents: Documents = {
     "\n  query SupportDialogState {\n    supportDialogState {\n      kind\n      until\n    }\n  }\n": types.SupportDialogStateDocument,
     "\n  mutation SendSupportRequest($input: SupportRequestInput!) {\n    sendSupportRequest(input: $input) {\n      id\n    }\n  }\n": types.SendSupportRequestDocument,
     "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n": types.SupportRequestByViewTokenDocument,
+    "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n": types.SupportAssigneesDocument,
     "\n  mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {\n    assignSupportRequest(id: $id, assigneeId: $assigneeId) {\n      id\n    }\n  }\n": types.AssignSupportRequestDocument,
     "\n  mutation SetSupportRequestCuratorVisible($id: ID!, $visible: Boolean!) {\n    setSupportRequestCuratorVisible(id: $id, visible: $visible) {\n      id\n    }\n  }\n": types.SetSupportRequestCuratorVisibleDocument,
     "\n  mutation ResolveSupportRequest($id: ID!) {\n    resolveSupportRequest(id: $id) {\n      id\n    }\n  }\n": types.ResolveSupportRequestDocument,
@@ -773,6 +775,10 @@ export function graphql(source: "\n  mutation SendSupportRequest($input: Support
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n"): typeof import('./graphql').SupportRequestByViewTokenDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n"): typeof import('./graphql').SupportAssigneesDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
