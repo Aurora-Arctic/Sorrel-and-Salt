@@ -69,7 +69,7 @@ references:
       - folkNames
 variants:
   - form: Flower
-    description: The flowers are the part most used in magic. Kynes sells them dried and sets them before a mirror in a protection spell to return a jinx to its sender. Cunningham has you hold one, or tread on the plant, until a sense of nearby evil passes, and keep a vase of fresh snapdragons on the altar during protective rites.
+    description: The flowers are the part most used in magic. Kynes sells them dried and sets them before a mirror in a protection spell to return a jinx to its sender. Cunningham has one held, or the plant trodden on, until a sense of nearby evil passes, and a vase of fresh snapdragons kept on the altar during protective rites.
     colours:
       - white
       - yellow
@@ -92,7 +92,7 @@ variants:
           - form
           - description
   - form: Seed
-    description: The fruit is a small capsule shaped like a skull, holding many tiny seeds. Cunningham says the seed worn at the neck keeps you from being bewitched, and Kynes has a little pouch of seeds carried as a charm against lies around someone who has deceived you before.
+    description: The fruit is a small capsule shaped like a skull, holding many tiny seeds. Cunningham says the seed worn at the neck keeps the wearer from being bewitched, and Kynes has a little pouch of seeds carried as a charm against lies around someone who has deceived the carrier before.
     references:
       - source: cunningham-herbs
         locator: under "Snapdragon"

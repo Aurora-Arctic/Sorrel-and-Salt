@@ -38,7 +38,7 @@ references:
       - description
 variants:
   - form: Herb
-    description: Cunningham places the herb in the shoe to keep dogs from barking at you.
+    description: Cunningham places the herb in the shoe to keep dogs from barking at the wearer.
     references:
       - source: cunningham-herbs
         locator: under "Houndstongue"
