@@ -28,10 +28,10 @@ import type { Enrolment, Refusal, Warning } from './two-factor-types';
 // confirmed; turning off takes the password (claude-docs/components/password-section.md, "Two-factor").
 
 export const WRONG_PASSWORD = "That isn't your password.";
-const GENERIC_TWO_FACTOR_ERROR = "We couldn't change two-factor. Please try again.";
+const GENERIC_TWO_FACTOR_ERROR = 'Two-factor was not changed. Try again.';
 // A lock on password sign-in holds the right password here too; the owner is told the lock is why.
 export const PASSWORD_SIGN_IN_PAUSED_MESSAGE =
-  'Password sign-in is paused for this account after too many wrong passwords. Please wait a few minutes, then try again.';
+  'Password sign-in is paused for this account after too many wrong passwords. Wait a few minutes, then try again.';
 // Turning off wants a session younger than Better Auth's `freshAge`, a day, as removing a sign-in
 // method does.
 export const STALE_SESSION_TURN_OFF =

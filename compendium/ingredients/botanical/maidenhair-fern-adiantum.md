@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Adiantum
-safetyNotes: 'AHPA safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, as it has traditionally been used to bring on menstruation. Large doses may cause vomiting. Its safety while nursing has not been established. Cunningham also advises against taking it internally in pregnancy, and against high doses.'
+safetyNotes: 'AHPA puts it in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, as it has traditionally been used to bring on menstruation. Large doses may cause vomiting. Its safety while nursing has not been established. Cunningham also advises against taking it internally in pregnancy, and against high doses.'
 elements:
   - water
   - air
@@ -77,7 +77,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: Kynes sells the leaves cut and dried. The southern maidenhair's leaflets are small, fan-shaped and slightly lobed; the northern's come in pairs of dark green, wing-shaped leaflets that shorten towards the tip of the frond.
+    description: Kynes sells the leaves cut and dried. The southern maidenhair's leaflets are small, fan-shaped, and slightly lobed; the northern's come in pairs of dark green, wing-shaped leaflets that shorten towards the tip of the frond.
     colours:
       - green
     references:
@@ -105,10 +105,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 09dc5f284122f01a8554457b8e206ba306ac1d97ee7a25407e15bd3c285c8232
-overwriteEditor: true
 ---
 
 # Maidenhair Fern
 
-The maidenhair ferns make up Adiantum, a genus of about 250 species in the family Pteridaceae, distinct from the similar-looking maidenhair spleenwort. Their dark, often black stalks carry bright green, delicately cut fronds that Kynes likens to strands of hair, and in spring the new fronds unroll from red fiddleheads. They like moist, well-drained ground rich in humus, from valley-bottom soils to sheer rock walls, and many grow around waterfalls and seeps. Species are most numerous in the Andes, with nearly 40 in China; the five-fingered fern is native to North America, and the Venus-hair fern is found across the world. Many are grown in horticulture. The genus name comes from the Greek for 'unwetted', because the fronds shed water. The Romans linked the fern with Venus, who rose from the sea with her hair dry, and in England, Wales and Ireland it was used against baldness. Legend crowns faeries with it on festive days, yet in Norfolk it was thought unlucky to bring indoors, and in Brazil a maidenhair that wilted under someone's gaze showed the evil eye at work. In magical practice a little maidenhair is soaked in water and then carried or kept where one sleeps, for grace, beauty and love.
+The maidenhair ferns make up Adiantum, a genus of about 250 species in the family Pteridaceae, distinct from the similar-looking maidenhair spleenwort. Their dark, often black stalks carry bright green, delicately cut fronds that Kynes likens to strands of hair, and in spring the new fronds unroll from red fiddleheads. They like moist, well-drained ground rich in humus, from valley-bottom soils to sheer rock walls, and many grow around waterfalls and seeps. Species are most numerous in the Andes, with nearly 40 in China; the five-fingered fern is native to North America, and the Venus-hair fern is found across the world. Many are grown in horticulture. The genus name comes from the Greek for 'unwetted', because the fronds shed water. The Romans linked the fern with Venus, who rose from the sea with her hair dry, and in England, Wales, and Ireland it was used against baldness. Legend crowns faeries with it on festive days, yet in Norfolk it was thought unlucky to bring indoors. In Brazil a maidenhair that wilted under someone's gaze showed the evil eye at work. In magical practice a little maidenhair is soaked in water and then carried or kept where one sleeps, for grace, beauty, and love.

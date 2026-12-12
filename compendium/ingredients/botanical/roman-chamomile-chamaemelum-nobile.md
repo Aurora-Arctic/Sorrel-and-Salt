@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Chamaemelum nobile
-safetyNotes: "AHPA: not to be used in pregnancy except under a qualified practitioner's supervision, as it was once an ingredient of abortifacient formulas and is reported to stimulate menstrual flow. People allergic to other members of the daisy family, such as feverfew or chamomile, should take care, since allergic reactions and contact dermatitis from the tea and from creams have been confirmed by patch testing. Its safety while breastfeeding has not been established. Cunningham likewise warns against taking it internally in pregnancy (health code P)."
+safetyNotes: "AHPA says it is not to be used in pregnancy except under a qualified practitioner's supervision, as it was once an ingredient of abortifacient formulas and is reported to stimulate menstrual flow. People allergic to other members of the daisy family, such as feverfew or chamomile, should take care, since allergic reactions and contact dermatitis from the tea and from creams have been confirmed by patch testing. Its safety while breastfeeding has not been established. Cunningham likewise warns against taking it internally in pregnancy (health code P)."
 elements:
   - water
   - air
@@ -140,7 +140,7 @@ variants:
           - description
           - colours
   - form: Herb
-    description: Grieve records the whole herb used mainly for herb beers, and also infused and cooled as a lotion for toothache, earache and neuralgia, or applied in hot fomentations.
+    description: Grieve records the whole herb used mainly for herb beers, and also infused and cooled as a lotion for toothache, earache, and neuralgia, or applied in hot fomentations.
     references:
       - source: grieve-chamomiles
         nameBasis: resolved
@@ -151,7 +151,7 @@ variants:
           - description
   - form: Oil
     description: The volatile oil is distilled from the flower heads, English-grown ones being thought the best for it; Grieve describes it as pale blue, turning yellow as it keeps, and counts it among the official preparations of the plant.
-    safetyNotes: AHPA records a case of light-headedness, a racing heart, raised blood pressure and nausea after the essential oil was inhaled in an aromatherapy class.
+    safetyNotes: AHPA records a case of light-headedness, a racing heart, raised blood pressure, and nausea after the essential oil was inhaled in an aromatherapy class.
     colours:
       - blue
     references:
@@ -178,10 +178,8 @@ variants:
         nameBasis: stated
         supports:
           - safetyNotes
-seedUpdate: affcd74c888ca279ba3a25b7260bda5a97d019d1e76ba7ee700ff9d92546234a
-overwriteEditor: true
 ---
 
 # Roman Chamomile
 
-Roman chamomile is a low, creeping perennial of the daisy family, native to Western Europe and the north-west of the Maghreb and naturalised well beyond; in Britain it grows wild in the south of England and parts of Wales. Its feathery leaves and daisy-like flowers, white rays round a yellow centre, smell of apples, which gave it the Greek name meaning 'ground apple'. It is often confused with German chamomile, a quite different plant. Grieve records that the Egyptians dedicated it to their gods, that it was a strewing herb in the Middle Ages, and that it was planted along garden walks, where treading on it releases the scent; the tea of its flowers was an old remedy for nervous complaints and indigestion, and the herb went into herb beers. Today the plant goes into teas, perfumes, cosmetics and aromatherapy, though no medicinal effect has been established. Kynes tells of chamomile thrown on Midsummer bonfires for protection and prosperity, and hung in German houses against thunderstorms and bewitchment. Cunningham gives it to the Sun and water, and to money, sleep, love and purification: gamblers wash their hands in the infusion, and it is sprinkled round a property to lift curses. Kynes adds air, Mercury, Cancer and Leo, and powers that include divination, healing and psychic abilities.
+Roman chamomile is a low, creeping perennial of the daisy family, native to Western Europe and the north-west of the Maghreb and naturalised well beyond; in Britain it grows wild in the south of England and parts of Wales. Its feathery leaves and daisy-like flowers, white rays round a yellow centre, smell of apples, which gave it the Greek name meaning 'ground apple'. It is often confused with German chamomile, a quite different plant. Grieve records that the Egyptians dedicated it to their gods, that it was a strewing herb in the Middle Ages, and that it was planted along garden walks, where treading on it releases the scent. Grieve says the tea of its flowers was an old remedy for nervous complaints and indigestion, and the herb went into herb beers. Today the plant goes into teas, perfumes, cosmetics, and aromatherapy, though no medicinal effect has been established. Kynes tells of chamomile thrown on Midsummer bonfires for protection and prosperity, and hung in German houses against thunderstorms and bewitchment. Cunningham gives it to the Sun and water, and to money, sleep, love, and purification: gamblers wash their hands in the infusion, and it is sprinkled round a property to lift curses. Kynes adds air, Mercury, Cancer, and Leo, and powers that include divination, healing, and psychic abilities.

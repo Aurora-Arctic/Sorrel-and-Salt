@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Sassafras albidum
-safetyNotes: "AHPA: not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and do not exceed the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%; safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes: not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
+safetyNotes: "AHPA says it is not for use in pregnancy except under the supervision of a qualified practitioner, not for long-term use, and not to be taken above the recommended dose. The root bark holds 5 to 8% safrole and the essential oil about 80%. Safrole caused cancer in animals fed high amounts over long periods, and United States rules allow sassafras in food only when it is safrole-free. AHPA discourages alcohol extracts, and its concerns do not apply to safrole-free products. Cunningham's health codes say it is not for long-term internal use, and not internally in high doses. Kynes cautions that, as a potential carcinogen, sassafras is considered unsafe to ingest."
 elements:
   - fire
 celestialBodies:
@@ -123,7 +123,7 @@ variants:
   - form: Oil
     description: The fragrant oil is distilled from the root bark, and Grieve records it scenting cheap perfumes and soaps and flavouring medicines and fizzy drinks. Most commercial sassafras oil now comes from camphor production in Asia or from related Brazilian trees.
     toxic: true
-    safetyNotes: The essential oil is about 80% safrole (AHPA). Grieve records that a teaspoonful caused vomiting, dilated pupils, stupor and collapse in a young man, that the oil can cause fatal narcotic poisoning, and that its use has caused abortion.
+    safetyNotes: The essential oil is about 80% safrole (AHPA). Grieve records that a teaspoonful caused vomiting, dilated pupils, stupor, and collapse in a young man, that the oil can cause fatal narcotic poisoning, and that its use has caused abortion.
     references:
       - source: grieve-sassafras
         nameBasis: resolved
@@ -144,10 +144,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c9f75141ff72a4a80d72793767e3b21814b622156b5f766b42f429ae63b7817b
-overwriteEditor: true
 ---
 
 # Sassafras
 
-Sassafras is a deciduous tree of the laurel family native to eastern North America, from southern Maine and Ontario to Florida and Texas, growing fifteen to twenty metres tall with deeply furrowed red-brown bark. It is known for carrying three shapes of leaf on one branch, unlobed, mitten-shaped and three-lobed, and for its yellowish spring flowers and dark blue fruits on red stalks. Peoples of the south-east such as the Choctaw used it as food and medicine, thickening soups with it and rubbing the leaves into wounds, and the dried, ground leaves live on as filé powder in Louisiana gumbo. European settlers took it up as a medicine: Grieve notes its early fame in Spain as a cure for syphilis and rheumatism, it was sold on London street corners as a morning drink called saloop, and its root flavoured the original root beer until the safrole in it was found to cause liver damage and cancer in laboratory animals. Ozark lore heard a coming death in sassafras wood popping on the fire. In magic Cunningham gives it to Jupiter and fire, carried in a purse or burned to draw money and added to healing sachets; Kynes adds Saturn, Venus and Leo, uses it for prosperity and protection, and notes its place in hoodoo work to attract wealth.
+Sassafras is a deciduous tree of the laurel family native to eastern North America, from southern Maine and Ontario to Florida and Texas, growing fifteen to twenty metres tall with deeply furrowed red-brown bark. It is known for carrying three shapes of leaf on one branch, unlobed, mitten-shaped, and three-lobed, and for its yellowish spring flowers and dark blue fruits on red stalks. Peoples of the south-east such as the Choctaw used it as food and medicine, thickening soups with it and rubbing the leaves into wounds, and the dried, ground leaves live on as filé powder in Louisiana gumbo. European settlers took it up as a medicine: Grieve notes its early fame in Spain as a cure for syphilis and rheumatism. It was sold on London street corners as a morning drink called saloop, and its root flavoured the original root beer until the safrole in it was found to cause liver damage and cancer in laboratory animals. Ozark lore heard a coming death in sassafras wood popping on the fire. In magic Cunningham gives it to Jupiter and fire, carried in a purse or burned to draw money, and added to healing sachets. Kynes adds Saturn, Venus, and Leo, uses it for prosperity and protection, and notes its place in hoodoo work to attract wealth.

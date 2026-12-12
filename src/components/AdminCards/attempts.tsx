@@ -3,7 +3,7 @@
 import { Fragment, type ReactElement, type ReactNode, useEffect, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { notDone } from '../../lib/graphql-failure';
 import { cardPlace } from '../../lib/invitation-cards/limits';
 import BusyButton from '../BusyButton';
 import StackTable from '../DataTable';
@@ -17,6 +17,11 @@ import LoadingStatus from '../Skeleton/loading-status';
 import { OpenModalLink } from '../Modal';
 import { batchName } from '../../lib/invitation-cards/batch-name';
 import type { CardAttemptEntry, CardAttemptReason } from './types';
+
+export const ATTEMPTS_NOT_LOADED = notDone('The attempts', 'loaded', {
+  plural: true,
+  next: 'Reload the page.',
+});
 
 // The refused opens of one batch's cards: who tried, why it was refused, how often, and when last. The keeper opens it
 // from the Invitation Cards tab, and the page is read when it opens, so the tab itself carries only the count
@@ -114,7 +119,7 @@ const AttemptList = ({ batchId }: { batchId: string }): ReactElement => {
     };
   }, [batchId, asked]);
 
-  if (failed) return <Notice kind="error">{GENERIC_FAILURE}</Notice>;
+  if (failed) return <Notice kind="error">{ATTEMPTS_NOT_LOADED}</Notice>;
   // The first read has no rows to keep on screen, so the table's own skeleton stands in, with the
   // one "Loading" status the skeleton leaves to its host; a later page keeps its rows and busies
   // the Show More button instead (claude-docs/loading.md).

@@ -24,7 +24,7 @@ references:
       - toxic
 variants:
   - form: Root
-    description: Grieve gives the root as the part used. She says it was cultivated by the ancients, that its food value exceeds that of any other vegetable but the potato, and that it was made into soups, beer, marmalade and wine. She quotes Culpepper that the wild root is more medicinal, provoking urine and easing pains in the sides.
+    description: Grieve gives the root as the part used. She says it was cultivated by the ancients, that its food value exceeds that of any other vegetable but the potato, and that it was made into soups, beer, marmalade, and wine. She quotes Culpepper that the wild root is more medicinal, provoking urine and easing pains in the sides.
     references:
       - source: grieve-parsnip
         nameBasis: stated

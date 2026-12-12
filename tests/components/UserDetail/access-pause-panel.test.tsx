@@ -9,7 +9,8 @@ import type {
   PauseUserAccessMutation,
   PauseUserAccessMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { ACCESS_NOT_PAUSED, PAUSE_NOT_LIFTED } from '@/components/UserDetail/pause-panel';
 import { choose } from '../../support/interact';
 import { router } from '../../support/next-navigation';
 
@@ -244,6 +245,29 @@ describe('UserDetail, Site Access', () => {
 
     await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
     expect(sent).toEqual([{ userId: BO.id }]);
+  });
+
+  it('says the access was not paused when the pause got no answer', async () => {
+    mockGraphQLNoAnswer('PauseUserAccess');
+    renderDetail({ pauses: [] });
+    unfold();
+    choose('For', 'No End Date');
+    writeNote();
+    writeMessage();
+    fireEvent.click(within(section()).getByRole('button', { name: 'Pause Access' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ACCESS_NOT_PAUSED);
+  });
+
+  it('says the pause was not lifted when the lift got no answer', async () => {
+    mockGraphQLNoAnswer('LiftUserAccessPause');
+    renderDetail({ pauses: [pause({ note: 'Shared password' })] });
+    unfold();
+    fireEvent.click(within(section()).getByRole('button', { name: 'Lift Pause' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lift' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(PAUSE_NOT_LIFTED);
   });
 
   it('lists lifted and run-out pauses as earlier ones, naming who set and who lifted each, and offers the form again', () => {

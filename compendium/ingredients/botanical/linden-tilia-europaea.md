@@ -88,7 +88,7 @@ references:
       - description
 variants:
   - form: Flower
-    description: The flowers, with the leaves, are the parts AHPA lists. They brew a mildly relaxing tea, and Cunningham and Kynes both use them in love spells; Cunningham mixes linden half and half with lavender in pillows for the sleepless.
+    description: The flowers, with the leaves, are the parts AHPA lists. They brew a mildly relaxing tea, and Cunningham and Kynes both use them in love spells. Cunningham mixes linden half and half with lavender in pillows for the sleepless.
     safetyNotes: An allergic reaction to the pollen in a linden flower tea has been reported, in a woman allergic to many tree pollens. Linden flower tea drunk with iron-fortified bread cut the iron absorbed by about half.
     colours:
       - white
@@ -169,13 +169,11 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 142c1351977c469fe53d857e98a06e8c9ad74ab34b2d4b5205ba76b98da13b62
-overwriteEditor: true
 ---
 
 # Linden
 
-The common lime or European linden is a natural hybrid of the small-leaved and large-leaved limes, growing wild at scattered places in Europe wherever both parents are native. It is a big deciduous tree, fifteen to fifty metres tall, often with burrs and a thicket of shoots at its foot, heart-shaped leaves, and fragrant clusters of four to ten flowers in early summer, each cluster hung from a yellow-green leafy bract and worked by bees. Cheap to raise by layering, it is the commonest lime of town avenues and streets, though it drips aphid honeydew on whatever stands below. Its flowers make a mildly relaxing tea, and its leaves, stalks removed, can be eaten raw. It is no kin to the citrus lime. The Greeks and Romans held the linden sacred, Scythian soothsayers stood beneath it to prophesy, and in medieval France couples made their marriage vows under it. In Germany witches were said to meet beneath lindens on Walpurgis, yet linden branches were hung to keep them from houses, and in Poland a piece of the bark guarded against magic and witches. In magical practice branches are hung over the door for protection, the flowers and leaves go into love spells, and linden mixed with lavender fills pillows to bring sleep.
+The common lime or European linden is a natural hybrid of the small-leaved and large-leaved limes, growing wild at scattered places in Europe wherever both parents are native. It is a big deciduous tree, fifteen to fifty metres tall, often with burrs and a thicket of shoots at its foot, heart-shaped leaves, and fragrant clusters of four to ten flowers in early summer, each cluster hung from a yellow-green leafy bract and worked by bees. Cheap to raise by layering, it is the commonest lime of town avenues and streets, though it drips aphid honeydew on whatever stands below. Its flowers make a mildly relaxing tea, and its leaves, stalks removed, can be eaten raw. It is no kin to the citrus lime. The Greeks and Romans held the linden sacred. Scythian soothsayers stood beneath it to prophesy, and in medieval France couples made their marriage vows under it. In Germany witches were said to meet beneath lindens on Walpurgis, yet linden branches were hung to keep them from houses. In Poland a piece of the bark guarded against magic and witches. Cunningham says branches are hung over the door for protection. Cunningham says the flowers and leaves go into love spells, and that linden mixed with lavender fills pillows to bring sleep.
 
 #### Edit Notes for Claude
 

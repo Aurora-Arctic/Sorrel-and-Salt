@@ -8,12 +8,17 @@ import type {
   DeleteOwnIngredientMutationVariables,
 } from '@/gql/graphql';
 import { press } from '../../support/interact';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import { stockFormModule } from '@/components/StockDialog/lazy-form';
 import { ingredientFormModule } from '@/components/IngredientEntry/lazy-forms';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import { INGREDIENT_NOT_DELETED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-entry.md
 
@@ -132,6 +137,17 @@ describe('OwnEntryActions', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
     expect(dots()).toHaveFocus();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  it('says the ingredient was not deleted when the delete got no answer', async () => {
+    mockGraphQLNoAnswer('DeleteOwnIngredient');
+    renderOnPage();
+
+    askDelete();
+    press(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_DELETED);
     expect(router.replace).not.toHaveBeenCalled();
   });
 

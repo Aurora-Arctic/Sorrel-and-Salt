@@ -52,7 +52,7 @@ variants:
           - form
           - description
   - form: Oil
-    description: Wikipedia says the distilled essential oil is used widely in perfumes, usually as a supporting note, and as a muscatel-like flavouring for vermouths, wines and liqueurs. It is also used in aromatherapy.
+    description: Wikipedia says the distilled essential oil is used widely in perfumes, usually as a supporting note, and as a muscatel-like flavouring for vermouths, wines, and liqueurs. It is also used in aromatherapy.
     references:
       - source: wikipedia-salvia-sclarea
         nameBasis: stated
@@ -63,4 +63,4 @@ variants:
 
 # Common Clary
 
-Clary, or clary sage, is a biennial or short-lived perennial of the northern Mediterranean, North Africa and Central Asia. Wikipedia describes thick, hairy square stems three to four feet tall, large wrinkled leaves, and whorled flowers held in pale mauve or white-pink bracts. Grieve says it reached English cultivation in 1562 and was called Clear Eye or Eyebright. Wikipedia records the old practice, which it notes Culpeper described, of putting a mucilaginous seed in the eye to lift out a foreign body. Its distilled oil is used in perfumery and to give a muscatel note to vermouths and wines, and Grieve says German wine merchants used the herb to make Rhenish wine pass as a muscatel. Culpeper puts it under the Moon.
+Clary, or clary sage, is a biennial or short-lived perennial of the northern Mediterranean, North Africa, and Central Asia. Wikipedia describes thick, hairy square stems three to four feet tall, large wrinkled leaves, and whorled flowers held in pale mauve or white-pink bracts. Grieve says it reached English cultivation in 1562 and was called Clear Eye or Eyebright. Wikipedia records the old practice, which it notes Culpeper described, of putting a mucilaginous seed in the eye to lift out a foreign body. Its distilled oil is used in perfumery and to give a muscatel note to vermouths and wines, and Grieve says German wine merchants used the herb to make Rhenish wine pass as a muscatel. Culpeper puts it under the Moon.
