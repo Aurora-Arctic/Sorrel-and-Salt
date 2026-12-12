@@ -3,7 +3,7 @@ import type { Route } from 'next';
 import type { ReactElement } from 'react';
 import { PendingLink } from '../../lib/navigation';
 import { publicGuidePath } from '../../lib/help-paths';
-import { emptyList } from '../../lib/text';
+import { ADD_INGREDIENT_TITLE } from '../AppShell/add-href';
 import { PUBLIC_COMPENDIUM_PATH, compendiumHref } from '../CompendiumList/href';
 import EmptyState from '../EmptyState';
 import NoMatches from '../EmptyState/no-matches';
@@ -30,7 +30,9 @@ const EmptyCupboard = ({ covenSlug, filter, canAdd }: EmptyCupboardProps): React
         }
         detail={canAdd ? undefined : 'A Practitioner or Steward of this coven can add them.'}
       >
-        {emptyList('ingredients')}
+        {canAdd
+          ? `The shelf is bare. Add your first jar with ${ADD_INGREDIENT_TITLE}.`
+          : 'The shelf is bare.'}
       </EmptyState>
     );
   }

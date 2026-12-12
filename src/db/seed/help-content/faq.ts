@@ -9,7 +9,7 @@ export const FAQ_ENTRIES = [
   faq(
     2,
     'Why did signing in only give me the Demo Coven?',
-    `The site is invite-gated. Signing in by any method creates an account and gives you an [[Observer]] seat in the [[Demo Coven]], which is read-only. A [[Coven|coven]] of your own, or a seat in someone else's, comes from an invitation, a printed card, or a [[Keeper]] granting it.`,
+    `Sorrel & Salt is by invitation. Signing in by any method creates an account and gives you an [[Observer]] seat in the [[Demo Coven]], which is read-only. A [[Coven|coven]] of your own, or a seat in someone else's, comes from an invitation, a printed card, or a [[Keeper]] granting it.`,
   ),
   faq(
     3,

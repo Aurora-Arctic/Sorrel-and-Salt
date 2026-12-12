@@ -9,10 +9,12 @@ import { SITE_LEDE } from '../../lib/site';
 const Welcome = ({ landing }: WelcomeProps): ReactElement => (
   <div className="welcome">
     <PageHeader title="Sorrel & Salt" lede={SITE_LEDE} />
+    <p className="welcome__gate">Every entry in the Compendium shows where its lore came from.</p>
     <p className="welcome__gate">
-      Sorrel &amp; Salt is invite-only. Signing in gives you an account, but you need an invitation
-      from someone who already uses it to get in.
+      Sorrel &amp; Salt is by invitation. Signing in gives you an account, but you need an
+      invitation from someone who already uses it to get in.
     </p>
+    <p className="welcome__gate">Come in and look round. The Compendium is open to all.</p>
     <p className="welcome__way-in">
       {landing ? (
         <PendingLink className="btn btn--solid" href={landing}>

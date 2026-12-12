@@ -1,7 +1,7 @@
 {
   "name": "sorrel-and-salt",
   "private": true,
-  "description": "A compendium, ingredient store and grimoire.",
+  "description": "A shared grimoire for a coven or a household: a compendium of ingredients, the stock you keep, and the spells you make from it.",
   "scripts": {
     "setup": "tsx scripts/setup.ts",
     "dev": "next dev --hostname 0.0.0.0 --port 8000",

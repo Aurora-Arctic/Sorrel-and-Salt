@@ -87,7 +87,7 @@ Most tables use a soft delete: a deleted row is marked with who deleted it and w
 
 It works this way for two reasons: a spell keeps showing what went into it even after one of those ingredients is deleted, and a later version of the site can offer to bring back something deleted by mistake. That second feature does not exist yet.
 
-A support request closes by itself seven days after it is resolved. Twelve months after it closes, a job that runs once a day anonymises it, within a day: its subject is replaced with “Anonymised support request.”, its message, page address, error details, and the text of every reply are emptied, and the email and account it was sent from are removed from it. Its topic, status and dates are kept, so the site can still count requests by topic and month.
+A support request closes by itself seven days after it is resolved. Twelve months after it closes, a job that runs once a day anonymises it, within a day: its subject is replaced with "Anonymised support request.", its message, page address, error details, and the text of every reply are emptied, and the email and account it was sent from are removed from it. Its topic, status and dates are kept, so the site can still count requests by topic and month.
 
 Some rows are removed outright:
 

@@ -59,7 +59,7 @@ Each of these has one home. Read it there.
 ## A little whimsical
 
 - **Whimsy goes where the reader has room for it**: an empty list, the home page, a printed card.
-- **It sits beside the plain sentence and never replaces it.**
+- **It sits beside the plain sentence and never replaces it.** An empty Ingredients list reads "The shelf is bare. Add your first jar with Add Ingredient."; the plain sentence, "There are no ingredients yet.", is the same news without the play.
 - **Never in a refusal, a failure message, a safety note, or a legal document.**
 
 ## Capitals

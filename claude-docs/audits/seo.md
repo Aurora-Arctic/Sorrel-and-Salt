@@ -285,7 +285,7 @@ Over 7 days: Allowed 70.0k, Denied 5.3k, Challenged 1.7k, Logged 1.3k, Rate Limi
 
 - **Severity:** Low
 - **Where:** `src/app/page.tsx:14-18` (`DESCRIPTION` and the `publicPageMetadata` call), `src/components/Welcome/index.tsx:12-17` (the visible intro).
-- **Found:** live and code. The title is `Sorrel and Salt`, 15 characters. The description is `A compendium, ingredient store and grimoire.`, 44 characters. Bing flags both: it suggests 50-60 characters for a title and 150-160 for a description. The description differs from the visible intro, which says "A shared grimoire for a coven or a household: a compendium of ingredients, the stock you keep, and the spells you make from it."
+- **Found:** live and code. The title is `Sorrel and Salt`, 15 characters. The description then was `A compendium, ingredient store and grimoire.`, 44 characters; `src/app/layout.tsx` and `package.json` have since taken `SITE_LEDE` as theirs. Bing flagged both: it suggests 50-60 characters for a title and 150-160 for a description. The description differs from the visible intro, which says "A shared grimoire for a coven or a household: a compendium of ingredients, the stock you keep, and the spells you make from it."
 - **Also on `main`:** yes. `src/app/page.tsx` is identical.
 - **Why It Matters:** Bing's console reports both as moderate. No effect on clicks is shown: Bing shows 2 impressions.
 - **Recommended Fix:** write a title of about 50-60 characters and a description of about 150-160 that say what the site is, from the visible intro.

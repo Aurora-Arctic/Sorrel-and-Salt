@@ -36,7 +36,7 @@ export default async function CovenLandingPage() {
           lede={
             viewer.canCreate
               ? 'You are not in a coven yet, but you can start one of your own and invite others to it.'
-              : 'Your account is ready. Sorrel & Salt is invite-only, so the next step is to join a coven.'
+              : 'Your account is ready. Sorrel & Salt is by invitation, so the next step is to join a coven.'
           }
         />
         {pending > 0 && (
