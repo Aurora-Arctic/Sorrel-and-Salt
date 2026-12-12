@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import ShownSwitch from '../ShownSwitch';
 import type { ShownToggleProps } from './types';
 
@@ -27,6 +28,7 @@ export default function ShownToggle({
     <ShownSwitch
       shown={shown}
       onChange={onChange}
+      failure={(on) => notDone('The entry', on ? 'shown' : 'hidden')}
       save={
         ingredientId === undefined
           ? undefined
