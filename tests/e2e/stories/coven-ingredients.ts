@@ -314,39 +314,25 @@ export async function pickCategory(panel: Locator, name: string): Promise<void> 
 }
 
 /**
- * The native radio is drawn invisible and, while the menu is shut, out of the accessibility tree, so the label is
- * clicked. The radios are controlled and the menu's open state is the script's once it hydrates, so a pick made while
- * hydration finishes can be undone: it is made again until the radio holds it.
+ * Picks a choice from a chip: opens its menu when shut, waits for the menu to finish fading in (a press before the
+ * fade ends can land on the panel behind it and shut the menu), then clicks the choice's label, the native radio being
+ * drawn out of the accessibility tree while the menu is shut.
  */
 export async function chooseChip(group: Locator, name: string | RegExp): Promise<void> {
   const choice = chipChoice(group, name);
-  await expect(async () => {
-    if (await choice.isChecked()) return;
-    const radio = group.getByRole('radio', { name });
-    const shut = await group
-      .locator('details')
-      .evaluate((details) => !(details as HTMLDetailsElement).open);
-    if (shut || (await radio.count()) === 0)
-      await group.locator('summary').click({ timeout: 2_000 });
-    // Hydrated, the menu fades in and a press before the fade ends can land on the panel behind it and shut the menu.
-    await expect
-      .poll(
-        () => group.locator('.facet-chip__menu').evaluate((menu) => getComputedStyle(menu).opacity),
-        { timeout: 2_000 },
-      )
-      .toBe('1');
-    // The keyboard picks it: in Firefox the panel shifts a few pixels when the press moves focus, so a click on the label is
-    // pressed and released on different elements and lands on neither.
-    await radio.press('Space', { timeout: 2_000 });
-    // Two frames on, a hydration that undoes the pick has done it.
-    await choice.evaluate(
-      () =>
-        new Promise<void>((done) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => done())),
-        ),
-    );
-    expect(await choice.isChecked()).toBe(true);
-  }).toPass({ timeout: 15_000 });
+  if (await choice.isChecked()) return;
+  const radio = group.getByRole('radio', { name });
+  const shut = await group
+    .locator('details')
+    .evaluate((details) => !(details as HTMLDetailsElement).open);
+  if (shut || (await radio.count()) === 0) await group.locator('summary').click();
+  await expect
+    .poll(() =>
+      group.locator('.facet-chip__menu').evaluate((menu) => getComputedStyle(menu).opacity),
+    )
+    .toBe('1');
+  await radio.locator('xpath=ancestor::label').click();
+  await expect(choice).toBeChecked();
 }
 
 export function chipChoice(group: Locator, name: string | RegExp): Locator {

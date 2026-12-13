@@ -199,6 +199,7 @@ export function ChoiceChip<T extends string>({
                   >
                     {face}
                   </summary>
+                  {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the handler only holds focus in place for a press, and the radios inside are the controls */}
                   <div
                     ref={menuRef}
                     className={cx(
@@ -207,6 +208,8 @@ export function ChoiceChip<T extends string>({
                       alignEnd && 'facet-chip__menu--end',
                     )}
                     onTransitionEnd={onFadeEnd}
+                    // A press on a label moves focus off the summary to the nearest focusable ancestor in Firefox, whose blur shuts the menu before the click lands; holding focus where it is keeps the press whole.
+                    onMouseDown={(event) => event.preventDefault()}
                   >
                     {options.map((option) => (
                       <label
