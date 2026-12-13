@@ -2231,6 +2231,22 @@ _Acceptance criteria:_
 - An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
 - The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
 
+**MC.86 — Triage The Code Scanning Alerts On Staging** · 3h
+
+_Story:_ As the site's owner, I want every open code scanning alert on `staging` either fixed or dismissed with a written reason, so that a new alert stands out and is not lost among old ones.
+
+CodeQL, the static analyser MC.45 added to CI, uploads its findings to the repository's Security tab. The scan of `staging` lists 22 open alerts; `main` has none. 18 are in test code, one is in a CI script and three are in `src/`. A first reading found two real but small faults: a check that treats any URL _containing_ `wikipedia.org` as a Wikipedia source (`src/modules/ingredients/schema/sourcing-weights.ts`), and a PR-comment table cell that escapes `|` but not backslashes (`.github/scripts/lib/pr-comment.cjs`). The SHA-1 alert in `src/lib/breached-password.ts` reads as a false positive, because the breached-password range lookup only accepts SHA-1.
+
+_Acceptance criteria:_
+
+- Every one of the 22 alerts is read and classed as a real fault, a false positive or test-only
+- A real fault in `src/` or `.github/scripts/` is fixed, with a test that fails before the fix
+- The Wikipedia check matches on the URL's host, so a URL whose path contains `wikipedia.org` does not count as a Wikipedia source
+- A PR-comment table cell holding a backslash or `|` renders as one cell
+- Every alert not fixed is dismissed on GitHub with a reason (false positive, used in tests, or won't fix) and a one-line comment saying why
+- After the PR merges to `staging`, the next scan of `staging` lists no open alert that was not dismissed
+- `claude-docs/` names where code scanning alerts are read and how one is dismissed, written once
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.

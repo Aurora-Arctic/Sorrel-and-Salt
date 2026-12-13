@@ -12,6 +12,7 @@ import {
   rowsOf,
   sectionsOf,
   shardsOf,
+  shownText,
 } from '../../support/pr-comment';
 
 // A single-result CI comment (one check, one comment) through postComment, as the pr-comment action calls it:
@@ -255,6 +256,22 @@ describe("the Playwright comment's shard rows", () => {
     ]);
     expect(rowsOf(body)[0].result).toContain('Testwort joined');
     expect(sectionsOf(body).gate.block).toContain(LOG);
+  });
+
+  it('keeps a summary holding a backslash or a pipe in one cell, shown as written, on a suite row and a shard row', async () => {
+    const { github, comments } = fakeGitHub([]);
+    const summary = String.raw`Testwort a\|b c|d e\f`;
+    await write(github, reset());
+    await write(github, { ...shard('gate', 1, 4), SUMMARY: summary });
+    await write(github, { ...joined('stories', 'failure'), SUMMARY: summary });
+
+    const rows = rowsOf(comments[0].body);
+    const shardRow = rows.find((row) => row.shard === 1);
+    const suiteRow = rows.find((row) => row.label.includes('Stories'));
+    expect(shardRow?.status).toBe('Passed');
+    expect(suiteRow?.status).toBe('Failed');
+    expect(shownText(shardRow?.result ?? '')).toBe(summary);
+    expect(shownText(suiteRow?.result ?? '')).toBe(summary);
   });
 
   it("keeps the end job's row and block when a shard's write lands after it", async () => {

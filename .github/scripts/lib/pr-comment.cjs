@@ -140,7 +140,10 @@ function overallStatus(statuses) {
 }
 
 function cell(text) {
-  return (text ?? '').replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|');
+  return (text ?? '')
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|');
 }
 
 // A final section with no block still shows, since it has no row to say so.

@@ -72,6 +72,24 @@ const STATUS_WORDS = ['Passed', 'Failed', 'Running', 'Skipped', 'Warning'] as co
 
 const SWEEP_LABEL = '↳ Accessibility Sweep';
 
+// A row split into cells as a GFM table parser (micromark) splits it: a backslash and the character after it are one
+// pair, so a pipe after an escaped backslash still ends the cell.
+function cellsOf(inner: string): string[] {
+  const cells = [''];
+  for (let at = 0; at < inner.length; at++) {
+    if (inner[at] === '|') cells.push('');
+    else if (inner[at] === '\\' && at + 1 < inner.length)
+      cells[cells.length - 1] += inner[at] + inner[++at];
+    else cells[cells.length - 1] += inner[at];
+  }
+  return cells;
+}
+
+/** A cell's text as GitHub shows it: each backslash-escaped punctuation character stands for itself. */
+export function shownText(cell: string): string {
+  return cell.replace(/\\([!-/:-@[-`{-~])/g, '$1');
+}
+
 /** A sectioned comment's table rows, top to bottom. */
 export function rowsOf(body: string): Row[] {
   return body
@@ -79,10 +97,9 @@ export function rowsOf(body: string): Row[] {
     .filter((line) => line.startsWith('|') && !/^\|\s*-/.test(line))
     .slice(1)
     .map((line) => {
-      const [label = '', status = '', result = ''] = line
-        .slice(1, -1)
-        .split(/(?<!\\)\|/)
-        .map((cell) => cell.trim());
+      const [label = '', status = '', result = ''] = cellsOf(line.slice(1, -1)).map((cell) =>
+        cell.trim(),
+      );
       const sub = label.startsWith('↳');
       const numbered = /Shard (\d+) of (\d+)/.exec(label);
       return {

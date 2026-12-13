@@ -54,8 +54,13 @@ export function isWikipedia(reference: {
   url: string | null;
   host: string | null;
 }): boolean {
-  if (reference.kind !== 'web_page') return false;
-  return [reference.url, reference.host].some((text) =>
-    text?.toLowerCase().includes(WIKIPEDIA_HOST),
-  );
+  if (reference.kind !== 'web_page' || !reference.url) return false;
+  // The URL's host alone: `host` is the site's printed name ("Encyclopedia.com"), not an address.
+  let hostname: string;
+  try {
+    hostname = new URL(reference.url).hostname;
+  } catch {
+    return false;
+  }
+  return hostname === WIKIPEDIA_HOST || hostname.endsWith(`.${WIKIPEDIA_HOST}`);
 }
