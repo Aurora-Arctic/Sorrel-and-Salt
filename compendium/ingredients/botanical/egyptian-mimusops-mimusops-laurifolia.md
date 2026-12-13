@@ -4,6 +4,8 @@ nomenclature: botanical
 canonicalName: 'Mimusops laurifolia'
 folkNames:
   - 'Persea'
+categories:
+  - Funeral Rites
 references:
   - source: wikipedia-mimusops-laurifolia
     nameBasis: stated
@@ -12,6 +14,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: prota4u-mimusops-laurifolia
+    locator: section "Uses"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Wood
     references:
@@ -19,6 +26,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Egyptian Mimusops
