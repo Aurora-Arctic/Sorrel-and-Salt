@@ -1588,7 +1588,7 @@ The list comes from `scripts/compendium-uncategorised.ts` (MC.70), which prints 
 
 The entries the cited sources leave without a category then go to a browser session, which reads new works for them and records what each prints. The categories those records support are filed in this task too, under the same rules, and a new work is cited only once the owner approves it. **Waits on the owner** for the browser session's records.
 
-Adding a category to the file does not show the entry: the seed sets the hidden flag once, when it inserts the row, so a Curator chooses **Show** in the app for each entry the task leaves with a category (README, "Shown or hidden"). Choosing Show is not part of this task.
+An entry the task gives a category is shown when the seed applies its marked update: an applied update shows a hidden entry that names a category (README, "Shown or hidden"). Migration `0146` shows, once, every live hidden entry that already holds a live category.
 
 _Acceptance criteria:_
 
@@ -1596,7 +1596,8 @@ _Acceptance criteria:_
 - A category is added to an entry or a form only where a source gives the magical use in so many words, and the category's wording matches the table in the README. The source is one the file already cites, or a new work from the browser session's records that the owner has approved, cited in the file in the same edit.
 - No entry gains a category from a common name, from a guess, or from a work the owner has not approved.
 - An entry with no such source is unchanged and stays hidden.
-- No entry's `approved` status, formal name, or hidden flag changes.
+- No entry's `approved` status or formal name changes.
+- An applied seed update shows a hidden entry whose file names a category, and never hides an entry; migration `0146` shows each live hidden entry holding a live category, counted as `0117` counts one.
 - Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
 - `npm run pre-commit` and `npm run lint` pass.
 
