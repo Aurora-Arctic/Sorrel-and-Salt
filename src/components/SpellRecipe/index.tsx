@@ -46,7 +46,7 @@ const SpellRecipe = ({
   return (
     <article
       className={`spell-recipe${aside ? ' spell-recipe--with-aside' : ''}${entries.length > 0 ? ' spell-recipe--with-nav' : ''}`}
-      aria-labelledby="spell-recipe-title"
+      aria-label={name}
     >
       <header className="spell-recipe__head">
         {/* The ingredient entry's own back link: the chevron, and the

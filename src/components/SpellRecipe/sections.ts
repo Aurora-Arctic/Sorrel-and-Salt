@@ -10,6 +10,8 @@ export const CORRESPONDENCES_TITLE_ID = 'spell-correspondences-title';
 export const CATEGORY_MATCH_TITLE = 'Category Match';
 export const INVENTORY_TITLE = 'In the Cupboard';
 export const CORRESPONDENCES_TITLE = 'Correspondences';
+export const INGREDIENTS_TITLE = 'Ingredients';
+export const STEPS_TITLE = 'Steps';
 export const WORKINGS_TITLE = 'Workings';
 export const JAR_ID = 'spell-jar';
 

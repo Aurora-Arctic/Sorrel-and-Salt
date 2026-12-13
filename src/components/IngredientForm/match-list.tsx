@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactElement, type RefObject, useEffect, useId } from 'react';
+import { type ReactElement, type RefObject, useEffect } from 'react';
 import { ADD } from '../AddIcon/wording';
 import { useFade } from '../ClickFeedback/fade';
 import { bracketedName, cardName } from '../../lib/ingredient-name';
@@ -46,12 +46,11 @@ export function MatchList({
   choiceFor: (match: Duplicate) => Choice | null;
   linkTo: (match: Duplicate) => ReactElement;
 }): ReactElement | null {
-  const headingId = useId();
   if (slide.rows.length === 0) return null;
   const items = (
     <ul
       ref={list}
-      aria-labelledby={heading === undefined ? undefined : headingId}
+      aria-label={heading}
       onTransitionStart={slide.onTransitionStart}
       onTransitionEnd={slide.onTransitionEnd}
     >
@@ -116,9 +115,7 @@ export function MatchList({
   return (
     <div className={`ingredient-form__group${open ? ' ingredient-form__group--open' : ''}`}>
       <div className="ingredient-form__group-inner">
-        <h4 id={headingId} className="ingredient-form__group-heading">
-          {heading}
-        </h4>
+        <h4 className="ingredient-form__group-heading">{heading}</h4>
         {items}
       </div>
     </div>

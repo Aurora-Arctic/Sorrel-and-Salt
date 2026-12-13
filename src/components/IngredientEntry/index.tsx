@@ -96,7 +96,7 @@ function FormSection({
   hrefOf: IngredientEntryProps['hrefOf'];
 }): ReactElement {
   const { variant, icon, categories, substitutes } = detail;
-  const nameId = `${anchor}-name`;
+  const formName = formLabel(variant.form);
   const rows = correspondences(variant);
   const hasLists = rows.length > 0 || categories.length > 0 || substitutes.length > 0;
   const addsNothing =
@@ -106,10 +106,9 @@ function FormSection({
     numbers.length === 0;
 
   return (
-    <section id={anchor} className="ingredient-entry__section" aria-labelledby={nameId}>
+    <section id={anchor} className="ingredient-entry__section" aria-label={formName}>
       <h3 className="ingredient-entry__form-heading">
-        <FormIcon name={icon} /> <span id={nameId}>{formLabel(variant.form)}</span>{' '}
-        <ToxicMark toxic={variant.toxic} />
+        <FormIcon name={icon} /> <span>{formName}</span> <ToxicMark toxic={variant.toxic} />
       </h3>
       <div className="ingredient-entry__text">
         {hasText(variant.description) && (
@@ -129,14 +128,14 @@ function FormSection({
         <div className="ingredient-entry__side">
           {rows.length > 0 && (
             <CorrespondenceBlock
-              block={blockOf(anchor, 'correspondences', nameId)}
+              block={blockOf(anchor, 'correspondences', formName)}
               rows={rows}
               level={4}
             />
           )}
           {categories.length > 0 && (
             <ListBlock
-              block={blockOf(anchor, 'categories', nameId)}
+              block={blockOf(anchor, 'categories', formName)}
               title="Categories"
               level={4}
               className="ingredient-entry__chips"
@@ -145,7 +144,11 @@ function FormSection({
             </ListBlock>
           )}
           {substitutes.length > 0 && (
-            <ListBlock block={blockOf(anchor, 'substitutes', nameId)} title="Substitutes" level={4}>
+            <ListBlock
+              block={blockOf(anchor, 'substitutes', formName)}
+              title="Substitutes"
+              level={4}
+            >
               {substituteItems(substitutes, hrefOf)}
             </ListBlock>
           )}
