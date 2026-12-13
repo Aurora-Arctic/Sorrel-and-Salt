@@ -26,13 +26,14 @@ Each of these has one home. Read it there.
 - The Oxford comma, which covers screens and Compendium descriptions too, and "%": `.claude/rules/writing.md`.
 - A Compendium description's length, spelling, and first sentence, and what a safety note may say: `claude-docs/compendium/compendium-seed/README.md`.
 - A tradition is a people or a religion, never a region: `claude-docs/design/data-model.md`.
+- Two sources that disagree, a safety note as a full statement, and a mixed safety note: `claude-docs/voice.md`, "Wording a Compendium entry".
 
 ## Plain
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
+- **Spell out a negative contraction on the site**: "cannot", "did not", as the emails already do, since some readers misread "can't" as its opposite. A positive contraction such as "you'll" is fine. Five stay: the two FAQ questions in `src/db/seed/help-content/faq.ts`, `WRONG_PASSWORD` in `src/components/PasswordSection/two-factor.tsx`, `WRONG_CURRENT_PASSWORD` in `src/components/PasswordSection/index.tsx`, "If you can't scan it" in `two-factor.tsx`, and "can't" in `documents/code-of-ethics.md`.
 
 ## Sourced
 
@@ -59,8 +60,12 @@ Each of these has one home. Read it there.
 ## A little whimsical
 
 - **Whimsy goes where the reader has room for it**: an empty list, the home page, a printed card.
-- **It sits beside the plain sentence and never replaces it.**
+- **It sits beside the plain sentence and never replaces it.** An empty Ingredients list reads "The shelf is bare. Add your first jar with Add Ingredient."; the plain sentence, "There are no ingredients yet.", is the same news without the play.
 - **Never in a refusal, a failure message, a safety note, or a legal document.**
+
+## A failure message
+
+- **A failure message names what was not done, then says "Try again."**: "The spell was not saved. Try again." It has no "Please" and no apology. A caller builds the sentence with `notDone` (`src/lib/graphql-failure.ts`) and hands it to the mechanism as its `fallback`; the server's own message still wins. Where there is nothing to try again with, `notDone` takes the step in place of "Try again.".
 
 ## Capitals
 

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Calendula officinalis
-safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile or echinacea, should take care, because cross-reactions are common. Allergic reactions, including anaphylaxis, are rare but have been reported, and so has contact dermatitis from handling the plant. Older references report that it acts as an emmenagogue, and a calendula extract stimulated contractions in isolated animal wombs, though how far that applies to people is unknown. Its safety while nursing has not been established.
+safetyNotes: People allergic to other daisy-family plants, such as feverfew, chamomile, or echinacea, should take care, because cross-reactions are common. Allergic reactions, including anaphylaxis, are rare but have been reported, and so has contact dermatitis from handling the plant. Older references report that it acts as an emmenagogue, and a calendula extract stimulated contractions in isolated animal wombs, though how far that applies to people is unknown. Its safety while nursing has not been established.
 elements:
   - fire
 celestialBodies:
@@ -59,8 +59,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Marigold"; p. 266
-    nameBasis: unaudited
+    locator: under "Marigold" (Calendula officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -69,8 +69,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Marigold"
-    nameBasis: unaudited
+    locator: under "Marigold" (Calendula officinalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -81,14 +81,14 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: pp. 151–152; p. xxii
-    nameBasis: unaudited
+    locator: pp. 151–152, which prints Calendula officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 68–70
-    nameBasis: unaudited
+    locator: pp. 68–70, which prints Calendula Officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -107,19 +107,19 @@ variants:
       - orange
     references:
       - source: ahpa-safety
-        locator: p. 151
-        nameBasis: unaudited
+        locator: p. 151, which prints Calendula officinalis L.
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - description
       - source: wikipedia-calendula-officinalis
@@ -131,8 +131,8 @@ variants:
     description: An oil made from the flowers is widely used in skin products; Kynes lists calendula infused oil among the forms sold.
     references:
       - source: kynes-plants
-        locator: under "Marigold"
-        nameBasis: unaudited
+        locator: under "Marigold" (Calendula officinalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -149,9 +149,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: f3d2dd0716d8591e93ad01d6c0b1f08dc8d4a7b259c79093e7f64315b8390f64
 ---
 
 # Marigold
 
-Pot marigold is a short-lived, aromatic perennial of the daisy family, often grown as an annual, standing up to about eighty centimetres with hairy, oblong leaves and yellow or orange flower heads that can open in any month where the climate allows. It is probably native to southern Europe, though its long cultivation has blurred where it began, and it has naturalised widely. The English name honours the Virgin Mary, and the generic name comes from the Latin calends, the first day of the month, after the belief that it flowered every month of the year. The petals are eaten in salads and used in place of saffron, the flowers have served as medicine and dye since Greek and Roman times, and an oil made from them goes into skin products. Greek myth had marigolds spring from the tears Aphrodite shed for Adonis, garlands of them were offered in Hindu temples, and there was once a strong belief in England that the flowers followed the sun. In England they were used to dream of a future love and marriage, and were believed to reveal thieves. In magical practice marigold garlands on the doorposts keep evil out, flowers scattered under the bed protect the sleeper and bring prophetic dreams, a few carried in the pocket win a fair hearing in court, and dried petals strewn around a home dispel negativity.
+Pot marigold is a short-lived, aromatic perennial of the daisy family, often grown as an annual, standing up to about eighty centimetres with hairy, oblong leaves and yellow or orange flower heads that can open in any month where the climate allows. It is probably native to southern Europe, though its long cultivation has blurred where it began, and it has naturalised widely. The English name honours the Virgin Mary, and the generic name comes from the Latin calends, the first day of the month, after the belief that it flowered every month of the year. The petals are eaten in salads and used in place of saffron. The flowers have served as medicine and dye since Greek and Roman times, and an oil made from them goes into skin products. Greek myth had marigolds spring from the tears Aphrodite shed for Adonis. Garlands of them were offered in Hindu temples, and there was once a strong belief in England that the flowers followed the sun. In England they were used to dream of a future love and marriage, and were believed to reveal thieves. In magical practice marigold garlands on the doorposts keep evil out, flowers scattered under the bed protect the sleeper and bring prophetic dreams, a few carried in the pocket win a fair hearing in court, and dried petals strewn around a home dispel negativity.

@@ -14,6 +14,9 @@ import { seedAstrology } from '@/db/seed/astrology';
 import { seedCategories } from '@/db/seed/categories';
 import { seedCompendium, seedCompendiumContent } from '@/db/seed/compendium';
 import type { SeedCompendiumOptions } from '@/db/seed/types';
+import type { SeedCompendiumReport } from '@/db/seed/compendium/types';
+import { loadCompendium } from '@/db/seed/compendium/load';
+import { seed } from '@/db/seed';
 import { entryFilePath } from '@/db/seed/compendium/parse-entry';
 import { emptyReport, formatReport, hasRefusals } from '@/db/seed/compendium/report';
 import { asManualFix } from '../../support/db/privileges';
@@ -470,7 +473,7 @@ function edited(
 }
 
 const run = (files: RenderableEntryFile[], options: SeedCompendiumOptions = {}) =>
-  seedCompendium(db, loadedOf(files), { manifest: null, ...options });
+  seedCompendium(db, loadedOf(files), options);
 
 const reword = (words: number) => (entry: SeedCompendiumEntry) => {
   entry.description = wordsOf(words);
@@ -538,9 +541,7 @@ describe('the update path, after one baseline run', () => {
     // Below the guard: seedCompendium refuses a stale mark before it gets here
     // (the next case), so the pending outcome is the content layer's.
     const loaded = loadedOf([marked, fileOf(SAMPLEWORT)]);
-    const report = await beginSeedTransaction(db, (tx) =>
-      seedCompendiumContent(tx, loaded, { manifest: null }),
-    );
+    const report = await beginSeedTransaction(db, (tx) => seedCompendiumContent(tx, loaded));
 
     expect(report.pending).toEqual([{ where: PATH, differs: ['description'] }]);
     expect(report.updated).toEqual([]);
@@ -636,33 +637,117 @@ describe('the update path', () => {
       values (${A_ID}, 'Fixture Person A', ${`${A_ID}@users.test`}, ${A_ID}, ${A_ID})`;
   });
 
-  const shownOf = async () =>
-    (
-      await sql<{ seed_key: string; shown: boolean }[]>`
-        select seed_key, shown from ingredients order by seed_key`
-    ).map((row) => row.shown);
-
-  it('never changes the flag on a later run, a marked update included', async () => {
-    await sql`update ingredients set shown = false where seed_key = ${identityOf(TESTWORT)}`;
-    const before = await shownOf();
-    expect(before).toContain(false);
-
-    const plain = await run(baseline());
-    expect(plain.hidden).toBe(0);
-    expect(await shownOf()).toEqual(before);
-
-    const emptied = edited(TESTWORT, (entry) => {
-      entry.categories = [];
+  const shownOfEntry = async (entry: SeedCompendiumEntry) => {
+    const [row] = await sql<{ shown: boolean }[]>`
+      select shown from ingredients where seed_key = ${identityOf(entry)}`;
+    return row.shown;
+  };
+  const hide = (entry: SeedCompendiumEntry) =>
+    sql`update ingredients set shown = false where seed_key = ${identityOf(entry)}`;
+  const stripCategories = (entry: SeedCompendiumEntry) => {
+    entry.categories = [];
+    entry.variants.forEach((variant) => {
+      variant.categories = [];
     });
-    const report = await run([emptied, fileOf(SAMPLEWORT)]);
-    expect(report.updated).toEqual([PATH]);
-    expect(await shownOf()).toEqual(before);
+  };
+  const SAMPLE_PATH = entryFilePath(SAMPLEWORT);
+  // The file guard needs a citation supporting every category an entry names.
+  const giveCategory = (entry: SeedCompendiumEntry) => {
+    entry.categories = ['Protection'];
+    entry.references[0].supports = [...(entry.references[0].supports ?? []), 'categories'];
+  };
 
-    await sql`update ingredients set shown = true`;
-    const flipped = await shownOf();
-    const again = await run([edited(TESTWORT, reword(125)), fileOf(SAMPLEWORT)]);
-    expect(again.updated).toEqual([PATH]);
-    expect(await shownOf()).toEqual(flipped);
+  describe('the shown flag on a marked update', () => {
+    it('shows a hidden entry whose file names a category on the entry', async () => {
+      await hide(TESTWORT);
+      expect(TESTWORT.categories?.length).toBeGreaterThan(0);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, reword(121)), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('shows a hidden entry whose file names a category only on a form', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+      const formOnly = edited(TESTWORT, (entry) => {
+        entry.categories = [];
+        entry.variants.forEach((variant) => {
+          variant.categories = variant.form === 'Oil' ? ['Healing'] : [];
+        });
+      });
+      expect(formOnly.entry.categories).toEqual([]);
+      expect(formOnly.entry.variants.some((variant) => variant.categories?.length)).toBe(true);
+
+      const report = await run([formOnly, fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('shows an entry that landed hidden once a marked update gives it a category', async () => {
+      // Samplewort's file names no category, so the baseline run landed it hidden.
+      expect(SAMPLEWORT.categories ?? []).toEqual([]);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+
+      const report = await run([fileOf(TESTWORT), edited(SAMPLEWORT, giveCategory)]);
+
+      expect(report.updated).toEqual([SAMPLE_PATH]);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(true);
+    });
+
+    it('keeps hidden an entry whose file names no category', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, reword(121)), edited(SAMPLEWORT, reword(111))]);
+
+      expect([...report.updated].sort()).toEqual([PATH, SAMPLE_PATH].sort());
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+      // Positive check beside the absence: the same run showed the entry that names categories.
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('keeps hidden an entry the update strips of every category', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, stripCategories), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+    });
+
+    it('never hides a shown entry, even one the update strips of every category', async () => {
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+
+      const report = await run([edited(TESTWORT, stripCategories), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('leaves the flag on an entry it does not update: unchanged, or edited without a mark', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const plain = await run(baseline());
+      expect(plain.updated).toEqual([]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([
+        edited(TESTWORT, reword(121), { mark: false }),
+        edited(SAMPLEWORT, giveCategory),
+      ]);
+
+      expect(report.pending).toEqual([{ where: PATH, differs: ['description'] }]);
+      expect(report.updated).toEqual([SAMPLE_PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+      // Positive check beside the absence: the marked entry in the same run was shown.
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(true);
+    });
   });
 
   it('refuses to run at all on a mark gone stale, because the guard fails it', async () => {
@@ -894,7 +979,30 @@ describe('the update path', () => {
     });
   });
 
-  it('refuses an update when the row has no baseline hash and no manifest names it', async () => {
+  describe('keeps a hidden entry hidden while its update is refused, and shows it once the file overwrites', () => {
+    it.each(SITE_WORK)('$name', async ({ reason, setUp }) => {
+      await hide(TESTWORT);
+      await setUp();
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const refused = await run([edited(TESTWORT, reword(121)), fileOf(SAMPLEWORT)]);
+
+      expect(refused.refused).toHaveLength(1);
+      expect(refused.refused[0]).toMatchObject({ where: PATH, reason });
+      expect(refused.updated).toEqual([]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const landed = await run([
+        edited(TESTWORT, reword(121), { overwrite: true }),
+        fileOf(SAMPLEWORT),
+      ]);
+
+      expect(landed.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+  });
+
+  it('refuses an update when the row has no baseline hash', async () => {
     await sql`update ingredients set seed_content_hash = null where seed_key = ${identityOf(TESTWORT)}`;
     const before = await compendiumRows();
 
@@ -913,7 +1021,7 @@ describe('the update path', () => {
       await expectRefusedThenLanded(reason, { force: true });
     });
 
-    it('an entry with no baseline hash that no manifest names', async () => {
+    it('an entry with no baseline hash', async () => {
       await sql`update ingredients set seed_content_hash = null where seed_key = ${identityOf(TESTWORT)}`;
       expect((await testwortRow()).seed_content_hash).toBeNull();
 
@@ -971,61 +1079,8 @@ describe('the update path', () => {
     });
   });
 
-  describe('adoption of a hash the conversion manifest holds', () => {
-    const manifestOf = () => ({ [identityOf(TESTWORT)]: parsed(fileOf(TESTWORT)).hash });
-
-    async function withoutHash(): Promise<void> {
-      await sql`update ingredients set seed_content_hash = null where seed_key = ${identityOf(TESTWORT)}`;
-    }
-
-    it('takes the manifest hash as the baseline of an untouched row, writing nothing else', async () => {
-      await withoutHash();
-      const before = await testwortRow();
-
-      const report = await run(baseline(), { manifest: manifestOf() });
-
-      expect(report.adopted).toEqual([{ where: PATH, differs: [] }]);
-      expect(report.skipped).toBe(2);
-      expect(report.refused).toEqual([]);
-      const after = await testwortRow();
-      expect(after.seed_content_hash).toBe(manifestOf()[identityOf(TESTWORT)]);
-      expect(after.updated_at).toEqual(before.updated_at);
-      expect(after.updated_by).toBe(before.updated_by);
-    });
-
-    it('adopts and then applies a marked edit in the same run', async () => {
-      await withoutHash();
-
-      const report = await run([edited(TESTWORT, reword(121)), fileOf(SAMPLEWORT)], {
-        manifest: manifestOf(),
-      });
-
-      expect(report.adopted).toHaveLength(1);
-      expect(report.adopted[0].where).toBe(PATH);
-      expect(report.adopted[0].differs).toContain('description');
-      expect(report.updated).toEqual([PATH]);
-      const after = await testwortRow();
-      expect(after.description).toBe(wordsOf(121));
-      expect(after.seed_content_hash).toBe(hashOf(TESTWORT, reword(121)));
-    });
-
-    it('does not adopt a row a person has worked on', async () => {
-      await asTouch(sql, async (tx) => {
-        await tx`update ingredients set seed_content_hash = null, updated_by = ${A_ID}
-          where seed_key = ${identityOf(TESTWORT)}`;
-      });
-
-      const report = await run(baseline(), { manifest: manifestOf() });
-
-      expect(report.adopted).toEqual([]);
-      expect(report.refused).toHaveLength(1);
-      expect(report.refused[0]).toMatchObject({ where: PATH, reason: REASONS.noBaseline });
-      expect((await testwortRow()).seed_content_hash).toBeNull();
-    });
-  });
-
   // A row seeded before its file said `toxic: true` can hold the file's
-  // hash (the conversion manifest's, adopted) without its content. A matching
+  // hash without its content. A matching
   // hash skips only a row that matches its file as well.
   describe('a row whose hash matches its file but whose content does not', () => {
     const fileHash = () => parsed(fileOf(TESTWORT)).hash;
@@ -1166,7 +1221,7 @@ describe('the update path', () => {
         // Samplewort matches its file: it is counted, and named on no line.
         expect(lines.some((line) => line.includes(SAMPLEWORT_PATH))).toBe(false);
         expect(lines[lines.length - 1]).toBe(
-          'inserted 0, hidden 0, skipped 1, edited 1, updated 0, pending 0, retired 0, adopted 0, refused 0',
+          'inserted 0, hidden 0, skipped 1, edited 1, updated 0, pending 0, retired 0, refused 0',
         );
         expect(report.edited).toEqual([{ where: PATH, differs: ['toxic'] }]);
         expect(hasRefusals(report)).toBe(false);
@@ -1190,7 +1245,7 @@ describe('the update path', () => {
         expect(lines).toContain(`UPDATED ${PATH}`);
         expect(lines).not.toContain(KEPT_LINE);
         expect(lines[lines.length - 1]).toBe(
-          'inserted 0, hidden 0, skipped 1, edited 0, updated 1, pending 0, retired 0, adopted 0, refused 0',
+          'inserted 0, hidden 0, skipped 1, edited 0, updated 1, pending 0, retired 0, refused 0',
         );
         expect(await toxicOf()).toBe(true);
         expect((await testwortRow()).updated_by).toBe(BOOTSTRAP_USER_ID);
@@ -1249,21 +1304,6 @@ describe('the update path', () => {
         expect(report).toEqual({ ...emptyReport(), skipped: 2 });
         expect(await compendiumRows()).toEqual(before);
       });
-    });
-
-    it('adopts the manifest hash and then applies a marked file in the same run', async () => {
-      await unflag();
-      await sql`update ingredients set seed_content_hash = null where seed_key = ${identityOf(TESTWORT)}`;
-
-      const report = await run([marked(), fileOf(SAMPLEWORT)], {
-        manifest: { [identityOf(TESTWORT)]: fileHash() },
-      });
-
-      expect(report.adopted).toEqual([{ where: PATH, differs: ['toxic'] }]);
-      expect(report.updated).toEqual([PATH]);
-      expect(report.refused).toEqual([]);
-      expect(await toxicOf()).toBe(true);
-      expect((await testwortRow()).seed_content_hash).toBe(fileHash());
     });
 
     it('still skips a marked file whose row matches it, writing nothing', async () => {
@@ -1422,5 +1462,43 @@ describe('the update path', () => {
     expect(report.updated).toEqual([PATH]);
     expect(await compendiumRows()).toEqual(before);
     expect((await testwortRow()).seed_content_hash).toBe(parsed(fileOf(TESTWORT)).hash);
+  });
+});
+
+describe('seedCompendium over the real files, after the standard scenario', () => {
+  let first: SeedCompendiumReport;
+  const seedKeys = loadCompendium(fromRoot('compendium'))
+    .files.filter((file) => file.status === 'approved')
+    .map((file) => identityOf(file.entry));
+
+  beforeAll(async () => {
+    await truncateAllTables(sql);
+    await seed(db, { scenario: 'standard' });
+    first = await seedCompendium(db);
+  });
+
+  afterAll(seedSharedVocabularies);
+
+  it('gives every entry it seeded a live reference link', async () => {
+    const seeded = await sql<{ seed_key: string; linked: boolean }[]>`
+      select i.seed_key, exists (
+        select 1 from reference_links l where l.ingredient_id = i.id and l.deleted_at is null
+      ) as linked
+      from ingredients i
+      where i.deleted_at is null and i.workspace_id is null and i.seed_key = any(${seedKeys})`;
+
+    expect(first.inserted).toBeGreaterThan(0);
+    expect(seeded.length).toBeGreaterThanOrEqual(first.inserted);
+    expect(seeded.filter((row) => !row.linked).map((row) => row.seed_key)).toEqual([]);
+  });
+
+  it('inserts nothing and changes nothing on a second run', async () => {
+    const before = await compendiumRows();
+
+    const second = await seedCompendium(db);
+
+    expect(first.inserted).toBeGreaterThan(0);
+    expect(second.inserted).toBe(0);
+    expect(await compendiumRows()).toEqual(before);
   });
 });

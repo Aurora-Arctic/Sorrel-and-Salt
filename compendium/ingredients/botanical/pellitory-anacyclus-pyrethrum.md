@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Anacyclus pyrethrum
-safetyNotes: Grieve says the root is a rubefacient and local irritant, which on sliced application to the skin induces heat, tingling and redness.
+safetyNotes: Grieve says the root is a rubefacient and local irritant, which on sliced application to the skin induces heat, tingling, and redness.
 folkNames:
   - Pellitory of Spain
   - Roman Pellitory

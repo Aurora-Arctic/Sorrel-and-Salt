@@ -91,6 +91,8 @@ export const FIXTURE_USERS = {
     email: 'e@seed.sorrelandsalt.com',
     role: 'admin',
     canCreateWorkspace: true,
+    // The staff areas ask a keeper or curator for a second step (claude-docs/auth/two-factor.md, "Staff need a second step").
+    twoFactorEnabled: true,
   },
   F: {
     id: '00000000-0000-0000-0000-000000000008',
@@ -98,6 +100,7 @@ export const FIXTURE_USERS = {
     email: 'f@seed.sorrelandsalt.com',
     role: 'curator',
     canCreateWorkspace: true,
+    twoFactorEnabled: true,
   },
   G: {
     id: '00000000-0000-0000-0000-000000000009',

@@ -1,6 +1,6 @@
 ## MC — Cleanup
 
-MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60. MC.66 → MC.76 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber.
+MC ids hold grouped clean-up work from six audits: M17.8's duplicated-code audit ([`audits/dry.md`](../audits/dry.md)) for MC.1 → MC.9, and M17.10's test performance audit ([`audits/test-performance.md`](../audits/test-performance.md)) for MC.10 → MC.14, and M17.7's design and UX audit ([`audits/design-ux.md`](../audits/design-ux.md)) for MC.15 → MC.27, and M17.9's accessibility audit ([`audits/accessibility.md`](../audits/accessibility.md)) for MC.28 → MC.32 and additions to MC.20 and MC.21, and M17.6's search engine audit ([`audits/seo.md`](../audits/seo.md)) for MC.33 → MC.43, and M17.34's security audit ([`audits/security.md`](../audits/security.md)) for MC.44 → MC.60 and MC.77 → MC.80, the last four minted from MC.44's record. MC.66 → MC.76 and MC.81 → MC.84 put the owner's content voice into the repository, the help, the documents, and the Compendium, and hold the decisions it waits on (MC.72 → MC.74, which no agent works on). They sit in the Z. Cleanup milestone and are numbered on their own, so the waves don't renumber. M17.11, the Lighthouse audit, sits here too, last, and keeps its id.
 
 **MC.1 — Tidy the Test Support and Scripts** · 16.25h
 
@@ -931,17 +931,37 @@ _Acceptance criteria:_
 - `npm audit` stays as it is: it reports and does not fail the build, by the owner's decision.
 - `npm run format:check` and `npm run lint` pass.
 
-**MC.57 — Decide Two-Factor For Keepers And Curators** · 3h
+**MC.57 — Require Two-Factor Or A Passkey For Keepers And Curators** · 4h
 
-_Story:_ As the site owner, I want a decision on requiring a second step for Keepers and Curators, so that staff accounts are held to the standard I choose.
+_Story:_ As the site owner, I want Keepers and Curators to have a second factor before they use the staff areas, so that one stolen password cannot change what everyone else reads.
 
-Minted from the security audit (M17.34). Finding: SEC-6; it is in `claude-docs/audits/security.md`. Two-factor is optional for everyone, staff included, and a provider or passkey sign-in never asks for it. The docs record this as by design.
+Minted from the security audit (M17.34). Finding: SEC-6; it is in `claude-docs/audits/security.md`. Two-factor was optional for everyone, staff included. The owner chose to require it for staff, checked when the staff areas are used, not when a role is granted.
+
+A second factor here means the account has two-factor authentication turned on (`users.two_factor_enabled`) or holds at least one passkey. It is a fact about the account, not about this sign-in: a provider or passkey sign-in on an account with two-factor turned on passes. A staffer without one is called gated below.
+
+The gate page (`/account/second-factor-required`) has a heading, a paragraph, a primary action to set up two-factor (`/account/sign-in#two-factor`), a secondary action to set up a passkey (`/account/sign-in#passkeys`), and a quiet link to the home page. For an account with no password, the two-factor action is replaced by a line and a link to set a password (`/account/sign-in`), and the passkey action becomes the primary one. The mocks are `a-gate.html` and `a2-gate-provider-only.html`. The owner's words:
+
+- Heading: "Add A Second Step To Sign In"
+- Paragraph: "The Keepers and Curator areas change what everyone else reads. To open them, add two-factor authentication or a passkey to your account."
+- No-password line: "Your account has no password, and two-factor needs one. Set up a passkey, or set a password first."
 
 _Acceptance criteria:_
 
-- The owner has chosen to require two-factor or a passkey for Keepers and Curators, or to leave it optional.
-- If required, granting either role to an account without one is refused, and a test fails with the check removed.
-- `claude-docs/auth/two-factor.md` states the decision.
+- A gated Keeper or Curator who opens `/keepers`, `/curator` or `/help/staff` is redirected to `/account/second-factor-required`, not shown a 403 page.
+- The same account reaches those pages once two-factor is turned on, and again once it holds a passkey with two-factor off.
+- `assertCurator` and `assertSiteAdmin` refuse a gated Keeper or Curator with `SecondFactorRequired`, a subclass of `Forbidden`, and a test fails with the check removed.
+- GraphQL answers that refusal with the code `SECOND_FACTOR_REQUIRED`; a field refused by its `admin` or `curator` scope still answers `FORBIDDEN`.
+- A gated staffer's session holds no staff power: its role reads as `user`, and a separate field names the staff role the account holds. Every other session is built as before.
+- The passkey lookup runs only for a Keeper or Curator with two-factor off.
+- A `Session` is built in one place, `src/lib/session-builder.ts`, and a guard test fails a second place.
+- A gated staffer still sees the Keepers and Curator links in the top bar and the account menu.
+- Granting a site role is unchanged: a Keeper can still make an account with no second factor a Keeper or a Curator.
+- The gate page is built on `NarrowPanelPage`, as `AccessPausedPage` is, calls `requireSession()`, and is listed in `src/lib/page-routes.ts`.
+- The gate page shows the actions described above, and the no-password variant shows the passkey and set-a-password actions and no two-factor action.
+- An account that already has a second factor, or holds no staff role, and opens the gate page is redirected to `/`.
+- The gate page passes the axe check in Playwright.
+- Fixtures E and F, the seeded staff accounts, and the staff test factories have two-factor turned on, so tests that do not test the gate still reach the staff areas.
+- `claude-docs/auth/two-factor.md`, `claude-docs/auth/admin-guard.md`, `claude-docs/auth/admin-bootstrap.md`, and `claude-docs/audits/security.md` (SEC-6) state the rule, and `claude-docs/design-decisions/` records it.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.58 — Hash The Lockout-Mail Reset Token** · 2h
@@ -1040,34 +1060,42 @@ _Acceptance criteria:_
 - "Where types live" names the rule.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
-**MC.64 — Show Character Counts On Capped Form Fields** · 4h
+**MC.64 — Show Character Counts On Capped Form Fields** · 8h
 
 _Story:_ As a person filling in a form, I want to see how close a field is to its limit as I type, so that I am not first told on Save.
 
 MC.54 gives every text field of a form's schema a length cap, held in the constants of `src/lib/text-limits.ts` (`TITLE_MAX_LENGTH`, `TEXT_MAX_LENGTH`, `LIST_ITEM_MAX_LENGTH`) and `src/modules/<name>/validation/limits.ts`. A field shows its count only when its form passes the cap as the field's `limit` setting (`src/components/Field/character-count.tsx`, shown from 75% of the limit), and none of the forms below does yet.
 
-The forms and fields below are read from the schemas on MC.54's branch; the task's first step confirms them against the schemas as merged. A line marked "to confirm" was not traced to its form field.
+Four shared pieces that capped fields are built on have no `limit` setting today, so the task gives each one:
 
-- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`):
+- The entry box of a list field, `ListField` (`src/components/IngredientForm/fields.tsx`), whose box is a `Combobox`. It holds the ingredient form's folk names, celestial bodies, zodiac signs, colours, substitutes and deities, and the cupboard entry form's lists.
+- `SuggestField` (`src/components/Field/suggest-field.tsx`), a text field that suggests as it is typed in. A variant's Form field is one, and so are the spell builder's Moon Phase and Day, through `SpellSuggestField` (`src/components/SpellBuilder/suggest-field.tsx`).
+- A reference row's Locator, a plain `input` in `ReferencesField` (`src/components/IngredientForm/references.tsx`).
+- The rich text editor, `RichTextEditor` (`src/components/RichTextEditor/index.tsx`), which edits the help article's Body.
+
+The forms and fields, as the schemas MC.54 merged hold them:
+
+- The ingredient form (`src/components/IngredientForm/`, `IngredientInput` in `src/modules/ingredients/validation/ingredient.ts`). The compendium entry form needs no line of its own: `CompendiumEntryForm` renders `IngredientForm`.
   - Name and Canonical Name: `TITLE_MAX_LENGTH`.
   - Description and Safety Notes: `TEXT_MAX_LENGTH`.
-  - A substitute's name and a deity's name: `TITLE_MAX_LENGTH`.
-  - The entries of the folk names, celestial bodies, zodiac signs and colours lists: `LIST_ITEM_MAX_LENGTH` (to confirm that the form's entry box takes a `limit`).
-- Its forms (each variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the same substitute name and list entries as above.
-- Its references: each link's Locator, `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`). The source form (`ReferenceInput`, `src/modules/ingredients/validation/reference.ts`): Title `TITLE_MAX_LENGTH`, and its other text fields `TEXT_MAX_LENGTH` (to confirm which of them the form shows).
-- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax Colour and Note `TEXT_MAX_LENGTH` (to confirm which of these the builder shows).
-- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): the instruction body `TEXT_MAX_LENGTH`; a one-off ingredient's name and form `TITLE_MAX_LENGTH`.
-- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`); Summary and Search Terms `TEXT_MAX_LENGTH` (to confirm).
-- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`.
-- The cupboard entry form (`CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH` (to confirm which component holds the form).
-- The compendium entry form, where it is a component of its own and not the ingredient form (to confirm; its fields and caps are the ingredient form's).
+  - The Folk Name, Celestial Body, Zodiac Sign, and Colour entry boxes: `LIST_ITEM_MAX_LENGTH`.
+  - The Substitute Ingredient and Deity entry boxes, which name a substitute or a deity: `TITLE_MAX_LENGTH`.
+- Each of its forms (a variant): Form `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`; the Substitute Ingredient entry box `TITLE_MAX_LENGTH`.
+- Each reference row's Locator: `LOCATOR_MAX_LENGTH` (`src/modules/ingredients/validation/limits.ts`).
+- The source form, the New Reference panel (`src/components/IngredientForm/reference-panel.tsx`, its fields listed for each kind of source in `FIELDS_OF`, `src/components/IngredientForm/reference-fields.ts`; `ReferenceInput` in `src/modules/ingredients/validation/reference.ts`). Its title, labelled for the kind (Title, Chapter Title, Article Title, Entry, or Page Title): `TITLE_MAX_LENGTH`. Every other text field it shows: `TEXT_MAX_LENGTH`. Those are the container (Book, Journal, Reference Work, or Site), Authors, Contributors, Edition, Volume, Issue, Series, Place, Publisher, Published, Pages, Read Through, Address, and Note. Last Modified and Accessed are date fields and get no count.
+- The spell builder (`src/components/SpellBuilder/`, `SpellInput` in `src/modules/grimoire/validation/spell.ts`): Title `TITLE_MAX_LENGTH`; Intent, Jar Description, Seal Wax, Moon Phase, Day, and Note `TEXT_MAX_LENGTH`.
+- Its steps (`SpellStepInput`, `src/modules/grimoire/validation/spell-step.ts`): Instruction `TEXT_MAX_LENGTH`; a one-off ingredient's Name and Form `TITLE_MAX_LENGTH`.
+- The help article form (`src/components/HelpArticleForm/`, `HelpArticleInput` in `src/modules/help/validation/help.ts`): Title `TITLE_MAX_LENGTH`; Summary and Search Terms `TEXT_MAX_LENGTH`; Body `HELP_BODY_MAX_LENGTH` (`src/modules/help/validation/limits.ts`).
+- The curated value form (`src/components/GroupedValueForm/`, `curatedValueInput` in `src/lib/validation.ts`): Name `TITLE_MAX_LENGTH`; Description `TEXT_MAX_LENGTH`; the Other Names entry box `LIST_ITEM_MAX_LENGTH`.
+- The cupboard entry form (`src/components/CupboardEntryForm/`, `CupboardEntryInput` in `src/modules/ingredients/validation/cupboard-entry.ts`): Label `TITLE_MAX_LENGTH`; Description and Safety Notes `TEXT_MAX_LENGTH`; the Celestial Body, Zodiac Sign, and Colour entry boxes `LIST_ITEM_MAX_LENGTH`.
 
 _Acceptance criteria:_
 
-- Every text field of a form whose schema carries a length cap passes that cap's named constant to its field's `limit` setting, so the count appears from 75% of the limit.
-- The forms covered are the ones listed above, each with its fields; the task's first step confirms that list against the schemas.
+- `ListField`'s entry box, `SuggestField`, the Locator, and `RichTextEditor` each take a `limit` setting, and with one set each shows the shared `CharacterCount` from 75% of the limit and is described by it, as a Field-set field is.
+- Each field listed above shows its count from 75% of the cap named beside it, read from that cap's named constant and never from a number written in the component.
 - No field gets a `maxLength`.
-- Each form has a component test that the count appears for one capped field, and the test fails with the `limit` setting removed.
+- Each form above has a component test that the count appears for one capped field, and so does each of the four shared pieces, through a field of a form where the form's test can reach it; each test fails with the `limit` setting removed.
+- `RichTextEditor` has a component test of its own that it shows the count, since the help article form's test replaces the editor with a text box.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ a count for lists (for example the number of steps). A list over its cap is refused on Save with the limit message, which MC.54 already does.
@@ -1113,7 +1141,7 @@ The paths and line numbers below were read from `staging` at commit 8e5d190. Che
 4. **Three rules in `.claude/rules/components.md`, under "Copy".** `staging` already follows the first two and no rule states them:
    - A control's name is bold, not in quotation marks, where prose names a button, a field, or a section: "Choose Create Coven". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
    - Role names take a capital wherever a person reads them: Steward, Practitioner, Observer, Keeper, Curator.
-   - An FAQ question is written as the reader would ask it and may use a contraction. Its answer uses none.
+   - An FAQ question is written as the reader would ask it.
 
    The FAQ rule is repeated, or pointed to, in `claude-docs/components/help-pages.md` where the FAQ's question style is set out (line 58).
 
@@ -1184,7 +1212,6 @@ Each of these has one home. Read it there.
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
 
 ## Sourced
@@ -1339,7 +1366,6 @@ A description is written fresh, in British spelling, in 100 to 250 words. It rep
 - Open with one plain sentence on what the sources mostly record the ingredient for.
 - From the second sentence, make the author the subject, with a plain verb: gives, calls, says, describes, adds, records, lists. The entry on tin writes "Cunningham gives tin to Jupiter and air and calls it projective".
 - Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
-- Use no contractions.
 - In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
 - Describe a closed practice in its own people's words.
 
@@ -1355,13 +1381,13 @@ Sub page 3. Title "Write Help and Documents". Summary "Rules for help entries an
 ```markdown
 ## Help
 
-Write help to the reader as "you", and say what to do. Set each button and field name in bold. Use no contractions in an article or an answer.
+Write help to the reader as "you", and say what to do. Set each button and field name in bold.
 
-Write an FAQ question as the reader would ask it. A question may use a contraction, and it takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+Write an FAQ question as the reader would ask it. A question takes a capital only on its first word and on names. An article's title takes a capital on each main word.
 
 ## Documents
 
-The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks and no contractions.
+The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks.
 
 A new version of a document can ask every account to agree again. So correct a capital or a comma in a document only when it is getting a new version for another reason.
 ```
@@ -1475,9 +1501,9 @@ _Starts after:_ MC.66 has merged.
 
 **MC.69 — Compendium Entries In The Voice** · 5h
 
-_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named, and to carry the Toxic mark where a source says so.
+_Story:_ As a reader of the Compendium, I want every entry to report what its sources record, in the third person and with the author named.
 
-The work is in three parts. **Part 1 waits on nothing. Parts 2 and 3 wait on the owner's answers before their files change.** Every file this task edits, under `compendium/ingredients/`, gains `overwriteEditor: true` in its frontmatter, so the seed replaces the row even where a Curator reviewed it or a person edited it. A Fable agent writes each rewritten sentence.
+The work is in three parts. **Part 1 waits on nothing. Part 2 moved to MC.76. Part 3 waits on the owner's answer before its files change.** A file this task edits, under `compendium/ingredients/`, carries neither `seedUpdate` nor `overwriteEditor` until it is marked. At marking it gains `overwriteEditor: true`, so the seed replaces the row even where a Curator reviewed it or a person edited it, and then `npm run seed:mark` writes its `seedUpdate`. A Fable agent writes each rewritten sentence.
 
 **Part 1: twenty-five entries out of the second person.** These approved entries address the reader as "you" or "your" in the description. Each such sentence is rewritten in the third person. The approved example, from the pecan entry: "eat shelled pecans slowly while picturing yourself at work" becomes "in which shelled pecans are eaten slowly while the worker pictures the job".
 
@@ -1485,7 +1511,16 @@ The files: `botanical/burnet-saxifrage-pimpinella-saxifraga.md`, `botanical/cara
 
 They were found by the words "you", "your", or "yourself" between the `# Name` heading and the first `####` heading. The task runs the same search first and tells the owner if the list differs.
 
-**Part 2: the author named in three entries.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
+MC.76 leaves these 25 files, and the three Part 3 marks, to this task. So this task also brings them to the other voice rules:
+
+- The description of a form loses the second person too.
+- A run-on sentence is split into sentences of one idea each, and each piece keeps the author the whole sentence had.
+- Every list of three or more, in a description, a form's description, or a safety note, has the Oxford comma.
+- A sentence that states an effect names its author where a source that was opened says it: the two clove sentences and the grains of paradise sentence name Cunningham.
+- The horseradish entry says the root is dried, then grated or ground.
+- A safety note written as a command to the reader becomes a statement that names its source: 3 sentences in 2 files, seneca snakeroot and slippery elm. A restriction written with no verb becomes a full statement: 2 passages in seneca snakeroot. A reason is given only where the source that was read gives one.
+
+**Part 2: the author named in three entries. MC.76 does this part, because the three files are MC.76's.** The rule (MC.66): every sentence in a description that states an effect names the author who records it. Three entries under `botanical/` break it:
 
 | File                                | The sentences                                                                                                                                                                                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1493,7 +1528,7 @@ They were found by the words "you", "your", or "yourself" between the `# Name` h
 | `sweet-woodruff-galium-odoratum.md` | "Carried, it brings money and prosperity and victory for athletes and warriors, and in a leather sachet it guards against harm."                                                                                                         |
 | `bamboo-bambusa-vulgaris.md`        | From "Many Asian cultures held bamboo sacred." to the end of the description. Two sentences state effects: "a clump grown by the house brings luck to all inside", and "It is carried, grown or burned as powdered wood to break hexes". |
 
-Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author: the owner names the source behind each sentence first**, and the rewrite makes that author the subject.
+Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record which source a sentence came from. **No agent guesses the author.** MC.76 names the author of a sentence only where a source that was opened says it, and MC.82 lists the sentences still without one.
 
 **Part 3: the Toxic mark on four entries (decision D1).** Four entries under `botanical/` have a safety note that calls the ingredient toxic or poisonous, and carry no Toxic mark. The rule in `claude-docs/compendium/compendium-seed/README.md`: the mark goes on only where a source says poisonous or toxic to people or pets, in so many words. **The owner decides which take the mark.**
 
@@ -1504,36 +1539,38 @@ Each entry cites Cunningham, Kynes, and Wikipedia, and the files do not record w
 | `zacatechichi-calea-ternifolia.md`        | "One study suggests it may have toxic properties towards the kidneys."                                         |
 | `boneset-eupatorium-perfoliatum.md`       | "Wikipedia says it is listed on the Poisonous Plants Database of the US Food and Drug Administration".         |
 
-- [ ] D1: the owner names which of the four take the Toxic mark.
-- [ ] The owner names the source behind each sentence in Part 2.
+- [x] D1: the owner names which of the four take the Toxic mark. The branch marks wood anemone, zacatechichi, and boneset, and leaves hound's tongue unmarked.
+- [x] Part 2 needs no answer from the owner in this task: MC.76 does it.
 
 _Acceptance criteria:_
 
-- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files, except inside a quotation from a source.
-- In each rewritten sentence every fact, every author, and the order of the sentences are kept; a rewritten sentence with a list of three or more uses the Oxford comma; a sentence not rewritten is unchanged.
-- Each quince, sweet woodruff, and bamboo sentence in Part 2 names the author the owner gave as its subject.
-- `toxic: true` is set on exactly the entries the owner named in D1, and nothing else in those files changes.
+- The second-person search finds no "you", "your", or "yourself" in the description of any of the 25 files or of their forms, except inside a quotation from a source.
+- In each rewritten sentence every fact, every author, and the order of the sentences are kept. A sentence split in two keeps its author in each piece that states an effect.
+- Every list of three or more in the 28 edited files has the Oxford comma, in the description, in a form's description, and in a safety note.
+- A sentence gains an author only where a source that was opened says it.
+- No safety note in the 28 files is a command to the reader or a restriction with no verb, and no warning is weakened.
+- `toxic: true` is set on exactly the entries the owner named in D1, and the reference that supports the safety note lists `toxic` among what it supports. In those three files the only other change is the Oxford comma.
 - Each edited description stays between 100 and 250 words and promises nothing.
-- No frontmatter field changes other than `toxic` (Part 3), `overwriteEditor`, and `seedUpdate`; the Edit Notes and Questions sections are unchanged.
-- Every edited file has `overwriteEditor: true`.
+- No frontmatter field changes other than `toxic` and its `supports` line (Part 3), a form's `description`, and the commas in `safetyNotes`; the Edit Notes and Questions sections are unchanged.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - The PR body lists each sentence before and after.
-- After the owner approves the PR, the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- After the owner approves the PR, the agent adds `overwriteEditor: true` to each edited file, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ any other entry, and the Oxford comma in sentences this task does not rewrite (MC.76).
+_Not in it:_ any other entry (MC.76), and the quince, sweet woodruff, and bamboo sentences of Part 2 (MC.76).
 
-_Starts after:_ MC.66 has merged. Parts 2 and 3 also wait on the two checklist items above.
+_Starts after:_ MC.66 has merged. Part 3 also waits on the D1 checklist item above.
 
 **MC.70 — List The Entries With No Category** · 2h
 
 _Story:_ As the owner, I want a list of the Compendium entries that have no category, so that I can decide what happens to them.
 
-An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. A count on `staging` at commit 8e5d190 gave 399 of the 1,089 approved entries; the script's own count replaces it.
+An entry with no category on the entry or on any of its forms has no sourced magical use, so the seed inserts it hidden from the public (`claude-docs/compendium/compendium-seed/README.md`, "Shown or hidden"). That is designed behaviour. The flag is set once, when the row is inserted: adding a category to the file later does not show the entry, and a Curator chooses **Show** in the app. The script lists every such entry: 350 approved entries when it was written.
 
 **Its last step waits on the owner (decision D2).**
 
-- [ ] D2: the owner decides what happens to the listed entries.
+- [x] D2: the owner decides what happens to the listed entries. Decided: MC.81 files the categories the entries' cited sources give, and a browser session searches new sources for the rest.
 
 _Acceptance criteria:_
 
@@ -1543,6 +1580,31 @@ _Acceptance criteria:_
 - `npm run pre-commit` and `npm run lint` pass.
 
 _Not in it:_ acting on D2. Whatever the owner decides becomes its own task.
+
+**MC.81 — Find Sourced Categories For The Uncategorised Entries** · 3.5h
+
+_Story:_ As the owner, I want each of the 350 approved Compendium entries with no category to gain categories its sources give, so that a Curator can show it.
+
+The list comes from `scripts/compendium-uncategorised.ts` (MC.70), which prints the approved entries under `compendium/ingredients/` whose frontmatter and variants have no category. A Fable agent writes the content. A category goes on only where a cited source gives the magical use in so many words, under the rules in `claude-docs/compendium/compendium-seed/README.md`. An entry with no such source gets no category and stays hidden.
+
+The entries the cited sources leave without a category then go to a browser session, which reads new works for them and records what each prints. The categories those records support are filed in this task too, under the same rules, and a new work is cited only once the owner approves it. **Waits on the owner** for the browser session's records.
+
+An entry the task gives a category is shown when the seed applies its marked update: an applied update shows a hidden entry that names a category (README, "Shown or hidden"). Migration `0147` shows, once, every live hidden entry that already holds a live category.
+
+_Acceptance criteria:_
+
+- Every entry the script lists is checked, and the PR body gives the count of entries that gained a category and the count that did not.
+- A category is added to an entry or a form only where a source gives the magical use in so many words, and the category's wording matches the table in the README. The source is one the file already cites, or a new work from the browser session's records that the owner has approved, cited in the file in the same edit.
+- No entry gains a category from a common name, from a guess, or from a work the owner has not approved.
+- An entry with no such source is unchanged and stays hidden.
+- No entry's `approved` status or formal name changes.
+- An applied seed update shows a hidden entry whose file names a category, and never hides an entry; migration `0147` shows each live hidden entry holding a live category, counted as `0117` counts one.
+- Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ showing any entry, which a Curator does in the app; entries that already have a category; an entry whose only source is a common name.
+
+_Starts after:_ MC.70 has merged and the owner has answered D2.
 
 **MC.71 — Update Staging And Production With Claude In Chrome** · 3h
 
@@ -1582,13 +1644,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D6: the second line under the tagline.
-- [ ] D7: approve the short and the long descriptions of the site.
-- [ ] D8: whether the next batch of printed cards carries the home page lede on the back.
+- [x] D6: the second line under the tagline is "What exists, what you have, what you make."
+- [x] D7: the 48-word and the 160-word site descriptions are approved; their text moves into the repository under MC.84.
+- [x] D8: the card back prints the home page lede (`SITE_LEDE`); the owner chose to make this change inside MC.72, so it is done in this task.
 
 _Acceptance criteria:_
 
-- The owner has answered D6, D7, and D8, and each answer that needs work is filed as its own task.
+- The owner has answered D6, D7, and D8, and each answer that needs work is filed as its own task, except D8, whose card change the owner chose to do inside MC.72.
 
 **MC.73 — Decide The Launch And Business Details** · 0.5h
 
@@ -1596,15 +1658,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D9: whether the price list is final, and when it goes public.
-- [ ] D10: what the public launch opens, and its date.
-- [ ] D11: which postal address goes on the practitioner email.
-- [ ] D12: whether a scholar is credited for a correction.
-- [ ] D13: the gap between a tester accepting a card and the feedback request.
+- D9 and D10 moved to N9.1, which holds them open until the owner plans the launch.
+- [x] D11: which postal address goes on the practitioner email. Decided: decide later; no promotional email is sent until then.
+- [x] D13: the gap between a tester accepting a card and the feedback request. Decided: two weeks.
 
 _Acceptance criteria:_
 
-- The owner has answered D9 to D13, and each answer that needs work is filed as its own task.
+- The owner has answered D11 and D13, and each answer that needs work is filed as its own task.
 
 **MC.74 — Decide The Brand Mark And Social Accounts** · 0.5h
 
@@ -1612,14 +1672,13 @@ Waits on the owner's answer. No agent works on this.
 
 The drafts are in the owner's document "Sorrel & Salt brand content drafts". This issue names the decisions and carries none of their values.
 
-- [ ] D14: whether the sun and moon knotwork marks become the site's mark and favicon.
-- [ ] D15: approve the four proposed wordmark rules.
-- [ ] D16: a profile picture and a banner for social accounts.
-- [ ] D17: which social networks and handles, and how often to post.
+- D14 moved to N8.1, which designs the site mark and favicon.
+- [x] D15: approve the four proposed wordmark rules. Decided: approved; the rules go into `claude-docs/styling.md` under MC.84.
+- D16 and D17 moved to N9.1, which holds them open until the owner plans the launch.
 
 _Acceptance criteria:_
 
-- The owner has answered D14 to D17, and each answer that needs work is filed as its own task.
+- The owner has answered D15, and each answer that needs work is filed as its own task.
 
 **MC.75 — Sweep The Site's Text To The Voice Rules** · 8h
 
@@ -1634,7 +1693,6 @@ The rules it applies:
 - capital role names;
 - bold control names in help;
 - the Oxford comma;
-- no contractions where the channel allows none;
 - straight quotation marks in documents and help;
 - no exclamation marks;
 - British spelling.
@@ -1650,7 +1708,7 @@ A mechanical fix is made by Sonnet. A sentence that needs rewording, not a mecha
 _Acceptance criteria:_
 
 - A search over the covered paths finds no "invite-only" or "invite-gated", no lower-case role name, and no exclamation mark in text a person reads.
-- Every list of three or more in that text has the Oxford comma, help and documents hold no curly quotation marks, and the channels that allow no contraction hold none.
+- Every list of three or more in that text has the Oxford comma, and help and documents hold no curly quotation marks.
 - The three noticed items are changed as above.
 - The lines MC.66 wrote saying that existing text gains a rule "when that passage is next edited" are corrected for the text this task swept.
 - The PR body lists each help entry and document changed, for MC.71.
@@ -1666,21 +1724,545 @@ _Starts after:_ MC.66, MC.67, and MC.68 have merged.
 
 _Story:_ As a reader of the Compendium, I want every description to follow the voice rules, not only the ones edited after the rules were written.
 
-A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/`. It changes nothing else: no fact, no author, and no frontmatter field other than `seedUpdate` and `overwriteEditor`. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
+A count on `staging` at commit 8e5d190 found 897 of the 1,089 descriptions holding a list without the Oxford comma. This task adds the comma, removes contractions, and makes quotation marks straight, in every description under `compendium/ingredients/` and in the description of each form. It also does eight things the voice rules and the seed rules ask for:
+
+- It splits a run-on sentence into sentences of one idea each (269 files). Each piece keeps the author the whole sentence had.
+- It applies the comma and sentence rules to the safety notes, the `safetyNotes` field of an entry and of its forms (131 files). No warning is softened.
+- It names the author in 124 sentences that state an effect or a use, each only where a source that was opened says it. The sentences that gained no author are listed in MC.82.
+- It writes the British spelling where an entry had the American one: "diarrhoea", "foetus", "oesophageal", and "a herb".
+- It writes "%" where an entry had "per cent" or "percent", with the number in digits.
+- It takes out of seven safety notes a claim that the plant is safe, or a safety class that only says "safe", and keeps every warning (`claude-docs/compendium/compendium-seed/README.md`, "An entry, field by field").
+- It rewrites each safety note written as a command to the reader ("Do not exceed the recommended dose") as a statement that names its source: 20 sentences in 18 files. The statement gives the reason where the source that was read gives one. Belladonna's warning about cuts on the hands now names Grieve, whose page says it.
+- It rewrites each restriction written with no verb ("Not for use in pregnancy…", "For external use only.") as a full statement that names its source: 66 passages in 60 files. A reason already in the note is kept, and none is added, because the sources state these restrictions without one.
+
+It changes no fact, and no frontmatter field other than `safetyNotes` and a form's `description`. An edited file carries neither `seedUpdate` nor `overwriteEditor` until it is marked. A sentence that needs rewording, not a mechanical fix, is written by a Fable agent.
 
 **Waits on the owner before `seed:mark`.** The owner approves each pull request before the agent marks its files.
 
 _Acceptance criteria:_
 
-- Every list of three or more in a description has the Oxford comma, and no description holds a contraction or a curly quotation mark, except inside a quotation from a source.
-- No fact, author, or sentence order changes, and each description stays between 100 and 250 words.
-- Every edited file has `overwriteEditor: true`.
+- Every list of three or more in a description, a form's description, or a safety note has the Oxford comma, and none holds a contraction or a curly quotation mark, except inside a quotation from a source.
+- No fact or sentence order changes, and each description stays between 100 and 250 words.
+- A sentence gains an author only where a source that was opened says it, and a sentence split in two keeps its author in each piece that states an effect.
+- No safety note is a command to the reader or a restriction with no verb, and no warning is weakened. The "should" sentences are unchanged.
+- No edited file has `seedUpdate` or `overwriteEditor` before marking.
 - It is written as stacked pull requests by folder, botanical first, each layer under 400 changed lines.
-- After the owner approves a pull request, the agent runs `npm run seed:mark` on each file in it and commits the marks, and the seed guard passes.
+- After the owner approves a pull request, the agent adds `overwriteEditor: true` to each file in it, then runs `npm run seed:mark` on each and commits the marks, and the seed guard passes.
 - The lines MC.66 wrote saying that an older description gains the comma "when that passage is next edited" are corrected.
 - No test or lint rule checks wording.
 - `npm run pre-commit` and `npm run lint` pass.
 
-_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the files MC.69 edits, which MC.69 already brings to the rules.
+_Not in it:_ the opening-sentence rule from MC.66, which existing entries are not rewritten for; the 28 files MC.69 edits (its 25 entries, and wood anemone, zacatechichi, and boneset, which it marks Toxic), which MC.69 brings to the rules.
 
 _Starts after:_ MC.66 and MC.69 have merged.
+
+**MC.77 — Give Production And Previews Separate Sign-In Secrets** · 3h
+
+_Story:_ As the site owner, I want production and the previews to hold different, long, generated sign-in secrets, so that code or a database copy in a preview cannot forge a production sign-in.
+
+Minted from MC.44's record, `claude-docs/design-decisions/auth.md`, "The sign-in secret and the data copies in staging and hotfix previews" (findings SEC-1 and SEC-21). Today one 64-character value, whose origin nobody knows, serves every environment. `deploy.yml`'s "Override what the pull could not read" step writes the one GitHub secret, `BETTER_AUTH_SECRET`, into every target's build. It does not wait on N7.1; only its last criterion, a hotfix preview sign-in, is checked after N7.1.
+
+_Owner steps, in the dashboards:_ generate two values with `openssl rand -base64 48` on a machine the owner trusts, and never paste either into a chat, issue, log, or file. Set the production value for Production and the preview value for Preview in Vercel, and set the two matching GitHub secrets. Confirm each value's length, never the value.
+
+_Acceptance criteria:_
+
+- Production and Preview each hold a generated value of 64 characters or more, and the owner confirms the two differ without stating either.
+- `deploy.yml`'s "Override what the pull could not read" step gives the production build the production secret, and `staging` and hotfix builds the preview secret; no preview job can read the production value.
+- A workflow test fails when a preview job names the production secret, seen failing once with it put back.
+- Production's change follows `claude-docs/auth/config.md`, "Rotating the secret": the new value goes in `BETTER_AUTH_SECRETS` beside the old one until nothing is written under the old one, and the owner records the date the old one was removed.
+- Neither environment's build log shows a Better Auth length or strength warning.
+- A password sign-in works on production and on the staging site after deploy, and a sign-in cookie from one is refused by the other.
+- After N7.1: a hotfix preview signs a test Keeper in with a password.
+- `claude-docs/secrets.md` (its table and the "one value across both environments" paragraph) and `claude-docs/auth/config.md` describe the new state.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.78 — Clear The Sign-In Rows On The Staging Database Copy** · 2h
+
+_Story:_ As the site owner, I want sessions and the encrypted sign-in rows removed from the staging database copy, so that it holds no production sign-in state to forge or misread.
+
+Minted from MC.44's record (finding SEC-21). The staging database, the Neon branch `preview/staging`, is a child of `main` made by the Vercel integration, and is treated as a full copy of production's data, including sessions, the encrypted two-factor and provider-token rows, and production's role passwords. It does not wait on N7.1. It lands after MC.77, so a test Keeper's sign-in on the copy is made under the preview secret.
+
+_Owner steps:_ before and after the clean, read the row counts of `sessions` and `two_factors` on `preview/staging` in the Neon console's SQL editor, and give the counts for the PR body.
+
+_Acceptance criteria:_
+
+- One list of tables and columns drives the clean: `sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, and `rate_limits` emptied; the three token columns of `accounts` set to null; `users.two_factor_enabled` set false.
+- A catalogue-introspection test fails when a table holding a session, token, or secret is missing from the list, seen failing once with a table left out.
+- The clean refuses to run when its database address is production's.
+- It adds a test Keeper whose password is a GitHub secret, never written in the repository.
+- Run once against `preview/staging`, a count before and after shows each listed table empty, and the test Keeper signs in on the staging site.
+- `claude-docs/ci/deploy.md` and `claude-docs/design-decisions/data.md` describe the clean and how to run it again.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+**MC.79 — Clear The Sign-In Rows On Each New Hotfix Preview Copy** · 2h
+
+_Story:_ As the site owner, I want every new hotfix preview database copy cleared of sign-in rows before the preview deploys, so that no hotfix preview holds production's sign-in state.
+
+Minted from MC.44's record (finding SEC-21). N7.1 moves the making of the hotfix preview's database copy into `deploy.yml`, so this step goes beside it. It reuses MC.78's list and its refusal of production's address.
+
+_Acceptance criteria:_
+
+- `deploy.yml` runs MC.78's clean between the step that makes the hotfix copy and the preview's deploy, taking the copy's address from that step's output.
+- The step fails the deploy if the clean fails, and never runs on the production target.
+- A hotfix rehearsal shows an empty `sessions` table on the new copy and a working test Keeper sign-in.
+- `claude-docs/ci/deploy.md` describes the step.
+- The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
+
+_Starts after:_ N7.1 and MC.78 have merged.
+
+**MC.80 — Delete The Three Archived Production Snapshots** · 0.5h
+
+_Story:_ As the site owner, I want the three archived snapshot branches in Neon deleted, so that copies of production's data do not sit unused.
+
+Minted from MC.44's record (finding SEC-21). `snapshot-bf61815`, `snapshot-0b911f4`, and `snapshot-7aa9ed8` are children of `main`, made from 2026-11-10 to 2026-11-17, archived for inactivity, with no creator recorded. Each holds production's data as of its date. The owner chose to delete all three after reading what made them, so that a script that made them is found rather than left to make them again. It does not wait on N7.1.
+
+_Owner steps:_ read each branch's activity log in the Neon console for what created it, then delete the three branches.
+
+_Acceptance criteria:_
+
+- The record names what created the three branches, or says the console shows nothing.
+- If a script or workflow created them, it is changed so it no longer leaves a copy behind, or the record says why it should.
+- The three branches are gone from the Neon console.
+- `claude-docs/design-decisions/data.md`, "Neon branch strategy", says which branches other than `main` and `preview/…` may exist.
+- `npm run format:check` and `npm run lint` pass.
+
+**MC.82 — Find Sources For The Unsourced Compendium Sentences** · 6h
+
+_Story:_ As a reader of the Compendium, I want each sentence that states an effect or a use to name the source that says it, so that no entry gives folklore as fact with nobody behind it.
+
+MC.69 and MC.76 gave 125 such sentences a named source. The 113 below are left as they are, because the sources that could be opened did not support them: Cunningham's `cunningham-herbs` and `cunningham-crystals`, Northcote's `northcote-herbs`, Grieve's pages, Culpeper, and each cited Wikipedia page at its pinned revision. Most of these entries cite Kynes's plants book (`kynes-plants`), which could not be opened online: no scan was found on the Internet Archive and no readable text on Google Books. Kynes is the likely source for many of them, and none is credited to her until someone has read the page. Reading it needs a readable copy first, which the owner may have to supply. Sources never opened for this list are `kynes-remedies`, `ahpa-safety`, `hall-crystal-bible`, `nccih-*`, and `sobiecki-*`.
+
+A sentence marked "Part with no source" is supported in its other part by a source that was opened; that part is also unchanged, and the whole sentence is listed so the unsupported part is not lost.
+
+Each sentence is checked against the source it might come from. Where a source says it, the sentence names the author, under the voice rules. Where none does, the owner decides between cutting the sentence and keeping it with an honest hedge; the task proposes and does not choose.
+
+The sentences, by file:
+
+`compendium/ingredients/botanical/agrimony-agrimonia-eupatoria.md`
+
+- "The Anglo-Saxons used it to heal wounds and in an ointment against poison and evil spirits." Part with no source: The ointment against poison and evil spirits was not found in Grieve or Wikipedia. Cunningham says only that agrimony 'protects against goblins, evil and poison', with no Anglo-Saxon ointment.
+- "Medieval witches were said both to cast spells with it and to break them."
+- "It went into a potion, and a Tyrolean posy of herbs, that let the bearer see witches."
+- "In Scotland it cured elf shot."
+
+`compendium/ingredients/botanical/alder-alnus-glutinosa.md`
+
+- "Irish lore names it the forest's warrior witch and says faeries guard it and open their realm through it."
+- "In Denmark faeries were thought to live in or beneath it."
+- "Germans and Belgians hung its sprigs on houses and stables against witches, though they also believed witches used it to work the weather."
+
+`compendium/ingredients/botanical/alkanet-alkanna-tinctoria.md`
+
+- "Medieval Europeans carried the root as a luck charm."
+- "In hoodoo it goes into red fast luck oil."
+
+`compendium/ingredients/botanical/allspice-pimenta-dioica.md`
+
+- "It is used to promote healing, carried as a single dried berry for luck, and used to bless amulets, altars, and the space for a rite." Part with no source: The single dried berry carried for luck, and the blessing of amulets, altars, and ritual space, are not in Cunningham, Grieve, or Wikipedia.
+
+`compendium/ingredients/botanical/almond-prunus-amygdalus.md`
+
+- "The Greeks used crushed almonds in water to stand for the seed of Zeus and scattered them at weddings for fertility."
+
+`compendium/ingredients/botanical/aloe-aloe-vera.md`
+
+- "The Egyptians, who linked it with immortality, used it in embalming, and the Greeks and Romans dressed wounds with it."
+- "Aloe is recorded in healing texts from Sumer and Egypt." Part with no source: Sumer and Egypt are not named in Wikipedia, Grieve, or Cunningham.
+
+`compendium/ingredients/botanical/amaranth-amaranthus-hypochondriacus.md`
+
+- "Its seeds are scattered round an altar candle to help reach the spirits."
+
+`compendium/ingredients/botanical/angelica-angelica-archangelica.md`
+
+- "Anglo-Saxons wore the root on a string against spells, and it shielded cattle from elf shot."
+- "Lapland poets were crowned with it, and the Cherokee and Delaware used it against evil spirits." Part with no source: The Cherokee and Delaware use against evil spirits was not found (Cunningham has only a gambling talisman 'among some American Indian tribes').
+- "Burning the root breaks a hex and consecrates ritual space."
+
+`compendium/ingredients/botanical/anise-pimpinella-anisum.md`
+
+- "In medieval England it was believed to turn aside the evil eye."
+
+`compendium/ingredients/botanical/asarabacca-asarum-europaeum.md`
+
+- "The dried leaves were powdered into snuffs for headaches and weak eyes, and the herb was taken to clear mucus from the airways." Part with no source: 'The herb was taken to clear mucus from the airways' was not found in Grieve or Wikipedia (Wikipedia: 'used in snuff and also medicinally as an emetic and cathartic').
+
+`compendium/ingredients/botanical/aspen-populus-tremula.md`
+
+- "Russians laid an aspen rod on a suspected witch's grave or drove it through the heart."
+
+`compendium/ingredients/botanical/avocado-persea-americana.md`
+
+- "In magic the fruit is eaten to take on that lust and to draw a lover." Part with no source: 'And to draw a lover' is not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/bamboo-bambusa-vulgaris.md`
+
+- "The Chinese burned it and kept it as a charm to repel evil spirits, a power the Tibetans and Indonesians credited it with too." Part with no source: The burning, and the Tibetans and Indonesians, are not in Cunningham or Wikipedia.
+- "Divination tools are kept in a bamboo box."
+- "In China temple priests cast pieces or sticks of it to read omens, and the sticks later used for fortune telling were also called the Oracle of Kuan Yin." Part with no source: The fortune-telling sticks called the Oracle of Kuan Yin are not in Cunningham or Wikipedia. The file's other citation is kynes-plants.
+- "Many Asian cultures held bamboo sacred."
+
+`compendium/ingredients/botanical/barberry-berberis-vulgaris.md`
+
+- "In medieval Europe it was believed to keep evil away."
+- "In England felling the bush was thought to break a spell."
+
+`compendium/ingredients/botanical/bearberry-arctostaphylos-uva-ursi.md`
+
+- "The plant serves protection, intuition, and strength."
+
+`compendium/ingredients/botanical/beech-fagus-sylvatica.md`
+
+- "In England they were thought to give wisdom and were kept as amulets."
+
+`compendium/ingredients/botanical/bilberry-vaccinium-myrtillus.md`
+
+- "Irish custom read a heavy crop as the sign of a good harvest, and at Lughnasadh people in County Limerick laid bilberries and flowers on the cairn atop Knockfierna, the hill of a faery king."
+- "Patches where the berries grew were thought of as places where the faery folk might be met."
+
+`compendium/ingredients/botanical/birch-betula-pendula.md`
+
+- "In northern and central Europe the tree stood for birth and for rebirth after death, and in Scandinavia it was thought to house the spirits of ancestors."
+- "Siberian shamans used it in rites of purification and initiation."
+
+`compendium/ingredients/botanical/bittersweet-nightshade-solanum-dulcamara.md`
+
+- "Its berries serve spells of release and of remembrance at Samhain."
+
+`compendium/ingredients/botanical/black-hellebore-helleborus-niger.md`
+
+- "Yet witches were believed to use it for hexes and flight, and French sorcerers to throw its powdered root into the air to become invisible." Part with no source: 'Flight' was not found. 'French' is in Grieve only ('In an old French romance, the sorcerer, to make himself invisible ... scatters powdered Hellebore in the air'). No source says 'root'.
+- "Wikipedia says that in the Middle Ages it was strewn on floors against evil and animals were blessed with it to keep witches' power away." The sentence names Wikipedia correctly, but Wikipedia marks its own sentence "citation needed". It is listed so a better source can be found.
+
+`compendium/ingredients/botanical/cardamom-elettaria-cardamomum.md`
+
+- "Seeds burn to strengthen love spells."
+- "Pods on the altar help clarity in divination and study."
+
+`compendium/ingredients/botanical/carnation-dianthus-caryophyllus.md`
+
+- "A carnation worn stimulates love interest."
+
+`compendium/ingredients/botanical/cedar-cedrus-libani.md`
+
+- "A cedarwood amulet is carried in legal matters."
+
+`compendium/ingredients/botanical/coltsfoot-tussilago-farfara.md`
+
+- "In parts of England witches were said to put it in love potions."
+- "The common name likens the leaf to a colt's hoof, and the genus name comes from the Latin for cough, a sign of the plant's long medicinal standing." Part with no source: The common name likening the leaf to a colt's hoof is not explained in Wikipedia, Northcote, or Cunningham.
+
+`compendium/ingredients/botanical/comfrey-symphytum-officinale.md`
+
+- "Its name comes from a Latin word meaning to heal, literally to boil together, and names such as knitbone and boneset recall its long use, from classical times through the Middle Ages, in poultices of leaf and root for sprains, bruises, and broken bones." Part with no source: 'From classical times through the Middle Ages' was not found; Wikipedia says 'ancient traditional medicine' and 'over centuries'.
+- "The root serves money spells, and burned it strengthens banishing and binding work." Part with no source: 'Burned it strengthens banishing and binding work' is not in Cunningham, Wikipedia, or the Northcote search.
+
+`compendium/ingredients/botanical/coriander-coriandrum-sativum.md`
+
+- "German magicians of the Middle Ages used it to call up spirits."
+- "Its seeds served in Europe as charms against witches and evil spirits."
+
+`compendium/ingredients/botanical/cowslip-primula-veris.md`
+
+- "Faeries were said to brew cowslip wine for their Midsummer Eve revels."
+
+`compendium/ingredients/botanical/crab-apple-malus-sylvestris.md`
+
+- "The fruit served in love divination and, eaten at bedtime with cucumber and cheese, was said to bring erotic dreams."
+
+`compendium/ingredients/botanical/dandelion-taraxacum-officinale.md`
+
+- "A single drifting seed was caught, wished upon, and let go."
+
+`compendium/ingredients/botanical/date-palm-phoenix-dactylifera.md`
+
+- "In medieval Europe a polished date stone was worn as an amulet against spells."
+
+`compendium/ingredients/botanical/devils-bit-scabious-succisa-pratensis.md`
+
+- "Across Europe its flowers or leaves were worn against every kind of evil."
+- "In Europe the flowers were worn as an amulet against evil."
+- "Irish and Scottish belief held that grasping the root while saying the right chant would summon a brownie to do the housework." It sat after a semicolon in a sentence that opened with Kynes, and lost its author when MC.76 split that sentence.
+
+`compendium/ingredients/botanical/dill-anethum-graveolens.md`
+
+- "In medieval Europe it went into love potions and was counted a magician's herb, worked in black magic yet also used to foil witches." Part with no source: Love potions and 'a magician's herb' in medieval Europe were not found in Northcote, Cunningham, or Wikipedia.
+- "A cup of dill tea was thought to strip a witch of her power, and in Germany bunches hung in byres at Walpurgis and fed to cattle kept witches and evil spirits away."
+
+`compendium/ingredients/botanical/dittany-of-crete-origanum-dictamnus.md`
+
+- "Because it gives off thick smoke when burned, European magicians used it to call up spirits and also to drive evil ones away." Part with no source: European magicians, and driving evil spirits away, are not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/dock-rumex.md`
+
+- "The Anglo-Saxons used dock against elf shot, the unseen weapon by which elves were thought to bring disease."
+- "In Scotland bitter dock went into charms to undo faery spells laid on children."
+
+`compendium/ingredients/botanical/dragons-blood-calamus-draco.md`
+
+- "In hoodoo it draws love and money and clears away negative energy."
+
+`compendium/ingredients/botanical/edelweiss-leontopodium-nivale.md`
+
+- "In Tyrol a wreath of it made the wearer invisible." Part with no source: 'In Tyrol' is not in Cunningham or Wikipedia.
+- "It served as a charm against lightning."
+
+`compendium/ingredients/botanical/figwort-scrophularia-nodosa.md`
+
+- "In England it was held in the smoke of the Midsummer bonfire before being hung indoors or worn for protection." Part with no source: 'In England' is not in Cunningham or Wikipedia. Cunningham has it worn ('hung from the neck') for health and against the evil eye, not after smoking.
+
+`compendium/ingredients/botanical/flax-linum-usitatissimum.md`
+
+- "In Norway and Denmark flax grown near the house kept ghosts away and seeds laid in a coffin stopped the dead from wandering."
+- "In the Basque country it went into shoes against bewitchment."
+- "Witches were believed to brew with the seeds yet to hate the flowers."
+
+`compendium/ingredients/botanical/forget-me-not-myosotis.md`
+
+- "Folklore counted it lucky in England and Europe and a guard against faery mischief, and in Germany it was a charm for finding hidden treasure."
+
+`compendium/ingredients/botanical/garlic-allium-sativum.md`
+
+- "Greeks and Romans used it as a cure-all and as a guard against magic and the restless dead, and Roman soldiers ate it for courage." Part with no source: Greeks and Romans using it as a cure-all and against magic and the restless dead was not found. Wikipedia has only Galen calling garlic the 'rustic's theriac' (cure-all).
+- "Central Europeans hung it against witches, demons, werewolves, and vampires." Part with no source: Wikipedia does not list witches.
+
+`compendium/ingredients/botanical/german-chamomile-matricaria-chamomilla.md`
+
+- "Across much of Germany a chamomile wreath hung on Midsummer's Eve kept thunderstorms from the house, and a sprig worn guarded against bewitchment."
+- "Small bunches hung from northern German ceilings were said to sway when a witch came in."
+
+`compendium/ingredients/botanical/goldenseal-hydrastis-canadensis.md`
+
+- "The Iroquois and Cherokee used it in healing and as ceremonial face paint, and Indigenous peoples dyed cloth with its yellow juice." Part with no source: The Iroquois are not named in Grieve or Wikipedia; Wikipedia names only the Cherokee (use 'as a cancer treatment'). 'Ceremonial' is not in either.
+
+`compendium/ingredients/botanical/gorse-ulex-europaeus.md`
+
+- "Because its flowers decorated Walpurgis celebrations in Germany, it gained a name for warding off evil."
+- "In Ireland a sprig was worn for luck and to keep a traveller from losing the way, and at Beltane a branch over the door held luck inside."
+- "The blossoms were called fairy gold, yet dropping them in a stream was thought to bring real gold."
+
+`compendium/ingredients/botanical/gum-arabic-senegalia-senegal.md`
+
+- "In the Sahel it stands for the purity of youth."
+
+`compendium/ingredients/botanical/hazel-corylus.md`
+
+- "The Greeks and Romans used hazelnuts in the mystic rites of Mercury and Apollo, and Germanic peoples dedicated the tree to Thor, seeing in it both the power of lightning and a shield against it."
+- "In England hazelnuts were thrown into the fire at Samhain for divination, while in Scotland and Ireland two nuts grown together were a good omen, carried as a charm against witchcraft."
+- "A pointed hazel stick was believed to fight off the spectral black dog, and in Scotland, Germany, and the Tyrol a hazel branch cut at Midsummer or Twelfth Night served as a divining rod for water or treasure."
+
+`compendium/ingredients/botanical/heather-calluna-vulgaris.md`
+
+- "White heather is lucky in Scotland, where it was thought to grow where faeries had rested, and another legend held that it stayed white because the blood of the Picts never stained it." Part with no source: Growing where faeries had rested, and the blood of the Picts, are not in Wikipedia or Cunningham.
+- "In Ireland a sprig given was a declaration of love, and in Germany heather flowers were hung on sheds and barns at Walpurgis to keep witches from the cattle."
+
+`compendium/ingredients/botanical/heliotrope-heliotropium-europaeum.md`
+
+- "A grimoire attributed to Albertus Magnus made an amulet of heliotrope and a wolf's tooth so that people would speak kindly of the wearer."
+
+`compendium/ingredients/botanical/hickory-carya.md`
+
+- "In nineteenth-century Pennsylvania a churn whose milk had been bewitched was thrashed with a hickory stick, which was believed to leave marks on the witch to blame."
+
+`compendium/ingredients/botanical/honesty-lunaria-annua.md`
+
+- "It was used to ward off evil, to open doors and break chains, and to un-shoe horses." Part with no source: Opening doors, breaking chains, and un-shoeing horses are not in Wikipedia.
+- "It was held to cure lunacy."
+
+`compendium/ingredients/botanical/ladys-mantle-alchemilla-vulgaris.md`
+
+- "A leaf held between the hands is said to focus the mind before divination, while its flowers are set on the altar for full-moon and healing rituals."
+
+`compendium/ingredients/botanical/ladys-smock-cardamine-pratensis.md`
+
+- "In English folklore the flowers were sacred to the fairies, said to be little dresses they had sewn, so they were left out of May Day garlands and kept out of the house, lest a fairy come in with them." Part with no source: 'English', the little dresses the fairies had sewn, and 'lest a fairy come in with them' are not in Wikipedia or Northcote.
+- "Other tales held that witches used them in spells."
+
+`compendium/ingredients/botanical/larch-larix.md`
+
+- "In fourteenth-century Germany a few larch planks were built into a house to guard it from fire, and twigs hung on the house kept off lightning."
+- "Slavic children wore larch amulets against the evil eye, and in the Austrian Tyrol offerings to deities were laid beneath the trees."
+
+`compendium/ingredients/botanical/lavender-lavandula-angustifolia.md`
+
+- "In Tuscany it guarded children against the evil eye, and in Wales a sprig was worn for luck and protection."
+
+`compendium/ingredients/botanical/lilac-syringa-vulgaris.md`
+
+- "English lore held it unlucky to wear white lilac on any day but May Day."
+- "In Norfolk purple lilac, a mourning colour, was unlucky too, and the flowers often lined coffins and decorated graves."
+- "White lilacs laid on the altar at an esbat amplify the Moon's energy."
+- "A white flower with five petals rather than four was a luck lilac, a gift from the fae."
+
+`compendium/ingredients/botanical/linden-tilia-europaea.md`
+
+- "In Germany witches were said to meet beneath lindens on Walpurgis, yet linden branches were hung to keep them from houses."
+- "In Poland a piece of the bark guarded against magic and witches."
+
+`compendium/ingredients/botanical/liquorice-glycyrrhiza-glabra.md`
+
+- "In Europe it went into love charms and charms to keep a lover faithful, while in hoodoo the root is used to dominate another person."
+
+`compendium/ingredients/botanical/lords-and-ladies-arum-maculatum.md`
+
+- "Fenland legend had its flowers glowing at night, and it serves as a fertility symbol in several of the sixteenth-century unicorn tapestries."
+
+`compendium/ingredients/botanical/maidenhair-fern-adiantum.md`
+
+- "Legend crowns faeries with it on festive days, yet in Norfolk it was thought unlucky to bring indoors."
+- "In Brazil a maidenhair that wilted under someone's gaze showed the evil eye at work."
+
+`compendium/ingredients/botanical/mallow-malva-sylvestris.md`
+
+- "In Germany it was used to cure someone bewitched, and on the Isle of Man to lift afflictions caused by faeries."
+
+`compendium/ingredients/botanical/maple-acer.md`
+
+- "Branches have long been cut for wands, and three seeds hung in a sachet on the bedpost are said to foster prophetic dreams." Part with no source: Three seeds in a sachet on the bedpost for prophetic dreams is not in Cunningham or Wikipedia.
+
+`compendium/ingredients/botanical/marjoram-origanum-majorana.md`
+
+- "In Germany it was hung over the door to keep witchcraft, ghosts, and goblins out of the house."
+- "The dried herb sprinkled at the corners of a house is said to bring security."
+
+`compendium/ingredients/botanical/marsh-marigold-caltha-palustris.md`
+
+- "On the Isle of Man it was called the herb of Beltane, used against faeries and witches on Beltane and as a protective charm all through May."
+- "In Scotland it protected the milk, and a flower kept in a jar of water was a charm against lightning."
+
+`compendium/ingredients/botanical/rose-rosa.md`
+
+- "The Romans strewed its petals at banquets, and a rose hung over a table once meant that what was said there stayed secret." It sat after a semicolon in a sentence that opened with Grieve, and lost its author when MC.76 split that sentence.
+
+`compendium/ingredients/botanical/rowan-sorbus-aucuparia.md`
+
+- "Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables, and byres, and twigs carried as amulets." Part with no source: 'Across Europe', houses, and stables are not in Wikipedia or Grieve. Cunningham has rowan 'used for protective purposes in Europe' and twig crosses carried, but does not name witches.
+
+`compendium/ingredients/botanical/sesame-sesamum-indicum.md`
+
+- "Greeks offered cakes of sesame and honey to Demeter and Persephone at the Thesmophoria and served sesame cakes at weddings as a sign of fertility."
+
+`compendium/ingredients/botanical/skullcap-scutellaria.md`
+
+- "In England common skullcap was given as a sedative for anything from headache to madness."
+- "Several Native American nations used skullcaps chiefly for menstrual complaints and in purification ceremonies for girls coming of age."
+
+`compendium/ingredients/botanical/sweetgrass-hierochloe-odorata.md`
+
+- "Among the peoples of the Great Plains and Canadian Prairies it is one of the four sacred medicines, and it is braided, burned as a smudge or incense to carry prayers and to purify, woven into baskets, and given to elders as a mark of respect." Part with no source: Carrying prayers, purifying, and gifts to elders are not on the cited revision. Braiding appears there only for basket making and for Sámi perfume.
+
+`compendium/ingredients/mineral/jet-jet.md`
+
+- "Romans wore it in amulets against the evil eye, and under Queen Victoria it became the fashion for mourning jewellery." Part with no source: Romans wearing it in amulets against the evil eye is not in Wikipedia or in Cunningham's jet entry. hall-crystal-bible was not opened.
+
+_Acceptance criteria:_
+
+- Every one of the 113 sentences above is checked against a source the file cites, and the PR body gives the counts that gained a named source, that were cut, and that were left for the owner.
+- A sentence gains a named source only where a source cited in that file says it in so many words, and the author is named in the sentence.
+- No sentence is credited to `kynes-plants` or any other source nobody has read for it.
+- No fact, formal name, status, or category changes, apart from the sentences above.
+- Each edited description stays between 100 and 250 words.
+- Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ sentences MC.69 and MC.76 already sourced; entries whose sentences state no effect or use.
+
+_Starts after:_ MC.69 and MC.76 have merged, and the owner has supplied a readable copy of `kynes-plants` or said to go without it.
+
+**MC.83 — Find Sources For The Unsourced Safety Sentences In The Compendium** · 40h
+
+_Story:_ As a reader of the Compendium, I want each hazard or safety sentence to name the source that says it, so that no warning, and no reassurance, stands in an entry with nobody behind it.
+
+750 sentences in 280 entries state a hazard, a dose limit, a drug interaction, or a warning for pregnancy or nursing, and name no source. They sit in an entry's `safetyNotes` and in the `safetyNotes` of its forms. The list is in [`mc-83-sentences.md`](mc-83-sentences.md), by file, because it is too long for an issue body.
+
+The American Herbal Products Association's botanical safety handbook (`ahpa-safety`) is readable as text under `/app/.library/text/`, so this task starts there. A safety sentence is checked against it first, then against the other sources that MC.82 uses where a hazard is also a folk claim: Grieve, Wikipedia at its pinned revision, and the references already in the entry.
+
+Each sentence is checked against the sources it might come from. Where a source says it, the sentence names the author, under the voice rules. Where none does, the owner decides between cutting the sentence and keeping it with an honest hedge; the task proposes and does not choose. **A safety warning is never cut, softened, or hedged without the owner's say**, and a sentence that no source supports is listed for the owner with the nearest thing a source does say.
+
+Where a source says something different from the sentence (a lower dose, a wider group at risk), the task reports it to the owner and changes nothing until the owner chooses.
+
+_Acceptance criteria:_
+
+- Each of the 750 sentences is either given an author, because a source that was opened says it, or listed for the owner as unsupported, with what the closest source says.
+- A sentence gains an author only where a source that was opened says it, and the task records the source and page for each.
+- No sentence is cut, softened, hedged, or made less specific without the owner's recorded choice, and no warning is removed to make a source fit.
+- A sentence where a source disagrees (a different dose, group, or severity) is listed separately for the owner, and its text is unchanged until the owner chooses.
+- Every edited sentence follows the voice rules (`.claude/rules/voice.md`).
+- No edited file has `seedUpdate` or `overwriteEditor` before marking, and after the owner approves a pull request the files in it are marked and the seed guard passes.
+- It changes no fact in a description, and no frontmatter field other than `safetyNotes` and a form's `safetyNotes`.
+- No test or lint rule checks wording.
+- `npm run pre-commit` and `npm run lint` pass.
+
+_Not in it:_ the sentences MC.82 lists, which state an effect or a use and not a hazard; rewriting a description to the voice rules, which MC.76 does.
+
+_Starts after:_ MC.76 and MC.69 have merged.
+
+**MC.84 — Bring The Brand Doc Into The Repo** · 2h
+
+_Story:_ As the site's owner, I want the brand Doc's content in the repo, so that every later decision updates one source and the Doc no longer goes out of date.
+
+Applies the decisions D6 to D17 recorded under MC.72 → MC.74. Items still open stay marked open.
+
+_Acceptance criteria:_
+
+- The messaging framework is a new section, "What we say about the site", in `claude-docs/voice.md`. It holds the lede, the second line, the statement, and the 48-word and 160-word descriptions
+- The curator writing guide's rules that `claude-docs/voice.md` lacks are added to it, each written once, including "a safety note is a full statement, never a command or a fragment" and "write %, not per cent"
+- The four wordmark rules are in `claude-docs/styling.md`
+- The beta recruitment kit and the social and announcement drafts are in a new folder, `claude-docs/brand/`, and its README says the folder is outside the rule that a doc holds only what a feature needs
+- Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
+- No fact is written in two places
+
+**MC.85 — Draft and Publish a Document's Title and Lede with Its Text** · 5h
+
+_Story:_ As a Keeper, I want to change a site document's title and lede in the same form as its text, saved and published with it, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
+
+`/keepers/documents/[key]` edits a document's text only, and only the text is versioned: the title and the lede (the line under the title) are on the `documents` row. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task makes each version hold its own title and lede, so the editor's one form drafts all three and Publish makes them live together. The owner chose to land the table change in this task's PR rather than in a table task of its own.
+
+_Acceptance criteria:_
+
+- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags the `SET NOT NULL`, so the migration carries its `.ack.md` sidecar
+- On `/keepers/documents/[key]` the **Title**, the **Lede** and the text are one form, with no save of their own
+- **Save Draft**, autosave and the save before **Publish** send the title, the lede and the text in one call, and a change to the title or lede alone enables **Save Draft** and starts autosave
+- A draft's title and lede never reach a reader; publishing copies the published version's title and lede onto the document in the same transaction, and the public page then shows them
+- **Restore Published Version** brings back the published title and lede with the text
+- An older version's page (such as `/terms/versions/[number]`) shows that version's own title and lede, not the document's current ones
+- `updateDocument` is removed (the service, its GraphQL mutation and input, and its repository writer), so publishing is the only way to change a live title; the owner's decision
+- A save against a stale revision is refused for the title and lede as it is for the text
+- A blank title or lede is refused on **Save Draft** with a field error, from the server's own rules, with no rule copied into the form
+- Leaving the page with an unsaved title or lede change asks first, as the document text does
+- A Curator and an account with no site role are refused by the draft mutation when they send a document's id directly
+- An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
+- The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
+
+**MC.86 — Triage The Code Scanning Alerts On Staging** · 3h
+
+_Story:_ As the site's owner, I want every open code scanning alert on `staging` either fixed or dismissed with a written reason, so that a new alert stands out and is not lost among old ones.
+
+CodeQL, the static analyser MC.45 added to CI, uploads its findings to the repository's Security tab. The scan of `staging` lists 22 open alerts; `main` has none. 18 are in test code, one is in a CI script and three are in `src/`. A first reading found two real but small faults: a check that treats any URL _containing_ `wikipedia.org` as a Wikipedia source (`src/modules/ingredients/schema/sourcing-weights.ts`), and a PR-comment table cell that escapes `|` but not backslashes (`.github/scripts/lib/pr-comment.cjs`). The SHA-1 alert in `src/lib/breached-password.ts` reads as a false positive, because the breached-password range lookup only accepts SHA-1.
+
+_Acceptance criteria:_
+
+- Every one of the 22 alerts is read and classed as a real fault, a false positive or test-only
+- A real fault in `src/` or `.github/scripts/` is fixed, with a test that fails before the fix
+- The Wikipedia check matches on the URL's host, so a URL whose path contains `wikipedia.org` does not count as a Wikipedia source
+- A PR-comment table cell holding a backslash or `|` renders as one cell
+- Every alert not fixed is dismissed on GitHub with a reason (false positive, used in tests, or won't fix) and a one-line comment saying why
+- After the PR merges to `staging`, the next scan of `staging` lists no open alert that was not dismissed
+- `claude-docs/` names where code scanning alerts are read and how one is dismissed, written once
+
+**M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
+
+_Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
+
+Minted on the owner's call (2026-11-03), one of six whole-site audits (M17.6 → M17.11). The existing `npm run lighthouse:seo` runs only the SEO category. An audit writes its findings to a doc and fixes nothing; each finding becomes its own task after the owner reviews it.
+
+_Acceptance criteria:_
+
+- Lighthouse runs all four of its categories (performance, accessibility, best practices and SEO) against production, signed out and signed in, at phone and desktop sizes
+- It covers one page of each kind: `/`, `/compendium`, an entry, a document, sign-in, a coven, a spell and an admin page
+- The findings, with each page's scores, are in `audits/lighthouse.md`
+- It says whether to extend `npm run lighthouse:seo` to all four categories or replace it
+- The findings doc lists each finding with where it is, why it matters and a recommended fix, ranked from most to least serious
+- Each finding is proposed as a follow-up task with a story, criteria and an estimate, and minted only after the owner approves it
+- The audit changes no code
+- `npm run format:check` and `npm run lint` pass; no test run is needed for a prose diff

@@ -2,7 +2,7 @@
 status: approved
 nomenclature: mineral
 canonicalName: Quartz
-safetyNotes: Wikipedia warns that cutting, grinding, drilling or polishing quartz can release very fine crystalline silica dust; breathed in, that dust is a recognised cause of cancer and can lead to lung disease such as silicosis.
+safetyNotes: Wikipedia warns that cutting, grinding, drilling, or polishing quartz can release very fine crystalline silica dust; breathed in, that dust is a recognised cause of cancer and can lead to lung disease such as silicosis.
 elements:
   - fire
   - water
@@ -33,8 +33,8 @@ substitutes:
   - identity: diamond
 references:
   - source: cunningham-crystals
-    locator: pp. 87–91; p. 190
-    nameBasis: unaudited
+    locator: pp. 87–91, which prints Quartz; p. 190
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -78,14 +78,13 @@ variants:
     description: Cunningham records that in the fourteenth century quartz crystals were engraved with the figure of an armoured archer and worn to guard both the wearer and the place where the stone was kept, and that across the British Isles small crystal spheres set in silver were worn as amulets against illness.
     references:
       - source: cunningham-crystals
-        locator: p. 90
-        nameBasis: unaudited
+        locator: p. 90, which prints Quartz
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: 37168b782b4c7ad315f1c5fc243677ec131738f6e5b5fc4a804d9b8e2626fb6f
 ---
 
 # Clear Quartz
 
-Clear quartz is the pure, colourless kind of quartz, the hard mineral of silicon dioxide that Wikipedia ranks second in abundance in the Earth's lithosphere, behind only the feldspar group. It forms transparent or translucent crystals, often long and pointed, and has traditionally been called rock crystal. The Greeks named it krustallos, from their word for icy cold, and Pliny believed it was ice frozen solid over long ages; Cunningham likewise records that the ancients took it for solid water, and that it was used to bring rain in parts of the Pacific. Wikipedia notes that quartz turns up in European passage tombs such as Newgrange, and that it is the material most often identified as maban, a mystical substance in Aboriginal Australian mythology. Cunningham assigns it to the Sun and Moon and to fire and water, and counts protection, healing and psychic power among its virtues. He describes points worn or carried to heighten psychic awareness, a crystal under the pillow for dreams and peaceful rest, spheres and pendulums used for scrying and divination, and crystals laid out to mark the magic circle. Hall calls quartz a master healer and an amplifier of energy, and associates it with cleansing, meditation, psychic ability and memory. Both writers handle its coloured kinds, such as rose and smoky quartz, on their own.
+Clear quartz is the pure, colourless kind of quartz, the hard mineral of silicon dioxide that Wikipedia ranks second in abundance in the Earth's lithosphere, behind only the feldspar group. It forms transparent or translucent crystals, often long and pointed, and has traditionally been called rock crystal. The Greeks named it krustallos, from their word for icy cold, and Pliny believed it was ice frozen solid over long ages. Cunningham likewise records that the ancients took it for solid water, and that it was used to bring rain in parts of the Pacific. Wikipedia notes that quartz turns up in European passage tombs such as Newgrange, and that it is the material most often identified as maban, a mystical substance in Aboriginal Australian mythology. Cunningham assigns it to the Sun and Moon and to fire and water, and counts protection, healing, and psychic power among its virtues. He describes points worn or carried to heighten psychic awareness, a crystal under the pillow for dreams and peaceful rest, spheres and pendulums used for scrying and divination, and crystals laid out to mark the magic circle. Hall calls quartz a master healer and an amplifier of energy, and associates it with cleansing, meditation, psychic ability, and memory. Both writers handle its coloured kinds, such as rose and smoky quartz, on their own.

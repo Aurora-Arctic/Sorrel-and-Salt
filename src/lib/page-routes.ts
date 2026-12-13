@@ -7,6 +7,7 @@ export const PAGE_PATTERNS: readonly string[] = [
   '/access-paused',
   '/account',
   '/account/email',
+  '/account/second-factor-required',
   '/account/sign-in',
   '/account/support',
   '/account/terms',

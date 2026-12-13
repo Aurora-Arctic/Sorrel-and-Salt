@@ -34,8 +34,8 @@ categories:
   - Nightmare Protection
 references:
   - source: cunningham-herbs
-    locator: under "Snapdragon"; p. 266
-    nameBasis: unaudited
+    locator: under "Snapdragon" (Antirrhinum majus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -45,8 +45,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Snapdragon"
-    nameBasis: unaudited
+    locator: under "Snapdragon" (Antirrhinum majus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -62,14 +62,16 @@ references:
       - description
       - folkNames
   - source: grieve-snapdragon
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+    resolvedBy: wikipedia-antirrhinum-majus
     supports:
       - canonicalName
       - description
       - folkNames
 variants:
   - form: Flower
-    description: The flowers are the part most used in magic. Kynes sells them dried and sets them before a mirror in a protection spell to return a jinx to its sender; Cunningham has you hold one, or tread on the plant, until a sense of nearby evil passes, and keep a vase of fresh snapdragons on the altar during protective rites.
+    description: The flowers are the part most used in magic. Kynes sells them dried and sets them before a mirror in a protection spell to return a jinx to its sender. Cunningham has one held, or the plant trodden on, until a sense of nearby evil passes, and a vase of fresh snapdragons kept on the altar during protective rites.
     colours:
       - white
       - yellow
@@ -79,30 +81,30 @@ variants:
       - purple
     references:
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
   - form: Seed
-    description: The fruit is a small capsule shaped like a skull, holding many tiny seeds. Cunningham says the seed worn at the neck keeps you from being bewitched, and Kynes has a little pouch of seeds carried as a charm against lies around someone who has deceived you before.
+    description: The fruit is a small capsule shaped like a skull, holding many tiny seeds. Cunningham says the seed worn at the neck keeps the wearer from being bewitched, and Kynes has a little pouch of seeds carried as a charm against lies around someone who has deceived the carrier before.
     references:
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -116,38 +118,41 @@ variants:
       - green
     references:
       - source: grieve-snapdragon
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+        resolvedBy: wikipedia-antirrhinum-majus
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
     description: The seeds are pressed for a fixed oil that Grieve reports as nearly the equal of olive oil, and for which the plant was once grown in Russia. Kynes lists the seed oil among the forms on sale.
     references:
       - source: grieve-snapdragon
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: 'Snapdragon (Botanical: Antirrhinum magus)'
+        resolvedBy: wikipedia-antirrhinum-majus
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snapdragon"
-        nameBasis: unaudited
+        locator: under "Snapdragon" (Antirrhinum majus)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: cbf0ac12ed5ab6de562553f5368dda639c851735d113113300ef1a15e3f26617
 ---
 
 # Snapdragon
 
-The common snapdragon is a herbaceous perennial, now placed in the family Plantaginaceae and usually grown as an annual or biennial, standing half a metre to a metre tall. Its flowers crowd a tall spike, each a tube closed by two lips that spring apart like a mouth when the sides are squeezed, which is how it got its name; wild plants flower pink to purple, often with yellow lips, while garden kinds run through red, orange, yellow, white and more. It is native from south-central France and the eastern Pyrenees to north-eastern Spain and the Balearic Islands, where it grows in crevices and walls, and after centuries in gardens it is naturalised on every continent but Antarctica. Grieve records its leaves laid on tumours and ulcers on the Continent and its old reputation as a guard against witchcraft, and botanists have used it as a model plant in genetics for nearly a century. Kynes tells of Dioscorides and Pliny recommending a bracelet of the flowers against illness and poison, of Irish snapdragons grown on thatched roofs for luck and against fire, and of its hoodoo use against evil spirits and ghosts. Cunningham calls it a masculine herb of Mars and fire for protection: worn, it keeps others from deceiving you, and flowers set before a mirror send curses back.
+The common snapdragon is a herbaceous perennial, now placed in the family Plantaginaceae and usually grown as an annual or biennial, standing half a metre to a metre tall. Its flowers crowd a tall spike, each a tube closed by two lips that spring apart like a mouth when the sides are squeezed, which is how it got its name. Wild plants flower pink to purple, often with yellow lips, while garden kinds run through red, orange, yellow, white, and more. It is native from south-central France and the eastern Pyrenees to north-eastern Spain and the Balearic Islands, where it grows in crevices and walls, and after centuries in gardens it is naturalised on every continent but Antarctica. Grieve records its leaves laid on tumours and ulcers on the Continent and its old reputation as a guard against witchcraft. Botanists have used it as a model plant in genetics for nearly a century. Kynes tells of Dioscorides and Pliny recommending a bracelet of the flowers against illness and poison, of Irish snapdragons grown on thatched roofs for luck and against fire, and of its hoodoo use against evil spirits and ghosts. Cunningham calls it a masculine herb of Mars and fire for protection: worn, it keeps others from deceiving the wearer, and flowers set before a mirror send curses back.

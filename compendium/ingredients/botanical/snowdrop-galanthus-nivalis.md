@@ -40,8 +40,8 @@ categories:
   - Adaptability
 references:
   - source: kynes-plants
-    locator: under "Snowdrop"
-    nameBasis: unaudited
+    locator: under "Snowdrop" (Galanthus nivalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -58,7 +58,8 @@ references:
       - description
       - folkNames
   - source: grieve-snowdrop
-    nameBasis: unaudited
+    locator: prints Galanthus nivalis
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -70,8 +71,8 @@ variants:
       - white
     references:
       - source: kynes-plants
-        locator: under "Snowdrop"
-        nameBasis: unaudited
+        locator: under "Snowdrop" (Galanthus nivalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -86,13 +87,14 @@ variants:
     toxic: true
     references:
       - source: grieve-snowdrop
-        nameBasis: unaudited
+        locator: prints Galanthus nivalis
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Snowdrop"
-        nameBasis: unaudited
+        locator: under "Snowdrop" (Galanthus nivalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -101,9 +103,8 @@ variants:
         nameBasis: stated
         supports:
           - form
-seedUpdate: ce88f1e81c7de42bcae1244bf7cccf503b4373bcb826200fe5f29776fba78198
 ---
 
 # Snowdrop
 
-The common snowdrop is a small perennial of the family Amaryllidaceae, the best known and most widespread of the twenty species in its genus, standing seven to fifteen centimetres tall. Each bulb sends up two narrow grey-green leaves and a single stalk bearing one nodding, bell-shaped white flower, whose three inner segments are touched with green at the tips; it blooms from January to April and often comes up through snow. It is native across Europe from Spain to Ukraine and is widely naturalised in woodland elsewhere; in Britain, long taken for a native, it was probably brought in around the early sixteenth century. The name Galanthus means milk flower, and the English name snowdrop first appears in the 1633 edition of Gerard's herbal. Grieve found it of little account in medicine, though a glossary of 1465 counted it an emmenagogue; galantamine, first extracted from snowdrops, is now used to help with mild to moderate Alzheimer's disease. Kynes gathers its lore: Persephone carried it back from the underworld, it was unlucky to bring indoors and an omen of death when given to the sick in England, yet in the Welsh Borders a bowl of the flowers taken in at Imbolc drove out evil spirits, and in England and Scotland it was a flower of hope for heralding spring. Kynes gives it to earth, for courage and release.
+The common snowdrop is a small perennial of the family Amaryllidaceae, the best known and most widespread of the twenty species in its genus, standing seven to fifteen centimetres tall. Each bulb sends up two narrow grey-green leaves and a single stalk bearing one nodding, bell-shaped white flower, whose three inner segments are touched with green at the tips; it blooms from January to April and often comes up through snow. It is native across Europe from Spain to Ukraine and is widely naturalised in woodland elsewhere; in Britain, long taken for a native, it was probably brought in around the early sixteenth century. The name Galanthus means milk flower, and the English name snowdrop first appears in the 1633 edition of Gerard's herbal. Grieve found it of little account in medicine, though a glossary of 1465 counted it an emmenagogue. Galantamine, first extracted from snowdrops, is now used to help with mild to moderate Alzheimer's disease. Kynes gathers its lore: in myth, Persephone carried it back from the underworld. She records that it was unlucky to bring indoors and an omen of death when given to the sick in England, yet in the Welsh Borders a bowl of the flowers taken in at Imbolc drove out evil spirits. She adds that in England and Scotland it was a flower of hope for heralding spring. She gives it to earth, for courage and release.

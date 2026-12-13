@@ -69,7 +69,7 @@ const CovenHome = ({
     {
       key: 'ingredients',
       label: 'Ingredients',
-      description: 'What the coven has in its cupboard, and what it can add from the compendium.',
+      description: 'What the coven has in its cupboard, and what it can add from the Compendium.',
     },
     {
       key: 'grimoire',

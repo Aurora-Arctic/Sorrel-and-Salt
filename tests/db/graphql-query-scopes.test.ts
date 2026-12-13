@@ -80,6 +80,10 @@ const PROBES: Record<string, ScopeProbe> = {
   ok: { source: '{ ok }', outcome: 'answers' },
   me: { source: '{ me { id } }', outcome: 'refuses' },
   users: { source: '{ users(first: 1) { edges { node { id } } } }', outcome: 'refuses' },
+  supportAssignees: {
+    source: '{ supportAssignees(first: 1) { edges { node { id } } } }',
+    outcome: 'refuses',
+  },
   privilegeChanges: {
     source: '{ privilegeChanges(first: 1) { edges { node { id } } } }',
     outcome: 'refuses',
@@ -435,16 +439,13 @@ const REFERENCE = '{ kind: book, title: "A Herbal of Fixture Covens" }';
 const MUTATION_PROBES: Record<string, ScopeProbe> = {
   setEmail: write('mutation { setEmail(email: "fixture@example.org") { id } }'),
   saveDocumentDraft: write(
-    `mutation { saveDocumentDraft(documentId: "${NOWHERE}", body: "Fixture", expectedRevision: null) { id } }`,
+    `mutation { saveDocumentDraft(documentId: "${NOWHERE}", title: "Fixture", lede: "Fixture", body: "Fixture", expectedRevision: null) { id } }`,
   ),
   publishDocumentDraft: write(
     `mutation { publishDocumentDraft(documentId: "${NOWHERE}", expectedRevision: null) { number } }`,
   ),
   discardDocumentDraft: write(
     `mutation { discardDocumentDraft(documentId: "${NOWHERE}", expectedRevision: 1) }`,
-  ),
-  updateDocument: write(
-    `mutation { updateDocument(id: "${NOWHERE}", input: { title: "Fixture", lede: "Fixture" }) { id } }`,
   ),
   emailDocumentsToEveryAccount: write(
     `mutation { emailDocumentsToEveryAccount(summaries: [{ versionId: "${NOWHERE}", summary: "Fixture" }]) { accountCount } }`,
@@ -741,7 +742,6 @@ const ADMIN_WRITES: Record<string, AdminWrite> = {
   saveDocumentDraft: { governs: 'documents' },
   publishDocumentDraft: { governs: 'documents' },
   discardDocumentDraft: { governs: 'documents' },
-  updateDocument: { governs: 'documents' },
   emailDocumentsToEveryAccount: { governs: 'documents' },
   resumeDocumentMailing: { governs: 'documents' },
   createHelpArticle: { governs: 'help' },
@@ -957,6 +957,7 @@ describe('a curator at every keeper write, and at the people page’s reads', ()
 
   it.each([
     'users',
+    'supportAssignees',
     'privilegeChanges',
     'userAccessPauses',
     'documentForEditing',

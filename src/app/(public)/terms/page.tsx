@@ -5,7 +5,7 @@ import { currentDocumentPage } from '../_documents';
 
 export const metadata: Metadata = publicPageMetadata(
   'Terms of Use',
-  `The rules of ${SITE_NAME}: who may use it, what is yours, what the site promises and what it does not.`,
+  `The rules of ${SITE_NAME}: who may use it, what is yours, what the site promises, and what it does not.`,
   '/terms',
 );
 

@@ -46,9 +46,9 @@ async function aVersion(
   { body = `Testwort text ${number}`, daysAgo = 0, deleted = false } = {},
 ): Promise<string> {
   const [row] = await sql`
-    insert into document_versions (document_id, number, body, status, published_at, created_by, updated_by, deleted_at, deleted_by)
+    insert into document_versions (document_id, number, title, lede, body, status, published_at, created_by, updated_by, deleted_at, deleted_by)
     values (
-      ${documentId}, ${number}, ${body}, ${status},
+      ${documentId}, ${number}, 'Testwort Charter', 'What the Testwort Charter says.', ${body}, ${status},
       ${status === 'published' ? sql`now() - make_interval(days => ${daysAgo})` : null},
       ${ADMIN}, ${ADMIN},
       ${deleted ? sql`now()` : null}, ${deleted ? ADMIN : null}
@@ -199,36 +199,6 @@ describe('findDocumentDraft', () => {
     expect(await findDocumentDraft(admin(), documentId)).toMatchObject({ id: draft, number: 2 });
     await sql`update document_versions set deleted_at = now(), deleted_by = ${ADMIN} where id = ${draft}`;
     expect(await findDocumentDraft(admin(), documentId)).toBeUndefined();
-  });
-});
-
-describe('updateDocument', () => {
-  it('writes the title and lede, stamped from the session', async () => {
-    const id = await aDocument('testdoc-charter');
-
-    const written = await withAudit(asUser(E), (write) =>
-      write.updateDocument(admin(), id, { title: 'Testwort Pact', lede: 'The Testwort Pact.' }),
-    );
-
-    expect(written).toHaveLength(1);
-    expect(written[0]).toMatchObject({
-      id,
-      key: 'testdoc-charter',
-      title: 'Testwort Pact',
-      lede: 'The Testwort Pact.',
-      updatedBy: ADMIN,
-    });
-  });
-
-  it('writes nothing to a soft-deleted document', async () => {
-    const id = await aDocument();
-    await sql`update documents set deleted_at = now(), deleted_by = ${ADMIN} where id = ${id}`;
-
-    const written = await withAudit(asUser(E), (write) =>
-      write.updateDocument(admin(), id, { title: 'Testwort Pact', lede: 'The Testwort Pact.' }),
-    );
-
-    expect(written).toEqual([]);
   });
 });
 

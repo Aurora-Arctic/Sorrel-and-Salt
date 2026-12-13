@@ -176,7 +176,11 @@ describe('a newly published document', () => {
   async function publishAnEdit(key: DocumentKey): Promise<void> {
     const documentId = documentIds[key] as string;
     const editing = await readDocumentForEditing(asUser(E), key);
+    // The heading as the editor opens on it: the draft's, else the published version's, else the document's.
+    const { title, lede } = { ...editing, ...editing.published, ...editing.draft };
+    const heading = { title, lede };
     const draft = await saveDocumentDraft(asUser(E), documentId, {
+      ...heading,
       body: `${editing.draft?.body ?? editing.published?.body ?? ''}\n\nFixture added sentence.`,
       expectedRevision: editing.draft?.revision ?? null,
     });

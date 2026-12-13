@@ -75,16 +75,22 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
       await expect(dialog.getByRole('region', { name: 'Thread' })).toContainText(
         'Thank you, we are looking at it.',
       );
-      await expect(dialog.getByRole('status')).toHaveText(/Reply sent\./);
+      await expect(dialog.getByRole('status').filter({ hasText: /Reply sent\./ })).toHaveCount(1);
     });
 
     await test.step('the admin assigns it and shares it with curators', async () => {
       const assignee = dialog.getByRole('combobox', { name: 'Assignee' });
-      await expect(assignee).toHaveText('Unassigned');
+      await expect(assignee).toHaveValue('');
       await assignee.click();
-      await page.getByRole('option', { name: 'Testwort Curator' }).click();
-      await expect(dialog.getByRole('status')).toHaveText(/Request assigned\./);
-      await expect(assignee).toHaveText('Testwort Curator');
+      await assignee.fill('Testwort Cur');
+      await page
+        .getByRole('listbox', { name: 'Assignee choices' })
+        .getByRole('option', { name: /^Testwort Curator/ })
+        .click();
+      await expect(
+        dialog.getByRole('status').filter({ hasText: /Request assigned\./ }),
+      ).toHaveCount(1);
+      await expect(assignee).toHaveValue('Testwort Curator');
       await dialog.getByRole('switch', { name: 'Shared With Curators' }).click();
       await expect(dialog.getByRole('switch', { name: 'Shared With Curators' })).toBeChecked();
     });

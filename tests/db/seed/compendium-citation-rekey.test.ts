@@ -67,7 +67,7 @@ const files = () => [
   }),
 ];
 
-const run = () => seedCompendium(db, loadedOf(files(), ENTRY_SOURCE), { manifest: null });
+const run = () => seedCompendium(db, loadedOf(files(), ENTRY_SOURCE));
 
 describe('a source stored under the old citation wording', () => {
   it('is skipped, not pending, once the migration has rewritten its key', async () => {

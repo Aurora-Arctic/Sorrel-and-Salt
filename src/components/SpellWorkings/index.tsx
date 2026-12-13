@@ -80,7 +80,7 @@ const SpellWorkings = ({
       {headingAction}
     </div>
     {workings.length === 0 ? (
-      <p className="meta">This spell has not been worked yet.</p>
+      <p className="meta">No one has set to work on this spell yet.</p>
     ) : (
       <ul className="spell-workings__list" aria-label={WORKINGS_TITLE}>
         {workings.map((working) => (

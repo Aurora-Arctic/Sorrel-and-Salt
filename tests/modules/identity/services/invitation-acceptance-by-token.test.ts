@@ -3,6 +3,7 @@ import { withAudit } from '@/db/repository';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { Forbidden, NotFound } from '@/lib/errors';
 import {
+  CARD_REFUSAL_MESSAGES,
   acceptInvitation,
   acceptInvitationById,
   invitationStanding,
@@ -746,7 +747,7 @@ describe('acceptInvitation, on a card', () => {
 
     const card = await invitationStanding(asUser(AS_STRANGER), 'AAAAAAAAAAAAAAAA');
     expect(card).toMatchObject({ acceptable: false, reason: 'invalid' });
-    expect(JSON.stringify(card)).toContain("That code doesn't match a card");
+    expect(JSON.stringify(card)).toContain(CARD_REFUSAL_MESSAGES.invalid);
     expect(JSON.stringify(card)).not.toMatch(/email|sent it/i);
     const link = await invitationStanding(asUser(AS_STRANGER), 'no-such-token-at-all');
     expect(JSON.stringify(link)).toContain('from the email');

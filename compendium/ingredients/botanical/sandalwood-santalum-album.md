@@ -51,8 +51,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Sandalwood, White"
-    nameBasis: unaudited
+    locator: under "Sandalwood, White" (Santalum album)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -61,8 +61,8 @@ references:
       - categories
       - description
   - source: kynes-plants
-    locator: under "Sandalwood"
-    nameBasis: unaudited
+    locator: under "Sandalwood" (S. album)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -80,8 +80,8 @@ references:
       - description
       - folkNames
   - source: ahpa-safety
-    locator: pp. 783–784
-    nameBasis: unaudited
+    locator: pp. 783–784, which prints Santalum album
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -91,19 +91,19 @@ variants:
     description: Chips of the wood are the form most often handled in spellwork. A wish is written on a chip, which is then burned in a censer or cauldron while the wish is held in mind. A small bowl of chips set on the altar is said to help in contacting spirit guides.
     references:
       - source: ahpa-safety
-        locator: p. 783
-        nameBasis: unaudited
+        locator: p. 783, which prints Santalum album
+        nameBasis: stated
         supports:
           - form
       - source: cunningham-herbs
-        locator: under "Sandalwood, White"
-        nameBasis: unaudited
+        locator: under "Sandalwood, White" (Santalum album)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Sandalwood"
-        nameBasis: unaudited
+        locator: under "Sandalwood" (S. album)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,17 +112,17 @@ variants:
         supports:
           - form
   - form: Powder
-    description: Ground sandalwood is burned in spells of protection, healing and exorcism, and with lavender makes an incense meant to call up spirits. It is also used as a base for incense, and is scattered around a place to clear negativity from it.
+    description: Ground sandalwood is burned in spells of protection, healing, and exorcism, and with lavender makes an incense meant to call up spirits. It is also used as a base for incense, and is scattered around a place to clear negativity from it.
     references:
       - source: cunningham-herbs
-        locator: under "Sandalwood, White"
-        nameBasis: unaudited
+        locator: under "Sandalwood, White" (Santalum album)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Sandalwood"
-        nameBasis: unaudited
+        locator: under "Sandalwood" (S. album)
+        nameBasis: stated
         supports:
           - form
   - form: Oil
@@ -130,8 +130,8 @@ variants:
     safetyNotes: The AHPA handbook notes that the essential oil is a highly concentrated extract, and that in an animal study it passed into breast milk.
     references:
       - source: kynes-plants
-        locator: under "Sandalwood"
-        nameBasis: unaudited
+        locator: under "Sandalwood" (S. album)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -141,8 +141,8 @@ variants:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 784
-        nameBasis: unaudited
+        locator: p. 784, which prints Santalum album
+        nameBasis: stated
         supports:
           - safetyNotes
   - form: Bead
@@ -151,15 +151,14 @@ variants:
       - Protection
     references:
       - source: cunningham-herbs
-        locator: under "Sandalwood, White"
-        nameBasis: unaudited
+        locator: under "Sandalwood, White" (Santalum album)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
-seedUpdate: 36712a9fcaf5f41abc10774c29f1b77b04395dc56676821893957c6680feb5aa
 ---
 
 # Sandalwood
 
-Sandalwood is the scented heartwood of Santalum album, a small evergreen tropical tree of the family Santalaceae, also known as white or Indian sandalwood. It is native to India, Java and the Lesser Sunda Islands, the Philippines and Western Australia, and Austronesian sailors carried it into South Asia along the ancient spice routes, where it had become naturalised in the south of India by at least 1300 BCE. The tree is partly parasitic, drawing nutrients from the roots of neighbouring plants. Only the yellow-brown heartwood is fragrant; it takes about ten years to develop its scent and some twenty before it is worth harvesting. Heavy cutting has left wild trees vulnerable to extinction, India has banned export of the timber, and buyers are urged to choose sustainably harvested stock. Across India, China and Southeast Asia the wood and its oil have been treated as sacred and burned in temples and censers; they have also served in cremation and embalming, in carving and in perfume. In magical practice sandalwood is burned for protection, healing and driving out harmful spirits, mixed with frankincense for seances and Full Moon rituals, and written on and burned to send a wish on its way.
+Sandalwood is the scented heartwood of Santalum album, a small evergreen tropical tree of the family Santalaceae, also known as white or Indian sandalwood. It is native to India, Java, and the Lesser Sunda Islands, the Philippines, and Western Australia, and Austronesian sailors carried it into South Asia along the ancient spice routes, where it had become naturalised in the south of India by at least 1300 BCE. The tree is partly parasitic, drawing nutrients from the roots of neighbouring plants. Only the yellow-brown heartwood is fragrant; it takes about ten years to develop its scent and some twenty before it is worth harvesting. Heavy cutting has left wild trees vulnerable to extinction. India has banned export of the timber, and buyers are urged to choose sustainably harvested stock. Across India, China, and Southeast Asia the wood and its oil have been treated as sacred and burned in temples and censers; they have also served in cremation and embalming, in carving, and in perfume. In magical practice sandalwood is burned for protection, healing, and driving out harmful spirits, mixed with frankincense for seances and Full Moon rituals, and written on and burned to send a wish on its way.

@@ -5,7 +5,7 @@ import { currentDocumentPage } from '../_documents';
 
 export const metadata: Metadata = publicPageMetadata(
   'Code of Ethics',
-  `What ${SITE_NAME} values, and how it handles the cultures, sourcing and access questions its subject raises.`,
+  `What ${SITE_NAME} values, and how it handles the questions about cultures, sourcing, and access that its subject raises.`,
   '/code-of-ethics',
 );
 

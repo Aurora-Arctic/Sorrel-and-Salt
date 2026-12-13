@@ -20,13 +20,21 @@ import {
   type FieldError as FormFieldError,
 } from 'react-hook-form';
 import { renderShortCitation, shortCitationText } from '@/lib/short-citation';
+import { LOCATOR_MAX_LENGTH } from '@/modules/ingredients/validation/limits';
 import { formatLocator } from '@/modules/ingredients/validation/reference-format';
 import { graphql } from '@/lib/graphql-document';
 import type { ReferenceSuggestionsQuery } from '../../gql/graphql';
 import Combobox from '../Combobox';
 import IconTip from '../IconTip';
 import InfoTip from '../InfoTip';
-import { FieldError, FieldShell, SelectField, fieldDescription } from '../Field';
+import {
+  FieldError,
+  FieldShell,
+  SelectField,
+  WatchedCount,
+  describedByWithCount,
+  fieldDescription,
+} from '../Field';
 import { MultiSelectField } from './fields';
 import { EditIcon, RemoveIcon, SourceEditIcon } from './icons';
 import { ENTRY_SUPPORT_OPTIONS, NAME_BASIS_OPTIONS, VARIANT_SUPPORT_OPTIONS } from './options';
@@ -322,6 +330,7 @@ export function ReferencesField({
             const invalid = rowErrors[index] !== undefined;
             const open = openRow === row.id || locatorErrors[index];
             const locator = rowValues[index]?.locator.trim() ?? '';
+            const locatorLength = rowValues[index]?.locator.length ?? 0;
             // Read through the values, which an edited source rewrites in place.
             const entry = rowValues[index] ?? row;
             const name = shortCitationText(entry.link);
@@ -424,6 +433,13 @@ export function ReferencesField({
                   <FieldShell
                     label="Locator"
                     hint={LOCATOR_HINT}
+                    after={
+                      <WatchedCount<IngredientFormValues>
+                        name={`${list}.${index}.locator`}
+                        id={`${citationId}-locator-count`}
+                        limit={LOCATOR_MAX_LENGTH}
+                      />
+                    }
                     {...locatorField}
                     className="ingredient-form__locator"
                   >
@@ -435,9 +451,14 @@ export function ReferencesField({
                       placeholder="Add a Locator"
                       spellCheck={false}
                       autoComplete="off"
-                      aria-describedby={[citationId, locatorField.hintId, invalid && errorId]
-                        .filter(Boolean)
-                        .join(' ')}
+                      aria-describedby={describedByWithCount(
+                        [citationId, locatorField.hintId, invalid && errorId]
+                          .filter(Boolean)
+                          .join(' '),
+                        LOCATOR_MAX_LENGTH,
+                        `${citationId}-locator-count`,
+                        locatorLength,
+                      )}
                       aria-invalid={invalid || undefined}
                       {...register(`${list}.${index}.locator`, {
                         onBlur: (event: FocusEvent<HTMLInputElement>) => {

@@ -10,7 +10,7 @@ import { readHelpArticle, readHelpArticleIndex, readHelpFaq } from '@/modules/he
 
 export const metadata: Metadata = publicPageMetadata(
   'Help',
-  'Guides, answers to common questions and a glossary for Sorrel & Salt.',
+  'Guides, answers to common questions, and a glossary for Sorrel & Salt.',
   '/help',
 );
 

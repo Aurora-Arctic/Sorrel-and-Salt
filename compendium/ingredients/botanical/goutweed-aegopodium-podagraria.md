@@ -14,6 +14,8 @@ folkNames:
   - English Masterwort
   - Wild Masterwort
   - Gout Wort
+categories:
+  - Protection
 references:
   - source: wikipedia-aegopodium-podagraria
     nameBasis: stated
@@ -35,6 +37,7 @@ references:
     resolvedBy: wikipedia-aegopodium-podagraria
     supports:
       - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Grieve names herb and root as the parts used. She calls the plant diuretic and sedative, taken for aches in the joints, gouty and sciatic pains and used as a fomentation, and says the roots and leaves boiled together were applied to the hip for sciatica.
@@ -46,11 +49,13 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
+seedUpdate: d4d27135cca0e3312bdfcae735d56e20297704cb14b78086bf38fff77989699b
 ---
 
 # Goutweed
 
-Goutweed, better known as ground elder, is a herbaceous perennial of the carrot family that grows in shady places and spreads by underground rhizomes to about a metre tall. Wikipedia says it is native to Europe and Asia and has been introduced widely as an ornamental, where it can become an invasive weed. Grieve says the name podagraria comes from the Latin for gout, for which the herb was long a specific, and that it was called Herb Gerard after St Gerard, invoked against gout. She names the herb and root as the parts used and calls it diuretic and sedative, taken for joint aches and sciatic pains, and the young leaves have been eaten boiled as a green vegetable. Culpeper puts it under Saturn.
+Goutweed, better known as ground elder, is a herbaceous perennial of the carrot family that grows in shady places and spreads by underground rhizomes to about a metre tall. Wikipedia says it is native to Europe and Asia and has been introduced widely as an ornamental, where it can become an invasive weed. Grieve says the name podagraria comes from the Latin for gout, for which the herb was long a specific, and that it was called Herb Gerard after St Gerard, invoked against gout. She names the herb and root as the parts used and calls it diuretic and sedative, taken for joint aches and sciatic pains. The young leaves have been eaten boiled as a green vegetable. Culpeper puts it under Saturn.
 
 #### Edit Notes for Claude
 

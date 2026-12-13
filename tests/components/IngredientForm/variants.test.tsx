@@ -1,4 +1,6 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import IngredientForm from '@/components/IngredientForm';
@@ -376,5 +378,22 @@ describe('IngredientForm’s variants, undone', () => {
     expect(control(variant('Herb'), 'Colour')).toHaveFocus();
     // Leaving a field validates it; let that land inside the test.
     await act(async () => {});
+  });
+});
+
+describe('IngredientForm’s variants, their character counts', () => {
+  it('counts down to a variant description’s limit as it nears it', () => {
+    renderForm({ workspaceId: null, values: twoForms() });
+    const herb = openVariant('Herb');
+    openSectionsIn(herb, 'Details & Care');
+
+    expectCountNearLimit(control(herb, 'Description'), TEXT_MAX_LENGTH);
+  });
+
+  it('counts down to a variant form’s limit as it nears it', () => {
+    renderForm({ workspaceId: null, values: twoForms() });
+    const herb = openVariant('Herb');
+
+    expectCountNearLimit(control(herb, 'Form'), TITLE_MAX_LENGTH);
   });
 });

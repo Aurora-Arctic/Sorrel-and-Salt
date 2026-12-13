@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, type ReactNode, useId, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { REQUEST_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useFormSend } from '../../lib/use-form-send';
 import { PATH_MAX_LENGTH } from '../../modules/support/validation/limits';
@@ -88,18 +89,20 @@ const SupportForm = ({
     event.preventDefault();
     if (refuse(problemsOf())) return setFailure({});
     if (about === null) return;
-    const done = await send(() =>
-      graphqlRequest(SendSupportRequestDocument, {
-        input: {
-          about,
-          subject: subject.trim(),
-          message: message.trim(),
-          ...(page.trim() !== '' && { path: page.trim() }),
-          ...(errorCode !== undefined && { errorCode }),
-          ...(errorReference && { errorReference }),
-          ...(errorDetail && { errorDetail }),
-        },
-      }),
+    const done = await send(
+      () =>
+        graphqlRequest(SendSupportRequestDocument, {
+          input: {
+            about,
+            subject: subject.trim(),
+            message: message.trim(),
+            ...(page.trim() !== '' && { path: page.trim() }),
+            ...(errorCode !== undefined && { errorCode }),
+            ...(errorReference && { errorReference }),
+            ...(errorDetail && { errorDetail }),
+          },
+        }),
+      REQUEST_NOT_SENT,
     );
     if (!done) return;
     setSentSubject(subject.trim());

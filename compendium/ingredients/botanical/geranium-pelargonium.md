@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Pelargonium
 toxic: true
-safetyNotes: The plants are toxic to cats, dogs and horses, according to the ASPCA as cited by Wikipedia.
+safetyNotes: The plants are toxic to cats, dogs, and horses, according to the ASPCA as cited by Wikipedia.
 elements:
   - water
 celestialBodies:
@@ -38,16 +38,16 @@ categories:
   - Healing
 references:
   - source: cunningham-herbs
-    locator: under "Geranium"; p. 266
-    nameBasis: unaudited
+    locator: under "Geranium" (Pelargonium); p. 266
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
       - categories
       - description
   - source: kynes-plants
-    locator: under "Geranium"
-    nameBasis: unaudited
+    locator: under "Geranium" (Pelargonium)
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -70,13 +70,13 @@ variants:
     description: Kynes sets a couple of red geraniums on a windowsill facing the direction a threat seems to come from.
     references:
       - source: cunningham-herbs
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -85,7 +85,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: The leaves of the scented kinds are edible and flavour jellies, cakes, butters, ice cream and teas; rose, lemon and peppermint scents are the ones most used.
+    description: The leaves of the scented kinds are edible and flavour jellies, cakes, butters, ice cream, and teas; rose, lemon, and peppermint scents are the ones most used.
     references:
       - source: wikipedia-pelargonium
         nameBasis: stated
@@ -96,8 +96,8 @@ variants:
     description: Geranium essential oil is distilled from rose geranium and other scented kinds, and is sometimes used to stretch or adulterate expensive rose oil. Aromatherapy treats it as a relaxant. Kynes places a cotton ball soaked in the oil among ritual tools to cleanse them.
     references:
       - source: kynes-plants
-        locator: under "Geranium"
-        nameBasis: unaudited
+        locator: under "Geranium" (Pelargonium)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -106,9 +106,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b2df35b4861e9ab9fc73e112d910985dfb0a8e43546f36547cf95d854a373f20
 ---
 
 # Geranium
 
-Geranium is the everyday name for Pelargonium, a genus of about 280 species of perennials, succulents and shrubs in the family Geraniaceae. Linnaeus first put them in the genus Geranium, and in 1789 L'Héritier gave them a genus of their own, named from the Greek for stork because the seed head looks like a stork's beak; the same likeness gives the name storksbill. Nine in ten species are native to southern Africa, the rest mostly to East Africa and southern Australia. P. triste reached the botanic garden at Leiden before 1600, and John Tradescant brought it to England in 1631. The five-petalled flowers open in rounded clusters from the centre outwards; garden kinds bloom pink, white, red or salmon above rounded leaves often banded with colour. Scented-leaved kinds are distilled for perfume: in the nineteenth century French perfumers found that rose geranium smelt much like costly attar of rose, and Réunion, then called Bourbon, became the centre of its trade. Geraniums have been grown in European gardens since the seventeenth century, partly to guard the home against evil spirits. Cunningham finds them protective whether planted outdoors or brought in fresh-cut and set in water, says snakes will not go where they grow, and tells of a bed of red geraniums by a witch's cottage charmed to point towards approaching strangers.
+Geranium is the everyday name for Pelargonium, a genus of about 280 species of perennials, succulents, and shrubs in the family Geraniaceae. Linnaeus first put them in the genus Geranium, and in 1789 L'Héritier gave them a genus of their own, named from the Greek for stork because the seed head looks like a stork's beak. The same likeness gives the name storksbill. Nine in ten species are native to southern Africa, the rest mostly to East Africa and southern Australia. P. triste reached the botanic garden at Leiden before 1600, and John Tradescant brought it to England in 1631. The five-petalled flowers open in rounded clusters from the centre outwards; garden kinds bloom pink, white, red, or salmon above rounded leaves often banded with colour. Scented-leaved kinds are distilled for perfume: in the nineteenth century French perfumers found that rose geranium smelt much like costly attar of rose, and Réunion, then called Bourbon, became the centre of its trade. Geraniums have been grown in European gardens since the seventeenth century, partly to guard the home against evil spirits. Cunningham finds them protective whether planted outdoors or brought in fresh-cut and set in water, says snakes will not go where they grow, and tells of a bed of red geraniums by a witch's cottage charmed to point towards approaching strangers.

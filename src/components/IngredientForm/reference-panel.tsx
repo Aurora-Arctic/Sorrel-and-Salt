@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type KeyboardEvent, type ReactElement, useEffect, useId, useMemo, useRef } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
@@ -26,7 +27,7 @@ import type {
   SavedReference,
 } from './types';
 import { useReportPanelChanges } from './panel-changes';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import { CreateReferenceDocument, UpdateReferenceDocument, ReferenceDocument } from './documents';
 import {
   EMPTY_REFERENCE,
@@ -40,6 +41,8 @@ import {
 import { PanelHead, HowToCite, ReferenceDayField, ScholarlyField } from './reference-panel-parts';
 
 const EDIT_SOURCE_TITLE = 'Edit Source';
+export const REFERENCE_NOT_SAVED = notDone('The reference', 'saved');
+
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
 // A fieldset running its own react-hook-form, as a <form> cannot nest in the ingredient's; opened
 // on a recorded source it edits that one (claude-docs/components/ingredient-form.md, "The new reference panel").
@@ -148,11 +151,18 @@ function PanelForm({
       onSaved(await mutation.mutateAsync(input));
     } catch (error) {
       const visible = shownFor(kind);
-      placeServerIssues(error, setError, ({ path: [field, ...rest] }) => {
-        if (rest.length > 0) return undefined;
-        if (field === 'kind') return 'kind';
-        return visible.has(field as ReferenceFieldName) ? (field as ReferenceFieldName) : undefined;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        ({ path: [field, ...rest] }) => {
+          if (rest.length > 0) return undefined;
+          if (field === 'kind') return 'kind';
+          return visible.has(field as ReferenceFieldName)
+            ? (field as ReferenceFieldName)
+            : undefined;
+        },
+        REFERENCE_NOT_SAVED,
+      );
     }
   };
   const submit = () => void handleSubmit(save)();
@@ -223,6 +233,7 @@ function PanelForm({
                 key={spec.name}
                 {...spec}
                 format={FORMAT_OF[spec.name]}
+                limit={spec.name === 'title' ? TITLE_MAX_LENGTH : TEXT_MAX_LENGTH}
               />
             ),
           )}

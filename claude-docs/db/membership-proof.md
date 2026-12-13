@@ -53,7 +53,7 @@ ingredient's permission.
 **A role that lacks the permission is told so.** A stranger and an unknown id get
 the bare `Forbidden`, since whether a coven exists is private; a member who is
 really there and lacks the permission is told, in the one sentence every such
-refusal carries: "Your role in this coven doesn't allow that. Ask a steward if you
+refusal carries: "Your role in this coven does not allow that. Ask a steward if you
 need it." It names neither the role nor the permission, and it is the alert a
 button on a stale page shows. Only a workspace-scoped call reaches it, so "coven"
 is always right. A test asserts the `Forbidden` kind, never the sentence.

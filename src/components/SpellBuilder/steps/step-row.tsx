@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { type ReactElement, useEffect, useId, useRef, useState } from 'react';
@@ -76,6 +77,7 @@ export function BuilderStepRow({
     <TextField<SpellStepsValues>
       name={`steps.${index}.body`}
       label="Instruction"
+      limit={TEXT_MAX_LENGTH}
       labelSuffix={instruction ? `Step ${index + 1}` : name}
       placeholder="Add an Instruction"
       spellCheck
@@ -161,6 +163,7 @@ export function BuilderStepRow({
           <TextField<SpellStepsValues>
             name={`steps.${index}.name`}
             label="Name"
+            limit={TITLE_MAX_LENGTH}
             required
             placeholder="Add a Name"
             autoComplete="off"
@@ -174,6 +177,7 @@ export function BuilderStepRow({
           <TextField<SpellStepsValues>
             name={`steps.${index}.form`}
             label="Form"
+            limit={TITLE_MAX_LENGTH}
             labelSuffix={step.name ?? undefined}
             hint="Pick a form, or write your own"
             autoComplete="off"

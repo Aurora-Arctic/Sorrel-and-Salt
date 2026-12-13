@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Convallaria majalis
 toxic: true
-safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. Its interactions are those of digoxin and the other digitalis glycosides. It may cause nausea and vomiting; large amounts have been linked with changes in heart rate and rhythm, and with pain in the mouth, abdominal pain, cramping and diarrhoea. Its use in pregnancy or while nursing is not recommended except under expert supervision.'
+safetyNotes: 'Poisonous: every part of the plant is toxic and can kill if swallowed. AHPA safety class 3, to be used only under the supervision of an expert qualified in its use. Its interactions are those of digoxin and the other digitalis glycosides. It may cause nausea and vomiting; large amounts have been linked with changes in heart rate and rhythm, and with pain in the mouth, abdominal pain, cramping, and diarrhoea. Its use in pregnancy or while nursing is not recommended except under expert supervision.'
 elements:
   - air
 celestialBodies:
@@ -81,8 +81,8 @@ references:
       - safetyNotes
       - toxic
   - source: ahpa-safety
-    locator: p. 260; p. xxii
-    nameBasis: unaudited
+    locator: p. 260, which prints Convallaria majalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -97,8 +97,8 @@ variants:
   - form: Whole
     references:
       - source: ahpa-safety
-        locator: p. 260
-        nameBasis: unaudited
+        locator: p. 260, which prints Convallaria majalis
+        nameBasis: stated
         supports:
           - form
   - form: Flower
@@ -128,9 +128,8 @@ variants:
         supports:
           - description
           - colours
-seedUpdate: ba1dc23c5a7a6c75f903f7f7dab9cec903e62bf97b28ff9078be1b1973e24d1f
 ---
 
 # Lily of the Valley
 
-Lily of the valley is a low woodland perennial of Europe and of western and northern Asia that creeps by underground rhizomes into broad colonies. Each shoot bears two wide leaves and, in late spring, a one-sided spray of six to twelve small, nodding white bells with a sweet scent, followed by little orange-red berries. Gardeners plant it as ground cover in shade, and it has long been forced in pots for flowers in winter. No natural extract can be drawn from the flower, so perfumes such as Dior's Diorissimo copy its scent synthetically. The English name echoes the 'lily of the valleys' of the Song of Songs, whose Latin wording also gave Linnaeus the genus name. It is Finland's national flower, is sold in France on the first of May and is worn at Helston on Flora Day. Across Europe it was gathered at Beltane to dress maypoles and offered as a love token, and in France a sprig worn or given on May Day was meant to bring a year of luck. A legend has the flowers springing up from the blood of a dragon slain by Saint Leonard, while in Ireland bringing them indoors was thought unlucky. In magical practice the flowers are set in a room to raise the spirits of those present, and are used to sharpen the memory and the mind.
+Lily of the valley is a low woodland perennial of Europe and of western and northern Asia that creeps by underground rhizomes into broad colonies. Each shoot bears two wide leaves and, in late spring, a one-sided spray of six to twelve small, nodding white bells with a sweet scent, followed by little orange-red berries. Gardeners plant it as ground cover in shade, and it has long been forced in pots for flowers in winter. No natural extract can be drawn from the flower, so perfumes such as Dior's Diorissimo copy its scent synthetically. The English name echoes the 'lily of the valleys' of the Song of Songs, whose Latin wording also gave Linnaeus the genus name. It is Finland's national flower, is sold in France on the first of May, and is worn at Helston on Flora Day. Across Europe it was gathered at Beltane to dress maypoles and offered as a love token, and in France a sprig worn or given on May Day was meant to bring a year of luck. A legend has the flowers springing up from the blood of a dragon slain by Saint Leonard, while in Ireland bringing them indoors was thought unlucky. In magical practice the flowers are set in a room to raise the spirits of those present, and are used to sharpen the memory and the mind.

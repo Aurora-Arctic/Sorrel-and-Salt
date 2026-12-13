@@ -69,7 +69,7 @@ Each job below has one shared piece, and a component or page uses it, never a co
 - **The three nouns are fixed**: compendium, ingredients, grimoire — never "catalog" (`CLAUDE.md`'s Vocabulary). A URL and the screens say _coven_; code and docs say workspace.
 - **A control's name is bold, not in quotation marks,** where prose names a button, a field, or a section: "Choose **Create Coven**". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
 - **Role names take a capital wherever a person reads them**: Steward, Practitioner, Observer, Keeper, Curator.
-- **An FAQ question is written as the reader would ask it and may use a contraction.** Its answer uses none.
+- **An FAQ question is written as the reader would ask it.**
 
 ## Form inputs
 

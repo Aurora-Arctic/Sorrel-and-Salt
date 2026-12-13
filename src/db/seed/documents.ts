@@ -94,6 +94,8 @@ export async function seedDocumentFiles(
       {
         documentId: document.id,
         number: 1,
+        title: file.title,
+        lede: file.lede,
         body: file.body,
         status: 'published',
         publishedAt: file.publishedOn,

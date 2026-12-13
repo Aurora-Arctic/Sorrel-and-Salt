@@ -19,6 +19,8 @@ async function renderEditor(documentKey: string) {
       documentKey={documentKey}
       title="Fixture Document"
       lede="What the fixture says."
+      publishedTitle="Fixture Document"
+      publishedLede="What the fixture says."
       body="Fixturewort grows here."
       publishedBody="Fixturewort grows here."
       revision={null}

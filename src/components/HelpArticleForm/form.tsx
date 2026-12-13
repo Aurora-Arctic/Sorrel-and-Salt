@@ -1,5 +1,7 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
+import { HELP_BODY_MAX_LENGTH } from '@/modules/help/validation/limits';
 import { typedResolver } from '../../lib/typed-resolver';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, type ReactNode, useEffect, useId, useState } from 'react';
@@ -8,7 +10,7 @@ import { HelpArticleInput } from '../../modules/help/validation/help';
 import { graphql } from '@/lib/graphql-document';
 import { helpPath } from '../../lib/help-paths';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import { PendingLink, usePendingNavigation } from '../../lib/navigation';
 import { slugify } from '../../lib/slugify';
 import {
@@ -38,6 +40,8 @@ import type {
   HelpSubPageChoice,
 } from './types';
 import type { RenameEffects } from './types';
+
+export const ARTICLE_NOT_DELETED = notDone('The article', 'deleted');
 
 // The keeper's full-page form for a help row: the text in a column on the left, and the row's facts (kind, shown, parent, sub
 // pages, audience, position) in a card beside it that stays in view as the body scrolls. The card comes before the Save row in
@@ -80,6 +84,9 @@ const HelpRenameEffectsDocument = graphql(`
     }
   }
 `);
+
+/** The sentence for a save that got no usable answer. */
+export const ARTICLE_NOT_SAVED = notDone('The article', 'saved');
 
 const FIELDS: readonly string[] = [
   'kind',
@@ -255,10 +262,14 @@ const HelpArticleForm = ({
       await save.mutateAsync(values);
       setDone(true);
     } catch (error) {
-      placeServerIssues(error, setError, ({ path: [field, ...rest] }) =>
-        rest.length === 0 && FIELDS.includes(String(field))
-          ? (field as keyof HelpFormValues)
-          : undefined,
+      placeServerIssues(
+        error,
+        setError,
+        ({ path: [field, ...rest] }) =>
+          rest.length === 0 && FIELDS.includes(String(field))
+            ? (field as keyof HelpFormValues)
+            : undefined,
+        ARTICLE_NOT_SAVED,
       );
     }
   };
@@ -277,8 +288,11 @@ const HelpArticleForm = ({
           return;
         }
       } catch (error) {
-        placeServerIssues(error, setError, ({ path: [field] }) =>
-          field === 'title' ? 'title' : undefined,
+        placeServerIssues(
+          error,
+          setError,
+          ({ path: [field] }) => (field === 'title' ? 'title' : undefined),
+          ARTICLE_NOT_SAVED,
         );
         return;
       }
@@ -327,7 +341,7 @@ const HelpArticleForm = ({
     ...guides.map(({ id, title }) => ({ value: id, label: title })),
   ];
   const parentNote = parent
-    ? 'Guides only: an article, an FAQ entry or a term is never offered.'
+    ? 'Guides only: an article, an FAQ entry, or a term is never offered.'
     : 'Choosing a guide makes this one of its sub pages.';
 
   // An edited FAQ entry or term keeps its kind; an article and a guide change into each other while help stays one level deep.
@@ -393,6 +407,7 @@ const HelpArticleForm = ({
           <TextField<HelpFormValues>
             name="title"
             label="Title"
+            limit={TITLE_MAX_LENGTH}
             placeholder="Add Title"
             required
             describedBy={address ? addressId : undefined}
@@ -407,11 +422,17 @@ const HelpArticleForm = ({
             }
           />
           {isPage(kind) && (
-            <TextField<HelpFormValues> name="summary" label="Summary" placeholder="Add Summary" />
+            <TextField<HelpFormValues>
+              name="summary"
+              label="Summary"
+              placeholder="Add Summary"
+              limit={TEXT_MAX_LENGTH}
+            />
           )}
           <TextField<HelpFormValues>
             name="searchTerms"
             label="Search Terms"
+            limit={TEXT_MAX_LENGTH}
             placeholder="Add Terms"
             hint="Other words someone might search for, like login for Sign In"
           />
@@ -425,6 +446,7 @@ const HelpArticleForm = ({
             <RichTextEditor
               editor={editor}
               label="Body"
+              limit={HELP_BODY_MAX_LENGTH}
               required
               invalid={Boolean(errors.body)}
               describedBy={errors.body ? bodyErrorId : undefined}
@@ -558,6 +580,7 @@ const HelpArticleForm = ({
             question={<>Delete &quot;{article?.title}&quot;?</>}
             busy={remove.isPending}
             onConfirm={confirmDelete}
+            fallback={ARTICLE_NOT_DELETED}
             onKeep={() => setDeleting(false)}
             onRefused={(refusal) => {
               setDeleting(false);

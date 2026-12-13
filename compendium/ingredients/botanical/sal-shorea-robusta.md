@@ -14,6 +14,9 @@ folkNames:
 deities:
   - Vishnu
   - Buddha
+categories:
+  - Rain Magic
+  - Spirit Work
 references:
   - source: wikipedia-shorea-robusta
     locator: lead; Description; Uses; Culture; taxobox
@@ -24,6 +27,11 @@ references:
       - folkNames
       - deities
       - colours
+  - source: crooke-1896-popular-religion-v1
+    locator: p. 30, "Earth-worship among the Drâvidians"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Resin
     references:
@@ -49,8 +57,10 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: a85e0e16d882be09b1f51bb8f2e7efb84907de484b66ae3f98ffd9bfc37b6bd5
 ---
 
 # Sal
 
-Shorea robusta, the sal tree, also called shala, sakhua or sarai, is a tree of the Dipterocarpaceae family native to India, Bangladesh, Nepal, Tibet and the Himalayan regions. It grows up to 40 metres tall, is evergreen in wetter areas and dry-season deciduous in drier ones, and is the state tree of Chhattisgarh and Jharkhand. The page calls it one of the most important sources of hardwood timber in India, with resinous, durable wood. The dry leaves are made into leaf plates and bowls, the seeds and fruit give lamp oil and vegetable fat, and the resin, known as sal dammar or Indian dammar, is used as an astringent in Ayurvedic medicine, burned as incense in Hindu ceremonies and used to caulk boats. In Hindu tradition the tree is sacred and associated with Vishnu. Buddhist tradition holds that Queen Maya gave birth to the Buddha while grasping a sal branch, and that the Buddha died lying between two sal trees.
+Shorea robusta, the sal tree, also called shala, sakhua, or sarai, is a tree of the Dipterocarpaceae family native to India, Bangladesh, Nepal, Tibet, and the Himalayan regions. It grows up to 40 metres tall, is evergreen in wetter areas and dry-season deciduous in drier ones, and is the state tree of Chhattisgarh and Jharkhand. The page calls it one of the most important sources of hardwood timber in India, with resinous, durable wood. The dry leaves are made into leaf plates and bowls. Wikipedia says the seeds and fruit give lamp oil and vegetable fat, and that the resin, known as sal dammar or Indian dammar, is used as an astringent in Ayurvedic medicine, burned as incense in Hindu ceremonies, and used to caulk boats. In Hindu tradition the tree is sacred and associated with Vishnu. Buddhist tradition holds that Queen Maya gave birth to the Buddha while grasping a sal branch, and that the Buddha died lying between two sal trees.

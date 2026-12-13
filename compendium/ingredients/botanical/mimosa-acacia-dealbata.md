@@ -39,8 +39,8 @@ categories:
   - Prophetic Dreams
 references:
   - source: cunningham-herbs
-    locator: under "Mimosa"; p. 266
-    nameBasis: unaudited
+    locator: under "Mimosa" (Acacia dealbata); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -49,8 +49,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Mimosa"
-    nameBasis: unaudited
+    locator: under "Mimosa" (Acacia dealbata)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -72,8 +72,8 @@ variants:
       - yellow
     references:
       - source: kynes-plants
-        locator: under "Mimosa"
-        nameBasis: unaudited
+        locator: under "Mimosa" (Acacia dealbata)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -83,9 +83,8 @@ variants:
           - form
           - description
           - colours
-seedUpdate: 3ce78f227cc0f6c0c0f9c52fb521194f5381b9735dc1154cf51fc4290fae49c3
 ---
 
 # Mimosa
 
-Mimosa in this entry is Acacia dealbata, the silver or blue wattle: a shrub or spreading tree of the legume family that can reach thirty metres. It has smooth bark, fern-like, twice-divided leaves of bluish grey or silver, and round heads of yellow to bright yellow flowers, borne from July to November, followed by flat, bluish pods dusted with a white bloom; its species name means whitewashed. It is native to south-eastern mainland Australia, where the Wiradjuri call it giigandul, and it is grown as an ornamental across warm temperate regions, where it has naturalised widely and become an invasive weed in South Africa, Portugal, Spain and California. The Ngunnawal and Wiradjuri peoples made rope from its bark, glue and poultices from its sap, tools from its timber and flour from its seeds. Florists sell its flowering shoots as mimosa, a name not to be confused with the genus Mimosa; in Italy, Albania, Russia and Georgia the flowers are given to women on International Women’s Day, and their essence goes into perfume. In England its flowers were generally thought unlucky to bring indoors, and in some places the tree was unlucky to plant in a house garden. In magical practice it is scattered about a space to purify it, used in love and healing spells, and laid beneath the pillow for prophetic dreams.
+Mimosa in this entry is Acacia dealbata, the silver or blue wattle: a shrub or spreading tree of the legume family that can reach thirty metres. It has smooth bark, fern-like, twice-divided leaves of bluish grey or silver, and round heads of yellow to bright yellow flowers, borne from July to November, followed by flat, bluish pods dusted with a white bloom; its species name means whitewashed. It is native to south-eastern mainland Australia, where the Wiradjuri call it giigandul, and it is grown as an ornamental across warm temperate regions, where it has naturalised widely and become an invasive weed in South Africa, Portugal, Spain, and California. The Ngunnawal and Wiradjuri peoples made rope from its bark, glue and poultices from its sap, tools from its timber, and flour from its seeds. Florists sell its flowering shoots as mimosa, a name not to be confused with the genus Mimosa. In Italy, Albania, Russia, and Georgia the flowers are given to women on International Women's Day, and their essence goes into perfume. In England its flowers were generally thought unlucky to bring indoors, and in some places the tree was unlucky to plant in a house garden. In magical practice it is scattered about a space to purify it, used in love and healing spells, and laid beneath the pillow for prophetic dreams.

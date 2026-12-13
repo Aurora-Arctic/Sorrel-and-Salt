@@ -12,9 +12,17 @@ import type { AdminInvitationProps } from './types';
 // The one place a keeper invitation's link exists outside the reader's inbox: only
 // its token's hash is stored (claude-docs/auth/admin-users.md, "Inviting a keeper").
 
-// `offer` follows "invited this email address to" and "Accept within seven days to".
-const ROLE: Record<AdminInvitationProps['siteRole'], { subject: string; offer: string }> = {
-  user: { subject: 'You Are Invited to Start a Coven', offer: 'start a coven of your own' },
+// `offer` follows "invited this email address to" and "Accept within seven days to"; `flourish` is only the body sentence's
+// closing words, kept off the preview line.
+const ROLE: Record<
+  AdminInvitationProps['siteRole'],
+  { subject: string; offer: string; flourish?: string }
+> = {
+  user: {
+    subject: 'You Are Invited to Start a Coven',
+    offer: 'start a coven of your own',
+    flourish: ' and light its hearth',
+  },
   curator: { subject: 'You Are Invited to Be a Curator', offer: 'become a Curator' },
   admin: { subject: 'You Are Invited to Be a Keeper', offer: 'become a Keeper' },
 };
@@ -39,7 +47,7 @@ function AdminInvitation({
     h(
       Paragraph,
       null,
-      `${inviterName}, a Keeper of Sorrel & Salt, has invited this email address to ${ROLE[siteRole].offer}.`,
+      `${inviterName}, a Keeper of Sorrel & Salt, has invited this email address to ${ROLE[siteRole].offer}${ROLE[siteRole].flourish ?? ''}.`,
     ),
     h(
       Paragraph,

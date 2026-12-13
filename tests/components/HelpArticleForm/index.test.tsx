@@ -1,4 +1,7 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
+import { HELP_BODY_MAX_LENGTH } from '@/modules/help/validation/limits';
 import type { Route } from 'next';
 import type { ChangeEvent } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +13,13 @@ import type {
   HelpGuideChoice,
   HelpSubPageChoice,
 } from '@/components/HelpArticleForm/types';
-import { mockGraphQLError, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { ARTICLE_NOT_DELETED, ARTICLE_NOT_SAVED } from '@/components/HelpArticleForm/form';
 import { answer } from '../../support/discard-guard';
 import { byLabel, choose, press, type } from '../../support/interact';
 import { Navigating } from '../../support/navigating';
@@ -24,35 +33,53 @@ vi.mock('next/navigation', async () => ({
   usePathname: () => '/keepers/help',
 }));
 
-// The body's editor has its own tests; here it is a text box that reports its Markdown, which is all the form reads.
-vi.mock('@/components/RichTextEditor', () => ({
-  useRichTextEditor: (markdown: string) => ({ markdown }),
-  markdownOf: (editor: { markdown: string }) => editor.markdown,
-  default: ({
-    editor,
-    label,
-    onMarkdownChange,
-    required,
-    invalid,
-    describedBy,
-  }: {
-    editor: { markdown: string };
-    label: string;
-    onMarkdownChange: (markdown: string) => void;
-    required?: boolean;
-    invalid?: boolean;
-    describedBy?: string;
-  }) => (
-    <textarea
-      aria-label={label}
-      aria-required={required || undefined}
-      aria-invalid={invalid || undefined}
-      aria-describedby={describedBy}
-      defaultValue={editor.markdown}
-      onChange={(event: ChangeEvent<HTMLTextAreaElement>) => onMarkdownChange(event.target.value)}
-    />
-  ),
-}));
+// The body's editor has its own tests; here it is a text box that reports its Markdown and, given a limit, draws its count, which is all the form reads.
+vi.mock('@/components/RichTextEditor', async () => {
+  const { useState } = await import('react');
+  const { CharacterCount } = await import('@/components/Field/character-count');
+  return {
+    useRichTextEditor: (markdown: string) => ({ markdown }),
+    markdownOf: (editor: { markdown: string }) => editor.markdown,
+    default: function Editor({
+      editor,
+      label,
+      onMarkdownChange,
+      required,
+      invalid,
+      describedBy,
+      limit,
+    }: {
+      editor: { markdown: string };
+      label: string;
+      onMarkdownChange: (markdown: string) => void;
+      required?: boolean;
+      invalid?: boolean;
+      describedBy?: string;
+      limit?: number;
+    }) {
+      const [length, setLength] = useState(editor.markdown.length);
+      const countId = `${label}-count`;
+      return (
+        <>
+          <textarea
+            aria-label={label}
+            aria-required={required || undefined}
+            aria-invalid={invalid || undefined}
+            aria-describedby={
+              [describedBy, limit && countId].filter(Boolean).join(' ') || undefined
+            }
+            defaultValue={editor.markdown}
+            onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
+              setLength(event.target.value.length);
+              onMarkdownChange(event.target.value);
+            }}
+          />
+          {limit ? <CharacterCount id={countId} length={length} limit={limit} /> : null}
+        </>
+      );
+    },
+  };
+});
 
 // The form itself, not the lazy entry that loads it.
 const { default: HelpArticleForm } = await import('@/components/HelpArticleForm/form');
@@ -842,6 +869,18 @@ describe('HelpArticleForm, renaming', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('says the article was not saved when the check of what the rename breaks got no answer', async () => {
+    mockGraphQLNoAnswer('HelpRenameEffects');
+    const calls = captureUpdate();
+    renderForm({ article: GUIDE });
+
+    type('Title', 'Fixture Renamed Guide');
+    press('Save Guide');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_SAVED);
+    expect(calls).toHaveLength(0);
+  });
+
   it('never asks when the title keeps the address', async () => {
     const asked = effects();
     captureUpdate();
@@ -1021,6 +1060,17 @@ describe('HelpArticleForm, saving and leaving', () => {
     await waitFor(left);
     expect(screen.queryByRole('button', { name: 'Discard Changes' })).toBeNull();
   });
+
+  it('says the article was not saved when the save got no answer, and stays', async () => {
+    mockGraphQLNoAnswer('UpdateHelpArticle');
+    renderForm({ article: FAQ });
+
+    type('Body', 'A changed body.');
+    press('Save FAQ Entry');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_SAVED);
+    expect(router.push).not.toHaveBeenCalled();
+  });
 });
 
 describe('HelpArticleForm, deleting', () => {
@@ -1067,6 +1117,17 @@ describe('HelpArticleForm, deleting', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('says the article was not deleted when the delete got no answer, and stays', async () => {
+    mockGraphQLNoAnswer('DeleteHelpArticle');
+    renderForm({ article: FAQ });
+
+    press('Delete FAQ Entry');
+    press(answer('Delete'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARTICLE_NOT_DELETED);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
   it('shows the refusal of a guide with live sub pages, and stays', async () => {
     mockGraphQLError('DeleteHelpArticle', {
       code: 'VALIDATION',
@@ -1081,5 +1142,19 @@ describe('HelpArticleForm, deleting', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/sub pages first/);
     expect(button('Delete Guide')).toBeInTheDocument();
     expect(router.push).not.toHaveBeenCalled();
+  });
+});
+
+describe('HelpArticleForm’s character counts', () => {
+  it('counts down to the title’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(textbox('Title'), TITLE_MAX_LENGTH);
+  });
+
+  it('counts down to the body’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(textbox('Body'), HELP_BODY_MAX_LENGTH);
   });
 });

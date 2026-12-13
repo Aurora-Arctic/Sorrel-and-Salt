@@ -31,7 +31,7 @@ references:
       - safetyNotes
 variants:
   - form: Leaf
-    description: Grieve gives the leaves as the part used. She says ground pine has stimulant, diuretic and emmenagogue action, is considered a good remedy with other herbs for gout and rheumatism and useful in female disorders, and gives an infusion of 1 oz of the dried herb to 1 pint of boiling water, taken in tablespoonful doses.
+    description: Grieve gives the leaves as the part used. She says ground pine has stimulant, diuretic, and emmenagogue action, is considered a good remedy with other herbs for gout and rheumatism and useful in female disorders, and gives an infusion of 1 oz of the dried herb to 1 pint of boiling water, taken in tablespoonful doses.
     references:
       - source: grieve-bugle-yellow
         nameBasis: stated
@@ -42,4 +42,4 @@ variants:
 
 # Yellow Bugle
 
-Yellow bugle, also called ground pine, is a small annual of the mint family found on sandy and chalky fields in Europe, the Levant and North Africa, and scarce in England outside Kent, Surrey and Essex. Grieve describes a bushy plant three to six inches high with a hairy, viscid, purplish-red four-cornered stem, leaves divided into three very long narrow segments that resemble pine needles, and bright yellow flowers spotted with red on the lower lip, blooming in May and June. She says it smells and tastes highly aromatic and turpentiny. Wikipedia notes the shiny black seeds can stay alive in the soil for up to 50 years. Culpeper says Mars owns the herb.
+Yellow bugle, also called ground pine, is a small annual of the mint family found on sandy and chalky fields in Europe, the Levant, and North Africa, and scarce in England outside Kent, Surrey, and Essex. Grieve describes a bushy plant three to six inches high with a hairy, viscid, purplish-red four-cornered stem, leaves divided into three very long narrow segments that resemble pine needles, and bright yellow flowers spotted with red on the lower lip, blooming in May and June. She says it smells and tastes highly aromatic and turpentiny. Wikipedia notes the shiny black seeds can stay alive in the soil for up to 50 years. Culpeper says Mars owns the herb.

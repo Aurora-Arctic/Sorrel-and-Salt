@@ -157,6 +157,13 @@ export async function signIn(page: Page, world: World, persona: Persona): Promis
         await signInAs(page, email, ['discord'], 'user', { emailVerified: false })
       ).userId;
       return;
+    case 'heldBackKeeper':
+      // A Keeper with no second step: the gate sends every staff page to /account/second-factor-required.
+      world.userId = (await signInAs(page, email, ['discord'], 'admin')).userId;
+      await withSql(
+        (sql) => sql`update users set two_factor_enabled = false where id = ${world.userId!}`,
+      );
+      return;
     case 'unagreed':
       world.userId = (
         await signInAs(page, email, ['discord'], 'user', { termsAgreed: false })
@@ -285,6 +292,7 @@ export const ROUTE_VISITS: Record<ScannedRoute, (world: World) => string | null>
   '/account/support': () => '/account/support',
   '/account/email': () => '/account/email',
   '/account/terms': () => '/account/terms',
+  '/account/second-factor-required': () => '/account/second-factor-required',
   '/access-paused': () => '/access-paused',
   '/coven-paused/[slug]': (w) => `/coven-paused/${w.coven.slug}`,
   '/coven/[slug]': (w) => `/coven/${w.coven.slug}`,

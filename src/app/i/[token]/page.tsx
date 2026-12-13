@@ -22,8 +22,8 @@ const Welcome = ({ beta }: { beta: boolean }): ReactElement => (
   <section className="card-landing__part" aria-label={LEDE}>
     <p>{LEDE}</p>
     <p>
-      This card admits one person: it gives you an account and the right to start a coven of your
-      own. Once you’re in, invite whoever you like.
+      This card vouches for one person: it gives you an account and the right to start a coven of
+      your own. Once you’re in, invite whoever you like.
     </p>
     {!beta && (
       <p>

@@ -8,6 +8,7 @@ import { setName } from '../services/name';
 import { agreeToTerms } from '../services/terms';
 import { setPassword } from '../services/password';
 import { getMe } from '../services/profile';
+import { listSupportAssignees } from '../services/support-assignees';
 import { listUsers } from '../services/user-list';
 import { setUserRole } from '../services/user-role';
 import { grantWorkspaceCreation, revokeWorkspaceCreation } from '../services/workspace-creation';
@@ -133,6 +134,18 @@ builder.queryField('users', (t) =>
         definedArgs({ query, awaitingApproval, role, timedOut, paused }),
         page,
       ),
+  }),
+);
+
+// The service refuses anyone but a keeper, as `users` does.
+builder.queryField('supportAssignees', (t) =>
+  t.pagedConnection({
+    type: UserRef,
+    description:
+      'The keepers and curators a support request may be assigned to, bar those whose site access is paused, searched by name.',
+    args: { query: t.arg.string({ required: false }) },
+    resolve: (_root, { query }, page, context) =>
+      listSupportAssignees(sessionOf(context), definedArgs({ query }), page),
   }),
 );
 

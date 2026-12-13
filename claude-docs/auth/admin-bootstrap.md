@@ -315,7 +315,7 @@ verification window, and three hours at most. The argument is
   purpose: verified, it would take an implicit link from any provider
   vouching for its address, into a row that is a keeper until it is demoted.
 - **The refusal.** `account_not_linked` maps in `src/lib/sign-in.ts` to one
-  sentence whatever the cause: _"We couldn't sign you in this way. Use the
+  sentence whatever the cause: _"You were not signed in this way. Use the
   sign-in method you used before, then add this one on your account page."_ A squatted address and a provider that never vouches
   share the code, and naming either would confirm the address is taken.
 - **A change never unverifies a row.** An established account asking for a
@@ -499,7 +499,7 @@ the tests [`tests.md`](tests.md).
   over its own and appends cookies. A verified sign-in lands where it
   asked, or with no return path on its role's landing
   (["Route protection"](route-protection.md)).
-- **The page.** `src/app/(shell)/account/email/page.tsx` calls `requireSession()`. `EmailForm` has two views: `?verified` on a verified row is the confirmed one (the address and Continue, nothing to edit); otherwise the prefilled, always-editable field, which is how any account changes its address later. A placeholder address shows as empty. `?error=` goes through `verifyErrorMessage` (`src/lib/account-email.ts`), one sentence per code. Continue takes `next`, or the session's `signedInLanding`: `/keepers` for a keeper, `/curator` for a curator (a primary keeper a followed link has just promoted included, since the page reads the role after the link's write), a member's first coven, or `/coven` for someone in none. The success message names the typed address, since the row's is unchanged until the link is followed.
+- **The page.** `src/app/(shell)/account/email/page.tsx` calls `requireSession()`. `EmailForm` has two views: `?verified` on a verified row is the confirmed one (the address and Continue, nothing to edit); otherwise the prefilled, always-editable field, which is how any account changes its address later. A placeholder address shows as empty. `?error=` goes through `verifyErrorMessage` (`src/lib/account-email.ts`), one sentence per code. Continue takes `next`, or the session's `signedInLanding`: `/keepers` for a keeper, `/curator` for a curator (a primary keeper a followed link has just promoted included, since the page reads the role after the link's write), a member's first coven, or `/coven` for someone in none. A keeper or curator with no two-factor and no passkey, the newly promoted primary keeper included, still lands on its staff page, which sends it to `/account/second-factor-required` ([`two-factor.md`](two-factor.md), "Staff need a second step"). The success message names the typed address, since the row's is unchanged until the link is followed.
 - **The front page offers it directly.** `/` is public, and for an unverified
   signed-in account its Continue points at `/account/email?next=<landing>`
   rather than at a page that would send it there.

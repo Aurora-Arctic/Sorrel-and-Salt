@@ -59,6 +59,7 @@ export type Persona =
   | 'invitee'
   | 'unverified'
   | 'unagreed'
+  | 'heldBackKeeper'
   | 'pausedAccount'
   | 'pausedMember'
   | 'observer'

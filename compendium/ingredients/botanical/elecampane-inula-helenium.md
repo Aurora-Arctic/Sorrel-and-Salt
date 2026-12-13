@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Inula helenium
-safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile or echinacea, should take care, as cross-reactions are common; allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
+safetyNotes: People allergic to other daisy-family plants (Asteraceae), such as feverfew, chamomile, or echinacea, should take care, as cross-reactions are common. Allergic reactions, mainly contact dermatitis, have been reported, and its compounds are relatively common skin sensitisers. AHPA notes it as an emmenagogue; one British herbal text advises against it in pregnancy and nursing without giving a reason. Cunningham advises against taking it internally when pregnant or nursing, or in high doses.
 elements:
   - air
 celestialBodies:
@@ -65,15 +65,15 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 474; p. xxii
-    nameBasis: unaudited
+    locator: p. 474, which prints Inula helenium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: northcote-herbs
-    locator: pp. 56–57
-    nameBasis: unaudited
+    locator: pp. 56–57, which prints Inula Helenium
+    nameBasis: stated
     supports:
       - description
   - source: wikipedia-elecampane
@@ -85,11 +85,11 @@ references:
       - description
 variants:
   - form: Root
-    safetyNotes: Large doses may cause vomiting, diarrhoea, cramping and symptoms of paralysis.
+    safetyNotes: Large doses may cause vomiting, diarrhoea, cramping, and symptoms of paralysis.
     references:
       - source: ahpa-safety
-        locator: p. 474
-        nameBasis: unaudited
+        locator: p. 474, which prints Inula helenium
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -105,7 +105,7 @@ variants:
         supports:
           - form
   - form: Flower
-    description: Cunningham sews the leaves or flowers into pink cloth, or a sachet, to wear for love; Kynes carries a small sachet of dried flowers to help mend a troubled friendship.
+    description: Cunningham sews the leaves or flowers into pink cloth, or a sachet, to wear for love. Kynes carries a small sachet of dried flowers to help mend a troubled friendship.
     colours:
       - yellow
     references:
@@ -141,9 +141,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: b1b022dc7a12268cf5fe7f27084091e4c175e99fb96439f5d6e782c22cb17f49
 ---
 
 # Elecampane
 
-Elecampane is a stiff, tall herb of the daisy family, native from Spain across Eurasia to Xinjiang and naturalised in parts of North America. Its stem rises to between one and two metres, with large, toothed leaves, woolly and whitish beneath, and in summer it carries broad yellow flower heads with a tangle of narrow rays, like a shaggy daisy. The thick, branching root is bitter, with a camphor-like smell touched with violet. The species name recalls Helen of Troy: the plant was said to have sprung where her tears fell, or to have filled her hands when Paris carried her off. Theophrastus prescribed it in oil and wine against bites, Pliny named the root as medicine and condiment, and in medieval Europe the root was candied as a sweetmeat. Long tied to elves and faeries, it was once called elfwort, and the Anglo-Saxons used it against elf-shot, the invisible weapon elves were thought to wound with. On Guernsey it went into love charms gathered on Midsummer Eve, mixed with ambergris and worn over the heart for nine days, and in the Balkans it was sewn into children's clothes against witches. Cunningham wears it to draw love, carries it for protection, and smoulders it on charcoal to sharpen psychic powers, especially in scrying.
+Elecampane is a stiff, tall herb of the daisy family, native from Spain across Eurasia to Xinjiang and naturalised in parts of North America. Its stem rises to between one and two metres, with large, toothed leaves, woolly and whitish beneath, and in summer it carries broad yellow flower heads with a tangle of narrow rays, like a shaggy daisy. The thick, branching root is bitter, with a camphor-like smell touched with violet. The species name recalls Helen of Troy: the plant was said to have sprung where her tears fell, or to have filled her hands when Paris carried her off. Theophrastus prescribed it in oil and wine against bites. Pliny named the root as medicine and condiment. In medieval Europe the root was candied as a sweetmeat. Long tied to elves and faeries, it was once called elfwort, and the Anglo-Saxons used it against elf-shot, the invisible weapon elves were thought to wound with. On Guernsey it went into love charms gathered on Midsummer Eve, mixed with ambergris and worn over the heart for nine days, and in the Balkans it was sewn into children's clothes against witches. Cunningham wears it to draw love, carries it for protection, and smoulders it on charcoal to sharpen psychic powers, especially in scrying.

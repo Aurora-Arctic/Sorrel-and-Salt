@@ -1,0 +1,8 @@
+# Configuration for the secret scanner in .github/workflows/security.yml.
+# It adds nothing to the scanner's default rules. A match that is not a secret
+# is allowed by fingerprint in .gitleaksignore, with a comment saying why.
+
+title = "Sorrel & Salt secret scanner"
+
+[extend]
+useDefault = true

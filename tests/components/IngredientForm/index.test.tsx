@@ -1,4 +1,6 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
+import { LIST_ITEM_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw/http';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -27,7 +29,13 @@ import {
 } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { choose, press, redo, type, typeIn, undo, expectBefore } from '../../support/interact';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
 import {
   WORKSPACE_ID,
   acceptCreate,
@@ -45,6 +53,7 @@ import {
 import { server } from '../../support/msw/server';
 import type { CategoryNode, DuplicateNode } from './types';
 import { CATEGORIES, pickCategory } from '../CategoryPicker/field-harness';
+import { INGREDIENT_NOT_ADDED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-form.md
 
@@ -464,14 +473,14 @@ describe('IngredientForm', () => {
       expect(removeButton('Mercury')).toBeInTheDocument();
     });
 
-    it('says something went wrong when the request never reached an answer', async () => {
+    it('says the ingredient was not saved when the save got no answer', async () => {
       server.use(graphqlLink.mutation('CreateWorkspaceIngredient', () => HttpResponse.error()));
       renderForm();
 
       type('Name', 'Testwort');
       saveIngredient();
 
-      expect(await screen.findByRole('alert')).toBeVisible();
+      expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_SAVED);
     });
 
     it('clears on the next submit', async () => {
@@ -1002,6 +1011,14 @@ describe('IngredientForm', () => {
         expect(onSaved).not.toHaveBeenCalled();
         expect(statusesSaying('Added to')).toHaveLength(0);
       });
+
+      it('says the ingredient was not added when the add got no answer', async () => {
+        mockGraphQLNoAnswer('AddCupboardEntryFromForm');
+        renderInCoven();
+        await addClaw();
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_ADDED);
+      });
     });
   });
 
@@ -1188,5 +1205,25 @@ describe('IngredientForm', () => {
     type('Name', 'Testworts');
     await waitFor(() => expect(submit).toBeEnabled());
     expect(rest).toBeEnabled();
+  });
+});
+
+describe('IngredientForm’s character counts', () => {
+  it('counts down to the name’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(textbox('Name'), TITLE_MAX_LENGTH);
+  });
+
+  it('counts down to a folk name’s limit as its entry box nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(box('Folk Name'), LIST_ITEM_MAX_LENGTH);
+  });
+
+  it('counts down to a deity’s name’s limit as its entry box nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(box('Deity'), TITLE_MAX_LENGTH);
   });
 });

@@ -28,7 +28,7 @@ type Documents = {
     "\n  mutation CreateWorkspace($name: String!) {\n    createWorkspace(name: $name) {\n      id\n      name\n      slug\n    }\n  }\n": typeof types.CreateWorkspaceDocument,
     "\n  mutation AnnotateCupboardEntry(\n    $workspaceId: ID!\n    $ingredientId: ID!\n    $input: CupboardEntryInput!\n    $expectedRevision: Int\n  ) {\n    annotateCupboardEntry(\n      workspaceId: $workspaceId\n      ingredientId: $ingredientId\n      input: $input\n      expectedRevision: $expectedRevision\n    ) {\n      id\n      revision\n    }\n  }\n": typeof types.AnnotateCupboardEntryDocument,
     "\n  mutation DeleteWorkspace($workspaceId: ID!) {\n    deleteWorkspace(workspaceId: $workspaceId)\n  }\n": typeof types.DeleteWorkspaceDocument,
-    "\n  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {\n    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {\n      id\n      revision\n    }\n  }\n": typeof types.SaveDocumentDraftDocument,
+    "\n  mutation SaveDocumentDraft(\n    $documentId: ID!\n    $title: String!\n    $lede: String!\n    $body: String!\n    $expectedRevision: Int\n  ) {\n    saveDocumentDraft(\n      documentId: $documentId\n      title: $title\n      lede: $lede\n      body: $body\n      expectedRevision: $expectedRevision\n    ) {\n      id\n      revision\n    }\n  }\n": typeof types.SaveDocumentDraftDocument,
     "\n  mutation DiscardDocumentDraft($documentId: ID!, $expectedRevision: Int!) {\n    discardDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision)\n  }\n": typeof types.DiscardDocumentDraftDocument,
     "\n  mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {\n    publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {\n      number\n    }\n  }\n": typeof types.PublishDocumentDraftDocument,
     "\n  mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {\n    emailDocumentsToEveryAccount(summaries: $summaries) {\n      canSend\n    }\n  }\n": typeof types.EmailDocumentsToEveryAccountDocument,
@@ -134,6 +134,7 @@ type Documents = {
     "\n  query SupportDialogState {\n    supportDialogState {\n      kind\n      until\n    }\n  }\n": typeof types.SupportDialogStateDocument,
     "\n  mutation SendSupportRequest($input: SupportRequestInput!) {\n    sendSupportRequest(input: $input) {\n      id\n    }\n  }\n": typeof types.SendSupportRequestDocument,
     "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n": typeof types.SupportRequestByViewTokenDocument,
+    "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n": typeof types.SupportAssigneesDocument,
     "\n  mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {\n    assignSupportRequest(id: $id, assigneeId: $assigneeId) {\n      id\n    }\n  }\n": typeof types.AssignSupportRequestDocument,
     "\n  mutation SetSupportRequestCuratorVisible($id: ID!, $visible: Boolean!) {\n    setSupportRequestCuratorVisible(id: $id, visible: $visible) {\n      id\n    }\n  }\n": typeof types.SetSupportRequestCuratorVisibleDocument,
     "\n  mutation ResolveSupportRequest($id: ID!) {\n    resolveSupportRequest(id: $id) {\n      id\n    }\n  }\n": typeof types.ResolveSupportRequestDocument,
@@ -169,7 +170,7 @@ const documents: Documents = {
     "\n  mutation CreateWorkspace($name: String!) {\n    createWorkspace(name: $name) {\n      id\n      name\n      slug\n    }\n  }\n": types.CreateWorkspaceDocument,
     "\n  mutation AnnotateCupboardEntry(\n    $workspaceId: ID!\n    $ingredientId: ID!\n    $input: CupboardEntryInput!\n    $expectedRevision: Int\n  ) {\n    annotateCupboardEntry(\n      workspaceId: $workspaceId\n      ingredientId: $ingredientId\n      input: $input\n      expectedRevision: $expectedRevision\n    ) {\n      id\n      revision\n    }\n  }\n": types.AnnotateCupboardEntryDocument,
     "\n  mutation DeleteWorkspace($workspaceId: ID!) {\n    deleteWorkspace(workspaceId: $workspaceId)\n  }\n": types.DeleteWorkspaceDocument,
-    "\n  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {\n    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {\n      id\n      revision\n    }\n  }\n": types.SaveDocumentDraftDocument,
+    "\n  mutation SaveDocumentDraft(\n    $documentId: ID!\n    $title: String!\n    $lede: String!\n    $body: String!\n    $expectedRevision: Int\n  ) {\n    saveDocumentDraft(\n      documentId: $documentId\n      title: $title\n      lede: $lede\n      body: $body\n      expectedRevision: $expectedRevision\n    ) {\n      id\n      revision\n    }\n  }\n": types.SaveDocumentDraftDocument,
     "\n  mutation DiscardDocumentDraft($documentId: ID!, $expectedRevision: Int!) {\n    discardDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision)\n  }\n": types.DiscardDocumentDraftDocument,
     "\n  mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {\n    publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {\n      number\n    }\n  }\n": types.PublishDocumentDraftDocument,
     "\n  mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {\n    emailDocumentsToEveryAccount(summaries: $summaries) {\n      canSend\n    }\n  }\n": types.EmailDocumentsToEveryAccountDocument,
@@ -275,6 +276,7 @@ const documents: Documents = {
     "\n  query SupportDialogState {\n    supportDialogState {\n      kind\n      until\n    }\n  }\n": types.SupportDialogStateDocument,
     "\n  mutation SendSupportRequest($input: SupportRequestInput!) {\n    sendSupportRequest(input: $input) {\n      id\n    }\n  }\n": types.SendSupportRequestDocument,
     "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n": types.SupportRequestByViewTokenDocument,
+    "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n": types.SupportAssigneesDocument,
     "\n  mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {\n    assignSupportRequest(id: $id, assigneeId: $assigneeId) {\n      id\n    }\n  }\n": types.AssignSupportRequestDocument,
     "\n  mutation SetSupportRequestCuratorVisible($id: ID!, $visible: Boolean!) {\n    setSupportRequestCuratorVisible(id: $id, visible: $visible) {\n      id\n    }\n  }\n": types.SetSupportRequestCuratorVisibleDocument,
     "\n  mutation ResolveSupportRequest($id: ID!) {\n    resolveSupportRequest(id: $id) {\n      id\n    }\n  }\n": types.ResolveSupportRequestDocument,
@@ -352,7 +354,7 @@ export function graphql(source: "\n  mutation DeleteWorkspace($workspaceId: ID!)
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {\n    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {\n      id\n      revision\n    }\n  }\n"): typeof import('./graphql').SaveDocumentDraftDocument;
+export function graphql(source: "\n  mutation SaveDocumentDraft(\n    $documentId: ID!\n    $title: String!\n    $lede: String!\n    $body: String!\n    $expectedRevision: Int\n  ) {\n    saveDocumentDraft(\n      documentId: $documentId\n      title: $title\n      lede: $lede\n      body: $body\n      expectedRevision: $expectedRevision\n    ) {\n      id\n      revision\n    }\n  }\n"): typeof import('./graphql').SaveDocumentDraftDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -773,6 +775,10 @@ export function graphql(source: "\n  mutation SendSupportRequest($input: Support
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query SupportRequestByViewToken($token: String!) {\n    supportRequestByViewToken(token: $token) {\n      id\n      about\n      status\n      subject\n      message\n      sentAt\n      replies {\n        id\n        authorRole\n        body\n        sentAt\n      }\n    }\n  }\n"): typeof import('./graphql').SupportRequestByViewTokenDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query SupportAssignees($query: String, $first: Int) {\n    supportAssignees(query: $query, first: $first) {\n      edges {\n        node {\n          id\n          name\n        }\n      }\n    }\n  }\n"): typeof import('./graphql').SupportAssigneesDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

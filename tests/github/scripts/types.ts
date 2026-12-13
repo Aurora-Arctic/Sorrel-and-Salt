@@ -8,3 +8,13 @@ export type Spec = {
   message?: string;
   tags?: string[];
 };
+
+// One CodeQL result, before it is written as SARIF.
+export type Alert = {
+  ruleId: string;
+  level?: string;
+  message: string;
+  file: string;
+  line: number;
+  suppressed?: boolean;
+};

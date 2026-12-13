@@ -85,3 +85,10 @@ export type Arg = {
 };
 
 export type Paused = { pauseUserAccess: { id: string } | null };
+
+export interface SupportAssigneesQueryResult {
+  supportAssignees: {
+    edges: { cursor: string; node: { id: string; name: string } }[];
+    pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  };
+}

@@ -29,7 +29,7 @@ import type { StepPickerProps } from './types';
 // (claude-docs/components/spell-builder.md, "Steps").
 
 const FILTER_LABEL = 'Filter By Category';
-const PICKER_HINT = 'Type to search your ingredients and the compendium.';
+const PICKER_HINT = 'Type to search your ingredients and the Compendium.';
 const ONE_OFF_TAKEN = 'This ingredient is already in the jar.';
 
 export const oneOffKey = (name: string): string => fold(name);

@@ -73,6 +73,13 @@ interface SupportAssignee extends SupportPerson {
   paused?: boolean;
 }
 
+export interface AssigneePickerProps {
+  current: SupportAssignee | null;
+  busy: boolean;
+  /** The chosen person's id, or null for none. */
+  onPick: (assigneeId: string | null) => void;
+}
+
 export interface SupportRequestDetailEntry extends SupportRequestEntry {
   assignee: SupportAssignee | null;
   message: string;
@@ -111,7 +118,6 @@ export interface SupportRequestsProps extends Partial<PagerHrefs<Route>> {
   cursor?: SupportRequestsCursor;
   position?: PagePosition;
   opened?: SupportRequestDetailEntry;
-  assignees?: SupportPerson[];
 }
 
 export interface SupportRequestsFilterProps {
@@ -121,7 +127,6 @@ export interface SupportRequestsFilterProps {
 export interface SupportDetailProps {
   request: SupportRequestDetailEntry;
   viewer: SupportViewer;
-  assignees: SupportPerson[];
   userHref?: (id: string) => Route;
 }
 

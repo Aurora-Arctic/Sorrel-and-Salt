@@ -325,6 +325,8 @@ export const rules = {
         'a list filter that applies as it changes: nothing typed waits on a Save',
       'src/components/IngredientForm/reference-panel.tsx':
         'a panel inside IngredientForm, which it tells of its changes (`useReportPanelChanges`) and whose guard holds them',
+      'src/components/DocumentEditor/title-form.tsx':
+        'a form inside DocumentEditor, which it tells of its changes (`onDirtyChange`) and whose guard holds them',
       'src/components/IngredientEntry/coven-choice.tsx':
         'a single select inside a confirmation, a form only because SelectField is react-hook-form’s; nothing is submitted through it',
       'src/components/SpellBuilder/skeleton.tsx':

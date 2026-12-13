@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
-import { A, E, asUser } from '../../../support/as-user';
+import { A, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../../support/db/insert-document';
 import { run } from '../../../support/graphql/run';
+import { assertCurator } from '@/modules/identity';
 
 // Transport half only: field shapes and one refusal per error code. Which roles are refused is
 // services/document-editing.test.ts's; the scope refusals are tests/db/graphql-query-scopes.test.ts's
@@ -17,12 +18,16 @@ const READ = /* GraphQL */ `
       lede
       published {
         number
+        title
+        lede
         body
         publishedAt
       }
       draft {
         id
         number
+        title
+        lede
         body
         revision
       }
@@ -31,10 +36,24 @@ const READ = /* GraphQL */ `
 `;
 
 const SAVE = /* GraphQL */ `
-  mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {
-    saveDocumentDraft(documentId: $documentId, body: $body, expectedRevision: $expectedRevision) {
+  mutation SaveDocumentDraft(
+    $documentId: ID!
+    $title: String!
+    $lede: String!
+    $body: String!
+    $expectedRevision: Int
+  ) {
+    saveDocumentDraft(
+      documentId: $documentId
+      title: $title
+      lede: $lede
+      body: $body
+      expectedRevision: $expectedRevision
+    ) {
       id
       number
+      title
+      lede
       body
       revision
     }
@@ -45,6 +64,8 @@ const PUBLISH = /* GraphQL */ `
   mutation PublishDocumentDraft($documentId: ID!, $expectedRevision: Int) {
     publishDocumentDraft(documentId: $documentId, expectedRevision: $expectedRevision) {
       number
+      title
+      lede
       body
       publishedAt
     }
@@ -57,22 +78,15 @@ const DISCARD = /* GraphQL */ `
   }
 `;
 
-const UPDATE = /* GraphQL */ `
-  mutation UpdateDocument($id: ID!, $input: DocumentInput!) {
-    updateDocument(id: $id, input: $input) {
-      id
-      title
-      lede
-    }
-  }
-`;
-
 let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
 });
 
 let documentId: string;
+
+// The disclaimer's heading, which every save sends with its text unless a case changes it.
+const HEADING = { title: 'Fixture Disclaimer', lede: 'What the fixture disclaims.' };
 
 beforeEach(async () => {
   await sql`truncate documents cascade`;
@@ -105,6 +119,7 @@ describe('documentForEditing', () => {
         lede: 'What the fixture disclaims.',
         published: {
           number: 1,
+          ...HEADING,
           body: 'Fixture disclaimer.',
           publishedAt: expect.stringMatching(/^2026-03-04T00:00:00(\.000)?Z$/),
         },
@@ -123,9 +138,11 @@ describe('documentForEditing', () => {
 });
 
 describe('saveDocumentDraft', () => {
-  it('opens a draft with the body sent, and answers it', async () => {
+  it('opens a draft with the title, lede and body sent, and answers it', async () => {
     const result = await run(asUser(E), SAVE, {
       documentId,
+      title: 'Fixture Disclaimer Drafted',
+      lede: 'What the drafted fixture disclaims.',
       body: 'Fixture disclaimer, edited.',
       expectedRevision: null,
     });
@@ -135,6 +152,8 @@ describe('saveDocumentDraft', () => {
       saveDocumentDraft: {
         id: expect.any(String),
         number: 2,
+        title: 'Fixture Disclaimer Drafted',
+        lede: 'What the drafted fixture disclaims.',
         body: 'Fixture disclaimer, edited.',
         revision: 1,
       },
@@ -142,11 +161,22 @@ describe('saveDocumentDraft', () => {
   });
 
   it('answers STALE_WRITE with the revision the draft is at now, and writes nothing', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture first.', expectedRevision: null });
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture second.', expectedRevision: 1 });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture first.',
+      expectedRevision: null,
+    });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture second.',
+      expectedRevision: 1,
+    });
 
     const result = await run(asUser(E), SAVE, {
       documentId,
+      ...HEADING,
       body: 'Fixture stale.',
       expectedRevision: 1,
     });
@@ -160,9 +190,59 @@ describe('saveDocumentDraft', () => {
     expect(row?.body).toBe('Fixture second.');
   });
 
+  it.each(['title', 'lede'])(
+    'answers VALIDATION on the %s field for a blank one',
+    async (field) => {
+      const result = await run(asUser(E), SAVE, {
+        documentId,
+        ...HEADING,
+        [field]: ' ',
+        body: 'Fixture disclaimer.',
+        expectedRevision: null,
+      });
+
+      expect(result.errors?.[0]?.extensions).toMatchObject({
+        code: 'VALIDATION',
+        fieldErrors: [expect.objectContaining({ path: [field] })],
+      });
+    },
+  );
+
+  // Direct id: F passes the curation check and A holds no site role, so each refusal is the keeper check and nothing earlier.
+  it.each([
+    ['a Curator', F],
+    ['an account with no site role', A],
+  ] as const)(
+    'answers FORBIDDEN to %s sending the id directly, and writes no draft',
+    async (_who, user) => {
+      const forged = { title: 'Fixture Forged', lede: 'Forged.', body: 'Fixture forged.' };
+      // Preconditions: the document exists under that id, F is a curator and A is a plain user.
+      expect((await sql`select id from documents where id = ${documentId}`).length).toBe(1);
+      expect(() => assertCurator(asUser(F))).not.toThrow();
+      expect(asUser(A).role).toBe('user');
+
+      const refused = await run(asUser(user), SAVE, {
+        documentId,
+        ...forged,
+        expectedRevision: null,
+      });
+
+      expect(codeOf(refused)).toBe('FORBIDDEN');
+      expect(refused.data).toBeNull();
+      const versions = () =>
+        sql`select number from document_versions where document_id = ${documentId}`;
+      expect(await versions()).toHaveLength(1);
+      // The same request succeeds for a keeper, so the refusal was the role and not the request.
+      const allowed = await run(asUser(E), SAVE, { documentId, ...forged, expectedRevision: null });
+      expect(allowed.errors).toBeUndefined();
+      expect(await versions()).toHaveLength(2);
+    },
+  );
+
   it('answers FORBIDDEN to an account with no site role', async () => {
     const result = await run(asUser(A), SAVE, {
       documentId,
+      ...HEADING,
       body: 'Fixture forged.',
       expectedRevision: null,
     });
@@ -172,7 +252,12 @@ describe('saveDocumentDraft', () => {
 
 describe('publishDocumentDraft', () => {
   it('publishes the open draft, and answers the new version', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture published.', expectedRevision: null });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture published.',
+      expectedRevision: null,
+    });
 
     const result = await run(asUser(E), PUBLISH, { documentId, expectedRevision: 1 });
 
@@ -180,6 +265,7 @@ describe('publishDocumentDraft', () => {
     expect(result.data).toEqual({
       publishDocumentDraft: {
         number: 2,
+        ...HEADING,
         body: 'Fixture published.',
         publishedAt: expect.any(String),
       },
@@ -193,8 +279,18 @@ describe('publishDocumentDraft', () => {
   });
 
   it('answers STALE_WRITE with the revision the draft is at now', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture first.', expectedRevision: null });
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture second.', expectedRevision: 1 });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture first.',
+      expectedRevision: null,
+    });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture second.',
+      expectedRevision: 1,
+    });
 
     const result = await run(asUser(E), PUBLISH, { documentId, expectedRevision: 1 });
 
@@ -205,7 +301,12 @@ describe('publishDocumentDraft', () => {
   });
 
   it('answers FORBIDDEN to an account with no site role', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture draft.', expectedRevision: null });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture draft.',
+      expectedRevision: null,
+    });
 
     expect(codeOf(await run(asUser(A), PUBLISH, { documentId, expectedRevision: 1 }))).toBe(
       'FORBIDDEN',
@@ -217,6 +318,7 @@ describe('discardDocumentDraft', () => {
   it('answers the discarded draft’s id, and the editor reads no draft after', async () => {
     const saved = await run(asUser(E), SAVE, {
       documentId,
+      ...HEADING,
       body: 'Fixture draft.',
       expectedRevision: null,
     });
@@ -239,8 +341,18 @@ describe('discardDocumentDraft', () => {
   });
 
   it('answers STALE_WRITE with the revision the draft is at now', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture first.', expectedRevision: null });
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture second.', expectedRevision: 1 });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture first.',
+      expectedRevision: null,
+    });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture second.',
+      expectedRevision: 1,
+    });
 
     const result = await run(asUser(E), DISCARD, { documentId, expectedRevision: 1 });
 
@@ -251,44 +363,15 @@ describe('discardDocumentDraft', () => {
   });
 
   it('answers FORBIDDEN to an account with no site role', async () => {
-    await run(asUser(E), SAVE, { documentId, body: 'Fixture draft.', expectedRevision: null });
+    await run(asUser(E), SAVE, {
+      documentId,
+      ...HEADING,
+      body: 'Fixture draft.',
+      expectedRevision: null,
+    });
 
     expect(codeOf(await run(asUser(A), DISCARD, { documentId, expectedRevision: 1 }))).toBe(
       'FORBIDDEN',
     );
-  });
-});
-
-describe('updateDocument', () => {
-  it('answers the document with its new title and lede', async () => {
-    const result = await run(asUser(E), UPDATE, {
-      id: documentId,
-      input: { title: 'Fixture Renamed', lede: 'What the renamed fixture disclaims.' },
-    });
-
-    expect(result.errors).toBeUndefined();
-    expect(result.data).toEqual({
-      updateDocument: {
-        id: documentId,
-        title: 'Fixture Renamed',
-        lede: 'What the renamed fixture disclaims.',
-      },
-    });
-  });
-
-  it('answers VALIDATION for a blank title', async () => {
-    const result = await run(asUser(E), UPDATE, {
-      id: documentId,
-      input: { title: ' ', lede: 'What the fixture disclaims.' },
-    });
-    expect(codeOf(result)).toBe('VALIDATION');
-  });
-
-  it('answers FORBIDDEN to an account with no site role', async () => {
-    const result = await run(asUser(A), UPDATE, {
-      id: documentId,
-      input: { title: 'Fixture Forged', lede: 'Forged.' },
-    });
-    expect(codeOf(result)).toBe('FORBIDDEN');
   });
 });

@@ -30,6 +30,8 @@ const PUBLISHED_ONLY: DocumentEditorProps = {
   documentKey: 'privacy',
   title: 'Testwort Policy',
   lede: 'How the site treats what it holds.',
+  publishedTitle: 'Testwort Policy',
+  publishedLede: 'How the site treats what it holds.',
   body: PUBLISHED,
   publishedBody: PUBLISHED,
   revision: null,

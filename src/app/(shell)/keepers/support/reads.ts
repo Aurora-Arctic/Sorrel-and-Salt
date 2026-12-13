@@ -1,7 +1,7 @@
 import { orMissing } from '@/lib/or-not-found';
 import { cache } from 'react';
 import { readNumberedPage } from '@/lib/numbered-page';
-import { listUsers, standingAccessPausesOf } from '@/modules/identity';
+import { standingAccessPausesOf } from '@/modules/identity';
 import {
   countSupportRequests,
   countSupportViews,
@@ -184,17 +184,6 @@ export const readOpened = cache(
     };
   },
 );
-
-/** The curators and keepers a request may be assigned to, bar those whose site access is paused: only a keeper assigns, so a curator is given none. */
-export const readAssignees = cache(async (session: Session): Promise<SupportPerson[]> => {
-  if (session.role !== 'admin') return [];
-  const page = { limit: 200, inverted: false };
-  const [keepers, curators] = await Promise.all([
-    listUsers(session, { role: 'admin', unpaused: true }, page),
-    listUsers(session, { role: 'curator', unpaused: true }, page),
-  ]);
-  return [...keepers, ...curators].map(({ node }) => ({ id: node.id, name: node.name }));
-});
 
 export const readTimeoutsOf = cache(
   async (session: Session, userId: string): Promise<SupportTimeoutEntry[]> => {

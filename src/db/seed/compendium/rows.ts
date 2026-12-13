@@ -112,8 +112,8 @@ export function entryColumns(entry: SeedCompendiumEntry, picks: Picks): EntryCol
 
 /**
  * The whole `ingredients` row an insert writes: the compendium tier, keyed by identity, before its stamps.
- * An entry lands hidden when neither it nor any of its forms names a category; `shown` is written here and nowhere in the update,
- * so a later run never changes it.
+ * An entry lands hidden when neither it nor any of its forms names a category; `shown` is written here, and the update only ever sets it true
+ * (`applyUpdate`), so a later run never hides an entry.
  */
 export function entryRow(entry: SeedCompendiumEntry, picks: Picks, seedContentHash: string | null) {
   return {

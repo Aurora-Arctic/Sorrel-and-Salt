@@ -10,6 +10,14 @@ export class Forbidden extends Error {
   }
 }
 
+/** Extends `Forbidden`, so every refusal check still catches it. */
+export class SecondFactorRequired extends Forbidden {
+  constructor(message = 'Add two-factor authentication or a passkey to your account to do this.') {
+    super(message);
+    this.name = 'SecondFactorRequired';
+  }
+}
+
 /** A `Forbidden` still, so every caller that maps a refusal to a 404 keeps doing so until it reads this one; `until` null is a pause with no end. */
 export class AccessPaused extends Forbidden {
   readonly until: Date | null;

@@ -390,6 +390,8 @@ export interface SuggestFieldProps<O extends ComboboxOption = ComboboxOption> ex
   offerTyped?: boolean;
   typedIcon?: ReactNode;
   after?: ReactNode;
+  /** A soft limit in characters, as on a text field. */
+  limit?: number;
   autoCapitalize?: AutoCapitalize;
   enterKeyHint?: EnterKeyHint;
 }
@@ -459,6 +461,8 @@ export interface EntityFormOptions<Values extends FieldValues> {
   toField: (issue: ValidationIssue) => Path<Values> | undefined;
   /** True while a question the form asks has the keyboard, so undo and redo stand down. */
   asking?: boolean;
+  /** The sentence when the save got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }
 
 export type ShownState = {

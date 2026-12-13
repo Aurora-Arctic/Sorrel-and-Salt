@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Tanacetum parthenium
-safetyNotes: Not for use in pregnancy except under the supervision of a qualified healthcare practitioner (AHPA safety class 2b); Kynes calls it an abortifacient, and Kynes's Herbal Remedies also advises avoiding it while breastfeeding. People allergic to other members of the daisy family, such as chamomile, should take care, since cross-reactions are common. Herbal Remedies advises avoiding it with blood-thinning medicines or a bleeding disorder. Stopping after long use can bring on "post-feverfew syndrome", with aches, stiff joints and muscles, anxiety and poor sleep, in about one long-term user in ten, so AHPA advises reducing the dose gradually over a month. Cunningham marks it as not to be taken internally while pregnant and as liable to upset digestion.
+safetyNotes: AHPA says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner (safety class 2b). Kynes calls it an abortifacient, and Kynes's Herbal Remedies also advises avoiding it while breastfeeding. People allergic to other members of the daisy family, such as chamomile, should take care, since cross-reactions are common. Herbal Remedies advises avoiding it with blood-thinning medicines or a bleeding disorder. Stopping after long use can bring on "post-feverfew syndrome", with aches, stiff joints and muscles, anxiety, and poor sleep, in about one long-term user in ten, so AHPA advises reducing the dose gradually over a month. Cunningham marks it as not to be taken internally while pregnant and as liable to upset digestion.
 elements:
   - water
 celestialBodies:
@@ -58,15 +58,15 @@ references:
       - safetyNotes
       - description
   - source: ahpa-safety
-    locator: pp. 849–850; p. xxii
-    nameBasis: unaudited
+    locator: pp. 849–850, which prints Tanacetum parthenium; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: kynes-remedies
-    locator: pp. 231–232
-    nameBasis: unaudited
+    locator: pp. 231–232, which prints Tanacetum parthenium
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -75,7 +75,9 @@ references:
       - description
   - source: northcote-herbs
     locator: p. 54
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Pyrethrum Parthenium
+    resolvedBy: wikipedia-tanacetum-parthenium
     supports:
       - description
   - source: wikipedia-tanacetum-parthenium
@@ -88,8 +90,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 849
-        nameBasis: unaudited
+        locator: p. 849, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - form
   - form: Leaf
@@ -106,14 +108,14 @@ variants:
           - description
           - safetyNotes
       - source: kynes-remedies
-        locator: p. 232
-        nameBasis: unaudited
+        locator: p. 232, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - form
           - description
       - source: ahpa-safety
-        locator: p. 850
-        nameBasis: unaudited
+        locator: p. 850, which prints Tanacetum parthenium
+        nameBasis: stated
         supports:
           - description
           - safetyNotes
@@ -128,9 +130,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 2676372c861598e02c77a5609320b4e107a02012fb9b01bbf82f0a3713ab2356
 ---
 
 # Feverfew
 
-Feverfew is a herbaceous perennial of the daisy family that forms a small, strongly scented bush up to about 70 centimetres tall. Its yellowish-green leaves are deeply cut into rounded lobes, and from early summer into autumn it carries loose, flat clusters of small daisies, white rays around a yellow centre. Native to the Balkans, Anatolia and the Caucasus, it has spread around the world in cultivation, seeds itself freely and can turn invasive away from home. Its bitterness keeps it largely out of the kitchen. The common name is usually traced to 'febrifuge', for it was thought to drive away fevers and agues, though it may come instead from the feathery featherfew. Dioscorides wrote of it in the first century, and Northcote found it still a favourite remedy among villagers in 1903. Today it is best known as a traditional preventive for migraine, though there is no clinical evidence that it has any therapeutic effect. Kynes links its species name to Athena Parthenos, and gathers older lore: an Anglo-Saxon charm used it to heal a wound from a spear-wielding she-elf, medieval Europeans wore it against plague and believed its smell kept evil spirits away, and in England simply laying it on a sickbed was thought enough to cure. Cunningham carries it to guard against colds, fevers and accidents, and Kynes uses it to send healing to someone in need and in protection spells and against jinxes.
+Feverfew is a herbaceous perennial of the daisy family that forms a small, strongly scented bush up to about 70 centimetres tall. Its yellowish-green leaves are deeply cut into rounded lobes, and from early summer into autumn it carries loose, flat clusters of small daisies, white rays around a yellow centre. Native to the Balkans, Anatolia, and the Caucasus, it has spread around the world in cultivation, seeds itself freely, and can turn invasive away from home. Its bitterness keeps it largely out of the kitchen. The common name is usually traced to 'febrifuge', for it was thought to drive away fevers and agues, though it may come instead from the feathery featherfew. Dioscorides wrote of it in the first century, and Northcote found it still a favourite remedy among villagers in 1903. Today it is best known as a traditional preventive for migraine, though there is no clinical evidence that it has any therapeutic effect. Kynes links its species name to Athena Parthenos, and gathers older lore: an Anglo-Saxon charm used it to heal a wound from a spear-wielding she-elf, medieval Europeans wore it against plague and believed its smell kept evil spirits away, and in England simply laying it on a sickbed was thought enough to cure. Cunningham carries it to guard against colds, fevers, and accidents. Kynes uses it to send healing to someone in need, in protection spells, and against jinxes.

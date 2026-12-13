@@ -40,8 +40,8 @@ categories:
   - Sexuality
 references:
   - source: cunningham-herbs
-    locator: under "Magnolia"; p. 266
-    nameBasis: unaudited
+    locator: under "Magnolia" (M. virginiana); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -50,8 +50,8 @@ references:
       - folkNames
       - description
   - source: kynes-plants
-    locator: under "Magnolia"
-    nameBasis: unaudited
+    locator: under "Magnolia" (M. virginiana)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -62,8 +62,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 542
-    nameBasis: unaudited
+    locator: p. 542, which prints Magnolia virginiana
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -76,13 +76,13 @@ references:
 variants:
   - form: Bark
     description: The bark is smooth and grey, and its inner layer has a mild scent like bay laurel. It is the part the AHPA handbook covers; American medical texts of the nineteenth and early twentieth centuries list it without cautions.
-    safetyNotes: 'AHPA safety class 2b: best avoided in pregnancy except under the supervision of a qualified healthcare practitioner, because related magnolias are not for use in pregnancy, although no information on this species in pregnancy was found. Its safety while nursing has not been established.'
+    safetyNotes: 'AHPA puts it in safety class 2b, and says it is best avoided in pregnancy except under the supervision of a qualified healthcare practitioner, because related magnolias are not for use in pregnancy, although no information on this species in pregnancy was found. Its safety while nursing has not been established.'
     colours:
       - grey
     references:
       - source: ahpa-safety
-        locator: pp. 542–543; p. xxii
-        nameBasis: unaudited
+        locator: pp. 542–543, which prints Magnolia virginiana; p. xxii
+        nameBasis: stated
         supports:
           - form
           - description
@@ -98,8 +98,8 @@ variants:
       - green
     references:
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -120,8 +120,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -138,8 +138,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -148,14 +148,13 @@ variants:
     description: Kynes diffuses magnolia essential oil while meditating, for clear thought and an honest view of oneself.
     references:
       - source: kynes-plants
-        locator: under "Magnolia"
-        nameBasis: unaudited
+        locator: under "Magnolia" (M. virginiana)
+        nameBasis: stated
         supports:
           - form
           - description
-seedUpdate: df47eb00fb9dc630b44f26caa26afc3e25a94468788347928abe74223f81d8f5
 ---
 
 # Magnolia
 
-Sweetbay magnolia is a tree of the magnolia family that can reach 30 metres, evergreen in the milder south of its range and semi-evergreen or deciduous further north. It is native to the lowlands and swamps of the Atlantic coastal plain of the eastern United States, from Florida to Long Island, with an outlying stand on Cape Ann in Massachusetts and a subspecies found only in Cuba's Matanzas Province, and it copes with both flood and drought. Its leaves are silvery beneath, its smooth grey bark is faintly scented like bay laurel, and in late spring or early summer it opens creamy white, strongly vanilla-scented flowers, followed by pinkish-red fruits whose black seeds wear a red coat that birds eat. It was the first magnolia described under modern botanical rules and is the type species of its genus; John Banister collected it in 1678 and it became the first magnolia grown in England. Gardeners plant it for its scented flowers, clean foliage and quick growth. Kynes notes that the Cherokee, Choctaw and Houma used magnolia medicinally. In magical practice magnolia placed by or beneath the bed is meant to hold a couple faithful, Kynes makes a love sachet of the dried leaves, and a seedpod near where a couple sleeps is meant to deepen romance.
+Sweetbay magnolia is a tree of the magnolia family that can reach 30 metres, evergreen in the milder south of its range and semi-evergreen or deciduous further north. It is native to the lowlands and swamps of the Atlantic coastal plain of the eastern United States, from Florida to Long Island, with an outlying stand on Cape Ann in Massachusetts and a subspecies found only in Cuba's Matanzas Province, and it copes with both flood and drought. Its leaves are silvery beneath, and its smooth grey bark is faintly scented like bay laurel. In late spring or early summer it opens creamy white, strongly vanilla-scented flowers, followed by pinkish-red fruits whose black seeds wear a red coat that birds eat. It was the first magnolia described under modern botanical rules and is the type species of its genus. John Banister collected it in 1678 and it became the first magnolia grown in England. Gardeners plant it for its scented flowers, clean foliage, and quick growth. Kynes notes that the Cherokee, Choctaw, and Houma used magnolia medicinally. In magical practice magnolia placed by or beneath the bed is meant to hold a couple faithful. Kynes makes a love sachet of the dried leaves, and a seedpod near where a couple sleeps is meant to deepen romance.

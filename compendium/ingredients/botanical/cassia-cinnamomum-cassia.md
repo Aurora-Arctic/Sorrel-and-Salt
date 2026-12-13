@@ -3,6 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Cinnamomum cassia
 safetyNotes: The American Herbal Products Association advises against use in pregnancy except under a qualified practitioner, and advises caution in people sensitive to balsam of Peru. Its editors note that the coumarin content of cassia is a European concern, and that the classifications rest on higher therapeutic doses, not on use as a spice. Kynes cautions that eating excessive amounts of cassia or cinnamon can be toxic.
+toxic: true
 elements:
   - fire
 celestialBodies:
@@ -62,6 +63,7 @@ references:
       - categories
       - folkNames
       - safetyNotes
+      - toxic
       - description
   - source: ahpa-safety
     locator: p. 210
@@ -109,10 +111,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: c7a4a8458869d60ffe12928268f494c9077233bf65dce1aef004ce240fa83c4f
-overwriteEditor: true
 ---
 
 # Cassia
 
-Cassia is the bark of a tree in the laurel family, sold as Chinese cinnamon and as bastard cinnamon. Its naming is tangled: the American Herbal Products Association lists the bark under Cinnamomum aromaticum with Cinnamomum cassia as a synonym, while Wikipedia gives C. cassia and notes that sources disagree about which name is legitimate. Kynes files cassia under her Cinnamon heading together with Ceylon cinnamon. She gives fire, with Aries, Capricorn and Leo, and Jupiter, Mercury and the Sun, and many gods of sun and love. Her powers include healing, love, prosperity, protection, psychic work, purification, lust, strength, success and transformation. She uses the oil in candle magic for psychic abilities.
+Cassia is the bark of a tree in the laurel family, sold as Chinese cinnamon and as bastard cinnamon. Its naming is tangled: the American Herbal Products Association lists the bark under Cinnamomum aromaticum with Cinnamomum cassia as a synonym, while Wikipedia gives C. cassia and notes that sources disagree about which name is legitimate. Kynes files cassia under her Cinnamon heading together with Ceylon cinnamon. She gives fire, with Aries, Capricorn, and Leo, and Jupiter, Mercury, and the Sun, and many gods of sun and love. Her powers include healing, love, prosperity, protection, psychic work, purification, lust, strength, success, and transformation. She uses the oil in candle magic for psychic abilities.

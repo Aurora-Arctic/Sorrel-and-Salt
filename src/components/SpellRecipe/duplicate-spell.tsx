@@ -3,7 +3,10 @@
 import type { Route } from 'next';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest, useRefusableMutation } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
+
+export const SPELL_NOT_DUPLICATED = notDone('The spell', 'duplicated');
 
 // Duplicate: `duplicateSpell` makes a private draft copy, and the page leaves for the Drafts tab
 // with the copy open in the builder. The recipe page's button and the builder's Duplicate both
@@ -38,6 +41,7 @@ export function useDuplicateSpell(
       navigate(href);
     },
     onRefused: onError,
+    fallback: SPELL_NOT_DUPLICATED,
   });
   return { duplicate: copy.run, duplicating: copy.pending };
 }

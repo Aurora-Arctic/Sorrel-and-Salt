@@ -77,7 +77,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Rowan"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Rowan (Sorbus acuparia)
+    resolvedBy: wikipedia-sorbus-aucuparia
     supports:
       - description
       - elements
@@ -87,8 +89,8 @@ references:
       - deities
       - categories
   - source: kynes-plants
-    locator: under "Rowan"
-    nameBasis: unaudited
+    locator: under "Rowan" (S. aucuparia)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -107,14 +109,15 @@ references:
       - folkNames
       - deities
   - source: grieve-ash-mountain
-    nameBasis: unaudited
+    locator: prints Sorbus Aucuparia
+    nameBasis: stated
     supports:
       - canonicalName
       - description
       - folkNames
 variants:
   - form: Berry
-    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
+    description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success, and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.
     colours:
       - orange
       - red
@@ -133,8 +136,8 @@ variants:
           - description
           - colours
       - source: kynes-plants
-        locator: under "Rowan"
-        nameBasis: unaudited
+        locator: under "Rowan" (S. aucuparia)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -142,17 +145,20 @@ variants:
           - categories
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
           - categories
       - source: grieve-ash-mountain
-        nameBasis: unaudited
+        locator: prints Sorbus Aucuparia
+        nameBasis: stated
         supports:
           - form
   - form: Wood
-    description: The wood is tough and flexible, worked by cartwrights, turners and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night; two twigs tied in a cross with red thread make an old protective amulet.
+    description: The wood is tough and flexible, worked by cartwrights, turners, and carvers, and in England dowsing rods for finding ore were cut from it. Cunningham says carrying rowan wood strengthens psychic powers, and uses the branches for dowsing rods and wands and the wood for walking sticks for those who roam at night. Cunningham says two twigs tied in a cross with red thread make an old protective amulet.
     categories:
       - Psychic Work
       - Protection
@@ -164,7 +170,9 @@ variants:
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
@@ -173,13 +181,16 @@ variants:
     description: 'Grieve lists the bark among the parts used: spongy and yellowish grey outside, light brown within, bitter and astringent, it was given as a decoction for diarrhoea. Cunningham says carrying the bark, like the berries, helps recovery from illness.'
     references:
       - source: grieve-ash-mountain
-        nameBasis: unaudited
+        locator: prints Sorbus Aucuparia
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
@@ -196,14 +207,15 @@ variants:
           - description
       - source: cunningham-herbs
         locator: under "Rowan"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Rowan (Sorbus acuparia)
+        resolvedBy: wikipedia-sorbus-aucuparia
         supports:
           - form
           - description
           - categories
-seedUpdate: 8f50158a24c56a8c0cb0aa502291332216d155eb987f96a32db6e9c1726e7a9e
 ---
 
 # Rowan
 
-Rowan, or mountain ash, is a small tree or shrub of the rose family, native to most of Europe and to parts of Asia and northern Africa, its range running from Madeira, Iceland and the British Isles to Russia and northern China. Despite the name it is no relation of the true ashes, sharing only their pinnate leaves. In May and June it bears dense, upright heads of small creamy-white flowers, followed by clusters of orange to scarlet berries that many birds eat; its species name recalls the berries' old use as bait for catching birds. The bitter berries, which Kynes says are safe to eat only when cooked, are debittered and made into jelly, jam, syrup, wine and liqueurs, and Grieve records a gargle of the ripe berries for sore throats and a decoction of the bark for diarrhoea. Its tough, flexible wood was used for carving and turning. Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables and byres, twigs carried as amulets, and in Norse myth Thor saved himself from a raging river by grasping a rowan. Cunningham gives it to the Sun and fire, and to Thor, psychic powers, healing, success and protection, with the wood for wands and dowsing rods and a cross of twigs bound with red thread as an amulet. Kynes adds earth, the Moon, Saturn and Uranus, three signs, and powers that include divination, fertility, strength and wisdom.
+Rowan, or mountain ash, is a small tree or shrub of the rose family, native to most of Europe and to parts of Asia and northern Africa, its range running from Madeira, Iceland, and the British Isles to Russia and northern China. Despite the name it is no relation of the true ashes, sharing only their pinnate leaves. In May and June it bears dense, upright heads of small creamy-white flowers, followed by clusters of orange to scarlet berries that many birds eat. Its species name recalls the berries' old use as bait for catching birds. The bitter berries, which Kynes says are safe to eat only when cooked, are debittered and made into jelly, jam, syrup, wine, and liqueurs. Grieve records a gargle of the ripe berries for sore throats and a decoction of the bark for diarrhoea. Its tough, flexible wood was used for carving and turning. Across Europe and the British Isles rowan was a defence against witches: branches were hung in houses, stables, and byres, and twigs carried as amulets. In Norse myth Thor saved himself from a raging river by grasping a rowan. Cunningham gives it to the Sun and fire, and to Thor, psychic powers, healing, success, and protection, with the wood for wands and dowsing rods and a cross of twigs bound with red thread as an amulet. Kynes adds earth, the Moon, Saturn, and Uranus, three signs, and powers that include divination, fertility, strength, and wisdom.

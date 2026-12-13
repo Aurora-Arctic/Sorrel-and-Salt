@@ -5,13 +5,13 @@ import HelpArticleView from '@/components/HelpArticleView';
 import { helpArticleProps } from '@/lib/help-article-props';
 import { helpPath } from '@/lib/help-paths';
 import { orNotFound } from '@/lib/or-not-found';
-import { requireCuratorSession } from '@/lib/request-session';
+import { requireStaffHelpSession } from '@/lib/request-session';
 import { readStaffHelpArticle } from '@/modules/help';
 
 export const metadata: Metadata = noIndexMetadata('Staff Help');
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const session = await requireCuratorSession();
+  const session = await requireStaffHelpSession();
   const { slug } = await params;
   const found = await orNotFound(() => readStaffHelpArticle(session, slug));
   // A public row lives under /help; a question or a term has no page of its own.

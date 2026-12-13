@@ -11,7 +11,7 @@ import {
 } from 'react-hook-form';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { ComboboxSelect } from '../Combobox';
 import { FieldError, FieldShell, FormActions, FormErrorSummary, fieldDescription } from '../Field';
@@ -33,6 +33,8 @@ import {
 } from './batch';
 import type { StockDialogFormProps, StockDialogValues, StockForm, StockRow } from './types';
 import type { PickProps, JarProps } from './types';
+
+export const STOCK_NOT_SAVED = notDone('The stock', 'saved');
 
 // The dialog's form, loaded apart from its openers (claude-docs/components/stock-dialog.md, "The button and the dialog").
 
@@ -263,11 +265,16 @@ const StockDialogForm = ({
     } catch (error) {
       // An error beside an amount or on a jar goes there, the rest to the alert; the first form with an error is chosen so it is in view.
       const marked: number[] = [];
-      placeServerIssues(error, setError, ({ path }) => {
-        const field = rowFieldOf(path, from);
-        if (field) marked.push(rowOf(field));
-        return field;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        ({ path }) => {
+          const field = rowFieldOf(path, from);
+          if (field) marked.push(rowOf(field));
+          return field;
+        },
+        STOCK_NOT_SAVED,
+      );
       if (marked.length > 0) {
         const first = values[Math.min(...marked)];
         if (first) setChosenVariant(first.variantId);

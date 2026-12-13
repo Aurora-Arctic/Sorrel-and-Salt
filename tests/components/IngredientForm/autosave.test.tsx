@@ -8,6 +8,8 @@ import { mirrorKey, readMirror, writeMirror } from '@/lib/autosave';
 import { ViewerIdProvider } from '@/lib/viewer-id';
 import { server } from '../../support/msw/server';
 import { graphqlLink, mockGraphQLError } from '../../support/msw/graphql';
+import { INGREDIENT_NOT_SAVED } from '@/components/IngredientForm';
+import { SAVE_FAILED } from '@/components/SaveStatus/messages';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { renderInModal } from '../../support/discard-guard';
@@ -171,7 +173,7 @@ describe('a save that does not get through', () => {
     type('Name', 'Mockwort');
     await wait(30000);
 
-    expect(await screen.findByText(/Could not save\./)).toBeInTheDocument();
+    expect(await screen.findByText(SAVE_FAILED)).toBeInTheDocument();
     expect(
       readMirror(mirrorKey({ entity: 'ingredient', id: ENTRY_ID, userId: USER })),
     ).not.toBeNull();
@@ -185,7 +187,22 @@ describe('a save that does not get through', () => {
         readMirror(mirrorKey({ entity: 'ingredient', id: ENTRY_ID, userId: USER })),
       ).toBeNull(),
     );
-    expect(screen.queryByText(/Could not save\./)).toBeNull();
+    expect(screen.queryByText(SAVE_FAILED)).toBeNull();
+  });
+
+  it('says the ingredient was not saved when the save got an answer with nothing in it', async () => {
+    server.use(
+      graphqlLink.mutation(
+        'UpdateWorkspaceIngredient',
+        () => new HttpResponse(null, { status: 502 }),
+      ),
+    );
+    renderForm({ entry: OPENED });
+
+    type('Name', 'Mockwort');
+    await wait(3100);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_SAVED);
   });
 });
 

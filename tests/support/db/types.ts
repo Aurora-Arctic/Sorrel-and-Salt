@@ -178,6 +178,9 @@ export interface DocumentSeed {
 
 export interface DocumentVersionSeed {
   number: number;
+  /** Its document's title and lede when left out. */
+  title?: string;
+  lede?: string;
   body?: string;
   status?: 'draft' | 'published';
   /** As stored: a `timestamp` without a zone, read as UTC. */

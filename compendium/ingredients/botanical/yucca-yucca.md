@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Yucca
-safetyNotes: 'AHPA: do not exceed the recommended dose. Allergic reactions to yucca have been reported. Safety while nursing is not established.'
+safetyNotes: 'AHPA says it is not to be taken above the recommended dose. Allergic reactions to yucca have been reported. Safety while nursing is not established.'
 elements:
   - fire
   - earth
@@ -50,8 +50,8 @@ references:
       - deities
       - categories
   - source: ahpa-safety
-    locator: p. 941
-    nameBasis: unaudited
+    locator: p. 941, which prints Yucca spp.
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -69,8 +69,8 @@ variants:
       - Purification
     references:
       - source: ahpa-safety
-        locator: p. 941
-        nameBasis: unaudited
+        locator: p. 941, which prints Yucca spp.
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -90,7 +90,7 @@ variants:
         supports:
           - form
   - form: Leaf
-    description: 'Fibres pulled from the leaves are twisted into hoops, wreaths and crosses: Cunningham describes a cross on the hearth against evil, and Kynes a protective door wreath, or two leaves hung crossed like swords.'
+    description: 'Fibres pulled from the leaves are twisted into hoops, wreaths, and crosses: Cunningham describes a cross on the hearth against evil, and Kynes a protective door wreath, or two leaves hung crossed like swords.'
     categories:
       - Protection
     references:
@@ -112,9 +112,8 @@ variants:
           - form
           - description
           - categories
-seedUpdate: 6b40de58e6c041c54bc1e2cadfc8c412c517d1ad061b05a3062db705ffcc874a
 ---
 
 # Yucca
 
-Yucca is a genus of about fifty perennial species native to North America, from Panama north into Canada, classed in the asparagus family alongside the agaves. Its plants range from small shrubs to tree-like forms, with stiff, sword-shaped, often spine-tipped leaves gathered in rosettes and tall stalks of white, bell-like flowers. Each species depends on yucca moths, which pollinate the flowers and lay their eggs in the seed capsules, a well-known case of mutual dependence. For the Indigenous peoples of the American Southwest and Mexico it has been one of the most useful wild plants: its fibres made sandals, rope, baskets, nets and mats, its roots a soap, and its stalks and flowers food. Kynes records that the Navajo washed with the root soap for ceremonial purification, that the Tewa used banana yucca in naming ceremonies, and that parts of the plant were offered to deities. The flower is the state flower of New Mexico and, as flor de izote, the national flower of El Salvador. Cunningham gives it to Mars and fire, for protection, purification and transmutation, describing a cross of twisted fibres laid on the hearth to guard the house; Kynes adds earth and Pluto, and the root in spells to purify ritual space.
+Yucca is a genus of about fifty perennial species native to North America, from Panama north into Canada, classed in the asparagus family alongside the agaves. Its plants range from small shrubs to tree-like forms, with stiff, sword-shaped, often spine-tipped leaves gathered in rosettes and tall stalks of white, bell-like flowers. Each species depends on yucca moths, which pollinate the flowers and lay their eggs in the seed capsules, a well-known case of mutual dependence. For the Indigenous peoples of the American Southwest and Mexico it has been one of the most useful wild plants: its fibres made sandals, rope, baskets, nets, and mats, its roots a soap, and its stalks and flowers food. Kynes records that the Navajo washed with the root soap for ceremonial purification, that the Tewa used banana yucca in naming ceremonies, and that parts of the plant were offered to deities. The flower is the state flower of New Mexico and, as flor de izote, the national flower of El Salvador. Cunningham gives it to Mars and fire, for protection, purification, and transmutation, describing a cross of twisted fibres laid on the hearth to guard the house; Kynes adds earth and Pluto, and the root in spells to purify ritual space.

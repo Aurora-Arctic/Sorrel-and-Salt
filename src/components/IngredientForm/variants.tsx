@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 
 import { type ReactElement, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -468,6 +469,7 @@ function VariantFieldset({
             <TextField<IngredientFormValues>
               name={`${at}.description`}
               label="Description"
+              limit={TEXT_MAX_LENGTH}
               action={<CopyFromIngredient at={at} field="description" />}
               multiline
               rows={7}
@@ -475,6 +477,7 @@ function VariantFieldset({
             <TextField<IngredientFormValues>
               name={`${at}.safetyNotes`}
               label="Safety Notes"
+              limit={TEXT_MAX_LENGTH}
               placeholder="Add Notes"
               action={<CopyFromIngredient at={at} field="safetyNotes" />}
               multiline
@@ -521,6 +524,7 @@ function VariantFieldset({
               name={`${at}.substitutes`}
               legend="Substitute Ingredients"
               entry="Substitute Ingredient"
+              limit={TITLE_MAX_LENGTH}
               placeholder="Add a Substitute"
               action={(announce) => (
                 <CopyFromIngredient
