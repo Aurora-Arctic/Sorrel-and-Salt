@@ -15,6 +15,15 @@ A full-history scan found five matches, none a secret: a made-up token in a test
 
 Add an entry only for a match that is not a secret. A real secret is revoked first and removed from history second; an allowlist entry never stands in for either.
 
+## Reading and dismissing a code scanning alert
+
+An alert is a finding CodeQL uploaded. Read the alerts for `staging`, where feature work merges first:
+
+- On the repository's Security tab, under "Code scanning", set the branch filter to `staging`. The tab shows `main` by default, so an alert only on `staging` is hidden until the filter changes.
+- Or with `gh api repos/<owner>/<repo>/code-scanning/alerts?ref=refs/heads/staging`. The token needs code scanning read permission.
+
+An alert that is not fixed is dismissed, never left open, so a new one stands out. Each dismissal gives a reason, one of false positive, used in tests, or won't fix, and a one-line comment saying why. Dismiss it on the Security tab, or with `gh api -X PATCH repos/<owner>/<repo>/code-scanning/alerts/<n>`, sending `state=dismissed`, `dismissed_reason` and `dismissed_comment`. Dismissing needs code scanning write permission.
+
 ## Repository settings read when this was written
 
 Read with read-only `gh api` calls on the `Aurora-Arctic/Sorrel-and-Salt` repository. The token the agent used has no administration scope, so the settings marked "owner read" were read by the owner on GitHub (Settings).
