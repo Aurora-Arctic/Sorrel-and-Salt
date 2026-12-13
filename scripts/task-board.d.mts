@@ -1,4 +1,5 @@
 export const REPO: string;
+export const STATUSES: readonly string[];
 export const RETIRED_MILESTONE: string;
 export class BoardError extends Error {}
 

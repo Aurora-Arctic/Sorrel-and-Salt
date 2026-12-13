@@ -30,6 +30,6 @@ Steps 1, 2 and 4 of `SKILL.md` (sign-in, preconditions, offer to commit) are unc
 4. Leave every layer a draft. Mark layers ready (`gh pr ready <number>`) only when the owner says so: `gh stack merge` refuses a draft.
 5. Report every pull request URL, bottom first.
 
-**Step 10, the board.** Run once. Post one `node scripts/task-board.mjs comment <ID> "<text>"` that lists every layer's pull request, bottom first, then `node scripts/task-board.mjs status <ID> "In Review"` once. A later layer added to the stack gets one more comment and no status change.
+**Step 10, the board.** Run once. Post one `node scripts/task-board.mjs comment <ID> "<text>"` that lists every layer's pull request, bottom first, then `node scripts/task-board.mjs status <ID> "In review"` once. A later layer added to the stack gets one more comment and no status change.
 
 **Merging.** The stack merges whole: `gh stack merge <top PR number> --yes --merge` merges that pull request and every one below it, and none above. Merging a lower layer alone leaves the task open, because `Closes` is on the top layer. The task closes through `.github/workflows/close-task-on-merge.yml` when the top layer merges.
