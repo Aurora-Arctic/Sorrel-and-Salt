@@ -126,7 +126,7 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   `DATABASE_URL` scoped to the hotfix's git branch (`vercel env add`, address on
   stdin), before Deploy, because the running preview reads `DATABASE_URL` from
   Vercel's settings, not the dotfile. Deploy adds `--meta hotfixPr=<N>` so
-  teardown can list the PR's deployments. MB.307's step that refuses a
+  teardown can list the PR's deployments. The step that refuses a
   permanent Neon branch still runs before `migrate` connects.
 
   On close, `teardown` deletes the Neon branch through Neon's API (a branch
