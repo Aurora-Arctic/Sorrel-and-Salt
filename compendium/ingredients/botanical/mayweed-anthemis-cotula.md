@@ -33,6 +33,12 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: naeb
+    locator: 'Karok, Drug: Gynecological Aid; Schenck 1952, p. 390 (NAEB record 3662); Iroquois, Drug: Sedative; Herrick 1977, p. 472 (NAEB record 3659); Yuki, Drug: Poison; Curtin 1957, p. 94 (NAEB record 3669)'
+    nameBasis: stated
+    supports:
+      - description
+      - toxic
 variants:
   - form: Flower
     description: Grieve says the flowers are preferred for internal use, being slightly less disagreeable than the leaves, as an antispasmodic and emmenagogue in hysteria. She says the fresh bruised herb applied to the skin is a vesicant, and gives the infusion dose as 1 to 4 fluid ounces.
@@ -67,8 +73,9 @@ variants:
           - description
           - safetyNotes
           - toxic
+overwriteEditor: true
 ---
 
 # Mayweed
 
-Mayweed, or stinking chamomile, is an annual plant of Europe with a strong, unpleasant smell, growing to 30 to 60 cm with white-petalled, chamomile-like flower heads. Grieve says it grows freely in waste places, resembles true chamomile but lacks the membranous scales at the base of the florets, and is distinguished by its foetid odour. She records it as an antispasmodic and emmenagogue in hysteria in Europe, a poultice for piles, and a sleep aid in asthma. Wikipedia says it is potentially toxic to dogs, cats, horses, and guinea pigs, and that the foliage may cause skin irritation, and lists many common names for it.
+The sources mostly record mayweed as a foul-smelling relative of chamomile, used as an antispasmodic and sedative and regarded as poisonous. Mayweed, or stinking chamomile, is an annual plant of Europe with a strong, unpleasant smell, growing to 30 to 60 cm with white-petalled, chamomile-like flower heads. Grieve says it grows freely in waste places, resembles true chamomile but lacks the membranous scales at the base of the florets, and is distinguished by its foetid odour. She records it as an antispasmodic and emmenagogue in hysteria in Europe, a poultice for piles, and a sleep aid in asthma. Wikipedia says it is potentially toxic to dogs, cats, horses, and guinea pigs, and that the foliage may cause skin irritation, and lists many common names for it. Schenck records that the Karok used the plant for pregnant women, and Herrick records that the Iroquois took a cold infusion of the roots and stems as a sedative.
