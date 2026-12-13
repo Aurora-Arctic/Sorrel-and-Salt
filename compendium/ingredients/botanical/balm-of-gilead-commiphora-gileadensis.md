@@ -68,6 +68,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: b68667305b2ea0ec26c41ece2c28b2b79b8c81891234a0cac768de54815de613
 ---
 
 # Balm of Gilead

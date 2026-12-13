@@ -43,6 +43,12 @@ runs:
           callout="[!NOTE]"
           emoji="✅"
           verb="passed"
+        elif [ "$OUTCOME" = "skipped" ]; then
+          # A caller's summary describes a failure, and a skipped step has not failed.
+          callout="[!WARNING]"
+          emoji="⏭️"
+          verb="did not run"
+          SUMMARY=""
         else
           callout="[!CAUTION]"
           emoji="❌"
@@ -71,7 +77,7 @@ runs:
           } >> "$GITHUB_STEP_SUMMARY"
         fi
 
-        if [ "$OUTCOME" != "success" ]; then
+        if [ "$OUTCOME" != "success" ] && [ "$OUTCOME" != "skipped" ] && [ -f "$LOG_FILE" ]; then
           {
             echo ""
             echo '```'

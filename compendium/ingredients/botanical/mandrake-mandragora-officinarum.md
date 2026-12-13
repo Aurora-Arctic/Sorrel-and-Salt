@@ -156,6 +156,7 @@ variants:
         supports:
           - safetyNotes
           - toxic
+seedUpdate: 0d4802974348c75fd5a942a48797eab82fe26435f339453ecc04f657c03aa1ea
 ---
 
 # Mandrake

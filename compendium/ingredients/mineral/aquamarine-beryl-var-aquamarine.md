@@ -87,6 +87,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 2f2a6bee1ecbc2419bcc48d02b06521d4b1ad01e74f8baf22711d1e4aa4e0e3a
 ---
 
 # Aquamarine

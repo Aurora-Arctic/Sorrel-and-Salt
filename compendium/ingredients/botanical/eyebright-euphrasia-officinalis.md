@@ -109,6 +109,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 174c897af054c49e976e19cc3c147673d78cd1455ed91bf2189e7cde7a1d7e53
 ---
 
 # Eyebright

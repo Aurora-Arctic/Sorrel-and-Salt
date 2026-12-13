@@ -224,8 +224,12 @@ errors"][neon-errors]). Neon recommends the direct connection for schema migrati
 in any case ([Neon, "Connection pooling"][neon-pooling]). Each `DATABASE_URL` the
 migrate job resolves must therefore be a direct one: the `DATABASE_URL_PRODUCTION`
 and `DATABASE_URL_STAGING` secrets hold Neon's direct URL, the pooled one with
-`-pooler` taken out of the host. The seed job and the deploy's build step read the
-same two secrets, so they connect directly too; the running app reads `DATABASE_URL`
+`-pooler` taken out of the host. A hotfix preview has no secret of its own, so it
+migrates through `POSTGRES_URL_NON_POOLING`, the direct address Neon's Vercel
+integration writes beside the pooled `POSTGRES_URL` in the pulled file; the job
+fails by that name when the pull carries none. The seed job and the deploy's build
+step read the same two secrets, so they connect directly too; a hotfix build reads
+the pooled `POSTGRES_URL` of the same database. The running app reads `DATABASE_URL`
 from Vercel's own environment and keeps the pooler. A pooled URL fails at connect, on
 every attempt, rather than migrating without the timeout.
 

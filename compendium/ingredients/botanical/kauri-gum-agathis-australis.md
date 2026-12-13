@@ -50,6 +50,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 048d24782ce9c18164600e3ad5668a842e753acb328a02c51503bd646b7a02d5
 ---
 
 # Kauri Gum

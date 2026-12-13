@@ -73,6 +73,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: a21a6641706366ea41fbeb4343ffdcd4fa22c09ac0e5bf1d03248796668a78e6
 ---
 
 # Galbanum

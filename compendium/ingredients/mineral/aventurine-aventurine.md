@@ -75,6 +75,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 892d776499e77c0d395fd695d2f0ccdba47ce82f000cdcfd751c8f65a246d4e2
 ---
 
 # Aventurine

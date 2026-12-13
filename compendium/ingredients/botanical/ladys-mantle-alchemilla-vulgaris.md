@@ -101,6 +101,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 98e8d053b970eb6c87d7546b1ccbaa63d9ea82d2c0d41551ebab59bd9fba8ad8
 ---
 
 # Lady's Mantle

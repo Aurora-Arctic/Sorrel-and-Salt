@@ -44,6 +44,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 7cdd4334c3c04b679a1cbe21f0483d54e6d99d289cabbfcf30e3d733cb8eb245
 ---
 
 # Saltpetre

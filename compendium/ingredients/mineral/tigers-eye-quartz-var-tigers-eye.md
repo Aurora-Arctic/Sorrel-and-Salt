@@ -96,6 +96,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: f215ec2146ed669ce6901b4a5fd3384b716c1957eb07d1a12a2b7d2bb0dc18fb
 ---
 
 # Tiger's Eye

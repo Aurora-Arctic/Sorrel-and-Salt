@@ -64,7 +64,11 @@ export interface Join {
 /** What one shard's run leaves: its Playwright JSON report, for a story shard its checklist, and whether it failed. */
 export type ShardRun = { report: unknown; checklist?: unknown; failed?: boolean };
 
+/** What deploy.yml's `resolve-target` hands migrate.yml: the Vercel environment and the git branch deployed. */
+export type DeployTarget = { environment: 'preview' | 'production'; branch: string };
+
 export interface Step {
   id?: string;
+  name?: string;
   run?: string;
 }

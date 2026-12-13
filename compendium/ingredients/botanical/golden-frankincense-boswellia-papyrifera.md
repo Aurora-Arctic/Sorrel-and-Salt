@@ -43,6 +43,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 5c2804d2a0e0a73d955bd80d86bbf94f28ef4ddc7da9869b93249bf9396638a3
 ---
 
 # Golden Frankincense

@@ -34,6 +34,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 96cfcc84b4fb6dfa0bb0b25bd54ce20b834381ba0820431cac39d60d53f52b0d
 ---
 
 # Makko

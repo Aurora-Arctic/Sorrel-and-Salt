@@ -110,6 +110,7 @@ variants:
           - form
           - description
           - toxic
+seedUpdate: 75b438886c695c8ff6f5aa2a22ed72f25ed7d51f168108f40f6f8ab4f31656f6
 ---
 
 # Monkshood
