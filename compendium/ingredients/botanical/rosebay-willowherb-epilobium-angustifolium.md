@@ -16,6 +16,8 @@ folkNames:
   - Wicopy
   - Tame Withy
   - Great Willow Herb
+categories:
+  - Hexing
 references:
   - source: grieve-codlins-and-cream-willow-herbs
     locator: under "WILLOW-HERB, ROSE BAY"
@@ -38,6 +40,13 @@ references:
     nameBasis: stated
     supports:
       - folkNames
+  - source: naeb
+    locator: 'Iroquois, Drug: Witchcraft Medicine; Herrick 1977, p. 389 (NAEB record 9295), printed as Chamerion angustifolium ssp. angustifolium, "Compound decoction of plants and a doll used for black magic."'
+    nameBasis: resolved
+    headedAs: Chamerion angustifolium ssp. angustifolium
+    resolvedBy: powo-chamerion-angustifolium
+    supports:
+      - categories
 variants:
   - form: Leaf
     description: Grieve says the leaves have been used as a substitute for and adulterant of tea, and are largely used in Russia under the name Kaporie Tea. She also gives the roots and leaves as demulcent, tonic, and astringent, used in domestic medicine as a decoction, infusion, or cataplasm.
@@ -57,6 +66,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Rosebay Willowherb

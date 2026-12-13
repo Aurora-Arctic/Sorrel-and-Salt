@@ -11,6 +11,9 @@ folkNames:
   - Sikeci
   - Godou
   - Kéloré
+categories:
+  - Justice
+  - Hexing
 references:
   - source: wikipedia-aleurites-moluccanus
     nameBasis: stated
@@ -21,6 +24,13 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: degener-1930-hawaii-national-park
+    locator: 'pp. 193 and 199, "Candlenut Tree or Kukui": "The kukui even aided in the detection of crime in the early days"; "the guilty prayed to death"'
+    nameBasis: resolved
+    headedAs: Aleurites moluccana (L.) Willd.
+    resolvedBy: powo-aleurites-moluccanus
+    supports:
+      - categories
 variants:
   - form: Nut
     description: The soft, oily kernel is mildly toxic raw and is eaten cooked or toasted. Charred nuts gave Hawaiian tattoo ink, and the nuts were burned for light.
@@ -42,6 +52,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Candlenut
