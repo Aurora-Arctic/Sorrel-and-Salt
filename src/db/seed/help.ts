@@ -19,7 +19,8 @@ import type { SeedHelpOptions, HelpRow } from './types';
 // list's current text; one a person edited is left as they wrote it, and one a person deleted is never written again. A row
 // whose entry left the list is retired, before any insert so a new entry may take its slug, unless a person edited it or a
 // live sub page staying behind hangs beneath it; one the seed retired is revived when its entry returns
-// (claude-docs/design-decisions/support.md, "The help seed").
+// (claude-docs/design-decisions/support.md, "The help seed"). A row a person stamped is handed back to the seed by a migration
+// that restamps it as the bootstrap user.
 
 /** Every entry of the shipped list: parents before their sub pages. */
 export function loadHelpArticles(): SeedHelpArticle[] {
