@@ -4,24 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { parse } from 'yaml';
 
-import { fromRoot } from '../../support/paths';
-import type { Step } from './types';
+import { stepScript as workflowStep } from './step-script';
 
 const SHA = 'abc1234def5678';
 const SNAPSHOT = 'snapshot-abc1234';
 
-function stepScript(id: string): string {
-  const workflow = parse(readFileSync(fromRoot('.github/workflows/migrate.yml'), 'utf8')) as {
-    jobs: Record<string, { steps: Step[] }>;
-  };
-  const step = Object.values(workflow.jobs)
-    .flatMap((job) => job.steps)
-    .find((candidate) => candidate.id === id);
-  if (!step?.run) throw new Error(`migrate.yml has no step with id "${id}"`);
-  return step.run;
-}
+const stepScript = (id: string) => workflowStep('migrate.yml', id);
 
 // Like real curl, a failure prints the body only under --fail-with-body.
 const STUB_CURL = `#!/usr/bin/env bash
