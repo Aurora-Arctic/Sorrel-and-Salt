@@ -299,7 +299,12 @@ const layoutOf = (page: Page, inSkeleton: boolean, extra: Navigation['parts'] = 
         [
           ...(root?.querySelectorAll('ul[aria-label], ol[aria-label], [role="list"][aria-label]') ??
             []),
-        ].find((element) => listed(element) && !element.closest('nav, header, form')) ??
+        ].find(
+          (element) =>
+            listed(element) &&
+            // An entry's category, substitute and correspondence lists are its text, which the skeleton does not draw.
+            !element.closest('nav, header, form, .ingredient-entry__block'),
+        ) ??
         null;
       const item = table ? table.querySelector('tbody tr') : (list?.firstElementChild ?? null);
       let frame = table?.parentElement ?? null;
