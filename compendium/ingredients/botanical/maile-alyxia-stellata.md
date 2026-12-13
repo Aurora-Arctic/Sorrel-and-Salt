@@ -2,6 +2,8 @@
 status: approved
 nomenclature: botanical
 canonicalName: Alyxia stellata
+categories:
+  - Spirit Work
 references:
   - source: wikipedia-alyxia-stellata
     nameBasis: stated
@@ -9,6 +11,11 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: pukui-1942-hula-hawaiis-own-dance
+    locator: as cited in the Bishop Museum database's Maile record, "offering at hula altar (kuahu) for the four Maile sisters"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     description: The bark is the most fragrant part and exudes a slightly sticky, milky sap when punctured. It is made into lei maile for weddings and other celebrations.
@@ -18,6 +25,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Maile

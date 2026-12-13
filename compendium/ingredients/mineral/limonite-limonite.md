@@ -5,6 +5,8 @@ canonicalName: Limonite
 folkNames:
   - Brown Hematite
   - Brown Iron Ore
+categories:
+  - Fertility
 references:
   - source: wikipedia-limonite
     nameBasis: stated
@@ -17,6 +19,11 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: hastings-ere-precious-stones
+    locator: p. 225, section "2. Italy", "limonite for pregnancy"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Stone
     references:
@@ -24,6 +31,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
 ---
 
 # Limonite
