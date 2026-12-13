@@ -105,13 +105,26 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   misspelt name reads as an unset value; the guard pins the names in use.
 
   `migrate.yml` picks `DATABASE_URL_PRODUCTION` or `DATABASE_URL_STAGING` — the
-  first by the Vercel environment, the second by the branch — and falls back to
-  the pulled `POSTGRES_URL` for a hotfix preview, whose Neon branch is created
-  per deployment and which no static secret can name. `deploy.yml` makes the
-  same choice and writes the result **into the pulled dotfile**, because
+  first by the Vercel environment, the second by the branch. A hotfix preview has
+  no secret to name its database, so `migrate.yml` takes the pulled
+  `POSTGRES_URL_NON_POOLING` (the direct address; the pooler refuses a
+  migration's startup options, [`db/expand-contract.md`](../db/expand-contract.md),
+  "It needs the direct URL") and `deploy.yml` the pulled `POSTGRES_URL`, the
+  pooled address of the same database. `deploy.yml` writes its choice **into the pulled dotfile**, because
   `vercel build` reads the file and a step-level `env:` would not reach the
   Next build. The two selections must stay together: choosing differently would
   migrate one database and serve another.
+
+  Before a hotfix preview migrates, `migrate.yml` asks the Neon API which branch
+  its address names (the endpoint id is the host's first label) and refuses
+  `main`, `staging`, or the project's default branch. It logs the branch name,
+  never the address. The integration's behaviour is unverified
+  ([`design-decisions/data.md`](../design-decisions/data.md), "Neon branch
+  strategy"), and the address is pulled before the deployment exists, so it may
+  be the Preview-wide value rather than a branch of the hotfix's own; the check
+  makes that a refused migration instead of a migrated production database. The
+  build still reads the dotfile only: the running preview takes `DATABASE_URL`
+  from Vercel's settings.
 
 - **Both jobs assert the pulled environment before using it**, via
   `scripts/assert-pulled-env.ts`. It **asserts** the keys the job needs, failing

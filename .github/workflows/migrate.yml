@@ -112,9 +112,10 @@ jobs:
       # DATABASE_URL is Sensitive in Vercel, so the pull writes `[SENSITIVE]`
       # and CI holds its own secret per long-lived target — named secrets
       # rather than GitHub Environments, which would add an input, an output
-      # and an `environment:` key to say what the name says. A hotfix
-      # preview's Neon branch is per deployment, so it falls back to the pulled
-      # POSTGRES_URL, which is not Sensitive.
+      # and an `environment:` key to say what the name says. A hotfix preview
+      # has no secret of its own, so it takes the Neon integration's pulled
+      # POSTGRES_URL_NON_POOLING, which is not Sensitive: the pooled
+      # POSTGRES_URL refuses the lock_timeout startup option a migration sets.
       - name: Resolve DATABASE_URL
         if: steps.guard.outputs.enabled == 'true'
         env:
@@ -134,12 +135,12 @@ jobs:
             db_url="$DATABASE_URL_STAGING"
             source="the DATABASE_URL_STAGING secret"
           else
-            db_url=$(grep -m1 '^POSTGRES_URL=' "$ENV_FILE" | cut -d '=' -f2- | sed -e 's/^"//' -e 's/"$//')
-            source="the pulled POSTGRES_URL (a per-deployment Neon branch)"
+            db_url=$(grep -m1 '^POSTGRES_URL_NON_POOLING=' "$ENV_FILE" | cut -d '=' -f2- | sed -e 's/^"//' -e 's/"$//' || true)
+            source="the pulled POSTGRES_URL_NON_POOLING"
           fi
 
           if [ -z "$db_url" ]; then
-            echo "::error::No DATABASE_URL for $ENVIRONMENT / $GIT_BRANCH. A named secret is missing, or the pull carried no POSTGRES_URL."
+            echo "::error::No DATABASE_URL for $ENVIRONMENT / $GIT_BRANCH: $source is empty or missing."
             exit 1
           fi
 
@@ -152,6 +153,59 @@ jobs:
 
           # The source, never the value — every candidate is masked.
           echo "Resolved DATABASE_URL from $source"
+
+      # A hotfix preview's address comes from the Neon integration, never from
+      # a secret CI controls, and the integration's behaviour is unverified
+      # (claude-docs/design-decisions/data.md, "Neon branch strategy"). Ask Neon
+      # which branch it names, and refuse a permanent one before anything
+      # connects. Staging and production skip it inside the script as well as
+      # in `if:`, so the tests see the skip.
+      - name: Refuse a permanent Neon branch for a hotfix preview
+        id: hotfix-database
+        if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'preview' && inputs.git-branch != 'staging'
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          GIT_BRANCH: ${{ inputs.git-branch }}
+        run: |
+          if [ "$ENVIRONMENT" = "production" ] || [ "$GIT_BRANCH" = "staging" ]; then
+            echo "Not a hotfix preview: its DATABASE_URL is a named secret, so there is no Neon branch to check."
+            exit 0
+          fi
+
+          if [ -z "$NEON_API_KEY" ] || [ -z "$NEON_PROJECT_ID" ]; then
+            echo "::error::A hotfix preview needs NEON_API_KEY and NEON_PROJECT_ID to check which Neon branch it migrates."
+            exit 1
+          fi
+
+          # The endpoint id is the first label of the host, without the pooler suffix.
+          host=${DATABASE_URL#*@}
+          host=${host%%/*}
+          host=${host%%:*}
+          endpoint=${host%%.*}
+          endpoint=${endpoint%-pooler}
+          echo "::add-mask::$endpoint"
+
+          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
+          if ! endpoint_json=$(curl -sS --fail-with-body "$api/endpoints/$endpoint" -H "Authorization: Bearer ${NEON_API_KEY}"); then
+            echo "::error::Neon did not say which endpoint this hotfix preview's DATABASE_URL names, so it cannot be checked."
+            exit 1
+          fi
+          branch_id=$(jq -r '.endpoint.branch_id // empty' <<< "$endpoint_json")
+          if [ -z "$branch_id" ] || ! branch_json=$(curl -sS --fail-with-body "$api/branches/$branch_id" -H "Authorization: Bearer ${NEON_API_KEY}"); then
+            echo "::error::Neon did not say which branch this hotfix preview's DATABASE_URL names, so it cannot be checked."
+            exit 1
+          fi
+          name=$(jq -r '.branch.name // empty' <<< "$branch_json")
+          is_default=$(jq -r '.branch.default // false' <<< "$branch_json")
+
+          if [ -z "$name" ] || [ "$name" = "main" ] || [ "$name" = "staging" ] || [ "$is_default" = "true" ]; then
+            echo "::error::This hotfix preview's DATABASE_URL names the Neon branch '${name:-unknown}', a permanent branch. Refusing to migrate it; a hotfix preview needs a Neon branch of its own."
+            exit 1
+          fi
+
+          echo "Hotfix preview migrates the Neon branch '$name'."
 
       # Connect first for a hint beside the cause: a bad URL is told apart from
       # a failed migration before any migration runs. Reads the RESOLVED value, whichever source won,
