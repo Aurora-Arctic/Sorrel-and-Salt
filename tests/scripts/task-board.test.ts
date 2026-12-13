@@ -600,6 +600,14 @@ describe('the Project writes', () => {
       expect(projectWrites()).toEqual([]);
     });
 
+    it("ranks GitHub's Todo with Backlog: Backlog writes nothing, a later status is written", async () => {
+      setIssueStatus(13, 'Todo');
+      await main(['status', 'MB.78', 'Backlog']);
+      expect(writes()).toEqual([]);
+      await main(['status', 'MB.78', 'In progress']);
+      expect(writes()).toEqual([statusWrite(13, 'In progress')]);
+    });
+
     it('writes nothing for the status the issue already has, whatever its Project item holds', async () => {
       setIssueStatus(13, 'In progress');
       expect(board.get(13)?.[0].status).toBe('Backlog');
@@ -771,6 +779,14 @@ describe('the Project writes', () => {
       expect(writes().length).toBeGreaterThan(0);
       expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/14`)).toEqual([]);
       expect(rawOf(14).status?.name).toBe('In review');
+    });
+
+    it("raises an open task at Backlog to its Project item's status when the item is further along", async () => {
+      setIssueStatus(10, 'Backlog');
+      expect(board.get(10)?.[0].status).toBe('In Progress');
+      await main(['backfill-status', '--apply']);
+      expect(writes()).toContainEqual(statusWrite(10, 'In progress'));
+      expect(rawOf(10).status?.name).toBe('In progress');
     });
 
     it('never writes a closed issue, whatever its Project item holds', async () => {
