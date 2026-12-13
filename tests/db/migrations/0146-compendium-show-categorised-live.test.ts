@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
 import { useTestDatabase } from '../../support/db/database';
 import { insertIngredient } from '../../support/db/insert-ingredient';
@@ -17,6 +17,34 @@ const FILE = fromRoot('src/db/migrations/0146_compendium-show-categorised-live.s
 let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
+});
+
+// Invented groups and categories, so a case can retire one without touching the seeded vocabulary.
+beforeAll(async () => {
+  const stamps = { created_by: A.id, updated_by: A.id };
+  const group = (name: string) => ({
+    name,
+    slug: name.toLowerCase().replace(' ', '-'),
+    description: 'Invented',
+    color_dark: '#5d8ab1',
+    color_light: '#23201a',
+    ...stamps,
+  });
+  const [live, second] = await sql`
+    insert into category_groups ${sql([group('Show Live'), group('Show Gone')])} returning id`;
+  const category = (name: string, groupId: string) => ({
+    name,
+    slug: name.toLowerCase().replace(' ', '-'),
+    description: 'Invented',
+    group_id: groupId,
+    ...stamps,
+  });
+  await sql`
+    insert into categories ${sql([
+      category('Show Kept', live.id),
+      category('Show Retired', live.id),
+      category('Show Orphan', second.id),
+    ])}`;
 });
 
 beforeEach(async () => {
@@ -122,6 +150,26 @@ describe('0146', () => {
 
     expect(await shown(id)).toBe(false);
     expect(await shown(liveForm)).toBe(true);
+  });
+
+  it('leaves hidden an entry whose only category is soft-deleted, and one whose only category is in a soft-deleted group', async () => {
+    const retired = await hiddenEntry('Fixture Retiredcatwort', { categories: ['Show Retired'] });
+    const orphan = await hiddenEntry('Fixture Orphanwort', { formCategories: ['Show Orphan'] });
+    const kept = await hiddenEntry('Fixture Keptwort', { categories: ['Show Kept'] });
+    await sql`update categories set deleted_at = now(), deleted_by = ${A.id} where name = 'Show Retired'`;
+    await sql`update category_groups set deleted_at = now(), deleted_by = ${A.id} where name = 'Show Gone'`;
+    // Why either could be shown: each still has its pair stored.
+    expect(await pairsOf(retired)).toEqual({ on_entry: 1, on_form: 0 });
+    expect(await pairsOf(orphan)).toEqual({ on_entry: 0, on_form: 1 });
+    expect(await shown(retired)).toBe(false);
+    expect(await shown(orphan)).toBe(false);
+
+    await run();
+
+    expect(await shown(retired)).toBe(false);
+    expect(await shown(orphan)).toBe(false);
+    // Positive check beside the absence: a live category in a live group is shown.
+    expect(await shown(kept)).toBe(true);
   });
 
   it('does not change a deleted entry with a category', async () => {
