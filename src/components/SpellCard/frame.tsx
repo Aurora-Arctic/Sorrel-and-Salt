@@ -4,19 +4,19 @@ import type { SpellCardSkeletonKind } from './types';
 
 // The spell card's data-free frame: the face and shadow layers, the content, and the smouldering
 // edge's layers over it. The card and its skeleton both draw it, so the skeleton stands where the
-// card does. `labelledBy` is the id of the heading the card names itself by.
+// card does. `label` is the text of the heading the card names itself by.
 export const SpellCardFrame = ({
-  labelledBy,
+  label,
   children,
   skeleton,
 }: {
-  labelledBy?: string;
+  label?: string;
   children?: ReactNode;
   skeleton?: SpellCardSkeletonKind;
 }): ReactElement => (
   <article
     className={`spell-card specimen${skeleton ? ` spell-card--skeleton spell-card--skeleton-${skeleton}` : ''}`}
-    aria-labelledby={labelledBy}
+    aria-label={label}
   >
     {/* The card's face and shadow, and the warm glow behind them, as layers, so the
         smouldering edge (_smoulder.scss) can burn a real hole in the face and its shadow.

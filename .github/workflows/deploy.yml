@@ -435,6 +435,6 @@ jobs:
           slug="${slug%-}"
           scope_arg=""
           [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
-          npx --no vercel alias rm "hotfix-${slug}.sorrelandsalt.com" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg || {
+          npx --no vercel alias remove "hotfix-${slug}.sorrelandsalt.com" --confirm-name="hotfix-${slug}.sorrelandsalt.com" --token="$VERCEL_DEPLOY_TOKEN" $scope_arg || {
             echo "::notice::alias hotfix-${slug}.sorrelandsalt.com already gone"
           }

@@ -71,7 +71,12 @@ test('Back pressed while a compendium entry is still loading returns to the comp
 
 test('a navigation that is redirected on the way still adds exactly one history entry', async ({
   page,
+  browserName,
 }) => {
+  test.skip(
+    browserName === 'webkit',
+    'WebKit refuses route.fulfill with a redirect status, so the redirect cannot be staged',
+  );
   const slug = ingredientSlug(NAME, FORMAL);
   const coven = await seedCoven(page, 'Fixture Coven Redirect', 'back-redirect.test', {
     A: 'owner',

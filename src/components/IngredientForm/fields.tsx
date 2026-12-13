@@ -292,9 +292,9 @@ export function ListField({
     ));
 
   return (
-    // Named by the legend's text alone: the tip's button inside the legend
-    // would otherwise join the group's name.
-    <fieldset className="fieldset ingredient-form__list" aria-labelledby={legendId}>
+    // Named by the legend's text alone (`aria-label`, not `aria-labelledby`: Firefox
+    // crashes when axe reads a name through it).
+    <fieldset className="fieldset ingredient-form__list" aria-label={legend}>
       <legend className="fieldset__legend field__label-row">
         <span id={legendId}>{legend}</span>
         {hint && (

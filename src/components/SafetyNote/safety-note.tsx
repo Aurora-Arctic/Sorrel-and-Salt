@@ -1,11 +1,13 @@
 import { hasText } from '@/lib/text';
-import { useId, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import FormIcon from '../FormIcon';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import type { SafetyNoteProps } from './types';
 
-// The ingredient's caution as a region labelled by its visible Caution heading, not an aria-label. Text to read, so
+// The ingredient's caution as a region named with its heading's own words. Text to read, so
 // nothing in it takes focus (claude-docs/components/safety-note.md, "Contracts").
+const CAUTION_TITLE = 'Caution';
+
 const SafetyNote = ({
   safetyNotes,
   variants = [],
@@ -13,7 +15,6 @@ const SafetyNote = ({
   footnote,
   compact = false,
 }: SafetyNoteProps): ReactElement | null => {
-  const headingId = useId();
   const forms = variants.filter((variant) => hasText(variant.safetyNotes));
 
   if (!hasText(safetyNotes) && forms.length === 0 && !footnote) {
@@ -25,11 +26,9 @@ const SafetyNote = ({
   return (
     <section
       className={compact ? 'safety-note safety-note--compact' : 'safety-note'}
-      aria-labelledby={headingId}
+      aria-label={CAUTION_TITLE}
     >
-      <Heading id={headingId} className="safety-note__heading">
-        Caution
-      </Heading>
+      <Heading className="safety-note__heading">{CAUTION_TITLE}</Heading>
       {hasText(safetyNotes) && <p className="safety-note__text">{safetyNotes}</p>}
       {forms.length > 0 && (
         <dl className="safety-note__forms">

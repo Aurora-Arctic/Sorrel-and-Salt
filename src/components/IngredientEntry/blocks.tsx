@@ -11,6 +11,7 @@ import type {
 } from './types';
 import type { CategoryDetail, DeityDetail } from '@/modules/ingredients';
 import { cx } from '@/lib/class-names';
+import { CORRESPONDENCES_TITLE } from '../SpellRecipe/sections';
 import type { Block, BlockLevel } from './types';
 
 export type { Row } from './types';
@@ -85,10 +86,12 @@ function cardOf(row: Row, value: string, index: number): ValueCardProps | null {
     : { title: value, sources };
 }
 
-export function blockOf(prefix: string, key: string, nameId?: string): Block {
-  const id = `${prefix}-${key}`;
-  return { id, labelledBy: nameId ? `${nameId} ${id}` : id };
+export function blockOf(prefix: string, key: string, under?: string): Block {
+  return { id: `${prefix}-${key}`, under };
 }
+
+const nameOfBlock = (block: Block, title: string): string =>
+  block.under === undefined ? title : `${block.under} ${title}`;
 
 export function ListBlock({
   block,
@@ -111,7 +114,10 @@ export function ListBlock({
     <div className="ingredient-entry__block">
       <Heading id={block.id}>{title}</Heading>
       {children.length > 0 ? (
-        <ul className={cx('ingredient-entry__list', className)} aria-labelledby={block.labelledBy}>
+        <ul
+          className={cx('ingredient-entry__list', className)}
+          aria-label={nameOfBlock(block, title)}
+        >
           {children}
         </ul>
       ) : (
@@ -133,8 +139,11 @@ export function CorrespondenceBlock({
   const Heading = `h${level}` as const;
   return (
     <div className="ingredient-entry__block">
-      <Heading id={block.id}>Correspondences</Heading>
-      <dl className="ingredient-entry__correspondences" aria-labelledby={block.labelledBy}>
+      <Heading id={block.id}>{CORRESPONDENCES_TITLE}</Heading>
+      <dl
+        className="ingredient-entry__correspondences"
+        aria-label={nameOfBlock(block, CORRESPONDENCES_TITLE)}
+      >
         {rows.map((row) => (
           <div key={row.label}>
             <dt>{row.label}</dt>

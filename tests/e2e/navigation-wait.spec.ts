@@ -17,6 +17,7 @@ import {
 import { holdServerAnswers } from './hold-server-answers';
 import { insertWorkspace } from '../support/db/insert-workspace';
 import { requiredDelay } from './waits';
+import { siteLink, siteNavInBar } from './site-links';
 import type { Coven } from './stories/types';
 
 // Every loading wait looks the same (claude-docs/design-decisions/ui.md, "One Loading Standard for the Site"), held open through a coven switch, a section link and a site link. A non-member's 404 is coven.spec.ts's.
@@ -164,7 +165,7 @@ test("a site link takes the shell's page away at once and puts one status in its
   const server = await holdServerAnswers(page, { prefetch: 'hold' });
 
   server.hold();
-  await siteNav(page).getByRole('link', { name: 'Compendium', exact: true }).click();
+  await (await siteLink(page, 'Compendium')).click();
   await expect.poll(server.navigations).toBeGreaterThan(0);
 
   await expect(cardsIn(ingredientList(page))).toHaveCount(0);
@@ -194,7 +195,7 @@ test('a site link from a tabbed page shows nothing of the held page through the 
   const server = await holdServerAnswers(page, { prefetch: 'hold' });
 
   server.hold();
-  await siteNav(page).getByRole('link', { name: 'Compendium', exact: true }).click();
+  await (await siteLink(page, 'Compendium')).click();
   await expect.poll(server.navigations).toBeGreaterThan(0);
   await expect(statuses(page)).toHaveCount(1);
 
@@ -356,7 +357,12 @@ async function expectSignedOut(page: Page): Promise<void> {
 
 async function expectFrameStanding(page: Page): Promise<void> {
   await expect(page.getByRole('banner')).toBeVisible();
-  await expect(siteNav(page).getByRole('link', { name: 'Compendium', exact: true })).toBeVisible();
+  // Where the bar folds its site links into a menu, there is no nav to find.
+  if (await siteNavInBar(page)) {
+    await expect(
+      siteNav(page).getByRole('link', { name: 'Compendium', exact: true }),
+    ).toBeVisible();
+  }
 }
 
 async function expectOneWait(page: Page): Promise<void> {
@@ -388,7 +394,7 @@ test("signed out, the Compendium link takes an entry's page away at once and put
   const server = await holdServerAnswers(page, { prefetch: 'hold' });
 
   server.hold();
-  await siteNav(page).getByRole('link', { name: 'Compendium', exact: true }).click();
+  await (await siteLink(page, 'Compendium')).click();
   await expect.poll(server.navigations).toBeGreaterThan(0);
 
   await expect(page.getByRole('heading', { level: 1, name, exact: true })).toHaveCount(0);
@@ -439,7 +445,7 @@ test("signed out under reduced motion, the public frame's wait pulses with the o
   await page.goto(href);
   await expectSignedOut(page);
   const server = await holdServerAnswers(page, { prefetch: 'hold' });
-  const press = () => siteNav(page).getByRole('link', { name: 'Compendium', exact: true }).click();
+  const press = async () => (await siteLink(page, 'Compendium')).click();
 
   // With motion allowed, the same wait's skeleton moves with the shimmer's keyframes.
   await page.emulateMedia({ reducedMotion: 'no-preference' });

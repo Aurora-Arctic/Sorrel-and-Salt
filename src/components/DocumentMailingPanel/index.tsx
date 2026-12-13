@@ -1,7 +1,7 @@
 'use client';
 
 import { joinList } from '@/lib/join-list';
-import { type ReactElement, useId, useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { asksAgreement } from '../../lib/agreement-version';
 import { graphqlRequest } from '../../lib/graphql-client';
@@ -88,10 +88,11 @@ const MailingProgress = ({ mailing }: MailingProgressProps): ReactElement => {
   );
 };
 
+const MAILING_TITLE = 'Email Every Account';
+
 const DocumentMailingPanel = ({ overview }: DocumentMailingPanelProps): ReactElement => {
   const { pending, accountCount, days, canSend, open, lastSent } = overview;
   const [summaries, setSummaries] = useState<Record<string, string>>({});
-  const id = useId();
   const summaryOf = (versionId: string): string => summaries[versionId] ?? '';
   const written = pending.every((document) => summaryOf(document.versionId).trim() !== '');
   const titles = joinList(
@@ -114,8 +115,8 @@ const DocumentMailingPanel = ({ overview }: DocumentMailingPanelProps): ReactEle
   );
 
   return (
-    <section className="document-mailing" aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`}>Email Every Account</h2>
+    <section className="document-mailing" aria-label={MAILING_TITLE}>
+      <h2>{MAILING_TITLE}</h2>
       {open.map((mailing) => (
         <MailingProgress key={mailing.id} mailing={mailing} />
       ))}

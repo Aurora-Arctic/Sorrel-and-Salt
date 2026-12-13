@@ -330,7 +330,8 @@ export interface BackLinkProps {
 
 export interface Block {
   id: string;
-  labelledBy: string;
+  /** The form the block sits under; its name is read before the block's title. */
+  under?: string;
 }
 
 export type BlockLevel = 2 | 3 | 4;

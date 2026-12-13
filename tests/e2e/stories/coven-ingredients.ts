@@ -301,7 +301,7 @@ export async function openFilters(page: Page): Promise<Locator> {
 export async function applyFilters(page: Page, panel: Locator): Promise<void> {
   const before = page.url();
   await panel.getByRole('button', { name: 'Apply Filters' }).click();
-  await page.waitForURL((url) => url.toString() !== before);
+  await page.waitForURL((url) => url.toString() !== before, { waitUntil: 'commit' });
 }
 
 /** An option's name starts with the category's and carries its count (claude-docs/components/category-picker.md). */
@@ -313,13 +313,26 @@ export async function pickCategory(panel: Locator, name: string): Promise<void> 
     .click();
 }
 
-/** The native radio is drawn invisible and, while the menu is shut, out of the accessibility tree, so the label is clicked. */
+/**
+ * Picks a choice from a chip: opens its menu when shut, waits for the menu to finish fading in (a press before the
+ * fade ends can land on the panel behind it and shut the menu), then clicks the choice's label, the native radio being
+ * drawn out of the accessibility tree while the menu is shut.
+ */
 export async function chooseChip(group: Locator, name: string | RegExp): Promise<void> {
-  await group.locator('summary').click();
-  await group
-    .getByRole('radio', { name })
-    .locator('xpath=ancestor::label[1]')
-    .click({ position: { x: 10, y: 10 } });
+  const choice = chipChoice(group, name);
+  if (await choice.isChecked()) return;
+  const radio = group.getByRole('radio', { name });
+  const shut = await group
+    .locator('details')
+    .evaluate((details) => !(details as HTMLDetailsElement).open);
+  if (shut || (await radio.count()) === 0) await group.locator('summary').click();
+  await expect
+    .poll(() =>
+      group.locator('.facet-chip__menu').evaluate((menu) => getComputedStyle(menu).opacity),
+    )
+    .toBe('1');
+  await radio.locator('xpath=ancestor::label').click();
+  await expect(choice).toBeChecked();
 }
 
 export function chipChoice(group: Locator, name: string | RegExp): Locator {

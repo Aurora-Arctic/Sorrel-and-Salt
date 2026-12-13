@@ -144,9 +144,9 @@ const CategoryPicker = ({
 
   const describedBy = [hint && hintId, status && statusId, errorId].filter(Boolean).join(' ');
   return (
-    // Named by the legend's text alone: the tip's button inside the legend
-    // would otherwise join the group's name.
-    <fieldset className="fieldset category-picker" aria-labelledby={legendId}>
+    // Named by the legend's text alone (`aria-label`, not `aria-labelledby`: Firefox
+    // crashes when axe reads a name through it).
+    <fieldset className="fieldset category-picker" aria-label={legend}>
       <legend className="fieldset__legend">
         <span id={legendId}>{legend}</span>
         {hint && (

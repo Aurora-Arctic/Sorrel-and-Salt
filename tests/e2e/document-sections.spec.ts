@@ -137,6 +137,9 @@ for (const { path, sections, cites } of DOCUMENTS) {
 
     const entries = sections.flatMap(({ heading, parts }) => parts ?? [heading]);
     const links = nav.getByRole('link');
+    // The menu starts folded at phone width, and a folded list has no links to read.
+    const summary = nav.locator('.page-nav__summary');
+    if (await summary.isVisible()) await summary.click();
     await expect(links).toHaveText(entries);
 
     for (const { heading, parts } of sections) {

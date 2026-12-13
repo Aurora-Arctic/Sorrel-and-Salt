@@ -235,16 +235,7 @@ describe('AddIngredientButton', () => {
       ).toEqual(['to Fixture Coven', 'to Testwort Circle']);
     });
 
-    const groups = () =>
-      within(menuOf())
-        .getAllByRole('group')
-        .map((group) => [
-          group.getAttribute('aria-labelledby') &&
-            document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent,
-          within(group)
-            .getAllByRole('menuitem')
-            .map((item) => item.textContent),
-        ]);
+    const groups = () => within(menuOf()).getAllByRole('group');
 
     it.each([
       [
@@ -268,7 +259,15 @@ describe('AddIngredientButton', () => {
         draw(ADMIN, [FIXTURE]);
         fireEvent.click(chevron());
 
-        expect(groups()).toEqual(expected);
+        const found = groups();
+        expect(
+          found.map((group) =>
+            within(group)
+              .getAllByRole('menuitem')
+              .map((item) => item.textContent),
+          ),
+        ).toEqual(expected.map(([, items]) => items));
+        expected.forEach(([name], index) => expect(found[index]).toHaveAccessibleName(name));
         expect(within(menuOf()).getAllByRole('separator')).toHaveLength(1);
       },
     );

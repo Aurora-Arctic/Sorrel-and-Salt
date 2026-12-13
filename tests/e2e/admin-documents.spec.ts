@@ -4,7 +4,7 @@ import { assertNoAccessibilityViolations } from './axe';
 import { insertDocumentVersion } from '../support/db/insert-document';
 import { recreateE2eDatabase, withE2eSql } from './database';
 import { signInAs } from './session';
-import { hydrated, requiredDelay, runClockUntil } from './waits';
+import { gotoRedirected, gotoSettled, hydrated, requiredDelay, runClockUntil } from './waits';
 
 // Publishing the terms, or the disclaimer or code of ethics they include, asks every account to agree again (claude-docs/design-decisions/support.md, "A keeper editor for the site's documents").
 // The Email Updates tab mails one email per change (claude-docs/design-decisions/support.md, "One joint email about every changed document").
@@ -283,13 +283,15 @@ test('an admin publishes the privacy policy and the code of ethics, then emails 
   const main = page.getByRole('main');
 
   async function publish(key: string, anchor: string, addition: string): Promise<void> {
-    await page.goto(`/keepers/documents/${key}`);
+    await gotoSettled(page, `/keepers/documents/${key}`);
     await appendTo(page, anchor, addition);
     await main.getByRole('button', { name: 'Save Draft' }).click();
     await expect(main.getByRole('button', { name: 'Save Draft' })).toBeDisabled();
     await main.getByRole('button', { name: 'Publish', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Publish', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    // The notice is the app's last word on a publish, so the next goto does not cut a navigation off.
+    await expect(main.getByText(/^Published as version/)).toBeVisible();
   }
 
   await publish(
@@ -303,9 +305,12 @@ test('an admin publishes the privacy policy and the code of ethics, then emails 
     'Everyone is welcome here, and bigotry is not.',
     ' Fixturewort duty from the editor.',
   );
-  await page.goto('/keepers/documents');
+  await gotoRedirected(page, '/keepers/documents');
   await expect(page).toHaveURL(/\/account\/terms\?next=/);
   await page.getByRole('button', { name: 'Agree & Continue' }).click();
+  // Where the agreement returns to depends on which navigation reached it first (the goto, or the publish's own), so the page is opened again.
+  await expect(page).not.toHaveURL(/\/account\/terms/);
+  await gotoSettled(page, '/keepers/documents');
   await expect(page).toHaveURL(/\/keepers\/documents$/);
   await expect(
     main

@@ -2,6 +2,8 @@ import { type ReactElement, useId } from 'react';
 import LocalTime from '../LocalTime';
 import type { SupportThreadEntry } from './types';
 
+const THREAD_TITLE = 'Thread';
+
 // `headingLevel` follows the title above it: 3 under a dialog’s title, 2 on a page whose only heading above is its h1.
 const SupportThread = ({
   entries,
@@ -13,9 +15,9 @@ const SupportThread = ({
   const headingId = useId();
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <section aria-labelledby={headingId}>
+    <section aria-label={THREAD_TITLE}>
       <Heading id={headingId} className="support-detail__thread-title">
-        Thread
+        {THREAD_TITLE}
       </Heading>
       <ol className="support-detail__thread">
         {entries.map((entry) => (

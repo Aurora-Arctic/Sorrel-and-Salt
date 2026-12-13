@@ -70,6 +70,7 @@ import {
 // Edit opens it (claude-docs/components/ingredient-form.md, "Variant fields and their folds").
 
 const BOX = 'drafts.variants';
+const FORMS_TITLE = 'Forms';
 
 const NONE_OPEN: ReadonlySet<VariantSectionKey> = new Set();
 
@@ -230,18 +231,18 @@ export function VariantsField({ workspaceId, fold, folds }: VariantsFieldProps):
 
   return (
     <CollapsibleSection
-      title="Forms"
+      title={FORMS_TITLE}
       summary={<SectionSummary section="variants" />}
       fold={fold}
       titleId={legendId}
       info={
-        <InfoTip id={hintId} label="Forms">
+        <InfoTip id={hintId} label={FORMS_TITLE}>
           The forms it comes in: dried leaf, oil, whole root. Each adds its own description, safety
           notes and lists to the ingredient&rsquo;s, and never takes any away.
         </InfoTip>
       }
     >
-      <fieldset className="fieldset ingredient-form__variants" aria-labelledby={legendId}>
+      <fieldset className="fieldset ingredient-form__variants" aria-label={FORMS_TITLE}>
         {prompting && (
           <p className="field__hint" id={promptId}>
             Add a form so covens can stock it.
@@ -392,7 +393,7 @@ function VariantFieldset({
   };
 
   return (
-    <fieldset className={className} aria-labelledby={legendId}>
+    <fieldset className={className} aria-label={legend}>
       <div className="ingredient-form__variant-head">
         <div className="ingredient-form__variant-title">
           {/* The form as the box reads it, its group after it in the muted ink. */}

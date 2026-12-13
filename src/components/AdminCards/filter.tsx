@@ -85,7 +85,6 @@ const RangeFilter = ({
     <FieldShell label={label} {...shell}>
       <DateRangeField
         id={shell.controlId}
-        labelledBy={shell.labelId}
         label={label}
         from={range.from}
         to={range.to}

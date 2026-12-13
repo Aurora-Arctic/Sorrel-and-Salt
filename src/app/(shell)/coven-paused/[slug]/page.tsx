@@ -60,8 +60,8 @@ export default async function CovenPausedPage({ params }: CovenPausedPageProps) 
       </div>
       {others.length > 0 && (
         <section className="page-frame__section">
-          <h2 id="other-covens">Your Other Covens</h2>
-          <ul aria-labelledby="other-covens">
+          <h2>Your Other Covens</h2>
+          <ul aria-label="Your Other Covens">
             {others.map((other) => (
               <li key={other.slug}>
                 <PendingLink href={covenPath(other.slug)}>{other.name}</PendingLink>

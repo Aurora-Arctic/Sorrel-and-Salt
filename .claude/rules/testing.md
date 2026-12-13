@@ -23,6 +23,10 @@ Every local Playwright run, story suite and single spec alike, sets `BETTER_AUTH
 
 Playwright is quiet the same way: under Claude Code a run prints dots, each failure and a summary, and still writes `.reports/playwright-report/`. The story suite prints dots instead of its per-test lines, so for per-file timings run it with `PW_REPORTER=list` (claude-docs/testing/where-tests-live.md, "Quiet under Claude Code").
 
+**The audit browser server runs the Playwright version `@playwright/test` names.** The audit runner and its server refuse each other when the versions differ, so the image tag and the `playwright@` package in `Docker/docker-compose.yaml` move with the package range. `tests/guards/audit-browser-server-version.test.ts` fails when they differ.
+
+**A spec call that only desktop Chromium supports skips itself elsewhere, with a reason.** `page.pdf()`, `forcedColors` and `mouse.wheel` need a `test.skip` on the project (`browserName` or `isMobile`) in the test, its describe, a `beforeEach`, or the file; a skip in a sibling test does not count. `tests/guards/engine-specific-calls.test.ts` fails an unskipped call.
+
 ## Where tests live
 
 The tree: `tests/db/`, `tests/modules/<name>/`, `tests/lib/`, `tests/components/<Name>/index.test.tsx`, plus `tests/guards/` for the mechanical guards and `tests/support/` for the harness, with Playwright's harness beside its specs in `tests/e2e/`. A test reaches the code under test by the `@/` alias and reads files from disk through `tests/support/paths.ts` — never by counting `../` from its own location. `tests/guards/test-location.test.ts` enforces the rule for both runners — every `*.spec.ts` must sit under `tests/e2e/` — so a misplaced test is caught in the diff that adds it rather than never (claude-docs/testing/where-tests-live.md, "Where tests live").

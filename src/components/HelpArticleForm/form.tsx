@@ -113,6 +113,8 @@ const AUDIENCES: readonly HelpFormAudience[] = ['public', 'staff', 'keeper'];
 const isPage = (kind: HelpFormKind): boolean => kind === 'article' || kind === 'guide';
 
 // The server's own title and body rules, so the form refuses with the same words and the same tidying.
+const DETAILS_TITLE = 'Details';
+
 const Schema = HelpArticleInput.pick({ title: true, body: true }).loose();
 
 const HelpArticleForm = ({
@@ -177,7 +179,6 @@ const HelpArticleForm = ({
   const id = useId();
   const bodyErrorId = `${id}-body-error`;
   const addressId = `${id}-address`;
-  const detailsId = `${id}-details`;
 
   // Leaving waits for the guard to see the form saved, so it does not ask about changes that are written.
   useEffect(() => {
@@ -457,10 +458,8 @@ const HelpArticleForm = ({
             <FieldError id={bodyErrorId} message={errors.body?.message} />
           </div>
         </div>
-        <aside className="help-article-form__details" aria-labelledby={detailsId}>
-          <h2 id={detailsId} className="help-article-form__details-heading">
-            Details
-          </h2>
+        <aside className="help-article-form__details" aria-label={DETAILS_TITLE}>
+          <h2 className="help-article-form__details-heading">{DETAILS_TITLE}</h2>
           <ChoiceChip<HelpFormKind>
             legend="Kind"
             name="kind"

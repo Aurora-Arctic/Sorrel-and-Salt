@@ -36,7 +36,6 @@ function Harness({
       </label>
       <DateRangeField
         id="r"
-        labelledBy="label"
         label="Minted"
         from={range.from}
         to={range.to}

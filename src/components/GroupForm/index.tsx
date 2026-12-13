@@ -337,12 +337,7 @@ const GroupForm = ({
       return (
         <ConfirmOverlay
           key="nowhere"
-          question={
-            <>
-              &quot;{group?.name}&quot; holds {rows}, and there&apos;s no other {noun} to move them
-              to. Add another {noun} first, then delete this one.
-            </>
-          }
+          question={`"${group?.name}" holds ${rows}, and there's no other ${noun} to move them to. Add another ${noun} first, then delete this one.`}
           safe={cancelRef}
         >
           <div className="modal__actions">{cancelButton}</div>
@@ -352,7 +347,7 @@ const GroupForm = ({
     const label = `Move Its ${memberCount} ${capitalise(rowNoun)} To`;
     const { aria, ...move } = fieldDescription({ id: `${id}-move`, error: moveError });
     return (
-      <ConfirmOverlay key="choosing" labelledBy={move.labelId} safe={cancelRef}>
+      <ConfirmOverlay key="choosing" name={label} safe={cancelRef}>
         <FieldShell label={label} {...move}>
           <ComboboxSelect
             id={move.controlId}

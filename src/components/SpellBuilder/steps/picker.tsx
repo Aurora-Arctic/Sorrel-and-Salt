@@ -28,6 +28,7 @@ import type { StepPickerProps } from './types';
 // first row offers the typed text as a one-off ingredient for this jar alone
 // (claude-docs/components/spell-builder.md, "Steps").
 
+const FILTER_LABEL = 'Filter By Category';
 const PICKER_HINT = 'Type to search your ingredients and the Compendium.';
 const ONE_OFF_TAKEN = 'This ingredient is already in the jar.';
 
@@ -266,9 +267,7 @@ export function StepPicker({ workspaceId, oneOffs, onAdd }: StepPickerProps): Re
         {assigned.size > 0 && (
           <div className="spell-steps__filter">
             <div className="spell-steps__filter-head">
-              <span id={`${id}-filter-label`} className="spell-steps__filter-label">
-                Filter By Category
-              </span>
+              <span className="spell-steps__filter-label">{FILTER_LABEL}</span>
               {narrowedBy.length > 0 && (
                 <button
                   type="button"
@@ -286,7 +285,7 @@ export function StepPicker({ workspaceId, oneOffs, onAdd }: StepPickerProps): Re
               <div
                 // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset or details would add a legend or a disclosure; this is a plain labelled group
                 role="group"
-                aria-labelledby={`${id}-filter-label`}
+                aria-label={FILTER_LABEL}
                 aria-describedby={`${id}-filter-note`}
                 className="spell-steps__filter-chips"
               >

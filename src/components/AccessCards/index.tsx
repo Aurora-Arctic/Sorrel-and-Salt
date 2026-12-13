@@ -1,4 +1,4 @@
-import { useId, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import IconTip from '../IconTip';
 import { ChevronIcon } from '../IconTip/icons';
 import type { AccessCardsProps, AccessMark } from './types';
@@ -16,7 +16,6 @@ const Mark = ({ mark, spoken }: { mark: AccessMark; spoken?: string }): ReactEle
 
 // Each card is named by its kind of data alone, not by the marks' hidden text.
 const AccessCards = ({ roles, rows }: AccessCardsProps): ReactElement => {
-  const id = useId();
   return (
     <div className="access-cards">
       <ul className="access-cards__key" aria-label="How to Read the Marks">
@@ -43,12 +42,10 @@ const AccessCards = ({ roles, rows }: AccessCardsProps): ReactElement => {
             </IconTip>
           ))}
         </div>
-        {rows.map(({ data, cells }, row) => (
-          <details key={data} className="access-cards__card" aria-labelledby={`${id}-${row}`}>
+        {rows.map(({ data, cells }) => (
+          <details key={data} className="access-cards__card" aria-label={data}>
             <summary className="access-cards__row access-cards__summary">
-              <span className="access-cards__name" id={`${id}-${row}`}>
-                {data}
-              </span>
+              <span className="access-cards__name">{data}</span>
               {cells.map((cell, index) => (
                 <Mark
                   key={roles[index].name}

@@ -14,6 +14,8 @@ import type { DocumentPageProps } from './types';
 // The menu is read from the markdown's own `##` and `###` headings, so a heading is written once and
 // the menu and the anchors cannot drift from it. An `##` followed by `###`s is a group label: each
 // `###` is an entry beneath it and the `##` has none of its own, since a group label is not a link.
+const HISTORY_TITLE = 'Earlier Versions';
+
 const DocumentPage = ({
   title,
   lede,
@@ -29,7 +31,7 @@ const DocumentPage = ({
   return (
     <article
       className={`document-page page-with-nav${variant ? ` document-page--${variant}` : ''}`}
-      aria-labelledby="document-title"
+      aria-label={title}
     >
       <div className="document-page__head">
         {updatedOn && (
@@ -50,8 +52,8 @@ const DocumentPage = ({
       <div className="document-page__body">
         {content}
         {history && history.length > 0 && (
-          <section aria-labelledby="document-history">
-            <h2 id="document-history">Earlier Versions</h2>
+          <section aria-label={HISTORY_TITLE}>
+            <h2>{HISTORY_TITLE}</h2>
             <ul>
               {history.map((entry) => (
                 <li key={entry.number}>

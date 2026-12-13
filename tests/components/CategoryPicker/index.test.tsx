@@ -99,13 +99,10 @@ describe('CategoryPicker', () => {
     open();
     const list = screen.getByRole('listbox', { name: 'Category suggestions' });
     const groups = within(list).getAllByRole('group');
-    expect(
-      groups.map((group) => group.getAttribute('aria-labelledby') && group.textContent),
-    ).toEqual([
-      expect.stringContaining('Zanthic Oddments'),
-      expect.stringContaining('Fixture Wards'),
-      expect.stringContaining('Ashen Fixtures'),
-    ]);
+    expect(groups).toHaveLength(3);
+    ['Zanthic Oddments', 'Fixture Wards', 'Ashen Fixtures'].forEach((name, index) =>
+      expect(groups[index]).toHaveAccessibleName(name),
+    );
     expect(
       within(screen.getByRole('group', { name: 'Zanthic Oddments' }))
         .getAllByRole('option')

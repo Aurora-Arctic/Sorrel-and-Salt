@@ -5,7 +5,6 @@ import {
   type ReactElement,
   type RefObject,
   useEffect,
-  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -52,6 +51,8 @@ function problemsIn(root: Element | null | undefined): Problem[] {
  * controls marked invalid under `within`, else under the form it sits in. A form using it sets
  * `shouldFocusError: false`, or react-hook-form's own focus takes the focus back.
  */
+const PROBLEM_TITLE = 'There Is a Problem';
+
 export function FormErrorSummary({
   within,
 }: {
@@ -61,7 +62,6 @@ export function FormErrorSummary({
   const box = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLSpanElement>(null);
   const focusedFor = useRef(0);
-  const headingId = useId();
   const [problems, setProblems] = useState<Problem[]>([]);
 
   // Layout effects, so the list and the focus land in the commit that draws the errors.
@@ -101,13 +101,11 @@ export function FormErrorSummary({
         <div
           ref={box}
           role="group"
-          aria-labelledby={headingId}
+          aria-label={PROBLEM_TITLE}
           tabIndex={-1}
           className="notice notice--error form-error-summary"
         >
-          <h2 id={headingId} className="form-error-summary__heading">
-            There Is a Problem
-          </h2>
+          <h2 className="form-error-summary__heading">{PROBLEM_TITLE}</h2>
           <ul>
             {problems.map((problem) => (
               <li key={problem.id}>
