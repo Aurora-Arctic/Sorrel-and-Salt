@@ -50,6 +50,7 @@ const TOXIC_EXCEPTIONS: readonly ToxicException[] = [
   exception('botanical/vipers-bugloss-echium-vulgare', 'entry', ANIMALS),
   exception('botanical/vipers-bugloss-echium-vulgare', 'Herb', ANIMALS),
   exception('botanical/tamanu-calophyllum-inophyllum', 'Leaf', ANIMALS),
+  exception('botanical/red-osier-dogwood-cornus-sericea', 'entry', ANIMALS),
   exception('botanical/aloe-aloe-vera', 'Sap', 'it makes other drugs more toxic'),
   exception(
     'botanical/areca-nut-areca-catechu',

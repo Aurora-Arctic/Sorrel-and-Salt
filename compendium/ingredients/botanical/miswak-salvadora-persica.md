@@ -9,6 +9,8 @@ folkNames:
   - mustard tree
   - peelu
   - jhal
+categories:
+  - Purification
 references:
   - source: wikipedia-salvadora-persica
     locator: lead
@@ -24,6 +26,7 @@ references:
     nameBasis: stated
     supports:
       - description
+      - categories
 variants:
   - form: Stem
     references:
@@ -32,6 +35,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 92156e9edfff2a0f75992fff1d222fd08bdf2f907aaf5c1c1806a9cdc0f4df7f
 ---
 
 # Miswak

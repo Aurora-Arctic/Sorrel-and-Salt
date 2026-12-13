@@ -7,6 +7,8 @@ celestialBodies:
 folkNames:
   - Artichoke
   - Globe Artichoke
+categories:
+  - Lust
 references:
   - source: wikipedia-artichoke
     nameBasis: stated
@@ -28,6 +30,7 @@ references:
     resolvedBy: wikipedia-artichoke
     supports:
       - celestialBodies
+      - categories
 variants:
   - form: Flower
     description: 'Wikipedia says the edible part is the flower bud before it opens: the fleshy lower parts of the bracts and the base, called the heart. Grieve says the large flower-buds are the edible portion, and in Italy the dried receptacles are used in soups.'
@@ -43,6 +46,8 @@ variants:
         resolvedBy: wikipedia-artichoke
         supports:
           - description
+overwriteEditor: true
+seedUpdate: ead5da8b42dda02ac9ce3195b4e56c6481257b4e9dbfd75f2f650b9300f9e7a2
 ---
 
 # Globe Artichoke

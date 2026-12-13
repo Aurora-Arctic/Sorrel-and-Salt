@@ -3,6 +3,9 @@ status: approved
 nomenclature: botanical
 canonicalName: 'Philenoptera laxiflora'
 safetyNotes: 'The article says nothing specific is known about the toxicology of this species.'
+categories:
+  - Warding
+  - Blessing
 references:
   - source: wikipedia-philenoptera-laxiflora
     nameBasis: stated
@@ -11,6 +14,7 @@ references:
       - nomenclature
       - description
       - safetyNotes
+      - categories
 variants:
   - form: Whole
     references:
@@ -18,6 +22,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 02064754a61a56a31d2d60ccc2d34133d96cecdd7416ba9227438b90e8914b4b
 ---
 
 # Philenoptera laxiflora

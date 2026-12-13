@@ -16,6 +16,8 @@ folkNames:
   - Ippa-chettu
 deities:
   - Kali
+categories:
+  - Funeral Rites
 references:
   - source: wikipedia-madhuca-longifolia
     locator: lead; Uses; Cultural significance
@@ -26,6 +28,13 @@ references:
       - folkNames
       - deities
       - safetyNotes
+  - source: crooke-1896-popular-religion-v2
+    locator: 'pp. 102–103, "The Mahua", printed as Bassia latifolia: "tying the corpses of adult males by a cord to the Mahua tree … previous to burial"'
+    nameBasis: resolved
+    headedAs: Mahua (Bassia latifolia)
+    resolvedBy: powo-bassia-latifolia
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -45,6 +54,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 6ef42b6cb16984bee6261feae5f524a2b07060aa7d658014ac53f36c93e3f8eb
 ---
 
 # Mahua

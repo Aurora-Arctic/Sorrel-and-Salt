@@ -10,6 +10,8 @@ folkNames:
   - 'Crinoline Stinkhorn'
   - 'Bridal Veil'
   - 'Akufodewa'
+categories:
+  - Divination
 references:
   - source: wikipedia-phallus-indusiatus
     nameBasis: stated
@@ -18,6 +20,7 @@ references:
       - nomenclature
       - description
       - folkNames
+      - categories
 variants:
   - form: Mushroom
     references:
@@ -25,6 +28,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 2d27a2e6b5edaac4aa34f982483c77e4dfd87f63605a30c322f327a82a5f7c42
 ---
 
 # Veiled Lady

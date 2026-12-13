@@ -10,6 +10,7 @@ import {
   entryColumns,
   folkNameRows,
   linkColumns,
+  namesCategory,
   pick,
   pickedVariants,
   substituteRows,
@@ -474,6 +475,7 @@ export async function applyUpdate(
         {
           ...entryColumns(entry, picks),
           seedContentHash: item.hash,
+          ...(!state.row.shown && namesCategory(entry) ? { shown: true } : {}),
           ...(overwrites(item, ctx) ? { curatorReviewedAt: null, curatorReviewedBy: null } : {}),
         },
         BOOTSTRAP_SESSION,

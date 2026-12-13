@@ -23,6 +23,8 @@ references:
 variants:
   - form: Stem
     description: The vine is macerated and boiled with a DMT-containing plant, such as Psychotria viridis, to make the ayahuasca brew. Richard Spruce saw the Guahibos chew the bark instead of brewing it.
+    categories:
+      - Divination
     references:
       - source: wikipedia-banisteriopsis-caapi
         nameBasis: stated
@@ -34,6 +36,9 @@ variants:
         supports:
           - form
           - description
+          - categories
+overwriteEditor: true
+seedUpdate: 1b40ffc1e3bc8f42c455f3a41cec4d786bfb8528cb3dfc01a2fd628966f1f7a9
 ---
 
 # Ayahuasca Vine

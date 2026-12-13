@@ -14,6 +14,9 @@ folkNames:
 deities:
   - Vishnu
   - Buddha
+categories:
+  - Rain Magic
+  - Spirit Work
 references:
   - source: wikipedia-shorea-robusta
     locator: lead; Description; Uses; Culture; taxobox
@@ -24,6 +27,11 @@ references:
       - folkNames
       - deities
       - colours
+  - source: crooke-1896-popular-religion-v1
+    locator: p. 30, "Earth-worship among the Drâvidians"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Resin
     references:
@@ -49,6 +57,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: a85e0e16d882be09b1f51bb8f2e7efb84907de484b66ae3f98ffd9bfc37b6bd5
 ---
 
 # Sal

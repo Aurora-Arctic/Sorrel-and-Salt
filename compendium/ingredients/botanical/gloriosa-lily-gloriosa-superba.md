@@ -8,6 +8,8 @@ colours:
   - red
   - yellow
   - white
+categories:
+  - Snake Repelling
 references:
   - source: wikipedia-gloriosa-superba
     locator: lead; Toxicity; Uses; Distribution and conservation
@@ -18,6 +20,7 @@ references:
       - colours
       - safetyNotes
       - toxic
+      - categories
 variants:
   - form: Root
     safetyNotes: The tubers are poisonous because of colchicine and have been mistaken for sweet potato or yam.
@@ -29,6 +32,8 @@ variants:
           - form
           - safetyNotes
           - toxic
+overwriteEditor: true
+seedUpdate: d30d61265af042b970dc8c138ad63e6d8907fb96a1db4dc86c875550f7267b18
 ---
 
 # Gloriosa Lily

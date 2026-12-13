@@ -6,6 +6,8 @@ deities:
   - Vishnu
   - Surya
   - Ganesha
+categories:
+  - Joy
 references:
   - source: wikipedia-banalinga
     locator: lead; Panchayatana paragraph
@@ -13,12 +15,15 @@ references:
       - nomenclature
       - description
       - deities
+      - categories
 variants:
   - form: Stone
     references:
       - source: wikipedia-banalinga
         supports:
           - form
+overwriteEditor: true
+seedUpdate: f8e0266ae8ff4223bd3b44f408697a6cd6771e42d9f9068e6427b4040c5410aa
 ---
 
 # Banalinga

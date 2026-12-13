@@ -4,6 +4,8 @@ nomenclature: botanical
 canonicalName: Ocimum basilicum var. minimum
 folkNames:
   - Manjerico
+categories:
+  - Love
 references:
   - source: powo-ocimum-minimum
     nameBasis: stated
@@ -15,6 +17,7 @@ references:
     resolvedBy: powo-ocimum-minimum
     supports:
       - description
+      - categories
   - source: wikipedia-ocimum-minimum
     nameBasis: resolved
     headedAs: Ocimum minimum
@@ -33,6 +36,8 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
+seedUpdate: c6a3daa2bdbd97eb9c0a68bb372feaf378dcfc925b1e7eb2c78cd3b531736c0b
 ---
 
 # Bush Basil

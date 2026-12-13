@@ -7,6 +7,8 @@ folkNames:
 colours:
   - 'white'
   - 'pink'
+categories:
+  - Banishing
 references:
   - source: wikipedia-jasminum-abyssinicum
     nameBasis: stated
@@ -16,6 +18,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: prota4u-jasminum-abyssinicum
+    locator: section "Uses", the SEPASAL note
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Flower
     references:
@@ -23,6 +30,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: ca2a2a7addcf057bae8c876fb487131cd6eff65c772aa454ba82514365f7e5ac
 ---
 
 # Jasminum abyssinicum

@@ -15,6 +15,9 @@ folkNames:
   - Capdockin
   - Bogshorns
   - Butter-Dock
+categories:
+  - Love
+  - Divination
 references:
   - source: grieve-butterbur
     nameBasis: resolved
@@ -24,6 +27,7 @@ references:
       - canonicalName
       - description
       - folkNames
+      - categories
   - source: culpeper-herbal
     locator: under "THE BUTTER-BUR, OR PETASITIS"
     nameBasis: resolved
@@ -68,6 +72,8 @@ variants:
           - description
           - safetyNotes
           - toxic
+overwriteEditor: true
+seedUpdate: c648ab215453e570b72cc831fef84cdc4573c5bad43019259a58bd76d650a281
 ---
 
 # Butterbur

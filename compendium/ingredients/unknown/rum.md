@@ -6,22 +6,29 @@ colours:
   - 'brown'
   - 'black'
   - 'red'
+categories:
+  - Warding
+  - Spirit Work
 references:
   - source: wikipedia-rum
     supports:
       - nomenclature
       - description
       - colours
+      - categories
   - source: wikipedia-list-of-substances-used-in-rituals
     locator: 'Haitian Vodou line on alcoholic drinks such as rum'
     supports:
       - description
+      - categories
 variants:
   - form: Spirit
     references:
       - source: wikipedia-rum
         supports:
           - form
+overwriteEditor: true
+seedUpdate: 4431722895b2b047c310974d51716e5955193c348e15013df8856a664bcad0eb
 ---
 
 # Rum

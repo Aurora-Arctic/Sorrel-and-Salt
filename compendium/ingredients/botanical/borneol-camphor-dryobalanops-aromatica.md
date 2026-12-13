@@ -31,6 +31,8 @@ references:
       - description
 variants:
   - form: Resin
+    categories:
+      - Funeral Rites
     references:
       - source: wikipedia-incense
         nameBasis: stated
@@ -41,6 +43,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+          - categories
   - form: Oil
     description: Grieve calls the oil of this tree East Indian oil of camphor. It gathers in cavities in the trunks of trees too young to yield solid camphor, is less volatile than the oil of the laurel-family camphor tree and has a distinctive scent. The Chinese prized it for embalming and for scenting soap. In her day it did not reach European or American trade.
     references:
@@ -50,6 +53,8 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
+seedUpdate: e9b52e96fe7d295344f07593ac22f30e69bc6ad674e250dacce092b6ef672574
 ---
 
 # Borneol Camphor

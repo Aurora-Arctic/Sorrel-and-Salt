@@ -24,11 +24,16 @@ references:
       - folkNames
 variants:
   - form: Leaf
+    categories:
+      - Protection
     references:
       - source: wikipedia-african-traditional-medicine
         nameBasis: stated
         supports:
           - form
+          - categories
+overwriteEditor: true
+seedUpdate: 9f4e672823511b7a5dfd368caf8eaba97265049a2bba5f776194470ad30c1172
 ---
 
 # Black-Jack
