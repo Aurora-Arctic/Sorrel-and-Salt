@@ -712,7 +712,7 @@ describe('teardown of a closed hotfix PR', () => {
     const run = await teardown(HOTFIX, PR);
 
     expect(run.result).toBe('success');
-    expect(npxCalls().some((argv) => isCall(argv, 'alias', 'rm'))).toBe(true);
+    expect(npxCalls().some((argv) => isCall(argv, 'alias', 'remove'))).toBe(true);
   });
 
   it('succeeds with nothing left to take away, deleting and removing nothing', async () => {
