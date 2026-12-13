@@ -49,6 +49,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 4abeb2890053d07b0ed9d0277bfd727d2cf9f78c05b503ef6116808fd197f159
 ---
 
 # Snow Quartz

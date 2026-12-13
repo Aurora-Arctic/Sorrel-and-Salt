@@ -56,6 +56,7 @@ variants:
         resolvedBy: wikipedia-fire-agate
         supports:
           - form
+seedUpdate: e3cd34cb07a167d1a9ac99e0e2e5652642657e221e9cf0eedbd456474046dc19
 ---
 
 # Fire Agate

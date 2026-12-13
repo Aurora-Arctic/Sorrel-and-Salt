@@ -136,6 +136,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: d7b03ab98b4700c75dba56caf6c98283cc7d6967abb92f8b91cc6f2a2de797de
 ---
 
 # Saffron

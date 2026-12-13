@@ -56,6 +56,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 90792f18b22e5950f873e9c491dbd9a6d765329b6340d0cdc4795d8ee5332c31
 ---
 
 # Alexandrite

@@ -96,6 +96,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: f937af0e35ddc93e50571959aa85dddb40d35ab2c3f0472f93a8008336bbf079
 ---
 
 # Sardonyx

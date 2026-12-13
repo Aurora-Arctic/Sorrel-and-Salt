@@ -55,6 +55,7 @@ variants:
         resolvedBy: wikipedia-anemone-hepatica
         supports:
           - form
+seedUpdate: df40547c4e096f440903c2a765503f090f27a59a1dbd7bc011ce81e69a24daa6
 ---
 
 # Liverwort

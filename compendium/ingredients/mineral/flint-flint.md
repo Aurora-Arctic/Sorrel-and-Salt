@@ -53,6 +53,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 90fc17e882fb0f6a13a6de0535da677edf09a6e02e29eef301a3ca64d476eaa4
 ---
 
 # Flint

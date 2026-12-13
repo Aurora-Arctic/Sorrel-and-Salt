@@ -84,6 +84,7 @@ variants:
           - form
           - description
           - colours
+seedUpdate: c1eaaa119646702a7864451e6de95ff91f812ab4b0109689eb70cf81e332620a
 ---
 
 # Bindweed

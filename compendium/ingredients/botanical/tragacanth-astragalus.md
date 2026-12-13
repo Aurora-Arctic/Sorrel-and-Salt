@@ -90,6 +90,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 3f5757a1fc3882ea1e916877c1a613b3370fd52f7cae5ee9d228470cb83a54d1
 ---
 
 # Tragacanth
