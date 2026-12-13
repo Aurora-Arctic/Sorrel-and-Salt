@@ -419,9 +419,9 @@ jobs:
           summary: ${{ steps.alias.outputs.url || steps.deploy.outputs.url || 'deploy failed' }}
 
   teardown:
-    # A closed hotfix PR, merged or not: drop its alias so per-hotfix domains
-    # do not pile up against the Hobby 50-domain cap. Recomputes the slug
-    # because a closed PR runs no `resolve-target`.
+    # A closed hotfix PR, merged or not: take away its alias, its Neon branch,
+    # its pinned DATABASE_URL and every deployment it made, one per push.
+    # Recomputes the slug because a closed PR runs no `resolve-target`.
     if: >-
       github.event_name == 'pull_request' &&
       github.event.action == 'closed' &&
