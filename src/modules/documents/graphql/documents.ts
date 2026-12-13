@@ -5,7 +5,6 @@ import {
   publishDocumentDraft,
   readDocumentForEditing,
   saveDocumentDraft,
-  updateDocument,
 } from '../services/editing';
 import {
   emailDocumentsToEveryAccount,
@@ -20,7 +19,6 @@ import type {
   DocumentMailingSummary,
   PendingDocument,
   PublishedDocumentVersion,
-  DocumentHeading,
 } from '../types';
 
 const DocumentVersionRef = builder
@@ -69,22 +67,6 @@ const DocumentForEditingRef = builder
       }),
     }),
   });
-
-const DocumentRef = builder.objectRef<DocumentHeading>('Document').implement({
-  description: 'A site document’s title and lede.',
-  fields: (t) => ({
-    id: t.exposeID('id'),
-    title: t.exposeString('title'),
-    lede: t.exposeString('lede'),
-  }),
-});
-
-const DocumentInputRef = builder.inputType('DocumentInput', {
-  fields: (t) => ({
-    title: t.string({ required: true }),
-    lede: t.string({ required: true }),
-  }),
-});
 
 builder.queryField('documentForEditing', (t) =>
   t.field({
@@ -141,18 +123,6 @@ builder.mutationField('discardDocumentDraft', (t) =>
     authScopes: { admin: true },
     resolve: (_root, { documentId, expectedRevision }, context) =>
       discardDocumentDraft(sessionOf(context), documentId, { expectedRevision }),
-  }),
-);
-
-builder.mutationField('updateDocument', (t) =>
-  t.field({
-    type: DocumentRef,
-    args: {
-      id: t.arg.id({ required: true }),
-      input: t.arg({ type: DocumentInputRef, required: true }),
-    },
-    authScopes: { admin: true },
-    resolve: (_root, { id, input }, context) => updateDocument(sessionOf(context), id, input),
   }),
 );
 

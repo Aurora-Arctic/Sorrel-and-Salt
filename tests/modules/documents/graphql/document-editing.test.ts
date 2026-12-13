@@ -78,16 +78,6 @@ const DISCARD = /* GraphQL */ `
   }
 `;
 
-const UPDATE = /* GraphQL */ `
-  mutation UpdateDocument($id: ID!, $input: DocumentInput!) {
-    updateDocument(id: $id, input: $input) {
-      id
-      title
-      lede
-    }
-  }
-`;
-
 let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
@@ -383,39 +373,5 @@ describe('discardDocumentDraft', () => {
     expect(codeOf(await run(asUser(A), DISCARD, { documentId, expectedRevision: 1 }))).toBe(
       'FORBIDDEN',
     );
-  });
-});
-
-describe('updateDocument', () => {
-  it('answers the document with its new title and lede', async () => {
-    const result = await run(asUser(E), UPDATE, {
-      id: documentId,
-      input: { title: 'Fixture Renamed', lede: 'What the renamed fixture disclaims.' },
-    });
-
-    expect(result.errors).toBeUndefined();
-    expect(result.data).toEqual({
-      updateDocument: {
-        id: documentId,
-        title: 'Fixture Renamed',
-        lede: 'What the renamed fixture disclaims.',
-      },
-    });
-  });
-
-  it('answers VALIDATION for a blank title', async () => {
-    const result = await run(asUser(E), UPDATE, {
-      id: documentId,
-      input: { title: ' ', lede: 'What the fixture disclaims.' },
-    });
-    expect(codeOf(result)).toBe('VALIDATION');
-  });
-
-  it('answers FORBIDDEN to an account with no site role', async () => {
-    const result = await run(asUser(A), UPDATE, {
-      id: documentId,
-      input: { title: 'Fixture Forged', lede: 'Forged.' },
-    });
-    expect(codeOf(result)).toBe('FORBIDDEN');
   });
 });

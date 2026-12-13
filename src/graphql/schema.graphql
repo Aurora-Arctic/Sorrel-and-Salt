@@ -343,13 +343,6 @@ input DeityTraditionInput {
   name: String!
 }
 
-"""A site document’s title and lede."""
-type Document {
-  id: ID!
-  lede: String!
-  title: String!
-}
-
 """
 The open draft of a document. `revision` is what a save or publish sends back.
 """
@@ -371,11 +364,6 @@ type DocumentForEditing {
   key: String!
   lede: String!
   published: DocumentVersion
-  title: String!
-}
-
-input DocumentInput {
-  lede: String!
   title: String!
 }
 
@@ -1598,7 +1586,6 @@ type Mutation {
   Replaces the tradition; the slug follows the name, and so does the slug of every deity under it.
   """
   updateDeityTradition(id: ID!, input: DeityTraditionInput!): DeityTradition!
-  updateDocument(id: ID!, input: DocumentInput!): Document!
   updateHelpArticle(id: ID!, input: HelpArticlePatch!): HelpArticle!
   updateIngredient(
     """

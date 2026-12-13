@@ -323,7 +323,6 @@ export function documentWrites({
   updateAtRevision,
 }: WriterContext): Pick<
   AuditWriter,
-  | 'updateDocument'
   | 'openDocumentDraft'
   | 'saveDocumentDraft'
   | 'publishDocumentDraft'
@@ -345,8 +344,6 @@ export function documentWrites({
     and(eq(documentVersions.id, versionId), eq(documentVersions.status, 'draft'));
 
   return {
-    updateDocument: (_admin, documentId, values) =>
-      update(documents, values, eq(documents.id, documentId)),
     // The document row is locked first, so two keepers opening at once take turns and the second finds the first's draft.
     openDocumentDraft: async (_admin, documentId, givenBody, givenHeading) => {
       const [document] = await selectFrom(

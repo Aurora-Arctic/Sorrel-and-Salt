@@ -13,13 +13,8 @@ import type { Session } from '@/lib/session';
 import { parseInput } from '@/lib/validation';
 import { assertSiteAdmin } from '@/modules/identity';
 import { NO_DOCUMENT, NO_DRAFT } from './not-found';
-import type {
-  DocumentDraft,
-  DocumentForEditing,
-  DocumentHeading,
-  PublishedDocumentVersion,
-} from '../types';
-import { DocumentDraftInput, DocumentInput } from '../validation/documents';
+import type { DocumentDraft, DocumentForEditing, PublishedDocumentVersion } from '../types';
+import { DocumentDraftInput } from '../validation/documents';
 
 // The keeper's editing of the site's documents. Every call is a keeper's alone: a curator curates the compendium and reaches none of it.
 
@@ -163,26 +158,4 @@ export async function discardDocumentDraft(
   );
   if (!discarded) throw new NotFound(NO_DRAFT);
   return discarded.id;
-}
-
-/**
- * Makes no new version, and empties the cached public reads.
- *
- * @throws {Forbidden} the session is not a site keeper.
- * @throws {ValidationError} the title or lede is blank.
- * @throws {NotFound} the document is missing or deleted.
- */
-export async function updateDocument(
-  session: Session,
-  documentId: string,
-  input: { title: string; lede: string },
-): Promise<DocumentHeading> {
-  const admin = assertSiteAdmin(session);
-  const values = parseInput(DocumentInput, input);
-  const [row] = await withAudit(session, (write) =>
-    write.updateDocument(admin, documentId, values),
-  );
-  if (!row) throw new NotFound(NO_DOCUMENT);
-  expireDocuments();
-  return { id: row.id, title: row.title, lede: row.lede };
 }

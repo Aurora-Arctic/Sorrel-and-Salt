@@ -447,9 +447,6 @@ const MUTATION_PROBES: Record<string, ScopeProbe> = {
   discardDocumentDraft: write(
     `mutation { discardDocumentDraft(documentId: "${NOWHERE}", expectedRevision: 1) }`,
   ),
-  updateDocument: write(
-    `mutation { updateDocument(id: "${NOWHERE}", input: { title: "Fixture", lede: "Fixture" }) { id } }`,
-  ),
   emailDocumentsToEveryAccount: write(
     `mutation { emailDocumentsToEveryAccount(summaries: [{ versionId: "${NOWHERE}", summary: "Fixture" }]) { accountCount } }`,
   ),
@@ -745,7 +742,6 @@ const ADMIN_WRITES: Record<string, AdminWrite> = {
   saveDocumentDraft: { governs: 'documents' },
   publishDocumentDraft: { governs: 'documents' },
   discardDocumentDraft: { governs: 'documents' },
-  updateDocument: { governs: 'documents' },
   emailDocumentsToEveryAccount: { governs: 'documents' },
   resumeDocumentMailing: { governs: 'documents' },
   createHelpArticle: { governs: 'help' },

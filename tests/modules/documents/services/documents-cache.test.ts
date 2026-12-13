@@ -10,7 +10,6 @@ import {
   readDocument,
   readDocumentVersion,
   saveDocumentDraft,
-  updateDocument,
 } from '@/modules/documents';
 import { E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
@@ -107,16 +106,5 @@ describe('the editing services expire the documents tag', () => {
       body: 'Fixture published edit.',
     });
     expect(await numbersListed()).toEqual([2, 1]);
-  });
-
-  it('shows a reader the new title after a title change', async () => {
-    expect((await readDocument('privacy')).title).toBe('Fixture Policy');
-
-    await updateDocument(asUser(E), documentId, {
-      title: 'Fixture Policy Renamed',
-      lede: 'What the fixture keeps.',
-    });
-
-    expect((await readDocument('privacy')).title).toBe('Fixture Policy Renamed');
   });
 });

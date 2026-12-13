@@ -10,7 +10,6 @@ import {
   readDocument,
   readDocumentForEditing,
   saveDocumentDraft,
-  updateDocument,
 } from '@/modules/documents';
 import { assertCurator } from '@/modules/identity';
 import { A, B, E, F, asUser } from '../../../support/as-user';
@@ -450,42 +449,6 @@ describe('discardDocumentDraft', () => {
   });
 });
 
-describe('updateDocument', () => {
-  it('changes the title and lede, with no new version, and expires the documents tag', async () => {
-    const before = await versionsOf(disclaimerId);
-
-    await updateDocument(asUser(E), disclaimerId, {
-      title: 'Fixture Disclaimer Renamed',
-      lede: 'What the renamed fixture disclaims.',
-    });
-
-    const [row] =
-      await sql`select title, lede, updated_by from documents where id = ${disclaimerId}`;
-    expect(row).toEqual({
-      title: 'Fixture Disclaimer Renamed',
-      lede: 'What the renamed fixture disclaims.',
-      updated_by: E.id,
-    });
-    expect(await versionsOf(disclaimerId)).toEqual(before);
-    expect(revalidateTag).toHaveBeenCalledWith(DOCUMENTS_TAG, { expire: 0 });
-  });
-
-  it('refuses a blank title on the title field', async () => {
-    const refusal = await updateDocument(asUser(E), disclaimerId, {
-      title: '  ',
-      lede: 'What the fixture disclaims.',
-    }).then(
-      () => null,
-      (error: unknown) => error,
-    );
-
-    expect(refusal).toBeInstanceOf(ValidationError);
-    expect((refusal as ValidationError).issues.map((issue) => issue.path)).toEqual([['title']]);
-    const [row] = await sql`select title from documents where id = ${disclaimerId}`;
-    expect(row?.title).toBe('Fixture Disclaimer');
-  });
-});
-
 // Direct-id calls: E's same call succeeds, A holds no site role and F passes only the curation check, so each refusal is the admin check's.
 describe('the About Us document is edited by a keeper alone', () => {
   it('refuses a direct write from a non-keeper, and the same request succeeds for a keeper', async () => {
@@ -535,7 +498,6 @@ describe('the editing services are a keeper’s alone', () => {
       'discardDocumentDraft',
       (session) => discardDocumentDraft(session, privacyId, { expectedRevision: 1 }),
     ],
-    ['updateDocument', (session) => updateDocument(session, privacyId, FORGED)],
   ];
 
   it.each(CALLS)('%s refuses a curator, a member and a coven owner', async (_name, call) => {

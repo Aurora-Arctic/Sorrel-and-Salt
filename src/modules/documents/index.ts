@@ -5,7 +5,6 @@ export {
   publishDocumentDraft,
   readDocumentForEditing,
   saveDocumentDraft,
-  updateDocument,
 } from './services/editing';
 export {
   emailDocumentsToEveryAccount,

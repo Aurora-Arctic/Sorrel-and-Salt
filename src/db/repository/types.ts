@@ -444,12 +444,6 @@ export interface AuditWriter {
    * at once cannot both leave the other the last. A read, in the writer because the lock must be taken in the writing transaction.
    */
   lockLiveAdmins(admin: SiteAdmin): Promise<(typeof users.$inferSelect)[]>;
-  /** Write a document's title and lede, stamped from the session. No row comes back for a soft-deleted or missing document. */
-  updateDocument(
-    admin: SiteAdmin,
-    documentId: string,
-    values: DocumentTextInput,
-  ): Promise<DocumentRow[]>;
   /**
    * Open the document's draft: the next number past every version it ever held, deleted ones included, with `body` and `heading` (title and
    * lede) when given, else those of the latest live published version, or the document's heading and an empty body when it has none. A given

@@ -202,36 +202,6 @@ describe('findDocumentDraft', () => {
   });
 });
 
-describe('updateDocument', () => {
-  it('writes the title and lede, stamped from the session', async () => {
-    const id = await aDocument('testdoc-charter');
-
-    const written = await withAudit(asUser(E), (write) =>
-      write.updateDocument(admin(), id, { title: 'Testwort Pact', lede: 'The Testwort Pact.' }),
-    );
-
-    expect(written).toHaveLength(1);
-    expect(written[0]).toMatchObject({
-      id,
-      key: 'testdoc-charter',
-      title: 'Testwort Pact',
-      lede: 'The Testwort Pact.',
-      updatedBy: ADMIN,
-    });
-  });
-
-  it('writes nothing to a soft-deleted document', async () => {
-    const id = await aDocument();
-    await sql`update documents set deleted_at = now(), deleted_by = ${ADMIN} where id = ${id}`;
-
-    const written = await withAudit(asUser(E), (write) =>
-      write.updateDocument(admin(), id, { title: 'Testwort Pact', lede: 'The Testwort Pact.' }),
-    );
-
-    expect(written).toEqual([]);
-  });
-});
-
 describe('openDocumentDraft', () => {
   let documentId: string;
 
