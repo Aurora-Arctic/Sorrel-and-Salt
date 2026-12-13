@@ -1,0 +1,4 @@
+-- Shows each live, hidden compendium entry with a live category, because the seed shows a hidden entry only when it applies an update to it.
+-- A category counts as `0117` counts it: the category and its group are live, and the pair is on the entry or on a live form.
+-- `updated_by` is left alone because the seed reads any stamp but its own as a person's edit.
+UPDATE "ingredients" i SET "shown" = true WHERE i."workspace_id" IS NULL AND i."deleted_at" IS NULL AND NOT i."shown" AND EXISTS (SELECT 1 FROM "ingredient_categories" ic JOIN "categories" c ON c."id" = ic."category_id" AND c."deleted_at" IS NULL JOIN "category_groups" g ON g."id" = c."group_id" AND g."deleted_at" IS NULL LEFT JOIN "ingredient_variants" v ON v."id" = ic."variant_id" WHERE ic."ingredient_id" = i."id" AND (ic."variant_id" IS NULL OR v."deleted_at" IS NULL));

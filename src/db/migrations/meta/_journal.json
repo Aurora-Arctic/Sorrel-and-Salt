@@ -1023,6 +1023,13 @@
       "when": 1797046087554,
       "tag": "0145_compendium-show-categorised-entries",
       "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1797134616100,
+      "tag": "0146_compendium-show-categorised-live",
+      "breakpoints": true
     }
   ]
 }
