@@ -10,6 +10,8 @@ folkNames:
   - Longbranch Frostweed
   - Canada Frostweed
   - Rock Frost
+categories:
+  - Strength
 references:
   - source: grieve-frostwort
     nameBasis: resolved
@@ -31,6 +33,7 @@ references:
     headedAs: Helianthemum canadense (L.) Michx.
     resolvedBy: powo-helianthemum-canadense
     supports:
+      - categories
       - description
 variants:
   - form: Herb
