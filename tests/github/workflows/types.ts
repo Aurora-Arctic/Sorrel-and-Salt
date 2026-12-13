@@ -72,3 +72,25 @@ export interface Step {
   name?: string;
   run?: string;
 }
+
+/** One Neon branch as the API lists it, and as the tests' fake Neon keeps it. */
+export interface NeonBranch {
+  id: string;
+  name: string;
+  default: boolean;
+  parent_id?: string;
+  expires_at?: string;
+}
+
+/** What one run of neondatabase/create-branch-action was handed, and whether it made a new branch. */
+export interface BranchCreation {
+  inputs: Record<string, string>;
+  created: boolean;
+}
+
+/** One Vercel deployment as `vercel list --json` prints it: its id, its URL and the `--meta` it was made with. */
+export interface Deployment {
+  id: string;
+  url: string;
+  meta: Record<string, string>;
+}
