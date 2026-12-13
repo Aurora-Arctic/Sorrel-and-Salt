@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Primula veris
-safetyNotes: 'AHPA: not for use by people with gastritis or gastric ulcers, and to be used with caution by anyone hypersensitive to Primula species. Occasional stomach discomfort and nausea have been reported from both the root and the flower. Its safety in pregnancy or nursing has not been conclusively established.'
+safetyNotes: 'AHPA says it is not for use by people with gastritis or gastric ulcers, and is to be used with caution by anyone hypersensitive to Primula species. Occasional stomach discomfort and nausea have been reported from both the root and the flower. Its safety in pregnancy or nursing has not been conclusively established.'
 elements:
   - water
 celestialBodies:
@@ -127,7 +127,7 @@ variants:
           - colours
   - form: Root
     description: Dried, the root is rich in triterpene saponins and also carries phenolic glycosides, whose freed phenolic parts give the crude root its characteristic smell, close to that of methyl salicylate or anethole.
-    safetyNotes: Too much of the root may cause an upset stomach, nausea, vomiting or diarrhoea. Unlike the leaf, the underground parts contain no primin, the Primula skin sensitiser, so no skin effects are expected from taking the root by mouth.
+    safetyNotes: Too much of the root may cause an upset stomach, nausea, vomiting, or diarrhoea. Unlike the leaf, the underground parts contain no primin, the Primula skin sensitiser, so no skin effects are expected from taking the root by mouth.
     references:
       - source: ahpa-safety
         locator: p. 700, which prints Primula veris
@@ -140,10 +140,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 838169f0d97cf60d9002455641919692d6ea94e525b3ddaecd29ed98fea7f7f4
-overwriteEditor: true
 ---
 
 # Cowslip
 
-The cowslip is a small perennial of the primrose family, native across most of temperate Europe and western Asia, where it favours open fields, meadows, coastal dunes and clifftops. From a rosette of wrinkled, oval leaves it sends up a stem, growing to about 25 centimetres, that carries a nodding cluster of ten to thirty funnel-shaped, honey-scented flowers: deep or lemon yellow, each petal marked with a reddish spot at its base. Its English name may come from the Old English for cow dung, perhaps because it grew among the dung in cow pastures, and its species name means "of spring". In Britain it declined with the farming changes of the 1970s and 1980s and has since recovered, partly because its seed is sown on motorway banks. In English cookery the flowers flavour country wine and vinegar. Norse legend gave the key-shaped flower heads to Freya; in Germany they were thought to open an enchanted castle or a hidden treasure chest, European legend says the red spots mark where elves touched the petals, and faeries were said to brew cowslip wine for their Midsummer Eve revels. Magically it serves healing and love: worn to keep or restore youth, held in a bunch to find hidden treasure, and woven into a tossed ball of flower heads for love divination.
+The cowslip is a small perennial of the primrose family, native across most of temperate Europe and western Asia, where it favours open fields, meadows, coastal dunes, and clifftops. From a rosette of wrinkled, oval leaves it sends up a stem, growing to about 25 centimetres, that carries a nodding cluster of ten to thirty funnel-shaped, honey-scented flowers: deep or lemon yellow, each petal marked with a reddish spot at its base. Its English name may come from the Old English for cow dung, perhaps because it grew among the dung in cow pastures, and its species name means "of spring". In Britain it declined with the farming changes of the 1970s and 1980s and has since recovered, partly because its seed is sown on motorway banks. In English cookery the flowers flavour country wine and vinegar. Norse legend gave the key-shaped flower heads to Freya. In Germany they were thought to open an enchanted castle or a hidden treasure chest. European legend says the red spots mark where elves touched the petals. Faeries were said to brew cowslip wine for their Midsummer Eve revels. Magically it serves healing and love: worn to keep or restore youth, held in a bunch to find hidden treasure, and woven into a tossed ball of flower heads for love divination.

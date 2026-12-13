@@ -20,7 +20,7 @@ import type { Session } from '@/lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '@/lib/types';
 import { trimmedOrUndefined } from '@/lib/text';
 import { assertSearchText, isRowId } from '@/lib/validation';
-import { assertCurator, assertSiteAdmin } from '@/modules/identity';
+import { assertSiteAdmin, assertStaffHelpReader } from '@/modules/identity';
 import { helpArticles } from '../schema/help-articles';
 import type {
   HelpArticle,
@@ -140,7 +140,7 @@ export async function readStaffHelpArticle(
   session: Session,
   slug: string,
 ): Promise<HelpArticleWithChildren> {
-  assertCurator(session);
+  assertStaffHelpReader(session);
   const reach = reachOf(session);
   const row = await findHelpArticleBySlug(slug, reach);
   if (!row) throw new NotFound(NO_HELP_ARTICLE);
@@ -157,7 +157,7 @@ export async function listStaffHelpArticles(
   page: PageRequest,
   { withPublic = true }: { withPublic?: boolean } = {},
 ): Promise<PageEntry<HelpArticle>[]> {
-  assertCurator(session);
+  assertStaffHelpReader(session);
   const reach = reachOf(session);
   return mapPage(await findHelpArticleStaffPage(reach, page, { withPublic }), reach);
 }

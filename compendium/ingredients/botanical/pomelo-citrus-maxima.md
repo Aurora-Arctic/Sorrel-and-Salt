@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Citrus maxima
-safetyNotes: Wikipedia says the pomelo can cause adverse interactions, similar to those of the grapefruit, with a wide range of prescription drugs, by inhibiting cytochrome P450-mediated metabolism, including some antihypertensives, anticoagulants, anticancer agents, anti-infective agents, statins and immunosuppressants.
+safetyNotes: Wikipedia says the pomelo can cause adverse interactions, similar to those of the grapefruit, with a wide range of prescription drugs, by inhibiting cytochrome P450-mediated metabolism, including some antihypertensives, anticoagulants, anticancer agents, anti-infective agents, statins, and immunosuppressants.
 folkNames:
   - Pummelo
   - Shaddock

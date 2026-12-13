@@ -55,6 +55,20 @@ that holds a password, and the plugin refuses `/two-factor/enable` from an
 account without one, so no account with two-factor on is ever without a
 password.
 
+### Staff need a second step
+
+A Keeper or Curator uses the staff areas only while the account holds two-factor or a passkey. The check runs each time the session is read, not when the role is granted. A Keeper may still make an account with neither a Keeper or a Curator; that account is held back until it adds one.
+
+- **One file builds every session.** `src/lib/session-builder.ts` turns Better Auth's user row into the service-level `Session`, for the session reader (`src/lib/request-session.ts`) and for the four places `src/lib/auth.ts` acts for an account. Its `userSession` builds the fixed signed-out sender's session. `tests/guards/session-construction.test.ts` fails a `Session` built anywhere else.
+- **A held-back account acts as a user.** A staff account with `two_factor_enabled` false and no passkey gets `role: 'user'`, and `awaitingSecondFactor` names the role it holds. So every reader of `session.role` sees no staff power without being changed. The passkey lookup (`accountHoldsPasskey` in the identity module) runs only for a staff account with two-factor off.
+- **The checks say why they refuse.** `assertCurator` throws `SecondFactorRequired`, a kind of `Forbidden`, for either held role. `assertSiteAdmin` throws it for a held-back Keeper, and a plain `Forbidden` for a held-back Curator, since a second step would not make a Curator a Keeper. GraphQL answers `SecondFactorRequired` with the code `SECOND_FACTOR_REQUIRED`; a field refused by its `admin` or `curator` scope still answers `FORBIDDEN`.
+- **The staff pages send the account to a page that says what to add.** `requireAdminSession` and `requireCuratorSession` redirect on `SecondFactorRequired` to `/account/second-factor-required`. That page links to the two-factor and passkey sections of `/account/sign-in`. An account with no password is offered a passkey or setting a password instead, since two-factor needs a password. An account that is not held back is sent from the page to `/`.
+- **The links stay.** The viewer's `canCurate`, the help pages' staff link and the landing after sign-in read the held role. So the top bar still shows the Curator and Keepers links, and following one leads to the refusal, except the Staff Help link, which opens Staff Help.
+- **A held-back account reads Staff Help and writes nothing.** `assertStaffHelpReader` (identity module) passes by the role the account holds, and `reachOf`, `readStaffHelpArticle`, `listStaffHelpArticles` and `requireStaffHelpSession` use it, so a held-back Keeper reads the `staff` and `keeper` rows, a held-back Curator the `staff` rows, and search follows. `assertCurator`, `assertSiteAdmin`, every help write and the keeper help editor still refuse it. The `/help/staff` layout leaves out the support count, which the support read refuses. Tests: `tests/modules/help/services/help-reads.test.ts`, `tests/lib/request-session.test.ts`.
+- **A held-back Keeper is not promoted again.** The primary-admin promotion counts `awaitingSecondFactor === 'admin'` as already a Keeper.
+- **A held-back Keeper cannot impersonate.** Better Auth's impersonate endpoint reads the role stored on the row, so the `before` hook in `src/lib/auth.ts` builds the caller's session and answers 403 when `awaitingSecondFactor` is set. Test: `tests/db/impersonation.test.ts`.
+- **Fixtures hold two-factor.** Fixtures E and F and the e2e `signInAs` staff accounts have it on, so tests that do not test the gate reach the staff areas. Tests: `tests/lib/request-session.test.ts`, `tests/modules/identity/services/site-admin.test.ts`, `tests/db/staff-second-factor.test.ts` and `tests/e2e/staff-second-factor.spec.ts`.
+
 ### Wrong codes
 
 Wrong codes are held by the plugin's own lockout, not by the password count

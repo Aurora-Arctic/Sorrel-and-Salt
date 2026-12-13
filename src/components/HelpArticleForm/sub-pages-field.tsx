@@ -115,7 +115,7 @@ export function HelpSubPagesField({
         }}
         suggestions={{ options, pending: false }}
         offerTyped={false}
-        empty="No article matches. An article that holds sub pages, an FAQ entry or a term is never offered."
+        empty="No article matches. An article that holds sub pages, an FAQ entry, or a term is never offered."
         keepOpen
         noun="article"
         placeholder="Add a Page"

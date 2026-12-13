@@ -36,6 +36,7 @@ Read [auth.md](auth.md).
 - [mb.201-two-tier-invitations](auth.md#workspace-and-admin-invitations-are-one-two-tier-table) — Workspace and keeper invitations share one two-tier table.
 - [mb.282-graphql-refuses-cross-site](auth.md#the-graphql-endpoint-refuses-cross-site-writes) — The GraphQL endpoint refuses cross-site writes.
 - [mc.44-secret-rotation-and-preview-copies](auth.md#the-sign-in-secret-and-the-data-copies-in-staging-and-hotfix-previews) — Research: the sign-in secret, session tokens, what a Neon copy holds, four options; B then C chosen, built in MC.77 → MC.80.
+- [mc.57-staff-second-step](auth.md#staff-need-a-second-step-checked-where-the-one-session-builder-runs) — A Keeper or Curator uses the staff areas only with two-factor or a passkey, checked where the one session builder runs.
 
 ## Data
 

@@ -8,18 +8,18 @@ import { invitationTokenFromPath } from './invitation-link';
 // adds on that endpoint.
 const ERROR_MESSAGES: Record<string, string> = {
   SIGN_IN_TO_VERIFY: 'Open the link from a browser signed in to this account, then open it again.',
-  EMAIL_TAKEN: "That email address can't be used yet. Try again in a while, or choose another.",
+  EMAIL_TAKEN: 'That email address cannot be used yet. Try again in a while, or choose another.',
   TOKEN_EXPIRED: 'That link has expired. Send a new one below.',
   CHANGE_REPLACED:
     'A newer link replaced that one. Open the newest link we sent, or send a new one below.',
-  INVALID_TOKEN: "That link didn't work. Send a new one below.",
+  INVALID_TOKEN: 'That link did not work. Send a new one below.',
   INVALID_USER:
     'That link belongs to a different account. Sign in to that account, then open it again.',
   USER_NOT_FOUND:
     'That link belongs to an account that no longer exists. Sign in again to start over.',
 };
 
-export const GENERIC_VERIFY_ERROR = "That link didn't work. Send a new one below.";
+export const GENERIC_VERIFY_ERROR = 'That link did not work. Send a new one below.';
 
 const EMAIL_PAGE = '/account/email';
 

@@ -944,7 +944,10 @@ test(
     await page.context().setOffline(true);
     await runClockUntil(
       page,
-      () => expect(reopened.getByText(/Could not save/)).toBeVisible({ timeout: 500 }),
+      () =>
+        expect(
+          reopened.getByRole('alert').filter({ has: page.getByRole('button', { name: 'Retry' }) }),
+        ).toBeVisible({ timeout: 500 }),
       { step: 5_000 },
     );
     await page.context().setOffline(false);

@@ -16,6 +16,7 @@ export function useGuardedAction({
   action,
   resetWhenDone = false,
   state,
+  fallback,
 }: GuardedActionOptions): GuardedAction {
   const [own, setOwn] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -32,7 +33,7 @@ export function useGuardedAction({
     try {
       failure = await action();
     } catch (error) {
-      failure = failureMessage(error);
+      failure = failureMessage(error, fallback);
     }
     if (failure !== undefined) {
       setFailed(true);

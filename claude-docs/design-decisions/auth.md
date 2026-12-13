@@ -1133,7 +1133,7 @@ browser can tell a paused member from a stranger and say when the pause ends. A 
 only someone who holds a seat learns the coven is there.
 
 The pause is checked before the permission, so a paused member is told they are paused whatever they asked for, rather than
-"your role doesn't allow that" for a write and "paused" for a read.
+"your role does not allow that" for a write and "paused" for a read.
 
 ### The member keeps the seat; every other coven is unaffected
 
@@ -1175,7 +1175,7 @@ the same words as a person with no seat, "That person is not a member of this co
 
 ### A steward cannot be paused
 
-Pausing a steward, the caller included, is refused with `Forbidden`: "An owner's access can't be paused. Change their role
+Pausing a steward, the caller included, is refused with `Forbidden`: "A Steward's access cannot be paused. Change their role
 first if they should be paused." This keeps someone in every coven who can lift a pause.
 
 ### Who is refused, and how
@@ -3146,6 +3146,22 @@ Node-side Playwright `request`).
 **What stops it leaking.** `membershipBySlug` is the only caller. A non-member, and an address held by a deleted coven or by nobody, get the same bare `Forbidden`, which the page turns into a 404. Only a member is told the coven moved (`CovenMoved`, carrying the current address). A guard test limits which files may name the function.
 
 The address writers are the same kind of exception: when a coven takes an address another coven holds as its old one, the repository writer soft-deletes that coven's row in the same transaction, without that coven's `Membership` proof. It never touches a current address, and no service handles another coven's row.
+
+## Staff need a second step, checked where the one session builder runs
+
+### Decision
+
+A Keeper or Curator uses the staff areas only while the account holds two-factor or a passkey. The check runs when the session is built, and `src/lib/session-builder.ts` is now the one file that builds a `Session`: the session reader, the three places in `src/lib/auth.ts` that act for an account, and the signed-out sender's fixed session all call it. A held-back account's role reads as `user`, and `awaitingSecondFactor` names the role it holds. `tests/guards/session-construction.test.ts` fails a `Session` built anywhere else, with no exceptions. Long form: `claude-docs/auth/two-factor.md`, "Staff need a second step".
+
+### Alternatives
+
+- **Check at the role grant.** A Keeper could then not make a new account a Keeper until that account added a factor, and an existing staff account that turned two-factor off would keep its power.
+- **Leave the role and check the factor in each staff assert.** Every reader of `session.role`, the GraphQL scopes included, would have to learn the rule; a missed one grants staff power.
+- **Keep building the session in each place and gate only the request reader.** The three sessions `auth.ts` builds would skip the gate, so a promotion or landing could act on staff power the request reader denies.
+
+### Cost
+
+A passkey lookup on each session read of a staff account with two-factor off. The viewer, the help pages' staff link and the sign-in landing read `awaitingSecondFactor ?? role`, so their links still show. Fixtures E and F and the e2e staff accounts hold two-factor.
 
 ## The sign-in secret and the data copies in staging and hotfix previews
 

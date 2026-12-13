@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Spigelia marilandica
 toxic: true
-safetyNotes: Grieve says the root contains a poisonous alkaloid, spigeline, that large doses can cause convulsions and death in children, and that the drug should be followed by a saline aperient. Wikipedia says the root is toxic and that overdose can cause increased heart action, vertigo, convulsions and death. AHPA classes it 2b and 2d and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for long-term use, and not to be taken above the recommended dose.
+safetyNotes: Grieve says the root contains a poisonous alkaloid, spigeline, that large doses can cause convulsions and death in children, and that the drug should be followed by a saline aperient. Wikipedia says the root is toxic and that overdose can cause increased heart action, vertigo, convulsions, and death. AHPA classes it 2b and 2d and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, not for long-term use, and not to be taken above the recommended dose.
 folkNames:
   - Indian Pink
   - Maryland Pink

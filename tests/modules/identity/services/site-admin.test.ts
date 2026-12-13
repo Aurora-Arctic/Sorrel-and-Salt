@@ -52,3 +52,56 @@ describe('an unverified site role', () => {
     expect(() => check({ ...verified, emailUnverified: true })).toThrow(Forbidden);
   });
 });
+
+function refusal(check: () => unknown): unknown {
+  try {
+    check();
+  } catch (error) {
+    return error;
+  }
+  throw new Error('the check admitted the session');
+}
+
+describe('a staff session waiting on a second factor', () => {
+  it.each([
+    [
+      'assertSiteAdmin',
+      'a keeper',
+      () => assertSiteAdmin({ userId: USER_ID, role: 'user', awaitingSecondFactor: 'admin' }),
+    ],
+    [
+      'assertCurator',
+      'a keeper',
+      () => assertCurator({ userId: USER_ID, role: 'user', awaitingSecondFactor: 'admin' }),
+    ],
+    [
+      'assertCurator',
+      'a curator',
+      () => assertCurator({ userId: USER_ID, role: 'user', awaitingSecondFactor: 'curator' }),
+    ],
+  ] as const)(
+    '%s refuses %s with SecondFactorRequired, a kind of Forbidden',
+    (_check, _who, check) => {
+      const error = refusal(check);
+
+      expect(error).toBeInstanceOf(Forbidden);
+      expect(error).toMatchObject({ name: 'SecondFactorRequired' });
+    },
+  );
+
+  // A second step would not make a curator a keeper.
+  it('assertSiteAdmin refuses a curator waiting on a second factor with a plain Forbidden', () => {
+    const error = refusal(() =>
+      assertSiteAdmin({ userId: USER_ID, role: 'user', awaitingSecondFactor: 'curator' }),
+    );
+
+    expect(error).toBeInstanceOf(Forbidden);
+    expect(error).toMatchObject({ name: 'Forbidden' });
+  });
+
+  it('a plain user is still refused with a plain Forbidden', () => {
+    expect(refusal(() => assertCurator({ userId: USER_ID, role: 'user' }))).toMatchObject({
+      name: 'Forbidden',
+    });
+  });
+});

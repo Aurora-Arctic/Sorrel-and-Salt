@@ -4,7 +4,6 @@ import ListFrame, { ListBody } from '../ListFrame';
 import { ReceivedInvitationsBodySkeleton } from './skeleton';
 import Pager from '../Pager';
 import { workspaceRoleLabel } from '../MemberList/roles';
-import { emptyList } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import AcceptControl from './accept-control';
 import DeclineControl from './decline-control';
@@ -62,7 +61,7 @@ const ReceivedInvitations = ({
           ]}
           rows={invitations}
           rowKey={(invitation) => invitation.id}
-          empty={emptyList('invitations')}
+          empty="Your invitations gather here, and none has arrived yet."
           className="data-table--nowrap"
         />
         <Pager previousHref={previousHref} nextHref={nextHref} position={position} soft />

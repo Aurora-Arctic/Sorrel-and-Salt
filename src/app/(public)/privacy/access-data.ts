@@ -7,7 +7,7 @@ export const PRIVACY_ACCESS_ROWS: AccessRow[] = [
       { mark: 'yes', text: 'Yes, for everyone in the coven' },
       { mark: 'yes', text: 'Yes, for everyone in the coven' },
       { mark: 'no', text: 'No: an Observer does not see the list of members' },
-      { mark: 'yes', text: 'Yes, as the name beside a compendium edit' },
+      { mark: 'yes', text: 'Yes, as the name beside a Compendium edit' },
       { mark: 'yes', text: 'Yes, for every account' },
       { mark: 'yes', text: 'Yes' },
     ],
@@ -46,7 +46,7 @@ export const PRIVACY_ACCESS_ROWS: AccessRow[] = [
     ],
   },
   {
-    data: 'Your password, passkey and authenticator secrets',
+    data: 'Your password, passkey, and authenticator secrets',
     cells: [
       { mark: 'no', text: 'No' },
       { mark: 'no', text: 'No' },
@@ -123,8 +123,8 @@ export const PRIVACY_ACCESS_ROWS: AccessRow[] = [
       { mark: 'yes', text: 'Yes, within the coven' },
       { mark: 'yes', text: 'Yes, within the coven' },
       { mark: 'yes', text: 'Yes, within the coven' },
-      { mark: 'yes', text: 'Yes, on the compendium and its lists' },
-      { mark: 'yes', text: 'Yes, on accounts and on the compendium' },
+      { mark: 'yes', text: 'Yes, on the Compendium and its lists' },
+      { mark: 'yes', text: 'Yes, on accounts and on the Compendium' },
       { mark: 'yes', text: 'Yes' },
     ],
   },

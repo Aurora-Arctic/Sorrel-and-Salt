@@ -6,7 +6,7 @@ import ConfirmedAction from '../ConfirmedAction';
 import { RenameFields } from './rename-fields';
 import { passkeyLabel } from './label';
 import { shortDayInZone } from '../../lib/utc';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { REMOVE_FAILED } from './refusal';
 import type { PasskeyRowProps } from './types';
 
 // A refused removal is a callout under Remove (claude-docs/components/passkeys.md).
@@ -42,7 +42,7 @@ export function PasskeyRow({ passkey, onRename, onRemove }: PasskeyRowProps): Re
         confirmClass="btn btn--destructive"
         send={onRemove}
         onSent={() => undefined}
-        refusal={(error) => (error instanceof Error ? error.message : GENERIC_FAILURE)}
+        refusal={(error) => (error instanceof Error ? error.message : REMOVE_FAILED)}
       />
     </li>
   );

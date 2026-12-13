@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Myristica fragrans
 toxic: true
-safetyNotes: Kynes says excessive use of nutmeg or mace can be toxic and even deadly. The AHPA handbook (Safety Class 2b, 2d) says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that the recommended dose is not to be exceeded. It says five grams or more of unroasted nutmeg has been associated with nutmeg poisoning, with flushing of the face, fast heartbeat, high blood pressure, dry mouth, blurred vision, nausea and vomiting. The handbook's editors say this concern relates to higher therapeutic doses, not to use as a spice. Cunningham marks nutmeg as not to be taken internally in high doses and as not recommended for internal use.
+safetyNotes: Kynes says excessive use of nutmeg or mace can be toxic and even deadly. The AHPA handbook (Safety Class 2b, 2d) says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that the recommended dose is not to be exceeded. It says five grams or more of unroasted nutmeg has been associated with nutmeg poisoning, with flushing of the face, fast heartbeat, high blood pressure, dry mouth, blurred vision, nausea, and vomiting. The handbook's editors say this concern relates to higher therapeutic doses, not to use as a spice. Cunningham marks nutmeg as not to be taken internally in high doses and as not recommended for internal use.
 elements:
   - fire
 celestialBodies:
@@ -98,9 +98,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 6fc4de76eab9927f963d29a9cb10aae64e65b0fa6068b2cec440dec4c0c1921d
 ---
 
 # Nutmeg
 
-Nutmeg is the seed, or the ground spice made from it, of the fragrant nutmeg tree, a dark-leaved evergreen native to the Banda Islands of Indonesia. Wikipedia says the tree gives two spices from its fruit, nutmeg from the seed and mace from the seed covering, and that it is also a source of nutmeg essential oil and butter. Cunningham gives it the planet Jupiter and the element fire, and links it to luck, money, health and fidelity. Kynes, who treats nutmeg and mace together, adds divination, fertility, healing, justice, love and prosperity, with the signs Leo, Pisces and Sagittarius. Cunningham's folk names are Qoust, Sadhika, Wohpala and Bicuiba Acu. Both Cunningham and the AHPA handbook record hazards: Cunningham marks it as not recommended for internal use and not to be taken internally in high doses, and the handbook says five grams or more of unroasted nutmeg has been associated with poisoning.
+Nutmeg is the seed, or the ground spice made from it, of the fragrant nutmeg tree, a dark-leaved evergreen native to the Banda Islands of Indonesia. Wikipedia says the tree gives two spices from its fruit, nutmeg from the seed and mace from the seed covering, and that it is also a source of nutmeg essential oil and butter. Cunningham gives it the planet Jupiter and the element fire, and links it to luck, money, health, and fidelity. Kynes, who treats nutmeg and mace together, adds divination, fertility, healing, justice, love, and prosperity, with the signs Leo, Pisces, and Sagittarius. Cunningham's folk names are Qoust, Sadhika, Wohpala, and Bicuiba Acu. Both Cunningham and the AHPA handbook record hazards: Cunningham marks it as not recommended for internal use and not to be taken internally in high doses, and the handbook says five grams or more of unroasted nutmeg has been associated with poisoning.

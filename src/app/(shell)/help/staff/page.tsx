@@ -3,13 +3,13 @@ import { noIndexMetadata } from '@/lib/page-metadata';
 import HelpIndex from '@/components/HelpIndex';
 import { readGlossaryTerms } from '@/lib/help-glossary';
 import { HELP_PAGE_LIMIT, linkTo } from '@/lib/help-pages';
-import { requireCuratorSession } from '@/lib/request-session';
+import { requireStaffHelpSession } from '@/lib/request-session';
 import { listStaffHelpArticles } from '@/modules/help';
 
 export const metadata: Metadata = noIndexMetadata('Staff Help');
 
 export default async function Page() {
-  const session = await requireCuratorSession();
+  const session = await requireStaffHelpSession();
   const staff = (
     await listStaffHelpArticles(
       session,

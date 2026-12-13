@@ -59,7 +59,7 @@ variants:
           - form
           - description
   - form: Specimen
-    description: 'A whole snake, dried or steeped. A formerly enslaved person in Missouri recorded that conjurers ground dried snakes and frogs into powders to work against people: one such powder, put in a jar and buried under a target’s steps, was said to bring pain to the legs of whoever walked over it. In Chinese culture, snake wine is made by steeping whole snakes, and traditional Chinese medicine holds that it has medicinal uses.'
+    description: "A whole snake, dried or steeped. A formerly enslaved person in Missouri recorded that conjurers ground dried snakes and frogs into powders to work against people: one such powder, put in a jar and buried under a target's steps, was said to bring pain to the legs of whoever walked over it. In Chinese culture, snake wine is made by steeping whole snakes, and traditional Chinese medicine holds that it has medicinal uses."
     references:
       - source: wikipedia-hoodoo-spirituality
         nameBasis: resolved
@@ -73,10 +73,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 9b90445adcbaf3a4273e283a85ca4a8a18d4a52fda10abc5d92852acb053ad90
-overwriteEditor: true
 ---
 
 # Snakeskin
 
-Snakes are the limbless reptiles of the suborder Serpentes, clad in overlapping scales and found on every continent but Antarctica, in around thirty families and more than 4,000 species. Their skin is smooth and dry rather than slimy, its outer layer made of keratin, the same material as nails, claws and hair. A snake does not lose its scales one by one: four or five times a year it sloughs its whole outer skin in one piece, peeling it back from head to tail, and a cast skin that stays reasonably whole can in principle identify the snake. That renewal lies behind the snake’s old link with healing, seen in the Rod of Asclepius. Snakes are revered in many religions: Shiva wears one about his neck and Vishnu rests on a seven-headed serpent, India honours snakes as symbols of fertility at the festival of Nag Panchami, and in Wicca and modern paganism the snake stands for wisdom and knowledge and is linked with Hecate. In Hoodoo, reverence for snakes came from West African Vodun, where they represent divinity; snakeskin is a main ingredient of goofer dust, a powder for laying harmful spells, and snakes are used for healing, for protection and to curse. Zora Neale Hurston described lying wrapped in snakeskins for three days at her initiation.
+Snakes are the limbless reptiles of the suborder Serpentes, clad in overlapping scales and found on every continent but Antarctica, in around thirty families and more than 4,000 species. Their skin is smooth and dry rather than slimy, its outer layer made of keratin, the same material as nails, claws, and hair. A snake does not lose its scales one by one: four or five times a year it sloughs its whole outer skin in one piece, peeling it back from head to tail. A cast skin that stays reasonably whole can in principle identify the snake. That renewal lies behind the snake's old link with healing, seen in the Rod of Asclepius. Snakes are revered in many religions. Shiva wears one about his neck and Vishnu rests on a seven-headed serpent. Wikipedia says India holds snakes to be symbols of fertility and honours them at the festival of Nag Panchami. In Wicca and modern paganism the snake stands for wisdom and knowledge and is linked with Hecate. In Hoodoo, reverence for snakes came from West African Vodun, where they represent divinity. Wikipedia says that in Hoodoo snakeskin is a main ingredient of goofer dust, a powder for laying harmful spells, and that snakes are used for healing, for protection, and to curse. Zora Neale Hurston described lying wrapped in snakeskins for three days at her initiation.

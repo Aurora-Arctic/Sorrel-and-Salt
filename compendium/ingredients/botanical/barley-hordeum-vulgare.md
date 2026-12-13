@@ -115,7 +115,7 @@ variants:
         supports:
           - form
   - form: Stem
-    description: 'Barley straw, the dried stalk, carries a charm of its own in Cunningham: to be rid of toothache, wind a straw about a stone while picturing the pain passing into it, then throw the stone into a river or other running water. Kynes records cereal straw in general used in Germany, Belgium, Ireland and England to foretell and to protect, and laid under the dead at Belgian, French and German funerals so that evil spirits stayed away.'
+    description: 'Barley straw, the dried stalk, carries a charm of its own in Cunningham: to be rid of toothache, wind a straw about a stone while picturing the pain passing into it, then throw the stone into a river or other running water. Kynes records cereal straw in general used in Germany, Belgium, Ireland, and England to foretell and to protect, and laid under the dead at Belgian, French, and German funerals so that evil spirits stayed away.'
     references:
       - source: cunningham-herbs
         locator: under "Barley"
@@ -154,10 +154,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 0b82ec37b487a83db004e45e4ed03ea159f93098f252c8a8181921d8aa3e707e
-overwriteEditor: true
 ---
 
 # Barley
 
-Barley is a cereal of the grass family, grown for its grain in temperate regions all over the world. It was one of the first crops ever domesticated, in the Fertile Crescent in roughly 9000 BC, and had spread across Eurasia by 2000 BC. Each of its spikelets bears a long, slender bristle, which gives the ears their tufted look. Most of today's crop feeds livestock; much of the remainder is malted for brewing beer and distilling whisky, and the grain also goes into soups, stews and bread. The initiates of the Eleusinian Mysteries in Greece drank a preparation of barley and herbs, and Demeter's name may first have meant 'barley-mother', while in English folk song John Barleycorn is a personification of the grain and of the beer brewed from it. Kynes notes that in Palestine children wore barley as an amulet of protection, and that across Europe and the British Isles its grains were used to read the future in love. Cunningham puts the grain, or barley water, into love spells, and scatters it about to ward off evil and negativity.
+Barley is a cereal of the grass family, grown for its grain in temperate regions all over the world. It was one of the first crops ever domesticated, in the Fertile Crescent in roughly 9000 BC, and had spread across Eurasia by 2000 BC. Each of its spikelets bears a long, slender bristle, which gives the ears their tufted look. Most of today's crop feeds livestock; much of the remainder is malted for brewing beer and distilling whisky, and the grain also goes into soups, stews, and bread. The initiates of the Eleusinian Mysteries in Greece drank a preparation of barley and herbs, and Demeter's name may first have meant 'barley-mother'. In English folk song John Barleycorn is a personification of the grain and of the beer brewed from it. Kynes notes that in Palestine children wore barley as an amulet of protection, and that across Europe and the British Isles its grains were used to read the future in love. Cunningham puts the grain, or barley water, into love spells, and scatters it about to ward off evil and negativity.

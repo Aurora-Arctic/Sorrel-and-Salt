@@ -1,6 +1,6 @@
 # Welcome
 
-`src/components/Welcome/` — the public entry page at `/`: what Sorrel & Salt is, that it is invite-only, the way in, and a link to the public compendium. `src/app/page.tsx` reads the session and hands down one prop, the signed-in visitor's `landing`; the component renders the same page for everyone and changes only the way-in link. It never sees a role.
+`src/components/Welcome/` — the public entry page at `/`: what Sorrel & Salt is, where the Compendium's lore comes from, that it is by invitation, that the Compendium is open to all, the way in, and a link to the public compendium. `src/app/page.tsx` reads the session and hands down one prop, the signed-in visitor's `landing`; the component renders the same page for everyone and changes only the way-in link. It never sees a role.
 
 ## The session contract
 
@@ -11,7 +11,7 @@
 
 ## Copy
 
-The invite-only sentence names an invitation "from someone who already uses it" and nothing more specific (not a link, not an email), so the front door need not change with how invitations are delivered. The audience is "a coven or a household" (story 3's words); the page never says _workspace_ (CLAUDE.md, "Vocabulary").
+The page reads, top to bottom: the lede, "Every entry in the Compendium shows where its lore came from.", the by-invitation paragraph, "Come in and look round. The Compendium is open to all.", then the buttons. The by-invitation sentence names an invitation "from someone who already uses it" and nothing more specific (not a link, not an email), so the front door need not change with how invitations are delivered. The audience is "a coven or a household" (story 3's words); the page never says _workspace_ (CLAUDE.md, "Vocabulary").
 
 ## Styling
 

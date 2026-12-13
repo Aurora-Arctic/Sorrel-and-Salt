@@ -1,5 +1,4 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { createHmac, randomBytes } from 'node:crypto';
 import postgres from 'postgres';
 import { Forbidden } from '@/lib/errors';
 import { E, asUser } from '../support/as-user';
@@ -8,6 +7,7 @@ import { asManualFix } from '../support/db/privileges';
 import { run } from '../support/graphql/run';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
+import { sessionCookieFor } from '../support/db/session-cookie';
 
 // A revoked admin's sessions stay valid and their next request reads `role: 'user'` off the users row, so `/keepers` and every keeper mutation close at once (claude-docs/design-decisions/auth.md, "Revoking").
 // Through the real session reader; the cookie cache that would keep the old role is pinned off in tests/lib/auth.test.ts.
@@ -34,28 +34,18 @@ beforeEach(async () => {
   await sql`truncate user_privilege_changes`;
   await sql`delete from sessions where user_id = ${REVOKED}`;
   await sql`delete from users where id = ${REVOKED}`;
+  // Two-factor on, so the gate leaves the role alone.
   await asManualFix(
     sql,
     (tx) => tx`
-      insert into users (id, name, email, email_verified, role, can_create_workspace, created_by, updated_by)
-      values (${REVOKED}, 'Revoked Fixturewort', 'revoked@admin-revocation.test', true, 'admin', true, ${REVOKED}, ${REVOKED})
+      insert into users (id, name, email, email_verified, role, can_create_workspace, two_factor_enabled, created_by, updated_by)
+      values (${REVOKED}, 'Revoked Fixturewort', 'revoked@admin-revocation.test', true, 'admin', true, true, ${REVOKED}, ${REVOKED})
     `,
   );
 });
 
-async function signedInAs(userId: string): Promise<Headers> {
-  const context = await auth.$context;
-  const token = randomBytes(24).toString('base64url');
-  await sql`
-    insert into sessions (token, user_id, expires_at, updated_at)
-    values (${token}, ${userId}, now() + interval '1 day', now())
-  `;
-  // better-call's `signCookieValue`: `<value>.<base64 HMAC-SHA256>`, percent-encoded.
-  const signature = createHmac('sha256', context.secret).update(token).digest('base64');
-  return new Headers({
-    cookie: `${context.authCookies.sessionToken.name}=${encodeURIComponent(`${token}.${signature}`)}`,
-  });
-}
+const signedInAs = async (userId: string) =>
+  new Headers({ cookie: await sessionCookieFor(sql, auth, userId) });
 
 const sessionsOf = async () =>
   sql`select token from sessions where user_id = ${REVOKED} order by token`;

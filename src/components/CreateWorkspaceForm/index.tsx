@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { limitMessage } from '../../lib/formats';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { usePendingNavigation } from '../../lib/navigation';
 import { COVEN_NAME_LIMIT } from '@/modules/coven/validation/workspace-name';
@@ -13,6 +13,8 @@ import { PlainTextField } from '../Field/plain-text-field';
 import { DiscardQuestion, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import { covenPath } from '@/lib/coven-path';
+
+export const COVEN_NOT_CREATED = notDone('The coven', 'created');
 
 // A plain controlled input, not react-hook-form: every refusal is the server's, the creation gate's
 // included (claude-docs/components/create-workspace-form.md).
@@ -45,7 +47,7 @@ const CreateWorkspaceForm = (): ReactElement => {
       refresh();
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(failure, ['name']);
+      const { field, alert: message } = readGraphqlFailure(failure, ['name'], COVEN_NOT_CREATED);
       setFieldError(field?.message);
       setAlert(message);
     },

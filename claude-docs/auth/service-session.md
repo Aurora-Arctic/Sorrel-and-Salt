@@ -5,8 +5,12 @@
 ```ts
 export interface Session extends AuditSession {
   role: UserRole;
+  emailUnverified?: true;
+  awaitingSecondFactor?: 'admin' | 'curator';
 }
 ```
+
+One file builds it, `src/lib/session-builder.ts`. That file also holds a Keeper or Curator without a second step back to `role: 'user'` ([`two-factor.md`](two-factor.md), "Staff need a second step").
 
 **This is not Better Auth's `sessions` row.** That row is the browser's proof
 of identity and lives behind `/api/auth`; a `Session` is what the server has

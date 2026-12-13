@@ -15,7 +15,7 @@ export const impersonationQuestion = (name: string): ReactElement => (
 );
 
 export const impersonationRefusal = (name: string): string =>
-  `You couldn't impersonate ${name}. Please try again.`;
+  `${name} was not impersonated. Try again.`;
 
 /** Starts the impersonation. Better Auth answers a refusal rather than throwing it, so this throws it. */
 export async function sendImpersonation(userId: string): Promise<void> {

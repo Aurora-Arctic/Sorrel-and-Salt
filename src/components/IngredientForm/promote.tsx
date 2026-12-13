@@ -5,9 +5,12 @@ import { type ReactElement, useContext, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { ConfirmQuestion } from '../Modal';
 import { DiscardAskingContext } from './remove-question';
 import type { PromotedIngredient, PromoteFolkNameQuestionProps, Step } from './types';
+
+export const FOLK_NAME_NOT_PROMOTED = notDone('The folk name', 'made the display name');
 
 // Making a folk name the ingredient's display name: the mutation, the hook that sends it and the
 // question that always comes first, for either tier. The swap is the server's, in one transaction
@@ -122,6 +125,7 @@ export function PromoteFolkNameQuestion({
       }
       onKeep={onKeep}
       onRefused={onRefused}
+      fallback={FOLK_NAME_NOT_PROMOTED}
     />
   );
 }

@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Helleborus niger
 toxic: true
-safetyNotes: 'Poisonous: Cunningham marks it as a poison and calls it too dangerous to use, and Kynes warns that it is dangerously toxic, possibly fatally so, if swallowed, and that the sap can irritate the skin. All parts are considered toxic if eaten or if sap from damaged plant tissue touches the body. The leaves, stems and flowers release protoanemonin, which irritates the skin, mouth and eyes and, in large amounts, can cause blisters in the mouth and throat, gastroenteritis and vomiting of blood, in people and animals alike.'
+safetyNotes: 'Poisonous: Cunningham marks it as a poison and calls it too dangerous to use, and Kynes warns that it is dangerously toxic, possibly fatally so, if swallowed, and that the sap can irritate the skin. All parts are considered toxic if eaten or if sap from damaged plant tissue touches the body. The leaves, stems, and flowers release protoanemonin, which irritates the skin, mouth, and eyes and, in large amounts, can cause blisters in the mouth and throat, gastroenteritis, and vomiting of blood, in people and animals alike.'
 elements:
   - water
 celestialBodies:
@@ -104,7 +104,7 @@ variants:
         supports:
           - form
   - form: Powder
-    description: The powdered root belongs to a charm of invisibility. Grieve recalls an old French romance in which a sorcerer throws powdered hellebore into the air to cross an enemy camp unseen, and Kynes and Cunningham both repeat the belief that strewing it around or ahead of oneself makes one invisible; Cunningham adds that the herb is too dangerous to use.
+    description: The powdered root belongs to a charm of invisibility. Grieve recalls an old French romance in which a sorcerer throws powdered hellebore into the air to cross an enemy camp unseen. Kynes and Cunningham both repeat the belief that strewing it around or ahead of oneself makes one invisible. Cunningham adds that the herb is too dangerous to use.
     safetyNotes: Grieve notes that the dried powder sets off violent sneezing.
     references:
       - source: grieve-hellebore-black
@@ -126,10 +126,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: cf8744395f72339dfe0c45e81addefae3df523d43631b27d4d643e803d516ac1
-overwriteEditor: true
 ---
 
 # Black Hellebore
 
-Black hellebore, better known as the Christmas rose, is a low evergreen perennial of the buttercup family and no rose at all. It grows wild in the mountains of the Alps, the Apennines and the northern Dinaric Alps. Dark, leathery, deeply cut leaves surround broad white flowers, sometimes flushed pink or green, which open around a yellow centre from midwinter into early spring; the name niger, black, is thought to refer to the dark roots. A legend has it spring up from the snow where a girl with no gift for the Christ child shed her tears. It was the leading purgative of the ancient world, said to have been brought into use by the seer Melampus to cure the daughters of Proteus of their madness, which gave it the old name Melampode. Culpeper places it under Saturn. In medieval Europe it was strewn on floors against evil, cattle were blessed with it to keep spells away, and it served in exorcism, yet witches were believed to use it for hexes and flight, and French sorcerers to throw its powdered root into the air to become invisible. Kynes adds that picking its flowers was unlucky, though the plant protected the house where it grew.
+Black hellebore, better known as the Christmas rose, is a low evergreen perennial of the buttercup family and no rose at all. It grows wild in the mountains of the Alps, the Apennines, and the northern Dinaric Alps. Dark, leathery, deeply cut leaves surround broad white flowers, sometimes flushed pink or green, which open around a yellow centre from midwinter into early spring. The name niger, black, is thought to refer to the dark roots. A legend has it spring up from the snow where a girl with no gift for the Christ child shed her tears. It was the leading purgative of the ancient world, said to have been brought into use by the seer Melampus to cure the daughters of Proteus of their madness, which gave it the old name Melampode. Culpeper places it under Saturn. Wikipedia says that in the Middle Ages it was strewn on floors against evil and animals were blessed with it to keep witches' power away. Cunningham says it served in exorcism. Yet witches were believed to use it for hexes and flight, and French sorcerers to throw its powdered root into the air to become invisible. Kynes adds that picking its flowers was unlucky, though the plant protected the house where it grew.

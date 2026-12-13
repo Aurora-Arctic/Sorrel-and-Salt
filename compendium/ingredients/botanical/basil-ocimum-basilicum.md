@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Ocimum basilicum
-safetyNotes: 'AHPA safety class 2b: avoid in pregnancy unless a qualified healthcare practitioner is supervising. The caution concerns the larger doses taken as medicine, not the amounts used in cooking. Safety while nursing has not been established, and Kynes advises avoiding therapeutic doses both in pregnancy and while breastfeeding. One allergic reaction to basil is on record. Basil may lower blood sugar, so people with diabetes should monitor theirs and consult a practitioner first. Cunningham codes it, in more than ordinary food amounts, as not to be taken internally in pregnancy or while nursing, and not for internal use by infants and toddlers.'
+safetyNotes: 'AHPA puts it in safety class 2b, and says it is not for use in pregnancy unless a qualified healthcare practitioner is supervising. The caution concerns the larger doses taken as medicine, not the amounts used in cooking. Safety while nursing has not been established, and Kynes advises avoiding therapeutic doses both in pregnancy and while breastfeeding. One allergic reaction to basil is on record. Basil may lower blood sugar, so people with diabetes should monitor theirs and consult a practitioner first. Cunningham codes it, in more than ordinary food amounts, as not to be taken internally in pregnancy or while nursing, and not for internal use by infants and toddlers.'
 elements:
   - fire
 celestialBodies:
@@ -207,13 +207,11 @@ variants:
           - form
           - description
           - categories
-seedUpdate: dc8373b599ed6763852ed42bd9978eb39a10b6962a485690822f29ccd888c638
-overwriteEditor: true
 ---
 
 # Basil
 
-Basil, also called great basil or sweet basil, is a tender herb of the mint family, native to tropical and subtropical parts of Asia and Australasia, ranging from Sri Lanka and India across South-East Asia to northern Australia; in cooler countries it is raised each year as an annual. Its glossy oval leaves grow in opposite pairs on square stems, small white flowers crown the plant in a spike, and a bruised leaf gives off a scent of cloves. The name is usually traced to a Greek word for a king. In India it is sacred to Krishna and Vishnu and kept in Hindu homes, and the Greek, Bulgarian, Serbian, Macedonian and Romanian Orthodox churches use it with holy water. Old European writers quarrelled over it: Parkinson passed on the notion that basil, roughly bruised, would breed scorpions, and Culpeper, reasoning it out for himself, assigned it to Mars and Scorpio. The story of Isabella and her pot of basil kept the plant remembered in poetry. In magic it is first a herb of love and of peace between partners; Cunningham also has it carried in the pocket for wealth, put in a shop's till to draw customers, strewn on floors against evil and added to purification baths, and Kynes records it hung in medieval homes against misfortune and given as a love token in Tudor England.
+Basil, also called great basil or sweet basil, is a tender herb of the mint family, native to tropical and subtropical parts of Asia and Australasia, ranging from Sri Lanka and India across South-East Asia to northern Australia; in cooler countries it is raised each year as an annual. Its glossy oval leaves grow in opposite pairs on square stems, small white flowers crown the plant in a spike, and a bruised leaf gives off a scent of cloves. The name is usually traced to a Greek word for a king. In India it is sacred to Krishna and Vishnu and kept in Hindu homes, and the Greek, Bulgarian, Serbian, Macedonian, and Romanian Orthodox churches use it with holy water. Old European writers quarrelled over it: Parkinson passed on the notion that basil, roughly bruised, would breed scorpions, and Culpeper, reasoning it out for himself, assigned it to Mars and Scorpio. The story of Isabella and her pot of basil kept the plant remembered in poetry. Cunningham makes it first a herb of love and of peace between partners. Cunningham also has it carried in the pocket for wealth, put in a shop's till to draw customers, strewn on floors against evil, and added to purification baths. Kynes records it hung in medieval homes against misfortune and given as a love token in Tudor England.
 
 #### Edit Notes for Claude
 

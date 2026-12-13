@@ -8,7 +8,7 @@ export const HELP_PAGE_LIMIT = 200;
 
 /** The help front page's lede, which its skeleton draws too. */
 export const HELP_LEDE =
-  'Guides to the Compendium, your coven, its ingredients and grimoire, and the words we use.';
+  'Every craft has its questions: here are guides, common answers, and a glossary for Sorrel & Salt.';
 
 /** The glossary's card among the guides, which its skeleton draws too: reference, not a guide, but described like one. */
 export const HELP_GLOSSARY_CARD = {

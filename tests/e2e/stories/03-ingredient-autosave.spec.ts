@@ -5,6 +5,7 @@ import { assertNoAccessibilityViolations } from '../axe';
 import { recreateE2eDatabase } from '../database';
 import { localIngredient, seedCoven, withSql } from './coven-ingredients';
 import { runClockUntil } from '../waits';
+import { SAVE_FAILED } from '@/components/SaveStatus/messages';
 
 // The ingredient half of @story-81: typing in a coven's ingredient form is saved without a press.
 
@@ -42,7 +43,7 @@ test(
     ).toHaveValue('Autosavewort');
 
     // Offline, the save fails after its retries and says so; back online, Retry saves it.
-    // The save retries after 2, 5 and 15 seconds; the page's clock is faked so the test runs those out
+    // The save retries after 2, 5, and 15 seconds; the page's clock is faked so the test runs those out
     // at once. The retries chain, each set after the last request fails, so the clock runs on in steps.
     await page.clock.install();
     const reopened = page.getByRole('dialog');
@@ -51,7 +52,7 @@ test(
     await page.route('**/api/graphql', dropSaves);
     await runClockUntil(
       page,
-      () => expect(reopened.getByText(/Could not save/)).toBeVisible({ timeout: 500 }),
+      () => expect(reopened.getByText(SAVE_FAILED)).toBeVisible({ timeout: 500 }),
       { step: 5_000 },
     );
     // Sweep gap: the ingredient dialog showing Could not save with its Retry button.

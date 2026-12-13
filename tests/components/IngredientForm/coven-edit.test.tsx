@@ -8,7 +8,11 @@ import type {
   DeleteWorkspaceIngredientMutation,
   DeleteWorkspaceIngredientMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import { duplicateHref, textbox, waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
 import { openSections } from '../../support/ingredient-sections';
@@ -19,6 +23,7 @@ import {
   acceptCovenUpdate,
   offerNothing,
 } from '../../support/msw/ingredient-lookups';
+import { INGREDIENT_NOT_DELETED } from '@/lib/graphql-failure';
 
 const FOLK_ID = '5a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c03';
 
@@ -160,6 +165,20 @@ describe("IngredientForm editing a coven's own entry", () => {
 
     await waitFor(() => expect(onDeleted).toHaveBeenCalledOnce());
     expect(calls).toEqual([{ id: ENTRY_ID, workspaceId: WORKSPACE_ID }]);
+  });
+
+  it('says the ingredient was not deleted when the delete got no answer', async () => {
+    mockGraphQLNoAnswer('DeleteWorkspaceIngredient');
+    const onDeleted = vi.fn();
+    renderEdit({ onDeleted });
+
+    press('Delete Ingredient');
+    await act(async () => {
+      press('Delete');
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_DELETED);
+    expect(onDeleted).not.toHaveBeenCalled();
   });
 
   it('places a refusal beside the field it names, and keeps what was typed', async () => {

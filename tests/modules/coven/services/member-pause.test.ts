@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AccessPaused, Forbidden, NotFound, ValidationError } from '@/lib/errors';
 import {
+  STEWARD_PAUSE_REFUSAL,
   assertMembership,
   liftMemberAccessPause,
   listMemberPauses,
@@ -192,8 +193,7 @@ describe('pauseMemberAccess', () => {
     ).resolves.toBeDefined();
 
     // The sentence the browser shows, whole: the members page names no field, so it says the error's message.
-    const owner =
-      "A Steward's access can't be paused. Change their role first if they should be paused.";
+    const owner = STEWARD_PAUSE_REFUSAL;
     await expect(
       pauseMemberAccess(asUser(A), covenId, D.id, LATER, null, noPauseNotifier),
     ).rejects.toThrow(new Forbidden(owner));

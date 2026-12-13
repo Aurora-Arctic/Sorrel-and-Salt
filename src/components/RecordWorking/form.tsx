@@ -6,7 +6,7 @@ import type { RecordWorkingMembersQuery, WorkingParticipantInput } from '../../g
 import { trimEnds } from '../../lib/formats';
 import { CalendarDay } from '../../lib/validation';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { readGraphqlFailure, fieldMessage } from '../../lib/graphql-failure';
+import { fieldMessage, notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { useDebouncedValue } from '../../lib/debounce';
 import { usePendingNavigation } from '../../lib/navigation';
 import type { Failure } from '../../lib/types';
@@ -28,6 +28,9 @@ import { today } from '../DateField/day';
 import { completeReason } from './day';
 import { DeleteWorkingQuestion } from '../SpellWorkings/delete-working';
 import type { RecordWorkingDialogProps, WorkingParticipantValue } from './types';
+
+export const WORKING_NOT_SAVED = notDone('The working', 'saved');
+export const WORKING_NOT_DELETED = notDone('The working', 'deleted');
 
 // The form inside the Record a Working dialog. Inside the modal so its discard guard reaches Close, Escape and the
 // backdrop (claude-docs/components/record-working.md).
@@ -229,7 +232,7 @@ export default function RecordWorkingForm({
       } else close();
     } catch (error) {
       setSubmitting(false);
-      setFailure(readGraphqlFailure(error, FIELDS));
+      setFailure(readGraphqlFailure(error, FIELDS, WORKING_NOT_SAVED));
     }
   }
 
@@ -381,6 +384,7 @@ export default function RecordWorkingForm({
             close();
           }}
           onKeep={() => setDeleting(false)}
+          fallback={WORKING_NOT_DELETED}
           onRefused={(message) => {
             setDeleting(false);
             setFailure({ alert: message });

@@ -8,10 +8,15 @@ import type {
   RecordCardAttemptMutation,
   RecordCardAttemptMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import { router } from '../../support/next-navigation';
 import { expectBefore, fillSignUp } from '../../support/interact';
 import { PASSWORD } from '../../support/constants';
+import { INVITATION_NOT_ACCEPTED } from '@/lib/graphql-failure';
 
 // claude-docs/components/invitation-acceptance.md
 
@@ -323,7 +328,7 @@ describe('InvitationAcceptance', () => {
     rerender(
       <InvitationAcceptance
         status="refused"
-        message="Your email address isn't confirmed yet. Confirm it, then open this link again to accept."
+        message="Your email address is not confirmed yet. Confirm it, then open this link again to accept."
         emailHref="/account/email?next=%2Finvite%2Fabc"
       />,
     );
@@ -421,11 +426,33 @@ describe('InvitationAcceptance', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
+  it('says the invitation was not accepted when the accept got no answer', async () => {
+    mockGraphQLNoAnswer('AcceptInvitation');
+    render(
+      <InvitationAcceptance
+        status="acceptable"
+        token="abc"
+        tier="site"
+        siteRole="admin"
+        landing="/keepers"
+      />,
+    );
+    const button = accept();
+
+    await act(async () => {
+      button.focus();
+      fireEvent.click(button);
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(INVITATION_NOT_ACCEPTED);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
   it('clears the last refusal when Accept is pressed again, and lands once it is accepted', async () => {
     mockGraphQLError('AcceptInvitation', {
       code: 'FORBIDDEN',
       message:
-        "Keeper changes are paused, so this invitation can't be accepted until they are resumed.",
+        'Keeper changes are paused, so this invitation cannot be accepted until they are resumed.',
     });
     render(
       <InvitationAcceptance

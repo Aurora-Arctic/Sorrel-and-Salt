@@ -5,7 +5,7 @@ import SiteFooter from '@/components/SiteFooter';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import ThemeToggle from '@/components/ThemeToggle';
 import { impersonationEnabled } from '@/lib/impersonation';
-import { SITE_NAME, SITE_ORIGIN, SITE_TITLE_NAME, titleTemplate } from '@/lib/site';
+import { SITE_NAME, SITE_LEDE, SITE_ORIGIN, SITE_TITLE_NAME, titleTemplate } from '@/lib/site';
 import CatalogLink from './catalog-link';
 import { body, display } from './fonts';
 import ImpersonationBannerSlot from './impersonation-banner';
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   applicationName: SITE_NAME,
   title: { default: SITE_TITLE_NAME, template: titleTemplate() },
-  description: 'A compendium, ingredient store and grimoire.',
+  description: SITE_LEDE,
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

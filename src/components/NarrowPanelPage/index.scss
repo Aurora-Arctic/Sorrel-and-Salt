@@ -1,4 +1,39 @@
+@use '../../scss/variables' as *;
+@use '../../scss/mixins' as *;
+
 // A button row that is a direct child of the card is centred, like the invitation card's rows, so the gate cards align alike.
 .narrow-panel-page > .form__actions {
   justify-content: center;
+}
+
+// The start variant sets the head, the notice and the buttons against the start edge; its title wraps where the page
+// breaks it, not balanced across the width.
+.narrow-panel-page--start {
+  .card-page-header,
+  .auth-title {
+    text-align: start;
+  }
+
+  .auth-title {
+    text-wrap: wrap;
+  }
+
+  // Air round the lede: a step looser than the stack above it, and a larger one below, kept the same whether a notice or
+  // the buttons follow. The stack's own gap is part of what lies below, so it is taken off.
+  .card-page-header {
+    row-gap: space(5);
+    margin-block-end: calc(#{space(7)} - #{space(3)});
+  }
+
+  > .notice {
+    margin-block: 0 space(5);
+  }
+
+  > .form__actions {
+    justify-content: flex-start;
+  }
+}
+
+.narrow-panel-page__back {
+  margin: 0 0 space(3);
 }

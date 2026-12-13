@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { CARD_ACCEPTED_NOTICE } from '@/app/(shell)/coven/new/head';
 import { test, expect } from '../fixtures';
 import { defaultExpiryDay, mintedLinks } from '../cards';
 import { recreateE2eDatabase } from '../database';
@@ -98,9 +99,7 @@ test.describe('Story 88: A Card Invites a Stranger In', { tag: '@story-88' }, ()
       await page.goto(links[0]);
       await page.getByRole('button', { name: 'Accept Invitation' }).click();
       await expect(page).toHaveURL(/\/coven\/new\?card=accepted$/);
-      await expect(
-        page.getByText('Your card is accepted: you can now start a coven.'),
-      ).toBeVisible();
+      await expect(page.getByText(CARD_ACCEPTED_NOTICE)).toBeVisible();
       await expect(page.getByRole('heading', { level: 1, name: 'Create Coven' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Create Coven' })).toBeVisible();
     });

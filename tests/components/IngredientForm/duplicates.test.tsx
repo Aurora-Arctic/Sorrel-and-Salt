@@ -18,7 +18,12 @@ import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { renderWithQuery } from '../../support/render-with-query';
 import { Navigating } from '../../support/navigating';
 import { press, typeIn, expectBefore } from '../../support/interact';
-import { graphqlLink, mockGraphQLError, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
 import { server } from '../../support/msw/server';
 import {
   WORKSPACE_ID,
@@ -27,6 +32,7 @@ import {
 } from '../../support/msw/ingredient-lookups';
 import type { DuplicateNode } from './types';
 import { router } from '../../support/next-navigation';
+import { INGREDIENT_NOT_LOADED } from '@/lib/graphql-failure';
 
 // claude-docs/components/ingredient-form.md, "Stories and tests"
 
@@ -898,6 +904,15 @@ describe('NameField, with useDuplicateWarning', () => {
 
       expect(await screen.findByText("The coven's own note on it.")).toBeInTheDocument();
       expect(within(look()).queryByRole('alert')).toBeNull();
+    });
+
+    it('says the ingredient was not loaded when the read got no answer', async () => {
+      mockGraphQLNoAnswer('DuplicateQuickLook');
+      renderName();
+      await warned();
+      press(eye());
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(INGREDIENT_NOT_LOADED);
     });
 
     it("closes alone on Escape, over the form's dialog, the focus back on its eye and the name as typed", async () => {

@@ -5,18 +5,24 @@ import { forbidden, notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { type CovenMembership, membershipBySlug } from '@/modules/coven';
 import { currentAgreementVersion } from '@/modules/documents';
-import { assertCurator, assertSiteAdmin, standingAccessPause } from '@/modules/identity';
+import {
+  assertCurator,
+  assertSiteAdmin,
+  assertStaffHelpReader,
+  standingAccessPause,
+} from '@/modules/identity';
 import { agreementIsCurrent } from './agreement-version';
 import { auth } from './auth';
 import { ACCESS_PAUSED_PATH, covenPausedPath, isPausedViewPage } from './access-paused';
-import { AccessPaused, CovenMoved, Forbidden } from './errors';
+import { AccessPaused, CovenMoved, Forbidden, SecondFactorRequired } from './errors';
 import type { Session, SessionState } from './session';
 import { movedCovenPath } from './coven-path';
 import { isTermsPage, termsPagePath } from './account-terms';
 import { emailPagePath, isEmailPage } from './account-email';
 import { RETURN_PATH_HEADER, safeReturnPath, signInPath } from './sign-in';
 import { isRosterProvider } from './social-providers';
-import { toUserRole } from './session-role';
+import { sessionOfAccount } from './session-builder';
+import { SECOND_FACTOR_REQUIRED_PATH } from './second-factor';
 import { isFreshSession } from './session-fresh';
 import type { AccountPasskey, AgreedVersion, LinkedAccount } from './types';
 
@@ -54,12 +60,7 @@ export async function sessionStateFromHeaders(requestHeaders: Headers): Promise<
   const accessPause = await accessPauseOf(result.user.id);
   const agreedVersion = agreedVersionOf(result.user);
   return {
-    session: {
-      userId: result.user.id,
-      role: toUserRole(result.user.role),
-      ...(result.user.emailVerified !== true && { emailUnverified: true as const }),
-      ...(impersonatedBy && { impersonatedBy }),
-    },
+    session: await sessionOfAccount(result.user, impersonatedBy),
     emailVerified: result.user.emailVerified === true,
     termsAgreed: agreementIsCurrent(agreedVersion, await currentAgreementVersion()),
     agreedVersion,
@@ -171,6 +172,8 @@ async function requireRole(assert: (session: Session) => void): Promise<Session>
   try {
     assert(session);
   } catch (error) {
+    // First, since SecondFactorRequired is a Forbidden too.
+    if (error instanceof SecondFactorRequired) redirect(SECOND_FACTOR_REQUIRED_PATH);
     if (error instanceof Forbidden) forbidden();
     throw error;
   }
@@ -185,6 +188,9 @@ export const requireAdminSession = (): Promise<Session> => requireRole(assertSit
 
 /** The people pages call `requireAdminSession()`, which a curator fails (claude-docs/auth/admin-guard.md, "The curator guard"). */
 export const requireCuratorSession = (): Promise<Session> => requireRole(assertCurator);
+
+/** Staff help reads as the role an account held back for a second step holds; its writes and the other staff pages still refuse it. */
+export const requireStaffHelpSession = (): Promise<Session> => requireRole(assertStaffHelpReader);
 
 // One lookup per slug per request, however many layouts and pages ask.
 const covenOf = cache(async (slug: string) => membershipBySlug(await requireSession(), slug));

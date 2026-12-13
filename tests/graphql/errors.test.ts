@@ -9,6 +9,7 @@ import {
   InUse,
   NotFound,
   RateLimited,
+  SecondFactorRequired,
   StaleWrite,
   ValidationError,
 } from '@/lib/errors';
@@ -55,6 +56,11 @@ scratch.queryType({
     pausedOpenEnded: t.boolean({
       resolve: () => {
         throw new AccessPaused(null);
+      },
+    }),
+    secondFactor: t.boolean({
+      resolve: () => {
+        throw new SecondFactorRequired();
       },
     }),
     inUse: t.boolean({
@@ -208,6 +214,15 @@ describe('service errors over GraphQL', () => {
     });
     expect(dated.body.errors[0].message).toMatch(/paused/i);
     expect(open.body.errors[0].extensions).toEqual({ code: 'ACCESS_PAUSED', pausedUntil: null });
+  });
+
+  // Its own code, so a client can tell it from a refusal.
+  it('answers a SecondFactorRequired with SECOND_FACTOR_REQUIRED, not FORBIDDEN', async () => {
+    const { body } = await run('{ secondFactor }');
+
+    expect(body.data).toBeNull();
+    expect(body.errors).toHaveLength(1);
+    expect(body.errors[0].extensions.code).toBe('SECOND_FACTOR_REQUIRED');
   });
 
   it('answers a RateLimited with RATE_LIMITED, status 429 and the seconds to wait in Retry-After', async () => {

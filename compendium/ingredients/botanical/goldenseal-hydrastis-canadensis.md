@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Hydrastis canadensis
-safetyNotes: "AHPA places goldenseal in safety class 2b: not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and its use while nursing is not recommended. It may slow the breakdown of medicines processed by the enzymes CYP3A4 and CYP2D6. Kynes calls it an abortifacient. Cunningham's health codes say it should not be taken internally in pregnancy and is not for long-term internal use or abuse. Kynes also notes that wild goldenseal is vulnerable or endangered in many areas, so only products from cultivated plants should be used."
+safetyNotes: "AHPA places goldenseal in safety class 2b, and says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that its use while nursing is not recommended. It may slow the breakdown of medicines processed by the enzymes CYP3A4 and CYP2D6. Kynes calls it an abortifacient. Cunningham's health codes say it should not be taken internally in pregnancy and is not for long-term internal use or abuse. Kynes also notes that wild goldenseal is vulnerable or endangered in many areas, so only products from cultivated plants should be used."
 elements:
   - fire
 celestialBodies:
@@ -117,9 +117,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 62c0d52c73cb822112aaf2292ec93b56eaf719f25202a347f99d257e1318a351
 ---
 
 # Goldenseal
 
-Goldenseal is a low woodland perennial of the buttercup family, native to south-eastern Canada and the eastern United States, where it grows in moist, shady forest under deciduous trees. From a thick, knotted, bright yellow rootstock rises a single hairy stem a foot or so tall with two wrinkled leaves cut into five to seven lobes, and in spring one small flower with no petals, followed by a crimson fruit like a raspberry that is not edible. Its common name comes from the scars on the root, which look like the impressions of an old wax seal. The Iroquois and Cherokee used it in healing and as ceremonial face paint, and Indigenous peoples dyed cloth with its yellow juice; settlers learned its uses from them, and it reached England in 1760 under the name Warnera. Demand grew from the mid-nineteenth century, and overcollection and loss of forest have made it scarce: its roots are now listed under CITES, and Canada and most of the states where it grows count it threatened, vulnerable or uncommon. In hoodoo it is used for blessings and prosperity, and Cunningham uses it in money spells and healing rituals. Scientific evidence does not support its use for any health purpose.
+Goldenseal is a low woodland perennial of the buttercup family, native to south-eastern Canada and the eastern United States, where it grows in moist, shady forest under deciduous trees. From a thick, knotted, bright yellow rootstock rises a single hairy stem a foot or so tall with two wrinkled leaves cut into five to seven lobes, and in spring one small flower with no petals, followed by a crimson fruit like a raspberry that is not edible. Its common name comes from the scars on the root, which look like the impressions of an old wax seal. The Iroquois and Cherokee used it in healing and as ceremonial face paint, and Indigenous peoples dyed cloth with its yellow juice. Settlers learned its uses from them, and it reached England in 1760 under the name Warnera. Demand grew from the mid-nineteenth century, and overcollection and loss of forest have made it scarce. Its roots are now listed under CITES, and Canada and most of the states where it grows count it threatened, vulnerable, or uncommon. In hoodoo it is used for blessings and prosperity, and Cunningham uses it in money spells and healing rituals. Scientific evidence does not support its use for any health purpose.

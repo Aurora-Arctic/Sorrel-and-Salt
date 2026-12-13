@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Oenanthe aquatica
 toxic: true
-safetyNotes: Grieve heads the page "POISON!" and says the fruits in overdose produce vertigo, intoxication and other narcotic effects, that eating the root by mistake has sometimes proved fatal, and that the fresh leaves are injurious to cattle. Wikipedia says that because of the danger of poisoning the plant is not widely used.
+safetyNotes: Grieve heads the page "POISON!" and says the fruits in overdose produce vertigo, intoxication, and other narcotic effects, that eating the root by mistake has sometimes proved fatal, and that the fresh leaves are injurious to cattle. Wikipedia says that because of the danger of poisoning the plant is not widely used.
 folkNames:
   - Water Fennel
   - Horsebane
@@ -29,8 +29,8 @@ references:
       - safetyNotes
 variants:
   - form: Fruit
-    description: Grieve gives the fruit as the part used, which yields 1 to 2.5 per cent of an ethereal oil. She says it has been used in chronic chest complaints such as bronchitis and asthma, and in dyspepsia and intermittent fever, and gives a starting powder dose of 5 or 6 grains.
-    safetyNotes: Grieve says that in overdoses the fruits produce vertigo, intoxication and other narcotic effects.
+    description: Grieve gives the fruit as the part used, which yields 1 to 2.5% of an ethereal oil. She says it has been used in chronic chest complaints such as bronchitis and asthma, and in dyspepsia and intermittent fever, and gives a starting powder dose of 5 or 6 grains.
+    safetyNotes: Grieve says that in overdoses the fruits produce vertigo, intoxication, and other narcotic effects.
     references:
       - source: grieve-dropwort-water
         nameBasis: resolved
