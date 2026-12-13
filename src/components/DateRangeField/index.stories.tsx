@@ -41,7 +41,6 @@ const Field = ({
     <FieldShell label="Minted" {...field}>
       <DateRangeField
         id={field.controlId}
-        labelledBy={field.labelId}
         label="Minted"
         from={range.from}
         to={range.to}

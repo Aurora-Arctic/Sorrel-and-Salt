@@ -30,7 +30,12 @@ export function DateFieldShell({
       action={action}
       {...shell}
     >
-      <DateField id={shell.controlId} labelledBy={shell.labelId} {...picker} {...aria} />
+      <DateField
+        id={shell.controlId}
+        label={labelSuffix ? `${label}, ${labelSuffix}` : label}
+        {...picker}
+        {...aria}
+      />
     </FieldShell>
   );
 }
