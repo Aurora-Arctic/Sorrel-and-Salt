@@ -11,6 +11,8 @@ folkNames:
   - Rose Milkweed
   - Rose Milkflower
   - White Indian Hemp
+categories:
+  - Strength
 references:
   - source: grieve-swamp-milkweed
     nameBasis: stated
@@ -27,6 +29,11 @@ references:
       - folkNames
       - toxic
       - safetyNotes
+  - source: naeb
+    locator: 'Iroquois, Drug: Witchcraft Medicine; Herrick 1977, p. 418 (NAEB record 6137), "to increase one''s strength to be able to physically punish a witch"'
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     description: Grieve gives the root as the part used. She calls it emetic, diuretic, anthelmintic, and stomachic, and gives it in dropsy in place of digitalis, and for coughs, colds, rheumatism, and asthma. She gives an infusion of half an ounce of the powdered root to a pint of boiling water, a powder dose of 15 to 60 grains, and vermifuge doses of 10 to 20 grams.
@@ -38,6 +45,7 @@ variants:
           - form
           - description
           - safetyNotes
+overwriteEditor: true
 ---
 
 # Swamp Milkweed

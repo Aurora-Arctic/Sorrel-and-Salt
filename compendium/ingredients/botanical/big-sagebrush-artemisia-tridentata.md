@@ -5,6 +5,10 @@ canonicalName: Artemisia tridentata
 folkNames:
   - Great Basin Sagebrush
   - Sagebrush
+categories:
+  - Cleansing
+  - Purification
+  - Protection
 references:
   - source: wikipedia-artemisia-tridentata
     nameBasis: stated
@@ -13,6 +17,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: naeb
+    locator: 'Paiute, Drug: Ceremonial Medicine; Mahar 1953, p. 119 (NAEB record 5696), "to be made spiritually clean"; Cahuilla, Drug: Respiratory Aid; Bean and Saubel 1972, p. 43 (NAEB record 5607), "as an air purifier"; Thompson, Drug: Panacea; Turner et al. 1990, p. 172 (NAEB record 5800), "to protect the inhabitants against sickness"'
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Leaf
     description: An infusion of the leaves is used by the Zuni externally for body aches and taken as a cold medicine. The plant is also a smudging herb, and the Navajo use its vapours for headache.
@@ -22,6 +31,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Big Sagebrush

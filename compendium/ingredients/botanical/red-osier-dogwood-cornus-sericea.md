@@ -15,6 +15,8 @@ folkNames:
   - Western Dogwood
   - Čhaŋšáša
   - Kinnikinnick
+categories:
+  - Strength
 references:
   - source: wikipedia-cornus-sericea
     nameBasis: stated
@@ -24,6 +26,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: naeb
+    locator: 'Thompson, Drug: Strengthener; Turner et al. 1990, p. 204 (NAEB record 10968), "It was said to make the baby strong"'
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Bark
     description: The inner bark was smoked as traditional tobacco, alone or blended with tobacco as kinnikinnick, and used in dyes.
@@ -52,6 +59,7 @@ variants:
           - form
           - description
           - colours
+overwriteEditor: true
 ---
 
 # Red Osier Dogwood

@@ -14,6 +14,8 @@ folkNames:
   - Colorado Cough Root
   - Mountain Lovage
   - Wild Parsley
+categories:
+  - Snake Repelling
 references:
   - source: wikipedia-ligusticum-porteri
     nameBasis: stated
@@ -23,6 +25,11 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: naeb
+    locator: 'Yuki, Other: Protection; Curtin 1957, p. 44 (NAEB record 20234), "Roots used to ward off rattlesnakes."'
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Root
     description: The large root has a hairy dark brown surface and a smell like butterscotch and celery. Used in Native American medicine; the Zuni use an infusion for body aches.
@@ -32,6 +39,7 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
 ---
 
 # Osha
