@@ -19,6 +19,7 @@ export const SummariesInput = z.object({
   ),
 });
 
-export const DocumentDraftBody = z.object({
+// What a draft save sends: the heading's rules are `DocumentInput`'s, the one set the editor's form imports.
+export const DocumentDraftInput = DocumentInput.extend({
   body: z.string().max(DOCUMENT_BODY_MAX_LENGTH, { error: limitMessage(DOCUMENT_BODY_MAX_LENGTH) }),
 });

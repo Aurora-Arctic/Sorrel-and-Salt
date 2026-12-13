@@ -702,6 +702,8 @@ export type DeleteWorkspaceMutation = { deleteWorkspace: boolean };
 
 export type SaveDocumentDraftMutationVariables = Exact<{
   documentId: string | number;
+  title: string;
+  lede: string;
   body: string;
   expectedRevision?: number | null | undefined;
 }>;
@@ -1989,9 +1991,11 @@ export const DeleteWorkspaceDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<DeleteWorkspaceMutation, DeleteWorkspaceMutationVariables>;
 export const SaveDocumentDraftDocument = new TypedDocumentString(`
-    mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {
+    mutation SaveDocumentDraft($documentId: ID!, $title: String!, $lede: String!, $body: String!, $expectedRevision: Int) {
   saveDocumentDraft(
     documentId: $documentId
+    title: $title
+    lede: $lede
     body: $body
     expectedRevision: $expectedRevision
   ) {

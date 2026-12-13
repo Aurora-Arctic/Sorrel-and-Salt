@@ -4,7 +4,6 @@ import ListFrame, { ListBody } from '../ListFrame';
 import { PendingInvitationsBodySkeleton } from './skeleton';
 import Pager from '../Pager';
 import { workspaceRoleLabel } from '../MemberList/roles';
-import { emptyList } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import InvitationAction from './invitation-action';
 import type { PendingInvitationsProps } from './types';
@@ -53,7 +52,7 @@ const PendingInvitations = ({
         ]}
         rows={invitations}
         rowKey={(invitation) => invitation.id}
-        empty={emptyList('invitations')}
+        empty="The crows are waiting for an invitation to carry, and this coven has sent none yet."
         className="data-table--nowrap"
       />
       <Pager previousHref={previousHref} nextHref={nextHref} position={position} soft />

@@ -18,17 +18,20 @@ export type DocumentVersionSummary = {
 };
 
 /** A document's title and lede, which an edit changes without making a new version. */
-export type DocumentHeading = { id: string; title: string; lede: string };
 
 export type DocumentDraft = {
   id: string;
   number: number;
+  title: string;
+  lede: string;
   body: string;
   revision: number;
 };
 
 export type PublishedDocumentVersion = {
   number: number;
+  title: string;
+  lede: string;
   body: string;
   publishedAt: Date;
 };

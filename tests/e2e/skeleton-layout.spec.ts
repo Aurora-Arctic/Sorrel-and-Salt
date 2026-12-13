@@ -248,6 +248,25 @@ const navigations: Navigation[] = [
     from: () => '/keepers',
     to: () => '/keepers/business-cards',
   },
+  {
+    name: 'keepers-document',
+    as: 'keeper',
+    from: () => '/privacy',
+    to: () => '/keepers/documents/privacy',
+    arrivedControl: '.document-editor__heading input',
+    // The Title and Lede fields of the one form, and the text box beneath them.
+    parts: {
+      titleField: {
+        selector: '.document-editor__heading .field',
+        dimensions: ['x', 'y', 'w', 'h'],
+      },
+      ledeField: {
+        selector: '.document-editor__heading .field + .field',
+        dimensions: ['x', 'y', 'w', 'h'],
+      },
+      textBox: { selector: '.document-editor .rich-text-editor', dimensions: ['x', 'y', 'w'] },
+    },
+  },
   { name: 'keepers-help', as: 'keeper', from: () => '/keepers', to: () => '/keepers/help' },
   {
     name: 'help',
@@ -599,6 +618,9 @@ for (const as of ['steward', 'keeper'] as const) {
           await expect(page.locator('.skeleton-fade')).toHaveCount(0);
           // A part still loading its code or data says so with aria-busy, and is measured once it is drawn.
           await expect(page.locator('[aria-busy="true"]')).toHaveCount(0, { timeout: 20_000 });
+          if (navigation.arrivedControl) {
+            await expect(page.locator(navigation.arrivedControl).first()).toBeVisible();
+          }
           const frameArrived = await frameOf(page);
           await expect(page.locator('h1').first()).toBeVisible();
           const arrived = await layoutOf(page, false, navigation.parts);

@@ -1709,7 +1709,7 @@
   }
 
   .textarea {
-    min-height: 6rem;
+    min-height: $textarea-min-height;
     line-height: 1.5;
     // stylelint-disable-next-line plugin/use-baseline -- enhancement: the textarea has no drag handle, it keeps its height, not yet Baseline
     resize: vertical;

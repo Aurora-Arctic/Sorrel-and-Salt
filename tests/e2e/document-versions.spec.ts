@@ -54,13 +54,15 @@ test('a draft is a 404 by its number, and its text is not on the document page',
 }) => {
   await withE2eSql(async (sql) => {
     const [document] =
-      await sql`select id from documents where key = 'privacy' and deleted_at is null`;
+      await sql`select id, title, lede from documents where key = 'privacy' and deleted_at is null`;
     // Precondition: the seeded document is there for the draft to belong to.
     expect(document).toBeTruthy();
     await sql`
       insert into document_versions ${sql({
         document_id: document!.id as string,
         number: 2,
+        title: document!.title as string,
+        lede: document!.lede as string,
         body: '## Fixture Draft Section\n\nFixture draft text.',
         status: 'draft',
         published_at: null,

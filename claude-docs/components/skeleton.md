@@ -30,6 +30,10 @@ A page-sized skeleton is not a shape of it: each page has a `skeleton.tsx` besid
 
 `text.tsx` draws real text as bars: a `span.skeleton-run` whose text is transparent over the shared bar fill (`skeleton-fill`, `_mixins.scss`). A page skeleton wraps the words of a part it draws from the page's own component ([`coven-home.md`](coven-home.md) does, in `pending`), so the bars take the width and wrapping of the real words and each wrapped line fragment paints its own bar. The text stays in the page's markup, so the host that draws it (the page skeleton) is the one that keeps it from being read aloud and carries the single "Loading" status. It takes no props beyond its children.
 
+## Field faces
+
+`field.tsx` draws a form field before its form arrives: `FieldLabel` (the label row, the required mark and an optional ⓘ), `FieldHint` (a note as bars) and `FieldFace` (label row, optional note, a control block, then `after`; `className` sizes a taller control). `DocumentEditorSkeleton`, `HelpArticleForm/skeleton.tsx` and `BusinessCards/skeleton.tsx` use it. The host hides the result from assistive technology.
+
 ## SwapPanel and PanelSkeleton
 
 `swap-panel.tsx` (`SwapPanel`) swaps a panel for the skeleton while a transition runs (`ListFrame`, `TabbedPage`). `panel.tsx` holds `PanelSkeleton`, a panel section with its heading and lede bars and then its fields as blocks.

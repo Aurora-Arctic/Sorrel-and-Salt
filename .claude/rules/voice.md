@@ -32,8 +32,8 @@ Each of these has one home. Read it there.
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
+- **Spell out a negative contraction on the site**: "cannot", "did not", as the emails already do, since some readers misread "can't" as its opposite. A positive contraction such as "you'll" is fine. Five stay: the two FAQ questions in `src/db/seed/help-content/faq.ts`, `WRONG_PASSWORD` in `src/components/PasswordSection/two-factor.tsx`, `WRONG_CURRENT_PASSWORD` in `src/components/PasswordSection/index.tsx`, "If you can't scan it" in `two-factor.tsx`, and "can't" in `documents/code-of-ethics.md`.
 
 ## Sourced
 

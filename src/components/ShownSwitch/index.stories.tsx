@@ -13,7 +13,7 @@ export default meta;
 const COMMON: Pick<ShownSwitchProps, 'tip' | 'announcement' | 'accessibleName'> = {
   tip: (on) => (on ? 'Shown in the Compendium' : 'Hidden in the Compendium'),
   announcement: (on) =>
-    on ? 'Shown in the public compendium.' : 'Hidden from the public compendium.',
+    on ? 'Shown in the public Compendium.' : 'Hidden from the public Compendium.',
   accessibleName: 'Shown in Compendium: Testwort',
 };
 

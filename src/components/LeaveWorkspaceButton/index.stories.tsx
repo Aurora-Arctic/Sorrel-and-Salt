@@ -147,7 +147,7 @@ const OverviewPage = ({ role }: { role: Role }) => {
                 Ingredients
               </PendingLink>
               <span id="coven-contents-ingredients" className="admin-contents__description">
-                What the coven has in its cupboard, and what it can add from the compendium.
+                What the coven has in its cupboard, and what it can add from the Compendium.
               </span>
             </li>
             {canReadMembers && (

@@ -137,6 +137,7 @@ Read [grimoire.md](grimoire.md).
 - [m13.4-spell-workings](grimoire.md#a-working-is-the-record-of-one-making-in-three-tables) — A working records one making, in three tables.
 - [m13.14-autosave](grimoire.md#long-forms-autosave-and-edits-of-one-row-can-conflict) — Long forms autosave, and edits of one row can conflict.
 - [m13.17-new-spell-private](grimoire.md#a-new-spell-starts-private) — A new spell starts private.
+- [m17.54-spell-kind](grimoire.md#a-spell-has-a-kind-and-nothing-about-a-spell-assumes-a-jar) — A spell has a keeper-curated kind and is never assumed to be a jar; the plan is [m17.54-plan](m17.54-plan.md).
 - [mb.40-custom-spell-ingredients](grimoire.md#a-custom-one-off-spell-ingredient-is-a-row-in-spell_ingredients-not-a-table-of-its-own) — A one-off spell ingredient is a row in spell_ingredients.
 - [mb.121-workspace-ingredients-review](grimoire.md#design-review-of-the-workspace-ingredients-page) — Design review of the workspace ingredients page.
 - [mb.123-design-review-the-grimoire](grimoire.md#design-review-the-grimoire) — Design review of the grimoire.

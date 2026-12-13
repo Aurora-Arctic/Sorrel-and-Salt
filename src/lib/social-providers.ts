@@ -12,7 +12,7 @@ export const SOCIAL_PROVIDERS: readonly SocialProvider[] = [
 
 // Why a provider's button is greyed, on /sign-in and on the account page's
 // sign-in methods alike: this environment has no credentials for it.
-export const UNAVAILABLE_NOTE = "This sign-in method isn't available right now.";
+export const UNAVAILABLE_NOTE = 'This sign-in method is unavailable right now.';
 
 /** Its tables type the column as any string, so this is the check rather than a cast. */
 export function isRosterProvider(providerId: string): providerId is ProviderId {

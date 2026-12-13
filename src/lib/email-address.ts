@@ -16,6 +16,7 @@ const SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const EMAIL_MAX_LENGTH = 254;
 export const EMAIL_FORMAT_MESSAGE =
   'Enter an email address in the correct format, like name@example.com';
+export const PLACEHOLDER_ADDRESS_MESSAGE = 'That email address cannot receive mail';
 
 /** RFC 2606 reserves `.invalid`: a provider that shared no address is given one there. */
 export function isPlaceholderAddress(email: string): boolean {
@@ -28,8 +29,7 @@ export function validateEmailAddress(email: string): ValidationIssue | null {
   if (email.length > EMAIL_MAX_LENGTH || !SHAPE.test(email)) {
     return { path, message: EMAIL_FORMAT_MESSAGE };
   }
-  if (isPlaceholderAddress(email))
-    return { path, message: "That email address can't receive mail" };
+  if (isPlaceholderAddress(email)) return { path, message: PLACEHOLDER_ADDRESS_MESSAGE };
   return null;
 }
 

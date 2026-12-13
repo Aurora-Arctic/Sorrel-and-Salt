@@ -504,7 +504,7 @@ A `databaseHooks.user.create.after` hook in `src/lib/auth.ts`, beside the `befor
 #### Admin seats and the refusals
 
 - `user-role.ts` and `admin-role.ts`: in the same `withAudit` that sets `role = 'admin'`, insert or revive the demo steward seat (or promote an existing observer/practitioner row to `owner`). Demotion from admin, in the same write, sets the seat back to `viewer`. Making a curator changes nothing. No demo coven in the database: nothing to do.
-- `deleteWorkspace` refuses a `demo` row with an explaining error ("The demo coven can't be deleted"), not a bare `Forbidden`. Renaming is left as is.
+- `deleteWorkspace` refuses a `demo` row with an explaining error ("The demo coven cannot be deleted"), not a bare `Forbidden`. Renaming is left as is.
 - `removeMember` and `updateMemberRole` (member-role.ts) refuse a target of `BOOTSTRAP_USER_ID` with an explaining error: the system user is never a person, and its steward seat is what keeps the last-owner guard from ever binding a keeper.
 - `leaveWorkspace`, `assertMembership`, `membershipsOf`, invitations: unchanged. A keeper owner may invite into the demo coven; that is harmless.
 

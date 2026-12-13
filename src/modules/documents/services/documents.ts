@@ -14,14 +14,14 @@ import type { DocumentVersionSummary, PublishedDocument } from '../types';
 // These reads take no session: a signed-out reader sees what a member sees, and a draft or a deleted row is never answered.
 
 function toPublishedDocument(
-  document: { key: string; title: string; lede: string },
-  version: { number: number; body: string },
+  document: { key: string },
+  version: { number: number; title: string; lede: string; body: string },
   publishedAt: Date,
 ): PublishedDocument {
   return {
     key: document.key,
-    title: document.title,
-    lede: document.lede,
+    title: version.title,
+    lede: version.lede,
     number: version.number,
     body: version.body,
     publishedAt,

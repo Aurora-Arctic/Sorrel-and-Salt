@@ -9,10 +9,10 @@ import { makeIngredient, makeVariant } from '../../support/fixtures';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 
-// Tests `0146`, which shows each live, hidden compendium entry holding a category on itself or on a live form, because the seed sets `shown` only on insert.
+// Tests `0147`, which shows each live, hidden compendium entry holding a category on itself or on a live form, because the seed sets `shown` only on insert.
 // It matches by category presence, not a seed-key list. The test database is already migrated, so the statements run again over rows each case writes.
 
-const FILE = fromRoot('src/db/migrations/0146_compendium-show-categorised-live.sql');
+const FILE = fromRoot('src/db/migrations/0147_compendium-show-categorised-live.sql');
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -102,7 +102,7 @@ async function pairsOf(id: string) {
   return row;
 }
 
-describe('0146', () => {
+describe('0147', () => {
   it('shows a live, hidden entry with a category on itself', async () => {
     const id = await hiddenEntry('Fixture Entrywort', { categories: ['Protection'] });
     expect(await pairsOf(id)).toEqual({ on_entry: 1, on_form: 0 });

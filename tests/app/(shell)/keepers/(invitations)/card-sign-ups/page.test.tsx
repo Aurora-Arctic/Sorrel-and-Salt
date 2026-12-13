@@ -66,7 +66,7 @@ describe("/keepers/card-sign-ups' search", () => {
   itCutsALongSearch({
     open: async (query) => render(await ArrivalsPage({ searchParams: Promise.resolve({ query }) })),
     searched: queriesIn(listCardArrivals, countCardArrivals),
-    box: () => screen.getByRole('searchbox', { name: 'Name, Email or Batch' }),
+    box: () => screen.getByRole('searchbox', { name: 'Name, Email, or Batch' }),
   });
 });
 
@@ -104,7 +104,7 @@ describe('/keepers/card-sign-ups', () => {
     const sent = { query: 'wort' };
     expect(listCardArrivals).toHaveBeenCalledWith(ADMIN, sent, expect.anything());
     expect(countCardArrivals).toHaveBeenCalledWith(ADMIN, sent, undefined);
-    expect(screen.getByRole('searchbox', { name: 'Name, Email or Batch' })).toHaveValue('wort');
+    expect(screen.getByRole('searchbox', { name: 'Name, Email, or Batch' })).toHaveValue('wort');
   });
 
   describe("an account's name", () => {

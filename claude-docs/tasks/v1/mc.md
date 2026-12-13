@@ -1138,7 +1138,7 @@ The paths and line numbers below were read from `staging` at commit 8e5d190. Che
 4. **Three rules in `.claude/rules/components.md`, under "Copy".** `staging` already follows the first two and no rule states them:
    - A control's name is bold, not in quotation marks, where prose names a button, a field, or a section: "Choose Create Coven". Quotation marks are for words a page says. On a screen where the surrounding text cannot be bold, the name is plain text with its capitals.
    - Role names take a capital wherever a person reads them: Steward, Practitioner, Observer, Keeper, Curator.
-   - An FAQ question is written as the reader would ask it and may use a contraction. Its answer uses none.
+   - An FAQ question is written as the reader would ask it.
 
    The FAQ rule is repeated, or pointed to, in `claude-docs/components/help-pages.md` where the FAQ's question style is set out (line 58).
 
@@ -1209,7 +1209,6 @@ Each of these has one home. Read it there.
 
 - **Keep a sentence under 25 words, with one idea in it.**
 - **Use British spelling everywhere**: practise (verb), sceptical, centre, recognised.
-- **Contractions split by channel.** Documents, help answers, emails, and Compendium entries use none. A short screen message or a printed card may use one. Live card and screen text stays as it is.
 - **Use straight quotation marks** in documents and help entries.
 
 ## Sourced
@@ -1364,7 +1363,6 @@ A description is written fresh, in British spelling, in 100 to 250 words. It rep
 - Open with one plain sentence on what the sources mostly record the ingredient for.
 - From the second sentence, make the author the subject, with a plain verb: gives, calls, says, describes, adds, records, lists. The entry on tin writes "Cunningham gives tin to Jupiter and air and calls it projective".
 - Report a source's spell in the third person. Do not address the reader as "you", and do not give the steps as commands.
-- Use no contractions.
 - In a list of three or more, put a comma before the last "and" or "or". An older description gains the comma when that passage is next edited.
 - Describe a closed practice in its own people's words.
 
@@ -1380,13 +1378,13 @@ Sub page 3. Title "Write Help and Documents". Summary "Rules for help entries an
 ```markdown
 ## Help
 
-Write help to the reader as "you", and say what to do. Set each button and field name in bold. Use no contractions in an article or an answer.
+Write help to the reader as "you", and say what to do. Set each button and field name in bold.
 
-Write an FAQ question as the reader would ask it. A question may use a contraction, and it takes a capital only on its first word and on names. An article's title takes a capital on each main word.
+Write an FAQ question as the reader would ask it. A question takes a capital only on its first word and on names. An article's title takes a capital on each main word.
 
 ## Documents
 
-The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks and no contractions.
+The Terms of Use, the Disclaimer, the Code of Ethics, and the Privacy Policy are firm and plain. Do not soften a sentence in them, and keep whimsy out. Use straight quotation marks.
 
 A new version of a document can ask every account to agree again. So correct a capital or a comma in a document only when it is getting a new version for another reason.
 ```
@@ -1588,7 +1586,7 @@ The list comes from `scripts/compendium-uncategorised.ts` (MC.70), which prints 
 
 The entries the cited sources leave without a category then go to a browser session, which reads new works for them and records what each prints. The categories those records support are filed in this task too, under the same rules, and a new work is cited only once the owner approves it. **Waits on the owner** for the browser session's records.
 
-An entry the task gives a category is shown when the seed applies its marked update: an applied update shows a hidden entry that names a category (README, "Shown or hidden"). Migration `0146` shows, once, every live hidden entry that already holds a live category.
+An entry the task gives a category is shown when the seed applies its marked update: an applied update shows a hidden entry that names a category (README, "Shown or hidden"). Migration `0147` shows, once, every live hidden entry that already holds a live category.
 
 _Acceptance criteria:_
 
@@ -1597,7 +1595,7 @@ _Acceptance criteria:_
 - No entry gains a category from a common name, from a guess, or from a work the owner has not approved.
 - An entry with no such source is unchanged and stays hidden.
 - No entry's `approved` status or formal name changes.
-- An applied seed update shows a hidden entry whose file names a category, and never hides an entry; migration `0146` shows each live hidden entry holding a live category, counted as `0117` counts one.
+- An applied seed update shows a hidden entry whose file names a category, and never hides an entry; migration `0147` shows each live hidden entry holding a live category, counted as `0117` counts one.
 - Each edited file has `overwriteEditor: true`, and after the owner approves the PR the agent runs `npm run seed:mark` on each edited file and commits the marks, and the seed guard passes.
 - `npm run pre-commit` and `npm run lint` pass.
 
@@ -1692,7 +1690,6 @@ The rules it applies:
 - capital role names;
 - bold control names in help;
 - the Oxford comma;
-- no contractions where the channel allows none;
 - straight quotation marks in documents and help;
 - no exclamation marks;
 - British spelling.
@@ -1708,7 +1705,7 @@ A mechanical fix is made by Sonnet. A sentence that needs rewording, not a mecha
 _Acceptance criteria:_
 
 - A search over the covered paths finds no "invite-only" or "invite-gated", no lower-case role name, and no exclamation mark in text a person reads.
-- Every list of three or more in that text has the Oxford comma, help and documents hold no curly quotation marks, and the channels that allow no contraction hold none.
+- Every list of three or more in that text has the Oxford comma, and help and documents hold no curly quotation marks.
 - The three noticed items are changed as above.
 - The lines MC.66 wrote saying that existing text gains a rule "when that passage is next edited" are corrected for the text this task swept.
 - The PR body lists each help entry and document changed, for MC.71.
@@ -2211,6 +2208,28 @@ _Acceptance criteria:_
 - The beta recruitment kit and the social and announcement drafts are in a new folder, `claude-docs/brand/`, and its README says the folder is outside the rule that a doc holds only what a feature needs
 - Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
 - No fact is written in two places
+
+**MC.85 — Draft and Publish a Document's Title and Lede with Its Text** · 5h
+
+_Story:_ As a Keeper, I want to change a site document's title and lede in the same form as its text, saved and published with it, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
+
+`/keepers/documents/[key]` edits a document's text only, and only the text is versioned: the title and the lede (the line under the title) are on the `documents` row. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task makes each version hold its own title and lede, so the editor's one form drafts all three and Publish makes them live together. The owner chose to land the table change in this task's PR rather than in a table task of its own.
+
+_Acceptance criteria:_
+
+- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags the `SET NOT NULL`, so the migration carries its `.ack.md` sidecar
+- On `/keepers/documents/[key]` the **Title**, the **Lede** and the text are one form, with no save of their own
+- **Save Draft**, autosave and the save before **Publish** send the title, the lede and the text in one call, and a change to the title or lede alone enables **Save Draft** and starts autosave
+- A draft's title and lede never reach a reader; publishing copies the published version's title and lede onto the document in the same transaction, and the public page then shows them
+- **Restore Published Version** brings back the published title and lede with the text
+- An older version's page (such as `/terms/versions/[number]`) shows that version's own title and lede, not the document's current ones
+- `updateDocument` is removed (the service, its GraphQL mutation and input, and its repository writer), so publishing is the only way to change a live title; the owner's decision
+- A save against a stale revision is refused for the title and lede as it is for the text
+- A blank title or lede is refused on **Save Draft** with a field error, from the server's own rules, with no rule copied into the form
+- Leaving the page with an unsaved title or lede change asks first, as the document text does
+- A Curator and an account with no site role are refused by the draft mutation when they send a document's id directly
+- An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
+- The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 

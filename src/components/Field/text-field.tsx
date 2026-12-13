@@ -1,6 +1,6 @@
 'use client';
 
-import { type ChangeEvent, type FocusEvent, type ReactElement, useId } from 'react';
+import { type ChangeEvent, type FocusEvent, type ReactElement, useId, useState } from 'react';
 import {
   type FieldPath,
   type FieldValues,
@@ -66,7 +66,7 @@ export function TextField<V extends FieldValues = FieldValues>({
   ignorePasswordManagers,
   busy,
 }: TextFieldProps<V>): ReactElement {
-  const { register, setValue, getFieldState } = useFormContext<V>();
+  const { register, setValue, getFieldState, getValues } = useFormContext<V>();
   const countId = useId();
   // Off without a limit, so an uncapped field does not re-render on each key.
   const typed: unknown = useWatch<V>({ name, disabled: !limit });
@@ -100,8 +100,11 @@ export function TextField<V extends FieldValues = FieldValues>({
   });
   // The attribute, not register's `disabled`, which would drop the value from validation and sending. And
   // `aria-required`, not `required`, whose `:invalid` would mark an empty field before a save is tried.
+  const [saved] = useState<unknown>(() => getValues(name));
   const control = {
     id: field.controlId,
+    // Puts the saved text in the server's HTML; read once, so a later change is left to react-hook-form and the control stays uncontrolled.
+    defaultValue: typeof saved === 'string' ? saved : undefined,
     disabled,
     placeholder,
     ...browserAttributes({
