@@ -1,0 +1,2247 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flow A: Step by Step (mock)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@500;600;700&family=Lexend:wght@100..900&display=swap"
+    />
+    <style>
+      /* ---- copied from base.html (today's Edit Spell dialog) ---- */
+      :root {
+        color-scheme: light;
+        --font-body: 'Lexend', Verdana, Tahoma, 'Segoe UI', sans-serif;
+        --font-display:
+          'Cormorant Unicase', Garamond, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+          serif;
+        --surface-page: #efe9da;
+        --surface-card: #f9f5ea;
+        --text-primary: #23201a;
+        --text-muted: #5d5545;
+        --accent: #397511;
+        --accent-hover: #274f0c;
+        --secondary: #ba2b14;
+        --warning: #8a5a00;
+        --shadow-elevated: 0 20px 45px rgba(35, 32, 26, 0.18);
+        --shadow-floating: 0 2px 8px rgba(35, 32, 26, 0.18);
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.5rem;
+        --space-6: 2rem;
+        --radius-control: 0.333rem;
+        --radius-surface: 0.5rem;
+        --control-height: 2.78125rem;
+        --focus-ring: color-mix(in srgb, var(--text-primary) 85%, transparent);
+        --rule: color-mix(in srgb, var(--text-muted) 45%, transparent);
+      }
+      [data-theme='dark'] {
+        color-scheme: dark;
+        --surface-page: #14120e;
+        --surface-card: #1f1c16;
+        --text-primary: #ebe4d4;
+        --text-muted: #c0baac;
+        --accent: #88b669;
+        --accent-hover: #98c97a;
+        --secondary: #cb6e5f;
+        --warning: #d9a441;
+        --shadow-elevated: 0 20px 45px rgba(6, 5, 3, 0.8);
+        --shadow-floating: 0 2px 8px rgba(6, 5, 3, 0.8);
+        --focus-ring: color-mix(in srgb, var(--text-primary) 66.6%, transparent);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--surface-page);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        font-weight: 300;
+        padding: 0;
+        min-height: 100vh;
+      }
+      button {
+        font: inherit;
+        letter-spacing: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+      .modal {
+        background: var(--surface-card);
+        border-radius: var(--radius-surface);
+        box-shadow: var(--shadow-elevated);
+        padding: 1.5rem;
+        width: min(35rem, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: relative;
+      }
+      .modal-dialog__head {
+        display: grid;
+        gap: 0.25rem;
+        padding-bottom: 0.75rem;
+        padding-inline-end: 2.75rem;
+      }
+      .eyebrow {
+        line-height: 1.65;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0;
+      }
+      .modal-dialog__title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        font-size: clamp(1rem, 10.75vw, 2.15rem);
+        line-height: 1.15;
+        margin: 0;
+      }
+      .close-button {
+        position: absolute;
+        inset-block-start: 1.5rem;
+        inset-inline-end: 1.5rem;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+      }
+      .close-button svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+      svg.icon {
+        width: 1rem;
+        height: 1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-bottom: 1rem;
+      }
+      .toolbar__history {
+        margin-inline-start: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--text-muted);
+      }
+      .toolbar__history .sep {
+        width: 1px;
+        height: 1.25rem;
+        background: var(--rule);
+        margin-inline-end: 0.5rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        min-height: var(--control-height);
+        padding: 0.5rem 1.5rem;
+        border-radius: var(--radius-control);
+        border: 1.6px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        box-shadow: var(--shadow-floating);
+        cursor: pointer;
+        letter-spacing: 0.02em;
+      }
+      .btn:hover {
+        background: var(--accent);
+        color: var(--surface-page);
+      }
+      .btn--small {
+        gap: 0.5rem;
+        padding: 0 0.75rem;
+        border-width: 1px;
+        font-size: 0.8125rem;
+        min-block-size: 1.5rem;
+        min-height: 1.5rem;
+        white-space: nowrap;
+      }
+      .btn--quiet {
+        border-color: var(--rule);
+        background: var(--surface-card);
+        color: var(--text-primary);
+        box-shadow: none;
+      }
+      .btn--quiet:hover {
+        background: var(--surface-card);
+        color: var(--text-primary);
+        border-color: var(--text-muted);
+      }
+      .btn[aria-disabled='true'],
+      .btn[aria-disabled='true']:hover {
+        background: transparent;
+        border: 1.6px dashed var(--text-muted);
+        color: var(--text-muted);
+        opacity: 0.55;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+      .btn--icon {
+        width: var(--control-height);
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        color: var(--text-muted);
+      }
+      .btn--icon:hover {
+        background: transparent;
+        color: var(--text-primary);
+      }
+      .btn--icon svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+      .collapsible-section {
+        border-top: 1px solid var(--rule);
+        display: flex;
+        flex-direction: column;
+      }
+      .collapsible-section__head {
+        padding-block: 0.75rem;
+        display: flex;
+        gap: 0.25rem;
+        align-items: center;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: start;
+        cursor: pointer;
+        padding-inline: 0;
+      }
+      .collapsible-section__title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.2;
+      }
+      .collapsible-section__chevron {
+        margin-inline-start: auto;
+        width: 1rem;
+        height: 1rem;
+        color: var(--text-muted);
+      }
+      .collapsible-section__head[aria-expanded='true'] .collapsible-section__chevron {
+        transform: rotateX(180deg);
+      }
+      .collapsible-section__summary {
+        margin: 0;
+        padding-bottom: 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 300;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .collapsible-section__fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-block: 0.25rem 2rem;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-inline-size: 0;
+      }
+      .field__label-row {
+        display: flex;
+        gap: 0.25rem;
+        align-items: center;
+      }
+      .field__label {
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+      .field__hint {
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+        margin: 0;
+      }
+      .input,
+      .textarea {
+        width: 100%;
+        min-height: var(--control-height);
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--text-muted);
+        border-radius: var(--radius-control);
+        background: var(--surface-card);
+        color: var(--text-primary);
+        font: 400 1rem var(--font-body);
+        letter-spacing: 0.02em;
+      }
+      .textarea {
+        min-height: 6rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+      .input::placeholder,
+      .textarea::placeholder {
+        color: color-mix(in srgb, var(--text-muted) 85%, var(--surface-card));
+        opacity: 1;
+      }
+      .combobox {
+        position: relative;
+      }
+      .combobox .icon {
+        position: absolute;
+        inset-inline-end: 0.75rem;
+        top: 50%;
+        translate: 0 -50%;
+        color: var(--text-muted);
+      }
+      .infotip {
+        color: var(--text-muted);
+        display: inline-flex;
+      }
+      .infotip svg {
+        width: 1rem;
+        height: 1rem;
+      }
+      .jar-details {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .jar-details__wax {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .jar-details__wax .field {
+        flex: 1;
+      }
+      .spell-jar {
+        inline-size: 4rem;
+        align-self: stretch;
+        min-block-size: var(--control-height);
+        flex: none;
+      }
+      .spell-jar svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .jar-shelf__glass,
+      .jar-shelf__lid {
+        fill: none;
+        stroke: var(--text-muted);
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .jar-shelf__facet {
+        fill: none;
+        stroke: var(--text-muted);
+        stroke-width: 1;
+        opacity: 0.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .jar-shelf__cork {
+        fill: color-mix(in srgb, var(--text-primary) 35%, transparent);
+        stroke: var(--text-muted);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+      }
+      .jar-shelf__dot {
+        fill: var(--text-muted);
+        opacity: 0.7;
+      }
+      .spell-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .spell-steps__head {
+        padding-bottom: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .spell-steps__title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      .spell-steps__summary {
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+      .spell-step {
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-surface);
+        padding: 0.875rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .spell-step__line {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .spell-step__grip {
+        width: 0.5rem;
+        height: 1rem;
+        color: var(--text-muted);
+        flex: none;
+      }
+      .spell-step__no {
+        font-weight: 400;
+      }
+      .form-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: none;
+        stroke: var(--text-muted);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .spell-step__name {
+        font-weight: 500;
+        flex: 1;
+      }
+      .spell-step__tools {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        color: var(--text-muted);
+      }
+      .spell-step__tools .edit {
+        color: var(--accent);
+      }
+      .spell-step__amount {
+        padding-inline-start: 2.75rem;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+      .spell-steps__add {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.75rem;
+        row-gap: 0.5rem;
+        align-items: end;
+      }
+      .btn--outline-add {
+        box-shadow: none;
+      }
+      .panel-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+      .spell-builder__footer {
+        border-top: 1px solid var(--rule);
+        padding-top: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-inline-size: 13rem;
+      }
+      .switch__track {
+        width: 2.75rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        background: transparent;
+        border: 1px solid var(--text-muted);
+        position: relative;
+        flex: none;
+      }
+      .switch__track::after {
+        content: '';
+        position: absolute;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background: var(--text-muted);
+        top: 0.2rem;
+        left: 0.2rem;
+      }
+      .switch--on .switch__track {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .switch--on .switch__track::after {
+        background: var(--surface-page);
+        translate: 1.25rem 0;
+      }
+      .switch__text {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      .switch__text small {
+        font-size: 0.8125rem;
+        font-weight: 300;
+        color: var(--text-muted);
+      }
+      .bin {
+        margin-inline-start: auto;
+        color: var(--text-muted);
+      }
+
+      /* ---- new: toolbar history as real buttons ---- */
+      .history-btn {
+        width: 1.5rem;
+        height: 1.5rem;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 0;
+        border-radius: var(--radius-control);
+        cursor: pointer;
+      }
+      .history-btn[aria-disabled='true'] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .history-btn:not([aria-disabled='true']) {
+        color: var(--text-primary);
+      }
+
+      /* ---- new: the `tiles` layout of RadioGroupField ---- */
+      .radio-tiles {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-inline-size: 0;
+      }
+      .radio-tiles__legend {
+        padding: 0;
+        margin-block-end: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+      .radio-tiles__note {
+        margin-block-end: 0.75rem;
+      }
+      .radio-tiles__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 0.5rem;
+      }
+      .radio-tile {
+        position: relative;
+        display: block;
+        cursor: pointer;
+      }
+      .radio-tile input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .radio-tile__face {
+        block-size: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 0.125rem 0.375rem;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-control);
+        background: var(--surface-card);
+        text-align: center;
+      }
+      .radio-tile:hover .radio-tile__face {
+        border-color: var(--text-muted);
+      }
+      .radio-tile__ring {
+        position: absolute;
+        inset-block-start: 0.375rem;
+        inset-inline-start: 0.375rem;
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+        border: 1px solid var(--text-muted);
+        background: var(--surface-card);
+      }
+      .radio-tile__drawing {
+        inline-size: 2.75rem;
+        block-size: 2.292rem;
+        flex: none;
+      }
+      .radio-tile__drawing svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      .radio-tile__label {
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        min-block-size: 2.5em;
+        display: flex;
+        align-items: center;
+        overflow-wrap: anywhere;
+      }
+      .radio-tile input:checked + .radio-tile__face {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+        background: color-mix(in srgb, var(--accent) 9%, var(--surface-card));
+      }
+      .radio-tile input:checked + .radio-tile__face .radio-tile__ring {
+        border-color: var(--accent);
+        background: radial-gradient(circle, var(--accent) 0 45%, var(--surface-card) 50%);
+      }
+      .radio-tile input:checked + .radio-tile__face .radio-tile__label {
+        font-weight: 500;
+      }
+      .radio-tile input:focus-visible + .radio-tile__face {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      /* ---- new: the picker folded to its choice ---- */
+      .kind-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .kind-field__row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-block-size: var(--control-height);
+      }
+      .kind-drawing {
+        inline-size: 4rem;
+        block-size: 3.333rem;
+        flex: none;
+      }
+      .kind-drawing svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      .kind-field__name {
+        font-size: 1rem;
+        font-weight: 400;
+      }
+      .kind-field__row .btn {
+        margin-inline-start: auto;
+      }
+      .kind-note {
+        margin-block-start: -0.75rem;
+      }
+      .kind-note b {
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      /* ---- new: empty state of the steps ---- */
+      .spell-steps__empty {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+      .spell-steps__empty strong {
+        display: block;
+        font-weight: 400;
+        color: var(--text-primary);
+      }
+
+      /* ---- new: the stepper (flow A) ---- */
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 1rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .steps__item {
+        position: relative;
+      }
+      .steps__item + .steps__item::before {
+        content: '';
+        position: absolute;
+        inset-block-start: calc(0.25rem + 0.75rem);
+        inset-inline: calc(-50% + 1.125rem) calc(50% + 1.125rem);
+        block-size: 1px;
+        background: var(--rule);
+      }
+      .steps__btn {
+        width: 100%;
+        min-block-size: var(--control-height);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 400;
+        cursor: pointer;
+        border-radius: var(--radius-control);
+      }
+      .steps__no {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        border: 1px solid var(--text-muted);
+        display: grid;
+        place-items: center;
+        font-weight: 500;
+        background: var(--surface-card);
+        position: relative;
+      }
+      .steps__btn[aria-current='step'] {
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+      .steps__btn[aria-current='step'] .steps__no {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--surface-page);
+      }
+      .step-head {
+        border-top: 1px solid var(--rule);
+        padding-block: 0.75rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .step-head:focus {
+        outline: none;
+      }
+      .step-head__aside {
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 300;
+        color: var(--text-muted);
+      }
+      .step-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-block: 0.25rem 2rem;
+      }
+      .steps-footer__nav {
+        margin-inline-start: auto;
+        display: flex;
+        gap: 0.75rem;
+      }
+      .btn--solid {
+        background: var(--accent);
+        color: var(--surface-page);
+      }
+      .btn--solid:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      /* ---- new: the chooser (flow C) ---- */
+      .chooser {
+        border-top: 1px solid var(--rule);
+        padding-block: 1rem 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .chooser__or {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .chooser__or-word {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      /* ---- whimsy: small motion, all of it off under reduced motion ---- */
+      /* Each kind's drawing plays once when its tile is picked and when it appears beside the fields
+   (.kind-fresh). Every animation ends at rest inside five seconds, so none needs a pause control.
+   Pure CSS: nothing waits on it. */
+      @media (prefers-reduced-motion: no-preference) {
+        [class*='kd-'] {
+          transform-box: fill-box;
+          transform-origin: 50% 100%;
+        }
+        .kd-swing,
+        .kd-sag,
+        .kd-drip,
+        .kd-drop {
+          transform-origin: 50% 0;
+        }
+        .kd-swing--tl {
+          transform-origin: 0 0;
+        }
+        .kd-swing--bl,
+        .kd-grind {
+          transform-origin: 0 100%;
+        }
+        .kd-bob,
+        .kd-bubble,
+        .kd-turn,
+        .kd-puff {
+          transform-origin: 50% 50%;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-flame {
+          animation: kd-flicker 3.6s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-drip {
+          animation: kd-drip 3.6s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-swing {
+          animation: kd-swing 3.4s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-rock {
+          --a: 8deg;
+          animation: kd-swing 2.6s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-sag {
+          animation: kd-sag 2.6s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-lid {
+          animation: kd-lid 1.6s ease-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-cork {
+          animation: kd-cork 1.8s ease-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-plump {
+          animation: kd-plump 1.8s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-bow {
+          animation: kd-bow 2s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-smoke {
+          stroke-dasharray: 1 3;
+          animation:
+            kd-draw 2.4s ease-out var(--w, 0s) 1 backwards,
+            kd-drift 4.2s ease-in-out var(--w, 0s) 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-draw {
+          stroke-dasharray: 1 3;
+          animation: kd-draw var(--d, 1s) ease-out var(--w, 0s) 1 backwards;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-bob {
+          animation: kd-bob 3.2s ease-in-out var(--w, 0s) 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-bubble {
+          animation: kd-bubble 2.8s ease-in var(--w, 0s) 1 backwards;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-drop {
+          animation: kd-drop 3s ease-in 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-grind {
+          animation: kd-grind 2.8s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-puff {
+          animation: kd-puff 2s ease-out var(--w, 0s) 1 backwards;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-turn {
+          animation: kd-turn 2.4s ease-in-out 1;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-blink {
+          animation: kd-blink 1.6s ease-in-out var(--w, 0s) 1;
+        }
+      }
+      .kd-swing {
+        --a: 9deg;
+      }
+      @keyframes kd-flicker {
+        8% {
+          transform: scale(0.9, 1.15) skewX(-9deg);
+        }
+        16% {
+          transform: scale(1.06, 0.92) skewX(6deg);
+        }
+        26% {
+          transform: scale(0.93, 1.12) skewX(-13deg);
+        }
+        38% {
+          transform: scale(1.04, 0.96) skewX(9deg);
+        }
+        50% {
+          transform: scale(0.92, 1.14) skewX(-7deg);
+        }
+        62% {
+          transform: scale(1.03, 0.97) skewX(10deg);
+        }
+        74% {
+          transform: scale(0.97, 1.06) skewX(-5deg);
+        }
+        87% {
+          transform: scale(1.01, 0.99) skewX(3deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @keyframes kd-drip {
+        60% {
+          transform: scaleY(1.55);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+      @keyframes kd-swing {
+        12% {
+          transform: rotate(var(--a));
+        }
+        30% {
+          transform: rotate(calc(var(--a) * -0.7));
+        }
+        48% {
+          transform: rotate(calc(var(--a) * 0.45));
+        }
+        66% {
+          transform: rotate(calc(var(--a) * -0.25));
+        }
+        82% {
+          transform: rotate(calc(var(--a) * 0.1));
+        }
+        100% {
+          transform: rotate(0);
+        }
+      }
+      @keyframes kd-sag {
+        15% {
+          transform: scaleY(1.3);
+        }
+        35% {
+          transform: scaleY(0.82);
+        }
+        55% {
+          transform: scaleY(1.14);
+        }
+        75% {
+          transform: scaleY(0.95);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+      @keyframes kd-lid {
+        0% {
+          transform: translateY(-4px) rotate(-7deg);
+        }
+        40% {
+          transform: translateY(0) rotate(3deg);
+        }
+        60% {
+          transform: translateY(-1px) rotate(-2deg);
+        }
+        80% {
+          transform: translateY(0) rotate(1deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @keyframes kd-cork {
+        0% {
+          transform: translateY(-5px) rotate(-16deg);
+        }
+        35% {
+          transform: translateY(0) rotate(7deg);
+        }
+        55% {
+          transform: translateY(-1.5px) rotate(-4deg);
+        }
+        75% {
+          transform: translateY(0) rotate(2deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @keyframes kd-plump {
+        25% {
+          transform: scale(1.06, 0.95);
+        }
+        50% {
+          transform: scale(0.97, 1.04);
+        }
+        75% {
+          transform: scale(1.02, 0.99);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @keyframes kd-bow {
+        0% {
+          transform: scale(1.4);
+        }
+        45% {
+          transform: scale(0.9);
+        }
+        65% {
+          transform: scale(1.07);
+        }
+        82% {
+          transform: scale(0.98);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes kd-draw {
+        from {
+          stroke-dashoffset: 1.02;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes kd-drift {
+        0% {
+          transform: translate(0, 1.5px);
+        }
+        55% {
+          transform: translate(0.9px, -1.2px);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+      @keyframes kd-bob {
+        15% {
+          transform: translateY(-1.4px) rotate(-9deg);
+        }
+        35% {
+          transform: translateY(0.8px) rotate(6deg);
+        }
+        55% {
+          transform: translateY(-0.8px) rotate(-4deg);
+        }
+        75% {
+          transform: translateY(0.4px) rotate(2deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @keyframes kd-bubble {
+        0% {
+          transform: translateY(3px) scale(0.4);
+          opacity: 0;
+        }
+        25% {
+          opacity: 0.55;
+        }
+        70% {
+          transform: translateY(-2px) scale(1.1);
+          opacity: 0.55;
+        }
+        80% {
+          transform: translateY(-2px) scale(1.4);
+          opacity: 0;
+        }
+        90% {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        100% {
+          transform: none;
+          opacity: 0.55;
+        }
+      }
+      @keyframes kd-drop {
+        12% {
+          transform: scale(1.12, 0.94);
+        }
+        26% {
+          transform: translateY(0);
+        }
+        60% {
+          transform: translateY(13px);
+          opacity: 1;
+        }
+        64% {
+          transform: translateY(14px) scale(1.5, 0.4);
+          opacity: 0;
+        }
+        65% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes kd-grind {
+        15% {
+          transform: rotate(-9deg);
+        }
+        32% {
+          transform: rotate(6deg);
+        }
+        49% {
+          transform: rotate(-7deg);
+        }
+        66% {
+          transform: rotate(4deg);
+        }
+        83% {
+          transform: rotate(-3deg);
+        }
+        100% {
+          transform: rotate(0);
+        }
+      }
+      @keyframes kd-puff {
+        0% {
+          transform: translateY(4px);
+          opacity: 0;
+        }
+        45% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: none;
+          opacity: 0.7;
+        }
+      }
+      @keyframes kd-turn {
+        to {
+          transform: rotate(60deg);
+        }
+      }
+      @keyframes kd-blink {
+        35% {
+          opacity: 0.12;
+        }
+        70% {
+          opacity: 0.7;
+        }
+      }
+      .steps-footer {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .toolbar--bare {
+        justify-content: flex-end;
+      }
+      body.shot *,
+      body.shot *::before,
+      body.shot *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      /* ---- page frame and reviewer strip: NOT part of the app ---- */
+      .stage {
+        display: flex;
+        justify-content: center;
+        padding: 2rem 0;
+      }
+      @media (max-width: 35rem) {
+        .stage {
+          padding: 0;
+        }
+      }
+      @media (max-width: 30rem) {
+        .stage {
+          padding: clamp(1rem, 5vmin, 3rem);
+        }
+        .spell-steps__add {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .spell-steps__add .btn {
+          border-style: dashed;
+          background: transparent;
+        }
+      }
+      .review {
+        font:
+          12px/1.45 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: 0;
+        background: #1b2733;
+        color: #fff;
+        padding: 8px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border-bottom: 3px dashed #ffb000;
+      }
+      .review__row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .review__tag {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #ffb000;
+      }
+      .review button {
+        font: inherit;
+        color: #fff;
+        background: transparent;
+        border: 1px solid #8fa3b5;
+        border-radius: 3px;
+        padding: 3px 8px;
+        cursor: pointer;
+        min-height: 24px;
+      }
+      .review button[aria-pressed='true'] {
+        background: #fff;
+        color: #1b2733;
+      }
+      .review label {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .review__caption {
+        margin: 0;
+      }
+      .review__sep {
+        opacity: 0.5;
+      }
+      body.shot .review__row--controls {
+        display: none;
+      }
+      .placeholder-note {
+        font:
+          13px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: 0;
+        color: #1b2733;
+        background: #fff;
+        border: 2px dashed #1b2733;
+        border-radius: 4px;
+        padding: 16px;
+        max-width: 30rem;
+        margin: 1.5rem;
+      }
+
+      /* A tile is too small for every needle: the finer ones show only in the larger drawing. */
+      .radio-tile .kd-fine {
+        display: none;
+      }
+
+      /* Knot Magic: the four ends draw outward a little, the knot snugs up, then settles. */
+      @media (prefers-reduced-motion: no-preference) {
+        .kd-snug {
+          transform-origin: 50% 50%;
+        }
+        :is(.radio-tile input:checked + .radio-tile__face, .kind-fresh) .kd-snug {
+          animation: kd-snug 2.5s ease-in-out 1;
+        }
+      }
+      @keyframes kd-snug {
+        35% {
+          transform: scale(1.07, 0.9);
+        }
+        60% {
+          transform: scale(0.985, 1.02);
+        }
+        80% {
+          transform: scale(1.01, 0.995);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="review" id="review" aria-label="Reviewer strip, not part of the app"></div>
+    <main class="stage" id="stage"></main>
+    <script>
+      /* The kind drawings for flow A, drawn once. Outline only: viewBox 0 0 48 40, muted 1.2 stroke.
+   Each label is written here and nowhere else. `wax` marks the kinds that show Seal Wax;
+   `colour` is the label of the colour field on the candle and cord kinds.
+   The kd-* classes are hooks for the small animations in shared.css. */
+      const G = 'class="jar-shelf__glass"';
+      const F = 'class="jar-shelf__facet"';
+      const C = 'class="jar-shelf__cork"';
+      const L = 'class="jar-shelf__lid"';
+      const D = 'class="jar-shelf__dot"';
+      const flame = (x, tipY, baseY, lean) => {
+        const hgt = baseY - tipY,
+          w = hgt * 0.36;
+        const d = `M${x} ${tipY}c${w * 0.72} ${hgt * 0.32} ${w} ${hgt * 0.49} ${w} ${hgt * 0.64}a${w} ${w} 0 0 1 ${-2 * w} 0c0 ${-hgt * 0.15} ${w * 0.28} ${-hgt * 0.32} ${w} ${-hgt * 0.64}z`;
+        return `<g transform="rotate(${lean} ${x} ${baseY})"><path class="jar-shelf__glass kd-flame" d="${d}"/></g>`;
+      };
+      /* A wisp of smoke or steam: it draws itself upward, then drifts. `wait` staggers a second wisp. */
+      const wisp = (d, wait = 0, faint = false) =>
+        `<path class="jar-shelf__${faint ? 'facet' : 'glass'} kd-smoke" pathLength="1" style="--w:${wait}s" d="${d}"/>`;
+      const bubble = (cx, cy, r, wait) =>
+        `<circle class="jar-shelf__facet kd-bubble" style="--w:${wait}s" cx="${cx}" cy="${cy}" r="${r}"/>`;
+
+      const thinWisp = (d) =>
+        `<path class="jar-shelf__glass kd-smoke" pathLength="1" style="--w:0s;stroke-width:.9" d="${d}"/>`;
+      const r2 = (n) => Math.round(n * 100) / 100;
+
+      /* A stem with pairs of short strokes angled toward its tip: lavender buds, or the needles of a conifer twig. */
+      const sprig = (x0, y0, x1, y1, from, n, len) => {
+        const dx = x1 - x0,
+          dy = y1 - y0,
+          l = Math.hypot(dx, dy),
+          ux = dx / l,
+          uy = dy / l;
+        let d = `M${x0} ${y0}L${x1} ${y1}`;
+        for (let i = 0; i < n; i++)
+          for (const s of [1, -1]) {
+            const t = from + (1 - from) * (i / n);
+            d += `M${r2(x0 + dx * t)} ${r2(y0 + dy * t)}l${r2((ux - s * uy) * 0.7 * len)} ${r2((uy + s * ux) * 0.7 * len)}`;
+          }
+        return `<path ${G} d="${d}"/>`;
+      };
+      const lavender = (x0, y0, x1, y1) => sprig(x0, y0, x1, y1, 0.5, 3, 1.8);
+      const leaf = (x, y, deg, len) =>
+        `<path ${G} transform="translate(${x} ${y}) rotate(${deg})" d="M0 0c${r2(len * 0.3)} ${r2(-len * 0.34)} ${r2(len * 0.72)} ${r2(-len * 0.3)} ${len} 0c${r2(-len * 0.28)} ${r2(len * 0.3)} ${r2(-len * 0.7)} ${r2(len * 0.34)} ${-len} 0z"/>`;
+
+      /* ---- options the owner is choosing between; option 1 of each is the one the mock uses ---- */
+      const pouch = `<path ${G} d="M20 21c-3 2.200-4.500 5.500-4.500 9c0 5.500 3 9 8.500 9s8.500-3.500 8.500-9c0-3.500-1.500-6.800-4.500-9"/><path ${G} d="M20 21c.6-1.600.1-3-1.300-4.300c1.500.6 2.700.5 3.600-.5c1 1 2.400 1 3.400 0c.9 1 2.100 1.100 3.600.5c-1.400 1.300-1.900 2.700-1.300 4.300"/><path ${G} d="M24 22.300c-2.200-2.400-6.800-2.700-6.600-.4c.2 2 4.400 1.600 6.600.4z"/><path ${G} d="M24 22.300c2.200-2.400 6.800-2.700 6.600-.4c-.2 2-4.400 1.600-6.600.4z"/><path ${G} d="M23.500 23l-1.700 4.300M24.500 23l1.700 4.300"/>`;
+      const SACHET = [
+        /* 1: the round pouch hanging from a small hook by its drawstring loop; it sways and comes to rest */
+        `<path ${G} d="M25.600.800v2.400a1.600 1.600 0 0 1-3.200 0"/><g class="kd-swing" style="--a:7deg"><path ${G} d="M24 4.200L22.400 17.400M24 4.200L25.600 17.400"/><g transform="translate(0 .6)">${lavender(21.4, 16.6, 16.6, 8)}${lavender(26.6, 16.6, 31, 9.5)}${pouch}</g></g>`,
+        /* 2: the round pouch standing; its lavender stems settle */
+        `<g class="kd-rock">${lavender(23, 16.4, 21.4, 5)}${lavender(25.2, 16.4, 27.4, 8.5)}</g>${pouch}`,
+      ];
+      /* The chosen Knot Magic drawing: a carrick bend, two cords interlaced with four ends. The strand underneath is broken by a small gap.
+   kd-snug draws the ends outward a little, so the knot snugs up and settles. */
+      const KNOT_MAGIC = `<g class="kd-snug"><path ${G} d="M2 13C2.24 13.03 2.95 13.11 3.42 13.19C3.89 13.26 4.35 13.36 4.82 13.46C5.28 13.57 5.74 13.69 6.2 13.83C6.65 13.97 7.11 14.12 7.55 14.29C8 14.45 8.44 14.64 8.87 14.83C9.31 15.03 9.73 15.24 10.16 15.46C10.58 15.68 10.99 15.91 11.4 16.16C11.81 16.4 12.21 16.66 12.61 16.93C13 17.19 13.39 17.47 13.77 17.75C14.15 18.04 14.71 18.48 14.9 18.63M18.01 21.47C18.19 21.65 18.7 22.19 19.04 22.56C19.38 22.93 19.72 23.31 20.05 23.68C20.39 24.06 20.72 24.43 21.05 24.81C21.39 25.18 21.73 25.55 22.07 25.92C22.42 26.28 22.76 26.64 23.12 26.99C23.48 27.34 23.85 27.69 24.23 28.01C24.62 28.33 25.01 28.65 25.43 28.93C25.84 29.21 26.27 29.48 26.72 29.7C27.17 29.91 27.64 30.11 28.12 30.24C28.6 30.37 29.11 30.45 29.6 30.48C30.1 30.51 30.61 30.49 31.11 30.43C31.6 30.37 32.1 30.27 32.58 30.12C33.06 29.98 33.53 29.78 33.97 29.56C34.42 29.33 34.85 29.07 35.26 28.77C35.66 28.48 36.04 28.15 36.4 27.79C36.75 27.44 37.21 26.84 37.37 26.65M39.14 22.87C39.19 22.61 39.36 21.86 39.42 21.34C39.48 20.83 39.5 20.31 39.49 19.8C39.48 19.28 39.44 18.76 39.36 18.26C39.29 17.75 39.18 17.24 39.03 16.74C38.89 16.25 38.71 15.76 38.5 15.29C38.29 14.82 38.04 14.36 37.76 13.93C37.49 13.5 37.18 13.07 36.84 12.69C36.5 12.3 36.13 11.93 35.74 11.6C35.34 11.27 34.92 10.97 34.47 10.71C34.03 10.45 33.56 10.23 33.07 10.05C32.59 9.87 32.09 9.74 31.58 9.64C31.08 9.55 30.55 9.5 30.04 9.5C29.53 9.51 29 9.56 28.5 9.67C28 9.78 27.51 9.95 27.04 10.16C26.57 10.36 25.91 10.78 25.68 10.9M22.47 13.66C22.3 13.84 21.78 14.39 21.44 14.76C21.1 15.13 20.77 15.51 20.43 15.89C20.1 16.26 19.77 16.64 19.43 17.01C19.09 17.39 18.75 17.76 18.41 18.12C18.06 18.49 17.71 18.85 17.35 19.2C16.99 19.55 16.62 19.89 16.24 20.23C15.87 20.56 15.48 20.89 15.09 21.21C14.71 21.53 14.31 21.84 13.91 22.15C13.51 22.45 13.1 22.74 12.68 23.02C12.26 23.31 11.62 23.7 11.41 23.84M7.64 25.68C7.41 25.76 6.73 26.01 6.27 26.15C5.8 26.29 5.34 26.42 4.86 26.53C4.39 26.64 3.92 26.73 3.44 26.81C2.96 26.89 2.24 26.97 2 27M46 13C45.76 13.03 45.04 13.11 44.56 13.19C44.08 13.27 43.61 13.36 43.14 13.47C42.66 13.58 42.2 13.71 41.73 13.85C41.27 13.99 40.59 14.24 40.36 14.32M36.59 16.16C36.38 16.3 35.74 16.69 35.32 16.98C34.9 17.26 34.49 17.55 34.09 17.85C33.69 18.16 33.29 18.47 32.91 18.79C32.52 19.11 32.13 19.44 31.76 19.77C31.38 20.11 31.01 20.45 30.65 20.8C30.29 21.15 29.94 21.51 29.59 21.88C29.25 22.24 28.91 22.61 28.57 22.99C28.23 23.36 27.9 23.74 27.57 24.11C27.23 24.49 26.9 24.87 26.56 25.24C26.22 25.61 25.7 26.16 25.53 26.34M22.32 29.1C22.09 29.22 21.43 29.64 20.96 29.84C20.49 30.05 20 30.22 19.5 30.33C19 30.44 18.47 30.49 17.96 30.5C17.45 30.5 16.92 30.45 16.42 30.36C15.91 30.26 15.41 30.13 14.93 29.95C14.44 29.77 13.97 29.55 13.53 29.29C13.08 29.03 12.66 28.73 12.26 28.4C11.87 28.07 11.5 27.7 11.16 27.31C10.82 26.93 10.51 26.5 10.24 26.07C9.96 25.64 9.71 25.18 9.5 24.71C9.29 24.24 9.11 23.75 8.97 23.26C8.82 22.76 8.71 22.25 8.64 21.74C8.56 21.24 8.52 20.72 8.51 20.2C8.5 19.69 8.52 19.17 8.58 18.66C8.64 18.14 8.81 17.39 8.86 17.13M10.63 13.35C10.79 13.16 11.25 12.56 11.6 12.21C11.96 11.85 12.34 11.52 12.74 11.23C13.15 10.93 13.58 10.67 14.03 10.44C14.47 10.22 14.94 10.02 15.42 9.88C15.9 9.73 16.4 9.63 16.89 9.57C17.39 9.51 17.9 9.49 18.4 9.52C18.89 9.55 19.4 9.63 19.88 9.76C20.36 9.89 20.83 10.09 21.28 10.3C21.73 10.52 22.16 10.79 22.57 11.07C22.99 11.35 23.38 11.67 23.77 11.99C24.15 12.31 24.52 12.66 24.88 13.01C25.24 13.36 25.58 13.72 25.93 14.08C26.27 14.45 26.61 14.82 26.95 15.19C27.28 15.57 27.61 15.94 27.95 16.32C28.28 16.69 28.62 17.07 28.96 17.44C29.3 17.81 29.81 18.35 29.99 18.53M33.1 21.37C33.29 21.52 33.85 21.96 34.23 22.25C34.61 22.53 35 22.81 35.39 23.07C35.79 23.34 36.19 23.6 36.6 23.84C37.01 24.09 37.42 24.32 37.84 24.54C38.27 24.76 38.69 24.97 39.13 25.17C39.56 25.36 40 25.55 40.45 25.71C40.89 25.88 41.35 26.03 41.8 26.17C42.26 26.31 42.72 26.43 43.18 26.54C43.65 26.64 44.11 26.74 44.58 26.81C45.05 26.89 45.76 26.97 46 27"/></g>`;
+      /* The chosen Incense drawing: a stick leaning from a tray, smoke from its tip. */
+      const INCENSE = `${wisp('M33 11c-3-2.400 3-4.200 0-6.800c-2.200-2 .2-4.600 2.200-3.400')}<path ${G} d="M10.500 36L33 13"/><path ${G} style="stroke-width:2.6" d="M18 28.300L32.200 13.800"/><circle ${D} cx="33" cy="13" r="1.300"/><path ${G} d="M5 36h38l-3 4H8z"/><path ${F} d="M13.500 36.100l1.800-.1M16.500 35.900l1.400.2"/>`;
+      /* A bundle of conifer twigs standing upright, tied round the middle with twine, bare cut stems below the tie. */
+      const firBundle = `${sprig(23, 27.5, 17, 10.5, 0.38, 3, 4)}${sprig(24, 27.5, 24, 8.5, 0.3, 4, 4)}${sprig(25, 27.5, 31, 10.5, 0.38, 3, 4)}<path ${G} d="M23 31.500l-.8 7.300M24 31.500v7.800M25 31.500l.8 7.300"/><rect ${G} x="21" y="27.300" width="6" height="4.400" rx="1"/><path ${F} d="M21.600 28.800h4.800M21.600 30.200h4.800"/><path ${G} d="M27 29.500c1.800.2 2.900 1.200 3.300 2.900"/>`;
+      const SMOKE = [
+        /* 1: three conifer twigs tied upright, smoke from the middle tip */
+        `${thinWisp('M24 7.200c-1.600-1.200 1.600-2.200 0-3.500c-.9-.8-.4-1.800.5-1.600')}${firBundle}`,
+        /* 2: the same tied bundle at a slight angle */
+        `${thinWisp('M29.500 8c-1.600-1.200 1.600-2.200 0-3.500c-.9-.8-.4-1.800.5-1.600')}<g transform="rotate(20 24 24)">${firBundle}</g>`,
+        /* 3: a looser bundle, three separate sprigs crossing at the tie */
+        `${thinWisp('M24 5.300c-1.400-1 1.400-1.900 0-3c-.8-.7-.3-1.500.4-1.400')}${sprig(24.76, 25.3, 32.5, 9, 0.25, 3, 4)}${sprig(23.24, 25.3, 15.5, 9, 0.25, 3, 4)}${sprig(24, 25.3, 24, 6.5, 0.2, 4, 4)}<path ${G} d="M18.500 38.500L23.100 28.800M29.500 38.500L24.900 28.800M24 39.300V28.700"/><rect ${G} x="21.500" y="25.300" width="5" height="3.400" rx="1"/><path ${G} d="M26.500 27c1.800.3 2.800 1.300 3.100 3M21.500 27c-1.600.5-2.400 1.600-2.500 3.200"/>`,
+      ];
+      /* Round four. A conifer twig whose needles can sit on one side only, so twigs packed side by side stay readable. */
+      const twig = (x0, y0, x1, y1, from, n, len, sides = [1, -1]) => {
+        const dx = x1 - x0,
+          dy = y1 - y0,
+          l = Math.hypot(dx, dy),
+          ux = dx / l,
+          uy = dy / l;
+        let d = `M${r2(x0)} ${r2(y0)}L${r2(x1)} ${r2(y1)}`;
+        for (let i = 0; i < n; i++)
+          for (const s of sides) {
+            const t = from + (1 - from) * (i / n);
+            d += `M${r2(x0 + dx * t)} ${r2(y0 + dy * t)}l${r2((ux - s * uy) * 0.7 * len)} ${r2((uy + s * ux) * 0.7 * len)}`;
+          }
+        return `<path ${G} d="${d}"/>`;
+      };
+      /* A twig leaving (x, y) at an angle from upright. */
+      const fan = (x, y, deg, L, from, n, len, sides) =>
+        twig(
+          x,
+          y,
+          x + L * Math.sin((deg * Math.PI) / 180),
+          y - L * Math.cos((deg * Math.PI) / 180),
+          from,
+          n,
+          len,
+          sides,
+        );
+      const twine = (x, y, w, h) =>
+        `<rect ${G} x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/><path ${F} d="M${r2(x + 0.6)} ${r2(y + h / 3)}h${r2(w - 1.2)}M${r2(x + 0.6)} ${r2(y + (2 * h) / 3)}h${r2(w - 1.2)}"/>`;
+      const SMOKE4 = [
+        /* 1: five twigs held tight and upright, tied round the middle */
+        `${thinWisp('M24 6.600c-1.600-1.200 1.600-2.200 0-3.500c-.9-.8-.4-1.800.5-1.600')}${twig(21.6, 26.5, 15.5, 12.5, 0.3, 4, 3.2, [-1])}${twig(22.8, 26.5, 19.5, 9.8, 0.6, 2, 3)}${twig(24, 26.5, 24, 8.2, 0.55, 3, 3)}${twig(25.2, 26.5, 28.5, 9.8, 0.6, 2, 3)}${twig(26.4, 26.5, 32.5, 12.5, 0.3, 4, 3.2, [1])}<path ${G} d="M22 30.900l-.8 7.700M23.400 30.900l-.3 8.100M24.600 30.900l.3 8.100M26 30.900l.8 7.700"/>${twine(20.3, 26.5, 7.4, 4.4)}<path ${G} d="M27.700 28.700c1.800.2 2.900 1.200 3.300 2.900"/>`,
+        /* 2: seven twigs tied low, so the needle end is a full round head */
+        `${thinWisp('M24 8.300c-1.400-1 1.400-1.900 0-3c-.8-.7-.3-1.500.4-1.400')}${[
+          [0, 22.5, 0.5, 3],
+          [17, 21.5, 0.55, 2],
+          [34, 19, 0.55, 2],
+          [52, 15, 0.5, 2],
+        ]
+          .map(([a, L, from, n]) =>
+            a
+              ? fan(24 - a / 22, 32, -a, L, from, n, 3) + fan(24 + a / 22, 32, a, L, from, n, 3)
+              : fan(24, 32, 0, L, from, n, 3),
+          )
+          .join(
+            '',
+          )}<path ${G} d="M22.600 35.800l-.5 3.600M24 35.800v3.900M25.400 35.800l.5 3.600"/>${twine(20.8, 32, 6.4, 3.8)}<path ${G} d="M27.200 34c1.700.2 2.700 1 3.100 2.600"/>`,
+        /* 3: five twigs crossing at the tie, their cut stems splaying below */
+        `${thinWisp('M24 5.300c-1.400-1 1.400-1.900 0-3c-.8-.7-.3-1.500.4-1.400')}${[
+          [0, 17.5],
+          [18, 17.5],
+          [-18, 17.5],
+          [36, 16],
+          [-36, 16],
+        ]
+          .map(
+            ([a, L]) =>
+              fan(24 + a / 18, 23.3, a, L, 0.5, 3, 3.2) +
+              `<path ${G} d="M${r2(24 - a / 18)} 26.700L${r2(24 - 13 * Math.sin((a * Math.PI) / 180))} ${r2(26.7 + 13 * Math.cos((a * Math.PI) / 180))}"/>`,
+          )
+          .join(
+            '',
+          )}${twine(21, 23.3, 6, 3.4)}<path ${G} d="M27 25c1.800.3 2.800 1.300 3.100 3M21 25c-1.600.5-2.400 1.600-2.500 3.200"/>`,
+      ];
+      /* Round four: three ways the round pouch hangs. Each sways from where it is held and comes to rest. */
+      const SACHET4 = [
+        /* 1: from a small cup hook under a shelf, by its drawstring loop */
+        `<path ${G} d="M19.500.700h9M24 .700v1.500a1.900 1.900 0 1 0 1.900 1.900"/><g class="kd-swing" style="--a:7deg"><path ${G} d="M24 6.100L22.400 17.600M24 6.100L25.600 17.600"/><g transform="translate(0 .6)">${lavender(21.4, 16.6, 16.6, 8)}${lavender(26.6, 16.6, 31, 9.5)}${pouch}</g></g>`,
+        /* 2: from a nail, by a longer ribbon tied in a bow at the neck */
+        `<circle ${G} cx="24" cy="2.400" r="1.300"/><g class="kd-swing" style="--a:6deg"><path ${G} d="M24 3.700L22.500 20.800M24 3.700L25.500 20.800"/><g transform="translate(24 39.400) scale(.86) translate(-24 -39.400)">${lavender(21.4, 16.6, 16.6, 8)}${lavender(26.6, 16.6, 31, 9.5)}${pouch}<path ${G} d="M21.800 27.300c-.9 1.500-2.300 2.300-4 2.500M26.200 27.300c.9 1.500 2.300 2.300 4 2.500"/></g></g>`,
+        /* 3: from a twig rail, the drawstring wrapped once round it */
+        `<rect ${G} x="8" y="3" width="32" height="3" rx="1.500"/><path ${G} d="M31.500 3l3.200-2.200M22.800 3v3M25.200 3v3"/><g class="kd-swing" style="--a:5deg"><path ${G} d="M22.800 6L22.400 17.600M25.200 6L25.600 17.600"/><g transform="translate(0 .6)">${lavender(21.4, 16.6, 16.6, 8.6)}${lavender(26.6, 16.6, 31, 9.5)}${pouch}</g></g>`,
+      ];
+      /* Round five: eleven fir twigs in one bundle, bound with twine wound round it as separate curved turns. */
+      const needlesD = (x0, y0, x1, y1, ts, len, sides = [1, -1]) => {
+        const dx = x1 - x0,
+          dy = y1 - y0,
+          l = Math.hypot(dx, dy),
+          ux = dx / l,
+          uy = dy / l;
+        return ts
+          .map((t) =>
+            sides
+              .map(
+                (s) =>
+                  `M${r2(x0 + dx * t)} ${r2(y0 + dy * t)}l${r2((ux - s * uy) * 0.7 * len)} ${r2((uy + s * ux) * 0.7 * len)}`,
+              )
+              .join(''),
+          )
+          .join('');
+      };
+      /* A twine turn sags by c / 2 in the middle, as a cord round something round does; turnY is its height at x. */
+      const turnY = (xl, xr, y, c, x) => {
+        const t = (x - xl) / (xr - xl);
+        return y + 2 * t * (1 - t) * c;
+      };
+      const twineTurns = (xl, xr, ys, c, tw = 1) =>
+        `<path class="jar-shelf__glass" style="stroke-width:${tw}" d="${ys.map((y) => `M${r2(xl)} ${r2(y)}Q${r2((xl + xr) / 2)} ${r2(y + c)} ${r2(xr)} ${r2(y)}`).join('')}"/>`;
+      const twineKnot = (x, y, k = 1) =>
+        k !== 1
+          ? `<g transform="translate(${r2(x)} ${r2(y)}) scale(${k}) translate(${r2(-x)} ${r2(-y)})">${twineKnot(x, y)}</g>`
+          : `<ellipse ${G} cx="${r2(x)}" cy="${r2(y)}" rx="1.200" ry="1.500"/><path ${G} d="M${r2(x + 0.5)} ${r2(y + 1.4)}c1.200.9 1.900 2.100 2 3.600M${r2(x - 0.3)} ${r2(y + 1.5)}c-.2 1.300 0 2.500.7 3.500"/>`;
+      /* Eleven twigs. The lower needles carry kd-fine, which a tile hides so the bundle stays a drawing and not a tuft. */
+      const elevenTwigs = ({
+        xl,
+        xr,
+        ys,
+        c,
+        base,
+        tip,
+        foot,
+        len,
+        wispD,
+        wisps,
+        sw = 1,
+        tw = 1,
+        knot = 1,
+      }) => {
+        let stems = '',
+          fine = '';
+        for (let i = 0; i < 11; i++) {
+          const k = i - 5,
+            xb = 24 + k * base,
+            yb = turnY(xl, xr, ys[0], c, xb) - 1;
+          const [xt, yt] = tip(k, i, xb, yb);
+          const outer = Math.abs(k) === 5 && len.edge,
+            sides = outer ? [Math.sign(k)] : [1, -1];
+          stems += `M${r2(xb)} ${r2(yb)}L${r2(xt)} ${r2(yt)}${needlesD(xb, yb, xt, yt, [0.84], outer ? len.edge : len.in, sides)}`;
+          fine += needlesD(
+            xb,
+            yb,
+            xt,
+            yt,
+            outer ? [0.3, 0.48, 0.66] : len.ts,
+            outer ? len.edge : len.in,
+            sides,
+          );
+          const y2 = turnY(xl, xr, ys[ys.length - 1], c, xb) + 1;
+          stems += `M${r2(xb)} ${r2(y2)}L${r2(24 + k * foot)} ${r2(39.4 - (i % 3) * 0.5)}`;
+        }
+        return `${wisps || thinWisp(wispD)}<path class="jar-shelf__glass" style="stroke-width:${sw}" d="${stems}"/><path class="jar-shelf__glass kd-fine" style="stroke-width:${sw}" d="${fine}"/>${twineTurns(xl, xr, ys, c, tw)}${twineKnot(xr + 0.9 * knot, ys[1] + 0.9 * knot, knot)}`;
+      };
+      const SMOKE5 = [
+        /* 1: eleven twigs held tight and upright, bound below the middle */
+        elevenTwigs({
+          xl: 16.2,
+          xr: 31.8,
+          ys: [26.2, 28.1, 30, 31.9],
+          c: 2.2,
+          base: 1.3,
+          foot: 1.35,
+          len: { in: 2.2, edge: 3, ts: [] },
+          tip: (k, i) => [24 + k * 2.3, 7.4 + 0.2 * k * k + (i % 2 ? 2.2 : 0)],
+          wispD: 'M24 6c-1.400-1 1.400-1.900 0-3c-.8-.7-.3-1.500.4-1.400',
+        }),
+        /* 2: eleven twigs bound low, fanning into a full round head */
+        elevenTwigs({
+          xl: 16.6,
+          xr: 31.4,
+          ys: [30.6, 32.5, 34.4],
+          c: 1.8,
+          base: 1.25,
+          foot: 1.35,
+          len: { in: 2.4, ts: [0.56, 0.7] },
+          tip: (k, i, xb, yb) => {
+            const a = (k * 8 * Math.PI) / 180,
+              L = 22 - 4.5 * (Math.abs(k) / 5) ** 1.5 - (i % 2 ? 1.8 : 0);
+            return [xb + L * Math.sin(a), yb - L * Math.cos(a)];
+          },
+          wispD: 'M24 7.400c-1.400-1 1.400-1.900 0-3c-.8-.7-.3-1.500.4-1.400',
+        }),
+      ];
+      /* Round six: the tight bundle of eleven, a third narrower at the same height, and the round-five bundle scaled to two thirds. */
+      const SMOKE6 = [
+        elevenTwigs({
+          xl: 18.8,
+          xr: 29.2,
+          ys: [27.8, 29.1, 30.4],
+          c: 1.6,
+          base: 0.87,
+          foot: 0.9,
+          sw: 0.65,
+          tw: 0.7,
+          knot: 0.6,
+          len: { in: 1.5, edge: 2.2, ts: [] },
+          tip: (k, i) => [24 + k * 1.53, 10.4 + 0.2 * k * k + (i % 2 ? 2.2 : 0)],
+          /* three trails of smoke, each a different height and curve, a little out of step */
+          wisps:
+            '<path class="jar-shelf__glass kd-smoke" pathLength="1" style="--w:0s;stroke-width:0.9" d="M24 8.800c-1.600-1.200 1.600-2.400 0-3.800c-1.200-1.100.9-2.100.1-3.400"/><path class="jar-shelf__glass kd-smoke" pathLength="1" style="--w:0.35s;stroke-width:0.8" d="M20.600 9.600c-1.300-.9.6-1.900-.6-3c-1-.9-1.100-1.900-.2-2.600"/><path class="jar-shelf__glass kd-smoke" pathLength="1" style="--w:0.7s;stroke-width:0.8" d="M27.500 9.400c1.500-1-.9-2.200.5-3.400c1.100-.9 1.500-2 .7-3.100"/>',
+        }),
+        `<g transform="translate(24 20) scale(.667) translate(-24 -20.500)">${SMOKE5[0]}</g>`,
+      ];
+      /* The chosen Simmer Pot contents: half a slice of orange (a rind line inside the edge, segments meeting at the centre) and a sprig of herb. */
+      const SIMMER = `<g transform="rotate(-10 16 26)"><g class="kd-bob"><path ${G} d="M10 26h12a6 6 0 0 1-12 0z"/><path ${F} d="M11.500 26.200a4.500 4.500 0 0 0 9 0"/><path ${F} d="M16 26.400v4.300M16 26.400l-3.100 3.200M16 26.400l3.100 3.200"/></g></g><g class="kd-bob" style="--w:.3s"><path ${G} d="M19.500 37c3-3.600 6.200-6.400 10-8.500"/>${leaf(22.4, 33.9, -128, 3.6)}${leaf(25.4, 31.3, 12, 3.6)}${leaf(29.5, 28.5, -42, 3.4)}</g>`;
+      const simmerPot = (mark) =>
+        `${wisp('M15 14.500c-2.400-2 2.400-3.600 0-5.800s2.400-3.600 0-5.600')}${wisp('M24.500 14.500c-2-1.700 2-3 0-4.800s2-3 0-4.600', 0.6, true)}<rect ${L} x="6.500" y="17.600" width="29" height="3" rx="1.500"/><rect ${L} x="35.500" y="17.900" width="10.500" height="2.400" rx="1.200"/><path ${G} d="M8.500 20.600V35a5 5 0 0 0 5 5h15a5 5 0 0 0 5-5V20.600"/>${mark}`;
+      const OPTIONS = {
+        sachet: { kind: 'sachet', draw: SACHET4 },
+        smoke: { kind: 'smoke', draw: SMOKE6 },
+      };
+
+      /* ---- the kinds, in tile order ---- */
+      const KINDS = [
+        {
+          id: 'jar',
+          label: 'Jar',
+          wax: true,
+          parts: `<g class="kd-lid"><rect ${L} x="13" y="2" width="22" height="5" rx="1.500"/><rect ${L} x="11" y="7" width="26" height="4" rx="1"/></g><path ${G} d="M12 11h24v23a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z"/>`,
+        },
+        {
+          id: 'bottle',
+          label: 'Bottle',
+          wax: true,
+          parts: `<g class="kd-cork"><rect ${C} x="21.400" y="0.400" width="5.200" height="5" rx="1" transform="rotate(10 24 5.200)"/></g><path ${G} d="M19.600 5.200h8.800"/><path ${G} d="M20.600 5.200v7.300c0 3.200-5.600 4.400-5.600 9.800V36a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V22.300c0-5.400-5.600-6.600-5.600-9.800V5.200"/><path ${F} d="M18.200 24v9"/>`,
+        },
+        {
+          id: 'bag',
+          label: 'Bag',
+          parts: `<g class="kd-plump"><path ${G} d="M17.500 13.500C12 17 8.500 23.500 8.500 30c0 6.500 5 10 15.500 10s15.500-3.500 15.500-10c0-6.500-3.500-13-9-16.500"/><path ${G} d="M17.500 13.500c1.600-2.200 1.200-4.600-1-7.500 2.600 1.400 5 1.400 7.500-.6 2.500 2 4.900 2 7.500.6-2.200 2.900-2.600 5.300-1 7.500"/><path ${G} d="M16.600 13.500h14.800"/><path class="jar-shelf__glass kd-swing kd-swing--tl" style="--a:12deg" d="M30.500 13.600c3.400.8 5.800 2.800 6.300 5.800.3 1.700-1.300 2.200-1.900.9"/><path class="jar-shelf__glass kd-swing kd-swing--tl" style="--a:-9deg" d="M30.500 13.600c1.700 2.200 2.100 4.500 1.400 7.100"/></g>`,
+        },
+        { id: 'sachet', label: 'Sachet', parts: SACHET4[1] },
+        {
+          id: 'poppet',
+          label: 'Poppet',
+          parts: `<g transform="rotate(-5 24 22)"><g class="kd-rock"><circle ${G} cx="24" cy="7" r="5"/><path ${G} d="M21.500 11.600C17 12 11 13.500 8.500 15.500c-2 1.600-.6 5 2 4.400L17.500 18.400V25L13.600 36.400c-1 3 3.200 4.600 4.600 1.800L24 28.500l5.800 9.700c1.400 2.800 5.600 1.200 4.600-1.800L30.500 25v-6.600l7 1.500c2.600.6 4-2.800 2-4.400C37 13.500 31 12 26.500 11.600"/><path ${F} stroke-dasharray="1.500 1.500" d="M24 14v10.500"/><path ${G} d="M24.600 2c.2-1.600 1.800-2 2.400-.8"/></g></g>`,
+        },
+        {
+          id: 'amulet',
+          label: 'Talisman',
+          parts: `<path ${G} d="M11 1c1.500 8 6.500 13.500 13 16.500M37 1c-1.500 8-6.500 13.500-13 16.500"/><g transform="rotate(8 24 17.500)"><g class="kd-swing" style="--a:13deg"><circle ${G} cx="24" cy="19.200" r="1.700"/><circle ${G} cx="24" cy="30" r="9.200"/><circle ${F} cx="24" cy="30" r="6"/><path ${F} d="M20.800 27.200a4.200 4.200 0 0 1 2.400-2"/></g></g>`,
+        },
+
+        {
+          id: 'candle',
+          label: 'Candle',
+          colour: 'Candle Colour',
+          parts: `${flame(24, 1.2, 11.6, 11)}<path ${G} d="M24 13V9.600"/><path ${G} d="M17 15a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v25H17z"/><path class="jar-shelf__facet kd-drip" d="M19.400 13v4.600a1.300 1.300 0 0 0 2.600 0V13"/><path ${G} d="M12.500 40h23"/>`,
+        },
+        {
+          id: 'cordcut',
+          label: 'Cord Cutting',
+          colour: 'Candle Colour',
+          parts: `${flame(12, 4.6, 12.2, 12)}${flame(36, 4.6, 12.2, -12)}<path ${G} d="M12 15v-2.600M36 15v-2.600"/><path ${G} d="M8 16.500a1.500 1.500 0 0 1 1.500-1.500h5a1.500 1.500 0 0 1 1.500 1.500V40H8zM32 16.500a1.500 1.500 0 0 1 1.500-1.500h5a1.500 1.500 0 0 1 1.500 1.500V40h-8z"/><path ${G} d="M8 25h8M8 27h8M32 25h8M32 27h8"/><path class="jar-shelf__glass kd-sag" d="M16 26c4.500 6 11.500 6 16 0"/><path ${G} d="M16 26.200c.4 1.800 1.400 3.200 2.800 3.800M32 26.200c-.2 2 .4 3.600 1.600 4.600"/><path ${G} d="M4.500 40h39"/>`,
+        },
+        { id: 'cord', label: 'Knot Magic', colour: 'Cord Colour', parts: KNOT_MAGIC },
+        { id: 'incense', label: 'Incense', parts: INCENSE },
+        { id: 'smoke', label: 'Smoke Cleansing', parts: SMOKE6[0] },
+        {
+          id: 'charm',
+          label: 'Written Charm',
+          parts: `<g transform="rotate(-4 24 20)"><path ${G} d="M12.500 3h15.500l7.500 7.500V37h-23z"/><path ${G} d="M28 3v7.500h7.500"/><path class="jar-shelf__facet kd-draw" pathLength="1" style="--d:.7s;--w:0s" d="M16.500 15.500h15"/><path class="jar-shelf__facet kd-draw" pathLength="1" style="--d:.7s;--w:.6s" d="M16.500 20.500h15"/><path class="jar-shelf__facet kd-draw" pathLength="1" style="--d:1.500s;--w:1.200s" d="M16.500 26.500c1.800-2.600 3.200 2.600 5 0s3.200 2.600 5 0c1.200-1.700 2.400-1.300 3 .2"/></g>`,
+        },
+
+        { id: 'simmer', label: 'Simmer Pot', parts: simmerPot(SIMMER) },
+        {
+          id: 'potion',
+          label: 'Potion',
+          parts: `<g class="kd-cork"><rect ${C} x="21.400" y="0.400" width="5.200" height="5" rx="1" transform="rotate(-9 24 5.200)"/></g><path ${G} d="M19.600 5.200h8.800"/><path ${G} d="M20.800 5.200V15.900A12.300 12.300 0 1 0 27.200 15.900V5.200"/>${bubble(22.3, 27, 1, 0)}${bubble(27.5, 23.5, 1.4, 0.5)}${bubble(25.3, 19.3, 0.8, 1)}`,
+        },
+        {
+          id: 'oil',
+          label: 'Oil',
+          parts: `<path ${C} d="M18.600 7.500V4.200a2.400 2.400 0 0 1 4.800 0V7.500z"/><rect ${L} x="16.600" y="7.500" width="8.800" height="4.200" rx="1"/><path ${G} d="M18.400 11.700v2.200c-3.800 1-6.400 3.600-6.400 7.400V36a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V21.300c0-3.800-2.600-6.400-6.400-7.400v-2.200"/><path ${F} d="M21 11.700v13.500"/><path class="jar-shelf__glass kd-drop" d="M38 14.500c2.300 3 3.400 4.800 3.400 6.400a3.400 3.400 0 0 1-6.800 0c0-1.600 1.100-3.400 3.400-6.400z"/>`,
+        },
+        {
+          id: 'powder',
+          label: 'Powder',
+          parts: `<path class="jar-shelf__glass kd-grind" d="M26.600 17 33.400 4.400a2.300 2.300 0 0 1 4.100 2.100L31.600 17"/><rect ${L} x="8.500" y="17" width="31" height="3.400" rx="1.500"/><path ${G} d="M11 20.400c0 7.600 3.600 12.400 8.600 14.200V37H17a1.600 1.600 0 0 0-1.600 1.600V40h17.200v-1.400A1.600 1.600 0 0 0 31 37h-2.600v-2.400c5-1.800 8.600-6.600 8.600-14.200"/><circle class="jar-shelf__dot kd-puff" style="--w:.5s" cx="13" cy="12.500" r=".8"/><circle class="jar-shelf__dot kd-puff" style="--w:.9s" cx="16.200" cy="9" r=".7"/><circle class="jar-shelf__dot kd-puff" style="--w:1.300s" cx="19.200" cy="12.800" r=".6"/>`,
+        },
+        {
+          id: 'bath',
+          label: 'Bath',
+          parts: `${bubble(12, 10, 2.3, 0)}${bubble(17.6, 6, 1.5, 0.5)}${bubble(20.5, 11.5, 1.1, 1)}<path ${G} d="M39 15V9.500a3 3 0 0 0-6 0v1.300"/><rect ${L} x="3" y="15" width="42" height="3.200" rx="1.500"/><path ${G} d="M6 18.200V22c0 7 5.200 12 12 12h12c6.800 0 12-5 12-12v-3.800"/><path ${G} d="M13.400 33.200l-2.300 6.300h3.600M34.600 33.200l2.300 6.300h-3.600"/>`,
+        },
+        {
+          id: 'else',
+          label: 'Something Else',
+          none: true,
+          parts: `<circle class="jar-shelf__glass kd-turn" cx="24" cy="21" r="11.500" stroke-dasharray="3 3.020"/><circle class="jar-shelf__dot kd-blink" style="--w:0s" cx="19" cy="21" r="1.200"/><circle class="jar-shelf__dot kd-blink" style="--w:.25s" cx="24" cy="21" r="1.200"/><circle class="jar-shelf__dot kd-blink" style="--w:.5s" cx="29" cy="21" r="1.200"/>`,
+        },
+      ];
+      const KIND = Object.fromEntries(KINDS.map((k) => [k.id, k]));
+      const svgOf = (parts) =>
+        `<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false">${parts}</svg>`;
+      const drawKind = (id) => (KIND[id] ? svgOf(KIND[id].parts) : '');
+
+      /* Shared by the three mocks: the builder, the tiles picker, the folded picker,
+   the kind-change behaviour, undo, and the reviewer strip. Each flow file adds its own views. */
+      ('use strict');
+
+      /* The three proposed words, each written once. */
+      const WORDS = {
+        section: 'Crafting',
+        field: 'Description',
+        picker: 'Kind',
+        pickerNote: 'A spell has to live somewhere. Pick the closest home for this one.',
+        emptyLabel: 'Nothing in the spell yet.',
+        emptyDetail: 'A pinch of something is a fine place to start.',
+      };
+      const COVEN = 'Hearthside Coven';
+
+      const SAMPLE_STEPS = [
+        { name: 'Rosemary (Herb)', icon: 'leaf', amount: '2 g' },
+        { name: 'Bay Leaf (Herb)', icon: 'leaf', amount: '3 piece' },
+        { name: 'Selenite (Crystal)', icon: 'gem', amount: '1 piece' },
+      ];
+      const EXTRA_STEPS = [
+        { name: 'Sea Salt (Mineral)', icon: 'gem', amount: '1 pinch' },
+        { name: 'Lavender (Herb)', icon: 'leaf', amount: '1 g' },
+        { name: 'Cinnamon (Bark)', icon: 'leaf', amount: '1 piece' },
+      ];
+
+      const ICON = {
+        x: '<svg class="icon" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
+        chevron:
+          '<svg class="icon collapsible-section__chevron" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',
+        comboChevron:
+          '<svg class="icon" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',
+        undo: '<svg class="icon" viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6H9a4 4 0 0 1 0 8H6"/></svg>',
+        redo: '<svg class="icon" viewBox="0 0 16 16"><path d="M10.5 3 13.5 6l-3 3M13.5 6H7a4 4 0 0 0 0 8h3"/></svg>',
+        info: '<span class="infotip"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="4.75" r=".9" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>',
+        grip: '<svg class="spell-step__grip" viewBox="0 0 8 16" fill="currentColor"><circle cx="2" cy="4" r="1.25"/><circle cx="6" cy="4" r="1.25"/><circle cx="2" cy="8" r="1.25"/><circle cx="6" cy="8" r="1.25"/><circle cx="2" cy="12" r="1.25"/><circle cx="6" cy="12" r="1.25"/></svg>',
+        leaf: '<svg class="form-icon" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.16) translate(-12 -13)" stroke-width="1.3793"><path d="M12 20.5V6"/><path d="M12 15C8.3 15 5.8 12.8 5.5 9C9.2 9 11.7 11.2 12 15z"/><path d="M12 11.5C15.7 11.5 18.2 9.3 18.5 5.5C14.8 5.5 12.3 7.7 12 11.5z"/></g></svg>',
+        gem: '<svg class="form-icon" viewBox="0 0 24 24"><path d="M8 4.5h8l4.5 5.5L12 20 3.5 10z"/><path d="M3.5 10h17M8 4.5l4 5.5 4-5.5M12 10v10"/></svg>',
+        eye: '<svg class="icon" viewBox="0 0 16 16"><path d="M1 8C2.8 5 5.2 3.5 8 3.5S13.2 5 15 8C13.2 11 10.8 12.5 8 12.5S2.8 11 1 8z" stroke-width="1"/><path d="M6.1 5.75A2.7 2.7 0 1 0 9.09 10.01A2.7 2.7 0 0 1 6.1 5.75z" fill="currentColor"/></svg>',
+        pencil:
+          '<svg class="icon edit" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3L6 13H3v-3zM9 4l3 3"/></svg>',
+        bin: '<svg class="icon" viewBox="0 0 16 16"><path d="M2.75 4.25h10.5M6.25 4.25V2.75h3.5v1.5M4 4.25l.75 9h6.5l.75-9M6.75 6.75v4M9.25 6.75v4"/></svg>',
+      };
+
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+
+      /* ---- state ---- */
+      let S,
+        view = 'builder',
+        past = [],
+        future = [],
+        fresh = false,
+        viaPointer = false;
+      const M = { states: [], current: null, flowTitle: '', extraControls: '' };
+      const VIEWS = {},
+        ACTIONS = {},
+        PICK = {},
+        ENTER = {};
+
+      function blank(mode) {
+        return {
+          mode,
+          title: '',
+          intent: '',
+          moon: '',
+          day: '',
+          note: '',
+          kind: null,
+          pickerOpen: true,
+          wax: '',
+          description: '',
+          steps: [],
+          removed: null,
+          shared: false,
+          dirty: false,
+          step: 1,
+          open: { purpose: true, makings: true, when: true, notes: true },
+        };
+      }
+      function savedSpell(over) {
+        return Object.assign(
+          blank('edit'),
+          {
+            title: 'Hearth Protection Jar',
+            intent: 'To keep the home settled and the doorway guarded.',
+            moon: 'Waxing Crescent',
+            day: 'Saturday',
+            note: 'Refresh the bay leaves each season.',
+            description: 'A small cork-stoppered jar',
+            steps: clone(SAMPLE_STEPS),
+            shared: true,
+            open: { purpose: false, makings: true, when: false, notes: false },
+          },
+          over,
+        );
+      }
+
+      const snapKeys = ['kind', 'wax', 'removed', 'steps'];
+      const snap = () => JSON.stringify(Object.fromEntries(snapKeys.map((k) => [k, S[k]])));
+      function commit() {
+        past.push(snap());
+        future = [];
+        S.dirty = true;
+      }
+      function undo() {
+        if (!past.length) return;
+        future.push(snap());
+        Object.assign(S, JSON.parse(past.pop()));
+        S.pickerOpen = !S.kind;
+        fresh = true;
+      }
+      function redo() {
+        if (!future.length) return;
+        past.push(snap());
+        Object.assign(S, JSON.parse(future.pop()));
+        S.pickerOpen = !S.kind;
+        fresh = true;
+      }
+
+      /* The colour field a kind shows: Seal Wax on Jar and Bottle, Candle Colour or Cord Colour on the candle and cord kinds. */
+      function colourField(kindId) {
+        const k = KIND[kindId];
+        if (!k) return null;
+        if (k.wax) return { label: 'Seal Wax' };
+        if (k.colour) return { label: k.colour };
+        return null;
+      }
+      /* Changing the kind: a colour value the new kind cannot show leaves the form, and one line says so. */
+      function setKind(id, fold) {
+        if (id === S.kind) {
+          if (fold) S.pickerOpen = false;
+          return;
+        }
+        commit();
+        const had = colourField(S.kind),
+          has = colourField(id);
+        S.removed = null;
+        if (had && !has && S.wax.trim()) {
+          S.removed = { label: had.label, value: S.wax };
+          S.wax = '';
+        }
+        S.kind = id;
+        fresh = true;
+        if (fold) S.pickerOpen = false;
+      }
+
+      /* ---- pieces ---- */
+      function fieldText(label, bind, placeholder, opts = {}) {
+        return `<div class="field"><div class="field__label-row"><label class="field__label" for="f-${bind}">${label}</label>${opts.info ? ICON.info : ''}</div>${opts.combo ? '<div class="combobox">' : ''}<input class="input" id="f-${bind}" data-bind="${bind}" value="${esc(S[bind])}"${placeholder ? ` placeholder="${placeholder}"` : ''}>${opts.combo ? ICON.comboChevron + '</div>' : ''}</div>`;
+      }
+      function fieldArea(label, bind, placeholder) {
+        return `<div class="field"><div class="field__label-row"><label class="field__label" for="f-${bind}">${label}</label></div><textarea class="textarea" rows="3" id="f-${bind}" data-bind="${bind}" placeholder="${placeholder}">${esc(S[bind])}</textarea></div>`;
+      }
+      const purposeFields = () =>
+        fieldText('Title', 'title', '') +
+        fieldArea('Intent', 'intent', 'Add an Intent') +
+        `<div class="field"><div class="field__label-row"><label class="field__label" for="f-cats">Categories</label></div><div class="combobox"><input class="input" id="f-cats" placeholder="Add a category">${ICON.comboChevron}</div></div>`;
+      const whenFields = () =>
+        fieldText('Moon Phase', 'moon', 'Add a Phase', { combo: true }) +
+        fieldText('Day', 'day', 'Add a Day', { combo: true });
+      const noteField = () => fieldArea('Note', 'note', 'Add a Note');
+      const descriptionField = () => fieldText(WORDS.field, 'description', 'Add a Description');
+      function colourFieldHTML() {
+        const cf = colourField(S.kind);
+        return cf ? fieldText(cf.label, 'wax', '', { info: true }) : '';
+      }
+
+      function pickerHTML(opts = {}) {
+        const note = !S.kind
+          ? `<p class="field__hint radio-tiles__note">${WORDS.pickerNote}</p>`
+          : '';
+        const legend = opts.labelledBy
+          ? ''
+          : `<legend class="radio-tiles__legend">${WORDS.picker}</legend>`;
+        const tiles = KINDS.map(
+          (k) =>
+            `<label class="radio-tile"><input type="radio" name="kind" value="${k.id}"${S.kind === k.id ? ' checked' : ''}><span class="radio-tile__face"><span class="radio-tile__ring"></span><span class="radio-tile__drawing">${drawKind(k.id)}</span><span class="radio-tile__label">${k.label}</span></span></label>`,
+        ).join('');
+        return `<fieldset class="radio-tiles"${opts.labelledBy ? ` aria-labelledby="${opts.labelledBy}"` : ''}>${legend}${note}<div class="radio-tiles__grid">${tiles}</div></fieldset>`;
+      }
+      function kindFieldHTML() {
+        if (!S.kind || S.pickerOpen) return pickerHTML();
+        const k = KIND[S.kind];
+        const drawing = k.none
+          ? ''
+          : `<span class="kind-drawing${fresh ? ' kind-fresh' : ''}">${drawKind(k.id)}</span>`;
+        return `<div class="kind-field" role="group" aria-label="${WORDS.picker}"><span class="field__label">${WORDS.picker}</span><div class="kind-field__row">${drawing}<span class="kind-field__name">${k.label}</span><button class="btn btn--quiet btn--small" data-act="change-kind" aria-label="Change Kind">Change</button></div></div>`;
+      }
+      function removedHTML() {
+        if (!S.removed) return '';
+        return `<p class="field__hint kind-note" role="status">${S.removed.label} &ldquo;${esc(S.removed.value)}&rdquo; was removed with the change of kind. <b>Undo</b> brings it back.</p>`;
+      }
+      function stepCard(s, i) {
+        return `<div class="spell-step"><div class="spell-step__line">${ICON.grip}<span class="spell-step__no">${i + 1}.</span>${ICON[s.icon]}<span class="spell-step__name">${s.name}</span><span class="spell-step__tools">${ICON.eye}${ICON.pencil}${ICON.x}</span></div><div class="spell-step__amount">${s.amount}</div></div>`;
+      }
+      function stepsBlock() {
+        const n = S.steps.length;
+        const summary = n
+          ? `<span class="spell-steps__summary">${n} ${n === 1 ? 'step' : 'steps'} &middot; ${n} ${n === 1 ? 'ingredient' : 'ingredients'}</span>`
+          : '';
+        const list = n
+          ? S.steps.map(stepCard).join('')
+          : `<p class="spell-steps__empty"><strong>${WORDS.emptyLabel}</strong>${WORDS.emptyDetail}</p>`;
+        return `<div class="spell-steps"><div class="spell-steps__head"><h4 class="spell-steps__title">What Goes In</h4>${summary}</div>${list}<div class="field" style="margin-top:.625rem"><div class="field__label-row"><label class="field__label" for="f-add">Add to Spell</label>${ICON.info}</div><div class="spell-steps__add"><div class="combobox"><input class="input" id="f-add" placeholder="Add an ingredient"></div><button class="btn btn--outline-add">Add Instruction</button></div></div></div>`;
+      }
+      const categoryMatch = () =>
+        '<div><h4 class="panel-title">Category Match</h4><p class="field__hint" style="margin:0 0 .75rem;font-size:1rem">Assign categories to compare.</p></div>';
+
+      function section(id, title, fields, summary) {
+        const open = S.open[id];
+        const body = open
+          ? `<div class="collapsible-section__fields">${fields}</div>`
+          : summary
+            ? `<p class="collapsible-section__summary">${esc(summary)}</p>`
+            : '';
+        return `<section class="collapsible-section"><h3 style="margin:0"><button class="collapsible-section__head" data-act="toggle" data-id="${id}" aria-expanded="${open}"><span class="collapsible-section__title">${title}</span>${ICON.chevron}</button></h3>${body}</section>`;
+      }
+      function head() {
+        const isNew = S.mode === 'new';
+        return `<div class="modal-dialog__head"><p class="eyebrow">${isNew ? COVEN : 'Edit Spell'}</p><h2 class="modal-dialog__title">${isNew ? 'New Spell' : esc(S.title)}</h2></div><button class="close-button" aria-label="Close">${ICON.x}</button>`;
+      }
+      function toolbar(left) {
+        return `<div class="toolbar${left ? '' : ' toolbar--bare'}">${left}<div class="toolbar__history">${left ? '<span class="sep"></span>' : ''}<button class="history-btn" data-act="undo" aria-label="Undo" aria-disabled="${!past.length}">${ICON.undo}</button><button class="history-btn" data-act="redo" aria-label="Redo" aria-disabled="${!future.length}">${ICON.redo}</button></div></div>`;
+      }
+      const saveButton = () =>
+        `<button class="btn" data-act="save" data-save aria-disabled="${!S.dirty}">Save Spell</button>`;
+
+      VIEWS.builder = () => {
+        const n = S.steps.length,
+          k = KIND[S.kind];
+        const makingsSummary = [
+          k ? k.label : '',
+          n
+            ? `${n} ${n === 1 ? 'step' : 'steps'} · ${n} ${n === 1 ? 'ingredient' : 'ingredients'}`
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        const anyOpen = Object.values(S.open).some(Boolean);
+        const makings = `<div class="jar-details" role="group" aria-label="${WORDS.section}">${kindFieldHTML()}${removedHTML()}${colourFieldHTML()}${descriptionField()}${stepsBlock()}${categoryMatch()}</div>`;
+        return `<div class="modal" role="dialog" aria-label="${S.mode === 'new' ? 'New Spell' : 'Edit Spell'}">${head()}
+${toolbar(`<button class="btn btn--quiet btn--small" data-act="fold-all">${anyOpen ? 'Close All' : 'Open All'}</button>`)}
+${section('purpose', 'Purpose', purposeFields(), S.intent)}
+${section('makings', WORDS.section, makings, makingsSummary)}
+${section('when', 'When to Work It', whenFields(), [S.moon, S.day].filter(Boolean).join(' · '))}
+${section('notes', 'Notes', noteField(), S.note)}
+<div class="spell-builder__footer">${saveButton()}<button class="btn btn--quiet" style="box-shadow:none">Mark Complete</button>
+<div class="switch${S.shared ? ' switch--on' : ''}"><span class="switch__track"></span><span class="switch__text">Shared<small>${S.shared ? 'The coven can see it.' : 'Only you can see it.'}</small></span>${ICON.info}</div>
+<button class="btn btn--icon bin" aria-label="Delete Spell">${ICON.bin}</button></div></div>`;
+      };
+
+      /* ---- behaviour ---- */
+      PICK.builder = (id, pointer) => {
+        setKind(id, pointer);
+        render(S.pickerOpen ? 'input[name=kind]:checked' : '[data-act="change-kind"]');
+      };
+      ENTER.builder = () => {
+        if (S.kind) {
+          S.pickerOpen = false;
+          render('[data-act="change-kind"]');
+        }
+      };
+      ACTIONS.toggle = (el) => {
+        S.open[el.dataset.id] = !S.open[el.dataset.id];
+        render(`[data-id="${el.dataset.id}"]`);
+      };
+      ACTIONS['fold-all'] = () => {
+        const to = !Object.values(S.open).some(Boolean);
+        for (const k in S.open) S.open[k] = to;
+        render('[data-act="fold-all"]');
+      };
+      ACTIONS['change-kind'] = () => {
+        S.pickerOpen = true;
+        render('input[name=kind]:checked');
+      };
+      ACTIONS.undo = () => {
+        undo();
+        render('[data-act="undo"]');
+      };
+      ACTIONS.redo = () => {
+        redo();
+        render('[data-act="redo"]');
+      };
+      ACTIONS.save = () => {
+        if (S.dirty) {
+          S.dirty = false;
+          render('[data-act="save"]');
+        }
+      };
+
+      let stage, strip;
+      function render(focusSel) {
+        stage.innerHTML = VIEWS[view]();
+        fresh = false;
+        if (focusSel) {
+          const el = stage.querySelector(focusSel);
+          if (el) el.focus();
+        }
+        updateStrip();
+      }
+      function updateStrip() {
+        strip
+          .querySelectorAll('[data-state]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === M.current)));
+        const st = M.states.find((s) => s.id === M.current);
+        const cap = st
+          ? typeof st.caption === 'function'
+            ? st.caption()
+            : st.caption
+          : 'You are clicking through the mock. The buttons above jump to a named state.';
+        strip.querySelector('.review__caption').textContent = (st ? `${st.id}: ` : '') + cap;
+      }
+      M.go = (id) => {
+        const st = M.states.find((s) => s.id === id);
+        if (!st) throw new Error(`No state named ${id}`);
+        past = [];
+        future = [];
+        st.apply();
+        fresh = true;
+        M.current = id;
+        render();
+      };
+      M.shot = () => document.body.classList.add('shot');
+      M.addSample = () => {
+        commit();
+        S.steps.push(clone(EXTRA_STEPS[S.steps.length % EXTRA_STEPS.length]));
+        fresh = true;
+        M.current = null;
+        render();
+      };
+      M.setTheme = (t) => {
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+      };
+
+      function mount() {
+        stage = document.getElementById('stage');
+        strip = document.getElementById('review');
+        strip.innerHTML = `<div class="review__row review__row--controls"><span class="review__tag">Mock, not the app</span><span>${M.flowTitle}</span><span class="review__sep">|</span><span>Jump to a state:</span>${M.states.map((s) => `<button data-state="${s.id}">${s.label}</button>`).join('')}</div>
+<div class="review__row review__row--controls"><button data-review="sample">Add a Sample Ingredient</button><span class="review__sep">|</span><button data-review="light">Light</button><button data-review="dark">Dark</button>${M.extraControls}</div>
+<div class="review__row"><span class="review__tag">Reviewer note</span><p class="review__caption"></p></div>`;
+        strip.addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          if (b.dataset.state) M.go(b.dataset.state);
+          else if (b.dataset.review === 'sample') M.addSample();
+          else if (b.dataset.review) M.setTheme(b.dataset.review);
+        });
+        stage.addEventListener('pointerdown', (e) => {
+          viaPointer = !!e.target.closest('.radio-tile');
+        });
+        stage.addEventListener('keydown', (e) => {
+          viaPointer = false;
+          if (e.key === 'Enter' && e.target.matches('input[name=kind]')) {
+            e.preventDefault();
+            M.current = null;
+            (ENTER[view] || ENTER.builder)();
+          }
+        });
+        stage.addEventListener('change', (e) => {
+          if (e.target.matches('input[name=kind]')) {
+            M.current = null;
+            (PICK[view] || PICK.builder)(e.target.value, viaPointer);
+          }
+        });
+        stage.addEventListener('click', (e) => {
+          const radio = e.target.closest('input[name=kind]');
+          if (radio) {
+            if (radio.value === S.kind && e.detail > 0) {
+              M.current = null;
+              (PICK[view] || PICK.builder)(radio.value, true);
+            }
+            return;
+          }
+          const el = e.target.closest('[data-act]');
+          if (!el) return;
+          if (el.getAttribute('aria-disabled') === 'true') return;
+          M.current = null;
+          ACTIONS[el.dataset.act](el);
+        });
+        stage.addEventListener('input', (e) => {
+          const bind = e.target.dataset && e.target.dataset.bind;
+          if (!bind) return;
+          S[bind] = e.target.value;
+          S.dirty = true;
+          M.current = null;
+          stage
+            .querySelectorAll('[data-save]')
+            .forEach((b) => b.setAttribute('aria-disabled', 'false'));
+        });
+        M.go(M.states[0].id);
+      }
+      window.mock = M;
+
+      /* Flow A: step by step. A new spell always goes through four short steps; editing opens the full builder. */
+      M.flowTitle = 'Flow A: Step by Step';
+
+      const STEP_NAMES = ['Kind', 'Purpose', WORDS.section, 'When'];
+
+      function craftingStepFields() {
+        const k = KIND[S.kind],
+          cf = colourField(S.kind);
+        const drawing =
+          k && !k.none
+            ? `<div class="spell-jar${fresh ? ' kind-fresh' : ''}">${drawKind(k.id)}</div>`
+            : '';
+        const first = cf ? fieldText(cf.label, 'wax', '', { info: true }) : descriptionField();
+        return `<div class="jar-details" role="group" aria-label="${WORDS.section}"><div class="jar-details__wax">${drawing}${first}</div>${cf ? descriptionField() : ''}${stepsBlock()}</div>`;
+      }
+      function stepBody() {
+        const headHTML = (title, aside) =>
+          `<h3 class="step-head" id="step-title" tabindex="-1" style="margin:0"><span class="collapsible-section__title">${title}</span>${aside ? `<span class="step-head__aside">${aside}</span>` : ''}</h3>`;
+        if (S.step === 1)
+          return `${headHTML(WORDS.picker)}<div class="step-fields">${pickerHTML({ labelledBy: 'step-title' })}${removedHTML()}</div>`;
+        if (S.step === 2)
+          return `${headHTML('Purpose')}<div class="step-fields">${purposeFields()}</div>`;
+        if (S.step === 3)
+          return `${headHTML(WORDS.section, KIND[S.kind] ? KIND[S.kind].label : '')}<div class="step-fields">${craftingStepFields()}</div>`;
+        return `${headHTML('When to Work It')}<div class="step-fields">${whenFields()}</div>
+<h3 class="step-head" style="margin:0"><span class="collapsible-section__title">Notes</span></h3><div class="step-fields">${noteField()}<p class="field__hint">That is the last of it. Anything left empty will keep until you come back.</p></div>`;
+      }
+      VIEWS.steps = () => `<div class="modal" role="dialog" aria-label="New Spell">${head()}
+${toolbar('')}
+<nav aria-label="Steps"><ol class="steps">${STEP_NAMES.map((n, i) => `<li class="steps__item"><button class="steps__btn" data-act="goto" data-step="${i + 1}"${S.step === i + 1 ? ' aria-current="step"' : ''}><span class="steps__no">${i + 1}</span>${n}</button></li>`).join('')}</ol></nav>
+${stepBody()}
+<div class="spell-builder__footer steps-footer">${saveButton()}<span class="steps-footer__nav">${S.step > 1 ? '<button class="btn btn--quiet" data-act="back" style="box-shadow:none">Back</button>' : ''}${S.step < 4 ? '<button class="btn btn--solid" data-act="next">Next</button>' : '<button class="btn btn--solid" data-act="done">Done</button>'}</span></div></div>`;
+      VIEWS.closed = () =>
+        '<p class="placeholder-note"><b>Reviewer note, not the app.</b> The dialog has closed and the spell is saved as a draft. The person is now on the spell’s own page. That page is not drawn, because the brief does not cover it. Use “Edit a Saved Spell” in the strip to see the full builder.</p>';
+
+      function gotoStep(n) {
+        S.step = n;
+        fresh = n === 3;
+        render('#step-title');
+      }
+      PICK.steps = (id) => {
+        setKind(id, false);
+        render('input[name=kind]:checked');
+      };
+      ENTER.steps = () => gotoStep(2);
+      ACTIONS.next = () => gotoStep(S.step + 1);
+      ACTIONS.back = () => gotoStep(S.step - 1);
+      ACTIONS.goto = (el) => gotoStep(Number(el.dataset.step));
+      ACTIONS.done = () => {
+        view = 'closed';
+        render();
+      };
+
+      const filled = (over) =>
+        Object.assign(
+          blank('new'),
+          {
+            kind: 'jar',
+            title: 'Hearth Protection Jar',
+            intent: 'To keep the home settled and the doorway guarded.',
+            dirty: true,
+          },
+          over,
+        );
+      M.states = [
+        {
+          id: 'a-1-kind',
+          label: '1 Kind',
+          caption:
+            'New Spell opens the steps. Step 1 is the kind. Nothing is required, so Next works with no kind picked.',
+          apply() {
+            view = 'steps';
+            S = blank('new');
+          },
+        },
+        {
+          id: 'a-1-kind-picked',
+          label: '1 Kind, Jar Picked',
+          caption:
+            'Step 1 with Jar picked. The picked drawing plays its animation once. The helper line shows only while nothing is picked.',
+          apply() {
+            view = 'steps';
+            S = blank('new');
+            S.kind = 'jar';
+            S.dirty = true;
+          },
+        },
+        {
+          id: 'a-2-purpose',
+          label: '2 Purpose',
+          caption: 'Step 2 holds today’s Purpose fields, unchanged.',
+          apply() {
+            view = 'steps';
+            S = filled({ step: 2, dirty: true });
+          },
+        },
+        {
+          id: 'a-3-jar',
+          label: `3 ${WORDS.section}, Jar`,
+          caption:
+            'Step 3 for a Jar: the drawing beside Seal Wax, then Description and the ingredient steps.',
+          apply() {
+            view = 'steps';
+            S = filled({
+              step: 3,
+              wax: 'Green',
+              description: 'A small cork-stoppered jar',
+              steps: clone(SAMPLE_STEPS),
+            });
+          },
+        },
+        {
+          id: 'a-3-candle',
+          label: `3 ${WORDS.section}, Candle`,
+          caption:
+            'Step 3 for a Candle: the colour field reads Candle Colour. It also does on Cord Cutting, and it reads Cord Colour on Cord.',
+          apply() {
+            view = 'steps';
+            S = filled({
+              step: 3,
+              kind: 'candle',
+              title: 'Hearth Protection Candle',
+              wax: 'Green',
+              description: 'A beeswax taper',
+              steps: clone(SAMPLE_STEPS),
+            });
+          },
+        },
+        {
+          id: 'a-4-when',
+          label: '4 When',
+          caption:
+            'Step 4 holds When to Work It and the note. Done saves, closes the dialog and lands on the spell.',
+          apply() {
+            view = 'steps';
+            S = filled({
+              step: 4,
+              wax: 'Green',
+              description: 'A small cork-stoppered jar',
+              steps: clone(SAMPLE_STEPS),
+            });
+          },
+        },
+        {
+          id: 'a-4-done',
+          label: 'After Done',
+          caption: 'Done was pressed.',
+          apply() {
+            view = 'closed';
+            S = filled({ step: 4 });
+          },
+        },
+        {
+          id: 'a-5-edit',
+          label: 'Edit a Saved Spell',
+          caption: `Editing a saved spell opens the full builder, never the steps. A saved spell opens with every section shut; ${WORDS.section} is opened here. The kind sits folded as drawing, name and Change. Change opens the tiles in place.`,
+          apply() {
+            view = 'builder';
+            S = savedSpell({ kind: 'jar', pickerOpen: false, wax: 'Green' });
+          },
+        },
+        {
+          id: 'a-6-kind-changed',
+          label: 'Edit, Kind Changed',
+          caption:
+            'While editing, the kind was changed from Jar to Bag while Seal Wax held Green. A Bag has no colour field, so the value left the form, one line says so, and Undo in the toolbar is now active.',
+          apply() {
+            view = 'builder';
+            S = savedSpell({ kind: 'jar', pickerOpen: false, wax: 'Green' });
+            setKind('bag', true);
+          },
+        },
+      ];
+      mount();
+    </script>
+  </body>
+</html>
