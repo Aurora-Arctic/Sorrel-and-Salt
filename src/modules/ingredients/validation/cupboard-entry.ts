@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { trimEnds } from '../../../lib/formats';
+import { tidy, trimEnds } from '../../../lib/formats';
+import { TITLE_MAX_LENGTH } from '../../../lib/text-limits';
 import { optionalText } from '../../../lib/validation';
 import { elementArray, textEntries } from './lists';
 
@@ -14,7 +15,7 @@ const textList = textEntries
 
 export const CupboardEntryInput = z.object({
   // Blank text is null, so a cleared label field hands the name back.
-  label: optionalText(),
+  label: optionalText(tidy, TITLE_MAX_LENGTH),
   description: optionalText(trimEnds),
   safetyNotes: optionalText(trimEnds),
   elements: elementArray.nullish(),

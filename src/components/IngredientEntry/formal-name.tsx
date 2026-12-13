@@ -6,7 +6,6 @@ import {
   type NomenclatureKind,
 } from '@/modules/ingredients/schema/ingredient-enums';
 import type { IngredientRow } from '@/modules/ingredients';
-import './formal-name.scss';
 
 // The formal name as an eyebrow over an entry's heading, with its tip: drawn by the entry page and
 // the details modal's head so they cannot differ. No hook and no client directive, so server and
@@ -24,7 +23,7 @@ const NAME_TIPS: Partial<Record<NomenclatureKind, string>> = {
   botanical: 'Its botanical name, under the ICN.',
   fungal: 'Its fungal name, under the ICN.',
   zoological: 'Its zoological name, under the ICZN.',
-  mineral: 'Its mineral name: an IMA species or variety, or a rock, mineraloid or natural glass.',
+  mineral: 'Its mineral name: an IMA species or variety, or a rock, mineraloid, or natural glass.',
   chemical: 'Its chemical name, IUPAC\u2019s or the accepted one.',
 };
 const FORMAL_NAME_TIP = 'Its formal name; which naming system it belongs to is not yet settled.';

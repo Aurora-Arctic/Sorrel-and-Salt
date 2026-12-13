@@ -10,6 +10,7 @@ import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
 import { run as runOperation } from '../../../support/graphql/run';
+import type { ListConnection } from './types';
 
 // The `workspaceIngredients` query: a coven's ingredients, a page at a time, each entry's stock and categories batched and its cupboard row read by the page itself.
 // Which rows the list holds, and who may read it, is services/workspace-ingredient-list.test.ts's; here: the arguments reaching the read, the page, one read per page, and the one refusal on the wire.
@@ -32,19 +33,6 @@ let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
 });
-
-interface ListNode {
-  id: string;
-  name: string;
-  isGlobal: boolean;
-  categories: { name: string }[];
-  stock: { id: string; variant: { form: string } }[];
-}
-
-interface ListConnection {
-  edges: { cursor: string; node: ListNode }[];
-  pageInfo: { hasNextPage: boolean; endCursor: string | null };
-}
 
 function run(session: Session | null, variables: Record<string, unknown> = {}) {
   return runOperation<{ workspaceIngredients: ListConnection }>(

@@ -12,16 +12,7 @@ import {
   useState,
 } from 'react';
 import { LeaveGuardContext, holdTraversals, leaveGuardSlot } from './leave-guard';
-import type { NavigateOptions } from './types';
-
-/** The navigation on its way: who started it, and the address it is headed for. */
-export type ActiveNavigation = { owner: symbol; href: string | undefined };
-
-/** `owner` is the caller's own identity, for its `pending`. */
-export type NavigationActions = {
-  navigate: (owner: symbol, href: string, options?: NavigateOptions) => void;
-  refresh: (owner: symbol) => void;
-};
+import type { ActiveNavigation, NavigationActions } from './types';
 
 export const ActiveNavigationContext = createContext<ActiveNavigation | undefined>(undefined);
 export const NavigationActionsContext = createContext<NavigationActions | null>(null);

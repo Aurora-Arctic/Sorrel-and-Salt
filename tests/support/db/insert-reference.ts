@@ -1,14 +1,6 @@
 import type postgres from 'postgres';
 import type { ReferenceSeed } from './types';
-
-// How a test seeds a reference, and a link to one, that it is not testing the writing of. Raw, as
-// `insertIngredient` is: setup must not depend on the code under test, and the tier rule the service
-// holds is not held here, so a test can write the link the service would refuse.
-
-export interface CitationFields {
-  name_basis?: 'stated' | 'resolved' | 'unresolved' | 'unaudited' | null;
-  supports?: string[] | null;
-}
+import type { CitationFields } from './types';
 
 const BOOK = { kind: 'book', title: 'A Herbal of Fixture Covens', published: '1988' };
 

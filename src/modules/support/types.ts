@@ -33,6 +33,9 @@ export type SupportStatusMail = {
   origin: string;
 };
 
+/** A per-client limit on requests, counted per client address. */
+export type ClientLimitName = 'graphql' | 'compendium' | 'help-search';
+
 export type RetentionStage = 'notice' | 'close' | 'anonymise';
 
 /**
@@ -59,3 +62,5 @@ export type SupportRequestView = Pick<
 > & {
   replies: Pick<SupportReplyRow, 'id' | 'authorRole' | 'body' | 'createdAt'>[];
 };
+
+export type ViewedReply = SupportRequestView['replies'][number];

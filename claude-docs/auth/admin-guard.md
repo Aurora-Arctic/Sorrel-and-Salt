@@ -11,6 +11,7 @@ section describes. Both answer in the same three ways, all from the server:
 | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------ |
 | Signed out                                 | 307 to `/sign-in?next=<path and query>`                 | The proxy, then `requireSession()`   |
 | Signed in, not allowed on this page        | **403**, the styled not-authorized page at the same URL | The guard's `forbidden()`            |
+| Staff without two-factor or a passkey      | 307 to `/account/second-factor-required`                | The guard, on `SecondFactorRequired` |
 | Allowed (see the guard on the page's kind) | The layout: `AdminNav` above the page                   | `src/app/(shell)/keepers/layout.tsx` |
 
 - **`requireAdminSession()`** (`src/lib/request-session.ts`) is
@@ -21,10 +22,11 @@ section describes. Both answer in the same three ways, all from the server:
   `/coven/[slug]` translates a refusal into a 404 ([coven-guard.md](coven-guard.md)). It returns the
   `Session`, not the `SiteAdmin` proof: a page reads, and a write mints its own
   proof in the service it calls.
+- **A Keeper or Curator without a second step is redirected, not refused.** The checks throw `SecondFactorRequired`, and the guard sends the account to the page that says what to add. A Curator held back at `requireAdminSession()` still gets the 403 ([`two-factor.md`](two-factor.md), "Staff need a second step").
 - **A 403 page, not a 404.** `/curator` and `/keepers` are paths everyone already knows, so
   pretending it does not exist buys no secrecy and only makes the app look
-  broken (CLAUDE.md's domain invariants; ["The three errors"](service-session.md)). The page says the account lacks keeper rights and
-  offers the way back to `/`. It never names a keeper and offers no way to ask
+  broken (CLAUDE.md's domain invariants; ["The three errors"](service-session.md)). The page says the account cannot open it and
+  offers the 404's ways on: back to `/`, Help and Report This. It never names a keeper and offers no way to ask
   for access ([`../components/error-page.md`](../components/error-page.md)).
 - **`forbidden()` is Next's, behind `experimental.authInterrupts`** in
   `next.config.ts`. It throws, and Next answers 403 with a `noindex` robots
@@ -45,16 +47,17 @@ section describes. Both answer in the same three ways, all from the server:
   run. React would create them in the browser inert, and warn, so
   `src/app/pre-paint-scripts.tsx` renders them only while hydrating the
   server's HTML; the stored theme is therefore not applied on such a page,
-  which shows the system's.
+  which shows the system's. `JsMark` in the same file sets `data-js` once the
+  page is running, so a panel hidden under that mark stays reachable.
 - **That is Next's behaviour for every thrown error page, kept on purpose.**
   Its `not-found`, `forbidden` and `error` files are browser-side error
   boundaries, and React runs none while rendering on the server, so a thrown
   `notFound()` and a thrown error's 500 are drawn by the browser too; a
   `<Suspense>` above the throw only turns the status into a 200
   ([vercel/next.js#62228](https://github.com/vercel/next.js/issues/62228),
-  open since 2024). An unmatched URL throws nothing and is the one
-  server-rendered 404 — a missing page under either area included, which never
-  reaches the guard. A proxy rewrite to a page with `{ status: 403 }` would
+  open since 2024). An unmatched URL is no exception: the catch-all
+  page under `src/app/(unmatched)/` calls `notFound()`, so its 404 is the same
+  error shell, drawn by the browser. A proxy rewrite to a page with `{ status: 403 }` would
   server-render the refusal, and was turned down so that every error page
   works one way; it can still go in front of this guard later without
   changing it.

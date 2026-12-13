@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import { usePressOnMount } from '../../../.storybook/press';
 import InfoTip from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Forms / Info Tip',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const HINT =
   'Botanical for a plant, mineral for a stone, and so on. "Unknown" if you are not sure which, with or without a formal name. "None" takes no formal name.';

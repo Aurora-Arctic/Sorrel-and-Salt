@@ -2,16 +2,13 @@ import picomatch from 'picomatch';
 import { describe, expect, inject, it } from 'vitest';
 
 import config from '../../vitest.config.mts';
+import type { Project } from './types';
 
 // Every Vitest file lives under tests/ and runs in exactly one project, and every Playwright spec under tests/e2e/ (claude-docs/testing/where-tests-live.md, "Where tests live").
 // Otherwise it fails silently: a test beside its code or in no project's globs is a file nothing runs, and one in two projects runs twice. The scan is the unit project's shared listing (the index plus untracked files git would not ignore); the globs are the config's own, matched with picomatch.
 
 const TEST_FILE = /\.test\.tsx?$/;
 const NOT_A_PROJECTS = ['tests/e2e/'];
-
-interface Project {
-  test: { name: string; include: string[]; exclude?: string[] };
-}
 
 describe('where a test file lives', () => {
   it('puts every test file in exactly one project, and every spec under tests/e2e/', () => {

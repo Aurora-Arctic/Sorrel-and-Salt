@@ -1,9 +1,9 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, inject, it } from 'vitest';
 
+import { envFileEntries, isGitIgnored } from '../support/repo-scan';
 import { setup } from '../../scripts/setup';
 
 // .env.example names every variable src/ and scripts/ read and nothing else (claude-docs/secrets.md, "Every variable").
@@ -49,14 +49,7 @@ function readsInCode(): Set<string> {
   return reads;
 }
 
-function exampleEntries(): Map<string, string> {
-  const entries = new Map<string, string>();
-  for (const line of readFileSync('.env.example', 'utf8').split('\n')) {
-    const match = /^([A-Z_][A-Z0-9_]*)=(.*)$/.exec(line);
-    if (match) entries.set(match[1], match[2]);
-  }
-  return entries;
-}
+const exampleEntries = () => envFileEntries('.env.example');
 
 const toolSet = (name: string) => TOOL_SET.some((pattern) => pattern.test(name));
 
@@ -107,12 +100,8 @@ describe('the root .env.example', () => {
   });
 
   it('is not ignored by git, while the copy setup makes of it is', () => {
-    // `--no-index` asks the ignore rules alone, so a file already tracked still answers.
-    const ignored = (file: string) =>
-      spawnSync('git', ['-c', 'safe.directory=*', 'check-ignore', '-q', '--no-index', file]).status;
-
-    expect(ignored('.env.local')).toBe(0);
-    expect(ignored('.env.example')).toBe(1);
+    expect(isGitIgnored('.env.local')).toBe(true);
+    expect(isGitIgnored('.env.example')).toBe(false);
   });
 });
 

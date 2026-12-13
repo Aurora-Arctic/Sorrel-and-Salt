@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { usePendingNavigation, reportLeaving } from '../../lib/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useRef, useState } from 'react';
@@ -8,7 +9,7 @@ import { useAutosave, type SaveContext, type SaveResult } from '../../lib/autosa
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { placeServerIssues } from '../../lib/graphql-failure';
+import { notDone, placeServerIssues } from '../../lib/graphql-failure';
 import {
   FormActions,
   FormErrorSummary,
@@ -33,7 +34,8 @@ import {
   isOwn,
   openingValues,
 } from './changes';
-import { fromForm, toForm, type CupboardFormValues } from './form-values';
+import { fromForm, toForm } from './form-values';
+import type { CupboardFormValues } from './types';
 import type {
   CupboardChanges,
   CupboardEntryFormProps,
@@ -41,7 +43,6 @@ import type {
   CupboardOverrides,
   TextField,
 } from './types';
-import './index.scss';
 
 // The coven's override form for a compendium entry it holds: seven fields, each with a "Restore Original". Null (the
 // compendium's) and an empty list (cleared) are told apart in `changes.ts`; it saves as it is edited
@@ -72,15 +73,15 @@ const TEXT: Record<TextField, { label: string; hint?: string; placeholder: strin
   label: {
     label: 'Label',
     hint: "What your coven calls this entry. It stands in for the Compendium's name on your pages, and no two entries in a coven share one.",
-    placeholder: 'Add a label',
+    placeholder: 'Add a Label',
   },
   description: {
     label: 'Description',
-    placeholder: 'Add a description',
+    placeholder: 'Add a Description',
   },
   safetyNotes: {
     label: 'Safety Notes',
-    placeholder: 'Add notes',
+    placeholder: 'Add Notes',
   },
 };
 
@@ -101,6 +102,8 @@ const hasDrafts = (drafts: Record<string, string>): boolean =>
   Object.values(drafts).some((text) => text.trim() !== '');
 
 const LIST_BOX = ['celestialBodies', 'zodiacSigns', 'colors'] as const;
+
+export const ANNOTATION_NOT_SAVED = notDone('The annotation', 'saved');
 
 const CupboardEntryForm = ({
   workspaceId,
@@ -160,8 +163,9 @@ const CupboardEntryForm = ({
         if (field === 'elements' || isTextField(field)) return field;
         return at !== undefined ? `${field}.${at}.value` : `drafts.${field}`;
       },
+      ANNOTATION_NOT_SAVED,
     );
-    if (!placed) setAlert("That didn't work. Please try again.");
+    if (!placed) setAlert(ANNOTATION_NOT_SAVED);
   };
 
   /**
@@ -283,6 +287,7 @@ const CupboardEntryForm = ({
         key={field}
         name={field}
         label={label}
+        limit={field === 'label' ? TITLE_MAX_LENGTH : TEXT_MAX_LENGTH}
         hint={hint}
         placeholder={field === 'label' ? compendium.name : placeholder}
         multiline={multiline}

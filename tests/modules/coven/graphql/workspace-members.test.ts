@@ -6,6 +6,7 @@ import { A, B, C, D, E, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { makeWorkspace, workspaceColumns } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { Rolls } from './types';
 
 useRawClient();
 
@@ -51,17 +52,6 @@ const ROLLS = /* GraphQL */ `
     }
   }
 `;
-
-type Rolls = {
-  me: {
-    memberships: {
-      workspace: {
-        id: string;
-        members: { edges: { node: { role: string; user: { id: string; name: string } } }[] };
-      };
-    }[];
-  };
-};
 
 let covenY: string;
 

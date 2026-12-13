@@ -3,7 +3,7 @@ import { NEW_COMPENDIUM_ENTRY, covenPath } from '../../lib/coven-path';
 import { dialogParams } from '../../lib/list-href';
 import type { ListDialog } from '../../lib/types';
 import { COVEN_PARAMS } from '../IngredientSearch/coven-params';
-import type { SearchCursor } from '../../lib/search-param-table';
+import type { SearchCursor } from '../../lib/types';
 import { COMPENDIUM_PARAMS } from './params';
 import type { CompendiumPlace, CovenListDialog, CovenListFilter } from './types';
 

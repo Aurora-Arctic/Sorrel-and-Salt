@@ -19,3 +19,8 @@ export interface AddIconProps {
 export interface NamedAddIconProps extends AddIconProps {
   name: string;
 }
+
+export interface Added {
+  to: string;
+  last: boolean;
+}

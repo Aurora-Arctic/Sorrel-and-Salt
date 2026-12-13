@@ -14,7 +14,7 @@ import { VISIBILITY_LABELS } from '../GrimoireList/params';
 import SaveStatus from '../SaveStatus';
 import Skeleton from '../Skeleton';
 import { SkeletonWords } from '../Skeleton/text';
-import { NOTHING_TO_SAVE, SECTION_NAMES } from '.';
+import { NOTHING_TO_SAVE, SECTION_NAMES } from './values';
 
 const nothing = () => undefined;
 

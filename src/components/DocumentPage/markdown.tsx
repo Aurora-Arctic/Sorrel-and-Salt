@@ -1,20 +1,26 @@
 import type { Element, ElementContent, Root, RootContent } from 'hast';
 import type { Root as MarkdownRoot, RootContent as MarkdownContent } from 'mdast';
-import type { ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import * as runtime from 'react/jsx-runtime';
 import rehypeReact from 'rehype-react';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { MARK, shownText, type HelpTerms } from '../../lib/help-marks';
+import { MARK, shownText } from '../../lib/help-marks';
+import type { HelpTerms } from '../../lib/types';
 import { widgetOf, type HelpWidgetName } from '../../lib/help-widgets';
 import { OPENABLE_ADDRESS } from '../../lib/link-address';
+import { SITE_ORIGIN } from '../../lib/site';
+import { SUPPORT_PARAM } from '../../lib/support-path';
 import { slugify } from '../../lib/slugify';
+import { HelpHeading } from '../HelpChrome/frame';
 import HelpScreenshot from '../HelpScreenshot';
 import HelpTerm from '../HelpTerm';
+import TableFrame from '../TableFrame';
 import type { PageNavEntry } from '../PageNav/types';
 import type { DocumentPlaceholders } from './types';
+import type { HelpWidgets } from './types';
 
 // Raw HTML in a body becomes text, never an element (there is no rehype-raw); a link is kept
 // only for an address the site opens.
@@ -74,9 +80,6 @@ function markPlaceholders(
     return { type: 'element', tagName: PLACEHOLDER_TAG, properties: { name }, children: [] };
   });
 }
-
-/** The widgets a help page hands the renderer, by the name a body's `::widget[name]` tag gives. */
-export type HelpWidgets = Partial<Record<HelpWidgetName, ReactNode>>;
 
 /** The tag a widget paragraph becomes, so the React step can swap it for the widget the page handed over. */
 const WIDGET_TAG = 'help-widget';
@@ -190,6 +193,7 @@ function shapeCallouts(children: ElementContent[]): ElementContent[] {
 const SITE_IMAGE = /^\/(?!\/)/;
 
 const SCREENSHOT_TAG = 'help-screenshot';
+const TABLE_FRAME_TAG = 'table-frame';
 
 /**
  * A figure's picture, drawn by HelpScreenshot: the written file for light and `<name>.dark.<ext>` beside it for dark,
@@ -252,15 +256,27 @@ function shapeFigures(children: ElementContent[]): ElementContent[] {
   });
 }
 
-function reactProcessorFor(placeholders: DocumentPlaceholders, widgets: HelpWidgets) {
+/** The headings of a help article body: written one level down (h3 for a `##`), drawn one level up again under the public help header. */
+const HELP_HEADINGS = {
+  h3: (props: ComponentPropsWithoutRef<'h3'>) => <HelpHeading level={3} {...props} />,
+  h4: (props: ComponentPropsWithoutRef<'h4'>) => <HelpHeading level={4} {...props} />,
+};
+
+function reactProcessorFor(
+  placeholders: DocumentPlaceholders,
+  widgets: HelpWidgets,
+  headings: typeof HELP_HEADINGS | object,
+) {
   return unified().use(rehypeReact, {
     Fragment: runtime.Fragment,
     jsx: runtime.jsx,
     jsxs: runtime.jsxs,
     components: {
+      ...headings,
       [PLACEHOLDER_TAG]: ({ name }: { name: string }) => placeholders[name],
       [TERM_TAG]: HelpTerm,
       [SCREENSHOT_TAG]: HelpScreenshot,
+      [TABLE_FRAME_TAG]: TableFrame,
       [WIDGET_TAG]: ({ name }: { name: HelpWidgetName }) => widgets[name],
     },
   });
@@ -323,6 +339,11 @@ function shapeFootnotes(node: Element): void {
   }
 }
 
+/** A link that only opens the support dialog over the page it names; the base lets a bare `?support=` parse. */
+function opensSupport(href: string): boolean {
+  return new URL(href, SITE_ORIGIN).searchParams.has(SUPPORT_PARAM);
+}
+
 function openableLinks(children: ElementContent[]): ElementContent[] {
   return children.flatMap((child) => {
     if (!isElement(child)) return [child];
@@ -330,17 +351,21 @@ function openableLinks(children: ElementContent[]): ElementContent[] {
     if (child.tagName !== 'a') return [child];
     const href = child.properties.href;
     if (typeof href !== 'string' || !OPENABLE_ADDRESS.test(href)) return child.children;
-    if (ACCOUNT_ADDRESS.test(href)) child.properties.rel = ['nofollow'];
+    if (ACCOUNT_ADDRESS.test(href) || opensSupport(href)) child.properties.rel = ['nofollow'];
     return [child];
   });
 }
 
-/**
- * Seats each table in the scrolling frame the page's styles give a wide table, so it never widens the page.
- * The frame takes focus and is named for the heading above it, so a keyboard can scroll it.
- */
-function frameTables(children: ElementContent[]): ElementContent[] {
+/** Seats each table in a focusable scrolling frame named for its heading, numbered when a heading holds several. */
+function frameTables(children: ElementContent[], untitled: string): ElementContent[] {
   let heading = '';
+  const seen = new Map<string, number>();
+  const nameOf = (base: string): string => {
+    const count = (seen.get(base) ?? 0) + 1;
+    seen.set(base, count);
+    if (count === 1) return base;
+    return base === untitled ? `${untitled} ${count}` : `${base}, Table ${count}`;
+  };
   const frame = (nodes: ElementContent[]): ElementContent[] =>
     nodes.map((child) => {
       if (!isElement(child)) return child;
@@ -352,12 +377,9 @@ function frameTables(children: ElementContent[]): ElementContent[] {
       classes(child, 'data-table');
       return {
         type: 'element',
-        tagName: 'div',
+        tagName: TABLE_FRAME_TAG,
         properties: {
-          className: ['data-table-frame'],
-          role: 'region',
-          tabIndex: 0,
-          ...(heading ? { ariaLabel: heading } : {}),
+          label: nameOf(heading || untitled),
         },
         children: [child],
       };
@@ -411,13 +433,16 @@ export function renderMarkdown(
   placeholders: DocumentPlaceholders = {},
   // Ids a heading must not take, for a page that anchors other elements by id.
   reserved: readonly string[] = [],
-  // A body drawn beneath a page title of its own: every heading moves down a level (h2 becomes h3).
-  lowerHeadings = false,
+  // A body drawn beneath a page title of its own: every heading moves down a level (h2 becomes h3). `help` is that, and
+  // draws each heading one level up again where the page stands under the public help header (`HelpHeading`).
+  lowerHeadings: boolean | 'help' = false,
   // The glossary a help body marks its terms from. A caller that passes none (site documents) leaves `[[…]]` as text
   // and a callout as the blockquote it is written as.
   terms?: HelpTerms,
   // The widgets a help page draws for its `::widget[name]` paragraphs. A caller that passes none keeps each tag as text.
   widgets: HelpWidgets = {},
+  // The name a table under no heading takes; a body drawn under a title of its own (an FAQ answer) passes one from it.
+  untitledTable = 'Table',
 ): { content: ReactNode; entries: PageNavEntry[] } {
   const tree = markdownProcessor.runSync(markdownProcessor.parse(body)) as Root;
   mapChildren(tree, openableLinks);
@@ -428,7 +453,7 @@ export function renderMarkdown(
   }
   mapChildren(tree, (children) => markWidgets(children, widgets));
   mapChildren(tree, (children) => markPlaceholders(children, placeholders));
-  mapChildren(tree, frameTables);
+  mapChildren(tree, (children) => frameTables(children, untitledTable));
   visitElements(tree, shapeFootnotes);
   const entries = sectionsOf(tree, reserved);
   if (lowerHeadings) {
@@ -438,7 +463,11 @@ export function renderMarkdown(
     });
   }
   return {
-    content: reactProcessorFor(placeholders, widgets).stringify(tree) as ReactNode,
+    content: reactProcessorFor(
+      placeholders,
+      widgets,
+      lowerHeadings === 'help' ? HELP_HEADINGS : {},
+    ).stringify(tree) as ReactNode,
     entries,
   };
 }

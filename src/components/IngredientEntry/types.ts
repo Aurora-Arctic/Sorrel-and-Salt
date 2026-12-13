@@ -1,3 +1,5 @@
+import type { CitedReference } from '@/modules/ingredients';
+
 import type {
   CompendiumValues,
   CupboardEntryFormProps,
@@ -7,7 +9,12 @@ import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import type { AddIconProps } from '../AddIcon/types';
 import type { ModalHeading, RouteModalLink } from '../Modal/types';
-import type { IngredientDetail, IngredientRow, SourcingScore } from '@/modules/ingredients';
+import type {
+  DeityDetail,
+  IngredientDetail,
+  IngredientRow,
+  SourcingScore,
+} from '@/modules/ingredients';
 import type { EditedIngredient, ReviewOffer } from '../IngredientForm/types';
 import type { LastEditProps } from '../LastEdit/types';
 import type { EntryMarksProps } from '../EntryMarks/types';
@@ -88,6 +95,8 @@ export interface PublicCupboardProps {
   covens: CupboardPlace[];
   /** The coven Add Ingredient would choose: the confirmations start on it where it may. */
   defaultWorkspaceId: string;
+  /** Names of every coven of the viewer’s holding the entry, a view-only one included, for the plus’s count. */
+  holding?: string[];
   annotate: {
     closeHref: Route;
     opened?: { workspaceId: string; overrides: CupboardOverrides; revision: number | null };
@@ -240,4 +249,127 @@ export interface ShownToggleProps {
   name: string;
   label?: string;
   accessibleName?: string;
+}
+
+/** A value beside the ingredients that gave it. */
+export interface SourcedValue<T = string> {
+  value: T;
+  sources: readonly string[];
+}
+
+/** The spell page's lists: each value with the ingredients that gave it. */
+export interface SourcedCorrespondences {
+  elements: readonly SourcedValue[];
+  celestialBodies: readonly SourcedValue[];
+  zodiacSigns: readonly SourcedValue[];
+  colors: readonly SourcedValue[];
+}
+
+// Elements are plain text: the spell page's combined values arrive as strings, not the column's enum.
+export interface PlainCorrespondences {
+  elements: readonly string[] | null;
+  celestialBodies: readonly string[] | null;
+  zodiacSigns: readonly string[] | null;
+  colors: readonly string[] | null;
+}
+
+/** One row of a Correspondences block. */
+export interface Row {
+  label: string;
+  values: string[];
+  /** Parallel to `values`: the ingredients that gave each one. */
+  sources?: string[][];
+  /** Parallel to `values`, on the Deities row: the deity each one names. */
+  deities?: DeityDetail[];
+}
+
+/** What a value's card holds. */
+export interface ValueCardProps {
+  /** The value as the card names it: a deity by its name alone. */
+  title: string;
+  /** A deity's tradition, set above the title. */
+  tradition?: string | null;
+  otherNames?: readonly string[];
+  /** The ingredients that gave the value; none on an ingredient's own page. */
+  sources?: readonly string[];
+}
+
+/** A labelled list in a value's card. */
+export interface CardSectionProps {
+  label: string;
+  items: readonly string[];
+  /** Draws each item as a chip rather than a line. */
+  chips?: boolean;
+}
+
+export interface CorrespondenceValueProps {
+  /** The value as the row shows it. */
+  value: string;
+  card: ValueCardProps;
+}
+
+export interface AnnotateMoreBodyProps extends AnnotateMoreProps {
+  workspaceId: string;
+  ingredientId: string;
+  name: string;
+  /** Where the dialog closes to, and so where a remove leads without `removedHref`. */
+  closeHref: Route;
+  onRefused: (message: string) => void;
+  dirty: boolean;
+  /** The form's unsaved-changes confirmation is asking, so this one steps aside until Keep Editing. */
+  discardAsking: boolean;
+}
+
+export interface BackLinkProps {
+  href: Route;
+  label: string;
+  also?: readonly { path: string; label: string }[];
+  className?: string;
+  children?: ReactNode;
+}
+
+export interface Block {
+  id: string;
+  labelledBy: string;
+}
+
+export type BlockLevel = 2 | 3 | 4;
+
+export type Asking = 'remove' | 'own' | 'annotate' | 'stock';
+
+export interface StockPlace {
+  workspaceId: string;
+  name: string;
+  stock: StockData;
+}
+
+export type ReferenceRow = CitedReference['reference'];
+
+export interface Note {
+  number: number;
+  section: string;
+  sectionLabel: string;
+  reference: ReferenceRow;
+  locator: string | null;
+}
+
+export interface Entry {
+  reference: ReferenceRow;
+  notes: number[];
+}
+
+export interface ReferenceNotes {
+  notes: Note[];
+  bibliography: Entry[];
+  numbersOf: (section: string) => number[];
+}
+
+export interface ReviewRowProps {
+  standing: boolean;
+  reviewedAt?: string | null;
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  busy?: boolean;
+  alongside?: ReactNode;
+  children?: ReactNode;
 }

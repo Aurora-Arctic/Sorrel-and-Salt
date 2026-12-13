@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { SkeletonHost } from '@/lib/navigation/skeleton-for';
+import type { SkeletonHost } from '@/lib/navigation/types';
 import { CompendiumSkeleton } from './(public)/compendium/skeleton';
 import { CompendiumEntrySkeleton } from './(public)/compendium/ingredients/[slug]/skeleton';
 import { TermsSkeleton } from './(public)/terms/skeleton';
@@ -27,6 +27,7 @@ import { AccountSignInSkeleton } from './(shell)/account/(tabs)/sign-in/skeleton
 import { AccountSupportSkeleton } from './(shell)/account/(tabs)/support/skeleton';
 import { AccountEmailSkeleton } from './(shell)/account/email/skeleton';
 import { AccountTermsSkeleton } from './(shell)/account/terms/skeleton';
+import { SecondFactorRequiredSkeleton } from './(shell)/account/second-factor-required/skeleton';
 import { CovenPausedSkeleton } from './(shell)/coven-paused/[slug]/skeleton';
 import { NewCovenSkeleton } from './(shell)/coven/new/skeleton';
 import { CovenLandingSkeleton } from './(shell)/coven/skeleton';
@@ -92,14 +93,15 @@ export const skeletons: Record<string, { host: SkeletonHost; Skeleton: Component
   '/help/search': { host: 'help', Skeleton: HelpSearchPageSkeleton },
   '/help/[slug]': { host: 'help', Skeleton: HelpArticlePageSkeleton },
   '/help/[slug]/[child]': { host: 'help', Skeleton: HelpSubPageSkeleton },
-  '/help/staff': { host: 'main', Skeleton: StaffHelpSkeleton },
-  '/help/staff/[slug]': { host: 'main', Skeleton: StaffHelpArticleSkeleton },
-  '/help/staff/[slug]/[child]': { host: 'main', Skeleton: StaffHelpSubPageSkeleton },
+  '/help/staff': { host: 'admin', Skeleton: StaffHelpSkeleton },
+  '/help/staff/[slug]': { host: 'admin', Skeleton: StaffHelpArticleSkeleton },
+  '/help/staff/[slug]/[child]': { host: 'admin', Skeleton: StaffHelpSubPageSkeleton },
   '/account': { host: 'main', Skeleton: AccountSkeleton },
   '/account/sign-in': { host: 'main', Skeleton: AccountSignInSkeleton },
   '/account/support': { host: 'main', Skeleton: AccountSupportSkeleton },
   '/account/email': { host: 'main', Skeleton: AccountEmailSkeleton },
   '/account/terms': { host: 'main', Skeleton: AccountTermsSkeleton },
+  '/account/second-factor-required': { host: 'main', Skeleton: SecondFactorRequiredSkeleton },
   '/coven-paused/[slug]': { host: 'main', Skeleton: CovenPausedSkeleton },
   '/coven/new': { host: 'main', Skeleton: NewCovenSkeleton },
   '/coven': { host: 'main', Skeleton: CovenLandingSkeleton },

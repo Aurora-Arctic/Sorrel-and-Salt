@@ -19,7 +19,7 @@ Confirmed, `useDeleteSpell` sends `deleteSpell` and replaces the address with th
 
 ## Saving
 
-**It autosaves** through the shared engine ([`autosave.md`](../autosave.md)): 3 s after the last change, 30 s at most while typing, with `SaveStatus` beside Save. Every way of saving (autosave, Save, Close, Mark Complete, Share) goes through one function, `persist` in `index.tsx`, which checks the form, calls `saveSpell` (`autosave.ts`) and rebases the form on the answer. A refusal skips the engine's retries, so the status stops at "Could not save" with Retry. The autosave is held back while a step's unit is refused or a saved spell's steps are still being read.
+**It autosaves** through the shared engine ([`autosave.md`](../autosave.md)): 3 s after the last change, 30 s at most while typing, with `SaveStatus` beside Save. Every way of saving (autosave, Save, Close, Mark Complete, Share) goes through one function, `persist` in `index.tsx`, which checks the form, calls `saveSpell` (`autosave.ts`) and rebases the form on the answer. A refusal skips the engine's retries, so the status stops at "The spell was not saved. Try again." (`SPELL_NOT_SAVED`, passed to `SaveStatus` as `failedMessage`) with Retry. The autosave is held back while a step's unit is refused or a saved spell's steps are still being read.
 
 - **Save Spell** is `FormActions` ([`field.md`](field.md)) with `noun="Spell"`. It is disabled until a field reads differently from the last save (blank and spaces alike read as none, as `SpellInput` reads them). There is no Cancel: the modal's Close leaves, saving first. A changed category pick or visibility turns Save on like a changed field.
 - **No field is required.** A draft saves with any one field. Only marking a spell complete needs a title (the `spells_complete_has_title` CHECK), so no label is marked required.
@@ -144,7 +144,7 @@ The Jar section is one column at every width (the default dialog is 32rem of con
 
 - **Carried** is each assigned category the jar carries. **Missing** is each assigned category nothing in the jar carries, drawn hollow (`CategoryChips`' `absent`). **Extra** is each category the jar carries that was not assigned.
 - Every chip has a tip (`tipOf`) naming the ingredients carrying it (Carried, Extra) or saying nothing in the jar carries it (Missing); it is the chip's accessible description.
-- Carried and Missing draw every chip (`showAll`), each being bounded by the assigned categories. Extra draws its first eight (`EXTRA_CHIP_LIMIT`) and folds the rest into `CategoryChips`' own +N panel. The component is shared, so the builder, the spell page's side column and Quick Look fold alike.
+- Carried and Missing draw every chip (`showAll`), each being bounded by the assigned categories. Extra is ordered by how many distinct ingredients add each category, most first, ties by name; it draws the first eight (`EXTRA_CHIP_LIMIT`) and folds the rest into `CategoryChips`' own +N panel. The component is shared, so the builder, the spell page's side column and Quick Look fold alike.
 - With none of the three it says the intent and ingredients match. With no category assigned it does not list every ingredient as an extra: it asks for categories first.
 
 ## The categories, read once
@@ -153,7 +153,7 @@ The Jar section is one column at every width (the default dialog is 32rem of con
 
 ## Reordering
 
-Each step is moved by its handle, a grip button named "Move" and the step's name. Linked, one-off and instruction steps move alike.
+Each step is moved by its handle, a grip button named "Move" and the step's name. Linked, one-off and instruction steps move alike. Move Up and Move Down buttons follow it, over the step's number (from `GripHandle`, grip-handle.md), shown only while the focus is inside the grip or its buttons, never for a pointer over the step. They are single presses that announce "Name moved to position N of M."; the first step's Move Up and the last step's Move Down are `aria-disabled` and keep focus.
 
 - **The list** (`SortableSteps`, dnd-kit's `verticalListSortingStrategy`) takes its sensors (4px pointer drag, `TOUCH_DRAG_DELAY_MS` 250ms touch hold within 5px), keyboard target, handle instructions and wording from [`src/lib/sortable`](../../src/lib/sortable/index.ts), shared with the combobox.
 - **Keyboard.** Space or Enter lifts the focused handle's step, Up and Down move it a place, Home and End take it to either end, Space or Enter puts it down, Escape puts it back. Left and Right do nothing in a column. Focus stays on the moved step's handle.

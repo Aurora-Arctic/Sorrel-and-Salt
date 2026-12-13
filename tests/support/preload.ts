@@ -1,10 +1,6 @@
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import { expect, onTestFinished, vi } from 'vitest';
-
-// What a preloading test needs: control over when the page counts as loaded and idle, the three intents a
-// person shows towards a control, and a count of which deferred modules have been evaluated.
-
-type ReadyState = DocumentReadyState;
+import type { ReadyState, IdleStub } from './types';
 
 /** Sets `document.readyState` for this test; the page's `load` event is the caller's to dispatch. */
 export function setReadyState(state: ReadyState): void {
@@ -20,13 +16,6 @@ export function finishLoading(): void {
   act(() => {
     window.dispatchEvent(new Event('load'));
   });
-}
-
-export interface IdleStub {
-  /** Idle callbacks asked for and not yet run or cancelled. */
-  pending: () => number;
-  /** Runs every pending idle callback, as a browser does once it is idle. */
-  runIdle: () => void;
 }
 
 /** A `requestIdleCallback` (absent from happy-dom, as from Safari) whose callbacks run only when the test says. */

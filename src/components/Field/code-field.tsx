@@ -2,14 +2,7 @@
 
 import type { ReactElement } from 'react';
 import { PlainTextField } from './plain-text-field';
-import type { PlainTextFieldProps } from './types';
-
-type CodeFieldProps = Omit<
-  PlainTextFieldProps,
-  'type' | 'inputMode' | 'autoComplete' | 'spellCheck' | 'placeholder' | 'label'
-> & {
-  label?: string;
-};
+import type { CodeFieldProps } from './types';
 
 /** The six-digit code from an authenticator app, in a plain-state form. */
 export function CodeField({

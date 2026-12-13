@@ -1,6 +1,5 @@
 'use client';
 
-import type { Route } from 'next';
 import { type ReactElement, useRef, useState } from 'react';
 import MenuButton from '../MenuButton';
 import { choicesFor } from '../MenuButton/sections';
@@ -14,23 +13,11 @@ import {
   RemoveFromCupboardQuestion,
   useCupboardWrites,
 } from './cupboard-writes';
-import type { AnnotateMoreProps } from './types';
+import type { AnnotateMoreBodyProps } from './types';
 
 // The Annotate dialog's Make It Ours and Remove at the form's foot: a More menu with both, a button
 // with one, each asking in the form's own confirmation card
 // (claude-docs/components/ingredient-entry.md, "Discarding while annotating").
-
-interface AnnotateMoreBodyProps extends AnnotateMoreProps {
-  workspaceId: string;
-  ingredientId: string;
-  name: string;
-  /** Where the dialog closes to, and so where a remove leads without `removedHref`. */
-  closeHref: Route;
-  onRefused: (message: string) => void;
-  dirty: boolean;
-  /** The form's unsaved-changes confirmation is asking, so this one steps aside until Keep Editing. */
-  discardAsking: boolean;
-}
 
 export default function AnnotateMore({
   workspaceId,

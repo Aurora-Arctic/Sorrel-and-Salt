@@ -19,10 +19,10 @@ import {
   seedCoven,
   withSql,
   grimoireList,
-  type Coven,
 } from './coven-ingredients';
 import { categoryChip, pickCategoryIn } from './ingredient-dialogs';
 import { makeVariant } from '../../support/fixtures/ingredient';
+import type { Coven } from './types';
 
 // `test.fixme` annotations name their task; stories 76 to 80 are not in DESIGN.md §10, so the reporter prints "Not a v1 story".
 
@@ -747,10 +747,13 @@ test(
       .locator('.spell-recipe__actions')
       .getByRole('button', { name: 'Record a Working' })
       .click();
-    const dialog = page.getByRole('dialog', { name: 'Record a Working' });
-    await dialog.getByRole('button', { name: 'Complete' }).click();
+    await page
+      .getByRole('dialog', { name: 'Record a Working' })
+      .getByRole('button', { name: 'Complete' })
+      .click();
+    const dialog = page.getByRole('dialog', { name: 'Complete Working' });
     await expect(dialog.getByRole('list', { name: 'Deductions' })).toContainText('2 g');
-    await dialog.getByRole('button', { name: 'Mark Complete' }).click();
+    await dialog.getByRole('button', { name: 'Complete' }).click();
     await expect(dialog.getByText('Done')).toBeVisible();
     await page.goto(`/coven/${coven.slug}/ingredients`);
     await expect(page.getByRole('listitem').filter({ hasText: 'Herb' }).first()).toContainText(
@@ -941,7 +944,10 @@ test(
     await page.context().setOffline(true);
     await runClockUntil(
       page,
-      () => expect(reopened.getByText(/Could not save/)).toBeVisible({ timeout: 500 }),
+      () =>
+        expect(
+          reopened.getByRole('alert').filter({ has: page.getByRole('button', { name: 'Retry' }) }),
+        ).toBeVisible({ timeout: 500 }),
       { step: 5_000 },
     );
     await page.context().setOffline(false);

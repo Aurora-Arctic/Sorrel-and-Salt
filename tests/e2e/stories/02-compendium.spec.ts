@@ -433,13 +433,13 @@ test(
     await page.goto(`/coven/${coven.slug}/ingredients`);
     const dialog = await openAddIngredient(page);
     const name = dialog.getByRole('textbox', { name: 'Name', exact: true });
-    const warning = dialog.getByRole('status', { name: 'Possible duplicates' });
+    const warning = dialog.getByRole('status', { name: 'Possible Duplicates' });
     const matches = warning.getByRole('link');
 
     await test.step('Cats Claw names the near matches, each by its formal name, and opens the one it links', async () => {
       await name.fill('Cats Claw');
       // Five plants and a cat share the label; the warning names the closest
-      // three (DUPLICATE_ROWS, src/components/IngredientForm/duplicates.tsx),
+      // three (DUPLICATE_ROWS, src/components/IngredientForm/use-duplicate-warning.ts),
       // and only the formal name tells them apart.
       await expect(matches).toHaveCount(3);
       const shown = await matches.allTextContents();

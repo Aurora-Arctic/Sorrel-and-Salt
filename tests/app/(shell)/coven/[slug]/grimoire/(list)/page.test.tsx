@@ -9,6 +9,7 @@ import { mockGraphQLQuery } from '../../../../../../support/msw/graphql';
 import { router } from '../../../../../../support/next-navigation';
 import { renderWithQuery } from '../../../../../../support/render-with-query';
 import { requireCovenMembership, requireSession } from '../../../../../../support/request-session';
+import { itCutsALongSearch, queriesIn } from '../../../../../../support/search-cap';
 
 const COVEN = {
   id: '5b8f4a10-2d6e-4c19-8a37-0e9d1c2b3a44',
@@ -34,7 +35,11 @@ const CATEGORY = {
   description: null,
   group: GROUP,
 };
-vi.mock('@/app/compendium-reads', () => ({ readCategories: async () => [CATEGORY] }));
+const readDeities = vi.fn();
+vi.mock('@/app/compendium-reads', () => ({
+  readCategories: async () => [CATEGORY],
+  readDeities: () => readDeities(),
+}));
 
 const MAKER = '00000000-0000-4000-8000-0000000000aa';
 const listGrimoire = vi.fn();
@@ -107,8 +112,7 @@ const spell = (
   cursor: { key: ['2026-01-01T00:00:00.000Z'], id },
 });
 
-type PageFn = typeof SpellsPage;
-async function renderTab(Page: PageFn, search: Record<string, string | string[]> = {}) {
+async function renderTab(Page: typeof SpellsPage, search: Record<string, string | string[]> = {}) {
   const page = await Page({
     params: Promise.resolve({ slug: COVEN.slug }),
     searchParams: Promise.resolve(search),
@@ -118,6 +122,7 @@ async function renderTab(Page: PageFn, search: Record<string, string | string[]>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  readDeities.mockResolvedValue([]);
   offerCategories([]);
   mockGraphQLQuery('SpellBuilderSteps', ({ id }: { id: string }) => ({ spell: { id, steps: [] } }));
   address.path = '/coven/fixture-coven/grimoire';
@@ -141,11 +146,34 @@ beforeEach(() => {
     daysOfWeek: [],
     visibilities: [{ value: 'private', count: 1 }],
     makers: [{ value: MAKER, count: 3 }],
+    celestialBodies: [{ value: 'Testmars', count: 1 }],
+    zodiacSigns: [{ value: 'Testaries', count: 1 }],
+    deities: [{ value: 'typed:Testmars', name: 'Testmars', count: 1 }],
+    elements: [{ value: 'fire', count: 2 }],
+    colors: [{ value: 'Testred', count: 1 }],
   });
   assignedCategoriesOf.mockResolvedValue([[{ id: 'c1', name: 'Testwarding' }], []]);
   displayNamesOf.mockImplementation(async (_s: unknown, ids: string[]) =>
     ids.map((id) => (id === 'editor-s1' ? 'Fixture A' : id === MAKER ? 'Fixture Maker' : null)),
   );
+});
+
+// Opens a picker's list of options in the Filters panel.
+const showBox = (name: string) => {
+  const box = screen.getByRole('combobox', { name });
+  act(() => box.focus());
+  fireEvent.keyDown(box, { key: 'ArrowDown' });
+};
+
+describe.each([
+  ['Spells', SpellsPage],
+  ['Drafts', DraftsPage],
+])("the Grimoire %s tab's search", (_tab, Page) => {
+  itCutsALongSearch({
+    open: (query) => renderTab(Page, { query }),
+    searched: queriesIn(listGrimoire, countGrimoire, countGrimoireCategories, countGrimoireFacets),
+    box: () => screen.getByRole('combobox', { name: 'Title' }),
+  });
 });
 
 describe('the Grimoire tabs', () => {
@@ -236,6 +264,112 @@ describe('the Grimoire tabs', () => {
     };
     expect(listGrimoire.mock.calls[0]![3]).toEqual(facets);
     expect(countGrimoireFacets).toHaveBeenCalledWith(session, COVEN.id, facets);
+  });
+
+  it('reads each correspondence picker from its own address parameter into the query and the counts, on the Drafts tab too', async () => {
+    await renderTab(DraftsPage, {
+      celestialBodies: 'Testmoon',
+      zodiac: 'Testaries',
+      deities: ['testhecate-testgreek', 'typed:Testmars'],
+      elements: ['fire', 'water'],
+      colors: 'Testred',
+      correspondence: 'element:earth',
+    });
+    const picked = {
+      order: 'UPDATED_DESC',
+      status: 'draft',
+      celestialBodies: ['Testmoon'],
+      zodiacSigns: ['Testaries'],
+      deities: ['testhecate-testgreek', 'typed:Testmars'],
+      elements: ['fire', 'water'],
+      colors: ['Testred'],
+    };
+    expect(listGrimoire.mock.calls[0]![3]).toEqual(picked);
+    expect(countGrimoireFacets).toHaveBeenCalledWith(session, COVEN.id, picked);
+  });
+
+  it('lists each value in its own picker by its name alone, so a planet and a deity of one name stay apart', async () => {
+    await renderTab(SpellsPage);
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    for (const [box, name] of [
+      ['Celestial Bodies', /^Testmars\D*1/],
+      ['Zodiac', /^Testaries\D*1/],
+      ['Deities', /^Testmars\D*1/],
+      ['Elements', /^Fire\D*2/],
+      ['Colours', /^Testred\D*1/],
+    ] as const) {
+      showBox(box);
+      expect(screen.getByRole('option', { name })).toBeInTheDocument();
+    }
+  });
+
+  it('lists a compendium deity by its name under its tradition, apart from a typed deity of that name', async () => {
+    countGrimoireFacets.mockResolvedValue({
+      moonPhases: [],
+      daysOfWeek: [],
+      visibilities: [],
+      makers: [],
+      deities: [
+        { value: 'testhecate-testgreek', name: 'Testhecate', tradition: 'Testgreek', count: 2 },
+        { value: 'testhecate-testroman', name: 'Testhecate', tradition: 'Testroman', count: 1 },
+        { value: 'typed:Testhecate', name: 'Testhecate', count: 1 },
+      ],
+    });
+    await renderTab(SpellsPage);
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    showBox('Deities');
+    const options = screen.getAllByRole('option', { name: /^Testhecate\D*\d/ });
+    expect(options).toHaveLength(3);
+    expect(
+      within(screen.getByRole('group', { name: 'Testgreek' })).getByRole('option', {
+        name: /^Testhecate\D*2/,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('group', { name: 'Testroman' })).getByRole('option', {
+        name: /^Testhecate\D*1/,
+      }),
+    ).toBeInTheDocument();
+    expect(options.filter((option) => option.closest('[role="group"]') === null)).toHaveLength(1);
+  });
+
+  // A pick shows as its chip, never as an option, so the chip is where its label is read.
+  it('names a picked compendium deity no listed spell holds from the compendium, in its chip, as the compendium does', async () => {
+    readDeities.mockResolvedValue([
+      { id: 'd1', slug: 'testhecate-testgreek', name: 'Testhecate', tradition: 'Testgreek' },
+      { id: 'd2', slug: 'testhecate-testroman', name: 'Testhecate', tradition: 'Testroman' },
+    ]);
+    await renderTab(SpellsPage, { deities: 'testhecate-testgreek' });
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    expect(screen.getByRole('button', { name: 'Remove Deity: Testhecate' })).toBeInTheDocument();
+  });
+
+  it('falls back to the slug’s words for a picked compendium deity the compendium no longer holds', async () => {
+    // A removed deity is absent from the live list, as an unknown slug is.
+    readDeities.mockResolvedValue([
+      { id: 'd2', slug: 'testhecate-testroman', name: 'Testhecate', tradition: 'Testroman' },
+    ]);
+    await renderTab(SpellsPage, { deities: 'testhecate-testgreek' });
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    expect(
+      screen.getByRole('button', { name: 'Remove Deity: Testhecate Testgreek' }),
+    ).toBeInTheDocument();
+  });
+
+  it('keeps a pick no listed spell holds as a chip in its own picker, by its name', async () => {
+    await renderTab(SpellsPage, {
+      deities: 'typed:Testsol',
+      elements: 'water',
+      colors: 'Testblue',
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    for (const name of [
+      'Remove Deity: Testsol',
+      'Remove Element: Water',
+      'Remove Colour: Testblue',
+    ]) {
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    }
   });
 
   it('keeps both visibilities in the chip whether or not a spell holds each, resting on Any when one holds none', async () => {

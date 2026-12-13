@@ -1,15 +1,11 @@
 import type { Plugin } from 'vite';
+import type { Node } from './types';
 
 // The `rsc` project's stand-in for Next's bundler: a `'use client'` module becomes client references, so a
 // Flight render serialises its props, as the server does, rather than run hooks the `react-server` build lacks.
 // `CLIENT_MANIFEST` is what `renderToReadableStream` resolves those references through.
 
 const USE_CLIENT = /^\s*(?:\/\/[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*['"]use client['"]/;
-
-interface Node {
-  type: string;
-  [key: string]: unknown;
-}
 
 /** The names a module exports, read from its compiled body: by then its type-only exports are gone. */
 function exportNames(program: { body: Node[] }): string[] {

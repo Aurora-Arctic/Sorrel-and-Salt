@@ -7,7 +7,13 @@ import type {
 } from '@/gql/graphql';
 import { press } from '../../support/interact';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { ENTRY_NOT_HIDDEN, ENTRY_NOT_SHOWN } from '@/components/IngredientEntry/shown-toggle';
 import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -99,6 +105,24 @@ describe('ShownToggle', () => {
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
+  it('says the entry was not hidden when hiding it got no answer', async () => {
+    mockGraphQLNoAnswer('SetCompendiumEntryShown');
+    renderToggle(true);
+
+    press(screen.getByRole('switch', { name: 'Shown in Compendium: Testwort' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ENTRY_NOT_HIDDEN);
+  });
+
+  it('says the entry was not shown when showing it got no answer', async () => {
+    mockGraphQLNoAnswer('SetCompendiumEntryShown');
+    renderToggle(false);
+
+    press(screen.getByRole('switch', { name: 'Shown in Compendium: Testwort' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ENTRY_NOT_SHOWN);
+  });
+
   it('only reports the flip when given onChange, sending nothing', async () => {
     const calls = accept();
     const onChange = vi.fn();
@@ -115,7 +139,7 @@ describe('ShownToggle', () => {
 
     expect(onChange).toHaveBeenCalledWith(false);
     await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(calls).toHaveLength(0);
     expect(router.refresh).not.toHaveBeenCalled();

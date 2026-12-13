@@ -25,8 +25,8 @@ import { notAMember } from './not-a-member';
 // The member keeps the seat; `assertMembership` refuses them with AccessPaused while the pause stands
 // (claude-docs/design-decisions/auth.md, "How the coven access pause refuses a member, and what it decides along the way").
 
-const OWNER_REFUSAL =
-  "A steward's access can't be paused. Change their role first if they should be paused.";
+export const STEWARD_PAUSE_REFUSAL =
+  "A Steward's access cannot be paused. Change their role first if they should be paused.";
 const STAND_IN_REFUSAL = 'This account is not a person, so its access to a coven cannot be paused';
 const ALREADY_PAUSED = 'This member is already paused; lift the pause first';
 
@@ -60,7 +60,7 @@ export async function pauseMemberAccess(
   const toMember = parseOptionalPauseMessage(message);
   if (isStandInAccount(userId)) throw new Forbidden(STAND_IN_REFUSAL);
   if ((await memberRoleOf(membership.workspaceId, userId)) === 'owner') {
-    throw new Forbidden(OWNER_REFUSAL);
+    throw new Forbidden(STEWARD_PAUSE_REFUSAL);
   }
   if (await findStandingWorkspaceMemberPause(membership, userId)) {
     throw fieldRefusal('userId', ALREADY_PAUSED);

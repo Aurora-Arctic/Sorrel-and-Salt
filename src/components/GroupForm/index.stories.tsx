@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { FIXTURE_GROUP_ID, GROUP_NAMES, asOptions } from '../../../.storybook/fixtures';
 import { InModal } from '../../../.storybook/in-modal';
 import { submitForm, usePressOnMount, useSteps } from '../../../.storybook/press';
 import GroupForm from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Group Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const GROUPS = [
   ...asOptions(GROUP_NAMES.form.slice(0, 2)).map((group, index) => ({

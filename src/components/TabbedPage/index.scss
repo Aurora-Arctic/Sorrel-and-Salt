@@ -193,6 +193,25 @@ $track-inset: calc(1px + 0.125rem);
 
   @include list-reset(0);
 
+  // The fade cue: set by TabLinks while tabs are hidden past an edge. Only the edge with hidden tabs fades; only the mask's alpha counts, so any opaque token does.
+  &[data-clip-start] {
+    mask-image: linear-gradient(to right, transparent, $text-primary #{space(6)});
+  }
+
+  &[data-clip-end] {
+    mask-image: linear-gradient(to left, transparent, $text-primary #{space(6)});
+  }
+
+  &[data-clip-start][data-clip-end] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      $text-primary #{space(6)},
+      $text-primary calc(100% - #{space(6)}),
+      transparent
+    );
+  }
+
   > li {
     flex: none;
     // `typography-base` positions every list item for its marker; the links measure from the track, so the items stand clear.

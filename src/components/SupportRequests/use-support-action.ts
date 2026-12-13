@@ -16,8 +16,12 @@ export function useSupportAction(field?: string) {
   const { refresh } = usePendingNavigation();
   const { sending, failure, send } = useFormSend(field ? [field] : []);
 
-  async function run(call: () => Promise<unknown>, done: string): Promise<boolean> {
-    const sent = await send(call);
+  async function run(
+    call: () => Promise<unknown>,
+    done: string,
+    fallback?: string,
+  ): Promise<boolean> {
+    const sent = await send(call, fallback);
     if (sent) {
       announce(done);
       refresh();

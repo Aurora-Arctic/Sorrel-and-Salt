@@ -34,7 +34,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Larkspur"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Larkspur (Delphinium consolida)
+    resolvedBy: wikipedia-consolida-regalis
     supports:
       - elements
       - celestialBodies
@@ -43,8 +45,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Larkspur"
-    nameBasis: unaudited
+    locator: under "Larkspur" (Consolida regalis)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -68,14 +70,16 @@ variants:
       - purple
     references:
       - source: kynes-plants
-        locator: under "Larkspur"
-        nameBasis: unaudited
+        locator: under "Larkspur" (Consolida regalis)
+        nameBasis: stated
         supports:
           - form
           - colours
       - source: cunningham-herbs
         locator: under "Larkspur"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Larkspur (Delphinium consolida)
+        resolvedBy: wikipedia-consolida-regalis
         supports:
           - form
       - source: wikipedia-consolida-regalis
@@ -88,8 +92,8 @@ variants:
     safetyNotes: 'The seeds are the most poisonous part of the plant: Kynes singles them out as especially toxic, and Wikipedia records that they hold up to 1.4% alkaloids.'
     references:
       - source: kynes-plants
-        locator: under "Larkspur"
-        nameBasis: unaudited
+        locator: under "Larkspur" (Consolida regalis)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -100,9 +104,8 @@ variants:
         supports:
           - description
           - safetyNotes
-seedUpdate: 7b4e0e45509a4e917b383bd586ecf20b700f04ab7b3157161737e78a7944290b
 ---
 
 # Larkspur
 
-Forking larkspur, also called field or rocket larkspur, is an annual herb of the buttercup family that grows thirty to eighty centimetres tall on an upright, hairy stem branching freely near the top. Its leaves are deeply lobed and feathery, and from May to August it bears small clusters of dark blue or purple flowers, each with a backward-pointing spur. It is native from Spain and France across Europe to Turkey, Georgia and western Siberia, favouring sandy or chalky soil, dry weedy ground, roadside ditches and cereal fields, and it has grown scarce in central and southern Europe as herbicides and intensive tillage have spread. It is also grown as an ornamental. A medieval Italian legend held that larkspur sprang up where knights wiped a slain dragon's blood from their swords, and in Germany it was thrown with vervain through a wreath of mugwort into the Midsummer bonfire for protection. Magical tradition says that it keeps ghosts away, that looking through a bunch of it at a Midsummer fire preserves the eyes for a year, and that its flowers drive off scorpions and other venomous creatures.
+Forking larkspur, also called field or rocket larkspur, is an annual herb of the buttercup family that grows thirty to eighty centimetres tall on an upright, hairy stem branching freely near the top. Its leaves are deeply lobed and feathery, and from May to August it bears small clusters of dark blue or purple flowers, each with a backward-pointing spur. It is native from Spain and France across Europe to Turkey, Georgia, and western Siberia, favouring sandy or chalky soil, dry weedy ground, roadside ditches, and cereal fields, and it has grown scarce in central and southern Europe as herbicides and intensive tillage have spread. It is also grown as an ornamental. A medieval Italian legend held that larkspur sprang up where knights wiped a slain dragon's blood from their swords, and in Germany it was thrown with vervain through a wreath of mugwort into the Midsummer bonfire for protection. Magical tradition says that it keeps ghosts away, that looking through a bunch of it at a Midsummer fire preserves the eyes for a year, and that its flowers drive off scorpions and other venomous creatures.

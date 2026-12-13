@@ -2,7 +2,13 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveDocumentDraftMutation, SaveDocumentDraftMutationVariables } from '@/gql/graphql';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { DRAFT_NOT_SAVED } from '@/components/DocumentEditor/editor';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -35,6 +41,8 @@ async function renderEditor({ revision = null }: { revision?: number | null } = 
         documentKey="disclaimer"
         title="Disclaimer"
         lede="What the site does not promise."
+        publishedTitle="Disclaimer"
+        publishedLede="What the site does not promise."
         body="Fixturewort grows here."
         publishedBody="Fixturewort grows here."
         revision={revision}
@@ -145,6 +153,18 @@ describe('autosave', () => {
     const sent = acceptSaves();
     await wait(AUTOSAVE_DELAY_MS * 2);
     expect(sent).toEqual([]);
+  });
+});
+
+describe('autosave with no answer', () => {
+  it('says the draft was not saved when the autosave got no answer', async () => {
+    mockGraphQLNoAnswer('SaveDocumentDraft');
+    const text = await renderEditor({ revision: 4 });
+    await change(text);
+
+    await wait(AUTOSAVE_DELAY_MS + 100);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(DRAFT_NOT_SAVED);
   });
 });
 

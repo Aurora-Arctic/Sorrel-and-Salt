@@ -4,7 +4,8 @@ import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
 import { makeIngredient } from '../support/fixtures/ingredient';
 import { insertIngredient } from '../support/db/insert-ingredient';
-import { type Coven, localIngredient, seedCoven, withSql } from './stories/coven-ingredients';
+import { localIngredient, seedCoven, withSql } from './stories/coven-ingredients';
+import type { Coven } from './stories/types';
 
 // The coven switcher keeps the page it can: it lands on the same page in the coven picked if that exists,
 // and otherwise on the same section. Component tests prove the choice of address and the service proves

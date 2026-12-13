@@ -13,6 +13,7 @@ import { insertSupportRequest } from '../../../support/db/insert-support-request
 import { insertSupportTimeout } from '../../../support/db/insert-support-timeout';
 import { PAUSE_MESSAGE, noPauseNotifier } from '../../../support/email-verification';
 import { ORIGIN } from '../../../support/constants';
+import type { Opened } from './types';
 
 // Every signed-out request is written as the one seeded stand-in, so the time-out names the address's HMAC key and no account (claude-docs/design-decisions/support.md, "A signed-out sender reaches their request by a mailed link").
 
@@ -222,11 +223,6 @@ const OPENED = /* GraphQL */ `
     }
   }
 `;
-type Opened = {
-  supportRequest: {
-    timeouts: { id: string; userId: string | null; liftedAt: string | null }[];
-  } | null;
-};
 
 describe('a keeper lifting a signed-out sender’s time-out', () => {
   it('sees the standing address time-out on the request, lifts it, and the address sends again', async () => {

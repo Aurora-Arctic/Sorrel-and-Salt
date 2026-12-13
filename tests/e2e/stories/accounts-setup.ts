@@ -3,10 +3,7 @@ import type { UserRole } from '@/lib/session';
 import { insertWorkspaceWithSlug } from '../../support/db/insert-workspace';
 import { withE2eSql } from '../database';
 import { signInAs } from '../session';
-
-// Setup written straight to the worker's slot database, bypassing the code under test; beside its two specs, not in tests/e2e/, which holds the harness every spec uses.
-
-type CovenRole = 'owner' | 'member' | 'viewer';
+import type { CovenRole } from './types';
 
 export { withE2eSql as withSql };
 

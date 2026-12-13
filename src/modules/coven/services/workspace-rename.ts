@@ -22,7 +22,7 @@ export async function renameWorkspace(
 ): Promise<WorkspaceRow> {
   const membership = await assertMembership(session, workspaceId, { workspace: ['update'] });
   const workspace = await findOneById(workspaces, workspaceId);
-  if (workspace?.demo) throw new Forbidden("The demo coven can't be renamed.");
+  if (workspace?.demo) throw new Forbidden('The demo coven cannot be renamed.');
 
   const { name } = parseInput(CovenNameInput, input);
 

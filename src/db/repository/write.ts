@@ -14,7 +14,8 @@ import { adminRoleWrites } from './admin-roles';
 import { documentWrites } from './documents';
 import { invitationTokenRotation, invitationWrites } from './invitations';
 import { membershipWrites, workspaceWrites } from './memberships';
-import { spellStepWrites } from './spells';
+import { readableSpells, spellStepWrites } from './spells';
+import { spells } from '../../modules/grimoire/schema/spells';
 import { stockWrites } from './stock';
 import { supportWrites } from './support';
 import { userAccessPauseWrites } from './user-access-pauses';
@@ -85,7 +86,12 @@ function writerFor(tx: Transaction, session: AuditSession): AuditWriter {
     membership: Membership,
     table: PgTable & WorkspaceScoped & Identified,
     id: string,
-  ) => and(scopedTo(membership, table), eq(table.id, id));
+  ) =>
+    // A spell is also the reader's to read, so a private spell of another member is not reached by id (claude-docs/db/spell-visibility.md).
+    and(
+      (table as PgTable) === spells ? readableSpells(membership) : scopedTo(membership, table),
+      eq(table.id, id),
+    );
 
   // The revision check rides in the UPDATE's own WHERE, so two saves racing for one revision cannot both land: the second
   // waits on the first's row lock and no longer matches. Only a refused write reads again, under FOR UPDATE, with the same

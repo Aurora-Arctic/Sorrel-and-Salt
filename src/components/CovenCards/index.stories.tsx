@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 import CovenCards from '.';
@@ -8,12 +8,12 @@ import { NO_FILTER as COMPENDIUM_NO_FILTER } from '../../../.storybook/compendiu
 import PageHeader from '../PageHeader';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import { route } from '../../../.storybook/route';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Coven Cards',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const NO_FILTER: CovenCardsProps['filter'] = {
   ...COMPENDIUM_NO_FILTER,

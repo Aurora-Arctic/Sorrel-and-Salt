@@ -1,3 +1,4 @@
+import type postgres from 'postgres';
 import type { updateCompendiumEntry } from '@/modules/ingredients';
 
 export interface UserRow {
@@ -88,3 +89,18 @@ export interface PrivilegeLedgerRow {
   created_by: string;
   updated_by: string;
 }
+
+export type Database = { name: string; url: string; sql: postgres.Sql };
+
+/** Who created and who last edited a row, as the GraphQL `audit` field answers it. */
+export type AuditStamps = { createdBy: string | null; updatedBy: string | null };
+
+/** A compendium entry with its own audit stamps and each variant's. */
+export type StampedEntry = {
+  id: string;
+  audit: AuditStamps;
+  variants: { id: string; audit: AuditStamps }[];
+};
+
+/** The `compendium` query's answer when it asks only for ids and audit stamps. */
+export type StampedCompendium = { compendium: { edges: { node: StampedEntry }[] } };

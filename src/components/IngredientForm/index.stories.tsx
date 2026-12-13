@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useEffect, useId, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -26,6 +26,7 @@ import type {
 import { citationText } from '../../lib/citation';
 import { fold } from '../../lib/text';
 import type { CitationFields } from '../../lib/types';
+import { inUtc } from '../../lib/utc';
 import { ComboboxEntry } from '../Combobox';
 import Modal from '../Modal';
 import IngredientForm from '.';
@@ -42,13 +43,13 @@ import type {
   SavedIngredient,
 } from './types';
 import { EMPTY_VALUES, EMPTY_VARIANT } from './values';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Ingredient Form',
   beforeEach: ({ msw }) => msw.use(CANNED_API),
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const WORKSPACE_ID = '00000000-0000-4000-8000-000000000000';
 
@@ -575,8 +576,7 @@ function saveRefusal(operation: string, variables: Record<string, unknown>) {
       fieldErrors: [
         {
           path: ['endRedirect'],
-          message:
-            '"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until 4 April 2027, 00:00 UTC — confirm to end that redirect',
+          message: `"fixturewort-fixtura-vulgaris" redirects to "Fixturewort" (Fixtura vulgaris, whole root) until ${inUtc(new Date('2027-04-04T00:00:00Z'))} — confirm to end that redirect`,
         },
       ],
     });
@@ -601,7 +601,7 @@ function saveRefusal(operation: string, variables: Record<string, unknown>) {
   }
   if (/refuse/i.test(name)) {
     return refusal({
-      message: `You can't add ${field === 'title' ? 'sources' : 'ingredients'} to this coven`,
+      message: `You cannot add ${field === 'title' ? 'sources' : 'ingredients'} to this coven`,
       code: 'FORBIDDEN',
     });
   }
@@ -639,7 +639,7 @@ function WhatToTry() {
           &ldquo;wax&rdquo; in New Form shows two forms named Wax, told apart by group;
           &ldquo;mo&rdquo; in Celestial Body shows From Compendium and From Coven; &ldquo;hec&rdquo;
           in Deity shows Hecate under two traditions; &ldquo;test&rdquo; in Substitute Ingredient
-          shows one plant twice, the compendium&rsquo;s and this coven&rsquo;s.
+          shows one plant twice, the Compendium&rsquo;s and this coven&rsquo;s.
         </li>
         <li>
           <strong>A pick:</strong> pick either Wax in New Form, and a Wax form is added, its group
@@ -704,7 +704,7 @@ function WhatToTry() {
           open row of this coven&rsquo;s own source has Edit Source, which opens the panel filled in
           with the whole source; Save Source changes it for every entry citing it, and the row reads
           the new short form, while Cancel or the &times; at the panel&rsquo;s top closes it
-          unchanged. A compendium source has none here: it is the keepers&rsquo; to change.
+          unchanged. A Compendium source has none here: it is the Keepers&rsquo; to change.
         </li>
         <li>
           <strong>A new reference:</strong> pick &ldquo;New Reference&rdquo;, the list&rsquo;s last
@@ -883,7 +883,7 @@ function WhatToTryOnTheCompendium({ editing }: { editing: boolean }) {
           <strong>Picks only:</strong> New Form, a form’s Form, Celestial Body, Zodiac Sign and
           Deity offer the curated rows alone, with no &ldquo;Use what you typed&rdquo; and no Add;
           type into one and Save, or press Enter, to see the text refused. Substitute Ingredient
-          offers the compendium&rsquo;s entries alone{editing ? ', never this one' : ''}.
+          offers the Compendium&rsquo;s entries alone{editing ? ', never this one' : ''}.
         </li>
         <li>
           <strong>Another entry&rsquo;s redirect:</strong> a Name with &ldquo;redirect&rdquo; in it

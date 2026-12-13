@@ -9,6 +9,7 @@ import { stands } from '../UserDetail/access-pause-parts';
 import PausePanel from '../UserDetail/pause-panel';
 import type { PausePanelCopy } from '../UserDetail/types';
 import type { SupportTimeoutEntry } from './types';
+import type { TimeoutTarget } from './types';
 
 // A keeper's time-out of a sender: barred from the support form until an end, or with no end date until lifted. One panel
 // serves the request dialog and the user modal, keyed by the user, so a repeat sender is seen as one.
@@ -46,7 +47,7 @@ const copyFor = (name: string): PausePanelCopy => ({
   noteHint: 'Seen by staff only.',
   notePlaceholder: 'Why',
   messageLabel: 'Message to User',
-  messagePlaceholder: 'For them',
+  messagePlaceholder: 'For Them',
   pauseQuestion: (end) =>
     end
       ? `They cannot send a support request until ${longMinuteInZone(end)}. You can lift it sooner.`
@@ -68,8 +69,6 @@ const copyFor = (name: string): PausePanelCopy => ({
   liftTitle: 'Lift the Time-Out?',
   earlierTitle: 'Earlier Time-Outs',
 });
-
-type TimeoutTarget = { userId: string } | { requestId: string };
 
 const TimeoutPanel = ({
   target,

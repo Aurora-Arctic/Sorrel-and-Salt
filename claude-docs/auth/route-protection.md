@@ -13,6 +13,7 @@ answer.
 | `requireCuratorSession()`, `/curator/*` pages and `/keepers/support` | `src/lib/request-session.ts` | The secure check, then `assertCurator()`                                                | The redirect, or a 403 page for a user (["The curator guard"](admin-guard.md))     |
 | `requireAdminSession()`, `/keepers` people pages                     | `src/lib/request-session.ts` | The secure check, then `assertSiteAdmin()`                                              | The redirect, or a 403 page for a non-keeper (["The admin guard"](admin-guard.md)) |
 
+- **A deleted compendium entry's address answers 410, before any of this.** The proxy asks `/api/compendium/deleted-slugs` and answers 410 with `X-Robots-Tag: noindex` for a listed slug; if that read fails, the request goes on to the page ([`seo/ai-discovery.md`](../seo/ai-discovery.md), "A deleted entry's address").
 - **An address nothing answers is a 404, not a sign-in.** The proxy redirects only an address that matches a page pattern or a `public/` file in `src/lib/page-routes.ts` (generated from `src/app` by `npm run generate:routes`, `scripts/page-routes.ts`; `tests/guards/page-routes.test.ts` fails when it is stale), plus `/workshop/*` and any path with `//`. Anything else passes to the `(unmatched)` catch-all, which draws the 404 in the public frame for a signed-out visitor and in the shell for a signed-in one ([`mb.124-signed-out-404-route-list.md`](../design-decisions/mb.124-signed-out-404-route-list.md)).
 - **Deny by default.** `PUBLIC_ROUTES` in `src/lib/public-routes.ts` (which `src/proxy.ts` and Sign Out read) is a plain list of the
   pages a signed-out visitor may reach: `/`, the general entry page;
@@ -55,9 +56,12 @@ answer.
   to. It also covers what a page check would not: a layout does not re-run on
   client-side navigation (Next's authentication guide, "Layouts and auth
   checks"), and a route that forgets to call `requireSession()` still
-  redirects. It never touches the database, since Next runs it on every page
-  request, prefetches included, so its cost is a cookie read per navigation.
-  **The one exception is `/workshop`**: the staging component workshop is static
+  redirects. It touches the database on only three paths, since Next runs it on
+  every page request, prefetches included, so its cost is a cookie read per
+  navigation. **`/compendium` and `/help/search`** write a per-client-address
+  count (`assertUnderClientLimit`, imported only on those paths) and answer 429
+  over the limit; a count that fails lets the page load.
+  **The third is `/workshop`**: the staging component workshop is static
   files under `public/`, with no page to run the secure check, so the proxy runs
   it there itself (`sessionFromHeaders()`, imported only on that branch) and
   applies the admin-only service rule. [`workshop.md`](../workshop.md), "On

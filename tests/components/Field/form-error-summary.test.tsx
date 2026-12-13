@@ -2,8 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { FormProvider, useForm, type Resolver } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FormErrorSummary, TextField } from '@/components/Field';
-
-type Values = { name: string; note: string };
+import type { Values } from './types';
 
 function Form() {
   const methods = useForm<Values>({

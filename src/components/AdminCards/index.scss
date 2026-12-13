@@ -41,6 +41,14 @@
   }
 }
 
+// Stacked, a refusal's card sets no side inset of its own, so its labels stand where the paragraph above begins.
+@include container-to(data-table, #{$table-stack-width}) {
+  .data-table--stack.admin-cards__refused > tbody > tr {
+    padding-inline: 0;
+    background-color: transparent;
+  }
+}
+
 .admin-cards__refusal-when {
   display: block;
   color: $text-muted;

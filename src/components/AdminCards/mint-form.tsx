@@ -19,8 +19,8 @@ import {
 import { DiscardQuestion, RouteModal, useDiscardGuard } from '../Modal';
 import Notice from '../Notice';
 import MintedCards from './minted';
-import { fieldMessage } from '../../lib/graphql-failure';
-import type { MintedBatch } from './minted';
+import { fieldMessage, notDone } from '../../lib/graphql-failure';
+import type { MintedBatch } from './types';
 import {
   CARDS_PER_SHEET,
   DEFAULT_EXPIRY_DAYS,
@@ -28,6 +28,8 @@ import {
   MAX_SHEETS_PER_BATCH,
 } from '../../lib/invitation-cards/limits';
 import type { MintFieldsProps, MintFormProps } from './types';
+
+export const CARDS_NOT_MINTED = notDone('The cards', 'minted', { plural: true });
 
 // The answer carries each token once, so the modal then shows the codes and stays until closed; closing re-reads the tab.
 
@@ -49,7 +51,7 @@ const CreateInvitationCardsDocument = graphql(`
 const SHEETS_HINT = `A Letter sheet holds ${CARDS_PER_SHEET} cards.`;
 
 const NOTE_HINT =
-  'Shown to keepers beside the batch on the Invitation Cards tab, and searchable there.';
+  'Shown to Keepers beside the batch on the Invitation Cards tab, and searchable there.';
 
 export const MINT_TITLE = 'Mint Cards';
 
@@ -136,7 +138,7 @@ const MintFields = ({ close }: MintFieldsProps): ReactElement => {
         note: note.trim() || undefined,
       });
       setMinted(answer.createInvitationCards);
-    });
+    }, CARDS_NOT_MINTED);
   }
 
   if (minted) {
@@ -212,7 +214,7 @@ const MintFields = ({ close }: MintFieldsProps): ReactElement => {
         hint={NOTE_HINT}
         multiline
         rows={3}
-        placeholder="Add a note"
+        placeholder="Add a Note"
         limit={MAX_NOTE_LENGTH}
         value={note}
         disabled={minting}

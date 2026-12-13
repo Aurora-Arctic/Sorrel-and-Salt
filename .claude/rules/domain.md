@@ -14,11 +14,12 @@ The long form of the domain invariants in `CLAUDE.md`. `CLAUDE.md` carries each 
 - **Keepers and curators curate the compendium and little else.** That covers global categories, the ingredient form vocabulary, the two group vocabularies that organise it, the celestial body and zodiac vocabularies, and the deity vocabulary with the traditions that group it. Keepers alone (admin only) edit and publish the site documents and write the help articles and the glossary. Both roles review support requests, which hold only what a sender chose to write.
 - **Neither role has access to any workspace's ingredients or grimoire**, except the demo coven, where every keeper holds a steward seat. A test asserts this.
 - **A curator may use every curation screen and reaches nothing on the People page.** The workshop and the privilege ledger stay admin-only. `assertCurator` passes either role; `assertSiteAdmin` passes a keeper only. A keeper may read which covens a user belongs to, by name and role only.
+- **A Keeper or Curator uses the staff areas only while holding two-factor or a passkey.** Without one the session reads as `user`, and the staff pages send the account to `/account/second-factor-required` (claude-docs/auth/two-factor.md, "Staff need a second step").
 - **`category_groups` and `ingredient_form_groups` are tables, not enums**, so a keeper can add a group without a migration (DESIGN.md §5). A category group's `colorDark` and `colorLight` are hexes on its row, never Sass tokens, each contrast-checked on write against its theme's harder surface.
 
 ## Public surface and access
 
-- **The site is invite-gated.** Signing in by any method (a registered provider, a password or a passkey) earns an account and an observer seat in the demo coven, and nothing else.
+- **Sorrel & Salt is by invitation.** Signing in by any method (a registered provider, a password or a passkey) earns an account and an observer seat in the demo coven, and nothing else.
 - **The compendium is the one public surface of data.** `/compendium` and `/compendium/ingredients/[slug]` are readable without an account and are indexable. The public compendium read takes no session. A curator or keeper reaches a hidden entry's page through a separate uncached read that does take one (claude-docs/design-decisions/ingredients.md, "A curator or keeper still sees the page of a hidden entry"). A workspace entry's slug at the public route is a 404.
 - **Other open pages carry no workspace data.** `/help` and its sub pages are open and indexable. `/support` is open but shows a signed-out visitor only Sign In. The public document pages under `/privacy` and its siblings are open and indexable. `/` is crawlable on production too, showing the site name and the footer.
 - **A signed-out support sender gets no session and no account.** `/support/request` shows only the one request that the token in its link fragment (`/support/request#<token>`) names. An open, rate-limited GraphQL query reads it, served `no-store` with no referrer. The token lapses after 30 days.
@@ -31,7 +32,7 @@ The long form of the domain invariants in `CLAUDE.md`. `CLAUDE.md` carries each 
 ## What the compendium says, it sources
 
 - **Every compendium entry and every curated row drawn from somewhere records where**, as `references` rows linked from every row it supports (DESIGN.md §5). An unsourced entry still saves and sits on the keeper's to-do list. A seed list compiled by hand records its sources in its seed doc the same way; without them it is not done.
-- **A formal name is a unique identifier and a common name never is.** A source is cited on an entry only when it prints that formal name, or when its common name maps to exactly one formal name by a cited authority, recorded as `nameBasis: resolved`. Doubt goes to `needs-review` for the owner, never into an `approved` file.
+- **A formal name is a unique identifier and a common name never is.** A source is cited on an entry only when it prints that formal name, or when the name it prints (a common name, a misspelling, or an older synonym) maps to exactly one formal name by a cited authority, recorded as `nameBasis: resolved`. Doubt goes to `needs-review` for the owner, never into an `approved` file.
 - **Seed entries are markdown files under `compendium/`.** The seed updates a landed entry only when its file is marked for update (`seedUpdate`) and no curator or editor has touched the row.
 
 ## An ingredient's identity

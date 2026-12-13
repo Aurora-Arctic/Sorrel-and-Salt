@@ -133,3 +133,47 @@ export interface CupboardEntryNode {
   annotated: boolean;
   compendiumName: string;
 }
+
+export interface Converted {
+  convertCompendiumEntryToLocal: {
+    entry: { id: string; slug: string; name: string };
+    dropped: Record<string, string[]>;
+  };
+}
+
+export interface ListNode {
+  id: string;
+  name: string;
+  isGlobal: boolean;
+  categories: { name: string }[];
+  stock: { id: string; variant: { form: string } }[];
+}
+
+export interface ListConnection {
+  edges: { cursor: string; node: ListNode }[];
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+}
+
+// The two queries, `compendiumFacets` and `workspaceIngredientFacets`.
+// How each value is counted, and who may read which coven's counts, is services/ingredient-facets.test.ts's and tests/db/repository/ingredient-facets.test.ts's.
+// Here: the arguments reaching the service, each value typed as its argument, and the one refusal on the wire. Signed-out answers are tests/db/graphql-query-scopes.test.ts's.
+
+export interface FacetCount {
+  value: string;
+  count: number;
+}
+
+export type Facets = Record<
+  'forms' | 'deities' | 'categories' | 'zodiacSigns' | 'celestialBodies' | 'elements' | 'toxic',
+  FacetCount[]
+>;
+
+export interface Matches {
+  compendiumMatches: { edges: { node: { id: string; name: string; inCupboard: boolean } }[] };
+}
+
+export interface FlaggedNode {
+  id: string;
+  toxic: boolean;
+  variants: { form: string; toxic: boolean }[];
+}

@@ -4,11 +4,15 @@ import { usePendingNavigation } from '../../lib/navigation';
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import Notice from '../Notice';
 import ConfirmedAction from '../ConfirmedAction';
 import type { PauseControlProps } from './types';
+
+export const KEEPER_CHANGES_NOT_RESUMED = notDone('Keeper changes', 'resumed', { plural: true });
+export const KEEPER_CHANGES_NOT_PAUSED = notDone('Keeper changes', 'paused', { plural: true });
 
 // The primary keeper's switch on keeper grants and revokes: a warning while paused and the control
 // that flips it. Every keeper sees the warning; only the primary keeper is shown the control. Pause asks first; Resume acts at once. The service is the guard
@@ -33,6 +37,7 @@ const STATES = {
       'Keeper changes are paused.',
     label: 'Resume Keeper Changes',
     done: 'Keeper changes are resumed.',
+    fallback: KEEPER_CHANGES_NOT_RESUMED,
     busy: 'Resuming',
     // Red and full size like Pause, so the control
     // keeps its look as it flips.
@@ -43,6 +48,7 @@ const STATES = {
     state: undefined,
     label: 'Pause Keeper Changes',
     done: 'Keeper changes are paused.',
+    fallback: KEEPER_CHANGES_NOT_PAUSED,
     busy: 'Pausing',
     // Big and red: it stops every other keeper.
     buttonClass: 'btn btn--destructive',
@@ -52,13 +58,14 @@ const STATES = {
 
 /** Whom a pause stops, asked before it is sent. */
 const PAUSE_QUESTION =
-  'Pause keeper changes? Until you resume them, no other keeper can grant or revoke the keeper role, approve or revoke coven creation, or invite a keeper.';
+  'Pause Keeper changes? Until you resume them, no other Keeper can grant or revoke the Keeper role, approve or revoke coven creation, or invite a Keeper.';
 
 const PauseControl = ({ paused, canToggle }: PauseControlProps): ReactElement => {
   const { refresh } = usePendingNavigation();
   const copy = STATES[paused ? 'paused' : 'open'];
   const { anchorRef, run, pending, announce, feedback } = useGuardedAction({
     name: copy.label,
+    fallback: copy.fallback,
     action: async () => {
       await copy.send();
       announce(copy.done);
@@ -108,6 +115,7 @@ const PauseControl = ({ paused, canToggle }: PauseControlProps): ReactElement =>
           confirmClass={copy.buttonClass}
           announcement={copy.done}
           send={copy.send}
+          fallback={copy.fallback}
         />
       )}
     </div>

@@ -4,25 +4,10 @@ import type { CompendiumCardPlace } from '@/components/CompendiumCards/types';
 import type { StockData } from '@/components/StockDialog/types';
 import { covenRolesIfSignedIn } from '@/lib/viewer';
 import { covenAccessOf } from '@/lib/coven-access';
+import type { CardCoven, WritableCoven } from './types';
 
 // What the cards' three dots and Quick Look offer a signed-in member: each coven they may write in and
 // their role's permissions there. Per viewer, so never in the cached reads (rule 6).
-
-export interface CardCoven {
-  workspaceId: string;
-  covenSlug: string;
-  name: string;
-  canAnnotate: boolean;
-  canMakeOurs: boolean;
-  canRemove: boolean;
-  canStock: boolean;
-}
-
-export interface WritableCoven {
-  id: string;
-  slug: string;
-  name: string;
-}
 
 export async function readCardCovens(
   writable: readonly WritableCoven[],

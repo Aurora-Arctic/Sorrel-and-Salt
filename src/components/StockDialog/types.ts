@@ -49,3 +49,20 @@ export interface StockBatchRows {
   create: number[];
   update: number[];
 }
+
+export interface PickProps {
+  row: StockRow;
+  label: string;
+  chosen: boolean;
+  edited: boolean;
+  flagged: boolean;
+  onChoose: () => void;
+}
+
+export interface JarProps {
+  index: number;
+  label: string;
+  added: boolean;
+  onRemove: () => void;
+  onUndo: () => void;
+}

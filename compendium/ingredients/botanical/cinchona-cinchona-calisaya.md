@@ -1,13 +1,10 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Cinchona calisaya
 safetyNotes: The American Herbal Products Association advises against use in pregnancy except under the supervision of a qualified healthcare practitioner, and says not to exceed the recommended dose. It says the quinine in cinchona may cause serious and potentially life-threatening hypersensitivity reactions in some people, and that cinchona may cause gastrointestinal irritation, so people with gastric or intestinal ulcers should use it with caution.
 folkNames:
-  - Fever Tree
   - Yellow Cinchona
-  - Peruvian Bark
-  - Jesuit's Bark
   - Calisaya
 categories:
   - Protection
@@ -15,7 +12,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "Cinchona"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: Cinchona (Cinchona ledgeriana or C. succirubra)
+    resolvedBy: ahpa-safety
     supports:
       - canonicalName
       - nomenclature
@@ -23,11 +22,16 @@ references:
       - description
   - source: ahpa-safety
     locator: p. 208
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
       - safetyNotes
+  - source: wikipedia-cinchona-calisaya
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - description
 variants:
   - form: Bark
     description: Cunningham carries a piece of the bark for luck and protection from bodily harm and evil.
@@ -35,13 +39,15 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "Cinchona"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: Cinchona (Cinchona ledgeriana or C. succirubra)
+        resolvedBy: ahpa-safety
         supports:
           - form
           - description
       - source: ahpa-safety
         locator: p. 208
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -49,14 +55,4 @@ variants:
 
 # Cinchona
 
-Cinchona is a tree of the Andean forests whose bark yields quinine and other alkaloids. Cunningham heads it with two species, Cinchona ledgeriana and C. succirubra, and the American Herbal Products Association heads its entry with the genus and several species. Cunningham gives luck and protection: a piece of the bark carried gives protection from bodily harm and evil. Wikipedia notes the trees are also called fever trees, because the bark was long the main treatment for malaria. The quinine in the bark can cause serious hypersensitivity reactions, and it should not be taken in pregnancy except under qualified supervision.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:Cinchona -->
-
-Does cunningham-herbs under "Cinchona", cited on the entry, describe Cinchona calisaya alone? The heading names two species, Cinchona ledgeriana and C. succirubra, and gives no single formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
-
-<!-- audit:ahpa-safety:Cinchona spp. -->
-
-Does ahpa-safety under "Cinchona spp.", cited on the entry, describe Cinchona calisaya alone? The heading is the genus "Cinchona spp." and lists C. calisaya, C. officinalis and C. pubescens. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Cinchona is a shrub or tree whose bark yields quinine. Wikipedia says it is native to the forests of the eastern slopes of the Andes in Peru and Bolivia, is known for its high quinine content, and from the 1860s was grown in plantations in the Dutch East Indies, under the older name Cinchona ledgeriana, to supply the quinine trade. Cunningham heads it with two species, Cinchona ledgeriana and C. succirubra, and the American Herbal Products Association heads its entry with the genus and several species. Cunningham gives luck and protection: a piece of the bark carried gives protection from bodily harm and evil. The quinine in the bark can cause serious hypersensitivity reactions, and it should not be taken in pregnancy except under qualified supervision.

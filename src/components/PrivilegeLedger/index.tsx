@@ -16,7 +16,6 @@ import type {
   PrivilegeLedgerFilter,
   PrivilegeLedgerProps,
 } from './types';
-import './index.scss';
 
 // `/keepers/privilege-changes`' filter, table and pager. Render-only: the page reads one page of the ledger through
 // the identity service (claude-docs/components/privilege-ledger.md).
@@ -66,10 +65,11 @@ const PrivilegeLedger = ({
   position,
 }: PrivilegeLedgerProps): ReactElement => (
   <ListFrame className="privilege-ledger">
-    <LedgerFilterForm key={`${filter.query ?? ''}\n${filter.privilege ?? ''}`} filter={filter} />
+    <LedgerFilterForm key={filter.privilege ?? ''} filter={filter} />
 
     <ListBody skeleton={<PrivilegeLedgerBodySkeleton />}>
       <StackTable
+        aria-label="Privilege Changes"
         columns={COLUMNS}
         rows={changes}
         rowKey={(change) => change.id}

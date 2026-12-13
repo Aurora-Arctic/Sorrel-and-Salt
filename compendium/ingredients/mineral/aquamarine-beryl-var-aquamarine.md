@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: mineral
 canonicalName: Beryl var. aquamarine
 elements:
@@ -27,7 +27,9 @@ substitutes:
 references:
   - source: cunningham-crystals
     locator: pp. 74–75; p. 190
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
     supports:
       - canonicalName
       - elements
@@ -38,20 +40,24 @@ references:
       - description
   - source: hall-crystal-bible
     locator: under "Aquamarine"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
     supports:
       - colours
       - categories
       - description
   - source: wikipedia-aquamarine-gem
-    nameBasis: unaudited
+    locator: prints Aquamarine
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - colours
       - description
   - source: wikipedia-beryl
-    nameBasis: unaudited
+    locator: 'Aquamarine and maxixe: "is a blue or cyan variety of beryl"'
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -60,11 +66,14 @@ variants:
     references:
       - source: hall-crystal-bible
         locator: under "Aquamarine"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Aquamarine
+        resolvedBy: wikipedia-aquamarine-gem
         supports:
           - form
       - source: wikipedia-aquamarine-gem
-        nameBasis: unaudited
+        locator: prints Aquamarine
+        nameBasis: stated
         supports:
           - form
   - form: Bead
@@ -72,7 +81,9 @@ variants:
     references:
       - source: cunningham-crystals
         locator: p. 74
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Aquamarine
+        resolvedBy: wikipedia-aquamarine-gem
         supports:
           - form
           - description
@@ -80,10 +91,4 @@ variants:
 
 # Aquamarine
 
-Aquamarine is the pale blue to light green kind of beryl, a beryllium aluminium silicate, its sea colour coming from small amounts of iron held in the crystal. It grows as six-sided prisms, from tiny to huge, mostly in granite pegmatites and in veins laid down by hot mineral-rich water. Because it is fairly plentiful it costs less than emerald, its green relative. The name joins the Latin for water and for the sea. Wikipedia records that it is the birthstone for March, that the ancient Greeks cut it into engraved gems, and that an old tale of mermaids led sailors to carry it as a lucky charm against shipwreck; the largest cut stone, the Dom Pedro, came from Minas Gerais in Brazil. Cunningham gives it to the Moon and to water, calls it the stone of the old sea goddesses, and notes aquamarine beads found in Egyptian burials. He uses it to bring psychic impulses through, to purify the body before ritual, to bring peace and happiness between partners, and as a guard for anyone travelling over water. Hall calls it a stone of courage whose calming energy quiets the mind, says sailors once carried it against drowning, and links it with clearer communication, sharper intuition and meditation.
-
-#### Questions for the Curator
-
-<!-- audit:wikipedia-beryl:Beryl -->
-
-Does wikipedia-beryl under "Beryl", cited on the entry, describe Beryl var. aquamarine? It may mean Beryl instead. The audit found: "Beryl" is the name of ingredients/mineral/beryl-beryl.md (Beryl). "Beryl" prints no formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Aquamarine is the pale blue to light green kind of beryl, a beryllium aluminium silicate, its sea colour coming from small amounts of iron held in the crystal. It grows as six-sided prisms, from tiny to huge, mostly in granite pegmatites and in veins laid down by hot mineral-rich water. Because it is fairly plentiful it costs less than emerald, its green relative. The name joins the Latin for water and for the sea. Wikipedia records that it is the birthstone for March, that the ancient Greeks cut it into engraved gems, and that an old tale of mermaids led sailors to carry it as a lucky charm against shipwreck. The largest cut stone, the Dom Pedro, came from Minas Gerais in Brazil. Cunningham gives it to the Moon and to water, calls it the stone of the old sea goddesses, and notes aquamarine beads found in Egyptian burials. He uses it to bring psychic impulses through, to purify the body before ritual, to bring peace and happiness between partners, and as a guard for anyone travelling over water. Hall calls it a stone of courage whose calming energy quiets the mind, says sailors once carried it against drowning, and links it with clearer communication, sharper intuition, and meditation.

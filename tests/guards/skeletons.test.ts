@@ -3,6 +3,7 @@ import { dirname, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '../support/paths';
 import { sourceFiles } from '../support/repo-scan';
+import type { Host } from './types';
 
 // While a navigation is on its way, the shell draws the destination's own skeleton, chosen by its
 // address from the registry in src/app/skeletons.ts. A page with no entry would wait on a bare page
@@ -18,13 +19,14 @@ const APP = join(REPO_ROOT, 'src/app');
  * so no `MainBody` is mounted there to draw one.
  */
 const EXEMPT: Record<string, string> = {
-  'src/app/page.tsx': 'the root landing, outside every skeleton host',
-  'src/app/sign-in/page.tsx': 'the sign-in form, outside every skeleton host',
-  'src/app/forgot-password/page.tsx': 'an auth form with no data, outside every skeleton host',
-  'src/app/reset-password/page.tsx': 'an auth form with no data, outside every skeleton host',
-  'src/app/access-paused/page.tsx': 'a paused-account notice, outside every skeleton host',
-  'src/app/invite/[token]/page.tsx': 'the invitation accept panel, outside every skeleton host',
-  'src/app/i/[token]/page.tsx': 'the card accept panel, outside every skeleton host',
+  'src/app/page.tsx': 'the root landing, no data to wait on',
+  'src/app/(public)/sign-in/page.tsx': 'the sign-in form, which holds no data',
+  'src/app/(public)/forgot-password/page.tsx': 'an auth form, which holds no data',
+  'src/app/(public)/reset-password/page.tsx': 'an auth form, which holds no data',
+  'src/app/(public)/access-paused/page.tsx':
+    'a short notice of its own pause, with no list to shape',
+  'src/app/invite/[token]/page.tsx': 'the invitation accept panel, no data to wait on',
+  'src/app/i/[token]/page.tsx': 'the card accept panel, no data to wait on',
   'src/app/(unmatched)/[...missing]/page.tsx':
     'answers every unmatched address with the 404, so there is no data to wait on',
   'src/app/(public)/support/request/page.tsx':
@@ -65,7 +67,6 @@ function skeletonHomes(file: string): string[] {
   return homes;
 }
 
-type Host = 'main' | 'coven' | 'admin' | 'help';
 const REGION = /<SectionBody\s+region="(coven|admin|help)"/;
 
 /** The region a layout's source mounts, directly or through a component of `src/components`, or a shared layout of `src/app`, it draws. */
@@ -157,7 +158,7 @@ describe('the skeleton registry', () => {
     expect(hostOf('src/app/(shell)/keepers/(people)/users/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(shell)/curator/compendium/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/help/search/page.tsx')).toBe('help');
-    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('main');
+    expect(hostOf('src/app/(shell)/help/staff/page.tsx')).toBe('admin');
     expect(hostOf('src/app/(public)/compendium/page.tsx')).toBe('main');
     expect(hostOf('src/app/(shell)/coven/new/page.tsx')).toBe('main');
     expect(wrong).toEqual([]);

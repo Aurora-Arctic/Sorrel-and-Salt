@@ -2,7 +2,7 @@
 // `withAudit`'s `AuditWriter` is the sole write mechanism. Import this file, never a sibling.
 
 export { rotateInvitationToken, withAudit } from './write';
-export { hashToken } from './tokens';
+export { RESET_TOKEN_SECONDS, RESET_IDENTIFIER_PREFIX, hashToken } from './tokens';
 export {
   findMany,
   findManyByIds,
@@ -59,6 +59,7 @@ export {
   findWorkspaceIngredientByIdentity,
   findWorkspaceIngredientCount,
   findWorkspaceIngredientPage,
+  findDeitiesOfSpellIngredientsIncludingSoftDeleted,
 } from './ingredients';
 export { findCompendiumFacets, findWorkspaceIngredientFacets } from './ingredient-facets';
 export {
@@ -102,6 +103,7 @@ export {
   findCompendiumEntryBySlug,
   findCompendiumSlugRedirect,
   findCompendiumSlugs,
+  findDeletedCompendiumSlugsIncludingSoftDeleted,
 } from './slugs';
 export {
   findMemberByEmail,
@@ -111,12 +113,11 @@ export {
   findWorkspaceRole,
   findWorkspaceSeat,
 } from './memberships';
-export { findDemoWorkspace } from './workspaces';
+export { findCovenNamesFor, findDemoWorkspace } from './workspaces';
 export { findWorkspaceHoldingSlug } from './workspace-slugs';
 export {
   findCoMemberNamesIncludingSoftDeleted,
   findHoldsPasskey,
-  findNewestResetToken,
   findOwnProviderIds,
   findPrivilegeChangeCount,
   findPrivilegeChangePage,
@@ -210,6 +211,7 @@ export {
   findHelpArticleIndexPage,
   findHelpArticleKeeperPage,
   findHelpArticlesWhoseBodyHolds,
+  findHelpArticleSearchCount,
   findHelpArticleSearchPage,
   findHelpArticleStaffPage,
   findHelpFaqPage,
@@ -217,7 +219,7 @@ export {
   findLastHelpPosition,
   findAllHelpOrdered,
 } from './help';
-export type { HelpArticleRow } from './help';
+export type { HelpArticleRow } from './types';
 export {
   findStandingUserAccessPause,
   findStandingUserAccessPausesFor,
@@ -237,12 +239,14 @@ export {
 export { removePasskeyKeepingAWayIn } from './passkeys';
 export {
   clearSignInFailures,
+  issueResetToken,
   lockPasswordSignIn,
   readSignInFailure,
   recordSignInFailure,
 } from './sign-in-failures';
 export type { PrivilegeDeclaration } from '../types';
 export type {
+  IngredientDeityLink,
   StandingTimeout,
   WorkingDeductionRow,
   WorkingParticipantRow,

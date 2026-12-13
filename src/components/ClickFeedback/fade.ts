@@ -3,16 +3,10 @@
 import { FADE_LIMIT_MS, prefersReducedMotion } from '@/lib/motion';
 import { useCallback, useEffect, useState } from 'react';
 import type { AnimationEvent } from 'react';
+import type { Fade } from './types';
 
 // The callout's and the badge's fade out: the piece stays drawn, marked closing, until its animation ends. Whether it
 // is open (`aria-expanded`, the focus going back) never waits for it (claude-docs/components/click-feedback.md, "Fades").
-
-export interface Fade {
-  drawn: boolean;
-  /** Fading out: drawn, but no longer shown. */
-  closing: boolean;
-  onAnimationEnd: (event: AnimationEvent<HTMLElement>) => void;
-}
 
 export function useFade(shown: boolean): Fade {
   const [drawn, setDrawn] = useState(shown);

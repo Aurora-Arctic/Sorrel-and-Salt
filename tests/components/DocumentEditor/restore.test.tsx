@@ -1,8 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveDocumentDraftMutation, SaveDocumentDraftMutationVariables } from '@/gql/graphql';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { PUBLISHED_NOT_RESTORED } from '@/components/DocumentEditor/editor';
 import { warmImport } from '../../support/warm-import';
+import type { DiscardVariables } from './types';
 
 vi.mock('next/navigation', async () => ({
   ...(await import('../../support/next-navigation')),
@@ -21,8 +23,6 @@ const RESTORE = 'Restore Published Version';
 /** Longer than the autosave waits after a change, so a save it would make has been sent. */
 const PAST_AUTOSAVE_MS = 3100;
 
-type DiscardVariables = { documentId: string; expectedRevision: number };
-
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
 });
@@ -39,6 +39,8 @@ async function renderEditor({ body, revision }: { body: string; revision: number
         documentKey="disclaimer"
         title="Disclaimer"
         lede="What the site does not promise."
+        publishedTitle="Disclaimer"
+        publishedLede="What the site does not promise."
         body={body}
         publishedBody={PUBLISHED}
         revision={revision}
@@ -151,6 +153,15 @@ describe('Restore Published Version', () => {
     expect(unload()).toBe(false);
     await waitPastAutosave();
     expect(saves).toEqual([]);
+  });
+
+  it('says the published version was not restored when the discard got no answer', async () => {
+    mockGraphQLNoAnswer('DiscardDocumentDraft');
+    await renderEditor({ body: DRAFT, revision: 3 });
+
+    await restoreAndConfirm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(PUBLISHED_NOT_RESTORED);
   });
 
   it('sends nothing when the admin cancels the question', async () => {

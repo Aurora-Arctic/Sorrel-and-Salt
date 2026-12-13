@@ -10,6 +10,7 @@ import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
+import type { Seeded } from './types';
 
 // The latest edit a coven's card shows: the newest of the coven's live jars of the entry and, for the coven's own entry, the entry's row. A compendium entry's own editor, a keeper, is never shown.
 // The database stamps `updated_at` itself (a trigger), so each row's time is its write order, and every case writes in the order it names.
@@ -28,15 +29,6 @@ let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
 });
-
-interface Seeded {
-  id: string;
-  workspaceId: string | null;
-  updatedBy: string;
-  updatedAt: Date;
-  /** Its two forms: a coven holds one jar per form. */
-  forms: [string, string];
-}
 
 async function seed(workspaceId: string | null, author: string, name: string): Promise<Seeded> {
   const id = await insertIngredient(

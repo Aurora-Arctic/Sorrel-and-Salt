@@ -3,11 +3,13 @@
 import { type FormEvent, type ReactElement, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twoFactor, useSession } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { TOO_MANY_ATTEMPTS, WRONG_CODE, rateLimited } from '../../lib/auth-messages';
 import { useLeaveGuard } from '../../lib/navigation';
 import { codeDigits } from '../../lib/formats';
 import { saveFile } from '../../lib/save-file';
+import { longDayInZone } from '../../lib/utc';
 import { SITE_NAME, SITE_TITLE_NAME } from '../../lib/site';
 import BusyButton from '../BusyButton';
 import { CodeField } from '../Field';
@@ -19,31 +21,21 @@ import Notice from '../Notice';
 import PasswordField from '../PasswordField';
 import QrCode from '../QrCode';
 import type { TwoFactorSettingsProps } from './types';
+import type { Enrolment, Refusal, Warning } from './two-factor-types';
 
 // Turning two-factor on and off, inside its own section of the account page. Turning on takes the password, then
 // shows the app's QR code and the backup codes once, and is on only when a code from the app is
 // confirmed; turning off takes the password (claude-docs/components/password-section.md, "Two-factor").
 
 export const WRONG_PASSWORD = "That isn't your password.";
-const GENERIC_TWO_FACTOR_ERROR = "We couldn't change two-factor. Please try again.";
+const GENERIC_TWO_FACTOR_ERROR = 'Two-factor was not changed. Try again.';
 // A lock on password sign-in holds the right password here too; the owner is told the lock is why.
 export const PASSWORD_SIGN_IN_PAUSED_MESSAGE =
-  'Password sign-in is paused for this account after too many wrong passwords. Please wait a few minutes, then try again.';
+  'Password sign-in is paused for this account after too many wrong passwords. Wait a few minutes, then try again.';
 // Turning off wants a session younger than Better Auth's `freshAge`, a day, as removing a sign-in
 // method does.
 export const STALE_SESSION_TURN_OFF =
   'Turning two-factor off needs a recent sign-in. Sign out and sign back in, then turn it off.';
-
-interface Enrolment {
-  totpURI: string;
-  backupCodes: string[];
-}
-
-interface Refusal {
-  alert?: string;
-  password?: string;
-  code?: string;
-}
 
 function refusal(failure: AuthFailure): Refusal {
   if (failure.code === 'PASSWORD_SIGN_IN_PAUSED') return { alert: PASSWORD_SIGN_IN_PAUSED_MESSAGE };
@@ -65,7 +57,6 @@ function groupedKey(key: string): string {
   return key.replace(/(.{4})(?=.)/g, '$1 ');
 }
 
-type Warning = { title: string; yes: string; no: string; go: () => void };
 const LEAVE_WARNING = { title: 'Leave Without Saving Your Codes?', yes: 'Leave', no: 'Stay' };
 const TURN_ON_WARNING = {
   title: 'Turn On Without Saving Your Codes?',
@@ -104,8 +95,8 @@ function printCodes(codes: string[], email: string | undefined): void {
   add('style', PRINT_STYLE, doc.head);
   add('h1', `${SITE_NAME} Backup Codes`);
   if (email) add('p', email);
-  add('p', new Date().toLocaleDateString(undefined, { dateStyle: 'long' }));
-  add('p', "Each code signs you in once, if you can't use your authenticator app.");
+  add('p', longDayInZone(new Date()));
+  add('p', 'Each code signs you in once, if you cannot use your authenticator app.');
   const list = add('ul', '');
   for (const backupCode of codes) add('code', backupCode, add('li', '', list));
   page.focus();
@@ -248,7 +239,7 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
           <Modal title={warning.title} onClose={() => setWarning(undefined)}>
             {(close) => (
               <>
-                <p>Your backup codes won&apos;t be shown again.</p>
+                <p>Your backup codes are shown only this once.</p>
                 <div className="modal__actions">
                   <button
                     type="button"
@@ -302,7 +293,7 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
             <li>
               <p>
                 Save these backup codes somewhere safe. Each one signs you in once if you lose your
-                app. They won&apos;t be shown again.
+                app. They are shown only this once.
               </p>
               <ul className="two-factor__codes two-factor__well" aria-label="Backup Codes">
                 {enrolment.backupCodes.map((backupCode) => (

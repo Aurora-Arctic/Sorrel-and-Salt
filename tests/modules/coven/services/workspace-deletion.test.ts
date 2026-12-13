@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { findWorkspaceRole } from '@/db/repository';
 import { Forbidden } from '@/lib/errors';
-import { assertMembership, deleteWorkspace, membershipsOf } from '@/modules/coven';
+import {
+  DEMO_COVEN_NOT_DELETED,
+  assertMembership,
+  deleteWorkspace,
+  membershipsOf,
+} from '@/modules/coven';
 import { A, B, C, D, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
@@ -101,9 +106,7 @@ describe('deleteWorkspace', () => {
       assertMembership(asUser(A), ordinaryId, { workspace: ['delete'] }),
     ).resolves.toBeTruthy();
 
-    await expect(deleteWorkspace(asUser(A), demoId)).rejects.toThrow(
-      "The demo coven can't be deleted.",
-    );
+    await expect(deleteWorkspace(asUser(A), demoId)).rejects.toThrow(DEMO_COVEN_NOT_DELETED);
     const [kept] = await sql`select deleted_at from workspaces where id = ${demoId}`;
     expect(kept?.deleted_at).toBeNull();
 

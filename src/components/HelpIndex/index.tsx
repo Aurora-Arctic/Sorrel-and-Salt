@@ -11,7 +11,6 @@ import { HelpBackLink } from '../HelpArticleView/back-link';
 import PageNav from '../PageNav';
 import type { PageNavEntry } from '../PageNav/types';
 import type { HelpIndexProps } from './types';
-import './index.scss';
 
 // The two sections the jump menu names. An answer's heading never takes these ids; a question's slug could only if it
 // were titled "Guides" or "FAQ", which no question is.
@@ -30,11 +29,20 @@ const HelpIndex = ({
   back,
   faqEditHref,
 }: HelpIndexProps): ReactElement => {
-  // A heading in an answer never takes an entry's id, or another answer's heading id.
+  // A heading in an answer never takes an entry's id, or another answer's heading id. A table under no heading in an
+  // answer is named for its question, since each answer's would otherwise be one more region named "Table".
   const reserved = [GUIDES_ID, FAQ_ID, ...faq.map((entry) => entry.slug)];
   const glossary = helpTerms(terms);
   const answers = faq.map((entry) => {
-    const { content, entries } = renderMarkdown(entry.body, {}, reserved, false, glossary);
+    const { content, entries } = renderMarkdown(
+      entry.body,
+      {},
+      reserved,
+      false,
+      glossary,
+      {},
+      `${entry.title}, Table`,
+    );
     reserved.push(...entries.map(({ href }) => href.slice(1)));
     return content;
   });
@@ -97,7 +105,7 @@ const HelpIndex = ({
                 <a
                   className="help-index__faq-self"
                   href={`#${entry.slug}`}
-                  aria-label={`Link to ${entry.title}`}
+                  aria-label="Link to This Answer"
                 />
               </h3>
               {answers[index]}

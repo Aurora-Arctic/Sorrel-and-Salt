@@ -27,6 +27,7 @@ import { ingredients, mapCorrespondences, type CorrespondenceKey } from '../sche
 import { inventoryItems } from '../schema/inventory-items';
 import { workspaceCompendiumEntries } from '../schema/workspace-compendium-entries';
 import { CupboardEntryInput, type CupboardEntryValues } from '../validation/cupboard-entry';
+import { DuplicateSearch } from '../validation/service-arguments';
 import { applyCupboardEntry } from '../validation/cupboard-merge';
 import { LocalIngredientInput } from '../validation/ingredient';
 import type { SubstituteFields } from '../validation/types';
@@ -57,12 +58,13 @@ import {
 import {
   type Membership,
   assertMembership,
-  byCovenName,
+  covensByName,
   liveMembershipsOf,
   tryMembership,
 } from '@/modules/coven';
 import { curatedNames } from '@/modules/vocabulary';
 import { plural } from '../../../lib/text';
+import type { SelfLink } from '../types';
 
 // (claude-docs/db/workspace-compendium-entries.md, "Reading it").
 
@@ -146,7 +148,7 @@ export async function findCompendiumMatches(
   page: PageRequest,
 ): Promise<PageEntry<IngredientRow, {}>[]> {
   await assertMembership(session, workspaceId, { ingredient: ['read'] });
-  const trimmed = trimmedOrUndefined(name);
+  const trimmed = trimmedOrUndefined(parseInput(DuplicateSearch, { name }).name);
   if (!trimmed) return [];
   return findCompendiumMatchPage(trimmed, page);
 }
@@ -320,11 +322,6 @@ export const MAKE_IT_OURS_PERMISSION = {
   ingredient: ['create', 'delete'],
   inventory: ['update'],
 } as const;
-
-interface SelfLink {
-  variantId: string | null;
-  substituteVariantId: string | null;
-}
 
 /** The entry as a coven write's input, read as the entry page reads it (claude-docs/db/workspace-compendium-entries.md, "Reading it"). */
 async function ownValuesOf(
@@ -594,8 +591,7 @@ export async function covensHoldingEntry(
     memberships.map(({ workspace }) => workspace.id),
     [ingredientId],
   );
-  return memberships
-    .filter(({ workspace }) => held.get(workspace.id)?.has(ingredientId))
-    .map(({ workspace: { id, slug, name } }) => ({ id, slug, name }))
-    .sort(byCovenName);
+  return covensByName(
+    memberships.filter(({ workspace }) => held.get(workspace.id)?.has(ingredientId)),
+  );
 }

@@ -220,7 +220,8 @@ describe('ingredient', () => {
           { name: 'Testbane', ingredient: null, variant: null },
         ],
         references: [{ reference: { title: 'Fixture Barks' }, locator: 'p. 3' }],
-        audit: { createdBy: A.id, updatedBy: A.id },
+        // A compendium form, read signed out: its staff accounts are not told.
+        audit: { createdBy: null, updatedBy: null },
       },
       expect.objectContaining({
         form: 'Testform',

@@ -18,9 +18,10 @@ import { firstShownField } from './fields';
 import { useOnTurnedOn } from './use-on-turned-on';
 import { pageHeading } from './page-heading';
 import { holdPage } from './page-hold';
+import CloseButton from '../CloseButton';
+import { StatusRegionSlot } from '../ClickFeedback/status-region';
 import { HeaderNoteContext, HeaderSlotContext } from './header-slot';
 import type { ConfirmLayer, ModalPhase, ModalProps } from './types';
-import './index.scss';
 import { cx } from '@/lib/class-names';
 
 // A dialog on the native element's modal mode: `showModal()` gives the top layer, the inert page
@@ -258,11 +259,7 @@ const Modal = ({
       )}
     </h2>
   );
-  const closeButton = (
-    <button type="button" className="modal-dialog__close" aria-label="Close" onClick={request}>
-      <span aria-hidden="true">×</span>
-    </button>
-  );
+  const closeButton = <CloseButton className="modal-dialog__close" onClick={request} />;
 
   // The backdrop's click is the pointer's alone; Escape is its keyboard equivalent, handled above.
   // oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -286,6 +283,8 @@ const Modal = ({
         if (event.target === event.currentTarget) finish();
       }}
     >
+      {/* The page's status region stands here while the dialog is open, outside what a question holds inert. */}
+      <StatusRegionSlot />
       <div
         className={cx(
           'modal-dialog__header',
@@ -312,7 +311,7 @@ const Modal = ({
             </p>
           )}
           {destination && !eyebrow && (
-            <p id={eyebrowId} className="eyebrow">
+            <p id={eyebrowId} className="eyebrow modal-dialog__destination">
               <span className="spoken-separator">to</span> {destination}
             </p>
           )}
@@ -348,6 +347,8 @@ const Modal = ({
           aria-busy={loading || undefined}
           // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling body must take a Tab stop so a keyboard can scroll it
           tabIndex={readingBody ? 0 : undefined}
+          role={readingBody ? 'region' : undefined}
+          aria-labelledby={readingBody ? titleId : undefined}
         >
           <CloseGuardContext.Provider value={guard}>
             <HeaderSlotContext.Provider value={headerSlot}>

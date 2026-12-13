@@ -1,7 +1,8 @@
 import * as fontkit from '@pdf-lib/fontkit';
 import { describe, expect, it } from 'vitest';
 import { backText, frontLayout } from '@/lib/business-cards/layout';
-import { ARTBOARD, type CardFonts, PX_PER_INCH } from '@/lib/invitation-cards/layout';
+import { ARTBOARD, PX_PER_INCH } from '@/lib/invitation-cards/layout';
+import type { CardFonts } from '@/lib/invitation-cards/types';
 import { inkedWidth, textWidth } from '@/lib/invitation-cards/text';
 import { read } from '../../support/card-sheet-pdf';
 

@@ -1,12 +1,14 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/ashwagandha-withania-somnifera
-status: needs-review
+status: approved
 listings:
   - list: iucn
-    name: IUCN Red List of Threatened Species, as printed in the Wikipedia taxobox
+    name: IUCN Red List of Threatened Species
     value: Least Concern
     listedAs: Withania somnifera
-    scope: global
+    scope: Europe
     nameBasis: stated
-    source: wikipedia-withania-somnifera
-    locator: 'taxobox "Conservation status": Least Concern (IUCN 3.1)'
+    source: iucn-withania-somnifera
+    locator: 'Europe assessment e.T203484A209255799, headed "Winter Cherry" with Withania somnifera beneath it: Least Concern, assessed 22 March 2024, published 2026'
+questions:
+  - "Checked 2026-12-10: the owner's signed-in browser session read the assessment page on iucnredlist.org and reported the values recorded above. I did not read the site myself. The search for Withania somnifera returned this one assessment, with counts of Global 0, Europe 1 and Mediterranean 0, so the Red List holds no global assessment. The row replaces one copied from Wikipedia's taxobox (source wikipedia-withania-somnifera), which was recorded with scope global; the scope is corrected to Europe."

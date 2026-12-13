@@ -4,14 +4,13 @@ import { covenAccessPausedMessage } from '@/emails/coven-access-paused';
 import { supportTimedOutMessage } from '@/emails/support-timed-out';
 import { longMinuteInZone } from '@/lib/utc';
 import { ORIGIN } from '../support/constants';
+import type { Rendered } from './types';
 
 const SUPPORT = `${ORIGIN}/support`;
 const UNTIL = new Date('2099-03-14T12:00:00Z');
 const UNTIL_WORDS = `${longMinuteInZone(UNTIL, 'UTC')} UTC`;
 const MESSAGE = 'Please keep each request to one problem.';
 const NOTE = 'Staff only: a repeat caller.';
-
-type Rendered = { to: string; subject: string; text: string; html: string };
 
 const linesOf = (message: Rendered) =>
   message.text

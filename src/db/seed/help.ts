@@ -11,7 +11,8 @@ import { SEARCH_TERMS } from './help-content/search-terms';
 import { STAFF_ARTICLES } from './help-content/staff';
 import { beginSeedTransaction, insertStamped } from './idempotent';
 import { slugify } from '../../lib/slugify';
-import type { SeedDatabase, SeedHelpArticle, SeedRunOptions, SeedTransaction } from './types';
+import type { SeedDatabase, SeedHelpArticle, SeedTransaction } from './types';
+import type { SeedHelpOptions, HelpRow } from './types';
 
 // The help centre's entries: the FAQ, the articles with their sub pages, and the glossary, seeded from the modules under
 // `help-content/`. Rows are found by `seed_key`, deleted ones included. A row nobody but the seed has written is restated to the
@@ -28,11 +29,6 @@ export function loadHelpArticles(): SeedHelpArticle[] {
   if (unknown.length > 0)
     throw new Error(`Search terms for entries not in the list: ${unknown.join(', ')}`);
   return entries.map((entry) => ({ ...entry, searchTerms: SEARCH_TERMS[entry.seedKey] ?? null }));
-}
-
-export interface SeedHelpOptions extends SeedRunOptions {
-  /** The entries to seed, where the default is the shipped list. */
-  articles?: SeedHelpArticle[];
 }
 
 /** Seeds the help entries in a transaction of its own; returns a `RETIRED` or `KEPT` line per entry the list dropped. */
@@ -126,8 +122,6 @@ async function makeGuides(tx: SeedTransaction): Promise<void> {
       ),
     );
 }
-
-type HelpRow = typeof helpArticles.$inferSelect;
 
 /**
  * Soft-deletes each live seeded row whose key left the list, sub pages before their parents, and returns a line for each:

@@ -804,3 +804,30 @@ A permission is a per-role statement, never a rank. Reusing `spell: ['update']` 
 - Reusing `spell: ['update']` for workings.
 - Refusing a reopen merely because a working exists.
 - Moving the bug-report and sign-in stories instead of renumbering the new ones.
+
+## A spell has a kind, and nothing about a spell assumes a jar
+
+**Status:** decided. Decided by the owner, 2026-12-12 and 2026-12-13; the plan is [m17.54-plan.md](m17.54-plan.md) and its supporting files are in `m17.54/`.
+
+### Decision
+
+A spell has a **kind** picked from a list that curators and keepers maintain: 17 kinds and Something Else. The kind sits beside a free-text **Description**, which replaces `jarDescription`. The code and the screens never assume a spell is worked in a jar.
+
+- **The colour field depends on the kind.** Seal Wax on Jar and Bottle, Candle Colour on Candle and Cord Cutting, Cord Colour on Knot Magic. Every other kind shows no colour field. A spell with no kind, and a spell whose kind is Something Else, shows no colour field and no drawing.
+- **A saved colour moves into the note.** The M17.60 migration adds a line such as "Seal wax: Green" to the end of the spell's note and leaves the new colour column empty. It never replaces the note.
+- **Editing uses the full builder; a new spell goes step by step** (Kind, Purpose, Crafting, When), with no button to leave the steps.
+- **A kind change that drops the colour field** removes the value from the form, shows one plain line, and Undo restores it.
+- **The columns are renamed by expand and contract**: `jar_description` and `seal_wax_color` are replaced, by new columns beside a `kind_id` (M17.57), and M17.64 drops the old two.
+- **"Jar" stays the word for stock in Ingredients.** The spell builder's section and step are "Crafting".
+
+### Why
+
+The demo seed already held spells that are not jars (a bag, a pouch, a tin, a bowl), and candle and cord spells with a colour. The builder's words, its jar drawing, Seal Wax on every spell and the code's names assumed a jar. A kind list keeps the spell's own words for each way of working, and a keeper can extend it, as with ingredient form groups.
+
+### Rules out
+
+- A kind typed as free text, which could not carry a drawing or a colour label.
+- Altar as a kind: the owner left it out of the list.
+- Replacing a saved note when the colour moves.
+
+The rest (the sources for each kind, every place a spell assumed a jar, the ten build tasks and the design) is in [m17.54-plan.md](m17.54-plan.md).

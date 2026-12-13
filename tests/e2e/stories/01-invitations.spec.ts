@@ -10,6 +10,7 @@ import { signInAgainAs, signInAs } from '../session';
 import { newToken } from '@/lib/invitation-token';
 import { slugify } from '@/lib/slugify';
 import { insertWorkspace } from '../../support/db/insert-workspace';
+import type { Person, InvitationState } from './types';
 
 // A refusal is proved twice: the control is absent, and the same request by hand to `/api/graphql` is refused too.
 // Serial, as every test shares the one coven and its roll counts are read before and after.
@@ -21,7 +22,6 @@ const COVEN_SLUG = slugify(COVEN_NAME);
 const run = randomUUID().slice(0, 8);
 const address = (local: string) => `${local}-${run}@invitation-story.test`;
 
-type Person = { id: string; name: string; email: string };
 const blank = (): Person => ({ id: '', name: '', email: '' });
 const people = {
   owner: blank(),
@@ -53,8 +53,6 @@ const ACCEPT_INVITATION = `mutation ($token: String!) {
 const ACCEPT_INVITATION_BY_ID = `mutation ($id: ID!) {
   acceptInvitationById(id: $id) { id }
 }`;
-
-type InvitationState = 'pending' | 'accepted' | 'revoked' | 'expired';
 
 /** A precondition, never the step a story proves. An accepted one only stamps the row; the seat is its own insert. */
 async function seedInvitation(
@@ -265,9 +263,11 @@ test(
     const tried = address('tried-by-hand');
     for (const person of [people.member, people.viewer]) {
       await signInAgainAs(page, person.id);
+      // A member is told the page is not theirs, inside the shell, not that it does not exist.
       const response = await page.goto(`/coven/${COVEN_SLUG}/invitations`);
-      expect(response?.status()).toBe(404);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      expect(response?.status()).toBe(403);
+      await expect(page.getByRole('heading', { level: 1, name: 'Not Authorized' })).toBeVisible();
+      await expect(page.getByRole('banner')).toBeVisible();
       await expect(page.getByRole('button', { name: /^Revoke/ })).toHaveCount(0);
 
       const invite = await graphqlFromPage(page, CREATE_INVITATION, {

@@ -21,13 +21,13 @@ import { seedHelp } from '../src/db/seed/help.ts';
 import { seedCompendium } from '../src/db/seed/compendium.ts';
 import { seedReferenceData } from '../src/db/seed/reference-data.ts';
 import { formatReport, hasRefusals, keptLines } from '../src/db/seed/compendium/report.ts';
-import { dropSchema } from '../src/db/seed/reset.ts';
+import { assertLocalDropTarget, dropSchema } from '../src/db/seed/reset.ts';
 
 const target = process.argv[2] ?? 'scenario';
 const flags = new Set(process.argv.slice(3));
 
 // The flags each target takes: every reference seed has a dry run,
-// and only the compendium reports adoptions or can be forced.
+// and only the compendium can be forced.
 const FLAGS: Record<string, readonly string[]> = {
   categories: ['--dry-run'],
   forms: ['--dry-run'],
@@ -37,8 +37,8 @@ const FLAGS: Record<string, readonly string[]> = {
   'demo-coven': ['--dry-run'],
   documents: ['--dry-run'],
   help: ['--dry-run'],
-  compendium: ['--dry-run', '--adopt', '--force'],
-  reference: ['--dry-run', '--adopt', '--force'],
+  compendium: ['--dry-run', '--force'],
+  reference: ['--dry-run', '--force'],
 };
 const allowed = FLAGS[target] ?? [];
 for (const flag of flags) {
@@ -96,7 +96,7 @@ try {
       target === 'reference'
         ? await seedReferenceData(db, { dryRun, force })
         : await seedCompendium(db, undefined, { dryRun, force });
-    console.log(formatReport(report, { adopt: flags.has('--adopt') }));
+    console.log(formatReport(report));
     if ('demoCovenContent' in report) {
       const skipped = formatContentReport(report.demoCovenContent);
       if (skipped) console.log(skipped);
@@ -112,10 +112,8 @@ try {
     );
   } else if (target === 'drop') {
     // The one guard on the one destructive verb: nothing in CI calls it, so a
-    // production URL in a local shell is refused rather than confirmed.
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('Refusing to drop the schema with NODE_ENV=production.');
-    }
+    // remote URL in a local shell is refused rather than confirmed.
+    assertLocalDropTarget(process.env.DATABASE_URL ?? '');
     await dropSchema(db);
     console.log('Dropped the public and drizzle schemas. Run db:migrate to rebuild.');
   } else if (target === 'scenario') {

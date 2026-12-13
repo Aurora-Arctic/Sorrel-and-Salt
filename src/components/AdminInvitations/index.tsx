@@ -4,6 +4,7 @@ import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import StackTable from '../DataTable';
+import { INVITATION_NOT_REVOKED } from '../../lib/graphql-failure';
 import { emptyList, noMatchText } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import ConfirmedAction from '../ConfirmedAction';
@@ -22,7 +23,6 @@ import type {
   AdminInvitationsProps,
   InviteAdminProps,
 } from './types';
-import './index.scss';
 
 // The People page's Invitations tab, `/keepers/invitations`: a filter, a page of pending invitations
 // (address, site role, reason, expiry, Revoke), the pager, and the invite form `?invite` opens. While
@@ -37,7 +37,7 @@ function emptyText({ email, expiringSoon }: Filter): string {
   const filters = [email && `“${email}”`, expiringSoon && 'Expires in 24 Hrs'].filter(
     (filter): filter is string => Boolean(filter),
   );
-  return noMatchText('invitations', filters, emptyList('keeper invitations'));
+  return noMatchText('invitations', filters, emptyList('Keeper invitations'));
 }
 
 const RevokeAdminInvitationDocument = graphql(`
@@ -76,6 +76,7 @@ const Revoke = ({ invitation, locked }: RevokeInvitationProps): ReactElement => 
       confirmClass="btn btn--destructive"
       announcement={`The invitation to ${invitation.email} is revoked.`}
       send={() => graphqlRequest(RevokeAdminInvitationDocument, { id: invitation.id })}
+      fallback={INVITATION_NOT_REVOKED}
     />
   );
 };
@@ -127,11 +128,12 @@ const AdminInvitations = ({
         </Notice>
       )}
       <ListFrame>
-        {/* Keyed by the filter shown, so another one starts the form again from it. */}
-        <AdminInvitationsFilter key={`${filter.email}\n${filter.expiringSoon}`} filter={filter} />
+        {/* Keyed by the expiring-soon choice shown, so another one starts the form again from it. */}
+        <AdminInvitationsFilter key={String(filter.expiringSoon)} filter={filter} />
         <ListBody skeleton={<AdminInvitationsBodySkeleton />}>
           {/* Each cell on one line, the table scrolling in its frame. */}
           <StackTable
+            aria-label="Invitation List"
             columns={[
               { heading: 'Email', cell: (invitation) => invitation.email },
               { heading: 'Role', cell: (invitation) => invitationRoleLabel(invitation.siteRole) },
@@ -142,7 +144,7 @@ const AdminInvitations = ({
               },
               {
                 heading: 'Expires',
-                cell: (invitation) => <LocalTime at={invitation.expiresAt} long />,
+                cell: (invitation) => <LocalTime at={invitation.expiresAt} />,
               },
               // An action, so a card's foot with no label of its own.
               {

@@ -12,12 +12,18 @@ import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { expectGuardedWaysOut } from '../../support/discard-guard';
 import { FILTER_ROWS } from '../../support/filter-form';
+import { expectFocusOnError } from '../../support/error-summary';
 import { router } from '../../support/next-navigation';
 import { Navigating } from '../../support/navigating';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
 import type { FilterFormSubject } from '../../support/types';
 import { limitMessage } from '@/lib/formats';
 import { REASON_LIMIT } from '@/modules/identity/validation/reason';
+import { INVITATION_NOT_SENT, INVITATION_NOT_REVOKED } from '@/lib/graphql-failure';
 
 // claude-docs/components/admin-invitations.md
 
@@ -63,7 +69,7 @@ describe('AdminInvitations', () => {
     expect(within(third).getByText('Coven Creator')).toBeInTheDocument();
     expect(within(first).getByText('Curates the resins')).toBeInTheDocument();
     expect(
-      within(first).getByText(/^\d{1,2} October \d{4}, \d{1,2}:\d{2} (am|pm)$/),
+      within(first).getByText(/^\d{1,2} Oct \d{4}, \d{1,2}:\d{2} (am|pm)$/),
     ).toBeInTheDocument();
     expect(within(second).getByText('brook@example.test')).toBeInTheDocument();
   });
@@ -195,7 +201,7 @@ describe('AdminInvitations', () => {
   it('says a refused address beside the field and keeps the form open', async () => {
     mockGraphQLError('CreateAdminInvitation', {
       code: 'VALIDATION',
-      fieldErrors: [{ path: ['email'], message: 'That address belongs to a keeper already' }],
+      fieldErrors: [{ path: ['email'], message: 'That address belongs to a Keeper already' }],
     });
     render(<AdminInvitations invitations={[]} inviting />);
 
@@ -207,6 +213,19 @@ describe('AdminInvitations', () => {
     const field = within(dialog()).getByRole('textbox', { name: 'Email Address' });
     await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'));
     expect(field).toHaveAccessibleDescription(/\S/);
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not sent when the send got no answer, and keeps the form open', async () => {
+    mockGraphQLNoAnswer('CreateAdminInvitation');
+    render(<AdminInvitations invitations={[]} inviting />);
+
+    fireEvent.change(within(dialog()).getByRole('textbox', { name: 'Email Address' }), {
+      target: { value: 'ada@example.test' },
+    });
+    fireEvent.click(send());
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(INVITATION_NOT_SENT);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -253,6 +272,25 @@ describe('AdminInvitations', () => {
     });
 
     await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says the invitation was not revoked under Revoke when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeAdminInvitation');
+    render(<AdminInvitations invitations={INVITATIONS} />);
+    const name = 'Revoke the invitation to ada@example.test';
+
+    fireEvent.click(screen.getByRole('button', { name }));
+    await act(async () => {
+      fireEvent.click(
+        within(screen.getByRole('dialog', { name: 'Revoke Invitation' })).getByRole('button', {
+          name: 'Revoke',
+        }),
+      );
+    });
+
+    const said = await expectRefusalUnder(screen.getByRole('button', { name }), name);
+    expect(said).toContain(INVITATION_NOT_REVOKED);
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -315,6 +353,12 @@ describe('AdminInvitations filter', () => {
       },
     ],
     searched: '/keepers/invitations?email=Two+words&expiring',
+    searchedList: (
+      <AdminInvitations
+        invitations={INVITATIONS}
+        filter={{ email: 'Two words', expiringSoon: true }}
+      />
+    ),
   };
 
   it.each(FILTER_ROWS)('%s', (_title, run) => run(SUBJECT));
@@ -378,6 +422,18 @@ describe('AdminInvitations filter', () => {
       await waitFor(() => expect(emailField()).toHaveAttribute('aria-invalid', 'true'));
       expect(emailField()).toHaveAccessibleDescription(/\S/);
       expect(calls).toEqual([]);
+    });
+
+    // Regression: the refusal showed while the focus stayed on Send Invitation.
+    it('moves the focus to the refused address, or to a summary linking to it', async () => {
+      render(<AdminInvitations invitations={[]} inviting />);
+      fireEvent.change(emailField(), { target: { value: 'ada@example.invalid' } });
+      act(() => send().focus());
+      expect(send()).toHaveFocus();
+
+      fireEvent.click(send());
+
+      await waitFor(() => expectFocusOnError(emailField()));
     });
 
     it('clears the refusal as the address is changed', async () => {

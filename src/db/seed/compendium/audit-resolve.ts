@@ -1,5 +1,5 @@
 import { parse } from 'yaml';
-import type { CitationFields } from '../../../lib/types';
+
 import type { SeedCompendiumFile } from '../types';
 import {
   articleTitle,
@@ -12,57 +12,23 @@ import {
   taxoboxTaxon,
   wikiKey,
 } from './audit';
-import type { LoadedCompendium } from './load';
+import type { LoadedCompendium } from './types';
 import { WORKS } from './works';
+import type {
+  PageLookup,
+  UnresolvedReason,
+  Resolution,
+  Unresolved,
+  ResolveReport,
+  WikiPages,
+  Sources,
+  ResolveApplyResult,
+} from './types';
 
 // Resolving by Wikipedia (`--resolve`): a citation headed "X" in a source printing no formal name is `resolved` when Wikipedia's page "X"
 // is, or redirects to, the article the entry cites as `stated` for its formal name. A disambiguation, genus or other species' page, no
 // page, or a heading another entry uses as a name leaves it. Pure: lookups in, resolutions out
 // (claude-docs/compendium/compendium-seed/README.md, "The attribution audit").
-
-/** What Wikipedia says of a title: the page it lands on, or that it has none. */
-export type PageInfo = { title: string; disambiguation?: boolean } | { missing: true };
-
-/** Lookups by `wikiKey(requested title)`. */
-export type PageLookup = ReadonlyMap<string, PageInfo>;
-
-type UnresolvedReason =
-  | 'no-wikipedia-source'
-  | 'no-heading'
-  | 'collision'
-  | 'not-looked-up'
-  | 'no-page'
-  | 'disambiguation'
-  | 'other-page';
-
-export interface Resolution {
-  path: string;
-  source: string;
-  /** The citation's locator, which with the source finds it in the file. */
-  locator?: string;
-  headedAs: string;
-  /** The entry's `stated` Wikipedia source whose article the heading lands on. */
-  resolvedBy: string;
-  citedOn: string[];
-  /** The article both land on. */
-  article: string;
-}
-
-interface Unresolved {
-  path: string;
-  source: string;
-  headedAs?: string;
-  reason: UnresolvedReason;
-}
-
-export interface ResolveReport {
-  resolutions: Resolution[];
-  unresolved: Unresolved[];
-}
-
-type WikiPages = ReadonlyMap<string, string>;
-
-type Sources = Readonly<Record<string, CitationFields>>;
 
 const sourcesOf = (loaded: Pick<LoadedCompendium, 'sources'>): Sources => ({
   ...WORKS,
@@ -204,8 +170,6 @@ export function resolveCitations(
   }
   return { resolutions, unresolved };
 }
-
-export type ResolveApplyResult = { text: string; written: number } | { issue: string };
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 

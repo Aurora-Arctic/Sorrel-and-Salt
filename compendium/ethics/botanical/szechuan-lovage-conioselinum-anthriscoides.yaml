@@ -1,0 +1,14 @@
+# The seed never reads this folder.
+# The CITES Checklist and Species+ list none of Conioselinum anthriscoides, Ligusticum chuanxiong
+# and Ligusticum striatum (read 2026-12-10).
+entry: botanical/szechuan-lovage-conioselinum-anthriscoides
+status: approved
+listings:
+  - list: iucn
+    name: IUCN Red List of Threatened Species
+    value: Least Concern
+    listedAs: Conioselinum anthriscoides
+    scope: global
+    nameBasis: stated
+    source: iucn-conioselinum-anthriscoides
+    locator: 'Species page: "Conioselinum anthriscoides (H.Boissieu) Pimenov & Kljuykov", Least Concern, scope Global, assessed 6 November 2025'

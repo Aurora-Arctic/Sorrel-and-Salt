@@ -11,8 +11,7 @@ import {
   useState,
 } from 'react';
 import { useFormState } from 'react-hook-form';
-
-type Problem = { id: string; label: string; message: string };
+import type { Problem } from './types';
 
 const textOf = (id: string) => document.getElementById(id)?.textContent ?? '';
 

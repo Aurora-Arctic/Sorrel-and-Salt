@@ -80,6 +80,7 @@ export type ErrorCode =
   | 'FORBIDDEN'
   | 'IN_USE'
   | 'ACCESS_PAUSED'
+  | 'SECOND_FACTOR_REQUIRED'
   | 'NOT_FOUND'
   | 'STALE_WRITE'
   | 'RATE_LIMITED';
@@ -151,3 +152,8 @@ export type Suggest<Node> = (
   query: string,
   page: PageRequest,
 ) => Promise<PageEntry<Node>[]>;
+
+export interface OperationParams {
+  query?: string;
+  operationName?: string | null;
+}

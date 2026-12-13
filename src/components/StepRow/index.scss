@@ -5,12 +5,6 @@
   @include wrap-row(space(2));
 }
 
-// The dash standing for a missing quantity, faded so the unit reads first.
-.step-row__dash {
-  color: $text-muted;
-  font-weight: 400;
-}
-
 .step-row__body {
   flex: 1 1 100%;
   white-space: pre-wrap;
@@ -364,8 +358,8 @@ $step-line: type-size('body') * 1.65;
   .step-row.step-row--card.step-row--open {
     grid-template-areas:
       'handle position name controls'
-      '. . marks marks'
-      '. . summary summary';
+      'handle . marks marks'
+      'handle . summary summary';
     grid-template-columns: auto auto minmax(0, 1fr) auto;
 
     .step-row__marks {

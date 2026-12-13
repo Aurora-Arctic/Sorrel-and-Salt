@@ -9,6 +9,9 @@ import {
 } from '@/components/CompendiumList/href';
 import type { CompendiumListFilter } from '@/components/CompendiumList/types';
 import { DEBOUNCE_MS } from '@/lib/debounce';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
+import { textOf } from '../../support/input-caps';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { COMPENDIUM_PARAMS } from '@/components/CompendiumList/params';
 import {
   applyFilters,
@@ -170,6 +173,26 @@ describe('CompendiumList filter', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
+  it('counts with the first characters up to the cap of a longer name typed, saying nothing about the cut', async () => {
+    const asked = answerCounts(7);
+    render(<FilterRow {...props({ counts: { ...COUNTS, withoutReferences: 2 } })} />);
+    openPanel();
+    const kept = textOf(SEARCH_TEXT_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(nameBox);
+
+    fireEvent.change(nameBox(), { target: { value: `${kept}${'b'.repeat(50)}` } });
+    fireEvent.click(unsourcedSwitch());
+
+    expect(await screen.findByRole('switch', { name: 'No Refs 7' })).toBeChecked();
+    // The first ask can leave before the typed text settles; the asks that carry a name are the ones read.
+    const named = () => asked.flatMap(({ query }) => (query ? [query] : []));
+    await waitFor(() => expect(named()).not.toEqual([]));
+    expect(named()).toEqual(named().map(() => kept));
+    expect(nameBox()).toHaveValue(`${kept}${'b'.repeat(50)}`);
+    describedAsBefore();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   // The server counts forms with the chosen forms left out of the filter, so the open panel must offer the others.
   it('still offers the other forms, with their counts, after one is picked before Apply', async () => {
     mockGraphQLQuery('CompendiumFacetCounts', () => ({
@@ -218,6 +241,19 @@ describe('CompendiumList filter', () => {
     expect(router.push.mock.calls).toEqual([
       ['/curator/compendium?query=Two+words&forms=Fixture+Oil&withoutReferences=1'],
     ]);
+  });
+
+  // Regression: the box went back to the name searched when its results arrived, losing what was typed meanwhile.
+  it('keeps the name typed after a search is sent when that search arrives', () => {
+    const { rerender } = render(<FilterRow {...props({ filter: SHOWN })} />);
+    fireEvent.change(nameBox(), { target: { value: 'rose' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+    expect(pushed().get('query')).toBe('rose');
+
+    fireEvent.change(nameBox(), { target: { value: 'rosemary' } });
+    rerender(<FilterRow {...props({ filter: { ...SHOWN, query: 'rose' } })} />);
+
+    expect(nameBox()).toHaveValue('rosemary');
   });
 
   describe('picking a name from the dropdown', () => {
@@ -298,7 +334,7 @@ describe('CompendiumList filter', () => {
     });
   });
 
-  it('keeps the same form through a facet change, and draws a new one for a new name', async () => {
+  it('keeps the same form through a facet change, and shows the name searched with the facet kept', async () => {
     render(<RoutedCompendium />);
     const before = row();
 
@@ -318,7 +354,6 @@ describe('CompendiumList filter', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Search' }));
     });
-    expect(row()).not.toBe(before);
     expect(nameBox()).toHaveValue('test');
     openPanel();
     expect(unsourcedSwitch()).toBeChecked();

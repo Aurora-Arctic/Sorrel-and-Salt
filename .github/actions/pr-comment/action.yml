@@ -74,6 +74,13 @@ inputs:
       other sections are left as the comment has them.
     required: false
     default: ''
+  shard:
+    description: >-
+      With `section`, `<index>/<total>` (e.g. `2/3`): the call writes one shard's
+      sub-row beneath the section's row, with `outcome` and `summary`, and leaves
+      the section's own row, details and log to the end job.
+    required: false
+    default: ''
   reset:
     description: >-
       'true' to start a sectioned comment for this run: every section shows as
@@ -89,7 +96,7 @@ runs:
   using: composite
   steps:
     - name: Comment on PR
-      uses: actions/github-script@v9
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         MERGE_QUEUE: ${{ inputs.merge-queue }}
         CHECK_NAME: ${{ inputs.check-name }}
@@ -104,6 +111,7 @@ runs:
         DURATION: ${{ inputs.duration }}
         PR_NUMBER: ${{ inputs.pr-number }}
         SECTION: ${{ inputs.section }}
+        SHARD: ${{ inputs.shard }}
         RESET: ${{ inputs.reset }}
         SKIPPED_SECTIONS: ${{ inputs.skipped-sections }}
       with:

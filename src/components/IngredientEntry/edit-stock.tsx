@@ -2,18 +2,13 @@
 
 import { type ReactElement, useState } from 'react';
 import { StockDialogModal } from '../StockDialog';
-import type { StockData } from '../StockDialog/types';
+
 import CovenPickModal from './coven-pick-modal';
+import type { StockPlace } from './types';
 
 // Edit Stock from a compendium entry's three dots: the coven card's own dialog, opened at once for
 // one coven that may update stock and after asking which for two or more
 // (claude-docs/components/ingredient-entry.md, "Structure").
-
-export interface StockPlace {
-  workspaceId: string;
-  name: string;
-  stock: StockData;
-}
 
 export default function EditStock({
   places,

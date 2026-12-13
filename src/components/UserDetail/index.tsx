@@ -12,7 +12,6 @@ import AccessPausePanel from './access-pause-panel';
 import ImpersonateAction from './impersonate-action';
 import { workspaceRoleLabel, workspaceRoleRank } from '../MemberList/roles';
 import type { UserCoven, UserDetailProps } from './types';
-import './index.scss';
 
 // The body of the modal over `/keepers/users` on a user: the table's facts read-only, their covens
 // and the action to act as them (claude-docs/components/user-detail.md). Laid out as the ingredient
@@ -133,7 +132,7 @@ const UserDetail = ({
         <div>
           <dt>Signed Up</dt>
           <dd>
-            <Day at={user.createdAt} />
+            <Day at={user.createdAt} long />
           </dd>
         </div>
       </dl>
@@ -155,7 +154,7 @@ const UserDetail = ({
                 <span>{workspaceRoleLabel(coven.role)}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Joined <Day at={coven.joinedAt} />
+                  Joined <Day at={coven.joinedAt} long />
                 </span>
               </span>
             </li>

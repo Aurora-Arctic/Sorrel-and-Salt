@@ -3,13 +3,14 @@
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import Notice from '../Notice';
 import ReviewRow from './review-row';
 import type { ReviewMarkProps } from './types';
-import './review-mark.scss';
+
+export const REVIEW_MARK_NOT_SAVED = notDone('The review mark', 'saved');
 
 // The curator's Reviewed switch on a compendium entry: it saves on flip. A switch, not a button that flips its label,
 // so the state is the control's own to a screen reader. The service is the guard
@@ -61,7 +62,7 @@ export default function ReviewMark({
       refresh();
     } catch (error) {
       setSent(undefined);
-      setRefusal(failureMessage(error));
+      setRefusal(failureMessage(error, REVIEW_MARK_NOT_SAVED));
     } finally {
       setBusy(false);
     }

@@ -41,7 +41,9 @@
     .page-nav,
     .spell-recipe__bar,
     .spell-recipe__actions,
-    .spell-recipe__aside,
+    .spell-recipe__aside:not(:has(.spell-recipe__correspondences)),
+    .spell-recipe__aside > .comparison-panel,
+    .spell-recipe__aside > .spell-inventory,
     .spell-workings,
     .site-footer,
     .last-edit,
@@ -71,6 +73,14 @@
       max-width: none !important;
     }
 
+    // The side column prints only its Correspondences block, across the sheet in row 7, under the note
+    // (row 6, the last the grid pins), over the screen's column placement.
+    .spell-recipe__aside {
+      grid-row: 7;
+      grid-column: 1 / -1;
+      margin-block-start: space(4);
+    }
+
     // The section nav beside it is gone, so the divider that told them apart goes too.
     .context-row {
       border-bottom: 0;
@@ -96,6 +106,12 @@
 
       .combobox__indicators {
         display: none;
+      }
+
+      // On paper there is no chevron to make room for, so the name is printed whole.
+      .combobox__value {
+        overflow: visible;
+        white-space: normal;
       }
     }
 

@@ -29,6 +29,7 @@ import type {
   SeedWorking,
   SeedWorkspaceIngredient,
 } from './types';
+import type { DemoCovenContent, DemoCovenContentReport } from './types';
 
 // The demo coven's cupboard, jars, spells and workings, from the real compendium. Additive; an entry the
 // compendium lacks is skipped and reported (claude-docs/db/demo-scenario.md, "Contents").
@@ -251,14 +252,6 @@ const DEMO_COVEN_WORKINGS: SeedWorking[] = [
   },
 ];
 
-export interface DemoCovenContent {
-  cupboard: SeedCupboardEntry[];
-  ownEntries: SeedWorkspaceIngredient[];
-  stock: SeedStock[];
-  spells: SeedSpell[];
-  workings: SeedWorking[];
-}
-
 export const DEMO_COVEN_CONTENT: DemoCovenContent = {
   cupboard: DEMO_COVEN_CUPBOARD,
   ownEntries: DEMO_COVEN_OWN_ENTRIES,
@@ -266,16 +259,6 @@ export const DEMO_COVEN_CONTENT: DemoCovenContent = {
   spells: DEMO_COVEN_SPELLS,
   workings: DEMO_COVEN_WORKINGS,
 };
-
-/** One thing the run left out, and why: `what` is a formal name for an entry, or `spell "Title"`. */
-interface SkippedContent {
-  what: string;
-  reason: string;
-}
-
-export interface DemoCovenContentReport {
-  skipped: SkippedContent[];
-}
 
 /**
  * The report's lines, one per skip, in the shape `report.ts` prints so the deploy's summary step picks them up

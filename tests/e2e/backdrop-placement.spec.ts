@@ -3,6 +3,7 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { insertSpell, localIngredient, seedCoven, withSql } from './stories/coven-ingredients';
 import { PHONE_WIDTH, DESKTOP_WIDTH } from './breakpoints';
+import type { Box } from './backdrop-placement.types';
 
 // The sorrel and salt drawings sit in the same place on a spell's page and an ingredient's page as on the
 // coven's Ingredients list: measured against the window, not read from a class.
@@ -10,13 +11,6 @@ import { PHONE_WIDTH, DESKTOP_WIDTH } from './breakpoints';
 test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
-
-interface Box {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
 
 /** Each drawing's box in window coordinates, at the top of a page made tall enough that the footer is out of view (the salt rises only with the footer). */
 async function drawings(page: Page): Promise<Record<'sorrel' | 'salt', Box>> {

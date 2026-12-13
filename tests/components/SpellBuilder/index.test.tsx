@@ -1,5 +1,7 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   CreateSpellMutation,
   CreateSpellMutationVariables,
@@ -8,11 +10,16 @@ import type {
 } from '@/gql/graphql';
 import type { SpellBuilderProps } from '@/components/SpellBuilder/types';
 import { VISIBILITY_LABELS } from '@/components/GrimoireList/params';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { RETRY_DELAYS_MS } from '@/lib/autosave';
+import { HttpResponse } from 'msw/http';
+import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { server } from '../../support/msw/server';
+import { SPELL_NOT_SAVED } from '@/components/SpellBuilder';
 import { offerCategories } from '../../support/msw/ingredient-lookups';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
 import { save, submitForm } from '../../support/interact';
+import { formAlerts, saveLine } from '../../support/save-line';
 
 const { default: SpellBuilder } = await import('@/components/SpellBuilder');
 
@@ -312,9 +319,7 @@ describe('SpellBuilder', () => {
     expect(field('Title')).toHaveAccessibleDescription(
       'Error: Give the spell a title before marking it complete',
     );
-    expect(
-      screen.queryAllByRole('alert').filter((a) => !/Could not save/.test(a.textContent ?? '')),
-    ).toEqual([]);
+    expect(formAlerts()).toEqual([]);
     expect(save()).toBeEnabled();
   });
 
@@ -333,6 +338,52 @@ describe('SpellBuilder', () => {
       'alert',
     );
     expect(save()).toBeEnabled();
+  });
+
+  // A fetch that never completes is the save status line's to report; a gateway's empty answer reaches the form.
+  // The autosave retries a server fault, so Save is busy until the last retry has failed.
+  it('says the spell was not saved when the save got no answer', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      server.use(
+        graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })),
+      );
+      renderBuilder();
+
+      typeInField('Title', 'Fixture Working');
+      submitForm();
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(SPELL_NOT_SAVED);
+      await act(() =>
+        vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0)),
+      );
+      await waitFor(() => expect(save()).toBeEnabled());
+      expect(formAlerts()).toEqual([expect.objectContaining({ textContent: SPELL_NOT_SAVED })]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('names the spell in the save line once the autosave gives up', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      server.use(
+        graphqlLink.mutation('CreateSpell', () => new HttpResponse(null, { status: 502 })),
+      );
+      renderBuilder();
+
+      typeInField('Title', 'Fixture Working');
+      submitForm();
+      await screen.findByRole('alert');
+      await act(() =>
+        vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0)),
+      );
+
+      await waitFor(() => expect(saveLine()).toBeDefined());
+      expect(saveLine()).toHaveTextContent(SPELL_NOT_SAVED);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('the moon phase and day of the week suggestions', () => {
@@ -577,5 +628,25 @@ describe('SpellBuilder', () => {
       await waitFor(() => expect(save()).not.toHaveAttribute('aria-busy', 'true'));
       expect(tabCloseAsks()).toBe(false);
     });
+  });
+});
+
+describe('SpellBuilder’s character counts', () => {
+  it('counts down to the title’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Title'), TITLE_MAX_LENGTH);
+  });
+
+  it('counts down to the moon phase’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Moon Phase'), TEXT_MAX_LENGTH);
+  });
+
+  it('counts down to the day’s limit as it nears it', () => {
+    renderBuilder();
+
+    expectCountNearLimit(field('Day'), TEXT_MAX_LENGTH);
   });
 });

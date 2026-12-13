@@ -1,3 +1,5 @@
+import type { StoryObj } from '@storybook/nextjs-vite';
+
 import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import type { CardCategory } from '../CategoryChips/types';
@@ -57,3 +59,7 @@ export interface CardCategoryVocabularyProps {
   categories: readonly { id: string; name: string; group: GroupColors }[];
   children: ReactNode;
 }
+
+export type IngredientCardKind = 'cupboard' | 'compendium';
+
+export type Story = StoryObj<{ onUse: () => void; onRestock: () => void; lastPressed: string }>;

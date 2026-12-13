@@ -8,6 +8,7 @@ import { MAILING_BATCH_SIZE, MAILING_DAILY_CAP } from '@/modules/documents/maili
 import { insertDocumentMailing, insertDocumentVersion } from '../support/db/insert-document';
 import { useTestDatabase } from '../support/db/database';
 import { MAILPIT_URL, ORIGIN } from '../support/constants';
+import type { MailingSeed } from './types';
 
 // The run carries the mailing's id and the origin alone and mails the mailing's recipient rows, so each test writes exactly the rows it mails.
 
@@ -123,13 +124,6 @@ async function publishedVersion(key: string): Promise<{ versionId: string; title
     BOOTSTRAP_USER_ID,
   );
   return { versionId, title: document.title as string };
-}
-
-interface MailingSeed {
-  status?: 'sending' | 'sent' | 'replaced' | 'paused';
-  /** Seconds before now the mailing was started, which orders the queue. */
-  startedSecondsAgo?: number;
-  allSent?: boolean;
 }
 
 async function mailing(

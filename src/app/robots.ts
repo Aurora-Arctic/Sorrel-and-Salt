@@ -19,6 +19,8 @@ export const CRAWLABLE_PATHS = [
   '/help',
   '/llms.txt',
   '/robots.txt',
+  // Every `.txt` at the root, so IndexNow fetches the key file named after the key without robots.txt naming the key.
+  '/*.txt$',
   '/.well-known/ai-catalog.json',
   '/.well-known/ard.json',
   '/sitemap.xml',
@@ -34,7 +36,11 @@ export default function robots(): MetadataRoute.Robots {
   const production = process.env.VERCEL_ENV === 'production';
   return {
     rules: production
-      ? { userAgent: '*', allow: CRAWLABLE_PATHS, disallow: '/' }
+      ? [
+          { userAgent: '*', allow: CRAWLABLE_PATHS, disallow: '/' },
+          // A named group replaces `*` for that crawler (RFC 9309, 2.2.1), so Amazonbot reads no allow at all.
+          { userAgent: 'Amazonbot', disallow: '/' },
+        ]
       : { userAgent: '*', disallow: '/' },
     ...(production && { sitemap: siteUrl('/sitemap.xml') }),
   };

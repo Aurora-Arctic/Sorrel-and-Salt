@@ -14,6 +14,7 @@
     // At the window's top: on touch the banner above it scrolls away and the bar then holds here.
     top: 0;
     z-index: layer('shell');
+    // One line at every width and text size: what does not fit is folded, never wrapped (app-shell.md, "The end block").
     height: $shell-bar-height;
     border-bottom: $hairline-border;
     background-color: $surface-card;
@@ -61,12 +62,24 @@
     display: none;
   }
 
+  // Measured, so the bar stays one line (app-shell.md, "The end block"); what may give up width inside it can.
   .#{$block}__end {
     display: flex;
-    flex: none;
+    flex: 0 1 auto;
     align-items: center;
     gap: space(2);
+    min-width: 0;
     margin-left: auto;
+  }
+
+  // Before the browser has measured it, the server's render, and a browser without script, clip what outruns the bar
+  // rather than widen the page. While measuring, every item keeps its own width.
+  .#{$block}__end:not([data-fit], [data-measuring]) {
+    overflow: hidden;
+  }
+
+  .#{$block}__end[data-measuring] > * {
+    flex: none;
   }
 
   @include phone-down {

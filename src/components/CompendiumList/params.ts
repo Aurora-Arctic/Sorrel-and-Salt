@@ -5,9 +5,9 @@ import {
   flagParam,
   listParam,
   searchParam,
+  searchTextParam,
   slugListParam,
   textListParam,
-  textParam,
 } from '../../lib/search-param-table';
 import {
   type CategoryMode,
@@ -30,7 +30,7 @@ export const REVIEW_SETTINGS = ['reviewed', 'needs_review'] as const;
 // it becomes. A list is a repeated parameter, never comma-joined, as a form's text may hold a comma
 // (claude-docs/components/ingredient-search.md, "The parameter table").
 export const COMPENDIUM_PARAMS = defineSearchParams({
-  query: textParam('query', 'query'),
+  query: searchTextParam('query', 'query'),
   // Entries holding any of these forms by their text, `?forms=Oil&forms=Tincture`,
   // which the compendium read folds. Free text, not a fixed set: the form
   // vocabulary is only an autofill, so a form no one has curated is still valid.

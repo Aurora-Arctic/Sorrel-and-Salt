@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
 import { StatesGrid } from '../../../.storybook/states-grid';
 import Notice from '.';
+import type { Story } from './types';
 
 const meta = {
   title: 'Feedback / Notice',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ onCreateAnyway: () => void; created: boolean }>;
 
 const BlockContent = ({ onCreateAnyway }: { onCreateAnyway: () => void }) => (
   <>

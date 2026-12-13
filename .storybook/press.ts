@@ -20,11 +20,15 @@ export function usePressOnMount(name: string): void {
 }
 
 /**
- * Types `value` into `input` so React sees it: only the native setter followed by an `input`
- * event reaches `onChange`; setting `input.value` directly changes nothing React hears.
+ * Types `value` into a field or a text box so React sees it: only the native setter followed by an
+ * `input` event reaches `onChange`; setting `.value` directly changes nothing React hears.
  */
-export function setInputValue(input: HTMLInputElement, value: string): void {
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, value);
+export function setInputValue(input: HTMLInputElement | HTMLTextAreaElement, value: string): void {
+  const prototype =
+    input instanceof HTMLTextAreaElement
+      ? HTMLTextAreaElement.prototype
+      : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 

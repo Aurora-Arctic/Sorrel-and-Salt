@@ -8,6 +8,8 @@ import IngredientSearch, {
 import type { IngredientSearchMatch, SearchSource } from '@/components/IngredientSearch/types';
 import { RouteModalContext } from '@/components/Modal/route-modal-provider';
 import { DEBOUNCE_MS } from '@/lib/debounce';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
+import { expectsTheCutUnsaid } from '../../support/search-cap';
 import { filterForm } from '../../support/filter-form';
 import { waitFor } from '../../support/ingredient-form';
 import { renderWithQuery } from '../../support/render-with-query';
@@ -390,6 +392,22 @@ describe('IngredientSearch', () => {
     typeIn(box(), 'wortle');
 
     expect(screen.getByLabelText('Typed')).toHaveTextContent('wortle');
+  });
+
+  it('asks with the first characters up to the cap of longer text, saying nothing about the cut', async () => {
+    offer([match(1)]);
+    renderSearch();
+    const kept = 'a'.repeat(SEARCH_TEXT_MAX_LENGTH);
+    const describedAsBefore = expectsTheCutUnsaid(box);
+
+    typeName(`${kept}${'b'.repeat(50)}`);
+    await settle();
+
+    expect(box()).toHaveValue(`${kept}${'b'.repeat(50)}`);
+    expect(asked.map((variables) => variables.query)).toEqual(asked.map(() => kept));
+    expect(await screen.findByRole('option', { name: /Testwort 1/ })).toBeInTheDocument();
+    describedAsBefore();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   describe('inside a coven', () => {

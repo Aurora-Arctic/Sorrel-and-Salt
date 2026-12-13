@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { router } from '../../support/next-navigation';
 import type {
   PublishDocumentDraftMutation,
@@ -8,7 +8,8 @@ import type {
   SaveDocumentDraftMutationVariables,
 } from '@/gql/graphql';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLMutation } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { DRAFT_NOT_PUBLISHED } from '@/components/DocumentEditor/editor';
 import { server } from '../../support/msw/server';
 import { warmImport } from '../../support/warm-import';
 
@@ -24,8 +25,13 @@ warmImport(() => import('@/components/DocumentEditor/editor'));
 const { NavigationProvider, usePendingNavigation } = await import('@/lib/navigation');
 
 beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
   router.push.mockClear();
   router.refresh.mockClear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 function Go() {
@@ -45,6 +51,8 @@ async function renderOnPage({ revision = null }: { revision?: number | null } = 
         documentKey="disclaimer"
         title="Disclaimer"
         lede="What the site does not promise."
+        publishedTitle="Disclaimer"
+        publishedLede="What the site does not promise."
         body="Fixturewort grows here."
         publishedBody="Fixturewort grows here."
         revision={revision}
@@ -69,7 +77,7 @@ async function change(text: HTMLElement): Promise<void> {
     selection.removeAllRanges();
     selection.addRange(range);
     document.dispatchEvent(new Event('selectionchange'));
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    await vi.advanceTimersByTimeAsync(150);
   });
   fireEvent.click(
     within(screen.getByRole('toolbar', { name: 'Document Text Formatting' })).getByRole('button', {
@@ -107,6 +115,17 @@ describe('publishing', () => {
     // Precondition: the publish was sent, with the open draft's revision.
     await waitFor(() => expect(sent).toEqual([{ documentId: 'd1', expectedRevision: 3 }]));
     await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
+  });
+
+  it('says the draft was not published when the publish got no answer', async () => {
+    mockGraphQLNoAnswer('PublishDocumentDraft');
+    await renderOnPage({ revision: 3 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
+    const question = await screen.findByRole('dialog', { name: 'Publish Disclaimer' });
+    fireEvent.click(within(question).getByRole('button', { name: 'Publish' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(DRAFT_NOT_PUBLISHED);
   });
 });
 

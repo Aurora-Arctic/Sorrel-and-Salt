@@ -6,8 +6,8 @@
 
 ### Dates
 
-- **Expires** is the day the card was chosen to last through (`2026-10-30`), read back from the stored instant by `printedDayOf`, never a time.
-- **Minted On, the Refused Opens dates and Card Sign-Ups Accepted On** are `2026-10-30 2:05 pm` in the viewer's own zone, through [`LocalTime`](local-time.md). Above the stacking width each is muted at caption size (`admin-cards__fact`), as the user list's Signed Up is.
+- **Expires** is the day the card was chosen to last through (`30 Oct 2026`), read back from the stored instant by `printedDateOf` and printed with `shortDayInZone` in UTC, never a time.
+- **Minted On, the Refused Opens dates, and Card Sign-Ups Accepted On** are `30 Oct 2026, 2:05 pm` in the viewer's own zone, through [`LocalTime`](local-time.md). Above the stacking width each is muted at caption size (`admin-cards__fact`), as the user list's Signed Up is.
 - **The Card Sign-Ups CSV keeps its own date format** and has the table's headings (Account, Email, Accepted On, Batch, Beta, Covens Owned) with the same short batch name; Beta is Yes or No, as a CSV cell cannot draw a mark. Covens Owned joins the covens the account owns with "; ". The coven module's resolver supplies them from one batched memberships read for every account on the list, because `identity` may import no module.
 
 ### Invitation Cards (`index.tsx`)
@@ -39,7 +39,7 @@ Each batch shows its count of refused opens across all its cards. Above zero, an
 - **The dialog is `size="listed"` (49rem)**, so the four columns show as a table above the stacking width and stack as cards below it. The Email cell has a `<wbr />` before the @ and each dot, so a long address breaks only between its parts.
 - **The batches table is `data-table--nowrap`**, and the `data-table-nowrap` mixin reaches only that table's own cells (`> thead > tr > th`, `> tbody > tr > td`), so this dialog's table, opened from one of its cells, wraps as normal.
 - **Loading.** The first page shows three placeholder rows of the table's own columns at once, announced once as "Loading". A later page keeps the rows and Show More is a `BusyButton` ([`loading.md`](../loading.md)).
-- **A paragraph under the head says** every card listed already admits nobody, because the list is a record and no card in it can be opened or revoked from here.
+- **A paragraph under the head says** each card here already admits nobody and that further tries are refused and counted below, because the list is a record and no card in it can be opened or revoked from here. Stacked, a refusal's card takes no side inset, so its labels stand under the paragraph's left edge.
 
 ### Mint Cards (`mint-form.tsx`)
 
@@ -59,12 +59,12 @@ A link to `?mint`, which opens a modal.
   - The answer carries each token once, and the tokens live only in that dialog's state. The PDF prints the batch name small on each back and, in each sheet's margin outside the trim, "Batch 7c2d0000, sheet 2 of 3, fronts" (or "backs").
   - The modal offers **Download PDF** and **Done**, and nothing per card.
   - A warn notice says the PDF is the only copy. Once a download has been made it becomes a success notice in a polite live region ("Saved as cards-<batch>.pdf. Keep that file: it is the only copy of these cards."), and the button reads **Download Again**. `src/lib/save-file.ts` is the one helper that hands a file to the browser; it releases the object URL after a minute.
-  - Until the PDF is downloaded, Close, Escape and the backdrop ask "You haven't downloaded the PDF. These cards can't be printed later.", adding that the cards stay minted and the batch can be revoked from the list (Close Anyway, Keep Open). After it, Close is quiet.
+  - Until the PDF is downloaded, Close, Escape and the backdrop ask "You have not downloaded the PDF. These cards cannot be printed later.", adding that the cards stay minted and the batch can be revoked from the list (Close Anyway, Keep Open). After it, Close is quiet.
 - **`src/lib/invitation-cards/limits.ts`** holds `CARDS_PER_SHEET`, `MAX_SHEETS_PER_BATCH` and `DEFAULT_EXPIRY_DAYS`, in a file with no imports so a client file can read it. The service rejects anything past the cap whatever the form allows.
 
 ### Card Sign-Ups (`arrivals.tsx`)
 
 - **Every account that accepted a card**, as a **Name** and an **Email** column (empty for a removed account), **Accepted On**, the batch, **Beta** (the batch's flag, a check or a cross), and **Covens Owned** ("None yet" when none). An account that can no longer be read keeps its row as plain "Removed account" text.
-- **The name opens that account's user modal on this page** (`/keepers/card-sign-ups?user=<id>`, the page's own `UserDialog`, read by the shared `readOpenedUser`). Closing it returns to the list at the same cursor.
+- **The name opens that account's user modal on this page** (`/keepers/card-sign-ups?user=<id>`, the page's own `UserDialog`, read by the shared `readOpenedUser`, which builds the modal with the same `keeperOpenedUserOf` assembler (`src/lib/keeper-opened-user.ts`) as `getKeeperUsersPage`). Closing it returns to the list at the same cursor.
 - **Download CSV** reads `cardArrivalsCsv` through GraphQL and hands the string to the browser as `card-sign-ups.csv`. A failure shows as the button's click feedback. The service refuses anyone but a keeper.
-- **The filter** (`arrivals-filter.tsx`) is the shared `FilterForm` ("Filter Card Sign-Ups") with one search box, **Name, Email or Batch** (`query`, held in the URL, sent by the magnifier or Enter). It keeps a sign-up whose account name or email holds the text, or whose batch number starts with it, case-folded. An info tip beside the label says so. `cardArrivals` and its count filter in SQL and page through `findPage`. Download CSV sends the same `query` to `cardArrivalsCsv`, so the file holds the filtered rows.
+- **The filter** (`arrivals-filter.tsx`) is the shared `FilterForm` ("Filter Card Sign-Ups") with one search box, **Name, Email, or Batch** (`query`, held in the URL, sent by the magnifier or Enter). It keeps a sign-up whose account name or email holds the text, or whose batch number starts with it, case-folded. An info tip beside the label says so. `cardArrivals` and its count filter in SQL and page through `findPage`. Download CSV sends the same `query` to `cardArrivalsCsv`, so the file holds the filtered rows.

@@ -3,6 +3,7 @@ import type postgres from 'postgres';
 import { Forbidden, NotFound, ValidationError } from '@/lib/errors';
 import { SYSTEM_ACTOR_ID } from '@/lib/system-actor';
 import type { PageRequest } from '@/lib/types';
+import { inUtc } from '@/lib/utc';
 import {
   addSupportInternalNote,
   assignSupportRequest,
@@ -28,6 +29,7 @@ import { A, B, C, D, E, F, asUser } from '../../../support/as-user';
 import { failureOf, useTestDatabase } from '../../../support/db/database';
 import { noPauseNotifier, PAUSE_MESSAGE } from '../../../support/email-verification';
 import { ORIGIN } from '../../../support/constants';
+import { requiredDelay } from '../../../support/waits';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -279,7 +281,7 @@ describe('a sender’s message', () => {
 
 describe('a timed-out sender’s reply', () => {
   const until = new Date(Date.now() + 3_600_000);
-  const stamp = until.toISOString().slice(0, 16).replace('T', ' ');
+  const stamp = inUtc(until);
 
   it('is refused by direct request id with the reply wording, saves nothing, and works once the time-out is lifted', async () => {
     const request = await waiting();
@@ -294,7 +296,7 @@ describe('a timed-out sender’s reply', () => {
 
     const refused = await failureOf(sendSenderMessage(asUser(C), request.id, 'The red one.'));
     expect(refused).toBeInstanceOf(Forbidden);
-    expect((refused as Error).message).toBe(`You cannot reply until ${stamp} UTC.`);
+    expect((refused as Error).message).toBe(`You cannot reply until ${stamp}.`);
     expect(await statusOf(request.id)).toBe('waiting_on_sender');
     const [{ count }] =
       await sql`select count(*)::int as count from support_replies where request_id = ${request.id} and author_role = 'sender'`;
@@ -475,7 +477,10 @@ describe('the sender’s latest message time on the list', () => {
   it('is the sender’s newest message, not a staff reply that came after it', async () => {
     const request = await send();
     const followUp = await sendSenderMessage(asUser(C), request.id, 'Still stuck.');
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await requiredDelay(
+      20,
+      'the staff reply must carry a later Postgres timestamp than the sender message',
+    );
     await replyToSupportRequest(asUser(E), request.id, 'Try again.', mail);
 
     const page = await listSupportRequests(asUser(E), {}, PAGE);

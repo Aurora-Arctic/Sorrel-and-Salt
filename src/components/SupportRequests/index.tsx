@@ -34,7 +34,6 @@ import type {
   SupportRequestsProps,
   SupportStatus,
 } from './types';
-import './index.scss';
 
 // The Support page, `/keepers/support`: a filter, a page of requests (about, subject, status, sender,
 // assignee, curator visibility, error number), the pager, and the request `?request=` opens over them
@@ -92,7 +91,6 @@ const SupportRequests = ({
   nextHref,
   position,
   opened,
-  assignees = [],
 }: SupportRequestsProps): ReactElement => {
   const userHref =
     viewer.role === 'admin'
@@ -101,15 +99,13 @@ const SupportRequests = ({
   return (
     <section className="support-requests" aria-label="Support Requests">
       <ListFrame>
-        <SupportRequestsFilter
-          key={`${filter.about}\n${filter.view}\n${filter.errorCode}`}
-          filter={filter}
-        />
+        <SupportRequestsFilter filter={filter} />
         <ListBody skeleton={<SupportListBodySkeleton />}>
           <output className="visually-hidden">
             {requests.length} {plural(requests.length, 'Request', 'Requests')}
           </output>
           <StackTable
+            aria-label="Request List"
             columns={[
               { heading: 'About', cell: (request) => labelOf(ABOUT_OPTIONS, request.about) },
               {
@@ -169,7 +165,7 @@ const SupportRequests = ({
                 heading: 'Sender',
                 className: 'support-requests__sender-cell',
                 cell: (request) =>
-                  !request.anonymised && (
+                  request.anonymised ? null : (
                     // A row of its own, so the sprout centres on the name rather than sitting on the text's x-height.
                     <span className="support-requests__sender">
                       <SenderName
@@ -238,13 +234,7 @@ const SupportRequests = ({
               focusTitle: true,
             },
             body: () => (
-              <SupportDetail
-                key={opened.id}
-                request={opened}
-                viewer={viewer}
-                assignees={assignees}
-                userHref={userHref}
-              />
+              <SupportDetail key={opened.id} request={opened} viewer={viewer} userHref={userHref} />
             ),
           }
         }

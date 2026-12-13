@@ -29,6 +29,7 @@ import { retentionBatchStep as runRetentionBatch } from '@/modules/support/jobs/
 import { C, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { ORIGIN } from '../../../support/constants';
+import type { RetentionStage } from './types';
 
 const { startJob } = vi.hoisted(() => ({
   startJob: vi.fn(async (..._args: unknown[]) => 'run-id'),
@@ -87,7 +88,6 @@ const mail: SupportNotifier = {
   origin: async () => ORIGIN,
 };
 const DAY_MS = 24 * 60 * 60 * 1000;
-type RetentionStage = Parameters<typeof findRetentionDue>[0];
 
 const send = () => sendSupportRequest(asUser(C), INPUT, mail);
 async function resolved(daysAgo: number) {

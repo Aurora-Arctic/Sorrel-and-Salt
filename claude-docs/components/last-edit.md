@@ -36,9 +36,9 @@ holds wherever the line is used. `tests/e2e/card-click.spec.ts` measures it on a
 ## How the time works
 
 The line holds a `<time>` whose `datetime` holds the moment. Before hydration it reads a
-short absolute date in UTC ("1 Sept 2026"), so the server's zone cannot move it. Once the
-page has hydrated (`useHydrated`) it reads the relative phrase ("3 days ago", `relative.ts`,
-`Intl.RelativeTimeFormat`), which depends on the reader's clock. Under a minute, or a moment
+short absolute date in UTC ("1 Oct 2026", `shortDayInZone`), so the server's zone cannot move it. Once the
+page has hydrated (`useHydrated`) it reads the relative phrase ("3 days ago", `relativePhrase` in
+`src/lib/utc.ts`), which depends on the reader's clock. Under a minute, or a moment
 ahead of the reader's clock, it reads "just now". An unparseable `at` draws nothing.
 
 ## Where it is used

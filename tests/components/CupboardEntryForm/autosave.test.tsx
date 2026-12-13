@@ -7,17 +7,11 @@ import type {
   CupboardEntryFormProps,
   CupboardOverrides,
 } from '@/components/CupboardEntryForm/types';
-import type {
-  AnnotateCupboardEntryMutation,
-  AnnotateCupboardEntryMutationVariables,
-} from '@/gql/graphql';
+import type { AnnotateCupboardEntryMutation } from '@/gql/graphql';
 import { typeIn } from '../../support/interact';
 import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { leavingAtEachLoad, stubLocationReload } from '../../support/location';
-
-// The save machinery is tests/lib/autosave/use-autosave.test.tsx's.
-
-type Variables = AnnotateCupboardEntryMutationVariables;
+import type { Variables } from './types';
 
 const COMPENDIUM: CompendiumValues = {
   name: 'Testwort',

@@ -1,21 +1,5 @@
 import type postgres from 'postgres';
-
-// The one way a test seeds a cupboard entry it is not testing the writing of:
-// raw, as `insertStock` is, so setup does not depend on the entry service
-// (claude-docs/testing/fixture-factories.md, "Fixture factories").
-
-export interface CupboardEntryFixture {
-  workspaceId: string;
-  ingredientId: string;
-  label?: string | null;
-  description?: string | null;
-  safetyNotes?: string | null;
-  elements?: string[] | null;
-  celestialBodies?: string[] | null;
-  zodiacSigns?: string[] | null;
-  colors?: string[] | null;
-  deleted?: boolean;
-}
+import type { CupboardEntryFixture } from './types';
 
 export async function insertCupboardEntry(
   sql: postgres.Sql,

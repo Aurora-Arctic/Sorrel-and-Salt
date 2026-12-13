@@ -4,30 +4,12 @@ import { cp, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fromRoot } from '../paths';
+import type { JournalEntry, MigrateRun, ProbeMigration, Journal } from './types';
 
 // `npm run db:migrate`, run as CI's migrate step and the test template build run it, pointed at a migrations folder
 // the test owns. The folder rides as the one argument after `--`, so the run reads no folder but the one it is given.
 
 export const MIGRATIONS = fromRoot('src/db/migrations');
-
-export type JournalEntry = {
-  idx: number;
-  version: string;
-  when: number;
-  tag: string;
-  breakpoints: boolean;
-};
-
-export type MigrateRun = {
-  code: number | null;
-  killed: boolean;
-  output: string;
-  elapsedMs: number;
-};
-
-export type ProbeMigration = { tag: string; sql: string };
-
-type Journal = { entries: JournalEntry[] };
 
 async function readJournal(folder: string): Promise<Journal> {
   return JSON.parse(await readFile(join(folder, 'meta/_journal.json'), 'utf8')) as Journal;

@@ -1,112 +1,85 @@
 # Compendium entries with no categories (M14.31)
 
-The list M14.31 works from: every compendium entry file under `compendium/ingredients/` whose `categories` list is empty, read from staging on 2026-10-29 (1,101 files; 481 have no categories). The shard column is the roster shard that wrote the entry ([`compendium-seed/candidates.md`](compendium-seed/candidates.md), "The addendum roster"). An entry stays on this list until an owner-approved source prints a power word for it; the sources found and the owner's decisions are recorded in [`compendium-seed/README.md`](compendium-seed/README.md), "The library", and in `compendium/sources/`.
+The list M14.31 works from: every compendium entry file under `compendium/ingredients/` whose `categories` list is empty, read from staging on 2026-10-29 (1,101 files; 481 have no categories). Entries since filed under a category have left the list. Of the 1,089 approved files now, 351 have no categories, and the counts below are of those 351. The tables list the 421 entries of that first reading, and the status column is each entry's status then. The shard column is the roster shard that wrote the entry ([`compendium-seed/candidates.md`](compendium-seed/candidates.md), "The addendum roster"). An entry stays on this list until an owner-approved source prints a power word for it; the sources found and the owner's decisions are recorded in [`compendium-seed/README.md`](compendium-seed/README.md), "The library", and in `compendium/sources/`.
 
 | Kind       | Entries |
 | ---------- | ------- |
-| botanical  | 404     |
+| botanical  | 308     |
 | chemical   | 4       |
-| fungal     | 10      |
-| mineral    | 9       |
-| none       | 3       |
-| unknown    | 41      |
-| zoological | 10      |
-| **total**  | **481** |
+| fungal     | 7       |
+| mineral    | 5       |
+| none       | 5       |
+| unknown    | 15      |
+| zoological | 7       |
+| **total**  | **351** |
 
-By status: 324 `approved`, 157 `needs-review`.
+By status: all 351 are `approved`.
 
-## M14.16 — Africa and the African diaspora (86)
+## M14.16 — Africa and the African diaspora (59)
 
-| Entry                       | Formal name                       | Nomenclature | Status       |
-| --------------------------- | --------------------------------- | ------------ | ------------ |
-| African Dream Herb          | _Entada rheedei_                  | botanical    | approved     |
-| African Dream Root          | _Silene undulata_                 | botanical    | approved     |
-| African Ginger              | _Siphonochilus aethiopicus_       | botanical    | approved     |
-| African Medlar              | _Vangueria infausta_              | botanical    | approved     |
-| African Teak                | _Milicia excelsa_                 | botanical    | approved     |
-| Agapanthus                  | _Agapanthus praecox_              | botanical    | approved     |
-| Aloiampelos Commixta        | _Aloiampelos commixta_            | botanical    | approved     |
-| Annona Stenophylla          | _Annona stenophylla_              | botanical    | approved     |
-| Beeswax                     | —                                 | unknown      | approved     |
-| Bitter Kola                 | _Garcinia kola_                   | botanical    | approved     |
-| Bitumen                     | —                                 | unknown      | needs-review |
-| Black-Eyed Pea              | _Vigna unguiculata_               | botanical    | needs-review |
-| Black-Jack                  | _Bidens pilosa_                   | botanical    | approved     |
-| Blood Lily                  | _Scadoxus puniceus_               | botanical    | approved     |
-| Blue Lotus                  | _Nymphaea nouchali var. caerulea_ | botanical    | approved     |
-| Boophone                    | _Boophone disticha_               | botanical    | approved     |
-| Borotutu                    | _Cochlospermum angolense_         | botanical    | approved     |
-| Bougainvillea               | _Bougainvillea_                   | botanical    | approved     |
-| Broom Cluster Fig           | _Ficus sur_                       | botanical    | approved     |
-| Buffalo Thorn               | _Ziziphus mucronata_              | botanical    | approved     |
-| Calabar Bean                | _Physostigma venenosum_           | botanical    | approved     |
-| Calabash Tree               | _Crescentia cujete_               | botanical    | approved     |
-| Camphor Bush                | _Tarchonanthus camphoratus_       | botanical    | approved     |
-| Camwood                     | _Baphia nitida_                   | botanical    | needs-review |
-| Candelabra Tree             | _Euphorbia candelabrum_           | botanical    | approved     |
-| Cat-Thorn                   | _Scutia myrtina_                  | botanical    | needs-review |
-| Central African Rock Python | _Python sebae_                    | zoological   | needs-review |
-| Christ's Thorn              | _Ziziphus spina-christi_          | botanical    | approved     |
-| Climbing-Onion              | _Bowiea_                          | botanical    | needs-review |
-| Clivia Gardenii             | _Clivia gardenii_                 | botanical    | approved     |
-| Common Buttercup            | _Ranunculus multifidus_           | botanical    | approved     |
-| Common Coral Tree           | _Erythrina lysistemon_            | botanical    | approved     |
-| Deinbollia oblongifolia     | _Deinbollia oblongifolia_         | botanical    | approved     |
-| Desert Date                 | _Balanites aegyptiaca_            | botanical    | approved     |
-| Doum Palm                   | _Hyphaene thebaica_               | botanical    | approved     |
-| Dracaena                    | —                                 | unknown      | needs-review |
-| Dwarf Coral Tree            | _Erythrina humeana_               | botanical    | approved     |
-| Egyptian Henbane            | _Hyoscyamus muticus_              | botanical    | approved     |
-| Egyptian Mimusops           | _Mimusops laurifolia_             | botanical    | approved     |
-| Erythrophleum couminga      | _Erythrophleum couminga_          | botanical    | approved     |
-| Forest Gardenia             | _Gardenia thunbergia_             | botanical    | approved     |
-| Grains Of Selim             | _Xylopia aethiopica_              | botanical    | approved     |
-| Halleria lucida             | _Halleria lucida_                 | botanical    | approved     |
-| Holy Water                  | —                                 | unknown      | approved     |
-| Hyraceum                    | —                                 | unknown      | approved     |
-| Iboga                       | _Tabernanthe iboga_               | botanical    | approved     |
-| Impepho                     | _Helichrysum_                     | botanical    | approved     |
-| Jasminum abyssinicum        | _Jasminum abyssinicum_            | botanical    | approved     |
-| Kaolin                      | _Kaolinite_                       | mineral      | needs-review |
-| Kapok Tree                  | _Ceiba pentandra_                 | botanical    | approved     |
-| Koae-ea-lekhoaba            | _Psilocybe maluti_                | fungal       | approved     |
-| Kola Nut                    | _Cola nitida_                     | botanical    | approved     |
-| Korarima                    | _Aframomum corrorima_             | botanical    | approved     |
-| Koseret                     | _Lippia abyssinica_               | botanical    | approved     |
-| Letsoku                     | —                                 | unknown      | approved     |
-| Mango                       | _Mangifera indica_                | botanical    | needs-review |
-| Mpaga                       | _Adenia globosa_                  | botanical    | approved     |
-| Natal Mikania               | _Mikania natalensis_              | botanical    | approved     |
-| Natron                      | _Natron_                          | mineral      | approved     |
-| Nifin'akanga                | _Commelina madagascarica_         | botanical    | approved     |
-| Oil Palm                    | _Elaeis guineensis_               | botanical    | approved     |
-| Palm Wine                   | —                                 | unknown      | approved     |
-| Pepper Fruit                | _Dennettia tripetala_             | botanical    | needs-review |
-| Pheasant-Berry              | _Margaritaria discoidea_          | botanical    | approved     |
-| Philenoptera laxiflora      | _Philenoptera laxiflora_          | botanical    | approved     |
-| Poison Arrow Plant          | _Acokanthera oblongifolia_        | botanical    | approved     |
-| Raffia Palm                 | _Raphia_                          | botanical    | approved     |
-| River Crinum                | _Crinum macowanii_                | botanical    | approved     |
-| Royal Palm                  | _Roystonea regia_                 | botanical    | approved     |
-| Rum                         | —                                 | unknown      | approved     |
-| Sacred Scarab               | _Scarabaeus sacer_                | zoological   | approved     |
-| Saharan Myrtle              | _Myrtus nivellei_                 | botanical    | approved     |
-| Sassywood Tree              | _Erythrophleum suaveolens_        | botanical    | approved     |
-| Sausage Tree                | _Kigelia africana_                | botanical    | approved     |
-| Sceletium                   | _Mesembryanthemum tortuosum_      | botanical    | needs-review |
-| Shea                        | _Vitellaria paradoxa_             | botanical    | approved     |
-| Slender Amaranth            | _Amaranthus viridis_              | botanical    | approved     |
-| Soda Apple                  | _Solanum aculeastrum_             | botanical    | approved     |
-| Steatite                    | _Steatite_                        | mineral      | needs-review |
-| Stibnite                    | _Stibnite_                        | mineral      | approved     |
-| Strychnos icaja             | _Strychnos icaja_                 | botanical    | approved     |
-| Tiger Nut                   | _Cyperus esculentus_              | botanical    | approved     |
-| Turkey Rhubarb              | _Rumex sagittatus_                | botanical    | approved     |
-| Veiled Lady                 | _Phallus indusiatus_              | fungal       | approved     |
-| Violet Tree                 | _Securidaca longepedunculata_     | botanical    | approved     |
-| Zanthoxylum asiaticum       | _Zanthoxylum asiaticum_           | botanical    | approved     |
+| Entry                  | Formal name                   | Nomenclature | Status       |
+| ---------------------- | ----------------------------- | ------------ | ------------ |
+| African Dream Herb     | _Entada rheedei_              | botanical    | approved     |
+| African Dream Root     | _Silene undulata_             | botanical    | approved     |
+| African Ginger         | _Siphonochilus aethiopicus_   | botanical    | approved     |
+| African Teak           | _Milicia excelsa_             | botanical    | approved     |
+| Aloiampelos Commixta   | _Aloiampelos commixta_        | botanical    | approved     |
+| Annona Stenophylla     | _Annona stenophylla_          | botanical    | approved     |
+| Bitter Kola            | _Garcinia kola_               | botanical    | approved     |
+| Black-Jack             | _Bidens pilosa_               | botanical    | approved     |
+| Blood Lily             | _Scadoxus puniceus_           | botanical    | approved     |
+| Borotutu               | _Cochlospermum angolense_     | botanical    | approved     |
+| Bougainvillea          | _Bougainvillea_               | botanical    | approved     |
+| Broom Cluster Fig      | _Ficus sur_                   | botanical    | approved     |
+| Buffalo Thorn          | _Ziziphus mucronata_          | botanical    | approved     |
+| Calabar Bean           | _Physostigma venenosum_       | botanical    | approved     |
+| Calabash Tree          | _Crescentia cujete_           | botanical    | approved     |
+| Camwood                | _Baphia nitida_               | botanical    | needs-review |
+| Candelabra Tree        | _Euphorbia candelabrum_       | botanical    | approved     |
+| Cat-Thorn              | _Scutia myrtina_              | botanical    | needs-review |
+| Christ's Thorn         | _Ziziphus spina-christi_      | botanical    | approved     |
+| Climbing-Onion         | _Bowiea_                      | botanical    | needs-review |
+| Clivia Gardenii        | _Clivia gardenii_             | botanical    | approved     |
+| Desert Date            | _Balanites aegyptiaca_        | botanical    | approved     |
+| Doum Palm              | _Hyphaene thebaica_           | botanical    | approved     |
+| Dwarf Coral Tree       | _Erythrina humeana_           | botanical    | approved     |
+| Egyptian Henbane       | _Hyoscyamus muticus_          | botanical    | approved     |
+| Egyptian Mimusops      | _Mimusops laurifolia_         | botanical    | approved     |
+| Erythrophleum couminga | _Erythrophleum couminga_      | botanical    | approved     |
+| Forest Gardenia        | _Gardenia thunbergia_         | botanical    | approved     |
+| Grains Of Selim        | _Xylopia aethiopica_          | botanical    | approved     |
+| Halleria lucida        | _Halleria lucida_             | botanical    | approved     |
+| Hyraceum               | —                             | unknown      | approved     |
+| Jasminum abyssinicum   | _Jasminum abyssinicum_        | botanical    | approved     |
+| Kapok Tree             | _Ceiba pentandra_             | botanical    | approved     |
+| Koae-ea-lekhoaba       | _Psilocybe maluti_            | fungal       | approved     |
+| Korarima               | _Aframomum corrorima_         | botanical    | approved     |
+| Koseret                | _Lippia abyssinica_           | botanical    | approved     |
+| Letsoku                | —                             | unknown      | approved     |
+| Mango                  | _Mangifera indica_            | botanical    | needs-review |
+| Mpaga                  | _Adenia globosa_              | botanical    | approved     |
+| Natal Mikania          | _Mikania natalensis_          | botanical    | approved     |
+| Natron                 | _Natron_                      | mineral      | approved     |
+| Nifin'akanga           | _Commelina madagascarica_     | botanical    | approved     |
+| Oil Palm               | _Elaeis guineensis_           | botanical    | approved     |
+| Pepper Fruit           | _Dennettia tripetala_         | botanical    | needs-review |
+| Philenoptera laxiflora | _Philenoptera laxiflora_      | botanical    | approved     |
+| Royal Palm             | _Roystonea regia_             | botanical    | approved     |
+| Rum                    | —                             | unknown      | approved     |
+| Sacred Scarab          | _Scarabaeus sacer_            | zoological   | approved     |
+| Saharan Myrtle         | _Myrtus nivellei_             | botanical    | approved     |
+| Sausage Tree           | _Kigelia africana_            | botanical    | approved     |
+| Sceletium              | _Mesembryanthemum tortuosum_  | botanical    | needs-review |
+| Shea                   | _Vitellaria paradoxa_         | botanical    | approved     |
+| Slender Amaranth       | _Amaranthus viridis_          | botanical    | approved     |
+| Soda Apple             | _Solanum aculeastrum_         | botanical    | approved     |
+| Strychnos icaja        | _Strychnos icaja_             | botanical    | approved     |
+| Tiger Nut              | _Cyperus esculentus_          | botanical    | approved     |
+| Veiled Lady            | _Phallus indusiatus_          | fungal       | approved     |
+| Violet Tree            | _Securidaca longepedunculata_ | botanical    | approved     |
+| Zanthoxylum asiaticum  | _Zanthoxylum asiaticum_       | botanical    | approved     |
 
-## M14.17 — South Asia (79)
+## M14.17 — South Asia (60)
 
 | Entry                       | Formal name                 | Nomenclature | Status       |
 | --------------------------- | --------------------------- | ------------ | ------------ |
@@ -124,9 +97,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Betel Leaf                  | _Piper betle_               | botanical    | approved     |
 | Bhringraj                   | _Eclipta prostrata_         | botanical    | approved     |
 | Brahmi                      | _Bacopa monnieri_           | botanical    | approved     |
-| Butterfly Pea               | _Clitoria ternatea_         | botanical    | approved     |
 | Cannonball Tree             | _Couroupita guianensis_     | botanical    | approved     |
-| Ceylon Ironwood             | _Mesua ferrea_              | botanical    | approved     |
 | Champak                     | _Magnolia champaca_         | botanical    | approved     |
 | Chank                       | _Turbinella pyrum_          | zoological   | approved     |
 | Cluster Fig                 | _Ficus racemosa_            | botanical    | approved     |
@@ -139,23 +110,17 @@ By status: 324 `approved`, 157 `needs-review`.
 | East Indian Globe Thistle   | _Sphaeranthus indicus_      | botanical    | approved     |
 | Emilia                      | _Emilia sonchifolia_        | botanical    | needs-review |
 | Gerard's Jointfir           | _Ephedra gerardiana_        | botanical    | needs-review |
-| Ghee                        | —                           | unknown      | approved     |
 | Gloriosa Lily               | _Gloriosa superba_          | botanical    | approved     |
 | Golden Shower Tree          | _Cassia fistula_            | botanical    | approved     |
-| Guduchi                     | _Tinospora cordifolia_      | botanical    | approved     |
 | Gymnema                     | _Gymnema sylvestre_         | botanical    | approved     |
 | Haritaki                    | _Terminalia chebula_        | botanical    | approved     |
 | Heartleaf Bergenia          | _Bergenia ciliata_          | botanical    | needs-review |
 | Himalayan Barberry          | _Berberis aristata_         | botanical    | approved     |
 | Incense Resin from Halmaddi | _Ailanthus triphysa_        | botanical    | approved     |
 | Indian Copperleaf           | _Acalypha indica_           | botanical    | approved     |
-| Indian Snakeroot            | _Rauvolfia serpentina_      | botanical    | approved     |
-| Indian Valerian             | _Valeriana jatamansi_       | botanical    | approved     |
-| Jackfruit                   | _Artocarpus heterophyllus_  | botanical    | approved     |
 | Kala Namak                  | —                           | unknown      | approved     |
 | Kapur Kachri                | _Hedychium spicatum_        | botanical    | approved     |
 | Khejri                      | _Prosopis cineraria_        | botanical    | approved     |
-| Kumkuma                     | —                           | unknown      | approved     |
 | Kurchi                      | _Holarrhena pubescens_      | botanical    | approved     |
 | Kusha Grass                 | _Desmostachya bipinnata_    | botanical    | approved     |
 | Kutaja                      | _Wrightia tinctoria_        | botanical    | approved     |
@@ -163,110 +128,96 @@ By status: 324 `approved`, 157 `needs-review`.
 | Mahua                       | _Madhuca longifolia_        | botanical    | approved     |
 | Mountain Ebony              | _Bauhinia variegata_        | botanical    | approved     |
 | Neem                        | _Azadirachta indica_        | botanical    | approved     |
-| Night-Flowering Jasmine     | _Nyctanthes arbor-tristis_  | botanical    | approved     |
 | Nutgrass                    | _Cyperus rotundus_          | botanical    | approved     |
-| Nux-Vomica                  | _Strychnos nux-vomica_      | botanical    | approved     |
-| Palash                      | _Butea monosperma_          | botanical    | approved     |
-| Pata                        | _Cissampelos pareira_       | botanical    | approved     |
 | Pride Of India              | _Lagerstroemia speciosa_    | botanical    | approved     |
-| Punarnava                   | _Boerhavia diffusa_         | botanical    | approved     |
 | Rosary Pea                  | _Abrus precatorius_         | botanical    | approved     |
-| Rudraksha                   | _Elaeocarpus angustifolius_ | botanical    | needs-review |
-| Sacred Ash                  | —                           | unknown      | needs-review |
 | Sal                         | _Shorea robusta_            | botanical    | approved     |
-| Saptaparna                  | _Alstonia scholaris_        | botanical    | approved     |
 | Saptarangi                  | _Salacia reticulata_        | botanical    | approved     |
 | Shankhpushpi                | _Evolvulus alsinoides_      | botanical    | approved     |
-| Shatavari                   | _Asparagus racemosus_       | botanical    | approved     |
 | Shilajit                    | —                           | unknown      | needs-review |
-| Sindoor                     | —                           | unknown      | needs-review |
 | Stonebreaker                | _Phyllanthus amarus_        | botanical    | approved     |
 | Tabasheer                   | —                           | unknown      | approved     |
 | Tree Turmeric               | _Coscinium fenestratum_     | botanical    | approved     |
 | Veldt Grape                 | _Cissus quadrangularis_     | botanical    | approved     |
 | Velvet Bean                 | _Mucuna pruriens_           | botanical    | approved     |
-| Vidanga                     | _Embelia ribes_             | botanical    | approved     |
 | White Dammar                | _Vateria indica_            | botanical    | approved     |
 | White Ginger Lily           | _Hedychium coronarium_      | botanical    | approved     |
 | Yellow Nailwort             | _Barleria prionitis_        | botanical    | approved     |
 
-## M14.18 — East Asia (71)
+## M14.18 — East Asia (68)
 
-| Entry                      | Formal name                   | Nomenclature | Status       |
-| -------------------------- | ----------------------------- | ------------ | ------------ |
-| Aconitum carmichaelii      | _Aconitum carmichaelii_       | botanical    | approved     |
-| Amur Cork Tree             | _Phellodendron amurense_      | botanical    | approved     |
-| Arsenic Trioxide           | _Arsenic trioxide_            | chemical     | approved     |
-| Astragalus                 | _Astragalus mongholicus_      | botanical    | approved     |
-| Atractylodes               | _Atractylodes macrocephala_   | botanical    | approved     |
-| Baikal Skullcap            | _Scutellaria baicalensis_     | botanical    | approved     |
-| Bamboo Salt                | —                             | unknown      | needs-review |
-| Capillary Wormwood         | _Artemisia capillaris_        | botanical    | approved     |
-| Cattle Gallstone           | —                             | unknown      | needs-review |
-| Chinese Arborvitae         | _Platycladus orientalis_      | botanical    | approved     |
-| Chinese Bellflower         | _Platycodon grandiflorus_     | botanical    | approved     |
-| Chinese Caterpillar Fungus | _Ophiocordyceps sinensis_     | fungal       | approved     |
-| Chinese Cucumber           | _Trichosanthes kirilowii_     | botanical    | approved     |
-| Chinese Foxglove           | _Rehmannia glutinosa_         | botanical    | needs-review |
-| Chinese Goldthread         | _Coptis chinensis_            | botanical    | needs-review |
-| Chinese Liquorice          | _Glycyrrhiza uralensis_       | botanical    | approved     |
-| Chinese Motherwort         | _Leonurus japonicus_          | botanical    | needs-review |
-| Chinese Mugwort            | _Artemisia argyi_             | botanical    | approved     |
-| Chinese Quince             | _Pseudocydonia sinensis_      | botanical    | approved     |
-| Chinese Yam                | _Dioscorea polystachya_       | botanical    | approved     |
-| Cicada Shells              | —                             | unknown      | needs-review |
-| Codonopsis                 | _Codonopsis pilosula_         | botanical    | approved     |
-| Cordyceps militaris        | _Cordyceps militaris_         | fungal       | approved     |
-| Cornelian Cherry           | _Cornus officinalis_          | botanical    | needs-review |
-| Cynomorium                 | _Cynomorium_                  | botanical    | approved     |
-| Daidai                     | _Citrus × daidai_             | botanical    | needs-review |
-| Danshen                    | _Salvia miltiorrhiza_         | botanical    | approved     |
-| Desert Broomrape           | _Cistanche deserticola_       | botanical    | approved     |
-| Donkey-Hide Gelatin        | —                             | unknown      | approved     |
-| Dwarf Lilyturf             | _Ophiopogon japonicus_        | botanical    | approved     |
-| Evodia                     | _Tetradium ruticarpum_        | botanical    | approved     |
-| Fish Mint                  | _Houttuynia cordata_          | botanical    | approved     |
-| Forsythia                  | _Forsythia suspensa_          | botanical    | approved     |
-| Fox Nut                    | _Euryale ferox_               | botanical    | approved     |
-| Gastrodia                  | _Gastrodia elata_             | botanical    | approved     |
-| Goji                       | _Lycium barbarum_             | botanical    | approved     |
-| Hardy Rubber Tree          | _Eucommia ulmoides_           | botanical    | approved     |
-| Hinoki Cypress             | _Chamaecyparis obtusa_        | botanical    | approved     |
-| Houpu Magnolia             | _Magnolia officinalis_        | botanical    | approved     |
-| Japanese Angelica          | _Angelica acutiloba_          | botanical    | approved     |
-| Japanese Apricot           | _Prunus mume_                 | botanical    | approved     |
-| Japanese Nutmeg Yew        | _Torreya nucifera_            | botanical    | approved     |
-| Japanese Star Anise        | _Illicium anisatum_           | botanical    | approved     |
-| Jujube                     | _Ziziphus jujuba_             | botanical    | approved     |
-| Kudzu                      | _Pueraria montana_            | botanical    | needs-review |
-| Limonite                   | _Limonite_                    | mineral      | needs-review |
-| Lingzhi                    | _Ganoderma sichuanense_       | fungal       | needs-review |
-| Lion's Mane                | _Hericium erinaceus_          | fungal       | needs-review |
-| Meconopsis aculeata        | _Meconopsis aculeata_         | botanical    | approved     |
-| Mirabilite                 | _Mirabilite_                  | mineral      | approved     |
-| Monk Fruit                 | _Siraitia grosvenorii_        | botanical    | approved     |
-| Musk                       | —                             | unknown      | needs-review |
-| Noble Dendrobium           | _Dendrobium nobile_           | botanical    | approved     |
-| Oriental Water Plantain    | _Alisma orientale_            | botanical    | needs-review |
-| Pinellia                   | _Pinellia ternata_            | botanical    | approved     |
-| Poria                      | _Wolfiporia extensa_          | fungal       | approved     |
-| Red Lead                   | _Lead(II,IV) oxide_           | chemical     | approved     |
-| Rhodiola                   | _Rhodiola_                    | botanical    | approved     |
-| Safflower                  | _Carthamus tinctorius_        | botanical    | needs-review |
-| Sakaki                     | _Cleyera japonica_            | botanical    | approved     |
-| Salvia nubicola            | _Salvia nubicola_             | botanical    | approved     |
-| Seahorse                   | _Hippocampus_                 | zoological   | needs-review |
-| Shiwei                     | _Pyrrosia lingua_             | botanical    | needs-review |
-| Silkworm Droppings         | _Bombyx mori_                 | zoological   | needs-review |
-| Snow Fungus                | _Tremella fuciformis_         | fungal       | approved     |
-| Snow Lotus                 | _Saussurea_                   | botanical    | needs-review |
-| Star Jasmine               | _Trachelospermum jasminoides_ | botanical    | approved     |
-| Sweet Osmanthus            | _Osmanthus fragrans_          | botanical    | approved     |
-| Swertia                    | _Swertia_                     | botanical    | needs-review |
-| Szechuan Lovage            | _Ligusticum striatum_         | botanical    | needs-review |
-| White Mulberry             | _Morus alba_                  | botanical    | approved     |
+| Entry                      | Formal name                                 | Nomenclature | Status       |
+| -------------------------- | ------------------------------------------- | ------------ | ------------ |
+| Aconitum carmichaelii      | _Aconitum carmichaelii_                     | botanical    | approved     |
+| Amur Cork Tree             | _Phellodendron amurense_                    | botanical    | approved     |
+| Arsenic Trioxide           | _Arsenic trioxide_                          | chemical     | approved     |
+| Astragalus                 | _Astragalus mongholicus_                    | botanical    | approved     |
+| Atractylodes               | _Atractylodes macrocephala_                 | botanical    | approved     |
+| Baikal Skullcap            | _Scutellaria baicalensis_                   | botanical    | approved     |
+| Bamboo Salt                | —                                           | unknown      | needs-review |
+| Capillary Wormwood         | _Artemisia capillaris_                      | botanical    | approved     |
+| Chinese Arborvitae         | _Platycladus orientalis_                    | botanical    | approved     |
+| Chinese Bellflower         | _Platycodon grandiflorus_                   | botanical    | approved     |
+| Chinese Caterpillar Fungus | _Ophiocordyceps sinensis_                   | fungal       | approved     |
+| Chinese Cucumber           | _Trichosanthes kirilowii_                   | botanical    | approved     |
+| Chinese Foxglove           | _Rehmannia glutinosa_                       | botanical    | needs-review |
+| Chinese Goldthread         | _Coptis chinensis_                          | botanical    | needs-review |
+| Chinese Liquorice          | _Glycyrrhiza uralensis_                     | botanical    | approved     |
+| Chinese Motherwort         | _Leonurus japonicus_                        | botanical    | needs-review |
+| Chinese Mugwort            | _Artemisia argyi_                           | botanical    | approved     |
+| Chinese Quince             | _Pseudocydonia sinensis_                    | botanical    | approved     |
+| Chinese Yam                | _Dioscorea polystachya_                     | botanical    | approved     |
+| Codonopsis                 | _Codonopsis pilosula_                       | botanical    | approved     |
+| Cordyceps militaris        | _Cordyceps militaris_                       | fungal       | approved     |
+| Cornelian Cherry           | _Cornus officinalis_                        | botanical    | needs-review |
+| Cynomorium                 | _Cynomorium_                                | botanical    | approved     |
+| Daidai                     | _Citrus × daidai_                           | botanical    | needs-review |
+| Danshen                    | _Salvia miltiorrhiza_                       | botanical    | approved     |
+| Desert Broomrape           | _Cistanche deserticola_                     | botanical    | approved     |
+| Donkey-Hide Gelatin        | —                                           | unknown      | approved     |
+| Dwarf Lilyturf             | _Ophiopogon japonicus_                      | botanical    | approved     |
+| Evodia                     | _Tetradium ruticarpum_                      | botanical    | approved     |
+| Fish Mint                  | _Houttuynia cordata_                        | botanical    | approved     |
+| Forsythia                  | _Forsythia suspensa_                        | botanical    | approved     |
+| Fox Nut                    | _Euryale ferox_                             | botanical    | approved     |
+| Gastrodia                  | _Gastrodia elata_                           | botanical    | approved     |
+| Goji                       | _Lycium barbarum_                           | botanical    | approved     |
+| Hardy Rubber Tree          | _Eucommia ulmoides_                         | botanical    | approved     |
+| Hinoki Cypress             | _Chamaecyparis obtusa_                      | botanical    | approved     |
+| Houpu Magnolia             | _Magnolia officinalis_                      | botanical    | approved     |
+| Japanese Angelica          | _Angelica acutiloba_                        | botanical    | approved     |
+| Japanese Apricot           | _Prunus mume_                               | botanical    | approved     |
+| Japanese Nutmeg Yew        | _Torreya nucifera_                          | botanical    | approved     |
+| Japanese Star Anise        | _Illicium anisatum_                         | botanical    | approved     |
+| Jujube                     | _Ziziphus jujuba_                           | botanical    | approved     |
+| Kudzu                      | _Pueraria montana_                          | botanical    | needs-review |
+| Limonite                   | _Limonite_                                  | mineral      | needs-review |
+| Lingzhi                    | _Ganoderma sichuanense_                     | fungal       | needs-review |
+| Lion's Mane                | _Hericium erinaceus_                        | fungal       | needs-review |
+| Meconopsis aculeata        | _Meconopsis aculeata_                       | botanical    | approved     |
+| Mirabilite                 | _Mirabilite_                                | mineral      | approved     |
+| Monk Fruit                 | _Siraitia grosvenorii_                      | botanical    | approved     |
+| Noble Dendrobium           | _Dendrobium nobile_                         | botanical    | approved     |
+| Oriental Water Plantain    | _Alisma plantago-aquatica subsp. orientale_ | botanical    | needs-review |
+| Pinellia                   | _Pinellia ternata_                          | botanical    | approved     |
+| Poria                      | _Wolfiporia extensa_                        | fungal       | approved     |
+| Red Lead                   | _Lead(II,IV) oxide_                         | chemical     | approved     |
+| Rhodiola                   | _Rhodiola_                                  | botanical    | approved     |
+| Safflower                  | _Carthamus tinctorius_                      | botanical    | needs-review |
+| Sakaki                     | _Cleyera japonica_                          | botanical    | approved     |
+| Salvia nubicola            | _Salvia nubicola_                           | botanical    | approved     |
+| Seahorse                   | _Hippocampus_                               | zoological   | needs-review |
+| Shiwei                     | _Pyrrosia lingua_                           | botanical    | needs-review |
+| Silkworm Droppings         | _Bombyx mori_                               | zoological   | needs-review |
+| Snow Fungus                | _Tremella fuciformis_                       | fungal       | approved     |
+| Snow Lotus                 | _Saussurea_                                 | botanical    | needs-review |
+| Star Jasmine               | _Trachelospermum jasminoides_               | botanical    | approved     |
+| Sweet Osmanthus            | _Osmanthus fragrans_                        | botanical    | approved     |
+| Swertia                    | _Swertia_                                   | botanical    | needs-review |
+| Szechuan Lovage            | _Ligusticum striatum_                       | botanical    | needs-review |
+| White Mulberry             | _Morus alba_                                | botanical    | approved     |
 
-## M14.19 — West Asia and North Africa (59)
+## M14.19 — West Asia and North Africa (49)
 
 | Entry                    | Formal name                | Nomenclature | Status       |
 | ------------------------ | -------------------------- | ------------ | ------------ |
@@ -274,19 +225,12 @@ By status: 324 `approved`, 157 `needs-review`.
 | Ajuga orientalis         | _Ajuga orientalis_         | botanical    | needs-review |
 | Alchemilla diademata     | _Alchemilla diademata_     | botanical    | approved     |
 | Anabasis articulata      | _Anabasis articulata_      | botanical    | needs-review |
-| Aqeeq                    | —                          | unknown      | needs-review |
 | Aristolochia paucinervis | _Aristolochia paucinervis_ | botanical    | approved     |
 | Arum palaestinum         | _Arum palaestinum_         | botanical    | approved     |
-| Bdellium                 | —                          | unknown      | needs-review |
-| Bezoar                   | —                          | unknown      | needs-review |
 | Black Cumin              | _Nigella sativa_           | botanical    | needs-review |
-| Black Stone              | —                          | unknown      | needs-review |
 | Bristly Hollyhock        | _Alcea setosa_             | botanical    | needs-review |
 | Calendula tripterocarpa  | _Calendula tripterocarpa_  | botanical    | approved     |
-| Camel Urine              | —                          | unknown      | needs-review |
 | Camelthorn               | _Alhagi maurorum_          | botanical    | approved     |
-| Carbuncle                | —                          | unknown      | needs-review |
-| Chaste Tree              | _Vitex agnus-castus_       | botanical    | needs-review |
 | Chinese Lantern          | _Alkekengi officinarum_    | botanical    | needs-review |
 | Coffee                   | _Coffea arabica_           | botanical    | needs-review |
 | Colocynth                | _Citrullus colocynthis_    | botanical    | approved     |
@@ -309,12 +253,11 @@ By status: 324 `approved`, 157 `needs-review`.
 | Maaleh Ashan             | —                          | unknown      | needs-review |
 | Malva parviflora         | _Malva parviflora_         | botanical    | approved     |
 | Miswak                   | _Salvadora persica_        | botanical    | needs-review |
-| Mumia                    | —                          | unknown      | needs-review |
 | Murex Snail              | _Hexaplex trunculus_       | zoological   | needs-review |
 | Musk Thistle             | _Carduus nutans_           | botanical    | approved     |
 | Oleaster                 | _Elaeagnus angustifolia_   | botanical    | needs-review |
 | Onycha                   | —                          | unknown      | needs-review |
-| Ox-Tongue                | _Anchusa strigosa_         | botanical    | needs-review |
+| Strigose Bugloss         | _Anchusa strigosa_         | botanical    | needs-review |
 | Reichardia tingitana     | _Reichardia tingitana_     | botanical    | approved     |
 | Salammoniac              | _Salammoniac_              | mineral      | approved     |
 | Shittah Wood             | —                          | unknown      | needs-review |
@@ -322,15 +265,13 @@ By status: 324 `approved`, 157 `needs-review`.
 | Stacte                   | —                          | unknown      | needs-review |
 | Sticky Fleabane          | _Dittrichia viscosa_       | botanical    | approved     |
 | Sumac                    | _Rhus coriaria_            | botanical    | needs-review |
-| Syrian Oregano           | _Origanum syriacum_        | botanical    | needs-review |
 | Syrian Rue               | _Peganum harmala_          | botanical    | needs-review |
 | Tephrosia purpurea       | _Tephrosia purpurea_       | botanical    | approved     |
 | Turbah                   | —                          | unknown      | needs-review |
-| Typha domingensis        | _Typha domingensis_        | botanical    | approved     |
 | White Wormwood           | _Artemisia herba-alba_     | botanical    | approved     |
 | Zygophyllum simplex      | _Zygophyllum simplex_      | botanical    | needs-review |
 
-## M14.20 — Southeast Asia, the Pacific and Indigenous peoples (89)
+## M14.20 — Southeast Asia, the Pacific and Indigenous peoples (88)
 
 | Entry                    | Formal name                  | Nomenclature | Status       |
 | ------------------------ | ---------------------------- | ------------ | ------------ |
@@ -390,7 +331,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Octopus Bush             | _Heliotropium arboreum_      | botanical    | approved     |
 | Ōhia Lehua               | _Metrosideros polymorpha_    | botanical    | approved     |
 | Osha                     | _Ligusticum porteri_         | botanical    | approved     |
-| Pacific Yam              | _Dioscorea alata_            | botanical    | needs-review |
+| Purple Yam               | _Dioscorea alata_            | botanical    | needs-review |
 | Palygorskite             | _Palygorskite_               | mineral      | approved     |
 | Partridgeberry           | _Mitchella repens_           | botanical    | approved     |
 | Pau d'Arco               | _Handroanthus impetiginosus_ | botanical    | approved     |
@@ -409,7 +350,6 @@ By status: 324 `approved`, 157 `needs-review`.
 | Salvia divinorum         | _Salvia divinorum_           | botanical    | approved     |
 | San Pedro Cactus         | _Echinopsis pachanoi_        | botanical    | approved     |
 | Screw Pine               | _Pandanus spiralis_          | botanical    | approved     |
-| Sea Cucumber             | —                            | unknown      | needs-review |
 | Shampoo Ginger           | _Zingiber zerumbet_          | botanical    | approved     |
 | Sinicuichi               | _Heimia salicifolia_         | botanical    | approved     |
 | Sola Pith                | _Aeschynomene aspera_        | botanical    | approved     |
@@ -462,7 +402,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Guarana               | _Paullinia cupana_                 | botanical    | needs-review |
 | Hedge Hyssop          | _Gratiola officinalis_             | botanical    | needs-review |
 | Hemp Agrimony         | _Eupatorium cannabinum_            | botanical    | needs-review |
-| Hog's Fennel          | _Peucedanum palustre_              | botanical    | needs-review |
+| Hog's Fennel          | _Peucedanum officinale_            | botanical    | needs-review |
 | Indian Physic         | _Gillenia trifoliata_              | botanical    | approved     |
 | Ipecacuanha           | _Carapichea ipecacuanha_           | botanical    | needs-review |
 | Jaborandi             | _Pilocarpus jaborandi_             | botanical    | needs-review |
@@ -484,7 +424,7 @@ By status: 324 `approved`, 157 `needs-review`.
 | Pomelo                | _Citrus maxima_                    | botanical    | needs-review |
 | Pyrola                | _Orthilia secunda_                 | botanical    | needs-review |
 | Qingfeng Vine         | _Sinomenium acutum_                | botanical    | needs-review |
-| Rosebay Willowherb    | _Chamaenerion angustifolium_       | botanical    | needs-review |
+| Rosebay Willowherb    | _Epilobium angustifolium_          | botanical    | needs-review |
 | Sage-Leaved Germander | _Teucrium scorodonia_              | botanical    | needs-review |
 | Samphire              | _Crithmum maritimum_               | botanical    | needs-review |
 | Shepherd's Purse      | _Capsella bursa-pastoris_          | botanical    | needs-review |

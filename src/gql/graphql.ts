@@ -702,6 +702,8 @@ export type DeleteWorkspaceMutation = { deleteWorkspace: boolean };
 
 export type SaveDocumentDraftMutationVariables = Exact<{
   documentId: string | number;
+  title: string;
+  lede: string;
   body: string;
   expectedRevision?: number | null | undefined;
 }>;
@@ -1041,24 +1043,6 @@ export type CompendiumEntryUsersQueryVariables = Exact<{
 
 export type CompendiumEntryUsersQuery = { compendiumEntryUsers: number };
 
-export type PossibleDuplicatesQueryVariables = Exact<{
-  workspaceId?: string | number | null | undefined;
-  name: string;
-  first?: number | null | undefined;
-}>;
-
-
-export type PossibleDuplicatesQuery = { possibleDuplicates: { edges: Array<{ node: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, slug: string, isGlobal: boolean, inCupboard: boolean } }> } };
-
-export type CompendiumMatchesQueryVariables = Exact<{
-  workspaceId: string | number;
-  name: string;
-  first?: number | null | undefined;
-}>;
-
-
-export type CompendiumMatchesQuery = { compendiumMatches: { edges: Array<{ node: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, slug: string, isGlobal: boolean, inCupboard: boolean } }> } };
-
 export type CreateWorkspaceIngredientMutationVariables = Exact<{
   workspaceId: string | number;
   input: IngredientInput;
@@ -1119,22 +1103,23 @@ export type DeleteWorkspaceIngredientMutationVariables = Exact<{
 
 export type DeleteWorkspaceIngredientMutation = { deleteIngredient: string };
 
-export type PromoteFolkNameMutationVariables = Exact<{
+export type PossibleDuplicatesQueryVariables = Exact<{
   workspaceId?: string | number | null | undefined;
-  id: string | number;
-  folkNameId: string | number;
+  name: string;
+  first?: number | null | undefined;
 }>;
 
 
-export type PromoteFolkNameMutation = { promoteFolkName: { id: string, name: string, slug: string, folkNames: Array<{ id: string, name: string }> } };
+export type PossibleDuplicatesQuery = { possibleDuplicates: { edges: Array<{ node: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, slug: string, isGlobal: boolean, inCupboard: boolean } }> } };
 
-export type DuplicateQuickLookQueryVariables = Exact<{
-  id: string | number;
+export type CompendiumMatchesQueryVariables = Exact<{
   workspaceId: string | number;
+  name: string;
+  first?: number | null | undefined;
 }>;
 
 
-export type DuplicateQuickLookQuery = { ingredient: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, description: string | null, safetyNotes: string | null, toxic: boolean, isGlobal: boolean, retired: boolean, reviewedAt: string | null, elements: Array<IngredientElement> | null, celestialBodies: Array<string> | null, zodiacSigns: Array<string> | null, colors: Array<string> | null, audit: { createdAt: string, updatedAt: string }, cupboardEntry: { label: string | null, description: string | null, safetyNotes: string | null, elements: Array<IngredientElement> | null, celestialBodies: Array<string> | null, zodiacSigns: Array<string> | null, colors: Array<string> | null } | null, folkNames: Array<{ name: string }>, categories: Array<{ id: string, name: string, slug: string, group: { id: string, name: string, colorDark: string, colorLight: string } }>, deities: Array<{ name: string, deity: { otherNames: Array<string>, tradition: { name: string } } | null }>, variants: Array<{ id: string, form: string, safetyNotes: string | null, toxic: boolean, formChoice: { group: { icon: FormGroupIcon | null } } | null }>, stock: Array<{ id: string, quantityOnHand: number | null, unit: InventoryUnit | null, lowStockThreshold: number | null, variant: { id: string } }> } };
+export type CompendiumMatchesQuery = { compendiumMatches: { edges: Array<{ node: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, slug: string, isGlobal: boolean, inCupboard: boolean } }> } };
 
 export type CreateReferenceMutationVariables = Exact<{
   workspaceId?: string | number | null | undefined;
@@ -1160,6 +1145,23 @@ export type ReferenceQueryVariables = Exact<{
 
 
 export type ReferenceQuery = { reference: { id: string, kind: ReferenceKind, title: string, authors: string | null, container: string | null, contributors: string | null, edition: string | null, volume: string | null, issue: string | null, series: string | null, place: string | null, publisher: string | null, published: string | null, pages: string | null, host: string | null, url: string | null, modified: string | null, accessed: string | null, note: string | null, scholarly: boolean } };
+
+export type PromoteFolkNameMutationVariables = Exact<{
+  workspaceId?: string | number | null | undefined;
+  id: string | number;
+  folkNameId: string | number;
+}>;
+
+
+export type PromoteFolkNameMutation = { promoteFolkName: { id: string, name: string, slug: string, folkNames: Array<{ id: string, name: string }> } };
+
+export type DuplicateQuickLookQueryVariables = Exact<{
+  id: string | number;
+  workspaceId: string | number;
+}>;
+
+
+export type DuplicateQuickLookQuery = { ingredient: { id: string, name: string, canonicalName: string | null, nomenclature: Nomenclature, description: string | null, safetyNotes: string | null, toxic: boolean, isGlobal: boolean, retired: boolean, reviewedAt: string | null, elements: Array<IngredientElement> | null, celestialBodies: Array<string> | null, zodiacSigns: Array<string> | null, colors: Array<string> | null, audit: { createdAt: string, updatedAt: string }, cupboardEntry: { label: string | null, description: string | null, safetyNotes: string | null, elements: Array<IngredientElement> | null, celestialBodies: Array<string> | null, zodiacSigns: Array<string> | null, colors: Array<string> | null } | null, folkNames: Array<{ name: string }>, categories: Array<{ id: string, name: string, slug: string, group: { id: string, name: string, colorDark: string, colorLight: string } }>, deities: Array<{ name: string, deity: { otherNames: Array<string>, tradition: { name: string } } | null }>, variants: Array<{ id: string, form: string, safetyNotes: string | null, toxic: boolean, formChoice: { group: { icon: FormGroupIcon | null } } | null }>, stock: Array<{ id: string, quantityOnHand: number | null, unit: InventoryUnit | null, lowStockThreshold: number | null, variant: { id: string } }> } };
 
 export type ReferenceSuggestionsQueryVariables = Exact<{
   workspaceId?: string | number | null | undefined;
@@ -1546,6 +1548,14 @@ export type SupportRequestByViewTokenQueryVariables = Exact<{
 
 
 export type SupportRequestByViewTokenQuery = { supportRequestByViewToken: { id: string, about: SupportAbout, status: SupportStatus, subject: string, message: string, sentAt: string, replies: Array<{ id: string, authorRole: SupportReplyAuthorRole, body: string, sentAt: string }> } };
+
+export type SupportAssigneesQueryVariables = Exact<{
+  query?: string | null | undefined;
+  first?: number | null | undefined;
+}>;
+
+
+export type SupportAssigneesQuery = { supportAssignees: { edges: Array<{ node: { id: string, name: string } }> } };
 
 export type AssignSupportRequestMutationVariables = Exact<{
   id: string | number;
@@ -1981,9 +1991,11 @@ export const DeleteWorkspaceDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<DeleteWorkspaceMutation, DeleteWorkspaceMutationVariables>;
 export const SaveDocumentDraftDocument = new TypedDocumentString(`
-    mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {
+    mutation SaveDocumentDraft($documentId: ID!, $title: String!, $lede: String!, $body: String!, $expectedRevision: Int) {
   saveDocumentDraft(
     documentId: $documentId
+    title: $title
+    lede: $lede
     body: $body
     expectedRevision: $expectedRevision
   ) {
@@ -2308,40 +2320,6 @@ export const CompendiumEntryUsersDocument = new TypedDocumentString(`
   compendiumEntryUsers(id: $id)
 }
     `) as unknown as TypedDocumentString<CompendiumEntryUsersQuery, CompendiumEntryUsersQueryVariables>;
-export const PossibleDuplicatesDocument = new TypedDocumentString(`
-    query PossibleDuplicates($workspaceId: ID, $name: String!, $first: Int) {
-  possibleDuplicates(workspaceId: $workspaceId, name: $name, first: $first) {
-    edges {
-      node {
-        id
-        name
-        canonicalName
-        nomenclature
-        slug
-        isGlobal
-        inCupboard(workspaceId: $workspaceId)
-      }
-    }
-  }
-}
-    `) as unknown as TypedDocumentString<PossibleDuplicatesQuery, PossibleDuplicatesQueryVariables>;
-export const CompendiumMatchesDocument = new TypedDocumentString(`
-    query CompendiumMatches($workspaceId: ID!, $name: String!, $first: Int) {
-  compendiumMatches(workspaceId: $workspaceId, name: $name, first: $first) {
-    edges {
-      node {
-        id
-        name
-        canonicalName
-        nomenclature
-        slug
-        isGlobal
-        inCupboard(workspaceId: $workspaceId)
-      }
-    }
-  }
-}
-    `) as unknown as TypedDocumentString<CompendiumMatchesQuery, CompendiumMatchesQueryVariables>;
 export const CreateWorkspaceIngredientDocument = new TypedDocumentString(`
     mutation CreateWorkspaceIngredient($workspaceId: ID!, $input: IngredientInput!) {
   createWorkspaceIngredient(workspaceId: $workspaceId, input: $input) {
@@ -2420,6 +2398,92 @@ export const DeleteWorkspaceIngredientDocument = new TypedDocumentString(`
   deleteIngredient(id: $id, workspaceId: $workspaceId)
 }
     `) as unknown as TypedDocumentString<DeleteWorkspaceIngredientMutation, DeleteWorkspaceIngredientMutationVariables>;
+export const PossibleDuplicatesDocument = new TypedDocumentString(`
+    query PossibleDuplicates($workspaceId: ID, $name: String!, $first: Int) {
+  possibleDuplicates(workspaceId: $workspaceId, name: $name, first: $first) {
+    edges {
+      node {
+        id
+        name
+        canonicalName
+        nomenclature
+        slug
+        isGlobal
+        inCupboard(workspaceId: $workspaceId)
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<PossibleDuplicatesQuery, PossibleDuplicatesQueryVariables>;
+export const CompendiumMatchesDocument = new TypedDocumentString(`
+    query CompendiumMatches($workspaceId: ID!, $name: String!, $first: Int) {
+  compendiumMatches(workspaceId: $workspaceId, name: $name, first: $first) {
+    edges {
+      node {
+        id
+        name
+        canonicalName
+        nomenclature
+        slug
+        isGlobal
+        inCupboard(workspaceId: $workspaceId)
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<CompendiumMatchesQuery, CompendiumMatchesQueryVariables>;
+export const CreateReferenceDocument = new TypedDocumentString(`
+    mutation CreateReference($workspaceId: ID, $input: ReferenceInput!) {
+  createReference(workspaceId: $workspaceId, input: $input) {
+    id
+    citation
+    isGlobal
+    kind
+    authors
+    title
+    container
+  }
+}
+    `) as unknown as TypedDocumentString<CreateReferenceMutation, CreateReferenceMutationVariables>;
+export const UpdateReferenceDocument = new TypedDocumentString(`
+    mutation UpdateReference($workspaceId: ID, $id: ID!, $input: ReferenceInput!) {
+  updateReference(workspaceId: $workspaceId, id: $id, input: $input) {
+    id
+    citation
+    isGlobal
+    kind
+    authors
+    title
+    container
+  }
+}
+    `) as unknown as TypedDocumentString<UpdateReferenceMutation, UpdateReferenceMutationVariables>;
+export const ReferenceDocument = new TypedDocumentString(`
+    query Reference($workspaceId: ID, $id: ID!) {
+  reference(workspaceId: $workspaceId, id: $id) {
+    id
+    kind
+    title
+    authors
+    container
+    contributors
+    edition
+    volume
+    issue
+    series
+    place
+    publisher
+    published
+    pages
+    host
+    url
+    modified
+    accessed
+    note
+    scholarly
+  }
+}
+    `) as unknown as TypedDocumentString<ReferenceQuery, ReferenceQueryVariables>;
 export const PromoteFolkNameDocument = new TypedDocumentString(`
     mutation PromoteFolkName($workspaceId: ID, $id: ID!, $folkNameId: ID!) {
   promoteFolkName(workspaceId: $workspaceId, id: $id, folkNameId: $folkNameId) {
@@ -2509,58 +2573,6 @@ export const DuplicateQuickLookDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<DuplicateQuickLookQuery, DuplicateQuickLookQueryVariables>;
-export const CreateReferenceDocument = new TypedDocumentString(`
-    mutation CreateReference($workspaceId: ID, $input: ReferenceInput!) {
-  createReference(workspaceId: $workspaceId, input: $input) {
-    id
-    citation
-    isGlobal
-    kind
-    authors
-    title
-    container
-  }
-}
-    `) as unknown as TypedDocumentString<CreateReferenceMutation, CreateReferenceMutationVariables>;
-export const UpdateReferenceDocument = new TypedDocumentString(`
-    mutation UpdateReference($workspaceId: ID, $id: ID!, $input: ReferenceInput!) {
-  updateReference(workspaceId: $workspaceId, id: $id, input: $input) {
-    id
-    citation
-    isGlobal
-    kind
-    authors
-    title
-    container
-  }
-}
-    `) as unknown as TypedDocumentString<UpdateReferenceMutation, UpdateReferenceMutationVariables>;
-export const ReferenceDocument = new TypedDocumentString(`
-    query Reference($workspaceId: ID, $id: ID!) {
-  reference(workspaceId: $workspaceId, id: $id) {
-    id
-    kind
-    title
-    authors
-    container
-    contributors
-    edition
-    volume
-    issue
-    series
-    place
-    publisher
-    published
-    pages
-    host
-    url
-    modified
-    accessed
-    note
-    scholarly
-  }
-}
-    `) as unknown as TypedDocumentString<ReferenceQuery, ReferenceQueryVariables>;
 export const ReferenceSuggestionsDocument = new TypedDocumentString(`
     query ReferenceSuggestions($workspaceId: ID, $query: String, $first: Int) {
   referenceSuggestions(workspaceId: $workspaceId, query: $query, first: $first) {
@@ -3379,6 +3391,18 @@ export const SupportRequestByViewTokenDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<SupportRequestByViewTokenQuery, SupportRequestByViewTokenQueryVariables>;
+export const SupportAssigneesDocument = new TypedDocumentString(`
+    query SupportAssignees($query: String, $first: Int) {
+  supportAssignees(query: $query, first: $first) {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<SupportAssigneesQuery, SupportAssigneesQueryVariables>;
 export const AssignSupportRequestDocument = new TypedDocumentString(`
     mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {
   assignSupportRequest(id: $id, assigneeId: $assigneeId) {

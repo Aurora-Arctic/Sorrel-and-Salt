@@ -1,3 +1,5 @@
+import type { HelpWidgetName } from '../../lib/help-widgets';
+
 import type { ReactNode } from 'react';
 
 export type DocumentPlaceholders = Readonly<Record<string, ReactNode>>;
@@ -22,3 +24,6 @@ export interface DocumentPageProps {
   /** Typography of one document's own; only the About Us page asks for it. */
   variant?: 'about';
 }
+
+/** The widgets a help page hands the renderer, by the name a body's `::widget[name]` tag gives. */
+export type HelpWidgets = Partial<Record<HelpWidgetName, ReactNode>>;

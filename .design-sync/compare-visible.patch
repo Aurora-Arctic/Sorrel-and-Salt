@@ -1,0 +1,12 @@
+--- .ds-sync/storybook/compare.mjs
++++ .ds-sync/storybook/compare.mjs
+@@ -352,6 +352,7 @@
+     try {
+       await sbPage.goto(`http://127.0.0.1:${sbPort}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: 'networkidle', timeout: 20_000 });
+     } catch { /* fall through to the selector wait - slow asset != broken story */ }
+-    const loaded = await sbPage.waitForSelector(SB_CONTENT, { timeout: 8_000 }).then(() => true).catch(() => false);
++    // `visible=true`: a decorator's zero-size first child (a visually hidden status region) is never visible.
++    const loaded = await sbPage.waitForSelector(`${SB_CONTENT} >> visible=true`, { timeout: 8_000 }).then(() => true).catch(() => false);
+     if (!loaded) {
+       // .sb-errordisplay is always present as a display:none template - only
+       // report its text when it's actually visible.

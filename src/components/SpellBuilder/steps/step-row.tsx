@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { type ReactElement, useEffect, useId, useRef, useState } from 'react';
@@ -14,24 +15,16 @@ import SafetyNote, { SafetyMark } from '../../SafetyNote';
 import StepRow from '../../StepRow';
 import OneOffBadge from '../../StepRow/one-off-badge';
 import { UNIT_OPTIONS } from '../../StockFields';
-import type { SpellStepValue, SpellStepsValues } from './types';
-import { type QuickLookCoven, StepQuickLook } from '../step-quick-look';
+import type { SpellStepsValues } from './types';
+import { StepQuickLook } from '../step-quick-look';
+
 import { isInstruction, safetyOf, stepNameOf } from './values';
 import { cx } from '@/lib/class-names';
+import type { BuilderStepRowProps } from './types';
 
 // One step of the jar: its drag handle, then StepRow's drawing with the controls around it. Closed
 // it reads amount and instruction on one muted line; open it shows amount, unit, instruction and,
 // for a one-off, form (claude-docs/components/spell-builder.md, "Steps").
-
-export interface BuilderStepRowProps {
-  id: string;
-  index: number;
-  step: SpellStepValue;
-  open: boolean;
-  onToggle: () => void;
-  onRemove: () => void;
-  look?: QuickLookCoven;
-}
 
 export function BuilderStepRow({
   id,
@@ -84,8 +77,9 @@ export function BuilderStepRow({
     <TextField<SpellStepsValues>
       name={`steps.${index}.body`}
       label="Instruction"
+      limit={TEXT_MAX_LENGTH}
       labelSuffix={instruction ? `Step ${index + 1}` : name}
-      placeholder="Add an instruction"
+      placeholder="Add an Instruction"
       spellCheck
       multiline
       rows={2}
@@ -169,8 +163,9 @@ export function BuilderStepRow({
           <TextField<SpellStepsValues>
             name={`steps.${index}.name`}
             label="Name"
+            limit={TITLE_MAX_LENGTH}
             required
-            placeholder="Add a name"
+            placeholder="Add a Name"
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="next"
@@ -182,6 +177,7 @@ export function BuilderStepRow({
           <TextField<SpellStepsValues>
             name={`steps.${index}.form`}
             label="Form"
+            limit={TITLE_MAX_LENGTH}
             labelSuffix={step.name ?? undefined}
             hint="Pick a form, or write your own"
             autoComplete="off"

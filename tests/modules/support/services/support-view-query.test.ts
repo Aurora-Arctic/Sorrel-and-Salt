@@ -12,6 +12,7 @@ import {
   insertSupportReply,
   insertSupportRequest,
 } from '../../../support/db/insert-support-request';
+import type { Viewed } from './types';
 
 // The link carries its token in the URL fragment, which the browser never sends (claude-docs/design-decisions/support.md, "A signed-out sender reaches their request by a mailed link").
 
@@ -54,18 +55,6 @@ const REPLY = /* GraphQL */ `
     replyToSupportRequestByViewToken(token: $token, body: $body)
   }
 `;
-
-type Viewed = {
-  supportRequestByViewToken: {
-    id: string;
-    subject: string;
-    message: string;
-    status: string;
-    about: string;
-    sentAt: string;
-    replies: { body: string; authorRole: string }[];
-  } | null;
-};
 
 const view = (token: string, clientIp: string | null = IP) =>
   run<Viewed>(null, VIEW, { token }, { clientIp });

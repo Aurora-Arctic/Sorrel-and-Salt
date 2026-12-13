@@ -1,9 +1,5 @@
 import type { Page } from '@playwright/test';
-
-export interface GraphqlAnswer {
-  data?: Record<string, unknown> | null;
-  errors?: { message: string; extensions?: { code?: string } }[];
-}
+import type { GraphqlAnswer } from './types';
 
 // `page.request` would not carry the session: it reaches Chromium as an extra header on the page (tests/e2e/session.ts, `holdSession`).
 export async function graphqlFromPage(

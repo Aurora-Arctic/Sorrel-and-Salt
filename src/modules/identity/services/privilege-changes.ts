@@ -8,7 +8,7 @@ import { BOOTSTRAP_USER_ID } from '../../../db/bootstrap';
 import { Forbidden } from '../../../lib/errors';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
-import { RowId, parseInput } from '../../../lib/validation';
+import { RowId, assertSearchText, parseInput } from '../../../lib/validation';
 import { inIdOrder } from '../../../lib/in-id-order';
 import { users } from '../schema/users';
 import { isSiteAdmin, refuseBatch } from './admin-changes';
@@ -18,7 +18,7 @@ import type { PrivilegeChangeFilter, PrivilegeChangeRow, UserRow } from '../type
 
 // Only a site keeper reads the ledger, checked here by direct call (claude-docs/auth/admin-users.md, "The privilege ledger").
 
-const REFUSAL = 'Only a site keeper may read the privilege ledger';
+const REFUSAL = 'Only a site Keeper may read the privilege ledger';
 
 /**
  * A subject that is not an id is refused rather than read, so it is not taken for a bad cursor.
@@ -50,6 +50,7 @@ export async function countPrivilegeChanges(
 }
 
 function parsedFilter({ userId, privilege, query }: PrivilegeChangeFilter): PrivilegeChangeFilter {
+  assertSearchText(query);
   return {
     userId: userId === undefined ? undefined : parseInput(RowId, userId),
     privilege,

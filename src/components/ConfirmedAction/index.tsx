@@ -9,7 +9,6 @@ import Modal, { ConfirmOverlay } from '../Modal';
 import Notice from '../Notice';
 import ConfirmAnswersRow from '../ConfirmDialog/answers';
 import type { ConfirmedActionProps, ConfirmStep } from './types';
-import './index.scss';
 
 // An action that asks first, in a modal: the confirm sends the write and stays busy until the
 // page is read again. A refusal closes the modal and says why in a callout under the button.
@@ -31,6 +30,7 @@ const ConfirmedAction = ({
   send,
   onSent,
   refusal,
+  fallback,
   announcement,
   choices,
   closeOnSent = false,
@@ -84,7 +84,11 @@ const ConfirmedAction = ({
       // No fields of its own, so the shared reader always answers an alert:
       // the service's refusal verbatim, or the one generic sentence, unless
       // the caller words the refusal itself.
-      report(typeof refusal === 'function' ? refusal(error) : (refusal ?? failureMessage(error)));
+      report(
+        typeof refusal === 'function'
+          ? refusal(error)
+          : (refusal ?? failureMessage(error, fallback)),
+      );
     }
   }
 

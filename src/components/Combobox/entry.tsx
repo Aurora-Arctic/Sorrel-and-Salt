@@ -6,7 +6,8 @@ import { LinkIcon } from './icons';
 import { useEntrySummary } from './summary';
 import GripHandle from '../GripHandle';
 import IconTip from '../IconTip';
-import TipAnchor, { type TipControls } from '../InfoTip/tip-anchor';
+import TipAnchor from '../InfoTip/tip-anchor';
+import type { TipControls } from '../InfoTip/types';
 import type { ComboboxEntryProps } from './types';
 import { cx } from '@/lib/class-names';
 

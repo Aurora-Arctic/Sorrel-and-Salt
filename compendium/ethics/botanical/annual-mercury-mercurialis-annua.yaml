@@ -1,14 +1,6 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/annual-mercury-mercurialis-annua
-status: needs-review
-listings:
-  - list: other
-    name: IUCN Red List category, as printed in Wikipedia without a named assessment
-    value: LC
-    listedAs: Mercurialis annua
-    scope: not stated
-    nameBasis: stated
-    source: wikipedia-iucn-mercurialis-annua
-    locator: 'Taxobox: status = LC, status_system = IUCN3.1; its status_ref is empty, so no assessment is named'
+status: approved
 questions:
-  - 'Wikipedia prints "LC" (IUCN 3.1) for Mercurialis annua but names no assessment. Find the assessment, or drop the row? Recommendation: drop the row unless the assessment is found.'
+  - 'Checked 2026-12-10: the IUCN Red List holds no assessment for Mercurialis annua. The owner''s signed-in browser session searched iucnredlist.org: the full search for "Mercurialis annua" and for "Annual Mercury" returned "No results found", the quick search returned "No exact matches found", and the full search for "Mercurialis" returned one result, a different plant (Claoxylon tenerifolium). I did not read the site myself.'
+  - 'The row removed here recorded "LC" from Wikipedia''s taxobox (source wikipedia-iucn-mercurialis-annua: status = LC, status_system = IUCN3.1, status_ref empty), which names no assessment. With no assessment on the Red List, that is a claim and not a listing. No listing row.'

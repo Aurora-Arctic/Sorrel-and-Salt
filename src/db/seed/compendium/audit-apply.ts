@@ -1,10 +1,9 @@
 import type { AuditCandidate } from '../types';
 import { parseEntryFile, SECTION_HEADINGS } from './parse-entry';
+import type { ApplyResult } from './types';
 
 // The attribution audit's `--apply` on one file's text: the file goes to `needs-review` and each flagged citation gains one block in its
 // `#### Questions for the Curator`, opening with a marker so a second run adds nothing. A text edit, so the curator's comments and prose survive; neither is hashed.
-
-export type ApplyResult = { text: string; added: number } | { issue: string };
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 

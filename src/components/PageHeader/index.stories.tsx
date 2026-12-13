@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 import { AdminFrame as InAdminLayout } from '../../../.storybook/admin-frame';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import AddAction from '@/app/(shell)/_admin/add-action';
 import PageHeader from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Layout / Page Header',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const AddIngredient = () => (
   <AddAction
@@ -73,7 +73,7 @@ const eyebrowAndLedeNode = (
       <PageHeader
         eyebrow="Reference"
         title="Compendium"
-        lede="Ingredients for spellwork: their formal and folk names, categories, deities and forms, with the sources behind them."
+        lede="Ingredients for spellwork: their formal and folk names, categories, deities, and forms, with the sources behind them."
       />
     </main>
   </ShellFrame>

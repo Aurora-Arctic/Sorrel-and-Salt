@@ -1,4 +1,4 @@
-type FormalName = string | null | undefined;
+import type { FormalName } from './types';
 
 /** An ingredient as a card or heading names it: its name, then its formal name after a comma, e.g. `Rose, Rosa gallica`. */
 export const cardName = (name: string, canonicalName: FormalName): string =>

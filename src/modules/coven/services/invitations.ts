@@ -13,6 +13,7 @@ import { NotFound, ValidationError, fieldRefusal } from '../../../lib/errors';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
 import { newToken } from '../../../lib/invitation-token';
 import type { Session } from '../../../lib/session';
+import { utcClockTime } from '../../../lib/utc';
 import { isRowId } from '../../../lib/validation';
 import { normaliseEmail, validateEmailAddress } from '../../identity';
 import type { InvitationSender } from '../../identity';
@@ -36,7 +37,7 @@ async function assertUnderMailLimit(session: Session): Promise<void> {
   throw new ValidationError([
     {
       path: [],
-      message: `You have sent ${INVITATION_MAIL_LIMIT} invitations in the last ${INVITATION_MAIL_WINDOW_MINUTES} minutes, which is the most allowed. Try again after ${retry.toISOString().slice(11, 16)} UTC.`,
+      message: `You have sent ${INVITATION_MAIL_LIMIT} invitations in the last ${INVITATION_MAIL_WINDOW_MINUTES} minutes, which is the most allowed. Try again after ${utcClockTime(retry)}.`,
     },
   ]);
 }
@@ -59,7 +60,7 @@ export async function createInvitation(
   if (!isInvitableRole(role)) {
     throw fieldRefusal(
       'role',
-      'Invite someone as an observer or a practitioner; a steward makes them a steward afterwards',
+      'Invite someone as an Observer or a Practitioner; a Steward makes them a Steward afterwards',
     );
   }
   const email = normaliseEmail(input.email);

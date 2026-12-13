@@ -19,7 +19,8 @@ import { MakeItOursDialog, RemoveDialog, useCupboardWrites } from './cupboard-wr
 import { ANNOTATE_HEADING } from './annotate-heading';
 import { EDIT_ENTRY_EYEBROW } from './edit-heading';
 import AnnotatePicker from './annotate-picker';
-import EditStock, { type StockPlace } from './edit-stock';
+import EditStock from './edit-stock';
+import type { StockPlace } from './types';
 import PlusMark from './plus-mark';
 import type {
   CupboardActionsProps,
@@ -28,6 +29,7 @@ import type {
   CupboardWrite,
   PublicCupboardActionsProps,
 } from './types';
+import type { Asking } from './types';
 
 // The icons beside a compendium entry's title: a main icon and More, after the plus
 // (claude-docs/components/ingredient-entry.md, "What the cupboard actions draw").
@@ -35,6 +37,7 @@ import type {
 const plusOfPlaces = (
   places: readonly CupboardPlace[],
   defaultWorkspaceId: string,
+  holding?: readonly string[],
 ): CupboardPlus | undefined => {
   const adders = placesFor.add(places);
   return adders.length > 0
@@ -42,11 +45,10 @@ const plusOfPlaces = (
         workspaceId: startOn(adders, defaultWorkspaceId),
         covens: adders.map(({ workspaceId, name }) => ({ id: workspaceId, name })),
         heldIn: adders.filter(({ held }) => held).map(({ workspaceId }) => workspaceId),
+        holding,
       }
     : undefined;
 };
-
-type Asking = 'remove' | 'own' | 'annotate' | 'stock';
 
 const placesFor = {
   add: (places: readonly CupboardPlace[]) => places.filter(({ canAdd }) => canAdd),
@@ -68,7 +70,7 @@ function normalise(props: CupboardActionsProps | PublicCupboardActionsProps) {
       opened,
       name: props.compendium.name,
       removedHref: undefined,
-      plus: plusOfPlaces(props.covens, props.defaultWorkspaceId),
+      plus: plusOfPlaces(props.covens, props.defaultWorkspaceId, props.holding),
     };
   }
   const { workspaceId, covenSlug, held, canAdd, canAnnotate, canRemove, canMakeOurs } = props;

@@ -71,3 +71,5 @@ export type MenuButtonProps = MenuButtonChoices & {
   /** Starts a load as a person reaches for the button, before the menu opens. */
   preload?: PreloadHandlers;
 };
+
+export type Viewing = 'compendium' | 'coven';

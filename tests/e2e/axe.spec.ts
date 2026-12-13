@@ -10,7 +10,6 @@ import {
   scanBothThemes as collectBothThemes,
   seedWorld,
   signIn,
-  type SweepResult,
   visit,
 } from './axe-sweep';
 import { recreateE2eDatabase } from './database';
@@ -25,6 +24,7 @@ import {
   withSql,
 } from './stories/coven-ingredients';
 import { PHONE_WIDTH } from './breakpoints';
+import type { SweepResult } from './types';
 
 test('a seeded violation fails the scan', async ({ page }) => {
   await page.setContent(
@@ -212,7 +212,11 @@ test.describe('the grimoire', () => {
     await expect(dialog.getByRole('combobox', { name: 'Participants' })).toBeVisible();
     await scanBothThemes(page);
     await dialog.getByRole('button', { name: 'Complete' }).click();
-    await expect(dialog.getByRole('list', { name: 'Deductions' })).toContainText('2 g');
+    await expect(
+      page
+        .getByRole('dialog', { name: 'Complete Working' })
+        .getByRole('list', { name: 'Deductions' }),
+    ).toContainText('2 g');
     await scanBothThemes(page);
   });
 

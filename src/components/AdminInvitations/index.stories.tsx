@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { CreateAdminInvitationDocument, RevokeAdminInvitationDocument } from '@/gql/graphql';
@@ -11,12 +11,12 @@ import { WorkshopNavigation } from '../../../.storybook/navigation';
 import AdminInvitations, { InviteAdmin } from '.';
 import { invitationsHref } from './href';
 import type { AdminInvitationEntry, AdminInvitationsFilter, AdminInvitationsProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Invitations',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const FILTER: AdminInvitationsFilter = { email: 'brook', expiringSoon: true };
 

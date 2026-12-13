@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { waitFor } from '../../support/ingredient-form';
 import { press } from '../../support/interact';
 import {
+  CATEGORY_A,
+  CATEGORY_B,
   COPIED,
   OILWORT_ID,
   OILWORT_OIL_ID,
@@ -68,6 +70,45 @@ describe('copying from the ingredient', () => {
     expect(copyOf(oil, 'Safety Notes')).toHaveFocus();
   });
 
+  it('adds the ingredient’s entries the variant lacks after its own, removing none, and sends them', async () => {
+    const onSubmit = renderVariants({ workspaceId: null, values: filled() });
+    const oil = openWhole('Oil');
+
+    for (const field of [
+      'Elements',
+      'Celestial Bodies',
+      'Zodiac Signs',
+      'Colours',
+      'Categories',
+      'References',
+    ]) {
+      const button = copyOf(oil, field);
+      act(() => button.focus());
+      fireEvent.click(button);
+      expect(button).toHaveFocus();
+    }
+    fireEvent.click(copyOf(oil, 'Celestial Bodies'));
+    expect(
+      within(oil).getByRole('status', { name: 'Celestial Bodies Changes' }),
+    ).not.toBeEmptyDOMElement();
+
+    saveIngredient();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(sent(onSubmit)?.variants?.[0]).toEqual(
+      expect.objectContaining({
+        elements: ['fire', 'water'],
+        celestialBodies: ['venus', 'Mercury'],
+        zodiacSigns: ['Gemini'],
+        colors: ['Fixture Red', 'Fixture Green'],
+        categoryIds: [CATEGORY_B, CATEGORY_A],
+        references: [
+          { referenceId: OTHER_REFERENCE_ID, locator: '' },
+          { referenceId: REFERENCE_ID, locator: 'p. 112' },
+        ],
+      }),
+    );
+  });
+
   it('links each substitute’s same form, skips one in no such form and says which, and keeps a name as a name', async () => {
     const onSubmit = renderVariants({ workspaceId: null, values: filled() });
     const oil = openWhole('Oil');
@@ -82,7 +123,7 @@ describe('copying from the ingredient', () => {
     expect(within(notice).queryAllByRole('alert')).toEqual([]);
     expect(within(notice).queryAllByRole('status')).toEqual([]);
     expect(
-      within(oil).getByRole('status', { name: 'Substitute Ingredients changes' }),
+      within(oil).getByRole('status', { name: 'Substitute Ingredients Changes' }),
     ).toHaveTextContent(/2/);
     saveIngredient();
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));

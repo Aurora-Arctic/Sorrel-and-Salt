@@ -3,7 +3,9 @@
 `src/graphql/armor.ts`'s `protections({ production })` is the route's Yoga
 `plugins`. It limits what a client can ask for, because a GraphQL client
 composes its own queries. Without limits, one request can cost as much compute as the
-client likes, and an anonymous client can map the whole schema.
+client likes, and an anonymous client can map the whole schema. How many
+requests one client address may send is a separate limit, set out in
+[`rate-limiting.md`](../auth/rate-limiting.md#the-apps-own-per-client-limits).
 
 **Everywhere, local development included:**
 

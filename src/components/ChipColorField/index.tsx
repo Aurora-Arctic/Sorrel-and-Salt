@@ -22,7 +22,6 @@ import {
 import { nearColor } from '../../lib/near-color';
 import Notice from '../Notice';
 import type { ChipColorFieldProps, FormatOption, PickerColor, PickerFormat } from './types';
-import './index.scss';
 
 // One of a category group's two chip colours: Ark's picker kept in step with the hex box the form
 // validates, with a veil under 4.5:1, a copy-partner button, a sample chip with its ratio and a
@@ -228,13 +227,7 @@ const ChipColorField = ({
                   className="input chip-color-field__channel-input"
                   aria-label={`${label} ${name.toLowerCase()}`}
                 />
-                <span className="field__hint chip-color-field__caption">
-                  <span className="chip-color-field__caption-full">{name}</span>
-                  {/* Chrome's single letter, for a phone's width. */}
-                  <span className="chip-color-field__caption-short" aria-hidden="true">
-                    {name.charAt(0)}
-                  </span>
-                </span>
+                <span className="field__hint chip-color-field__caption">{name}</span>
               </label>
             ))}
             {/* From the top of the inputs to the foot of the buttons under them. */}

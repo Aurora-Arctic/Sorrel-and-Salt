@@ -4,8 +4,9 @@ import type { Route } from 'next';
 import { moonPhaseIcon } from '../MoonPhaseIcon/for-phase';
 import FacetCombobox from '../FacetCombobox';
 import CardDensitySwitch from '../CardDensitySwitch';
-import { type ReactElement, useMemo, useState } from 'react';
-import type { CategoryMode } from '@/modules/ingredients/schema/ingredient-enums';
+import { type ReactElement, useMemo } from 'react';
+import { useFilterDraft } from '../FilterForm/use-filter-draft';
+
 import { ChoiceChip } from '../FacetPanel/choice-chip';
 import { stuckChoice } from '../FacetPanel/stuck-choice';
 import { CategoryLine } from '../FacetPanel/category-line';
@@ -20,19 +21,11 @@ import { SPELL_LOOK_PLACE } from '../SpellCard';
 import { lookHrefOf } from './recipe-href';
 import { nounOf } from './noun';
 import type { GrimoireFilterProps, GrimoireListFilter } from './types';
+import type { Held } from './types';
 
 // The grimoire's filter row, the compendium's (CompendiumList/filter.tsx) on the grimoire's parameters:
 // the title search and the Filters (n) panel, holding the Categories line alone, applied in one soft
 // navigation when it shuts. Spells and Drafts are two tabs, not a status filter (claude-docs/components/grimoire-list.md).
-
-interface Held {
-  categories: readonly string[];
-  categoryMode: CategoryMode;
-  moonPhases: readonly string[];
-  daysOfWeek: readonly string[];
-  visibility: GrimoireListFilter['visibility'];
-  makers: readonly string[];
-}
 
 const heldOf = ({
   categories,
@@ -41,6 +34,11 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  celestialBodies,
+  zodiac,
+  deities,
+  elements,
+  colors,
 }: GrimoireListFilter): Held => ({
   categories,
   categoryMode,
@@ -48,6 +46,11 @@ const heldOf = ({
   daysOfWeek,
   visibility,
   makers,
+  celestialBodies,
+  zodiac,
+  deities,
+  elements,
+  colors,
 });
 
 const NONE: Held = {
@@ -57,6 +60,11 @@ const NONE: Held = {
   daysOfWeek: [],
   visibility: '',
   makers: [],
+  celestialBodies: [],
+  zodiac: [],
+  deities: [],
+  elements: [],
+  colors: [],
 };
 
 const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: string): Route =>
@@ -72,6 +80,11 @@ const hrefFor = (path: Route, filter: GrimoireListFilter, held: Held, query: str
         daysOfWeek: [...held.daysOfWeek],
         visibility: held.visibility,
         makers: [...held.makers],
+        celestialBodies: [...held.celestialBodies],
+        zodiac: [...held.zodiac],
+        deities: [...held.deities],
+        elements: [...held.elements],
+        colors: [...held.colors],
       },
     ),
   ) as Route;
@@ -108,7 +121,12 @@ const PanelCategories = ({
         held.moonPhases.length +
         held.daysOfWeek.length +
         (held.visibility === '' ? 0 : 1) +
-        held.makers.length
+        held.makers.length +
+        held.celestialBodies.length +
+        held.zodiac.length +
+        held.deities.length +
+        held.elements.length +
+        held.colors.length
       }
       clearHref={path}
       onApply={() => {
@@ -133,7 +151,7 @@ const PanelCategories = ({
             label="Moon Phases"
             name="moonPhase"
             typeahead
-            placeholder="Add a phase"
+            placeholder="Add a Phase"
             removeNoun="Moon Phase"
             loading={pending}
             choices={facets.moonPhases.map((choice) => ({
@@ -149,7 +167,7 @@ const PanelCategories = ({
             label="Days of the Week"
             name="dayOfWeek"
             typeahead
-            placeholder="Add a day"
+            placeholder="Add a Day"
             removeNoun="Day"
             loading={pending}
             choices={facets.daysOfWeek}
@@ -164,7 +182,7 @@ const PanelCategories = ({
             label="Coven Members"
             name="maker"
             typeahead
-            placeholder="Add a member"
+            placeholder="Add a Member"
             removeNoun="Member"
             loading={pending}
             choices={facets.makers}
@@ -172,6 +190,79 @@ const PanelCategories = ({
             onChange={(makers) => onHeld({ ...held, makers })}
           />
         </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Celestial Bodies"
+            name="celestialBodies"
+            typeahead
+            placeholder="Add a Body"
+            removeNoun="Celestial Body"
+            loading={pending}
+            choices={facets.celestialBodies}
+            values={held.celestialBodies}
+            onChange={(celestialBodies) => onHeld({ ...held, celestialBodies })}
+          />
+        </div>
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Zodiac"
+            name="zodiac"
+            typeahead
+            placeholder="Add a Sign"
+            removeNoun="Sign"
+            loading={pending}
+            choices={facets.zodiac}
+            values={held.zodiac}
+            onChange={(zodiac) => onHeld({ ...held, zodiac })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Deities"
+            name="deities"
+            typeahead
+            placeholder="Add a Deity"
+            removeNoun="Deity"
+            loading={pending}
+            choices={facets.deities}
+            values={held.deities}
+            onChange={(deities) => onHeld({ ...held, deities })}
+          />
+        </div>
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Elements"
+            name="elements"
+            typeahead
+            placeholder="Add an Element"
+            removeNoun="Element"
+            loading={pending}
+            choices={facets.elements}
+            values={held.elements}
+            onChange={(elements) => onHeld({ ...held, elements })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
+        <div className="facet-panel__grow">
+          <FacetCombobox
+            label="Colours"
+            name="colors"
+            typeahead
+            placeholder="Add a Colour"
+            removeNoun="Colour"
+            loading={pending}
+            choices={facets.colors}
+            values={held.colors}
+            onChange={(colors) => onHeld({ ...held, colors })}
+          />
+        </div>
+      </div>
+      <div className="facet-panel__line">
         <div className="facet-panel__quick">
           <ChoiceChip
             legend="Visibility"
@@ -209,12 +300,7 @@ const GrimoireFilterRow = ({
   // The panel as held: the filter shown until something in it is changed, and the filter
   // shown again whenever a new list arrives (Back, Apply, Clear All).
   const shown = heldOf(filter);
-  const [held, setHeld] = useState(shown);
-  const [seen, setSeen] = useState(JSON.stringify(shown));
-  if (seen !== JSON.stringify(shown)) {
-    setSeen(JSON.stringify(shown));
-    setHeld(shown);
-  }
+  const [held, setHeld] = useFilterDraft(shown);
   return (
     <IngredientSearchForm
       label="Filter the Grimoire"
@@ -275,6 +361,8 @@ const GrimoireFilter = ({
             facets.visibilities.map(({ value, label }) => [value, label]),
           ),
           makers: Object.fromEntries(facets.makers.map(({ value, label }) => [value, label])),
+          deities: Object.fromEntries(facets.deities.map(({ value, label }) => [value, label])),
+          elements: Object.fromEntries(facets.elements.map(({ value, label }) => [value, label])),
         },
         total,
         noun: nounOf(status),
@@ -283,9 +371,7 @@ const GrimoireFilter = ({
   );
   return (
     <>
-      {/* Keyed by the text searched, so another one starts the box again from it. */}
       <GrimoireFilterRow
-        key={filter.query}
         path={path}
         workspaceId={workspaceId}
         cursor={cursor}

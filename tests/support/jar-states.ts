@@ -1,16 +1,4 @@
-import type { StockState } from '@/components/StockBadge/types';
-
-// One table of jar states, each with the badge it must show. The rule is written twice (`stockState` in
-// `src/components/StockBadge/` and `holdsJarLowOrOut` in the ingredients repository), so both tests walk this
-// list (claude-docs/components/stock-badge.md).
-
-export interface JarState {
-  readonly label: string;
-  readonly name: string;
-  readonly quantity: number | null;
-  readonly threshold: number | null;
-  readonly expected: StockState;
-}
+import type { JarState } from './types';
 
 export const JAR_STATES: readonly JarState[] = [
   // Out: 0, whatever the threshold.

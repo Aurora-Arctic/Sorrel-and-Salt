@@ -4,9 +4,10 @@ import { EMAIL_TITLE } from './head';
 import type { Route } from 'next';
 import { useMutation } from '@tanstack/react-query';
 import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
+import { useResultFocus } from '../../lib/use-result-focus';
 import { validateEmailAddress } from '../../lib/email-address';
 import { graphql } from '@/lib/graphql-document';
-import { readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { fold } from '../../lib/text';
 import { UNCONFIRMED_EMAIL } from '../../lib/sign-in';
@@ -14,8 +15,9 @@ import { EmailField, FormActions } from '../Field';
 import Notice from '../Notice';
 import PageHeader from '../PageHeader';
 import type { EmailFormProps } from './types';
-import './index.scss';
 import { PendingLink } from '../../lib/navigation';
+
+export const EMAIL_NOT_CHANGED = notDone('The email address', 'changed');
 
 // The `/account/email` page's form and the account page's Email section (`embedded`): the address, its
 // verification state, and a new one. Every submit sends mail rather than writing the row, so success
@@ -68,6 +70,7 @@ const EmailForm = ({
   const [sentTo, setSentTo] = useState<string>();
   const [alert, setAlert] = useState(error);
   const [fieldError, setFieldError] = useState<string>();
+  const { ref, settle } = useResultFocus<HTMLDivElement>();
   // When the submit may be pressed again, as a clock time so a tab left in the
   // background counts the real wait.
   const [cooldownUntil, setCooldownUntil] = useState<number | undefined>(() =>
@@ -98,9 +101,10 @@ const EmailForm = ({
       setCooldownUntil(Date.now() + RESEND_DELAY_SECONDS * 1000);
     },
     onError: (failure) => {
-      const { field, alert: message } = readGraphqlFailure(failure, ['email']);
+      const { field, alert: message } = readGraphqlFailure(failure, ['email'], EMAIL_NOT_CHANGED);
       setFieldError(field?.message);
       setAlert(message);
+      settle();
     },
   });
 
@@ -112,7 +116,7 @@ const EmailForm = ({
     setAlert(undefined);
     const invalid = validateEmailAddress(normalise(value));
     setFieldError(invalid?.message);
-    if (invalid) return;
+    if (invalid) return settle();
     mutation.mutate(value);
   };
 
@@ -150,7 +154,7 @@ const EmailForm = ({
   const nothingToDo = verified && normalise(value) === email;
 
   return (
-    <div className="email-form">
+    <div className="email-form" ref={ref}>
       {head(statusLine(email, verified))}
       {alert && <Notice kind="error">{alert}</Notice>}
       {sentTo && (

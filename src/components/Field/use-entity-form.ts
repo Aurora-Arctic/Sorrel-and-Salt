@@ -1,24 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
 import { type RefObject, useState } from 'react';
-import type { FieldValues, Path, UseFormReturn } from 'react-hook-form';
+import type { FieldValues } from 'react-hook-form';
 import { placeServerIssues } from '../../lib/graphql-failure';
-import type { ValidationIssue } from '../../lib/types';
+
 import { useResultFocus } from '../../lib/use-result-focus';
-import type { DiscardGuard } from '../Modal/types';
+
 import type { FormHistory } from './types';
 import { useFormHistory } from './use-form-history';
-
-interface EntityFormOptions<Values extends FieldValues> {
-  methods: UseFormReturn<Values>;
-  /** The form's own guard, called in the form so the leaving-guard lint rule sees it. */
-  discard: DiscardGuard;
-  save: (values: Values) => Promise<void>;
-  onDone: () => void;
-  /** The field a server issue belongs on, or undefined to say it at the top of the form. */
-  toField: (issue: ValidationIssue) => Path<Values> | undefined;
-  /** True while a question the form asks has the keyboard, so undo and redo stand down. */
-  asking?: boolean;
-}
+import type { EntityFormOptions } from './types';
 
 /**
  * The wiring a curated record's save form repeats: the guard over unsaved changes, the undo
@@ -32,6 +21,7 @@ export function useEntityForm<Values extends FieldValues>({
   onDone,
   toField,
   asking = false,
+  fallback,
 }: EntityFormOptions<Values>): {
   root: RefObject<HTMLFormElement | null>;
   history: FormHistory;
@@ -58,11 +48,16 @@ export function useEntityForm<Values extends FieldValues>({
       onDone();
     } catch (error) {
       let fielded = false;
-      placeServerIssues(error, setError, (issue) => {
-        const field = toField(issue);
-        fielded ||= field !== undefined;
-        return field;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        (issue) => {
+          const field = toField(issue);
+          fielded ||= field !== undefined;
+          return field;
+        },
+        fallback,
+      );
       // A field marked takes the error summary, which holds the focus itself.
       if (!fielded) settle();
     }

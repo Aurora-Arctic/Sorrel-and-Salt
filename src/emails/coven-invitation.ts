@@ -13,8 +13,8 @@ import type { CovenInvitationProps } from './types';
 // only its token's hash is stored (claude-docs/db/invitations.md, "Inviting into a coven").
 
 const ROLE_PROSE: Record<CovenInvitationProps['role'], string> = {
-  viewer: 'an observer',
-  member: 'a practitioner',
+  viewer: 'an Observer',
+  member: 'a Practitioner',
 };
 
 // The column's default, `now() + interval '7 days'`; nothing sets another.
@@ -38,7 +38,7 @@ function CovenInvitation({
     h(
       Paragraph,
       null,
-      `${inviterName} has invited you to join ${covenName} on Sorrel & Salt as ${ROLE_PROSE[role]}.`,
+      `${inviterName} has invited you to take a place at the table in ${covenName} on Sorrel & Salt, as ${ROLE_PROSE[role]}.`,
     ),
     h(
       Paragraph,

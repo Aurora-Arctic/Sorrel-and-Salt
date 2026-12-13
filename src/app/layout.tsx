@@ -5,23 +5,25 @@ import SiteFooter from '@/components/SiteFooter';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import ThemeToggle from '@/components/ThemeToggle';
 import { impersonationEnabled } from '@/lib/impersonation';
-import { SITE_NAME, SITE_ORIGIN, SITE_TITLE_NAME, titleTemplate } from '@/lib/site';
+import { SITE_NAME, SITE_LEDE, SITE_ORIGIN, SITE_TITLE_NAME, titleTemplate } from '@/lib/site';
 import CatalogLink from './catalog-link';
 import { body, display } from './fonts';
 import ImpersonationBannerSlot from './impersonation-banner';
-import PrePaintScripts from './pre-paint-scripts';
+import { pageNonce } from '@/lib/page-nonce';
+import PrePaintScripts, { JsMark } from './pre-paint-scripts';
 import Providers from './providers';
 import SupportDialog from '@/components/SupportDialog';
 import './globals.scss';
+import '@/scss/components.scss';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   applicationName: SITE_NAME,
   title: { default: SITE_TITLE_NAME, template: titleTemplate() },
-  description: 'A compendium, ingredient store and grimoire.',
+  description: SITE_LEDE,
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   // CSS variables, not className: the Sass stacks read --font-* document-wide. suppressHydrationWarning
   // is on <html> alone, the one element the theme script mutates. data-scroll-behavior="smooth" stops
   // Next's jump to the top gliding part-way (claude-docs/styling.md, "Smooth scrolling").
@@ -34,7 +36,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <CatalogLink />
-        <PrePaintScripts />
+        <PrePaintScripts nonce={await pageNonce()} />
+        <JsMark />
       </head>
       <body>
         {/* First, above what it describes; mounted only where impersonation is

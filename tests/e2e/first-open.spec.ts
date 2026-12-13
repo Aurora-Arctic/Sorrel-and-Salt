@@ -3,8 +3,9 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
 import { slotUrl } from './slots';
-import { seedCoven, type Coven } from './stories/coven-ingredients';
+import { seedCoven } from './stories/coven-ingredients';
 import { hydrated } from './waits';
+import type { Coven } from './stories/types';
 
 // Quick Look and Add Ingredient load their code on first open, not with the page. Each is opened once on a
 // settled page: the browser fetches a script it had not, and the dialog then works

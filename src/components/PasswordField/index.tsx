@@ -6,7 +6,6 @@ import { MysticEyeIcon } from '../IconTip';
 import { StrengthMeter } from './meter';
 import { PASSWORD_RULES } from './rules';
 import type { PasswordFieldProps } from './types';
-import './index.scss';
 
 // One password control: the browser's own autocomplete, an eye toggle inside the field, and, for a new
 // password, the strength meter. Nothing here blocks paste or caps the length; the server's rules
@@ -51,7 +50,7 @@ const PasswordField = ({
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          placeholder={purpose === 'new' ? 'Add a password' : 'Enter password'}
+          placeholder={purpose === 'new' ? 'Add a Password' : 'Enter Password'}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           aria-required={required || undefined}

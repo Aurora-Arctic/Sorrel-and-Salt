@@ -2,7 +2,8 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import type { FieldFormat } from '../../lib/formats';
+import { notDone } from '../../lib/graphql-failure';
+import type { FieldFormat } from '../../lib/types';
 import { graphqlRequest } from '../../lib/graphql-client';
 import {
   ISSUE_LINK_EXPECTED,
@@ -19,6 +20,8 @@ import Notice from '../Notice';
 import { issueLabel } from './issue-link';
 import type { SupportRequestDetailEntry } from './types';
 import { useSupportAction } from './use-support-action';
+
+export const ISSUE_LINK_NOT_SAVED = notDone('The issue link', 'saved');
 
 // A keeper tracks a bug in GitHub by hand and pastes the issue's address here to link it. Nothing is
 // copied from the request into GitHub, as its message could hold private information.
@@ -60,6 +63,7 @@ const IssuePanel = ({
     void run(
       () => graphqlRequest(SetIssueUrlDocument, { id: request.id, issueUrl: link }),
       link ? 'Issue address saved.' : 'Issue address removed.',
+      ISSUE_LINK_NOT_SAVED,
     );
   }
 
@@ -101,7 +105,7 @@ const IssuePanel = ({
             note={ISSUE_LINK_HINT}
             type="url"
             autoComplete="off"
-            placeholder="Paste a link"
+            placeholder="Paste a Link"
             format={tidyIssueLink}
             value={address}
             disabled={busy}
@@ -117,9 +121,9 @@ const IssuePanel = ({
               className="btn btn--solid btn--medium"
               disabled={!changed || busy}
               busy={busy}
-              busyLabel="Saving Address"
+              busyLabel="Saving Issue"
             >
-              Save Address
+              Save Issue
             </BusyButton>
           </div>
           {discard.asking && <DiscardQuestion guard={discard} />}

@@ -3,8 +3,9 @@
 import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { notDone } from '../../lib/graphql-failure';
 import { noMatchText } from '../../lib/text';
-import { dayInUtc, printedDayOf } from '../../lib/utc';
+import { dayInUtc, printedDateOf, shortDayInZone } from '../../lib/utc';
 import StackTable from '../DataTable';
 import LocalTime from '../LocalTime';
 import ListFrame, { ListBody } from '../ListFrame';
@@ -20,7 +21,8 @@ import CardsFilterForm from './filter';
 import { NO_CARDS_FILTER, cardsHref } from './href';
 import MintForm, { MINT_TITLE } from './mint-form';
 import type { AdminCardsProps, CardsFilter, MintCardsProps } from './types';
-import './index.scss';
+
+export const BATCH_NOT_REVOKED = notDone('The batch', 'revoked');
 
 // (claude-docs/components/admin-cards.md)
 
@@ -71,10 +73,10 @@ const AdminCards = ({
 }: AdminCardsProps): ReactElement => (
   <section className="admin-cards" aria-label="Invitation Cards">
     <ListFrame>
-      {/* Keyed by the filter shown, so another one starts the form again from it. */}
-      <CardsFilterForm key={JSON.stringify(filter)} filter={filter} />
+      <CardsFilterForm filter={filter} />
       <ListBody skeleton={<AdminCardsBodySkeleton />}>
         <StackTable
+          aria-label="Card Batches"
           columns={[
             {
               heading: 'Batch',
@@ -113,7 +115,7 @@ const AdminCards = ({
               className: 'admin-cards__fact',
               cell: (batch) => (
                 <time dateTime={batch.expiresAt.toISOString()}>
-                  {printedDayOf(batch.expiresAt)}
+                  {shortDayInZone(printedDateOf(batch.expiresAt), 'UTC')}
                 </time>
               ),
             },
@@ -141,6 +143,7 @@ const AdminCards = ({
                     confirmClass="btn btn--destructive"
                     announcement={`Batch ${batchName(batch.batchId)} is revoked.`}
                     send={() => graphqlRequest(RevokeCardBatchDocument, { batchId: batch.batchId })}
+                    fallback={BATCH_NOT_REVOKED}
                   />
                 ) : null,
             },

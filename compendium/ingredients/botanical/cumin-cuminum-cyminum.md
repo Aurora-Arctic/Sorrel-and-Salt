@@ -61,15 +61,17 @@ references:
       - categories
       - description
   - source: ahpa-safety
-    locator: pp. 285–286; p. xxii
-    nameBasis: unaudited
+    locator: pp. 285–286, which prints Cuminum cyminum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
       - safetyNotes
   - source: northcote-herbs
     locator: p. 180
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Cumin
+    resolvedBy: wikipedia-cumin
     supports:
       - description
   - source: wikipedia-cumin
@@ -83,8 +85,8 @@ variants:
   - form: Seed
     references:
       - source: ahpa-safety
-        locator: p. 285
-        nameBasis: unaudited
+        locator: p. 285, which prints Cuminum cyminum
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -102,7 +104,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: The essential oil owes its warm aroma chiefly to cuminaldehyde, and it goes into flavourings, perfumes and some cosmetics. Kynes suggests diffusing it to help release negative emotions.
+    description: The essential oil owes its warm aroma chiefly to cuminaldehyde, and it goes into flavourings, perfumes, and some cosmetics. Kynes suggests diffusing it to help release negative emotions.
     references:
       - source: kynes-plants
         locator: under "Cumin"
@@ -117,9 +119,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: ce86228a86918484e130b67a15686cda18d2c6d193ab64826cec7bb68760d3d0
 ---
 
 # Cumin
 
-Cumin is a slender annual of the parsley family, some 30 to 50 centimetres tall, with thread-fine divided leaves and small white or pink flowers held in umbels. What is sold as the seed is a small dried fruit, ridged along its length and yellowish brown, much like caraway, with which it is sometimes confused. It is native to the Irano-Turanian region and has been in use for thousands of years: wild seeds were found at the drowned settlement of Atlit-Yam, Minoan palace tablets record it, and Egyptian healing texts name it. Pliny says Greek and Roman students burned the seeds to help their studies. India now grows about 70 per cent of the world crop. Much of its lore concerns keeping hold of things. In medieval Europe it stood for love and devotion; it was baked into cake to keep a lover faithful, given to a departing lover to bring them safely back, and fed to homing pigeons so they would come back and to farm animals to stop them straying or being stolen. In Germany and Italy it went into bread to stop wood spirits stealing the loaf, and Northcote tells of the German Moss-People, elves who loathe it. Cunningham adds that it is burned with frankincense for protection, scattered with salt to drive out evil, and that the sower must curse while sowing for a good crop.
+Cumin is a slender annual of the parsley family, some 30 to 50 centimetres tall, with thread-fine divided leaves and small white or pink flowers held in umbels. What is sold as the seed is a small dried fruit, ridged along its length and yellowish brown, much like caraway, with which it is sometimes confused. It is native to the Irano-Turanian region and has been in use for thousands of years: wild seeds were found at the drowned settlement of Atlit-Yam, Minoan palace tablets record it, and Egyptian healing texts name it. Pliny says Greek and Roman students burned the seeds to help their studies. India now grows about 70% of the world crop. Much of its lore concerns keeping hold of things. In medieval Europe it stood for love and devotion; it was baked into cake to keep a lover faithful, given to a departing lover to bring them safely back, and fed to homing pigeons so they would come back and to farm animals to stop them straying or being stolen. In Germany and Italy it went into bread to stop wood spirits stealing the loaf, and Northcote tells of the German Moss-People, elves who loathe it. Cunningham adds that it is burned with frankincense for protection, scattered with salt to drive out evil, and that the sower must curse while sowing for a good crop.

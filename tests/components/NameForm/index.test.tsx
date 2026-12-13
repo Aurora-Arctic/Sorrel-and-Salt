@@ -5,9 +5,16 @@ import NameForm from '@/components/NameForm';
 import { characterCountText } from '@/components/Field/character-count';
 import { NAME_MAX_LENGTH, NameInput } from '@/modules/identity/validation/name';
 import type { SetNameMutation, SetNameMutationVariables } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { NAME_NOT_SAVED } from '@/components/NameForm';
 import { renderWithQuery } from '../../support/render-with-query';
 import { save, submitForm } from '../../support/interact';
+import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
+import { expectSaidInRegionFrom, statusRegionsNow } from '../../support/click-feedback';
 
 // The account page's Name section. The mutation is answered by MSW in
 // the shape /api/graphql answers (tests/support/msw/graphql.ts), so a refusal
@@ -61,10 +68,26 @@ describe('NameForm', () => {
     fireEvent.change(nameField(), { target: { value: ' Ada Renamed ' } });
     submitForm();
 
-    expect(await screen.findByRole('status')).toBeVisible();
+    expect(await screen.findByText('Your name was saved.')).toBeVisible();
     expect(calls).toEqual([{ name: ' Ada Renamed ' }]);
     expect(nameField()).toHaveValue('Ada Renamed');
     expect(save()).toBeDisabled();
+  });
+
+  // Regression: the confirmation arrived in a region drawn with it, which a screen reader does not read out.
+  it('says the name was saved in a status region that was there before the save', async () => {
+    acceptSetName();
+    renderForm(
+      <StatusRegionProvider>
+        <NameForm name="Ada Fixture" />
+      </StatusRegionProvider>,
+    );
+    const before = statusRegionsNow();
+
+    fireEvent.change(nameField(), { target: { value: 'Ada Renamed' } });
+    submitForm();
+
+    await expectSaidInRegionFrom(before, 'Your name was saved.');
   });
 
   it('puts a refusal on `name` beside the field', async () => {
@@ -91,6 +114,17 @@ describe('NameForm', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Confirm your email address first');
   });
+
+  it('says the name was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('SetName');
+    renderForm(<NameForm name="Ada Fixture" />);
+
+    fireEvent.change(nameField(), { target: { value: 'Ada Renamed' } });
+    submitForm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(NAME_NOT_SAVED);
+  });
+
   it('marks the name as required', () => {
     renderForm(<NameForm name="Ada Fixture" />);
 

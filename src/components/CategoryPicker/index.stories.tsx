@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import CategoryPicker from '.';
 import type { CategoryPickerProps, PickerCategory } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Category Picker',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const INVENTED = ['Testward', 'Fixture Mending', 'Testcraft'];
 
@@ -42,7 +42,7 @@ function Stateful({
         legend="Categories"
         hint="What this ingredient is used for. Pick as many as apply."
         entry="Category"
-        placeholder="Add a category"
+        placeholder="Add a Category"
         categories={CATEGORIES}
         value={value}
         onChange={setValue}

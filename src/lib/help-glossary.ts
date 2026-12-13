@@ -1,6 +1,6 @@
 import 'server-only';
 import { readHelpGlossary } from '@/modules/help';
-import type { HelpTermSource } from './help-marks';
+import type { HelpTermSource } from './types';
 import { HELP_PAGE_LIMIT } from './help-pages';
 
 /** The glossary a help body's marks are matched against: the public finder's cached read, so a page reads it once however many terms it marks. */

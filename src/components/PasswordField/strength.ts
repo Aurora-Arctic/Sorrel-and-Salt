@@ -2,8 +2,7 @@ import { ZxcvbnFactory } from '@zxcvbn-ts/core';
 import { adjacencyGraphs, dictionary as common } from '@zxcvbn-ts/language-common';
 import { dictionary as english, translations } from '@zxcvbn-ts/language-en';
 import type { PasswordStrength } from './types';
-
-type Warnings = typeof translations.warnings;
+import type { Warnings } from './types';
 
 // zxcvbn's English warnings run to 63 characters and wrap in the sign-in card, whose text line is
 // 224px wide at 320px; these are short enough that "Very Weak. " and the longest of them fit one line.

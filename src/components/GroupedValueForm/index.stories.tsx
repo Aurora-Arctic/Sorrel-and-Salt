@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { UpdateCategoryDocument } from '@/gql/graphql';
 import { answerMutation, refusal, useMockHandlers } from '../../../.storybook/mock-api';
@@ -7,12 +7,12 @@ import { InModal } from '../../../.storybook/in-modal';
 import { setInputValue, submitForm, usePressOnMount, useSteps } from '../../../.storybook/press';
 import { FORM_GROUP_ICONS } from '../../modules/vocabulary/schema/form-group-icons';
 import GroupedValueForm from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Grouped Value Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const CATEGORY_GROUPS = asOptions(GROUP_NAMES.category);
 const FORM_GROUPS = asOptions(GROUP_NAMES.form).map((group, index) => ({

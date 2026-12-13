@@ -26,17 +26,13 @@ import {
   TextField,
   fieldDescription,
 } from '.';
+import type { Values, ActionHandlers, InUseArgs, SummaryValues } from './types';
 
 const meta = {
   title: 'Forms / Field',
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-interface Values {
-  name: string;
-  group: string;
-}
 
 const Form = ({ errors, children }: { errors?: FieldErrors<Values>; children: ReactNode }) => {
   const methods = useForm<Values>({
@@ -98,7 +94,7 @@ export const States: Story = {
             <TextField<Values>
               name="name"
               label="Name"
-              hint="What the ingredient is called in this compendium. Its formal name is its identity."
+              hint="What the ingredient is called in this Compendium. Its formal name is its identity."
               autoComplete="off"
             />
           </Form>
@@ -135,7 +131,7 @@ export const States: Story = {
         ),
         'With Placeholder': (
           <Form>
-            <TextField<Values> name="name" label="Name" placeholder="Add a name" />
+            <TextField<Values> name="name" label="Name" placeholder="Add a Name" />
           </Form>
         ),
         'Tall Multiline': (
@@ -171,7 +167,7 @@ export const States: Story = {
             <TextField<Values>
               name="name"
               label="Name"
-              after={<p>A similar name is held in the compendium.</p>}
+              after={<p>A similar name is held in the Compendium.</p>}
             />
           </Form>
         ),
@@ -191,7 +187,7 @@ export const States: Story = {
             <SelectField<Values>
               name="group"
               label="Group"
-              placeholder="Choose a group"
+              placeholder="Choose a Group"
               options={GROUP_OPTIONS}
             />
           </Form>
@@ -206,7 +202,7 @@ export const States: Story = {
             <SelectField<Values>
               name="group"
               label="Group"
-              placeholder="Choose a group"
+              placeholder="Choose a Group"
               options={NOTED_OPTIONS}
             />
           </Form>
@@ -216,7 +212,7 @@ export const States: Story = {
             <SelectField<Values>
               name="group"
               label="Group"
-              placeholder="Choose a group"
+              placeholder="Choose a Group"
               options={GROUP_OPTIONS}
               disabled
             />
@@ -227,7 +223,7 @@ export const States: Story = {
             <SelectField<Values>
               name="group"
               label="Tradition"
-              placeholder="Type a tradition"
+              placeholder="Type a Tradition"
               options={GROUP_OPTIONS}
               typeahead
             />
@@ -239,7 +235,7 @@ export const States: Story = {
               name="group"
               label="Group"
               hint="Which group the ingredient sits in."
-              placeholder="Choose a group"
+              placeholder="Choose a Group"
               options={GROUP_OPTIONS}
               required
             />
@@ -401,7 +397,7 @@ export const RadioCards: Story = {
           layout="cards"
           value={value}
           onChange={setValue}
-          error={value === null ? 'Choose what this is about.' : undefined}
+          error={value === null ? 'Choose what this is about' : undefined}
           options={[
             { value: 'bug', label: 'Bug', description: 'Something is broken or behaves wrongly.' },
             {
@@ -439,8 +435,6 @@ export const RadioSegmentedDisabled: Story = {
 };
 
 const noop = () => {};
-
-type ActionHandlers = { onCancel: () => void; onDelete: () => void; onSave: () => void };
 
 export const Actions: StoryObj<ActionHandlers> = {
   args: { onCancel: fn(), onDelete: fn(), onSave: fn() },
@@ -484,10 +478,6 @@ export const Actions: StoryObj<ActionHandlers> = {
       />
     </div>
   ),
-};
-
-type InUseArgs = ActionHandlers & {
-  status: 'editing' | 'saving' | 'saved' | 'cancelled' | 'deleted';
 };
 
 export const ActionsInUse: StoryObj<InUseArgs> = {
@@ -599,7 +589,7 @@ const Search = () => {
       <SearchField
         label="Name"
         name="query"
-        placeholder="Search names"
+        placeholder="Search Names"
         value={query}
         onChange={setQuery}
       />
@@ -654,11 +644,6 @@ const PlainTextDemo = () => {
 
 /** No react-hook-form: leave the field and the spaces are tidied; the count shows from 75% of the limit. */
 export const PlainText: Story = { render: () => <PlainTextDemo /> };
-
-interface SummaryValues {
-  name: string;
-  email: string;
-}
 
 const Summarised = () => {
   const methods = useForm<SummaryValues>({

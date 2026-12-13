@@ -24,12 +24,11 @@ import { readRecipeOf } from '../recipe-read';
 import { readStepSuppliesOf } from '../[id]/recipe-supply';
 import { FORMER_MEMBER } from '../[id]/workings-read';
 import type { SpellDialogSpell } from '@/components/SpellBuilder/types';
+import type { Query } from './types';
 
 // The grimoire tab's read, twin of the Ingredients page's `reads.ts`. Read through the services as
 // the signed-in session, which assert membership and keep a private spell its author's; nothing is
 // data-cached (rule 6). `cache` is keyed by primitives, the filter as JSON.
-
-type Query = Parameters<typeof listGrimoire>[3];
 
 export const readGrimoire = cache(
   async (
@@ -150,6 +149,11 @@ export const readGrimoireFacetCounts = cache(
       moonPhases: counts.moonPhases,
       daysOfWeek: counts.daysOfWeek,
       visibilities: counts.visibilities,
+      celestialBodies: counts.celestialBodies,
+      zodiacSigns: counts.zodiacSigns,
+      deities: counts.deities,
+      elements: counts.elements,
+      colors: counts.colors,
       makers: makers.map((value, i) => ({
         value,
         label: names[i] ?? FORMER_MEMBER,

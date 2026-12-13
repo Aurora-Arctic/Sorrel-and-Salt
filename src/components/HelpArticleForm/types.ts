@@ -75,3 +75,10 @@ export interface HelpViewLinkProps {
   /** The row's guide, or null at the top level. */
   parent: { slug: string; shown: boolean } | null;
 }
+
+export interface RenameEffects {
+  oldPath: string;
+  newPath: string;
+  articles: readonly { id: string; title: string }[];
+  quickLinks: readonly string[];
+}

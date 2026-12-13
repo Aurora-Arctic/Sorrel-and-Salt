@@ -1,10 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { FormProvider, useForm } from 'react-hook-form';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { TextField } from '@/components/Field';
 import type { TextFieldProps } from '@/components/Field/types';
-
-type Values = { name: string };
+import type { SavedValues, Values } from './text-field.types';
 
 function Form(props: Partial<TextFieldProps<Values>> & { onValues?: (v: Values) => void }) {
   const { onValues, ...field } = props;
@@ -56,8 +56,10 @@ describe('the limit', () => {
   it('shows nothing until three quarters of it is used', async () => {
     render(<Form limit={20} />);
     await typeLength(10);
-    expect(box().getAttribute('aria-describedby')).toBeTruthy();
     expect(screen.queryByText(/left|over/)).toBeNull();
+    expect(box()).not.toHaveAccessibleDescription();
+    await typeLength(16);
+    expect(box()).toHaveAccessibleDescription('4 characters left');
   });
   it('shows what is left near the limit and the overrun past it, and never stops typing', async () => {
     render(<Form limit={20} />);
@@ -131,5 +133,33 @@ describe('browser attributes', () => {
     render(<Form type="email" spellCheck autoCapitalize="words" />);
     expect(box().getAttribute('spellcheck')).toBe('true');
     expect(box().getAttribute('autocapitalize')).toBe('words');
+  });
+});
+
+describe('a saved value in the server render', () => {
+  function Saved() {
+    const methods = useForm<SavedValues>({
+      defaultValues: { title: 'Testwort', notes: 'Testwort notes' },
+    });
+    return (
+      <FormProvider {...methods}>
+        <form>
+          <TextField<SavedValues> name="title" label="Title" />
+          <TextField<SavedValues> name="notes" label="Notes" multiline />
+        </form>
+      </FormProvider>
+    );
+  }
+  it('is in the HTML before any script runs, in a single-line and a multiline field', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(<Saved />);
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    const title = within(container).getByRole('textbox', { name: 'Title' }) as HTMLInputElement;
+    const notes = within(container).getByRole('textbox', {
+      name: 'Notes',
+    }) as HTMLTextAreaElement;
+    expect(title.value).toBe('Testwort');
+    expect(notes.value).toBe('Testwort notes');
   });
 });

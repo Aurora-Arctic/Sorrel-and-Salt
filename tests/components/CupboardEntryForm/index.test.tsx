@@ -1,4 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { expectCountNearLimit } from '../../support/character-count';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
+import { HttpResponse } from 'msw/http';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../support/render-with-query';
 import { router } from '../../support/next-navigation';
@@ -8,12 +11,12 @@ import type {
   CupboardEntryFormProps,
   CupboardOverrides,
 } from '@/components/CupboardEntryForm/types';
-import type {
-  AnnotateCupboardEntryMutation,
-  AnnotateCupboardEntryMutationVariables,
-} from '@/gql/graphql';
+import type { AnnotateCupboardEntryMutation } from '@/gql/graphql';
 import { press, typeIn } from '../../support/interact';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import { server } from '../../support/msw/server';
+import { ANNOTATION_NOT_SAVED } from '@/components/CupboardEntryForm';
+import type { Variables } from './index.types';
 
 // claude-docs/components/cupboard-entry-form.md
 
@@ -36,8 +39,6 @@ const NONE: CupboardOverrides = {
   zodiacSigns: null,
   colors: null,
 };
-
-type Variables = AnnotateCupboardEntryMutationVariables;
 
 function renderForm(overrides: Partial<CupboardOverrides> = {}) {
   const onDone = vi.fn();
@@ -188,6 +189,18 @@ describe('CupboardEntryForm', () => {
     );
   });
 
+  it('says the annotation was not saved when the save got an answer with nothing in it', async () => {
+    server.use(
+      graphqlLink.mutation('AnnotateCupboardEntry', () => new HttpResponse(null, { status: 502 })),
+    );
+    renderForm();
+
+    typeIn(label(), 'Fixture Wort');
+    await act(async () => fireEvent.click(saveAnnotation()));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ANNOTATION_NOT_SAVED);
+  });
+
   it('tidies a label when it is left, and keeps a description’s line breaks', () => {
     captureSaves();
     renderForm();
@@ -215,5 +228,13 @@ describe('CupboardEntryForm', () => {
     typeIn(notes, '  Keep dry \n');
     fireEvent.blur(notes);
     expect(notes).toHaveValue('Keep dry');
+  });
+});
+
+describe('CupboardEntryForm’s character counts', () => {
+  it('counts down to the label’s limit as it nears it', () => {
+    renderForm();
+
+    expectCountNearLimit(label(), TITLE_MAX_LENGTH);
   });
 });

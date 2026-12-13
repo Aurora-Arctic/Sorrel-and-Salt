@@ -20,6 +20,7 @@ import {
   countPrivilegeChanges,
   countUsers,
   createAdminInvitation,
+  getKeeperUsersPage,
   grantWorkspaceCreation,
   listPendingAdminInvitations,
   listPrivilegeChanges,
@@ -38,6 +39,7 @@ import { useTestDatabase } from '../../../support/db/database';
 import { asManualFix } from '../../../support/db/privileges';
 import { ORIGIN } from '../../../support/constants';
 import { send } from '../../../support/mail';
+import type { Call } from './types';
 
 // A curator curates the compendium and reaches nothing on the people page. Each row is called by direct id, as a forged request would call it, so the menu hiding People is not what refuses.
 // Each refusal is proven against the same call succeeding for the caller it is meant for, and F is proven to pass the curation check, so a row stays green only while the people page's own guard refuses a curator
@@ -99,14 +101,22 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-type Call = (session: Session) => Promise<unknown>;
-
 // Every people-page service that throws. Each row's state is set above so
 // E's call succeeds: PLAIN holds no role and no flag, A holds the flag, and
 // one keeper invitation is pending.
 const PEOPLE_PAGE: [string, Call][] = [
   ['listUsers', (session) => listUsers(session, {}, PAGE)],
   ['countUsers', (session) => countUsers(session, {}, undefined)],
+  [
+    'getKeeperUsersPage',
+    (session) =>
+      getKeeperUsersPage(session, {
+        query: '',
+        awaitingApproval: false,
+        timedOut: false,
+        paused: false,
+      }),
+  ],
   ['setUserRole', (session) => setUserRole(session, PLAIN, 'curator')],
   ['grantWorkspaceCreation', (session) => grantWorkspaceCreation(session, PLAIN)],
   ['revokeWorkspaceCreation', (session) => revokeWorkspaceCreation(session, A.id)],

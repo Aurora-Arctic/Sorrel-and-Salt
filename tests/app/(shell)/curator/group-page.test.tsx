@@ -7,6 +7,7 @@ import type { GroupKind } from '@/components/GroupForm/types';
 import { requireCuratorSession } from '../../../support/request-session';
 import { renderWithQuery } from '../../../support/render-with-query';
 import { router } from '../../../support/next-navigation';
+import { itCutsALongSearch, queriesIn } from '../../../support/search-cap';
 
 vi.mock('@/lib/request-session', () => import('../../../support/request-session'));
 
@@ -293,6 +294,12 @@ describe('a group page, searched by name', () => {
       'href',
       expect.stringMatching(/^\/curator\/deity-traditions\?query=wort&after=/),
     );
+  });
+
+  itCutsALongSearch({
+    open: (query) => renderPage({ query }, 'tradition'),
+    searched: queriesIn(listDeityTraditions, countDeityTraditions),
+    box: () => screen.getByRole('searchbox', { name: 'Name' }),
   });
 
   it('reads every tradition for the move picker, whatever the search', async () => {

@@ -7,7 +7,6 @@ import { makeIngredient, makeVariant } from '../support/fixtures/ingredient';
 import { insertCupboardEntry } from '../support/db/insert-cupboard-entry';
 import { insertIngredient } from '../support/db/insert-ingredient';
 import {
-  type Coven,
   cardsIn,
   compendiumVariant,
   ingredientList,
@@ -20,6 +19,7 @@ import {
 } from './stories/coven-ingredients';
 import { PHONE_WIDTH, DESKTOP_WIDTH } from './breakpoints';
 import { settledBox } from './waits';
+import type { Coven } from './stories/types';
 
 // For what no story walks.
 

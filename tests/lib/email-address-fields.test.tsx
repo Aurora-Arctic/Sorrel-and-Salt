@@ -6,14 +6,7 @@ import ForgotPasswordForm from '@/components/ForgotPasswordForm';
 import InviteDialog from '@/components/InviteDialog';
 import { EMAIL_FORMAT_MESSAGE } from '@/lib/email-address';
 import { renderWithQuery } from '../support/render-with-query';
-
-// What an address field does when it is left, written once for every form that asks for one. The address's own shape
-// is tests/lib/email-address.test.ts's; this is each form's wiring of it. Each form's test keeps its submit behaviour.
-
-interface AddressForm {
-  render: () => void;
-  field: () => HTMLElement;
-}
+import type { AddressForm } from './types';
 
 const inDialog = () =>
   within(screen.getByRole('dialog')).getByRole('textbox', { name: /^Email Address/ });

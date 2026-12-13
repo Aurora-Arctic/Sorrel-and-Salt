@@ -42,6 +42,7 @@ Eight finders read through it, six of them in `spells.ts`:
 | `findIngredientsInSpellsIncludingSoftDeleted(membership, ingredientIds)`           | the ingredients a readable spell holds ("What a spell holds", below)           |
 | `findManyOfSpellIngredientsIncludingSoftDeleted(membership, table, ingredientIds)` | those ingredients' folk names or category links                                |
 | `findFormsInSpellsIncludingSoftDeleted(membership, ingredientIds)`                 | those ingredients' forms, deleted or not                                       |
+| `findDeitiesOfSpellIngredientsIncludingSoftDeleted(membership, ingredientIds)`     | those ingredients' deities, each beside the curated deity it links             |
 
 One writer reads through the same rule: `write.softDeleteSpell(membership, spellId)`
 marks a spell deleted only where `readableSpells` admits it, so a member deleting
@@ -171,8 +172,13 @@ decision argued for in its own PR rather than a convenience.
 - **`softDeleteByIdInWorkspace`** is the delete-side twin of
   `updateByIdInWorkspace`: it ANDs the id onto the proof's clause, so another
   coven's row and a compendium row are written nothing and returned as nothing.
-  Like `updateByIdInWorkspace` it admits `spells`, whose visibility its type cannot
-  see, so a spell's delete reads `findOneSpell` first, as `setSpellVisibility` does.
+  Like `updateByIdInWorkspace` it admits `spells`.
+
+On `spells`, these two and `updateRevisioned` AND `readableSpells(membership)`
+in place of the coven's clause alone, so a private spell of another member is
+written nothing and returned as nothing even when the service's earlier read
+(`findOneSpell`, as `setSpellVisibility` does) is skipped. The service read stays,
+for the error it can explain; the writer is the second layer.
 
 ### The spell service (M10.5)
 

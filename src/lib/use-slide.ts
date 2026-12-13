@@ -1,24 +1,12 @@
 import { prefersReducedMotion } from './motion';
-import { type CSSProperties, type TransitionEvent, useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
+import type { SlideState, Slide } from './use-slide-types';
 
 // A section that slides open and shut by height (grid rows, 0fr to 1fr), the Baseline way to animate `auto`. Its content is in the page, whole, throughout, never faded or
 // unmounted early. The state stays "closing" until the transition's own end event, so a `<details>` or `<dialog>` keeps its `open`; a longer timer is the net for one that never ran.
 
 /** Also the CSS transition's length, set through `--slide-ms`. */
 const SLIDE_MS = 350;
-
-export type SlideState = 'closed' | 'opening' | 'open' | 'closing';
-
-export interface Slide {
-  state: SlideState;
-  shown: boolean;
-  open: () => void;
-  /** `snap`: no slide, for a modal sheet that has none. */
-  close: (snap?: boolean) => void;
-  onTransitionEnd: (event: TransitionEvent<HTMLElement>) => void;
-  className: string;
-  style: CSSProperties;
-}
 
 export function useSlide(base: string, initial: SlideState = 'closed'): Slide {
   const [state, setState] = useState<SlideState>(initial);

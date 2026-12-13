@@ -5,6 +5,29 @@ import type { SeedDatabase } from './types';
 // records as applied, so migrate-then-seed resets nothing. Beside the seed so
 // the client exemption set stays at six, taking the handle it is given.
 
+// `[::1]` keeps its brackets in a URL's hostname; `postgres` is the compose service.
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', 'postgres']);
+
+/** A drop refused because the database it names is not on this machine or its compose network. */
+export class DropRefused extends Error {
+  override name = 'DropRefused';
+}
+
+/** @throws {DropRefused} the URL's host is not a local one, whatever `NODE_ENV` says. */
+export function assertLocalDropTarget(databaseUrl: string): void {
+  let host = '';
+  try {
+    host = new URL(databaseUrl).hostname;
+  } catch {
+    // An unreadable URL names no local host.
+  }
+  if (!LOCAL_HOSTS.has(host)) {
+    throw new DropRefused(
+      `DropRefused: the database host "${host || '(unreadable)'}" is not local, so its schema is not dropped.`,
+    );
+  }
+}
+
 /**
  * Drops `public` (tables, enums, `set_updated_at()`, pg_trgm; migration 0000 restores the extension, so migrate follows) and `drizzle` (the journal, which
  * left in place would mark every migration applied). `IF EXISTS` on both, so an interrupted reset is a no-op.

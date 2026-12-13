@@ -2,26 +2,19 @@
 
 import { useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
-import { clockTime } from '../LastEdit/relative';
+import { clockTime } from '../../lib/utc';
 import Notice from '../Notice';
 import Spinner from '../Spinner';
+import { SAVE_FAILED } from './messages';
 import type { SaveStatusProps } from './types';
-import './index.scss';
 import { cx } from '@/lib/class-names';
+import type { Seen } from './types';
 
 // Where an autosaving form says how its saves go: inline beside the primary action, never a toast.
 // Only the conflict notice may go elsewhere (`conflictInto`), as it asks for a decision. Screen
 // readers hear only a burst's first save (claude-docs/autosave.md).
 
 export const BURST_GAP_MS = 60_000;
-
-type Seen = {
-  at: number | null;
-  /** A failure or conflict since then: the next save is news. */
-  interrupted: boolean;
-  failing: boolean;
-  announced: string;
-};
 
 const SaveStatus = ({
   status,
@@ -34,6 +27,7 @@ const SaveStatus = ({
   conflictInto,
   className,
   example = false,
+  failedMessage = SAVE_FAILED,
 }: SaveStatusProps): ReactElement => {
   const saved = savedAt ? `${draft ? 'Draft saved' : 'Saved'} ${clockTime(savedAt)}` : '';
 
@@ -87,7 +81,7 @@ const SaveStatus = ({
         conflict
       ) : next.failing ? (
         <Notice kind="warn" block inRegion={example} className="save-status__failed">
-          <span>Could not save.</span>
+          <span>{failedMessage}</span>
           <button
             type="button"
             className="btn btn--small"

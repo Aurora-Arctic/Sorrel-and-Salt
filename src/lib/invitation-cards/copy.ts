@@ -1,11 +1,6 @@
+import { SITE_LEDE } from '../site';
 import { dayInUtc, printedDateOf } from '../utc';
-
-export interface FrontCopy {
-  headline: string;
-  tagline: string;
-  howTo: string;
-  admits: string;
-}
+import type { FrontCopy } from './types';
 
 // Nine texts, taken in turn card after card across the sheets, so neighbouring cards read differently.
 export const FRONT_COPY: readonly FrontCopy[] = [
@@ -67,8 +62,7 @@ export const FRONT_COPY: readonly FrontCopy[] = [
 
 export const WORDMARK = 'Sorrel & Salt';
 export const SITE_ADDRESS = 'sorrelandsalt.com';
-export const BACK_LEDE =
-  'A shared grimoire for a coven or a household: the ingredients you keep, the stock in your jars, and the spells you make from them.';
+export const BACK_LEDE = SITE_LEDE;
 export const BACK_NOTE = 'By invitation only.';
 
 // The day the card was minted to last through, in UTC so the card reads the same wherever the PDF is made.

@@ -27,6 +27,7 @@ import { GROUP_READERS } from './group-readers';
 import { editorStamps } from './editors';
 import AddAction from '@/app/(shell)/_admin/add-action';
 import { pagerHrefs } from '@/lib/list-href';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import { readEditPlace, readListPlace } from '@/app/(shell)/_admin/list-page';
 import MissingNotice from '@/app/(shell)/_admin/missing-notice';
 import type { ModalHeading } from '@/components/Modal/types';
@@ -74,9 +75,16 @@ const readPage = cache(
 );
 
 function readPlace(kind: GroupKind, params: GroupSearchParams) {
-  const { query, after, before, editSlug, adding } = readListPlace(params);
-  const shown = GROUP_KINDS[kind].search ? query : '';
-  return { query: shown, here: { query: shown, after, before }, editSlug, adding };
+  const { query, queryCut, after, before, editSlug, adding } = readListPlace(params);
+  const search = GROUP_KINDS[kind].search;
+  const shown = search ? query : '';
+  return {
+    query: shown,
+    queryCut: search && queryCut,
+    here: { query: shown, after, before },
+    editSlug,
+    adding,
+  };
 }
 
 // One page of the maximum holds every group: a keeper adds a group rarely.
@@ -109,7 +117,7 @@ export async function GroupAction({ kind, searchParams }: GroupPageProps): Promi
 export async function GroupPage({ kind, searchParams }: GroupPageProps): Promise<ReactElement> {
   const session = await requireCuratorSession();
   const place = readPlace(kind, await searchParams);
-  const { query, here, adding } = place;
+  const { query, queryCut, here, adding } = place;
   const { noun, label } = KINDS[kind];
   const { search } = GROUP_KINDS[kind];
 
@@ -139,13 +147,15 @@ export async function GroupPage({ kind, searchParams }: GroupPageProps): Promise
   return (
     <>
       {missing && <MissingNotice noun={noun} />}
-      <GroupList
-        kind={kind}
-        groups={groups}
-        position={page.position}
-        filter={search ? { query } : undefined}
-        {...pagerHrefs(page.pageInfo, (cursor) => groupsHref(kind, { query, ...cursor }))}
-      />
+      <SearchCutProvider cut={queryCut}>
+        <GroupList
+          kind={kind}
+          groups={groups}
+          position={page.position}
+          filter={search ? { query } : undefined}
+          {...pagerHrefs(page.pageInfo, (cursor) => groupsHref(kind, { query, ...cursor }))}
+        />
+      </SearchCutProvider>
       {/* One dialog in one place for an add and an edit alike, rendered
           whatever the address opens, so a press opens it at once and its form
           arrives in it. */}

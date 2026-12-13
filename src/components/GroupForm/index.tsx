@@ -7,7 +7,7 @@ import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 import { graphql } from '@/lib/graphql-document';
 import { HEX_COLOR } from '../../lib/contrast';
 import { graphqlRequest, saveRequest } from '../../lib/graphql-client';
-import { readGraphqlIssues } from '../../lib/graphql-failure';
+import { notDone, readGraphqlIssues } from '../../lib/graphql-failure';
 import { pairedColor } from '../../lib/group-colors';
 import { capitalise, plural } from '../../lib/text';
 import type { GroupColorColumn } from '../../lib/types';
@@ -45,6 +45,8 @@ import type {
   GroupKindSpec,
   GroupValues,
 } from './types';
+
+export const GROUP_NOT_SAVED = notDone('The group', 'saved');
 
 // The admin's form for a group, for both group vocabularies and the deity traditions: a name, a
 // description and, for a category group, its chip's two colours, validated by the shared schema and the
@@ -155,7 +157,7 @@ function defineKind<Input extends object>({
 const KINDS: Record<GroupKind, GroupFormKind> = {
   category: defineKind({
     // A category's address is its name alone, so a move changes none.
-    moved: 'Each category keeps its name, its address and the entries filed under it.',
+    moved: 'Each category keeps its name, its address, and the entries filed under it.',
     schema: CategoryGroupInput,
     create: CreateCategoryGroupDocument,
     update: UpdateCategoryGroupDocument,
@@ -272,6 +274,7 @@ const GroupForm = ({
     save: (input) => spec.save(input, group?.id),
     onDone,
     asking: step.at !== 'idle',
+    fallback: GROUP_NOT_SAVED,
     toField: ({ path: [field, ...rest] }) =>
       rest.length === 0 && isField(field) ? field : undefined,
   });
@@ -365,7 +368,7 @@ const GroupForm = ({
               label: each.name,
               icon: kind === 'form' ? <FormIcon name={each.icon ?? null} /> : undefined,
             }))}
-            placeholder={`Choose a ${noun}`}
+            placeholder={`Choose a ${title}`}
             required
             {...aria}
           />
@@ -450,7 +453,7 @@ const GroupForm = ({
           <TextField<GroupValues>
             name="name"
             label="Name"
-            placeholder="Add a name"
+            placeholder="Add a Name"
             autoComplete="off"
             required
           />

@@ -127,7 +127,12 @@ its parent does not bound is a connection like any other: `Workspace.members`
 
 **The guard.** `tests/guards/pagination.test.ts` reads the built schema and
 fails a `Query` field that returns a bare list, and a `*Connection` field
-without `first` and `after`. Lint's `sorrel/pagination-helper`
+without `first` and `after`. It also reads the files under `src/app/`, and
+the `src/lib/` helpers that read a module for them, and fails one that hands a
+service read a fixed size (`limit:` a number or a `*_LIMIT` constant, or
+`first:` a number or `MAX_PAGE_SIZE`) rather than reading through `readNumberedPage` or
+`readCursorPage`; a short list drawn whole by design is exempt only by name,
+with its reason, in the guard. Lint's `sorrel/pagination-helper`
 (`lint/sorrel-lint.js`) fails a `.connection(` call anywhere but
 `src/graphql/pagination.ts`.
 

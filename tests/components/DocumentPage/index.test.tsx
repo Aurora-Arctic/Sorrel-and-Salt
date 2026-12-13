@@ -3,12 +3,11 @@ import { describe, expect, it } from 'vitest';
 import DocumentPage from '@/components/DocumentPage';
 import { slugify } from '@/lib/slugify';
 import { expectBefore } from '../../support/interact';
+import type { Props } from './types';
 
 // claude-docs/components/document-page.md
 
 const DAY = new Date('2026-03-04T00:00:00Z');
-
-type Props = Parameters<typeof DocumentPage>[0];
 
 const show = (body: string, extra: Partial<Props> = {}) =>
   render(<DocumentPage title="Fixture Policy" updatedOn={DAY} body={body} {...extra} />);
@@ -293,6 +292,23 @@ describe('DocumentPage', () => {
         expect(screen.getByRole('link', { name }), name).toHaveAttribute('rel', 'nofollow');
       }
       for (const name of ['Fixture Terms', 'Fixture Accounting', 'Fixture Site']) {
+        expect(screen.getByRole('link', { name }), name).not.toHaveAttribute('rel');
+      }
+    });
+
+    // A support link only opens the support dialog over the page, so a crawler following it finds the page it is on.
+    it('asks a crawler not to follow a link that opens support, and follows the page it sits on', () => {
+      show(
+        [
+          '[Fixture Support](?support=accessibility) and [Fixture Page Support](/terms?support=privacy).',
+          '[Fixture Terms](/terms), [Fixture Supporting](?supporting=yes) and [Fixture Heading](/terms#support).',
+        ].join('\n\n'),
+      );
+
+      for (const name of ['Fixture Support', 'Fixture Page Support']) {
+        expect(screen.getByRole('link', { name }), name).toHaveAttribute('rel', 'nofollow');
+      }
+      for (const name of ['Fixture Terms', 'Fixture Supporting', 'Fixture Heading']) {
         expect(screen.getByRole('link', { name }), name).not.toHaveAttribute('rel');
       }
     });

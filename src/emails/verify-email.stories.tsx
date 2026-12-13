@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import EmailPreview, { WORKSHOP_ORIGIN } from '../../.storybook/EmailPreview';
 import { verifyEmailMessage } from './verify-email';
 import type { ProviderId } from '../lib/types';
+import type { StateStory as Story } from './types';
 
 const meta = {
   title: 'Emails / Verify Email',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const URL = 'https://sorrelandsalt.com/api/auth/verify-email?token=workshop.preview.token';
 

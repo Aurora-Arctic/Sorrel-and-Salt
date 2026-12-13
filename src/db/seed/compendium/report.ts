@@ -1,57 +1,16 @@
+import type { KeptCitation, SeedCompendiumReport } from './types';
 // What one compendium seed run did, entry by entry; `scripts/db-seed.ts` prints it and exits 1 when anything
 // was refused.
-
-/** One entry the run met, by its file's path, with the fields the file and the row disagree on. */
-interface EntryOutcome {
-  /** The entry file's path under the compendium root. */
-  where: string;
-  /** The top-level fields that differ between the file and the row, `description` or `categories`; empty when none. */
-  differs: string[];
-}
-
-/** An entry the run refused to update, with the reason in the words the run prints. */
-interface RefusedEntry extends EntryOutcome {
-  reason: string;
-}
-
-/** A citation or source a person edited whose provenance the file restates differently: kept as the person left it, reported, never refused. */
-export interface KeptCitation {
-  /** The entry file citing it; `null` for a source's own mark, which no one entry owns. */
-  where: string | null;
-  /** The work's handle in the works list; a vocabulary source's citation. */
-  source: string;
-  /** `nameBasis`, `supports` or `scholarly`: what the file says differently. */
-  differs: string[];
-}
-
-export interface SeedCompendiumReport {
-  /** Entries absent before the run and inserted whole. */
-  inserted: number;
-  /** Of those inserted, how many landed hidden for want of a category. */
-  hidden: number;
-  /** Entries whose stored hash equals the file's and whose row matches it: nothing to do. */
-  skipped: number;
-  /** Entries whose marked update was applied. */
-  updated: string[];
-  /** Entries whose file and row disagree but whose file is not marked for update, or whose mark is stale, with what differs. */
-  pending: EntryOutcome[];
-  /** Entries a curator soft-deleted, which the seed never revives. */
-  retired: string[];
-  /** Rows with no stored hash that took the conversion manifest's hash as their baseline. */
-  adopted: EntryOutcome[];
-  refused: RefusedEntry[];
-  kept: KeptCitation[];
-}
 
 export function emptyReport(): SeedCompendiumReport {
   return {
     inserted: 0,
     hidden: 0,
     skipped: 0,
+    edited: [],
     updated: [],
     pending: [],
     retired: [],
-    adopted: [],
     refused: [],
     kept: [],
   };
@@ -63,33 +22,27 @@ export function hasRefusals(report: SeedCompendiumReport): boolean {
 }
 
 /**
- * The run's lines: one per `UPDATED`, `PENDING`, `RETIRED` and `REFUSED` entry (the last two followed by the fields that differ), one per `KEPT` citation or source and a totals line.
- * `ADOPTED` lines print only under `adopt`, which the deploy passes and `db:seed:compendium -- --adopt --dry-run` previews.
+ * The run's lines: one per `UPDATED`, `PENDING`, `RETIRED`, `REFUSED` and edited-on-the-site `KEPT` entry (all but `UPDATED` and `RETIRED` followed by the fields that differ), one per `KEPT` citation or source and a totals line.
  */
-export function formatReport(
-  report: SeedCompendiumReport,
-  { adopt = false }: { adopt?: boolean } = {},
-): string {
+export function formatReport(report: SeedCompendiumReport): string {
   const lines: string[] = [];
   for (const where of report.updated) lines.push(`UPDATED ${where}`);
+  for (const { where, differs } of report.edited) {
+    lines.push(`KEPT ${where} (edited on the site)`);
+    lines.push(`  differs: ${differs.join(', ')}`);
+  }
   for (const { where, differs } of report.pending) {
     lines.push(`PENDING ${where}`);
     if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
   }
   for (const where of report.retired) lines.push(`RETIRED ${where}`);
-  if (adopt) {
-    for (const { where, differs } of report.adopted) {
-      lines.push(`ADOPTED ${where}`);
-      if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
-    }
-  }
   for (const { where, reason, differs } of report.refused) {
     lines.push(`REFUSED ${where}: ${reason}`);
     if (differs.length > 0) lines.push(`  differs: ${differs.join(', ')}`);
   }
   lines.push(...keptLines(report.kept));
   lines.push(
-    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, adopted ${report.adopted.length}, refused ${report.refused.length}`,
+    `inserted ${report.inserted}, hidden ${report.hidden}, skipped ${report.skipped}, edited ${report.edited.length}, updated ${report.updated.length}, pending ${report.pending.length}, retired ${report.retired.length}, refused ${report.refused.length}`,
   );
   return lines.join('\n');
 }

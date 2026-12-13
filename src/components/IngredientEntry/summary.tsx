@@ -1,8 +1,9 @@
 import { hasText } from '@/lib/text';
 import { covenPath } from '@/lib/coven-path';
+import { joinList } from '@/lib/join-list';
 import type { ReactElement } from 'react';
 import FormIcon from '../FormIcon';
-import SafetyNote from '../SafetyNote';
+import { SafetyNoteWithDisclaimer } from '../SafetyNote';
 import { StockBadge } from '../StockBadge';
 import SummaryDescription from './summary-description';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
@@ -13,18 +14,13 @@ import { ShelfIcon } from './held-mark';
 import type { SummaryJar } from './types';
 import { HELD_IN_COVENS_TITLE } from '../AddIcon/wording';
 // Loaded here: a list page draws no entry page to load the blocks' styles.
-import './index.scss';
-import './summary.scss';
 import { PendingLink } from '../../lib/navigation';
 
 // The details modal's body: the entry page's Details section cut to a glance, drawn by the page's
 // own blocks and leaving out what is empty (claude-docs/components/ingredient-entry.md, "The details modal").
 
 function formsCarrying(labels: readonly string[]): string {
-  const named =
-    labels.length === 1
-      ? labels[0]
-      : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
+  const named = joinList(labels, 'and');
   return labels.length === 1
     ? `The ${named} form carries its own caution; the ingredient's page shows it.`
     : `The ${named} forms carry their own cautions; the ingredient's page shows them.`;
@@ -45,7 +41,7 @@ export default function IngredientSummary({
   const cautioned = variants
     .filter(({ variant }) => hasText(variant.safetyNotes))
     .map(({ variant }) => formLabel(variant.form));
-  const rows = correspondences(shown, deities).filter((row) => row.values.length > 0);
+  const rows = correspondences(shown, deities);
   const listed = rows.length > 0 || folkNames.length > 0 || categories.length > 0;
   // Each form as a jar line: icon and name, then with the coven's jars its stock in a grid cell so
   // quantities end in one column; a form in no jar says "Not Stocked" to a screen reader alone
@@ -134,7 +130,7 @@ export default function IngredientSummary({
       {/* The page's own description, cut to its first lines here. Left out
           when empty, where the page says so. */}
       {hasText(shown.description) && <SummaryDescription text={shown.description!} />}
-      <SafetyNote
+      <SafetyNoteWithDisclaimer
         safetyNotes={shown.safetyNotes}
         level={3}
         footnote={

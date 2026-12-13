@@ -1,5 +1,6 @@
 import { send } from './mail';
-import { startJob, type Job } from './jobs';
+import { startJob } from './jobs';
+import type { Job } from './jobs/types';
 import type { Message } from './types';
 
 // How a mail's job is started, for each module's own mail job: started while MAIL_TRANSPORT is set, and tried once in this

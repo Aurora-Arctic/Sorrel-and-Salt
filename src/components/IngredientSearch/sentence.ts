@@ -3,10 +3,10 @@ import { plural } from '@/lib/text';
 import type {
   SearchSentence,
   SearchSentenceFacet,
-  SearchSentenceFragment,
   SearchSentenceInput,
   SearchSentenceLabelFacet,
 } from './types';
+import type { Part } from './types';
 
 // Builds the sentence above a list that says what it is searching for, as typed fragments the
 // component turns into links. Clauses come in a fixed order, whatever order the address holds
@@ -18,8 +18,6 @@ const OR = new Intl.ListFormat('en-US', { type: 'disjunction' });
 const AND = new Intl.ListFormat('en-US', { type: 'conjunction' });
 
 const WITH_THE = new Set(['sun', 'moon']);
-
-type Part = SearchSentenceFragment;
 
 const text = (t: string): Part => ({ kind: 'text', text: t });
 
@@ -172,6 +170,7 @@ export function buildSearchSentence({
     (v) => lower(label('elements', v)),
     ' element',
   );
+  listClause('in the colour ', 'colors', picked(filter.colors), OR, (v) => v);
 
   if (filter.toxic === 'toxic' || filter.toxic === 'not_toxic') {
     clause(text('that are '), {
@@ -224,7 +223,7 @@ export function buildSearchSentence({
   if (admin && (filter.reviewed === 'reviewed' || filter.reviewed === 'needs_review')) {
     flagClause(
       'reviewed',
-      filter.reviewed === 'reviewed' ? 'reviewed by a curator' : 'needing review',
+      filter.reviewed === 'reviewed' ? 'reviewed by a Curator' : 'needing review',
       filter.reviewed,
     );
   }

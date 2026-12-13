@@ -9,6 +9,7 @@ import { GraphQLClientError, StaleWriteError } from './graphql-client-error';
 import { failureMessage } from './graphql-failure';
 import { reportLeaving } from './navigation/store';
 import type { VariablesArg } from './types';
+import type { GraphQLBody } from './graphql-client-types';
 
 // The browser's half of the API: a fetch wrapper and TanStack Query, with no second cache. Server components
 // read through services (claude-docs/graphql/client.md, "The client").
@@ -19,8 +20,6 @@ const ENDPOINT = '/api/graphql';
 const STALE_TIME_MS = 30_000;
 
 const MAX_RETRIES = 2;
-
-type GraphQLBody<TResult> = { data?: TResult | null; errors?: readonly GraphQLFormattedError[] };
 
 /** A full navigation, since the paused page sits outside the coven's layout. */
 function leaveIfCovenPaused(errors: readonly GraphQLFormattedError[] | undefined): void {
@@ -119,15 +118,18 @@ export function useRefusableMutation<Variables = void, Result = unknown>({
   request,
   onDone,
   onRefused,
+  fallback,
 }: {
   request: (variables: Variables) => Promise<Result>;
   onDone: (result: Result, variables: Variables) => void;
   onRefused: (message: string) => void;
+  /** The sentence when the request got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
 }): { run: (variables: Variables) => void; pending: boolean; reset: () => void } {
   const write = useMutation({
     mutationFn: request,
     onSuccess: onDone,
-    onError: (error) => onRefused(failureMessage(error)),
+    onError: (error) => onRefused(failureMessage(error, fallback)),
   });
   return {
     run: (variables) => write.mutate(variables),

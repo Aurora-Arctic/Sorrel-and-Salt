@@ -34,3 +34,9 @@ export interface StepRowProps {
   className?: string;
   style?: CSSProperties;
 }
+
+export interface Values {
+  quantity: string;
+  unit: string;
+  body: string;
+}

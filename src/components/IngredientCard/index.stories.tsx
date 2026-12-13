@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
@@ -12,8 +12,7 @@ import type { SafetyVariant } from '../SafetyNote/types';
 import DetailsLink from '../IngredientEntry/details-link';
 import { detailsHeading } from '../IngredientEntry/details';
 import { route } from '../../../.storybook/route';
-
-type Story = StoryObj<{ onUse: () => void; onRestock: () => void; lastPressed: string }>;
+import type { Story } from './types';
 
 const VARIANTS: SafetyVariant[] = [
   { form: 'dried leaf', formChoice: { group: { icon: 'botanical' } }, safetyNotes: '' },

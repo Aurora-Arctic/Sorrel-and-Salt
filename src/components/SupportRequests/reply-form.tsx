@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { notDone, REPLY_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { ChoiceChip } from '../FacetPanel/choice-chip';
 import { SwitchField } from '../Field';
@@ -10,11 +11,12 @@ import Until from '../LocalTime/until';
 import Notice from '../Notice';
 import SupportReplyShell from './reply-shell';
 import { useSupportAction } from './use-support-action';
+import type { Mode } from './types';
+
+export const NOTE_NOT_ADDED = notDone('The note', 'added');
 
 // Reply on a request, or an internal note nobody is mailed; it opens on Internal Note so a reply is always chosen. A
 // reply to a timed-out sender asks first, since they cannot answer until the time-out ends.
-
-type Mode = 'reply' | 'note';
 
 const MODES = [
   {
@@ -79,6 +81,7 @@ const ReplyForm = ({
                 waitingOnSender: canWait && waiting,
               }),
         note ? 'Note added.' : 'Reply sent.',
+        note ? NOTE_NOT_ADDED : REPLY_NOT_SENT,
       )
     ) {
       setBody('');
@@ -101,9 +104,8 @@ const ReplyForm = ({
       failure={failure}
       label={note ? 'Your Note' : 'Your Reply'}
       required
-      placeholder={
-        note ? 'Write a note for staff' : 'Write a reply. The sender is emailed that one is waiting'
-      }
+      placeholder={note ? 'Staff Note' : 'Write a Reply'}
+      hint={note ? undefined : 'The sender is emailed that a reply is waiting.'}
       submitLabel={note ? 'Add Note' : 'Reply'}
       busyLabel={note ? 'Adding' : 'Replying'}
       above={

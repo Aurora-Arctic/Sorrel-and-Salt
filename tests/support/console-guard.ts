@@ -1,11 +1,5 @@
 import { afterEach, beforeEach } from 'vitest';
-
-// The `dom` project fails a test that logs a console error or warning it did not declare (installed by
-// setup-dom.ts). The console methods are replaced by hand, not spied: `vi.restoreAllMocks()` would switch a
-// spy guard off, and a test's own spy would restore to this wrapper rather than the bare console.
-
-type Level = 'error' | 'warn';
-type Declaration = { level: Level; pattern: RegExp; matched: boolean };
+import type { Level, Declaration } from './types';
 
 const levels: Level[] = ['error', 'warn'];
 const originals = {} as Record<Level, (...args: unknown[]) => void>;

@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactNode, useState } from 'react';
 import PasswordField from '.';
 import type { PasswordPurpose } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Forms / Password Field',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const Field = ({
   purpose,

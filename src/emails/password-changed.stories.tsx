@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import EmailPreview, { WORKSHOP_ORIGIN } from '../../.storybook/EmailPreview';
 import { passwordChangedMessage } from './password-changed';
 import type { PasswordChange } from './types';
+import type { StateStory as Story } from './types';
 
 const meta = {
   title: 'Emails / Password Changed',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const preview = (how: PasswordChange) => () =>
   passwordChangedMessage({

@@ -1,4 +1,4 @@
-import type { FieldFormat, FieldMask } from './formats';
+import type { FieldFormat, FieldMask } from './types';
 import type { GroupColorColumn } from './types';
 
 // WCAG 2.1 contrast for the floor a category group's colours are held to on write: each against the harder of its theme's two surfaces, as a chip's label

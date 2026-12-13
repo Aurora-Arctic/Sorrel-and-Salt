@@ -171,6 +171,12 @@ export const CATEGORIES: SeedCategory[] = [
     description:
       'Holding authority well: being followed, being respected, and deciding for others.',
   },
+  {
+    name: 'Power',
+    group: 'Prosperity & Work',
+    description:
+      'Strength of your own: the force to act, to hold your ground, and to be reckoned with.',
+  },
 
   // Love & connection
   {
@@ -227,6 +233,11 @@ export const CATEGORIES: SeedCategory[] = [
     name: 'Trust',
     group: 'Love & Connection',
     description: 'Relying on another person, and being someone who can be relied on.',
+  },
+  {
+    name: 'Influence',
+    group: 'Love & Connection',
+    description: 'Making a particular person favourable or trusting towards you.',
   },
   {
     name: 'Relationships',
@@ -474,6 +485,11 @@ export const CATEGORIES: SeedCategory[] = [
     name: 'Invisibility',
     group: 'Craft & Change',
     description: 'Passing unseen, or hiding a thing from sight.',
+  },
+  {
+    name: 'Hexing',
+    group: 'Craft & Change',
+    description: 'Laying a curse or ill-wishing on a person, a household, or a thing.',
   },
 
   // Practice & place

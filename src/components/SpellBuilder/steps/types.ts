@@ -1,3 +1,5 @@
+import type { QuickLookCoven } from '../types';
+
 import type { ComboboxOption } from '../../Combobox/types';
 import type { FormGroupIcon } from '@/modules/vocabulary/schema/form-group-icons';
 import type { Unit } from '@/modules/ingredients/schema/units';
@@ -81,3 +83,43 @@ export interface StepJar {
   quantity: number | null;
   threshold: number | null;
 }
+
+export interface StepPickerProps {
+  workspaceId: string;
+  oneOffs: ReadonlySet<string>;
+  onAdd: (step: SpellStepValue) => void;
+}
+
+export interface BuilderStepRowProps {
+  id: string;
+  index: number;
+  step: SpellStepValue;
+  open: boolean;
+  onToggle: () => void;
+  onRemove: () => void;
+  look?: QuickLookCoven;
+}
+
+export type StepSupply =
+  | { kind: 'one-off' }
+  // No jar of this form is told apart from an empty one: the entry page draws it dashed, not red.
+  | { kind: 'no-jar' }
+  | { kind: 'out'; jar: StepJar }
+  | { kind: 'short'; held: number; unit: Unit }
+  /** The step's amount cannot be set against the jar's, so no verdict is given. */
+  | { kind: 'units-differ' }
+  | { kind: 'low'; jar: StepJar };
+
+export type SupplyInput = Pick<SpellStepValue, 'name' | 'ingredientId' | 'variantId' | 'jar'> & {
+  quantity: string;
+  unit: string;
+};
+
+export type NeedInput = Pick<SupplyInput, 'quantity' | 'unit'>;
+
+export type JarRow = {
+  unit: string | null;
+  quantityOnHand: number | null;
+  lowStockThreshold: number | null;
+  variant: { id: string };
+};

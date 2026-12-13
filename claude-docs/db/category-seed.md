@@ -1,7 +1,7 @@
 ## The category seed
 
 `src/db/seed/categories.ts` seeds DESIGN.md §6: eight `category_groups` rows,
-then the 101 `categories` that point at them. **It is not a scenario.**
+then the 104 `categories` that point at them. **It is not a scenario.**
 `minimal` leaves the compendium empty by definition and `standard` consumes what this writes.
 `npm run db:seed:categories` runs it; that is `scripts/db-seed.ts` with a
 `categories` argument rather than a script of its own, because the client

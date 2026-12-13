@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { Route } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { cardCategories, GRIMOIRE_CATEGORIES } from '../../../.storybook/grimoire-fixtures';
@@ -12,12 +12,12 @@ import { slugify } from '../../lib/slugify';
 import GrimoireList from '.';
 import { GRIMOIRE_PARAMS } from './params';
 import type { GrimoireFacets, GrimoireListFilter, GrimoireListProps, GrimoireSpell } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Grimoire List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const COVEN = '/coven/fixture-coven/grimoire';
 const SPELLS_PATH = route('/coven/fixture-coven/grimoire');
@@ -49,6 +49,14 @@ const FACETS: GrimoireFacets = {
     { value: 'user-a', label: 'Testa Owner', count: 4 },
     { value: 'user-b', label: 'Mocka Member', count: 2 },
   ],
+  celestialBodies: [{ value: 'Testmars', label: 'Testmars', count: 1 }],
+  zodiac: [{ value: 'Testaries', label: 'Testaries', count: 1 }],
+  deities: [
+    { value: 'testhecate-testgreek', label: 'Testhecate', group: 'Testgreek', count: 2 },
+    { value: 'typed:Testmars', label: 'Testmars', count: 1 },
+  ],
+  elements: [{ value: 'fire', label: 'Fire', count: 2 }],
+  colors: [{ value: 'Testred', label: 'Testred', count: 1 }],
 };
 
 const spell = (

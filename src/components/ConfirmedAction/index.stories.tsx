@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import ConfirmedAction from '.';
+import type { Story } from '../types';
 
 // Render-only; behaviour is asserted in tests/components/ConfirmedAction. The write
 // resolves at once, so the workshop shows the idle row and opens the modal on a press.
@@ -7,7 +8,6 @@ const meta = {
   title: 'Admin / Confirmed Action',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 export const Idle: Story = {
   render: () => (

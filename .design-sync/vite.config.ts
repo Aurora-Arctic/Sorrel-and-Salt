@@ -10,7 +10,7 @@ import base from '../vite.components.config';
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const stub = here('./next-navigation.ts');
 
-export default mergeConfig(base, {
+const config = mergeConfig(base, {
   // The design sync's alias for `next/navigation` (see next-navigation.ts).
   resolve: { alias: { 'next/navigation': stub } },
   build: {
@@ -19,11 +19,20 @@ export default mergeConfig(base, {
     rollupOptions: {
       // The base config keeps every `next/*` import external, and Rollup asks `external`
       // before the alias runs, so `next/navigation` must be let through here or the alias
-      // never applies. Everything else is external exactly as in the base config.
+      // never applies. The two CommonJS packages tiptap reaches call `require("react")`, which
+      // an ES chunk cannot run; kept external, the converter's esbuild bundles them against the
+      // shared React. Everything else is external exactly as in the base config.
       external: (id: string) =>
         id !== 'next/navigation' &&
         (/^(react|react-dom|react-hook-form|downshift|zod|server-only)(\/|$)/.test(id) ||
+          /^(use-sync-external-store|react-compiler-runtime)(\/|$)/.test(id) ||
           /^next(\/|$)/.test(id)),
     },
   },
 });
+
+// The base `tokens` entry imports the app's globals.scss, which Storybook never loads; its
+// unscoped `body p`, `body .eyebrow` rules landed after the component sheets and outranked them.
+delete config.build.lib.entry.tokens;
+
+export default config;

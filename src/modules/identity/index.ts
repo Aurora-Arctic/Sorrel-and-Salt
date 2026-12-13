@@ -10,6 +10,7 @@ export * from './services/editor-names';
 export * from './services/email';
 export * from './services/invitation-acceptance';
 export * from './services/invitation-cards';
+export * from './services/keeper-users-page';
 export * from './services/name';
 export * from './services/password';
 export * from './services/privilege-changes';
@@ -21,8 +22,10 @@ export * from './services/provisional-expiry';
 export { scheduleAccountNotice } from './services/account-notice-start';
 export { scheduleSecretLinkMail } from './services/secret-link-start';
 export * from './services/received-invitations';
+export * from './services/second-factor';
 export * from './services/sign-in-lockout';
 export * from './services/site-admin';
+export * from './services/support-assignees';
 export * from './services/terms';
 export * from './services/user-list';
 export * from './services/user-role';
@@ -56,11 +59,19 @@ export type {
   InvitationRefusal,
   InvitationSender,
   InvitationStanding,
+  KeeperNamedPerson,
+  KeeperOpenedUser,
+  KeeperSanctionEntry,
+  KeeperUserCoven,
+  KeeperUserRow,
+  KeeperUsersPage,
+  KeeperUsersQuery,
   PasswordSetter,
   PrimaryAdminOutcome,
   PrivilegeChangeFilter,
   PrivilegeChangeRow,
   ReceivedInvitation,
+  SanctionRow,
   SignInProfile,
   UserAccessPauseRow,
   UserFilter,

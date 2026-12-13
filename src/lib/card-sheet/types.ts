@@ -1,5 +1,5 @@
 import type { PDFFont, PDFOperator, PDFRef } from 'pdf-lib';
-import type { CardFonts, FontKey, PictureItem, TextItem } from '../invitation-cards/layout';
+import type { CardFonts, FontKey, PictureItem, TextItem } from '../invitation-cards/types';
 
 export interface Rect {
   x: number;

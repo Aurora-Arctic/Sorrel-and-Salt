@@ -1,9 +1,9 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Melia azedarach
 toxic: true
-safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
+safetyNotes: Cunningham marks it Poison, meaning never to be used internally or on the skin. Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association says the whole plant is reported to be toxic, the fruit most of all, and that eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
 elements:
   - earth
 celestialBodies:
@@ -26,7 +26,9 @@ categories:
 references:
   - source: cunningham-herbs
     locator: under "China Berry"
-    nameBasis: unresolved
+    nameBasis: resolved
+    headedAs: China Berry (Melia azederach)
+    resolvedBy: wikipedia-melia-azedarach
     supports:
       - canonicalName
       - nomenclature
@@ -72,7 +74,9 @@ variants:
     references:
       - source: cunningham-herbs
         locator: under "China Berry"
-        nameBasis: unresolved
+        nameBasis: resolved
+        headedAs: China Berry (Melia azederach)
+        resolvedBy: wikipedia-melia-azedarach
         supports:
           - form
           - description
@@ -88,7 +92,7 @@ variants:
   - form: Bark
     description: Kynes sells cut dried bark.
     toxic: true
-    safetyNotes: Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association lists dizziness, headache, nausea, vomiting, drowsiness and abdominal pain as side effects of the bark or root bark.
+    safetyNotes: Kynes says all parts of the plant are toxic if ingested. The American Herbal Products Association lists dizziness, headache, nausea, vomiting, drowsiness, and abdominal pain as side effects of the bark or root bark.
     references:
       - source: kynes-plants
         locator: under "Chinaberry"
@@ -108,23 +112,18 @@ variants:
   - form: Fruit
     description: The American Herbal Products Association describes the fruit, which it names as the most toxic part of the plant.
     toxic: true
-    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations and muscle spasms.
+    safetyNotes: The American Herbal Products Association says the fruit is the most toxic part, and eating six to eight fresh fruits may cause dizziness, vomiting, diarrhoea, difficulty breathing, palpitations, and muscle spasms.
     references:
       - source: ahpa-safety
         locator: pp. 554m–556m
         nameBasis: stated
         supports:
           - form
+          - description
           - toxic
           - safetyNotes
 ---
 
 # Chinaberry
 
-Chinaberry is a deciduous tree of the mahogany family, native to Indomalaya and Australasia, and also called pride of India, bead tree, Persian lilac and Indian lilac. Cunningham, who spells the epithet "azederach", marks it Poison and uses the seeds as luck charms and carries them to bring a change into your life. Kynes gives earth, Taurus and Saturn, and the powers of banishing, change and healing. In India the tree was seen as the female counterpart to the Bodhi tree, and strings of the seeds hung in doorways to ward off illness. She has you hold a bead necklace while you meditate on healing. Every part of the plant is toxic, the fruit most of all.
-
-#### Questions for the Curator
-
-<!-- audit:cunningham-herbs:China Berry -->
-
-Does cunningham-herbs under "China Berry", cited on the entry, describe Melia azedarach alone? The heading spells the epithet "azederach", which is not the accepted spelling of the formal name. Settle it as `stated` or `resolved` from the source, or replace the citation.
+Chinaberry is a deciduous tree of the mahogany family, native to Indomalaya and Australasia, and also called pride of India, bead tree, Persian lilac, and Indian lilac. Cunningham, who spells the epithet "azederach", marks it Poison. He uses the seeds as luck charms and carries them to bring a change into the carrier's life. Kynes gives earth, Taurus, and Saturn, and the powers of banishing, change, and healing. In India the tree was seen as the female counterpart to the Bodhi tree, and strings of the seeds hung in doorways to ward off illness. She has a bead necklace held during meditation on healing. Every part of the plant is toxic, the fruit most of all.

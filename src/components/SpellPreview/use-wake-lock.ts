@@ -1,15 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-// 'idle': not asked for; 'held': the screen is kept on; 'dropped': the browser took it back (tab hidden) and it is
-// asked for again on return; 'off': turned off by the person; 'asking': turned on again, unanswered; 'failed':
-// refused, nothing to show.
-type WakeLockStatus = 'idle' | 'held' | 'dropped' | 'off' | 'asking' | 'failed';
-
-export type WakeLock = {
-  shown: boolean;
-  held: boolean;
-  toggle: () => void;
-};
+import type { WakeLockStatus, WakeLock } from './types';
 
 // Keeps the screen on while `active` (the Screen Wake Lock API, past the browser floor on some engines, so
 // a pure enhancement behind an `in` check). The browser drops the lock when the tab is hidden, so it is

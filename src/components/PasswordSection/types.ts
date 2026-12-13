@@ -9,3 +9,9 @@ export interface PasswordSectionProps {
 export interface TwoFactorSettingsProps {
   enabled: boolean;
 }
+
+export interface Refusal {
+  alert?: string;
+  current?: string;
+  chosen?: string;
+}

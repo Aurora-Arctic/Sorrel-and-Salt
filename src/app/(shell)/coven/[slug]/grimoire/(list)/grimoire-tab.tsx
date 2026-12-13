@@ -2,7 +2,7 @@ import { covenPath } from '@/lib/coven-path';
 import type { Route } from 'next';
 import { lookHrefOf } from '@/components/GrimoireList/recipe-href';
 import type { ReactElement } from 'react';
-import { readCategories } from '@/app/compendium-reads';
+import { readCategories, readDeities } from '@/app/compendium-reads';
 import GrimoireList from '@/components/GrimoireList';
 import Notice from '@/components/Notice';
 import DetailsDialog from '@/components/IngredientEntry/details-dialog';
@@ -13,7 +13,10 @@ import SpellDialog from '@/components/SpellBuilder/spell-dialog';
 import { GRIMOIRE_PARAMS, VISIBILITIES, VISIBILITY_LABELS } from '@/components/GrimoireList/params';
 import type { GrimoireFacets, GrimoireListFilter } from '@/components/GrimoireList/types';
 import { NEW, opensNewSpell } from '@/components/AppShell/add-href';
-import { single } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
+import { SearchCutProvider } from '@/components/Field/search-cut';
+import { capitalise, titleCase } from '@/lib/text';
+import { typedPickName } from '@/lib/typed-deity';
 import { pagerHrefs, withParam } from '@/lib/list-href';
 import { readPageCursors } from '@/lib/numbered-page';
 import { requireCovenMembership } from '@/lib/request-session';
@@ -35,23 +38,54 @@ import { viewedDetailsOf } from '../../ingredients/viewed-details';
 // each page whole. Dialogs: claude-docs/design-decisions/grimoire.md, "The spell builder is a modal".
 const editHrefOf = (closeHref: Route, id: string): Route => withParam(closeHref, 'edit', id);
 
-/**
- * The four facets' choices from their counts. A picked moon phase or day no spell holds is still
- * offered at 0 and keeps its chip; Visibility is the fixed pair, always shown.
- */
+const slugWords = (slug: string) => titleCase(slug.replace(/-/g, ' '));
+
+async function unheldDeityNames(
+  picked: readonly string[],
+  found: readonly { value: string }[] = [],
+): Promise<ReadonlyMap<string, string>> {
+  const held = new Set(found.map(({ value }) => value.toLowerCase()));
+  const wanted = picked.some(
+    (pick) => typedPickName(pick) === null && !held.has(pick.toLowerCase()),
+  );
+  if (!wanted) return new Map();
+  const deities = await readDeities();
+  return new Map(deities.map(({ slug, name }) => [slug, name]));
+}
+
+/** A pick no spell holds under the other filters is still offered at 0, compared ignoring capitals. */
 function facetsOf(
   filter: GrimoireListFilter,
   counts: Awaited<ReturnType<typeof readGrimoireFacetCounts>>,
+  deityNames: ReadonlyMap<string, string>,
 ): GrimoireFacets {
-  const texts = (picked: readonly string[], found: readonly { value: string; count: number }[]) => {
+  const choices = (
+    picked: readonly string[],
+    found: readonly { value: string; count: number }[] = [],
+    label: (value: string) => string = (value) => value,
+  ) => {
     const held = new Set(found.map(({ value }) => value.toLowerCase()));
     return [
-      ...found.map(({ value, count }) => ({ value, label: value, count })),
+      ...found.map(({ value, count }) => ({ value, label: label(value), count })),
       ...picked
         .filter((value) => !held.has(value.toLowerCase()))
-        .map((value) => ({ value, label: value, count: 0 })),
+        .map((value) => ({ value, label: label(value), count: 0 })),
     ];
   };
+  const texts = (picked: readonly string[], found?: readonly { value: string; count: number }[]) =>
+    choices(picked, found);
+  const deityLabel = (pick: string) =>
+    typedPickName(pick) ?? deityNames.get(pick) ?? slugWords(pick);
+  const deityRows = counts.deities ?? [];
+  const deities = [
+    ...deityRows.map(({ value, name, tradition, count }) => ({
+      value,
+      label: name,
+      count,
+      ...(tradition && { group: tradition }),
+    })),
+    ...choices(filter.deities, deityRows, deityLabel).filter(({ count }) => count === 0),
+  ];
   const visible = new Map(counts.visibilities.map(({ value, count }) => [value, count]));
   return {
     moonPhases: texts(filter.moonPhases, counts.moonPhases),
@@ -62,6 +96,11 @@ function facetsOf(
       count: visible.get(value) ?? 0,
     })),
     makers: counts.makers,
+    celestialBodies: texts(filter.celestialBodies, counts.celestialBodies),
+    zodiac: texts(filter.zodiac, counts.zodiacSigns),
+    deities,
+    elements: choices(filter.elements, counts.elements, capitalise),
+    colors: texts(filter.colors, counts.colors),
   };
 }
 
@@ -91,7 +130,11 @@ export async function grimoireTab({
     count: counts.get(category.id) ?? 0,
   }));
 
-  const facets = facetsOf(filter, facetCounts);
+  const facets = facetsOf(
+    filter,
+    facetCounts,
+    await unheldDeityNames(filter.deities, facetCounts.deities),
+  );
 
   const role = membership.role;
   const adding = query[NEW];
@@ -141,40 +184,42 @@ export async function grimoireTab({
           <strong>{deleted}</strong> was deleted.
         </Notice>
       )}
-      <GrimoireList
-        path={path}
-        workspaceId={workspace.id}
-        covenSlug={workspace.slug}
-        status={status}
-        spells={page.spells.map((spell) => ({
-          ...spell,
-          lookHref: lookHrefOf(closeHref, spell.id),
-          ...(canUpdate && { editHref: editHrefOf(closeHref, spell.id) }),
-          ...(recorder &&
-            spell.status === 'complete' && {
-              recordWorking: { workspaceId: workspace.id, recorder },
+      <SearchCutProvider cut={searchOf(query.query).cut}>
+        <GrimoireList
+          path={path}
+          workspaceId={workspace.id}
+          covenSlug={workspace.slug}
+          status={status}
+          spells={page.spells.map((spell) => ({
+            ...spell,
+            lookHref: lookHrefOf(closeHref, spell.id),
+            ...(canUpdate && { editHref: editHrefOf(closeHref, spell.id) }),
+            ...(recorder &&
+              spell.status === 'complete' && {
+                recordWorking: { workspaceId: workspace.id, recorder },
+              }),
+            ...((canCreate || canDelete) && {
+              more: {
+                workspaceId: workspace.id,
+                covenSlug: workspace.slug,
+                deletedHref: deletedHrefOf(spell.title),
+                canDuplicate: canCreate,
+                canDelete,
+              },
             }),
-          ...((canCreate || canDelete) && {
-            more: {
-              workspaceId: workspace.id,
-              covenSlug: workspace.slug,
-              deletedHref: deletedHrefOf(spell.title),
-              canDuplicate: canCreate,
-              canDelete,
-            },
-          }),
-        }))}
-        filter={filter}
-        categories={counted}
-        facets={facets}
-        position={page.position}
-        cursor={{ after, before }}
-        total={page.totalCount}
-        canCreate={canCreate}
-        {...pagerHrefs(page.pageInfo, (cursor) =>
-          GRIMOIRE_PARAMS.href(path, filter, { ...cursor }),
-        )}
-      />
+          }))}
+          filter={filter}
+          categories={counted}
+          facets={facets}
+          position={page.position}
+          cursor={{ after, before }}
+          total={page.totalCount}
+          canCreate={canCreate}
+          {...pagerHrefs(page.pageInfo, (cursor) =>
+            GRIMOIRE_PARAMS.href(path, filter, { ...cursor }),
+          )}
+        />
+      </SearchCutProvider>
       <SpellDialog
         workspaceId={workspace.id}
         covenSlug={workspace.slug}

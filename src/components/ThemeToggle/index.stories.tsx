@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import ThemeToggle from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Layout / Theme Toggle',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const defaultNode = <ThemeToggle />;
 

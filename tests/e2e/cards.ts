@@ -1,9 +1,12 @@
 import type { Page } from '@playwright/test';
+import { shortDayInZone } from '@/lib/utc';
 
+// As the cards table prints a new batch's expiry.
 export function defaultExpiryDay(now = new Date()): string {
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 90))
-    .toISOString()
-    .slice(0, 10);
+  return shortDayInZone(
+    new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 90)),
+    'UTC',
+  );
 }
 
 // Start it before pressing Mint Cards; the tokens are answered this once.

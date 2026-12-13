@@ -6,7 +6,6 @@ import { settled } from '../../lib/auth-call';
 import BusyButton from '../BusyButton';
 import { useGuardedAction } from '../ClickFeedback/use-guarded-action';
 import type { ImpersonationBannerProps } from './types';
-import './index.scss';
 import { reportLeaving } from '../../lib/navigation';
 
 // The way out, on every page while a session is an impersonation. It cannot live in the
@@ -17,7 +16,7 @@ import { reportLeaving } from '../../lib/navigation';
 // admin's again, and every server component must read it afresh.
 const RETURN_TO = '/keepers/users';
 
-const STOP_FAILED = "Impersonation didn't stop. Please try again, or sign out to end it.";
+export const STOP_FAILED = 'Impersonation did not stop. Try again, or sign out to end it.';
 
 // The banner's height, published on the root for the top inset, which counts
 // it only on a touch screen, where the banner sits in the page's flow

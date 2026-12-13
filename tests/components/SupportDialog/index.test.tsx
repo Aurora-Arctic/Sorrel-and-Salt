@@ -2,10 +2,12 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpResponse } from 'msw/http';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupportDialogStateQuery } from '@/gql/graphql';
-import { graphqlLink, mockGraphQLQuery } from '../../support/msw/graphql';
+import { graphqlLink, mockGraphQLNoAnswer, mockGraphQLQuery } from '../../support/msw/graphql';
+import { SUPPORT_FORM_NOT_LOADED } from '@/components/SupportDialog';
 import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import type { Answer } from './types';
 
 const search = vi.fn<() => string>();
 vi.mock('next/navigation', async () => ({
@@ -16,8 +18,6 @@ vi.mock('next/navigation', async () => ({
 }));
 
 const { default: SupportDialog } = await import('@/components/SupportDialog');
-
-type Answer = SupportDialogStateQuery['supportDialogState'];
 
 function answer(state: Answer): void {
   mockGraphQLQuery<SupportDialogStateQuery>('SupportDialogState', () => ({
@@ -58,6 +58,18 @@ describe('SupportDialog', () => {
     expect(within(dialog).queryByRole('radio')).toBeNull();
     expect(await within(dialog).findByRole('radio', { name: /^Bug/ })).toBeChecked();
   });
+
+  // A read that never reached the server is asked twice more, a second and then two apart, before it fails.
+  it('says the support form was not loaded when its state got no answer', async () => {
+    mockGraphQLNoAnswer('SupportDialogState');
+    search.mockReturnValue('support=bug');
+    open();
+    const dialog = screen.getByRole('dialog', { name: 'Contact Support' });
+    expect(await within(dialog).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
+      SUPPORT_FORM_NOT_LOADED,
+    );
+    expect(within(dialog).queryByRole('radio')).toBeNull();
+  }, 10_000);
 
   it('links Search Help before the form, so an answer can be looked for first', async () => {
     search.mockReturnValue('support=question');

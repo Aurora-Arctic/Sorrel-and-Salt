@@ -1,8 +1,8 @@
 import 'server-only';
 import { findStandingSupportTimeoutByAddress, withAudit } from '../../../db/repository';
 import { Forbidden, RateLimited } from '../../../lib/errors';
-import type { Session } from '../../../lib/session';
 import { SIGNED_OUT_SENDER_ID } from '../../../lib/support-sender';
+import { userSession } from '../../../lib/session-builder';
 import { addressCountKey, clientCountKey } from '../../../lib/send-count-key';
 import { parseInput } from '../../../lib/validation';
 import { mintSupportViewToken } from './view-link';
@@ -26,7 +26,7 @@ import {
 export { SIGNED_OUT_ADDRESS_LIMIT, SIGNED_OUT_IP_LIMIT, SIGNED_OUT_WINDOW_SECONDS };
 
 /** Who counts a signed-out send: the seeded signed-out sender, which holds no seat, so it can read and write nothing else. */
-const SIGNED_OUT_SESSION: Session = { userId: SIGNED_OUT_SENDER_ID, role: 'user' };
+const SIGNED_OUT_SESSION = userSession(SIGNED_OUT_SENDER_ID);
 
 /**
  * Files a support request from a visitor who is not signed in, written as the seeded signed-out sender with the visitor's

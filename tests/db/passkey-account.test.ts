@@ -3,11 +3,13 @@ import postgres from 'postgres';
 import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader, signIn as signInThrough } from '../support/oauth';
 import { importAuth } from '../support/auth-module';
+import { isSignedIn } from '../support/password';
 import { softKey } from '../support/passkey-authenticator';
 import { enrol } from '../support/passkey';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
 import { ORIGIN } from '../support/constants';
+import { requiredDelay } from '../support/waits';
 
 // Passkey management (@story-74) through Better Auth's real endpoints: an account renames and removes its own passkeys, no other's, and
 // never the last way it has to sign in (claude-docs/auth/plugins.md, "Passkeys").
@@ -88,7 +90,10 @@ async function waitingOnLocks(count: number): Promise<void> {
     `;
     if (waiting >= count) return;
     if (Date.now() > deadline) throw new Error(`${waiting} of ${count} connections reached a lock`);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await requiredDelay(
+      20,
+      'the pause between two reads of pg_stat_activity, which has no event to wait on',
+    );
   }
 }
 
@@ -218,5 +223,23 @@ describe('the last way in', () => {
 
     expect((await remove(owner.session, owner.passkeyId)).ok).toBe(false);
     expect(await passkeysOf(owner.id)).toHaveLength(1);
+  });
+});
+
+describe('removing a passkey', () => {
+  it('ends every other session of the account and keeps the one that removed it', async () => {
+    const owner = await accountWithPasskey(OWNER);
+    const other = await account(OWNER);
+    // The preconditions: two distinct sessions of the one account, both live before the removal.
+    expect(other.id).toBe(owner.id);
+    expect(other.session).not.toBe(owner.session);
+    expect(await isSignedIn(auth, owner.session)).toBe(true);
+    expect(await isSignedIn(auth, other.session)).toBe(true);
+
+    expect((await remove(owner.session, owner.passkeyId)).status).toBe(200);
+    expect(await passkeysOf(owner.id)).toEqual([]);
+
+    expect(await isSignedIn(auth, other.session)).toBe(false);
+    expect(await isSignedIn(auth, owner.session)).toBe(true);
   });
 });

@@ -1,10 +1,11 @@
 import { type SQL, and, eq, inArray } from 'drizzle-orm';
-import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core';
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { categories } from '../../modules/vocabulary/schema/categories';
 import type { deities } from '../../modules/vocabulary/schema/deities';
 import { existsByKey, existsIn, forIds } from './select';
 import type { AggregateJoin } from './types';
 import { inLiveGroup } from './vocabularies';
+import type { CategoryLink } from './types';
 
 /**
  * The curated row a link's `column` names is live, and so is its group: what the facets' join to the same row reads, so a value the facets count at nothing lists nothing.
@@ -16,16 +17,6 @@ export function pointsLive(
 ): SQL {
   return existsByKey(vocabulary, vocabulary.id, column, inLiveGroup(vocabulary));
 }
-
-type CategoryLink = {
-  table: PgTable;
-  owner: AnyPgColumn;
-  category: AnyPgColumn;
-  /** The id the link's owner column must equal: the outer row's. */
-  outer: AnyPgColumn;
-  /** A further term every carrying link must meet. */
-  also?: SQL | undefined;
-};
 
 /**
  * The category filter, shared by the ingredient and spell lists: under `all` one correlated `EXISTS` per id, so a row carries every one; under `any` a single `EXISTS` over the list.

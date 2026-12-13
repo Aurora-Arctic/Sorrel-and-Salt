@@ -5,7 +5,7 @@ import HelpArticleView from '@/components/HelpArticleView';
 import { helpArticleProps } from '@/lib/help-article-props';
 import { linkTo } from '@/lib/help-pages';
 import { orNotFound } from '@/lib/or-not-found';
-import { requireCuratorSession } from '@/lib/request-session';
+import { requireStaffHelpSession } from '@/lib/request-session';
 import { readStaffHelpArticle } from '@/modules/help';
 
 export const metadata: Metadata = noIndexMetadata('Staff Help');
@@ -15,7 +15,7 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string; child: string }>;
 }) {
-  const session = await requireCuratorSession();
+  const session = await requireStaffHelpSession();
   const { slug, child } = await params;
   const found = await orNotFound(() => readStaffHelpArticle(session, child));
   if (found.kind !== 'article' || found.audience === 'public' || found.parentSlug !== slug) {

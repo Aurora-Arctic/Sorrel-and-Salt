@@ -1,7 +1,7 @@
-import { and, eq, gt, inArray, isNotNull, like, not, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, not, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { workspaceMembers, workspaces } from '../../modules/coven/schema/workspaces';
-import { accounts, passkeys, verifications } from '../../modules/identity/schema/auth';
+import { accounts, passkeys } from '../../modules/identity/schema/auth';
 import { userPrivilegeChanges } from '../../modules/identity/schema/user-privilege-changes';
 import { users } from '../../modules/identity/schema/users';
 import { userAccessPauses } from '../../modules/identity/schema/user-access-pauses';
@@ -9,7 +9,7 @@ import { supportTimeouts } from '../../modules/support/schema/support-timeouts';
 import type { SiteAdmin } from '@/modules/identity';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../lib/types';
 import { findMany, findPage, findPageCount } from './finders';
-import { newestFirst, notSoftDeleted } from './predicates';
+import { containsText, newestFirst, notSoftDeleted } from './predicates';
 import { existsByKey, selectFrom, whenIds } from './select';
 import { nameOrEmailHolds, notStandIn } from './user-filters';
 import { timeoutStands } from './support';
@@ -189,6 +189,8 @@ function userArms({
   query,
   awaitingApproval,
   role,
+  roles,
+  nameQuery,
   timedOut,
   paused,
   unpaused,
@@ -197,6 +199,8 @@ function userArms({
     query ? nameOrEmailHolds(query) : undefined,
     awaitingApproval ? eq(users.canCreateWorkspace, false) : undefined,
     role ? eq(users.role, role) : undefined,
+    roles ? inArray(users.role, roles) : undefined,
+    nameQuery ? containsText(users.name, nameQuery) : undefined,
     // Semi-joins by the column reads' own test, so the filter and the marks agree and paging stays in SQL.
     timedOut
       ? existsByKey(supportTimeouts, supportTimeouts.userId, users.id, timeoutStands)
@@ -231,33 +235,6 @@ export async function findHoldsPasskey(userId: string): Promise<boolean> {
   );
   return rows.length > 0;
 }
-
-/**
- * The token of this user's newest unexpired reset link, as Better Auth stores it in `verifications`, or `undefined`. Read by
- * the reset and lockout mails' step when it sends, so the job's run never carries the token.
- */
-export async function findNewestResetToken(
-  userId: string,
-  now: Date = new Date(),
-): Promise<string | undefined> {
-  const rows = await selectFrom(
-    verifications,
-    and(
-      notSoftDeleted(verifications),
-      eq(verifications.value, userId),
-      like(verifications.identifier, `${RESET_IDENTIFIER_PREFIX}%`),
-      gt(verifications.expiresAt, now),
-    ),
-  );
-  const newest = rows.reduce<(typeof rows)[number] | undefined>(
-    (best, row) => (!best || row.createdAt > best.createdAt ? row : best),
-    undefined,
-  );
-  return newest?.identifier.slice(RESET_IDENTIFIER_PREFIX.length);
-}
-
-/** How Better Auth names a reset link's row in `verifications`: this, then the token. */
-const RESET_IDENTIFIER_PREFIX = 'reset-password:';
 
 export function userWrites({
   update,

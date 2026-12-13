@@ -3,7 +3,6 @@ import path from 'node:path';
 import * as fontkit from '@pdf-lib/fontkit';
 import { describe, expect, it } from 'vitest';
 import {
-  type CardFonts,
   codeColumnText,
   COLUMN,
   FRONT_PICTURE,
@@ -11,7 +10,9 @@ import {
   PX_PER_INCH,
   SHADOW_OPACITY,
 } from '@/lib/invitation-cards/layout';
-import { type CodeShadows, codeShadows } from '@/lib/invitation-cards/shadow';
+import type { CardFonts } from '@/lib/invitation-cards/types';
+import { codeShadows } from '@/lib/invitation-cards/shadow';
+import type { CodeShadows } from '@/lib/invitation-cards/types';
 import { decodePng } from '@/lib/invitation-cards/inks';
 import { inkExtent, textWidth } from '@/lib/invitation-cards/text';
 

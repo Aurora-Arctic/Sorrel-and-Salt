@@ -5,8 +5,7 @@ import { helpArticleMetadata, helpArticleProps } from '@/lib/help-article-props'
 import { helpPath } from '@/lib/help-paths';
 import { orNotFound } from '@/lib/or-not-found';
 import { readHelpArticle } from '@/modules/help';
-
-type Props = { params: Promise<{ slug: string }> };
+import type { Props } from './types';
 
 // A page for a top-level public article or guide only: a sub page has one address, under its parent's.
 async function topLevel(slug: string) {

@@ -67,6 +67,7 @@ A form with its own Save button must hold the blur flush while Save is submittin
 - **Cleared only after the server confirms** the value it holds. A change made while that save was in flight keeps the copy, since the server does not have it yet; clearing the copy when the save is sent rather than when it lands loses typing on a failure. A new row's key changes once it has an id; both copies go together.
 - **Not cleared when the form goes back to clean**, since that is the form agreeing with the server, not the server confirming. It is cleared on `reload`, because the person chose to drop their copy.
 - **`readMirror(key)` ignores a copy over a day old** and removes it, and answers `null` for nothing stored or something unreadable. Recovery (the spell builder's banner) offers the copy when its `at` is later than the row's `updatedAt`.
+- **Sign Out clears every copy on the browser**, anyone's, through `clearAllMirrors()`, which the Sign Out button and the account page's sign-in-again step call once the server has ended the session.
 - **Every access is in `try`/`catch`.** Storage can throw in a private window or with blocked site data, even on reaching `window.localStorage`. Then there is no copy, and the hook saves as before.
 
 ## `SaveStatus`
@@ -75,16 +76,16 @@ A form with its own Save button must hold the blur flush while Save is submittin
 
 **`SaveStatus`** is the line beside the form's primary action that says where the save is. Never a toast: the status describes this form and stays until the next save. Its props are the hook's `status` and `savedAt`, `draft` (say "Draft saved"), `conflictMessage` (the caller's words, so the component names no entity), `onRetry`, `onReload`, `onKeepMine`, `className`, and `conflictInto`: an element the conflict notice is put in instead of this line, so a form in a dialog can show it under the title, in view however far the form has scrolled, while the saved line stays beside Save (the spell builder and `IngredientForm` pass the modal's header note). The failure and its Retry stay beside Save, since they are about that button. With `example`, the line is a picture on a page that explains it (the help autosave widget): it draws no `<output>`, its notices take no alert role, and its time is read as text, so a help page announces nothing.
 
-| Status     | Shows                                                                                               |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| `idle`     | Nothing                                                                                             |
-| `pending`  | The last "Saved" line, if any                                                                       |
-| `saving`   | A spinner and "Saving…"                                                                             |
-| `saved`    | "Saved 2:02 pm", or "Draft saved 2:02 pm"                                                           |
-| `failed`   | A `warn` `Notice` (`role="alert"`) with "Could not save." and a Retry button, until a save succeeds |
-| `conflict` | A `warn` `Notice` with the message, Reload Latest (small outline) and Keep My Version (small quiet) |
+| Status     | Shows                                                                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `idle`     | Nothing                                                                                                                                      |
+| `pending`  | The last "Saved" line, if any                                                                                                                |
+| `saving`   | A spinner and "Saving…"                                                                                                                      |
+| `saved`    | "Saved 2:02 pm", or "Draft saved 2:02 pm"                                                                                                    |
+| `failed`   | A `warn` `Notice` (`role="alert"`) with "Could not save." (or the `failedMessage` a caller passes) and a Retry button, until a save succeeds |
+| `conflict` | A `warn` `Notice` with the message, Reload Latest (small outline) and Keep My Version (small quiet)                                          |
 
-The time is `clockTime` from `src/components/LastEdit/relative.ts`: hours and minutes on a 12-hour clock with am or pm ("2:02 pm"), in the viewer's time zone, the two joined by a no-break space (`TIME_PERIOD_SPACE`, from `src/lib/utc.ts`) so the am or pm never wraps alone.
+The time is `clockTime` from `src/lib/utc.ts`: hours and minutes on a 12-hour clock with am or pm ("2:02 pm"), in the viewer's time zone, the two joined by a no-break space (`TIME_PERIOD_SPACE`, from `src/lib/utc.ts`) so the am or pm never wraps alone.
 
 **`RecoveryNotice`** (`recovery-notice.tsx`) is the banner a form opens with when this browser kept typing that never reached the server: "Restored unsaved changes from 2:02 pm." with Keep (load the kept typing into the form) and Discard (drop it). Props: `at`, `onKeep`, `onDiscard`. Keep is a small outline button, ahead of a quiet Discard. The form decides whether to draw it and where: the spell builder and `IngredientForm` put it in the modal's header note, as they do the conflict notice. The spell builder and `IngredientForm` use both components ([`spell-builder.md`](components/spell-builder.md), "Saving"); `CupboardEntryForm` uses `SaveStatus` alone.
 

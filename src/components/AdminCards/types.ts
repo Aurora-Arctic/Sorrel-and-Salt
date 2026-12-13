@@ -103,4 +103,15 @@ export interface ArrivalsFilterProps {
 
 export interface ArrivalsActionsProps {
   filter?: ArrivalsFilter;
+  /** No sign-up matches the filter, so Download CSV waits. */
+  empty?: boolean;
+}
+
+export type Held = Omit<CardsFilter, 'batch'>;
+
+// The tokens live in this component's props alone: nothing stores them, the PDF keeps them.
+export interface MintedBatch {
+  batchId: string;
+  expiresAt: Date | string;
+  tokens: string[];
 }

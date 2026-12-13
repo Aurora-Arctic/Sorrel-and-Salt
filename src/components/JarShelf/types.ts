@@ -1,3 +1,5 @@
+import type { SHAPES } from './shapes';
+
 import type { StockDialogProps } from '../StockDialog/types';
 
 export interface JarPart {
@@ -48,4 +50,20 @@ export interface JarShelfProps {
   forms: readonly ShelfForm[];
   seed: string;
   edit?: StockDialogProps;
+}
+
+export type ShapeName = keyof typeof SHAPES;
+
+/**
+ * One boundary between two layers, as a wave: boundary `k` (0 is the flat, undrawn base) has phase
+ * `k` and an amplitude alternating 0.8, 0.65, the same every render
+ * (claude-docs/components/jar-shelf.md, "Contracts").
+ */
+export type Wave = { start: number; end: number; amp: number; segments: readonly Segment[] };
+
+export type Segment = { from: number; to: number; cx: number; cy: number };
+
+export interface Fill {
+  level: number;
+  mark: number | null;
 }

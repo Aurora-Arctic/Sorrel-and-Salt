@@ -4,7 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished,
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { buildCardSheetsPdf } from '@/lib/invitation-cards';
 import AdminCards, { MintCards } from '@/components/AdminCards';
-import { SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
+import { CARDS_NOT_MINTED, SHEETS_REQUIRED } from '@/components/AdminCards/mint-form';
 import AdminArrivals, { ArrivalsActions } from '@/components/AdminCards/arrivals';
 import type {
   CreateInvitationCardsMutation,
@@ -21,9 +21,16 @@ import { FILTER_ROWS, filterForm, sent } from '../../support/filter-form';
 import { Navigating } from '../../support/navigating';
 import type { FilterFormSubject } from '../../support/types';
 import { HttpResponse } from 'msw/http';
-import { graphqlLink, mockGraphQLMutation, mockGraphQLQuery } from '../../support/msw/graphql';
+import {
+  graphqlLink,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+  mockGraphQLQuery,
+} from '../../support/msw/graphql';
+import { ATTEMPTS_NOT_LOADED } from '@/components/AdminCards/attempts';
+import { BATCH_NOT_REVOKED } from '@/components/AdminCards';
 import { server } from '../../support/msw/server';
-import { rowCells } from '../../support/table';
+import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
 
 // claude-docs/components/admin-cards.md
@@ -224,7 +231,7 @@ describe('AdminCards', () => {
     expect(within(row).getByText('Revoked')).toBeInTheDocument();
     expect(within(row).getByText(/^2 times,/)).toBeInTheDocument();
     const times = row.querySelectorAll('time');
-    expect(times[0]).toHaveTextContent(/^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)$/);
+    expect(times[0]).toHaveTextContent(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/);
     expect(times[0]).toHaveAttribute('datetime', '2026-10-28T08:00:00.000Z');
     expect(times[1]).toHaveAttribute('datetime', '2026-10-29T09:30:00.000Z');
     const headings = within(list).getAllByRole('columnheader');
@@ -308,7 +315,9 @@ describe('AdminCards', () => {
     expect(within(list).getByText('Unknown')).toBeInTheDocument();
     expect(within(list).queryByRole('link')).toBeNull();
     const removed = within(list).getByText('Removed account').closest('tr') as HTMLElement;
-    expect(rowCells(removed)[1]).toBeEmptyDOMElement();
+    // No address is shown: the cell holds the shared empty mark and nothing else.
+    expect(rowCells(removed)[1].textContent).toBe(emptyCellMark());
+    expect(within(removed).queryByText(/@/)).toBeNull();
   });
 
   it('lists a row per batch with its counts, and Revoke Batch only while a card is pending', () => {
@@ -328,9 +337,9 @@ describe('AdminCards', () => {
     expect(within(third).getByText('Revoked')).toBeInTheDocument();
     expect(within(fourth).getByText('Expired')).toBeInTheDocument();
     // Expires is a UTC day; Minted On keeps the time, in the viewer's zone.
-    expect(within(first).getByText('2026-12-01')).toBeInTheDocument();
+    expect(within(first).getByText('1 Dec 2026')).toBeInTheDocument();
     expect(first.querySelector('time[datetime="2026-10-01T00:00:00.000Z"]')).toHaveTextContent(
-      /^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} (am|pm)$/,
+      /^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2} (am|pm)$/,
     );
     expect(screen.queryByRole('button', { name: /^Revoke card/i })).toBeNull();
   });
@@ -537,6 +546,44 @@ describe('AdminCards', () => {
     await waitFor(() => expect(calls).toEqual([{ batchId: BATCH_ONE }]));
   });
 
+  it('says the attempts were not loaded when their read got no answer', async () => {
+    mockGraphQLNoAnswer('InvitationCardAttempts');
+    render(<AdminCards batches={BATCHES} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^View Refused Opens/ }));
+    const list = await screen.findByRole('dialog', { name: 'Refused Opens, Batch b1111111' });
+
+    expect(await within(list).findByRole('alert')).toHaveTextContent(ATTEMPTS_NOT_LOADED);
+  });
+
+  it('says the cards were not minted when the mint got no answer', async () => {
+    mockGraphQLNoAnswer('CreateInvitationCards');
+    render(<AdminCards batches={[]} minting />);
+    fireEvent.change(within(dialog()).getByRole('spinbutton', { name: /Number of Sheets/ }), {
+      target: { value: '1' },
+    });
+    pickFirstOfFebruary();
+    fireEvent.click(mint());
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(CARDS_NOT_MINTED);
+  });
+
+  it('says the batch was not revoked when the revoke got no answer', async () => {
+    mockGraphQLNoAnswer('RevokeInvitationCardBatch');
+    render(
+      <StatusRegionProvider>
+        <AdminCards batches={BATCHES} />
+      </StatusRegionProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Revoke Batch b1111111/ }));
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Revoke Batch' }),
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(BATCH_NOT_REVOKED);
+  });
+
   const sent: CreateInvitationCardsMutationVariables[] = [];
   const mintTwo = async (printBacks = true, note?: string, beta = false) => {
     sent.length = 0;
@@ -654,10 +701,10 @@ describe('AdminCards', () => {
     await mintTwo();
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Close' }));
-    expect(screen.getByText(/You haven't downloaded the PDF/)).toBeInTheDocument();
+    expect(screen.getByText(/You have not downloaded the PDF/)).toBeInTheDocument();
     expect(screen.getByText(/revoke the batch from the list/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Keep Open' }));
-    expect(screen.queryByText(/You haven't downloaded the PDF/)).toBeNull();
+    expect(screen.queryByText(/You have not downloaded the PDF/)).toBeNull();
 
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Download PDF' }));
     await waitFor(() => expect(buildCardSheetsPdf).toHaveBeenCalled());
@@ -665,7 +712,7 @@ describe('AdminCards', () => {
       expect(within(dialog()).getByRole('button', { name: 'Download Again' })).toBeEnabled(),
     );
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Close' }));
-    expect(screen.queryByText(/You haven't downloaded the PDF/)).toBeNull();
+    expect(screen.queryByText(/You have not downloaded the PDF/)).toBeNull();
   });
 });
 
@@ -831,6 +878,7 @@ describe('AdminCards filter', () => {
       },
     ],
     searched: `${PATH}?batch=Two+words&status=live&mintedFrom=2026-10-01&mintedTo=2026-10-31&expiresFrom=2026-11-01&expiresTo=2026-12-31`,
+    searchedList: <AdminCards batches={BATCHES} filter={{ ...FILTER, batch: 'Two words' }} />,
   };
 
   const inFlight = (ui: ReactNode) => render(<Navigating push={router.push}>{ui}</Navigating>);
@@ -979,7 +1027,7 @@ describe('AdminArrivals filter', () => {
   const SUBJECT: FilterFormSubject = {
     label: 'Filter Card Sign-Ups',
     path: PATH,
-    searchLabel: 'Name, Email or Batch',
+    searchLabel: 'Name, Email, or Batch',
     push: router.push,
     none: { list: <AdminArrivals arrivals={[]} />, sends: 'query=' },
     shown: {
@@ -993,6 +1041,7 @@ describe('AdminArrivals filter', () => {
       },
     ],
     searched: `${PATH}?query=Two+words`,
+    searchedList: <AdminArrivals arrivals={[]} filter={{ query: 'Two words' }} />,
   };
 
   it.each(FILTER_ROWS)('%s', (_title, run) => run(SUBJECT));
@@ -1001,7 +1050,7 @@ describe('AdminArrivals filter', () => {
     render(<AdminArrivals arrivals={[]} filter={{ query: 'wort' }} />);
 
     expect(screen.getAllByRole('searchbox')).toHaveLength(1);
-    const box = screen.getByRole('searchbox', { name: 'Name, Email or Batch' });
+    const box = screen.getByRole('searchbox', { name: 'Name, Email, or Batch' });
     expect(box).toHaveValue('wort');
     expect(box).toHaveAccessibleDescription(/batch/i);
   });

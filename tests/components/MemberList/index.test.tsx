@@ -57,9 +57,9 @@ describe('MemberList', () => {
     ] as const) {
       const row = rowOf(member.name);
       expect(within(row).getByRole('cell', { name: new RegExp(`^${role}`) })).toBeTruthy();
-      expect(within(row).getByText('2026-03-04')).toBeTruthy();
+      expect(within(row).getByText('4 Mar 2026')).toBeTruthy();
       expect(within(row).getByText('Testwort Editor')).toBeTruthy();
-      expect(within(row).getByText('2026-05-06')).toBeTruthy();
+      expect(within(row).getByText('6 May 2026')).toBeTruthy();
     }
   });
 
@@ -72,7 +72,7 @@ describe('MemberList', () => {
     );
     const row = rowOf(MEMBER.name);
     expect(within(row).queryByText('Testwort Editor')).toBeNull();
-    expect(within(row).queryByText('2026-05-06')).toBeNull();
+    expect(within(row).queryByText('6 May 2026')).toBeNull();
   });
 
   it('shows who invited a member, and leaves the cell empty for someone nobody invited', () => {

@@ -24,11 +24,12 @@ import {
   FRONT_PICTURE,
   frontCode,
   frontText,
-  type QrItem,
 } from './layout';
-import { CARDS_PER_SHEET } from './limits';
+import type { QrItem } from './types';
+import { CARDS_PER_SHEET, sheetCount } from './limits';
 import { qrShapes } from '../qr';
-import { codeShadows, type CodeShadows } from './shadow';
+import { codeShadows } from './shadow';
+import type { CodeShadows } from './types';
 import type { RoundedSquare } from '../qr/types';
 import type { CardAssets, CardSheetsInput } from './types';
 
@@ -130,7 +131,7 @@ export async function renderCardSheets(
     doc,
     codeShadows(embedded.measure, codeColumnText(embedded.measure, valid, code), code),
   );
-  const sheets = Math.ceil(links.length / CARDS_PER_SHEET);
+  const sheets = sheetCount(links.length);
   for (let start = 0; start < links.length; start += CARDS_PER_SHEET) {
     const number = start / CARDS_PER_SHEET + 1;
     const sheetLinks = links.slice(start, start + CARDS_PER_SHEET);

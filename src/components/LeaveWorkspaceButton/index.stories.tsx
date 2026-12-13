@@ -9,13 +9,13 @@ import { WORKSPACE_ROLE_ACCESS } from '../MemberList/roles';
 import PageNav from '../PageNav';
 import { PendingLink } from '../../lib/navigation';
 import LeaveWorkspaceButton from '.';
+import type { ChosenStory } from './types';
 
 const meta = {
   title: 'Coven / Leave Coven Button',
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-type ChosenStory = StoryObj<{ state?: ReactNode }>;
 
 const ID = '00000000-0000-0000-0000-000000000001';
 
@@ -147,7 +147,7 @@ const OverviewPage = ({ role }: { role: Role }) => {
                 Ingredients
               </PendingLink>
               <span id="coven-contents-ingredients" className="admin-contents__description">
-                What the coven has in its cupboard, and what it can add from the compendium.
+                What the coven has in its cupboard, and what it can add from the Compendium.
               </span>
             </li>
             {canReadMembers && (

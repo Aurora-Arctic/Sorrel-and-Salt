@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Melissa officinalis
-safetyNotes: Animal and laboratory studies suggest it may affect thyroid hormone levels, though no human cases are reported, and in animals its extracts strengthened the effect of barbiturate sedatives; Kynes cautions that it may interact with sedative and thyroid medication. Contact dermatitis has been reported from a cosmetic containing it. Its safety in pregnancy and while nursing has not been conclusively established.
+safetyNotes: Animal and laboratory studies suggest it may affect thyroid hormone levels, though no human cases are reported, and in animals its extracts strengthened the effect of barbiturate sedatives. Kynes cautions that it may interact with sedative and thyroid medication. Contact dermatitis has been reported from a cosmetic containing it. Its safety in pregnancy and while nursing has not been conclusively established.
 elements:
   - water
   - air
@@ -46,8 +46,8 @@ categories:
   - Spirit Work
 references:
   - source: cunningham-herbs
-    locator: under "Balm, Lemon"; p. 266
-    nameBasis: unaudited
+    locator: under "Balm, Lemon" (Melissa officinalis); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -70,22 +70,24 @@ references:
       - categories
       - folkNames
   - source: ahpa-safety
-    locator: pp. 558–559; p. xxii
-    nameBasis: unaudited
+    locator: pp. 558–559, which prints Melissa officinalis; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: kynes-remedies
-    locator: p. 216
-    nameBasis: unaudited
+    locator: p. 216, which prints Melissa officinalis
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: northcote-herbs
     locator: pp. 10–11, 196
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Balm
+    resolvedBy: wikipedia-lemon-balm
     supports:
       - description
   - source: wikipedia-lemon-balm
@@ -99,8 +101,8 @@ variants:
     description: Sold cut and dried. Kynes scatters a handful on the altar before past-life work and holds a leaf in each hand to focus the mind; in the tale Northcote retells, three leaves in small beer cured a consumptive man.
     references:
       - source: ahpa-safety
-        locator: p. 558
-        nameBasis: unaudited
+        locator: p. 558, which prints Melissa officinalis
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -113,12 +115,14 @@ variants:
           - description
       - source: northcote-herbs
         locator: pp. 10–11
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Balm
+        resolvedBy: wikipedia-lemon-balm
         supports:
           - description
       - source: kynes-remedies
-        locator: p. 216
-        nameBasis: unaudited
+        locator: p. 216, which prints Melissa officinalis
+        nameBasis: stated
         supports:
           - form
   - form: Oil
@@ -140,12 +144,11 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 3eb784d9f6540ee9b1f4841f7620248db5dad260f7d27bfbf39724adead82745
 ---
 
 # Lemon Balm
 
-Lemon balm is a bushy perennial of the mint family, Lamiaceae, growing up to a metre tall, with soft, hairy, heart-shaped leaves that smell gently of lemon and small white or pale pink flowers in summer. It is native to south-central Europe, the Mediterranean, Central Asia and Iran, and has naturalised widely. Its genus name is the Greek word for honey bee, after the bees its flowers draw; Gerard held that balm rubbed over a hive keeps the bees there and brings others, and Cunningham repeats the advice. Pliny and Dioscorides both wrote of it as a medicine, the Tudors strewed its leaves over their floors, and it later went into Carmelite water and balm wine. Today it flavours herbal teas and ice cream. Kynes notes the tradition that it was among the mints taken by the oracle priestesses at Delphi, and that in medieval France and Germany it was worn as an amulet to make a person friendly. Aubrey’s tale, retold by Northcote, has the Wandering Jew curing a consumptive Staffordshire cottager with three balm leaves steeped in small beer. In magic it serves love, healing and success: Cunningham passes on an Arabian practice of steeping it in wine to share with a friend, carries it to find love, and adds it to healing incenses and sachets.
+Lemon balm is a bushy perennial of the mint family, Lamiaceae, growing up to a metre tall, with soft, hairy, heart-shaped leaves that smell gently of lemon and small white or pale pink flowers in summer. It is native to south-central Europe, the Mediterranean, Central Asia, and Iran, and has naturalised widely. Its genus name is the Greek word for honey bee, after the bees its flowers draw. Gerard held that balm rubbed over a hive keeps the bees there and brings others, and Cunningham repeats the advice. Pliny and Dioscorides both wrote of it as a medicine. The Tudors strewed its leaves over their floors, and it later went into Carmelite water and balm wine. Today it flavours herbal teas and ice cream. Kynes notes the tradition that it was among the mints taken by the oracle priestesses at Delphi, and that in medieval France and Germany it was worn as an amulet to make a person friendly. Aubrey's tale, retold by Northcote, has the Wandering Jew curing a consumptive Staffordshire cottager with three balm leaves steeped in small beer. In magic it serves love, healing, and success: Cunningham passes on an Arabian practice of steeping it in wine to share with a friend, carries it to find love, and adds it to healing incenses and sachets.
 
 #### Edit Notes for Claude
 

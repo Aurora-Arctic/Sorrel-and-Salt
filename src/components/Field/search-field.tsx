@@ -2,6 +2,7 @@
 
 import { type ReactElement, useEffect, useId, useRef } from 'react';
 import { fieldDescription } from './description';
+import { useSearchCutNote } from './search-cut';
 import { FieldShell } from './shell';
 import { SEARCH_INPUT_ATTRIBUTES, SearchSubmit } from './search-submit';
 import type { SearchFieldProps } from './types';
@@ -18,7 +19,12 @@ export function SearchField({
   const own = useId();
   const input = useRef<HTMLInputElement>(null);
   const entered = useRef(false);
-  const { aria, ...field } = fieldDescription({ id: id ?? own, hint });
+  const cut = useSearchCutNote(id ?? own);
+  const { aria, ...field } = fieldDescription({
+    id: id ?? own,
+    hint,
+    describedBy: cut.describedBy,
+  });
   // The browser's own clear control empties the box and fires `search`, which React has no prop for; the form
   // is submitted so the list reads the empty query. Enter fires `search` too, and its submit is already on its way.
   useEffect(() => {
@@ -52,6 +58,7 @@ export function SearchField({
         />
         <SearchSubmit id={`${field.controlId}-submit`} className="search-field__submit" />
       </div>
+      {cut.note}
     </FieldShell>
   );
 }

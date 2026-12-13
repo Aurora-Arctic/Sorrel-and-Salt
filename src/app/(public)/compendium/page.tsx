@@ -23,7 +23,8 @@ import { entryRecency } from '@/lib/entry-recency';
 import { pagerHrefs } from '@/lib/list-href';
 import { readPageCursors } from '@/lib/numbered-page';
 import { CARD_PAGE_SIZE } from '@/lib/pagination';
-import { single } from '@/lib/search-params';
+import { searchOf, single } from '@/lib/search-params';
+import { SearchCutProvider } from '@/components/Field/search-cut';
 import PageHeader from '@/components/PageHeader';
 import ReviewMark from '@/components/IngredientEntry/review-mark';
 import { getSession } from '@/lib/request-session';
@@ -68,7 +69,7 @@ const publicParams = (params: PublicCompendiumSearchParams): PublicCompendiumSea
 };
 
 const LIST_DESCRIPTION =
-  'Browse the Sorrel & Salt compendium of ingredients for spellwork: formal and folk names, categories, deities, forms and sources.';
+  'Browse the Sorrel & Salt Compendium of ingredients for spellwork: formal and folk names, categories, deities, forms, and sources.';
 
 const isFiltered = (params: PublicCompendiumSearchParams) =>
   JSON.stringify(COMPENDIUM_PARAMS.read(publicParams(params))) !==
@@ -104,7 +105,9 @@ export async function generateMetadata({
 }: PublicCompendiumPageProps): Promise<Metadata> {
   const params = publicParams(await searchParams);
   return {
-    ...publicPageMetadata('Compendium', LIST_DESCRIPTION, await canonicalPath(params)),
+    ...publicPageMetadata('Compendium', LIST_DESCRIPTION, await canonicalPath(params), {
+      shareImage: false,
+    }),
     ...(isFiltered(params) && { robots: { index: false, follow: true } }),
   };
 }
@@ -263,23 +266,25 @@ export default async function CompendiumPage({ searchParams }: PublicCompendiumP
           what it is for, where the app's list pages have the heading alone. */}
       <PageHeader eyebrow={COMPENDIUM_EYEBROW} title={COMPENDIUM_TITLE} lede={COMPENDIUM_LEDE} />
       {missing && <MissingNotice noun="compendium entry" />}
-      <CompendiumCards
-        entries={entries}
-        filter={filter}
-        counts={counts}
-        categories={categories.map(({ description: _description, ...rest }) => rest)}
-        vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
-        position={page.position}
-        total={page.totalCount}
-        cursor={{ after, before }}
-        action={action}
-        workspaceId={defaultCoven?.id}
-        covens={covens}
-        myCovens={mine}
-        {...pagerHrefs(page.pageInfo, (cursor) =>
-          compendiumHref({ ...filter, ...cursor }, undefined, PUBLIC_COMPENDIUM_PATH),
-        )}
-      />
+      <SearchCutProvider cut={searchOf(params.query).cut}>
+        <CompendiumCards
+          entries={entries}
+          filter={filter}
+          counts={counts}
+          categories={categories.map(({ description: _description, ...rest }) => rest)}
+          vocabulary={{ deities, formIcons: Object.fromEntries(formIcons) }}
+          position={page.position}
+          total={page.totalCount}
+          cursor={{ after, before }}
+          action={action}
+          workspaceId={defaultCoven?.id}
+          covens={covens}
+          myCovens={mine}
+          {...pagerHrefs(page.pageInfo, (cursor) =>
+            compendiumHref({ ...filter, ...cursor }, undefined, PUBLIC_COMPENDIUM_PATH),
+          )}
+        />
+      </SearchCutProvider>
       {/* The details a Quick Look opens, in their own place beneath the edit dialog's, so a
           curator's Edit in them opens over them. */}
       <DetailsDialog

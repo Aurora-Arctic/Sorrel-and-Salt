@@ -2,15 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { findWorkspaceRole, withAudit } from '@/db/repository';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { AccessPaused, Forbidden } from '@/lib/errors';
-import { LastOwner, leaveWorkspace, removeMember, updateMemberRole } from '@/modules/coven';
+import {
+  LastOwner,
+  SYSTEM_SEAT_REFUSAL,
+  leaveWorkspace,
+  removeMember,
+  updateMemberRole,
+} from '@/modules/coven';
 import { createWorkspaceIngredient } from '@/modules/ingredients';
 import { A, B, C, D, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
+import type { Role } from './types';
 
 useRawClient();
-
-type Role = 'owner' | 'member' | 'viewer';
 
 async function seat(covenId: string, userId: string) {
   const [row] = await sql`
@@ -103,7 +108,7 @@ describe('removeMember', () => {
     await expect(findWorkspaceRole(BOOTSTRAP_USER_ID, covenId)).resolves.toBe('owner');
 
     await expect(removeMember(asUser(A), covenId, BOOTSTRAP_USER_ID)).rejects.toThrow(
-      "The system user's seat can't be changed.",
+      SYSTEM_SEAT_REFUSAL,
     );
 
     await expect(findWorkspaceRole(BOOTSTRAP_USER_ID, covenId)).resolves.toBe('owner');

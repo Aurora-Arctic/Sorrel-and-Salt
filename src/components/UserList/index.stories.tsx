@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import { AdminTabbedFrame } from '../../../.storybook/admin-frame';
 import { ShellFrame } from '../../../.storybook/shell-frame';
@@ -6,6 +6,7 @@ import { ADMIN_PAGES } from '../AdminNav/sections';
 import TabbedPage from '../TabbedPage';
 import UserList, { PauseControl } from '.';
 import type { UserListEntry } from './types';
+import type { StateStory as Story } from '../types';
 
 const listed = (user: Omit<UserListEntry, 'openHref' | 'heading'>): UserListEntry => ({
   ...user,
@@ -21,7 +22,6 @@ const meta = {
   title: 'Admin / User List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const USERS: readonly UserListEntry[] = [
   listed({

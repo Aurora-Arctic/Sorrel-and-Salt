@@ -1,3 +1,5 @@
+import type { SupportSender } from '@/components/SupportRequests/types';
+
 export interface SupportPageProps {
   searchParams: Promise<SupportSearchParams>;
 }
@@ -12,3 +14,5 @@ export interface SupportSearchParams {
   request?: string | string[];
   user?: string | string[];
 }
+
+export type Names = Map<string, SupportSender>;

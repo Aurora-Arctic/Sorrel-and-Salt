@@ -210,21 +210,30 @@ export const escape = () => fireEvent.keyDown(panel(), { key: 'Escape' });
 export const applyFilters = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Apply Filters' }));
 
-/** What the server would answer for the filter held in the panel: only the No Refs count is read. */
-export const answerCounts = (withoutReferences: number) =>
-  mockGraphQLQuery('CompendiumFacetCounts', () => ({
-    compendiumFacets: {
-      forms: [],
-      deities: [],
-      categories: [],
-      zodiacSigns: [],
-      celestialBodies: [],
-      elements: [],
-      toxic: [],
-      withoutReferences,
-      withoutForms: 0,
-    },
-  }));
+/**
+ * What the server would answer for the filter held in the panel: only the No Refs count is read. Returns the
+ * variables each ask carried.
+ */
+export const answerCounts = (withoutReferences: number) => {
+  const asked: { query?: string | null }[] = [];
+  mockGraphQLQuery('CompendiumFacetCounts', (variables: { query?: string | null }) => {
+    asked.push(variables);
+    return {
+      compendiumFacets: {
+        forms: [],
+        deities: [],
+        categories: [],
+        zodiacSigns: [],
+        celestialBodies: [],
+        elements: [],
+        toxic: [],
+        withoutReferences,
+        withoutForms: 0,
+      },
+    };
+  });
+  return asked;
+};
 
 export const SEARCHED: CompendiumListFilter = { ...NO_FILTER, categories: ['testcraft'] };
 

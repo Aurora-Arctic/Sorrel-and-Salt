@@ -1,6 +1,6 @@
 import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
 import { useQuery } from '@tanstack/react-query';
-import { screen } from '@testing-library/react';
+import { act, renderHook, screen, waitFor } from '@testing-library/react';
 import { HttpResponse } from 'msw/http';
 import { Component, type ReactNode } from 'react';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
@@ -11,13 +11,14 @@ import {
   makeQueryClient,
   shouldRetry,
   throwWhenEmpty,
+  useRefusableMutation,
 } from '@/lib/graphql-client';
 import { expectConsole } from '../support/console-guard';
 import { GraphQLClientError, StaleWriteError } from '@/lib/graphql-client-error';
 import { graphqlLink, mockGraphQLError, mockGraphQLQuery } from '../support/msw/graphql';
 import { server } from '../support/msw/server';
 import type { OkQuery, OkQueryVariables, EchoQuery, EchoQueryVariables } from './types';
-import { renderWithQuery } from '../support/render-with-query';
+import { queryWrapper, renderWithQuery } from '../support/render-with-query';
 
 // A document is its query text, as codegen's string mode writes it.
 class TextDocument<TResult, TVariables>
@@ -259,4 +260,26 @@ describe("the client's defaults", () => {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+describe('useRefusableMutation', () => {
+  it('hands onRefused its sentence when the write got no usable answer', async () => {
+    const onRefused = vi.fn();
+    const { result } = renderHook(
+      () =>
+        useRefusableMutation({
+          request: () => Promise.reject(new TypeError('Failed to fetch')),
+          onDone: () => undefined,
+          onRefused,
+          fallback: 'The spell was not deleted. Try again.',
+        }),
+      { wrapper: queryWrapper() },
+    );
+
+    act(() => result.current.run());
+
+    await waitFor(() =>
+      expect(onRefused).toHaveBeenCalledWith('The spell was not deleted. Try again.'),
+    );
+  });
 });

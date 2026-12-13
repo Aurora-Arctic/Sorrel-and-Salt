@@ -1,18 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { InModal } from '../../../.storybook/in-modal';
 import { answerOperations } from '../../../.storybook/mock-api';
 import { makeQueryClient } from '../../lib/graphql-client';
 import type { MemberListEntry } from '../MemberList/types';
-import '../MemberList/index.scss';
 import MemberDetail from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Member Detail',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const BO: MemberListEntry = {
   userId: 'u-bo',

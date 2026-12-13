@@ -5,8 +5,6 @@ import { signInAgainAs } from '../session';
 import { assertNoAccessibilityViolations, assertNoSidewaysScroll } from '../axe';
 import { recreateE2eDatabase } from '../database';
 import {
-  type Coven,
-  type Stock,
   applyFilters,
   cardsIn,
   chipChoice,
@@ -36,18 +34,14 @@ import {
   editIngredientDialog,
   openAddIngredient,
 } from './ingredient-dialogs';
+import type { Jar } from './types';
+import type { Coven } from './types';
 
 // Each story writes its own coven, so one story's rows never decide another's counts.
 
 test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
-
-interface Jar extends Stock {
-  name: string;
-  form: string;
-  canonicalName?: string;
-}
 
 async function stockJars(sql: postgres.Sql, coven: Coven, jars: Jar[]): Promise<string[]> {
   const author = Object.values(coven.users)[0];

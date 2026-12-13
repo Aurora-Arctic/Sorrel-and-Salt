@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { RequestHandler } from 'msw';
 import type { ReactElement, ReactNode } from 'react';
 import {
@@ -13,14 +13,15 @@ import {
   useMockHandlers,
 } from '../../../.storybook/mock-api';
 import { press, useSteps } from '../../../.storybook/press';
-import { isoDay, dayWords, today } from '../DateField/day';
+import { dayWords, today } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import EditWorkingAction from '../SpellWorkings/edit-working';
 import RecordWorkingButton, { CompleteWorkingAction } from '.';
 import type { EditableWorking, WorkingStep } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = { title: 'Grimoire / Record Working' } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 const WORKSPACE = '00000000-0000-4000-8000-000000000001';
 const SPELL = '00000000-0000-4000-8000-000000000002';
@@ -173,7 +174,7 @@ const Edit = ({
 const weekAhead = (): string => {
   const day = new Date(`${today()}T00:00:00Z`);
   day.setUTCDate(day.getUTCDate() + 7);
-  return isoDay(day);
+  return localIsoDay(day);
 };
 
 const DatedAhead = (): ReactElement => {

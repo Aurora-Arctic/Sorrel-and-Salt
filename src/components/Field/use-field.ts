@@ -13,14 +13,7 @@ import { fieldDescription } from './description';
 import { useEditedFieldsContext } from './edited-fields';
 import { useSettledWhilePressed } from './pointer-held';
 import type { FieldDescription } from './types';
-
-export type ShownState = {
-  isSubmitted: boolean;
-  touchedFields: unknown;
-  edited?: ReadonlySet<string> | null;
-  /** The field holds no text. */
-  empty?: boolean;
-};
+import type { ShownState } from './types';
 
 /**
  * A field's error shows once a save is tried, or once the field is left after an edit: any change

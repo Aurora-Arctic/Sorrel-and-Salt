@@ -1,29 +1,9 @@
 'use client';
 
-import { type ReactNode, type RefCallback, useState } from 'react';
+import { useState } from 'react';
 import { failureMessage } from '../../lib/graphql-failure';
 import { useClickFeedback } from './index';
-
-export interface GuardedActionOptions {
-  /** The control's name, which the failure callout reads. */
-  name: string;
-  /** Resolves with a failure sentence to report, or with nothing on success; a throw is reported through `failureMessage`. */
-  action: () => Promise<string | void>;
-  /** Drops the busy state when the action succeeds too; by default a success stays busy until the page it leads to arrives. */
-  resetWhenDone?: boolean;
-  /** The busy state, when something outside the control also reads or sets it. */
-  state?: { pending: boolean; setPending: (pending: boolean) => void };
-}
-
-export interface GuardedAction {
-  run: () => Promise<void>;
-  pending: boolean;
-  /** True from a failure until the next run starts. */
-  failed: boolean;
-  anchorRef: RefCallback<HTMLElement>;
-  announce: (text: string) => void;
-  feedback: ReactNode;
-}
+import type { GuardedActionOptions, GuardedAction } from './types';
 
 /**
  * A button's action with the click feedback around it: a press while one is out does nothing, the
@@ -36,6 +16,7 @@ export function useGuardedAction({
   action,
   resetWhenDone = false,
   state,
+  fallback,
 }: GuardedActionOptions): GuardedAction {
   const [own, setOwn] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -52,7 +33,7 @@ export function useGuardedAction({
     try {
       failure = await action();
     } catch (error) {
-      failure = failureMessage(error);
+      failure = failureMessage(error, fallback);
     }
     if (failure !== undefined) {
       setFailed(true);

@@ -7,13 +7,13 @@ import type { Page } from '@playwright/test';
 import { slugify } from '@/lib/slugify';
 import { insertWorkspace } from '../support/db/insert-workspace';
 import { PHONE_WIDTH } from './breakpoints';
+import type { Role } from './types';
 
 // The coven page and its section nav against the built server. A stranger's 404 (claude-docs/auth/coven-guard.md, "The coven guard") is coven-ingredients.spec.ts's.
 
 const COVEN_NAME = 'Fixture Coven';
 const COVEN_SLUG = slugify(COVEN_NAME);
 
-type Role = 'owner' | 'viewer';
 const users: Record<Role, { id: string }> = {
   owner: { id: '' },
   viewer: { id: '' },

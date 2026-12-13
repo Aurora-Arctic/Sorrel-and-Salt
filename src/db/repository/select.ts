@@ -11,8 +11,9 @@ import {
   sql,
   type SQL,
   type SQLWrapper,
+  type Subquery,
 } from 'drizzle-orm';
-import { PgColumn, PgTable } from 'drizzle-orm/pg-core';
+import { PgColumn, PgTable, unionAll } from 'drizzle-orm/pg-core';
 // The choke point the rule exists to protect: lint refuses any other import of the client (claude-docs/db/soft-delete.md, "Soft-delete filtering and the partial-index convention").
 // oxlint-disable-next-line no-restricted-imports
 import { db } from '../connection';
@@ -36,6 +37,7 @@ import type {
   SortColumn,
   SortPart,
   ReadRow,
+  UnionArm,
 } from './types';
 
 /**
@@ -178,11 +180,12 @@ export async function selectFrom(
     if (keyed?.join) query.innerJoin(keyed.join.source, keyed.join.on);
     if (keyed?.leftJoined) query.leftJoin(keyed.leftJoined.leftJoin, keyed.leftJoined.on);
     if (joined) query.leftJoin(joined.leftJoin, joined.on);
-    for (const { type, table, on } of aggregated?.joins ?? []) {
-      const live = and(on, notSoftDeleted(table));
-      if (type === 'inner') query.innerJoin(table, live);
-      else if (type === 'left') query.leftJoin(table, live);
-      else query.rightJoin(table, live);
+    for (const { type, table, source, on } of aggregated?.joins ?? []) {
+      const live = source ? on : and(on, notSoftDeleted(table));
+      const joinee = source ?? table;
+      if (type === 'inner') query.innerJoin(joinee, live);
+      else if (type === 'left') query.leftJoin(joinee, live);
+      else query.rightJoin(joinee, live);
     }
     return query.where(where);
   };
@@ -378,6 +381,47 @@ export function existsInIncludingSoftDeleted<TTable extends PgTable>(
     db
       .select({ one: sql`1` })
       .from(table as never)
+      .where(where),
+  );
+}
+
+/**
+ * An aliased subquery over the `UNION ALL` of `arms`, narrowed and reshaped by `over`. The arms carry their own filters,
+ * so a join to it (`AggregateJoin.source`) or `existsOver` adds none.
+ */
+export function derivedUnion<TColumn extends string>(
+  alias: string,
+  arms: readonly [UnionArm, UnionArm, ...UnionArm[]],
+  over: (union: Record<string, SQL>) => { fields: Record<TColumn, unknown>; where?: SQL },
+): Subquery & Record<TColumn, SQL> {
+  const built = arms.map(({ fields, from, joins = [], where }) => {
+    const query = db
+      .select(fields as never)
+      .from(from as never)
+      .$dynamic();
+    for (const { type, table, on } of joins) {
+      if (type === 'inner') query.innerJoin(table, on);
+      else query.leftJoin(table, on);
+    }
+    return query.where(where);
+  });
+  const union = (unionAll as (...queries: unknown[]) => { as(name: string): Subquery })(
+    ...built,
+  ).as('arms') as Subquery & Record<string, SQL>;
+  const { fields, where } = over(union);
+  return db
+    .select(fields as never)
+    .from(union)
+    .where(where)
+    .as(alias) as never;
+}
+
+/** A correlated `EXISTS` over a `derivedUnion`, whose arms hold the filters; `where` names the outer row by its columns. */
+export function existsOver(derived: Subquery, where: SQL | undefined): SQL {
+  return exists(
+    db
+      .select({ one: sql`1` })
+      .from(derived)
       .where(where),
   );
 }

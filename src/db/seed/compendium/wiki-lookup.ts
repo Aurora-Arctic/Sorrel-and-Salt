@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { wikiKey } from './audit';
-import type { PageInfo, PageLookup } from './audit-resolve';
+import type { PageInfo, PageLookup } from './types';
+import type { ApiReply, Fetcher } from './types';
 
 // Wikipedia title resolution for `--resolve`, cached in one JSON file outside git; only `--fetch` goes to the
 // network (claude-docs/compendium/compendium-seed/README.md, "Matching a mineral or chemical page").
@@ -9,22 +10,6 @@ import type { PageInfo, PageLookup } from './audit-resolve';
 const API = 'https://en.wikipedia.org/w/api.php';
 /** The API takes at most 50 titles to a request. */
 const BATCH = 50;
-
-/** The shape of the API's reply that is read here. */
-interface ApiReply {
-  query?: {
-    normalized?: { from: string; to: string }[];
-    redirects?: { from: string; to: string }[];
-    pages?: {
-      title: string;
-      missing?: boolean;
-      invalid?: boolean;
-      pageprops?: { disambiguation?: unknown };
-    }[];
-  };
-}
-
-export type Fetcher = (url: string) => Promise<ApiReply>;
 
 const fetchJson: Fetcher = async (url) => {
   const response = await fetch(url, {

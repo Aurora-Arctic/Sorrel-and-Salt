@@ -4,8 +4,9 @@ import type { ReactElement } from 'react';
 import { ModalButton } from '../Modal';
 import ConfirmedAction from '../ConfirmedAction';
 import { RenameFields } from './rename-fields';
-import { passkeyAdded, passkeyLabel } from './label';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
+import { passkeyLabel } from './label';
+import { shortDayInZone } from '../../lib/utc';
+import { REMOVE_FAILED } from './refusal';
 import type { PasskeyRowProps } from './types';
 
 // A refused removal is a callout under Remove (claude-docs/components/passkeys.md).
@@ -15,7 +16,9 @@ export function PasskeyRow({ passkey, onRename, onRemove }: PasskeyRowProps): Re
   return (
     <li className="passkeys__item">
       <span className="passkeys__label">{label}</span>
-      <span className="meta passkeys__added">Added {passkeyAdded(passkey.createdAt)}</span>
+      <span className="meta passkeys__added">
+        Added {shortDayInZone(new Date(passkey.createdAt), 'UTC')}
+      </span>
       <ModalButton
         label="Rename"
         className="btn btn--quiet btn--small"
@@ -39,7 +42,7 @@ export function PasskeyRow({ passkey, onRename, onRemove }: PasskeyRowProps): Re
         confirmClass="btn btn--destructive"
         send={onRemove}
         onSent={() => undefined}
-        refusal={(error) => (error instanceof Error ? error.message : GENERIC_FAILURE)}
+        refusal={(error) => (error instanceof Error ? error.message : REMOVE_FAILED)}
       />
     </li>
   );

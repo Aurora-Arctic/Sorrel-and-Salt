@@ -1,26 +1,11 @@
 import { unitConvert } from '@/modules/ingredients/validation/unit-convert';
 import type { Unit } from '@/modules/ingredients/schema/units';
 import { stockState } from '../../StockBadge/stock-state';
-import type { StepJar, SpellStepValue } from './types';
+import type { StepSupply, SupplyInput, NeedInput } from './types';
 
 // What the cupboard says about a step, as one value the row draws; pure, so a test walks every
 // case. Never a guess: where the unit cannot be set against the jar's (a count, or two dimensions)
 // it says so (claude-docs/components/spell-builder.md, "Steps").
-
-export type StepSupply =
-  | { kind: 'one-off' }
-  // No jar of this form is told apart from an empty one: the entry page draws it dashed, not red.
-  | { kind: 'no-jar' }
-  | { kind: 'out'; jar: StepJar }
-  | { kind: 'short'; held: number; unit: Unit }
-  /** The step's amount cannot be set against the jar's, so no verdict is given. */
-  | { kind: 'units-differ' }
-  | { kind: 'low'; jar: StepJar };
-
-type SupplyInput = Pick<SpellStepValue, 'name' | 'ingredientId' | 'variantId' | 'jar'> & {
-  quantity: string;
-  unit: string;
-};
 
 /**
  * The step's supply, or null where there is nothing to flag (and for an instruction).
@@ -54,8 +39,6 @@ export function supplyOf(
   }
   return stockState(jar.quantity, jar.threshold) === 'low' ? { kind: 'low', jar } : null;
 }
-
-type NeedInput = Pick<SupplyInput, 'quantity' | 'unit'>;
 
 // A numeric column holds three decimals, so a sum is rounded there: 0.1 + 0.2 reads 0.3.
 const rounded = (value: number): number => Math.round(value * 1000) / 1000;

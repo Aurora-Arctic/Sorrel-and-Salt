@@ -7,9 +7,25 @@ import {
   NOMENCLATURE_KINDS,
   UNSETTLED_KIND,
 } from '../schema/ingredient-enums';
-import { trimEnds } from '../../../lib/formats';
-import { isRowId, optionalText, requiredText } from '../../../lib/validation';
+import { tidy, trimEnds } from '../../../lib/formats';
+import { CATEGORY_ID_LIMIT, TITLE_MAX_LENGTH } from '../../../lib/text-limits';
+import {
+  cappedList,
+  isRowId,
+  optionalText,
+  requiredText,
+  shortTextList,
+  trimmedText,
+} from '../../../lib/validation';
 import { elementArray, textEntries } from './lists';
+import {
+  DEITY_LIMIT,
+  LOCATOR_MAX_LENGTH,
+  REFERENCE_LINK_LIMIT,
+  SUBSTITUTE_LIMIT,
+  SUPPORTS_LIMIT,
+  VARIANT_LIMIT,
+} from './limits';
 import { formatLocator } from './reference-format';
 import type {
   DeityEntry,
@@ -55,11 +71,11 @@ const substitute = z.object({
   ingredientId: optionalText(),
   // Whether the form named is a form of the linked ingredient reads the database, so it is the service's.
   substituteVariantId: optionalText(),
-  name: optionalText(),
+  name: optionalText(tidy, TITLE_MAX_LENGTH),
 });
 
 /** A deity links the curated one picked or names one (DESIGN.md §5, `ingredient_deities`), refused rather than dropped when blank, as its index is its position. */
-const deity = z.object({ deityId: optionalText(), name: optionalText() });
+const deity = z.object({ deityId: optionalText(), name: optionalText(tidy, TITLE_MAX_LENGTH) });
 
 /**
  * A reference the ingredient cites (DESIGN.md §7): an existing reference's id and its locator, tidied with ranges dashed. A blank id is refused by `referenceRules` rather than dropped, so the service's refusal counts the rows sent.
@@ -67,9 +83,9 @@ const deity = z.object({ deityId: optionalText(), name: optionalText() });
  */
 const referenceLink = z.object({
   referenceId: z.string({ error: 'Choose a source' }).trim(),
-  locator: optionalText(formatLocator),
+  locator: optionalText(formatLocator, LOCATOR_MAX_LENGTH),
   nameBasis: z.enum(NAME_BASES, { error: 'Not a name basis' }).nullish(),
-  supports: z.array(z.string().trim()).nullish(),
+  supports: cappedList(z.string().trim(), SUPPORTS_LIMIT).nullish(),
 });
 
 function asLinkOrName<IdKey extends string>(
@@ -130,6 +146,8 @@ function asEntries<
   };
 }
 
+const categoryIdList = cappedList(z.string().trim(), CATEGORY_ID_LIMIT);
+
 /**
  * One form the ingredient comes in (DESIGN.md §5, `ingredient_variants`) with its own lists, each held to the ingredient's rules and pathed beneath the variant.
  * `id` names a form already held; every other field is sent (`""` or `[]` for none) because an entry replaces its row, and `resolvePicks` reads each as none.
@@ -137,19 +155,19 @@ function asEntries<
 const variant = z
   .object({
     id: optionalText(),
-    form: requiredText('Name the form'),
+    form: requiredText('Name the form', tidy, TITLE_MAX_LENGTH),
     formId: z.string().trim(),
-    description: z.string().trim(),
-    safetyNotes: z.string().trim(),
+    description: trimmedText(),
+    safetyNotes: trimmedText(),
     // Its own flag, never its ingredient's; sent whole, as the rest is.
     toxic: z.boolean(),
     elements: elementArray,
-    celestialBodies: z.array(z.string().trim()),
-    zodiacSigns: z.array(z.string().trim()),
-    colors: z.array(z.string().trim()),
-    categoryIds: z.array(z.string().trim()),
-    substitutes: z.array(substitute),
-    references: z.array(referenceLink),
+    celestialBodies: shortTextList(),
+    zodiacSigns: shortTextList(),
+    colors: shortTextList(),
+    categoryIds: categoryIdList,
+    substitutes: cappedList(substitute, SUBSTITUTE_LIMIT),
+    references: cappedList(referenceLink, REFERENCE_LINK_LIMIT),
   })
   .superRefine((value, ctx) => {
     // Not a uuid names nothing and would be a driver error at the comparison.
@@ -177,26 +195,26 @@ const variant = z
   }));
 
 const fields = {
-  name: requiredText('Give the ingredient a name'),
+  name: requiredText('Give the ingredient a name', tidy, TITLE_MAX_LENGTH),
   // No format regex: §5's formal names defeat one.
-  canonicalName: optionalText(),
+  canonicalName: optionalText(tidy, TITLE_MAX_LENGTH),
   description: optionalText(trimEnds),
   elements: elementList,
   // Free text lists like a form: the vocabularies suggest and nothing here refuses; the compendium service holds its tier to them, and a coven's stay free text.
   celestialBodies: textList,
   zodiacSigns: textList,
-  deities: z.array(deity).nullish(),
+  deities: cappedList(deity, DEITY_LIMIT).nullish(),
   colors: textList,
   safetyNotes: optionalText(trimEnds),
   // The ingredient's own flag, independent of each form's; absent on a create is off.
   toxic: z.boolean().nullish(),
-  substitutes: z.array(substitute).nullish(),
-  references: z.array(referenceLink).nullish(),
+  substitutes: cappedList(substitute, SUBSTITUTE_LIMIT).nullish(),
+  references: cappedList(referenceLink, REFERENCE_LINK_LIMIT).nullish(),
   folkNames: textList,
   // The categories it is filed under: whether each is live is the service's to read, and a repeat is written once.
-  categoryIds: z.array(z.string().trim()).nullish(),
+  categoryIds: categoryIdList.nullish(),
   // Its forms, the only place a form is written; absent is none, as for every child list.
-  variants: z.array(variant).nullish(),
+  variants: cappedList(variant, VARIANT_LIMIT).nullish(),
 };
 
 const nomenclature = z.enum(NOMENCLATURE_KINDS, {

@@ -120,7 +120,7 @@ describe('InvitationRefusals', () => {
       '/coven/new',
     );
 
-    typeInPicker('email isnt confirmed');
+    typeInPicker('email is not confirmed');
     fireEvent.click(screen.getByRole('option', { name: LINK.unverified }));
     expect(within(answer()).getByRole('link', { name: 'Confirm Your Email' })).toHaveAttribute(
       'href',

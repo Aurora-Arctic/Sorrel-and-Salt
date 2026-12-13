@@ -1,14 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import { PHONE_WIDTH } from './breakpoints';
-
-/** One failed axe rule on one element, named so a report can say where. */
-export interface AxeFinding {
-  rule: string;
-  impact: string;
-  help: string;
-  selector: string;
-}
+import type { AxeFinding } from './types';
 
 // Settles first: a theme switch scanned straight after would read a colour part-way along its ease. The title
 // is waited for too: a soft navigation leaves the document with no <title> for milliseconds, so axe's
@@ -21,7 +14,10 @@ export async function accessibilityFindings(
   await expect(page).toHaveTitle(/\S/);
   await settleTransitions(page);
   const scan = async () => {
-    const builder = new AxeBuilder({ page });
+    // `target-size` (WCAG 2.5.8) is off in axe's default set, so it is switched on here.
+    const builder = new AxeBuilder({ page }).options({
+      rules: { 'target-size': { enabled: true } },
+    });
     if (onlyRules) builder.withRules(onlyRules);
     return (await builder.disableRules(skipRules).analyze()).violations;
   };

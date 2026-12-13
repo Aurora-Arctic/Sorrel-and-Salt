@@ -36,7 +36,12 @@
   block-size: 1lh;
 }
 
-// The real lede leaves no remainder under its lines before the text box.
-.document-editor > .skeleton-lede {
-  padding-block-end: 0;
+// The Title and Lede form stands a space(4) apart from the text box, as the skeleton's stand-in does.
+.document-editor__heading {
+  margin-block-end: space(4);
+}
+
+// The Lede stand-in is as tall as a text area at its least height.
+.document-editor__lede-face .skeleton__shapes .skeleton__box {
+  block-size: $textarea-min-height;
 }

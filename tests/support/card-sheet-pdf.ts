@@ -11,6 +11,7 @@ import {
   type PDFRef,
 } from 'pdf-lib';
 import type { CardAssets } from '@/lib/invitation-cards/types';
+import type { Box, Matrix, Drawn, ImageKind } from './types';
 
 const PUBLIC = path.join(process.cwd(), 'public/invitation-cards');
 export const read = (file: string) => new Uint8Array(readFileSync(path.join(PUBLIC, file)));
@@ -28,39 +29,6 @@ export const BLOCK = { left: 45, right: 567, bottom: 27, top: 765 };
 export const CARD = { across: 252, up: 144 };
 // What a print shop's or office printer's unprintable edge may clip: nothing is drawn nearer the paper's edge than this.
 export const PAPER_CLEARANCE = 18;
-
-export interface Box {
-  left: number;
-  right: number;
-  bottom: number;
-  top: number;
-}
-type Matrix = [number, number, number, number, number, number];
-
-export type Vector = [number, number];
-
-export interface Drawn {
-  fills: Box[];
-  clips: Box[];
-  strokes: { from: [number, number]; to: [number, number] }[];
-  strokeInks: number[][];
-  // up and right are the directions, on the page, of the image's top and of its right-hand side.
-  // textsBefore and pathsBefore count the text runs and filled paths drawn before the image.
-  images: {
-    name: string;
-    box: Box;
-    up: Vector;
-    right: Vector;
-    textsBefore: number;
-    pathsBefore: number;
-  }[];
-  textRuns: number;
-  operators: Set<string>;
-  fillInks: number[][];
-  pathInks: number[][];
-  pathBoxes: Box[];
-  textInks: number[][];
-}
 
 function multiply([a, b, c, d, e, f]: Matrix, [A, B, C, D, E, F]: Matrix): Matrix {
   return [
@@ -213,8 +181,6 @@ export function drawn(doc: PDFDocument, pageIndex: number): Drawn {
   }
   return result;
 }
-
-export type ImageKind = 'salt' | 'sorrel' | 'shadow';
 
 export function imageNames(doc: PDFDocument, pageIndex: number): Record<string, ImageKind> {
   const xObjects = doc.getPage(pageIndex).node.Resources()!.lookup(PDFName.of('XObject'), PDFDict);

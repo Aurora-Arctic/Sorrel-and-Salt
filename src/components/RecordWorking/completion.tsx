@@ -3,10 +3,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import type { WorkingDeductionPreviewQuery } from '../../gql/graphql';
+
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import { graphqlQuery, graphqlRequest } from '../../lib/graphql-client';
-import { GENERIC_FAILURE, failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, notDone } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import BusyButton from '../BusyButton';
 import JarLine from '../JarLine';
@@ -14,9 +14,13 @@ import Notice from '../Notice';
 import Skeleton from '../Skeleton';
 import { stockState } from '../StockBadge/stock-state';
 import { formatQuantity } from '@/lib/quantity';
-import './index.scss';
-import type { WorkingCompletionProps, WorkingStep } from './types';
+import type { WorkingCompletionProps } from './types';
 import { SKIP_REASON } from './warnings';
+import type { PreviewRow } from './types';
+
+export const STOCK_PREVIEW_NOT_LOADED = notDone('The stock preview', 'loaded', {
+  next: 'Go back, then try again.',
+});
 
 // The step before a working is completed: the preview from `workingDeductionPreview`, then `completeWorking`. Both
 // share one plan on the server (claude-docs/components/record-working.md).
@@ -60,11 +64,6 @@ const CompleteWorkingDocument = graphql(`
     }
   }
 `);
-
-type Plan = WorkingDeductionPreviewQuery['workingDeductionPreview'];
-type Taken = Plan['deductions'][number];
-type Skipped = Plan['warnings'][number];
-type PreviewRow = { step: WorkingStep; taken: Taken } | { step: WorkingStep; skipped: Skipped };
 
 const amount = (quantity: number, unit: string) =>
   formatQuantity(Number(quantity.toFixed(3)), unit);
@@ -167,7 +166,7 @@ export default function WorkingCompletion({
   if (preview.isError) {
     return (
       <div className="form">
-        <Notice kind="error">{GENERIC_FAILURE}</Notice>
+        <Notice kind="error">{STOCK_PREVIEW_NOT_LOADED}</Notice>
         <div className="modal__actions">
           <button type="button" className="btn btn--quiet" onClick={onBack}>
             Back
@@ -234,14 +233,14 @@ export default function WorkingCompletion({
             <BusyButton
               className="btn btn--solid"
               busy={complete.isPending}
-              busyLabel="Marking Complete"
+              busyLabel="Completing"
               disabled={!plan || complete.isPending}
               onClick={() => {
                 setFailure(undefined);
                 complete.mutate();
               }}
             >
-              Mark Complete
+              Complete
             </BusyButton>
             <button
               type="button"

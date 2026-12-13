@@ -8,8 +8,9 @@ import type {
   SeedCitation,
   SeedCompendiumFile,
 } from '../types';
-import type { LoadedCompendium } from './load';
+import type { LoadedCompendium } from './types';
 import { WORKS } from './works';
+import type { Template, Reading, NameUse } from './types';
 
 // The attribution audit: a read over every entry file that ranks the citations whose source may describe another taxon than the
 // entry's formal name, for the curator to settle. Pure: files, sources and fetched Wikipedia pages in, a report out (`audit-run.ts`
@@ -75,12 +76,6 @@ function plain(value: string): string {
     .replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, '$1')
     .replace(/<[^>]+>/g, '')
     .trim();
-}
-
-interface Template {
-  name: string;
-  /** The text between the name and the closing braces, nested templates included. */
-  body: string;
 }
 
 /** Every template on a page, nested ones too, each with its whole body. */
@@ -270,16 +265,6 @@ function hatnoteTaxa(page: string, genera: ReadonlySet<string>): string[] {
   ];
 }
 
-/** One citation as the audit reads it: where on the file, and under which heading. */
-export interface Reading {
-  file: SeedCompendiumFile;
-  citation: SeedCitation<string>;
-  citedOn: string;
-  headedAs?: string;
-  /** The heading is the work's title, the locator naming none. */
-  workTitle: boolean;
-}
-
 /** Each heading a citation is read under: every `under "X"` in its locator, else the source's title. */
 export function readingsOf(
   file: SeedCompendiumFile,
@@ -313,13 +298,6 @@ export function citationsOf(
       variant.references.map((citation) => ({ citation, citedOn: variant.form })),
     ),
   ];
-}
-
-/** Where a name was found in the corpus, for a collision's evidence. */
-export interface NameUse {
-  canonicalName: string;
-  path: string;
-  field: string;
 }
 
 /**

@@ -2,8 +2,10 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import { router } from '../../support/next-navigation';
 import DocumentMailingPanel from '@/components/DocumentMailingPanel';
-import type { DocumentMailingPanelProps } from '@/components/DocumentMailingPanel/types';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
+import { EMAIL_NOT_SENT, MAILING_NOT_RESUMED } from '@/components/DocumentMailingPanel';
+import type { Overview, Mailing } from './types';
 
 // The mailing page's panel for emailing every account about every document changed since the last email: a summary box for each
 // pending document and one button, its confirmation, each open mailing's progress, Resume for a paused one, and the last sent.
@@ -13,9 +15,6 @@ import { mockGraphQLMutation } from '../../support/msw/graphql';
 const MAILING_ID = '00000000-0000-4000-8000-0000000000e1';
 const PRIVACY_VERSION = '00000000-0000-4000-8000-0000000000a2';
 const TERMS_VERSION = '00000000-0000-4000-8000-0000000000b2';
-
-type Overview = DocumentMailingPanelProps['overview'];
-type Mailing = Overview['open'][number];
 
 const mailing = (overrides: Partial<Mailing> = {}): Mailing => ({
   id: MAILING_ID,
@@ -152,6 +151,18 @@ describe('DocumentMailingPanel, with documents changed since the last email', ()
       },
     ]);
   });
+
+  it('says the email was not sent when the mailing got no answer', async () => {
+    mockGraphQLNoAnswer('EmailDocumentsToEveryAccount');
+    render(<DocumentMailingPanel overview={overview()} />);
+    write('Fixture Policy', 'Policy changed.');
+    write('Fixture Terms', 'Terms changed.');
+    fireEvent.click(emailButton()!);
+
+    fireEvent.click(sendButton());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(EMAIL_NOT_SENT);
+  });
 });
 
 describe('DocumentMailingPanel, with nothing to send', () => {
@@ -235,5 +246,24 @@ describe('DocumentMailingPanel, with nothing to send', () => {
 
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
     expect(sent).toEqual([{ mailingId: MAILING_ID }]);
+  });
+
+  it('says the mailing was not resumed when the resume got no answer', async () => {
+    mockGraphQLNoAnswer('ResumeDocumentMailing');
+    render(
+      <DocumentMailingPanel
+        overview={overview({
+          pending: [{ ...PRIVACY, inMailing: true }],
+          canSend: false,
+          open: [mailing({ state: 'paused' })],
+        })}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Resume Mailing' }));
+    const dialog = screen.getByRole('dialog', { name: 'Resume Mailing' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Resume Mailing' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(MAILING_NOT_RESUMED);
   });
 });

@@ -14,16 +14,9 @@ import {
 import { SIGNED_OUT_SENDER_ID } from '../../../lib/support-sender';
 import { idColumn } from '../../../db/schema-parts';
 import { auditColumns, users } from '../../identity/schema/users';
+import { SUPPORT_REQUEST_ABOUTS } from './support-enums';
 
-export const supportRequestAbout = pgEnum('support_request_about', [
-  'accessibility',
-  'bug',
-  'account',
-  'compendium',
-  'privacy',
-  'feedback',
-  'question',
-]);
+export const supportRequestAbout = pgEnum('support_request_about', SUPPORT_REQUEST_ABOUTS);
 export const supportRequestStatus = pgEnum('support_request_status', [
   'open',
   'waiting_on_sender',

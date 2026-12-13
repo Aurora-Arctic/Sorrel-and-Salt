@@ -6,6 +6,7 @@ import {
   findHelpArticlePathPage,
   findHelpArticleIndexPage,
   findHelpArticleKeeperPage,
+  findHelpArticleSearchCount,
   findHelpArticleSearchPage,
   findHelpArticleStaffPage,
   findHelpFaqPage,
@@ -16,12 +17,18 @@ import type { HelpArticleRow } from '@/db/repository';
 import { cachedHelpRead } from '@/lib/help-cache';
 import { NotFound } from '@/lib/errors';
 import type { Session } from '@/lib/session';
-import type { PageEntry, PageRequest } from '@/lib/types';
+import type { Cursor, PageCount, PageEntry, PageRequest } from '@/lib/types';
 import { trimmedOrUndefined } from '@/lib/text';
-import { isRowId } from '@/lib/validation';
-import { assertCurator, assertSiteAdmin } from '@/modules/identity';
+import { assertSearchText, isRowId } from '@/lib/validation';
+import { assertSiteAdmin, assertStaffHelpReader } from '@/modules/identity';
 import { helpArticles } from '../schema/help-articles';
-import type { HelpArticle, HelpArticleWithChildren, HelpKeeperFilter, HelpReach } from '../types';
+import type {
+  HelpArticle,
+  HelpArticleLink,
+  HelpArticleWithChildren,
+  HelpKeeperFilter,
+  HelpReach,
+} from '../types';
 import { reachOf } from './reach';
 import { HELP_LIST_LIMIT, NO_HELP_ARTICLE, toHelpArticles } from './rows';
 
@@ -79,15 +86,20 @@ async function publicGlossary(page: PageRequest) {
   return mapPage(await findHelpGlossaryPage(page), 'public');
 }
 
-async function publicPaths(): Promise<string[]> {
+async function publicLinks(): Promise<HelpArticleLink[]> {
   const entries = await findHelpArticlePathPage({ limit: HELP_LIST_LIMIT, inverted: false });
   const rows = entries.map((entry) => entry.node);
   const topLevel = new Map(rows.filter((row) => !row.parentId).map((row) => [row.id, row.slug]));
-  return rows.flatMap((row) => {
-    if (!row.parentId) return [`/help/${row.slug}`];
-    const parent = topLevel.get(row.parentId);
-    return parent ? [`/help/${parent}/${row.slug}`] : [];
+  return rows.flatMap(({ parentId, slug, title, summary }) => {
+    const link = (path: string) => [{ path, title, summary }];
+    if (!parentId) return link(`/help/${slug}`);
+    const parent = topLevel.get(parentId);
+    return parent ? link(`/help/${parent}/${slug}`) : [];
   });
+}
+
+async function publicPaths(): Promise<string[]> {
+  return (await publicLinks()).map((link) => link.path);
 }
 
 async function publicArticle(slug: string): Promise<HelpArticleWithChildren> {
@@ -102,6 +114,9 @@ const cachedPaths = cachedHelpRead('help-paths', publicPaths);
 export function listHelpArticlePaths(): Promise<string[]> {
   return cachedPaths();
 }
+
+/** Each public article and public sub page with its title and summary, which llms.txt lists. Takes no session. */
+export const listHelpArticleLinks = cachedHelpRead('help-links', publicLinks);
 
 /** The public FAQ entries, in position order. */
 export const readHelpFaq = cachedHelpRead('help-faq', publicFaq);
@@ -125,7 +140,7 @@ export async function readStaffHelpArticle(
   session: Session,
   slug: string,
 ): Promise<HelpArticleWithChildren> {
-  assertCurator(session);
+  assertStaffHelpReader(session);
   const reach = reachOf(session);
   const row = await findHelpArticleBySlug(slug, reach);
   if (!row) throw new NotFound(NO_HELP_ARTICLE);
@@ -140,10 +155,11 @@ export async function readStaffHelpArticle(
 export async function listStaffHelpArticles(
   session: Session,
   page: PageRequest,
+  { withPublic = true }: { withPublic?: boolean } = {},
 ): Promise<PageEntry<HelpArticle>[]> {
-  assertCurator(session);
+  assertStaffHelpReader(session);
   const reach = reachOf(session);
-  return mapPage(await findHelpArticleStaffPage(reach, page), reach);
+  return mapPage(await findHelpArticleStaffPage(reach, page, { withPublic }), reach);
 }
 
 /** The rows the reader reaches that `query` finds, best first; a blank query finds none. A null session is a signed-out reader. */
@@ -152,6 +168,7 @@ export async function searchHelp(
   query: string,
   page: PageRequest,
 ): Promise<PageEntry<HelpArticle, { score: number }>[]> {
+  assertSearchText(query);
   const text = trimmedOrUndefined(query);
   if (text === undefined) return [];
   const reach = reachOf(session);
@@ -161,6 +178,21 @@ export async function searchHelp(
     reach,
   );
   return entries.map(({ cursor, score }, index) => ({ node: nodes[index], cursor, score }));
+}
+
+/**
+ * How many rows `searchHelp` finds for the same reader, and how many come before `start` in its pages' order, null with no `start`.
+ * A blank query finds none. Never cached, as the search is not.
+ */
+export async function countHelpSearch(
+  session: Session | null,
+  query: string,
+  start: Cursor | undefined,
+): Promise<PageCount> {
+  assertSearchText(query);
+  const text = trimmedOrUndefined(query);
+  if (text === undefined) return { totalCount: 0, countBefore: null };
+  return findHelpArticleSearchCount(reachOf(session), text, start);
 }
 
 /**
@@ -174,6 +206,7 @@ export async function listKeeperHelpArticles(
   page: PageRequest,
 ): Promise<PageEntry<HelpArticle>[]> {
   assertSiteAdmin(session);
+  assertSearchText(filter.query);
   return mapPage(await findHelpArticleKeeperPage(filter, page), 'keeper');
 }
 

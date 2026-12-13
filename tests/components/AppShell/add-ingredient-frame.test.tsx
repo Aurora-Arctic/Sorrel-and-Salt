@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ShellViewer, ShellWorkspace } from '@/lib/types';
+import { statusRegion } from '../../support/click-feedback';
 
 // Add Ingredient opens its frame, named and holding a loading status, before the form's code arrives, so a
 // press answers at once on a slow device; focus and Escape behave as they did when the form came with the
@@ -25,6 +26,7 @@ vi.mock('@/components/IngredientForm', () => ({
 
 const { default: AddIngredientButton } =
   await import('@/components/AppShell/add-ingredient-button');
+const { StatusRegionProvider } = await import('@/components/ClickFeedback/status-region');
 
 const MEMBER: ShellViewer = {
   name: 'Fixture Member',
@@ -47,9 +49,15 @@ const FIXTURE: ShellWorkspace = {
 const DIALOG = 'Add Ingredient to Fixture Coven';
 
 let sync = () => {};
+// Under the region the root layout draws, which the open dialog holds.
+const button = () => (
+  <StatusRegionProvider>
+    <AddIngredientButton viewer={MEMBER} workspaces={[FIXTURE]} />
+  </StatusRegionProvider>
+);
 const draw = () => {
-  const view = render(<AddIngredientButton viewer={MEMBER} workspaces={[FIXTURE]} />);
-  sync = () => view.rerender(<AddIngredientButton viewer={MEMBER} workspaces={[FIXTURE]} />);
+  const view = render(button());
+  sync = () => view.rerender(button());
 };
 // The dialog opens by `?new` through the history API, which the test follows by drawing again.
 const open = () => {
@@ -68,13 +76,13 @@ describe('AddIngredientButton opening its dialog', () => {
     open();
 
     const dialog = screen.getByRole('dialog', { name: DIALOG });
-    expect(within(dialog).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(dialog)).toHaveTextContent('Loading');
     expect(within(dialog).queryByRole('textbox', { name: 'Name' })).toBeNull();
 
     const name = await within(dialog).findByRole('textbox', { name: 'Name' });
     // The same dialog, filled: the frame was not drawn again around the form.
     expect(screen.getByRole('dialog', { name: DIALOG })).toBe(dialog);
-    expect(within(dialog).queryByRole('status')).toBeNull();
+    await waitFor(() => expect(statusRegion(dialog)).not.toHaveTextContent('Loading'));
     await waitFor(() => expect(name).toHaveFocus());
   });
 
@@ -83,7 +91,7 @@ describe('AddIngredientButton opening its dialog', () => {
     open();
     const dialog = screen.getByRole('dialog', { name: DIALOG });
     // Why the close could have waited on the form: it has not arrived.
-    expect(within(dialog).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(dialog)).toHaveTextContent('Loading');
 
     fireEvent(dialog, new Event('cancel', { cancelable: true }));
     await waitFor(() => {

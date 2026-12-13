@@ -70,7 +70,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the dom part
         uses: ./.github/actions/vitest-part
@@ -102,7 +102,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the node part
         uses: ./.github/actions/vitest-part
@@ -152,7 +152,7 @@ jobs:
       DATABASE_URL: postgres://sorrel:sorrel@postgres:5432/sorrel
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Run the db part
         uses: ./.github/actions/vitest-part
@@ -186,11 +186,11 @@ jobs:
         shell: bash
     steps:
       - name: Checkout into /app
-        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@main
+        uses: Aurora-Arctic/Sorrel-and-Salt/.github/actions/checkout-to-app@7aa9ed84ca6ee81c03be67b3c0811c1eebcbe33f # main 2026-12-12
 
       - name: Download blobs
         if: ${{ !cancelled() }}
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: vitest-blob-*
           merge-multiple: true
@@ -236,7 +236,7 @@ jobs:
       # Not failure-only: a coverage report on every run.
       - name: Upload coverage artifact
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vitest-coverage
           path: /app/.reports/coverage/

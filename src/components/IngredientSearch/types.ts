@@ -77,6 +77,7 @@ export type SearchSentenceFacet =
   | 'zodiac'
   | 'celestialBodies'
   | 'elements'
+  | 'colors'
   | 'toxic'
   | 'source'
   | 'inStock'
@@ -97,6 +98,7 @@ export interface SearchSentenceFilter {
   daysOfWeek?: readonly string[];
   visibility?: string;
   makers?: readonly string[];
+  colors?: readonly string[];
   forms?: readonly string[];
   deities?: readonly string[];
   zodiac?: readonly string[];
@@ -146,3 +148,16 @@ export interface SearchSentence {
   /** Whether any value is named, so the component can draw Clear All. */
   hasFilter: boolean;
 }
+
+export interface ShellProps {
+  rows: IngredientSearchMatch[];
+  hasNextPage: boolean;
+  coven: boolean;
+  shape: 'table' | 'cards';
+  query: string;
+  filterFields: boolean;
+  pickHeading: boolean;
+  previous: boolean;
+}
+
+export type Part = SearchSentenceFragment;

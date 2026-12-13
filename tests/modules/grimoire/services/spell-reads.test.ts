@@ -166,7 +166,52 @@ describe('countGrimoireFacets', () => {
       daysOfWeek: [{ value: 'Friday', count: 1 }],
       visibilities: [{ value: 'workspace', count: 1 }],
       makers: [{ value: B.id, count: 1 }],
+      celestialBodies: [],
+      zodiacSigns: [],
+      deities: [],
+      elements: [],
+      colors: [],
     });
+  });
+
+  it('counts and lists by a correspondence picker only the spells the reader may read', async () => {
+    const herb = (name: string, elements: ('fire' | 'water')[]) =>
+      insertIngredient(
+        sql,
+        makeIngredient({ workspaceId: WORKSPACE_W_ID, name, nomenclature: 'none', elements }),
+        A.id,
+      );
+    const shared = await seed(B, 'workspace', {
+      steps: [{ ingredientId: await herb('Testember', ['fire']) }],
+    });
+    const hidden = await seed(B, 'private', {
+      steps: [{ ingredientId: await herb('Testtide', ['water']) }],
+    });
+    const water = { ...NEWEST, elements: ['water'] };
+    // Why A's lack of the private value is the rule's: B, its author, is counted and listed it.
+    await expect(countGrimoireFacets(asUser(B), WORKSPACE_W_ID, NEWEST)).resolves.toMatchObject({
+      elements: expect.arrayContaining([{ value: 'water', count: 1 }]),
+    });
+    expect(
+      ids((await listGrimoire(asUser(B), WORKSPACE_W_ID, PAGE, water)).map((e) => e.node)),
+    ).toEqual([hidden]);
+
+    await expect(countGrimoireFacets(asUser(A), WORKSPACE_W_ID, NEWEST)).resolves.toMatchObject({
+      elements: [{ value: 'fire', count: 1 }],
+    });
+    expect(
+      ids((await listGrimoire(asUser(A), WORKSPACE_W_ID, PAGE, water)).map((e) => e.node)),
+    ).toEqual([]);
+    expect(
+      ids(
+        (
+          await listGrimoire(asUser(A), WORKSPACE_W_ID, PAGE, {
+            ...NEWEST,
+            elements: ['fire'],
+          })
+        ).map((e) => e.node),
+      ),
+    ).toEqual([shared]);
   });
 
   it('refuses a non-member, and offers nothing of another coven', async () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   GENERIC_LINK_ERROR,
   GENERIC_SIGN_IN_ERROR,
-  GENERIC_UNLINK_ERROR,
+  UNLINK_NOT_DONE,
   linkErrorMessage,
   NO_RETURN_PATH,
   postSignInLanding,
@@ -218,12 +218,12 @@ describe('unlinkErrorMessage', () => {
     const last = unlinkErrorMessage('FAILED_TO_UNLINK_LAST_ACCOUNT');
     const stale = unlinkErrorMessage('SESSION_NOT_FRESH');
 
-    expect([last, stale]).not.toContain(GENERIC_UNLINK_ERROR);
+    expect([last, stale]).not.toContain(UNLINK_NOT_DONE);
     expect(last).not.toBe(stale);
   });
 
   it('falls back to a generic sentence for anything else, or no code', () => {
-    expect(unlinkErrorMessage('ACCOUNT_NOT_FOUND')).toBe(GENERIC_UNLINK_ERROR);
-    expect(unlinkErrorMessage(undefined)).toBe(GENERIC_UNLINK_ERROR);
+    expect(unlinkErrorMessage('ACCOUNT_NOT_FOUND')).toBe(UNLINK_NOT_DONE);
+    expect(unlinkErrorMessage(undefined)).toBe(UNLINK_NOT_DONE);
   });
 });

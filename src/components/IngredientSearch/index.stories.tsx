@@ -11,6 +11,7 @@ import {
 import { answerQuery, useMockHandlers } from '../../../.storybook/mock-api';
 import IngredientSearch, { IngredientSearchForm } from '.';
 import type { IngredientSearchMatch } from './types';
+import type { ShellProps } from './types';
 
 const meta = {
   title: 'Ingredients / Ingredient Search',
@@ -58,17 +59,6 @@ function useCannedMatches(rows: IngredientSearchMatch[], hasNextPage: boolean): 
     lookup.hasNextPage = hasNextPage;
   }, [rows, hasNextPage]);
   useMockHandlers(LOOKUPS);
-}
-
-interface ShellProps {
-  rows: IngredientSearchMatch[];
-  hasNextPage: boolean;
-  coven: boolean;
-  shape: 'table' | 'cards';
-  query: string;
-  filterFields: boolean;
-  pickHeading: boolean;
-  previous: boolean;
 }
 
 const Shell = ({

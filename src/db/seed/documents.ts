@@ -4,10 +4,11 @@ import { eq } from 'drizzle-orm';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 import { beginSeedTransaction, insertStamped } from './idempotent';
-import { isCalendarDay } from '../../lib/utc';
+import { isCalendarDay, isRealCalendarDay } from '../../lib/utc';
 import { documents } from '../../modules/documents/schema/documents';
 import { documentVersions } from '../../modules/documents/schema/document-versions';
-import type { SeedDatabase, SeedDocument, SeedRunOptions, SeedTransaction } from './types';
+import type { SeedDatabase, SeedDocument, SeedTransaction } from './types';
+import type { SeedDocumentsOptions } from './types';
 
 // The site's documents (the privacy policy, the disclaimer, the code of ethics, the terms, the About Us page), seeded from the markdown files under
 // `documents/`. Each file is a document and its published version 1; a document that holds any version row is left as it is, so an
@@ -45,17 +46,12 @@ function parseDocumentFile(name: string, text: string): SeedDocument {
   }
   const { key, title, lede, published } = parsed.data;
   const publishedOn = new Date(`${published}T00:00:00Z`);
-  if (Number.isNaN(publishedOn.getTime()) || publishedOn.toISOString().slice(0, 10) !== published) {
+  if (!isRealCalendarDay(published)) {
     throw new Error(`${name}: published: ${published} is not a calendar day`);
   }
   const body = match[2].trim();
   if (body === '') throw new Error(`${name}: the file has no body`);
   return { key, title, lede, publishedOn, body };
-}
-
-export interface SeedDocumentsOptions extends SeedRunOptions {
-  /** The documents to seed, where the default is every file under `documents/`. */
-  documents?: SeedDocument[];
 }
 
 /** Seeds the documents in a transaction of its own. */
@@ -98,6 +94,8 @@ export async function seedDocumentFiles(
       {
         documentId: document.id,
         number: 1,
+        title: file.title,
+        lede: file.lede,
         body: file.body,
         status: 'published',
         publishedAt: file.publishedOn,

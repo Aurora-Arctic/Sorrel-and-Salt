@@ -1,6 +1,6 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/kou-cordia-subcordata
-status: needs-review
+status: approved
 listings:
   - list: iucn
     name: IUCN Red List
@@ -11,12 +11,12 @@ listings:
     source: wikipedia-cordia-subcordata
     locator: taxobox, conservation status (status = LC, IUCN3.1)
   - list: other
-    name: Assessor not named
-    value: Highly endangered in Sri Lanka
+    name: 'The National Red List 2012 of Sri Lanka (Ministry of Environment), as reported by Jayasuriya and Gunatilleke 2015'
+    value: Endangered (national)
     listedAs: Cordia subcordata
     scope: Sri Lanka
     nameBasis: stated
-    source: wikipedia-cordia-subcordata
-    locator: 'Conservation: "It is thought to be highly endangered in Sri Lanka, only persisting at a small number of sites that are under pressure from development."'
+    source: jayasuriya-gunatilleke-2015
+    locator: 'p. 69, Conservation status and proposed strategies for conservation: "According to IUCN Red List Categories and Criteria (Ministry of Environment, 2012), the present national conservation status of Cordia subcordata is endangered, in consideration of the very low extent of occurrence, area of occupancy and number of locations."'
 questions:
-  - Wikipedia says "It is thought to be highly endangered in Sri Lanka" but names no assessor. Find the assessment, or drop the row?
+  - 'Approved by the owner 2026-12-10: the Sri Lanka row is recorded from the paper that Wikipedia''s sentence cites, not from Wikipedia''s wording ("thought to be highly endangered in Sri Lanka"). The National Red List itself was not read. A national listing never removes an entry.'

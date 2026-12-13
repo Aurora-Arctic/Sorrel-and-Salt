@@ -71,6 +71,8 @@ export interface ComboboxProps<O extends ComboboxOption = ComboboxOption> {
   autoCapitalize?: AutoCapitalize;
   /** The label on a phone keyboard's Enter key. */
   enterKeyHint?: EnterKeyHint;
+  /** Marks the box as a search text box, which a filter row leaves typeable while its list loads. */
+  searchText?: boolean;
   required?: boolean;
   qualifier?: ComboboxQualifier;
   listAnchor?: HTMLElement | null;
@@ -209,6 +211,11 @@ export interface ComboboxTypeaheadProps {
   /** The value once the person is done with the box (a pick, the clear, or leaving), never mid-typing; called whether or not it changed, so a filter can compare. */
   onSettle?: (value: string) => void;
   onBlur?: () => void;
+  onFocus?: () => void;
+  /** The text typed to narrow the choices, '' once a choice is picked or the box cleared: for a caller whose choices come from a server search. */
+  onSearch?: (text: string) => void;
+  /** True while a server search is in flight, so the list shows its busy state rather than nothing. */
+  pending?: boolean;
   choices: readonly ComboboxChoice[];
   placeholder?: string;
   required?: boolean;
@@ -242,4 +249,11 @@ export interface ComboboxMultiSelectProps {
   removeNoun?: string;
   'aria-describedby'?: string;
   'aria-invalid'?: boolean;
+}
+
+export interface Run {
+  group: string | undefined;
+  /** The run's first index, which keys it. */
+  at: number;
+  rows: { choice: ComboboxChoice; index: number }[];
 }

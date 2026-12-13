@@ -339,6 +339,16 @@
   block-size: 1lh;
 }
 
+// A card has no number beside its grip to lay the stepper over, so its buttons sit side by side after the grip.
+@include container-to(data-table, #{$table-stack-width}) {
+  .help-outline__grip-cell .grip-handle__stepper {
+    position: static;
+    flex-direction: row;
+    margin-inline-start: space(3);
+    transform: none;
+  }
+}
+
 // The corner's two controls, the grip and the position take only the room they need, rather than a share of the
 // table; above the stacking width only, as a card is full width.
 @include container-from(data-table, #{$table-stack-width}) {

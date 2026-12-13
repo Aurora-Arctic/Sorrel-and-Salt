@@ -35,6 +35,8 @@ Read [auth.md](auth.md).
 - [mb.194-privilege-ledger-by-trigger](auth.md#one-privilege-ledger-written-by-the-database) — One privilege ledger, written by a database trigger.
 - [mb.201-two-tier-invitations](auth.md#workspace-and-admin-invitations-are-one-two-tier-table) — Workspace and keeper invitations share one two-tier table.
 - [mb.282-graphql-refuses-cross-site](auth.md#the-graphql-endpoint-refuses-cross-site-writes) — The GraphQL endpoint refuses cross-site writes.
+- [mc.44-secret-rotation-and-preview-copies](auth.md#the-sign-in-secret-and-the-data-copies-in-staging-and-hotfix-previews) — Research: the sign-in secret, session tokens, what a Neon copy holds, four options; B then C chosen, built in MC.77 → MC.80.
+- [mc.57-staff-second-step](auth.md#staff-need-a-second-step-checked-where-the-one-session-builder-runs) — A Keeper or Curator uses the staff areas only with two-factor or a passkey, checked where the one session builder runs.
 
 ## Data
 
@@ -135,6 +137,7 @@ Read [grimoire.md](grimoire.md).
 - [m13.4-spell-workings](grimoire.md#a-working-is-the-record-of-one-making-in-three-tables) — A working records one making, in three tables.
 - [m13.14-autosave](grimoire.md#long-forms-autosave-and-edits-of-one-row-can-conflict) — Long forms autosave, and edits of one row can conflict.
 - [m13.17-new-spell-private](grimoire.md#a-new-spell-starts-private) — A new spell starts private.
+- [m17.54-spell-kind](grimoire.md#a-spell-has-a-kind-and-nothing-about-a-spell-assumes-a-jar) — A spell has a keeper-curated kind and is never assumed to be a jar; the plan is [m17.54-plan](m17.54-plan.md).
 - [mb.40-custom-spell-ingredients](grimoire.md#a-custom-one-off-spell-ingredient-is-a-row-in-spell_ingredients-not-a-table-of-its-own) — A one-off spell ingredient is a row in spell_ingredients.
 - [mb.121-workspace-ingredients-review](grimoire.md#design-review-of-the-workspace-ingredients-page) — Design review of the workspace ingredients page.
 - [mb.123-design-review-the-grimoire](grimoire.md#design-review-the-grimoire) — Design review of the grimoire.
@@ -198,6 +201,7 @@ Read [ci.md](ci.md).
 - [mb.191-coverage-provider](ci.md#the-coverage-provider-chosen-by-measurement) — The coverage provider was chosen by measurement.
 - [mb.224-test-suite-cut](ci.md#cut-the-test-suite-to-functional-requirements) — The test suite is cut to functional requirements.
 - [mb.235-test-reduction-lanes](ci.md#gate-time-reductions-not-taken) — Gate-time reductions not taken.
+- [n7-hosting-pro-launch](ci.md#hosting-on-vercel-pro-and-neon-launch) — Hosting on Vercel Pro and Neon Launch: dashboard settings, code changes, hotfix setup, and sources.
 - [mb.275-oxlint-warnings](ci.md#oxlint-rules-that-are-errors) — Selected Oxlint rules are errors.
 
 ## UI

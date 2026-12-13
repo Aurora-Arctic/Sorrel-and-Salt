@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import LeaveWorkspaceButton from '@/components/LeaveWorkspaceButton';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
+import {
+  STEWARD_NOT_MADE,
+  stewardMadeButNotLeft,
+} from '@/components/LeaveWorkspaceButton/owner-exit';
 
 // The requests are mocked; what the service decides is its own tests'.
 
@@ -55,10 +59,26 @@ describe('LeaveWorkspaceButton for the only owner', () => {
     expect(graphqlRequest).not.toHaveBeenCalled();
   });
 
-  it('searches the other members by name, each with their role, and offers a hand-over only once one is chosen', async () => {
+  it('keeps Promote and Leave enabled with New Steward empty; pressing it flags that field and focuses it, sending nothing', async () => {
+    const dialog = await openDialog();
+    const box = within(dialog).getByRole('combobox', { name: 'New Steward' });
+    expect(handOver(dialog)).toBeChecked();
+    expect(box).toHaveValue('');
+    expect(box).not.toBeInvalid();
+    const promote = within(dialog).getByRole('button', { name: 'Promote and Leave' });
+    expect(promote).toBeEnabled();
+
+    fireEvent.click(promote);
+
+    await waitFor(() => expect(box).toHaveFocus());
+    expect(box).toBeInvalid();
+    expect(graphqlRequest).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  it('searches the other members by name, each with their role, and offers the chosen one for the hand-over', async () => {
     const dialog = await openDialog();
     const promote = within(dialog).getByRole('button', { name: 'Promote and Leave' });
-    expect(promote).toBeDisabled();
 
     const box = within(dialog).getByRole('combobox', { name: 'New Steward' });
     fireEvent.focus(box);
@@ -115,26 +135,31 @@ describe('LeaveWorkspaceButton for the only owner', () => {
     });
   });
 
-  it('stays, and says so, when the leave fails after the promotion', async () => {
-    graphqlRequest.mockResolvedValueOnce({}).mockRejectedValueOnce(new Error('Forbidden'));
+  it('stays, and says the successor is a Steward but the person did not leave, when the leave after the promotion got no answer', async () => {
+    graphqlRequest
+      .mockResolvedValueOnce({})
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'));
     const dialog = await openDialog();
     choose(dialog, 'Fixture B');
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
-    expect(await within(dialog).findByRole('alert')).toBeVisible();
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      stewardMadeButNotLeft('Fixture B'),
+    );
     expect(graphqlRequest).toHaveBeenCalledTimes(2);
     expect(router.replace).not.toHaveBeenCalled();
   });
 
-  it('does not leave when the promotion is refused', async () => {
-    graphqlRequest.mockRejectedValueOnce(new Error('Forbidden'));
+  it('does not leave, and says the member was not made a Steward, when the promotion got no answer', async () => {
+    graphqlRequest.mockRejectedValueOnce(new TypeError('Failed to fetch'));
     const dialog = await openDialog();
     choose(dialog, 'Fixture B');
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Promote and Leave' }));
 
     const alert = await within(dialog).findByRole('alert');
+    expect(alert).toHaveTextContent(STEWARD_NOT_MADE);
     expectBefore(alert, handOver(dialog));
     expect(graphqlRequest).toHaveBeenCalledTimes(1);
     expect(router.replace).not.toHaveBeenCalled();

@@ -509,7 +509,9 @@ describe('FacetPanel', () => {
       fireEvent.click(screen.getByRole('combobox', { name: 'In My Covens' }));
 
       const dated = screen.getByRole('option', { name: /Testhollow/ });
-      expect(dated).toHaveAccessibleName('Testhollow Paused until 1 January 2099, 00:00 UTC');
+      expect(dated).toHaveAccessibleName(
+        'Testhollow Paused until 1 January 2099, 12:00\u00a0am UTC',
+      );
       expect(dated).toHaveAttribute('aria-disabled', 'true');
       const open_ = screen.getByRole('option', { name: /Testwren/ });
       expect(open_).toHaveAccessibleName('Testwren Paused, with no end date');

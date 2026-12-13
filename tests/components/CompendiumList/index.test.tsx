@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useEffect } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { router } from '../../support/next-navigation';
 import FormIcon from '@/components/FormIcon';
 import { compendiumHref } from '@/components/CompendiumList/href';
@@ -21,10 +22,12 @@ import {
 } from '../../support/compendium-list';
 import { waitFor } from '../../support/ingredient-form';
 import { useNavigationState } from '@/lib/navigation';
+import { shortDayInZone } from '@/lib/utc';
 import { Navigating } from '../../support/navigating';
+import { mockGraphQLQuery } from '../../support/msw/graphql';
 import { RouteModal, RouteModalProvider } from '@/components/Modal';
 import { DETAILS_PLACE } from '@/components/IngredientEntry/details';
-import { rowCells } from '../../support/table';
+import { emptyCellMark, rowCells } from '../../support/table';
 
 // The filter navigates through the App Router; Vitest hoists the mock above the imports.
 
@@ -63,7 +66,10 @@ describe('CompendiumList', () => {
     render(<CompendiumList {...props()} />);
 
     const rows = within(screen.getByRole('table')).getAllByRole('row');
-    const heads = screen.getAllByRole('columnheader').map((head) => head.textContent);
+    // A sortable heading also holds the copy drawn only when the table stacks, so its name is its sort link's.
+    const heads = screen
+      .getAllByRole('columnheader')
+      .map((head) => (within(head).queryByRole('link') ?? head).textContent);
     expect(heads.indexOf('Categories')).toBe(heads.indexOf('Form') + 1);
     expect(heads.indexOf('Sourcing Score')).toBe(heads.indexOf('Categories') + 1);
     const list = within(rows[1]).getByRole('list', { name: 'Categories' });
@@ -84,7 +90,7 @@ describe('CompendiumList', () => {
     expect(within(rows[2]).queryByRole('list', { name: 'Categories' })).toBeNull();
     const heads = screen.getAllByRole('columnheader').map((head) => head.textContent);
     const cells = rowCells(rows[2]);
-    expect(cells[heads.indexOf('Categories')]).toHaveTextContent('—');
+    expect(cells[heads.indexOf('Categories')]).toHaveTextContent(emptyCellMark());
   });
 
   it('draws each form with its group icon in the Form column', () => {
@@ -107,10 +113,9 @@ describe('CompendiumList', () => {
     expect(screen.getByRole('columnheader', { name: 'Updated' })).toBeInTheDocument();
     const row = screen.getByRole('row', { name: /Testwort/ });
     expect(within(row).getByText('Fixture Editor')).toBeInTheDocument();
-    expect(within(row).getByText('2026-05-06')).toHaveAttribute(
-      'datetime',
-      '2026-05-06T10:00:00.000Z',
-    );
+    expect(
+      within(row).getByText(shortDayInZone(new Date('2026-05-06T10:00:00.000Z'), 'UTC')),
+    ).toHaveAttribute('datetime', '2026-05-06T10:00:00.000Z');
   });
 
   it('links each row to its edit modal, named for the entry and its formal name', () => {
@@ -230,21 +235,15 @@ describe('CompendiumList', () => {
     expect(screen.queryByRole('link', { name: 'Clear Filters' })).toBeNull();
   });
 
-  it('bolds each filter value in the empty sentence and leaves the joining words plain', () => {
-    const filter: CompendiumListFilter = {
-      ...NO_FILTER,
-      query: 'nothing',
-      forms: ['Fixture Oil'],
-      withoutReferences: true,
-      categories: ['testward', 'testcraft'],
-    };
+  it('names a query that matched nothing once, in the search sentence, and not again in the empty state', () => {
+    const filter: CompendiumListFilter = { ...NO_FILTER, query: 'nothing' };
     render(<CompendiumList {...props({ entries: [], filter })} />);
 
-    // The search sentence above bolds its own values; the empty sentence is the one naming the quoted query.
-    const sentence = screen.getByText('“nothing”', { selector: 'strong' }).parentElement;
-    const bold = [...(sentence?.querySelectorAll('strong') ?? [])].map((each) => each.textContent);
-    expect(bold).toEqual(['“nothing”', '“Fixture Oil”', 'No Refs', 'Testward', 'Testcraft']);
-    expect(sentence?.textContent?.length).toBeGreaterThan(bold.join('').length);
+    // Precondition: the empty state is drawn, and the search sentence names the query.
+    const state = screen.getByRole('status', { name: 'No Matches' });
+    expect(screen.getAllByText(/nothing/).length).toBeGreaterThan(0);
+
+    expect(within(state).queryByText(/nothing/)).toBeNull();
   });
 
   it('bolds nothing when the filter is empty and the compendium itself is', () => {
@@ -397,8 +396,9 @@ describe('the list while a filter is on its way', () => {
       </Navigating>,
     );
     openPanel();
-    // The panel shuts as the navigation starts, so only the row's own controls are read after.
-    const controls = () => [nameBox(), screen.getByRole('button', { name: 'Search' })];
+    // The panel shuts as the navigation starts, so only the row's own controls are read after. The name
+    // box is left open to typing, so it is not among them.
+    const controls = () => [screen.getByRole('button', { name: 'Search' })];
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(row()).not.toHaveAttribute('aria-busy');
 
@@ -411,6 +411,7 @@ describe('the list while a filter is on its way', () => {
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
     expect(row()).toHaveAttribute('aria-busy', 'true');
     for (const control of controls()) expect(control).toHaveAttribute('aria-disabled', 'true');
+    expect(nameBox()).not.toHaveAttribute('aria-disabled', 'true');
 
     fireEvent.submit(row());
     expect(router.push).toHaveBeenCalledTimes(1);
@@ -422,6 +423,75 @@ describe('the list while a filter is on its way', () => {
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(row()).not.toHaveAttribute('aria-busy');
     expect(controls().filter((control) => control.hasAttribute('aria-disabled'))).toEqual([]);
+  });
+
+  it('takes typing in the name box while the name searched is on its way, and keeps it when that search arrives', async () => {
+    mockGraphQLQuery('IngredientSearchMatches', () => ({
+      compendium: { pageInfo: { hasNextPage: false }, edges: [] },
+    }));
+    let arrive = () => {};
+    const arrives = new Promise<void>((resolve) => {
+      arrive = resolve;
+    });
+    const page = (filter: CompendiumListFilter) => (
+      <Navigating push={router.push} arrives={arrives}>
+        <CompendiumList {...props({ filter })} />
+      </Navigating>
+    );
+    const user = userEvent.setup();
+    const { rerender } = render(page(NO_FILTER));
+    fireEvent.change(nameBox(), { target: { value: 'rose' } });
+    act(() => nameBox().focus());
+    await act(async () => {
+      fireEvent.submit(row());
+    });
+    // Precondition: the search was sent and its list is on its way.
+    expect(
+      new URL(router.push.mock.lastCall![0], 'http://localhost').searchParams.get('query'),
+    ).toBe('rose');
+    expect(row()).toHaveAttribute('aria-busy', 'true');
+
+    await user.type(nameBox(), 'mary', {
+      skipClick: true,
+      initialSelectionStart: 'rose'.length,
+      initialSelectionEnd: 'rose'.length,
+    });
+    expect(nameBox()).toHaveValue('rosemary');
+
+    await act(async () => rerender(page({ ...NO_FILTER, query: 'rose' })));
+    await act(async () => arrive());
+
+    expect(row()).not.toHaveAttribute('aria-busy');
+    expect(nameBox()).toHaveValue('rosemary');
+  });
+
+  it('keeps the caret where a character is typed in the middle of the name while the name searched is on its way', async () => {
+    mockGraphQLQuery('IngredientSearchMatches', () => ({
+      compendium: { pageInfo: { hasNextPage: false }, edges: [] },
+    }));
+    const page = (
+      <Navigating push={router.push}>
+        <CompendiumList {...props()} />
+      </Navigating>
+    );
+    const user = userEvent.setup();
+    render(page);
+    fireEvent.change(nameBox(), { target: { value: 'rosemary' } });
+    act(() => nameBox().focus());
+    await act(async () => {
+      fireEvent.submit(row());
+    });
+    expect(row()).toHaveAttribute('aria-busy', 'true');
+
+    await user.type(nameBox(), 'X', {
+      skipClick: true,
+      initialSelectionStart: 4,
+      initialSelectionEnd: 4,
+    });
+
+    expect(nameBox()).toHaveValue('roseXmary');
+    expect((nameBox() as HTMLInputElement).selectionStart).toBe(5);
+    expect((nameBox() as HTMLInputElement).selectionEnd).toBe(5);
   });
 
   it('leaves the list in place while the name is typed in', () => {
@@ -475,6 +545,8 @@ describe('the list while a filter is on its way', () => {
         fireEvent.click(screen.getByText('Show Search Details'));
         await waitFor(() => expect(details().hasAttribute('open')).toBe(true));
       }
+      // Faked only from here: `waitFor` above polls on the timers this fakes.
+      typingClock();
       const wasOpen = details().hasAttribute('open');
       const seen: boolean[] = [];
       const watch = new MutationObserver(() => seen.push(details().hasAttribute('open')));
@@ -490,7 +562,7 @@ describe('the list while a filter is on its way', () => {
       expect(screen.getByRole('table')).toBeInTheDocument();
       // Long enough for any slide, hold or net timer to have run.
       await act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
+        await vi.advanceTimersByTimeAsync(1000);
       });
       watch.disconnect();
 

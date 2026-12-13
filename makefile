@@ -13,9 +13,12 @@
 	workshop workshop-build \
 	docker-build docker-up docker-workshop docker-studio docker-jobs docker-all docker-e2e docker-down docker-rebuild docker-logs \
 	docker-update-token playwright-server-up playwright-server-down playwright-audit-up playwright-audit-down lighthouse-up lighthouse-down docker-codegen \
+	devcontainer-build devcontainer-up devcontainer-shell graphify-up graphify-down graphify-pages-up graphify-pages-down graphify-logs \
 	act-image act-cache-checkout act-check act-test
 
 COMPOSE := docker compose -f Docker/docker-compose.yaml
+# The dev container and the code graph's services are in the overlay file.
+COMPOSE_DEV := $(COMPOSE) -f .devcontainer/docker-compose.yml
 
 ## Print this list of targets
 help:
@@ -179,9 +182,9 @@ docker-all:
 docker-e2e:
 	$(COMPOSE) --profile e2e run --rm e2e
 
-## Stop and remove the local stack, workshop/studio/jobs/e2e/audit profiles included (named volumes kept)
+## Stop and remove the local stack, the dev container and the code graph included (named volumes kept)
 docker-down:
-	$(COMPOSE) --profile workshop --profile studio --profile jobs --profile e2e --profile audit down
+	$(COMPOSE_DEV) --profile workshop --profile studio --profile jobs --profile e2e --profile audit --profile graph-pages down
 
 ## Tear down including volumes, then rebuild and start the app
 docker-rebuild:
@@ -222,6 +225,38 @@ lighthouse-up:
 lighthouse-down:
 	$(COMPOSE) --profile audit stop lighthouse-chrome
 
+## Build the dev container image; then "Dev Containers: Rebuild Container" in VS Code
+devcontainer-build:
+	$(COMPOSE_DEV) build devcontainer
+
+## Start the dev container and the whole stack with VS Code closed (Dev Containers CLI)
+devcontainer-up:
+	npx --yes @devcontainers/cli up --workspace-folder .
+
+## Open a zsh shell in the running dev container, with VS Code closed (Dev Containers CLI)
+devcontainer-shell:
+	npx --yes @devcontainers/cli exec --workspace-folder . zsh
+
+## Start the code graph: the builder and its MCP server (graphify)
+graphify-up:
+	$(COMPOSE_DEV) up -d graphify-watch graphify
+
+## Stop all three code graph services, leaving the rest of the stack running
+graphify-down:
+	$(COMPOSE_DEV) --profile graph-pages stop graphify-watch graphify graphify-pages
+
+## Also start the code graph's pages on 8090 (compose profile: graph-pages)
+graphify-pages-up:
+	$(COMPOSE_DEV) --profile graph-pages up -d graphify-pages
+
+## Stop the code graph's pages
+graphify-pages-down:
+	$(COMPOSE_DEV) --profile graph-pages stop graphify-pages
+
+## Follow the code graph builder's log, one entry per rebuild
+graphify-logs:
+	$(COMPOSE_DEV) logs -f graphify-watch
+
 # `sorrel-app`, not `app`: browsers HSTS-preload the `app` gTLD.
 ## Record a Playwright spec on the browser server's display (:7900) — pass NAME=<spec>
 docker-codegen: playwright-server-up
@@ -235,17 +270,20 @@ docker-codegen: playwright-server-up
 # token); checkout-to-app resolves by remote ref, so act needs a clone at its
 # cache path; `-j` names the one job to run.
 ACT_IMAGE := sorrel-and-salt-testing:local
-ACT_CHECKOUT_CACHE := $(HOME)/.cache/act/Aurora-Arctic-Sorrel-and-Salt-.github-actions-checkout-to-app@main
+# The commit id the workflows pin checkout-to-app to, read from them so it is written once.
+ACT_OWN_ACTION_SHA := $(shell grep -ho 'checkout-to-app@[0-9a-f]\{40\}' .github/workflows/checks.yml | head -1 | cut -d@ -f2)
+ACT_CHECKOUT_CACHE := $(HOME)/.cache/act/Aurora-Arctic-Sorrel-and-Salt-.github-actions-checkout-to-app@$(ACT_OWN_ACTION_SHA)
 CHECK ?= lint
 
 ## Build the Dockerfile.node testing image act runs the checks in
 act-image:
 	docker build -f Docker/Dockerfile.node --target testing -t $(ACT_IMAGE) .
 
-## Clone this repo's main to act's cache so checkout-to-app resolves offline
+## Clone this repo at the pinned checkout-to-app commit into act's cache so it resolves offline
 act-cache-checkout:
-	@[ -d "$(ACT_CHECKOUT_CACHE)" ] || \
-		git clone --branch main https://github.com/Aurora-Arctic/Sorrel-and-Salt "$(ACT_CHECKOUT_CACHE)"
+	@[ -d "$(ACT_CHECKOUT_CACHE)" ] || { \
+		git clone https://github.com/Aurora-Arctic/Sorrel-and-Salt "$(ACT_CHECKOUT_CACHE)" && \
+		git -C "$(ACT_CHECKOUT_CACHE)" checkout --quiet $(ACT_OWN_ACTION_SHA); }
 
 # The destructive-ddl leg scans nothing locally: its file list comes from
 # pr-gate.yml's paths-filter job. This proves the wiring, not the scan.

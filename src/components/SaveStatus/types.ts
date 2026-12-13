@@ -22,6 +22,8 @@ export interface SaveStatusProps {
    * text, since nothing is saving.
    */
   example?: boolean;
+  /** The line shown while a save keeps failing; left out, "Could not save." */
+  failedMessage?: string;
 }
 
 export interface RecoveryNoticeProps {
@@ -29,3 +31,11 @@ export interface RecoveryNoticeProps {
   onKeep: () => void;
   onDiscard: () => void;
 }
+
+export type Seen = {
+  at: number | null;
+  /** A failure or conflict since then: the next save is news. */
+  interrupted: boolean;
+  failing: boolean;
+  announced: string;
+};

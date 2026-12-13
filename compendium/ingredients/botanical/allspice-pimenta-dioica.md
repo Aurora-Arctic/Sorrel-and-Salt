@@ -71,8 +71,8 @@ references:
       - folkNames
       - description
   - source: ahpa-safety
-    locator: p. 656; p. xxii
-    nameBasis: unaudited
+    locator: p. 656, which prints Pimenta dioica; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - folkNames
@@ -96,8 +96,8 @@ variants:
       - name: Spice Bush
     references:
       - source: ahpa-safety
-        locator: p. 656
-        nameBasis: unaudited
+        locator: p. 656, which prints Pimenta dioica
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
@@ -119,7 +119,7 @@ variants:
         supports:
           - form
   - form: Oil
-    description: Allspice oil is distilled from the fruit, which holds three to four and a half per cent of it. Grieve describes a yellow to yellowish-red liquid that darkens as it is kept, smelling much like oil of cloves, and made up largely of eugenol, sixty to seventy-five per cent. It has been used to scent soap and, two or three drops on sugar, as an old remedy for wind.
+    description: Allspice oil is distilled from the fruit, which holds 3 to 4.5% of it. Grieve describes a yellow to yellowish-red liquid that darkens as it is kept, smelling much like oil of cloves, and made up largely of eugenol, 60 to 75%. It has been used to scent soap and, two or three drops on sugar, as an old remedy for wind.
     references:
       - source: grieve-allspice
         nameBasis: resolved
@@ -151,9 +151,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 59ccb12030a4c6359604dcff6e19dca9c3ed794b025eb7bb539a20963bc72591
 ---
 
 # Allspice
 
-Allspice is the dried berry of Pimenta dioica, an evergreen tree of the myrtle family native to the Greater Antilles, southern Mexico and Central America and now grown in many warm countries. Crushing its dark, oval leaves releases a scent like clove; small white flowers grow in clusters at the branch tips, followed by pea-sized berries that are picked while still green and dried in the sun until brown. Jamaica long supplied most of the spice in trade, and there the tree grew thickly enough to make whole forests. The English were calling it allspice by 1621, because its taste seemed to unite cinnamon, nutmeg and clove, though it is one spice and not a blend. Its genus name comes from the Spanish word for black pepper, which the dried berries resemble. Long before Columbus, the Indigenous peoples of the West Indies and Central America used it as food and medicine; the Maya mixed it into smoking tobacco, and both the Maya and the Aztec used it in embalming. Today it flavours Jamaican jerk seasoning among much else. In magic it serves as an incense, burned to draw money and luck, and it is used to promote healing, carried as a single dried berry for luck, and used to bless amulets, altars and the space for a rite.
+Allspice is the dried berry of Pimenta dioica, an evergreen tree of the myrtle family native to the Greater Antilles, southern Mexico, and Central America and now grown in many warm countries. Crushing its dark, oval leaves releases a scent like clove. Small white flowers grow in clusters at the branch tips, followed by pea-sized berries that are picked while still green and dried in the sun until brown. Jamaica long supplied most of the spice in trade, and there the tree grew thickly enough to make whole forests. The English were calling it allspice by 1621, because its taste seemed to unite cinnamon, nutmeg, and clove, though it is one spice and not a blend. Its genus name comes from the Spanish word for black pepper, which the dried berries resemble. Long before Columbus, the Indigenous peoples of the West Indies and Central America used it as food and medicine. The Maya mixed it into smoking tobacco, and both the Maya and the Aztec used it in embalming. Today it flavours Jamaican jerk seasoning among much else. Cunningham says it is burned as an incense to draw money and luck. It is used to promote healing, carried as a single dried berry for luck, and used to bless amulets, altars, and the space for a rite.

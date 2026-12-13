@@ -1,18 +1,11 @@
 import { QUANTITY_SCALE } from '../schema/quantities';
-import {
-  canConvert,
-  dimensionOf,
-  type Unit,
-  type UnitDimension,
-  type UNITS_BY_DIMENSION,
-} from '../schema/units';
+import { canConvert, dimensionOf, type Unit, type UNITS_BY_DIMENSION } from '../schema/units';
 import type { Decimal, UnitConversion } from './types';
+import type { Convertible } from '../types';
 
 // Converts between two units of one dimension and refuses every other pair as a
 // result the caller must test (DESIGN.md §11). Built only from import-free
 // schema files, so it reaches no database code (claude-docs/db/stock.md, "Converting between units").
-
-type Convertible = Exclude<UnitDimension, 'count'>;
 
 // Each unit's size in its dimension's base unit, milligrams for weight and millilitres for volume. Spoons and cups are metric, and both fluid ounces are listed.
 // Decimal text, so 29.5735295625 is held exactly. Keyed by dimension, so no factor joins two: count has none, and there is no density table.

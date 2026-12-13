@@ -19,10 +19,7 @@ vi.mock('@floating-ui/react-dom', async (importOriginal) => {
 });
 
 import InfoTip from '@/components/InfoTip';
-
-// claude-docs/components/info-tip.md, "Placement"
-
-type Edges = { top?: number; left?: number; right?: number; bottom?: number } | number;
+import type { Edges } from './types';
 
 function resolve(options: unknown, reference: Element): { padding?: Edges } {
   const fn = options as (state: { elements: { reference: Element } }) => { padding?: Edges };

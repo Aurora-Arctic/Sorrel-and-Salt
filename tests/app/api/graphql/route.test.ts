@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { warmImport } from '../../../support/warm-import';
+import type { Route } from './types';
 
 warmImport(() => import('@/app/api/graphql/route'));
 
@@ -13,8 +14,6 @@ const SIGNED_OUT = {
   sessionFresh: false,
 };
 vi.mock('@/lib/request-session', () => import('../../../support/request-session'));
-
-type Route = typeof import('@/app/api/graphql/route');
 
 // The route reads NODE_ENV once at import, so each environment needs a fresh module.
 function routeIn(nodeEnv: string): () => Route {

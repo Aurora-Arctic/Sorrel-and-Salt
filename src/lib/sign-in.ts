@@ -1,4 +1,5 @@
 import type { Route } from 'next';
+import { notDone } from './graphql-failure';
 import type { UserRole } from './session';
 
 // Pure helpers for /sign-in?next=&error=, shared by the sign-in page and route protection (src/proxy.ts,
@@ -90,12 +91,12 @@ function stateExpired(sentence: string) {
 // One sentence for every failure that trying again can fix: a callback that broke partway, a pre-redirect failure that
 // never reaches a `?error=` code, and the fallback for a code the map does not name.
 /** The opening every notice about an unconfirmed address shares, so the fact is worded once. */
-export const UNCONFIRMED_EMAIL = "Your email address isn't confirmed yet.";
+export const UNCONFIRMED_EMAIL = 'Your email address is not confirmed yet.';
 
 /** What an unconfirmed person is told to do; the caller adds where the link leads. */
 export const CHECK_INBOX = `${UNCONFIRMED_EMAIL} Check your inbox for our message, or press Confirm Your Email to send a new one.`;
 
-export const GENERIC_SIGN_IN_ERROR = "We couldn't sign you in. Please try again.";
+export const GENERIC_SIGN_IN_ERROR = 'You were not signed in. Try again.';
 
 // Better Auth's own OAuth callback error codes (node_modules/better-auth/dist/oauth2/errors.mjs) plus providers' own. Every
 // sentence is ours: the callback's `error_description` is provider-controlled text and is never echoed.
@@ -103,18 +104,18 @@ const ERROR_MESSAGES: Record<string, string> = {
   access_denied:
     'Signing in was cancelled before it finished. Choose a sign-in method to try again.',
   no_code: GENERIC_SIGN_IN_ERROR,
-  oauth_provider_not_found: "That sign-in method isn't available right now.",
+  oauth_provider_not_found: 'That sign-in method is unavailable right now.',
   issuer_missing: GENERIC_SIGN_IN_ERROR,
   issuer_mismatch: GENERIC_SIGN_IN_ERROR,
-  invalid_code: 'That sign-in expired. Please try again.',
-  nonce_binding_missing: 'That sign-in expired. Please try again.',
-  unable_to_get_user_info: "We couldn't get your details from the provider. Please try again.",
+  invalid_code: 'That sign-in expired. Try again.',
+  nonce_binding_missing: 'That sign-in expired. Try again.',
+  unable_to_get_user_info: 'The provider did not send us your details. Try again.',
   no_callback_url: GENERIC_SIGN_IN_ERROR,
   // One sentence whatever the cause: a lapsing unverified account holding the
   // address and a provider that never vouches over an existing row share the
   // code, and a sentence naming either would confirm the address is taken.
   account_not_linked:
-    "We couldn't sign you in this way. Use the sign-in method you used before, then add this one on your account page.",
+    'You were not signed in this way. Use the sign-in method you used before, then add this one on your account page.',
   // At a sign-in, only a failed write of the account row. The link flow's
   // own codes land on /account/sign-in instead (`linkErrorMessage`).
   unable_to_link_account: GENERIC_SIGN_IN_ERROR,
@@ -122,7 +123,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   // and the email page asks (src/lib/auth.ts, `orPlaceholder`).
   // Reached only if a provider ever requires verification; none does today.
   email_not_verified: `${UNCONFIRMED_EMAIL} Open the link we emailed you, or change the address on your email page.`,
-  ...stateExpired('That sign-in expired, or was started in another tab. Please start again here.'),
+  ...stateExpired('That sign-in expired, or was started in another tab. Start again here.'),
   // A verification link opened from a signed-out browser (src/lib/auth.ts):
   // the link still works, so the sentence says to open it again.
   sign_in_to_verify:
@@ -157,23 +158,27 @@ const LINK_ERROR_MESSAGES: Record<string, string> = {
 };
 
 /** Also what SignInMethods shows when `/link-social` itself fails, before any redirect. */
-export const GENERIC_LINK_ERROR = "That sign-in method couldn't be added. Please try again.";
+export const GENERIC_LINK_ERROR = 'That sign-in method was not added. Try again.';
 
 export const linkErrorMessage = messageLookup(LINK_ERROR_MESSAGES, GENERIC_LINK_ERROR);
 
 const UNLINK_ERROR_MESSAGES: Record<string, string> = {
   // The page offers no Remove with one method left; two tabs can still race.
-  FAILED_TO_UNLINK_LAST_ACCOUNT: "Your only sign-in method can't be removed. Add another first.",
+  FAILED_TO_UNLINK_LAST_ACCOUNT: 'Your only sign-in method cannot be removed. Add another first.',
   // The endpoint wants a session younger than Better Auth's `freshAge`, a day.
   SESSION_NOT_FRESH:
     'Removing a sign-in method needs a recent sign-in. Sign out and sign back in, then remove it.',
 };
 
-export const GENERIC_UNLINK_ERROR = "That sign-in method couldn't be removed. Please try again.";
+/** Not a `notDone` sentence, whose subject is a thing: the one for a sign-out that got no answer. */
+export const SIGN_OUT_FAILED = 'You were not signed out. Try again.';
 
-const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, GENERIC_UNLINK_ERROR);
+/** A removal that got no answer; a refusal with an unknown code keeps `UNLINK_NOT_DONE`. */
+export const UNLINK_NOT_DONE = notDone('The sign-in method', 'removed');
+
+const unlinkLookup = messageLookup(UNLINK_ERROR_MESSAGES, UNLINK_NOT_DONE);
 
 /** Unlike a callback's lookup a missing code still has a sentence, since the call was refused either way. */
 export function unlinkErrorMessage(code: string | undefined): string {
-  return unlinkLookup(code) ?? GENERIC_UNLINK_ERROR;
+  return unlinkLookup(code) ?? UNLINK_NOT_DONE;
 }

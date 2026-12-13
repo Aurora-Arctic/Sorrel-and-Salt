@@ -1,6 +1,5 @@
 import type { MenuButtonItem, MenuSection } from './types';
-
-export type Viewing = 'compendium' | 'coven';
+import type { Viewing } from './types';
 
 /**
  * The compendium and coven sections of a menu, the viewer's own side first (the caller gives `viewing`); an empty side is left out. Generic over the item.

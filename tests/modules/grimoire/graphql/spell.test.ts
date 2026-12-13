@@ -7,6 +7,7 @@ import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { insertSpell } from '../../../support/db/insert-spell';
 import { makeIngredient, makeSpell, makeVariant } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { SpellNode, Page } from './spell.types';
 
 const repository = vi.hoisted(() => ({
   findGrimoirePage: vi.fn(),
@@ -65,33 +66,6 @@ const PAGE = `query (
     pageInfo { hasNextPage endCursor }
   }
 }`;
-
-type SpellNode = {
-  id: string;
-  title: string | null;
-  categories: { name: string }[];
-  derivedCategories: { name: string }[];
-  categoryGaps: {
-    intendedNotPresent: { name: string }[];
-    presentNotIntended: { name: string }[];
-  };
-  steps: {
-    position: number;
-    body: string | null;
-    name: string | null;
-    form: string | null;
-    quantity: number | null;
-    unit: string | null;
-    ingredient: { id: string } | null;
-    variant: { form: string } | null;
-  }[];
-};
-type Page = {
-  grimoire: {
-    edges: { node: SpellNode }[];
-    pageInfo: { hasNextPage: boolean; endCursor: string | null };
-  };
-};
 
 function ingredient(name: string, categories: string[], formCategories: string[] = []) {
   return insertIngredient(

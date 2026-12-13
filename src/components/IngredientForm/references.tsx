@@ -20,13 +20,21 @@ import {
   type FieldError as FormFieldError,
 } from 'react-hook-form';
 import { renderShortCitation, shortCitationText } from '@/lib/short-citation';
+import { LOCATOR_MAX_LENGTH } from '@/modules/ingredients/validation/limits';
 import { formatLocator } from '@/modules/ingredients/validation/reference-format';
 import { graphql } from '@/lib/graphql-document';
 import type { ReferenceSuggestionsQuery } from '../../gql/graphql';
 import Combobox from '../Combobox';
 import IconTip from '../IconTip';
 import InfoTip from '../InfoTip';
-import { FieldError, FieldShell, SelectField, fieldDescription } from '../Field';
+import {
+  FieldError,
+  FieldShell,
+  SelectField,
+  WatchedCount,
+  describedByWithCount,
+  fieldDescription,
+} from '../Field';
 import { MultiSelectField } from './fields';
 import { EditIcon, RemoveIcon, SourceEditIcon } from './icons';
 import { ENTRY_SUPPORT_OPTIONS, NAME_BASIS_OPTIONS, VARIANT_SUPPORT_OPTIONS } from './options';
@@ -287,7 +295,7 @@ export function ReferencesField({
         <Combobox<ReferenceOption>
           id={`${id}-box`}
           label="Reference"
-          placeholder="Search references"
+          placeholder="Search References"
           value={field.value as string}
           onChange={field.onChange}
           onFocus={() => setActive(true)}
@@ -320,6 +328,7 @@ export function ReferencesField({
             const invalid = rowErrors[index] !== undefined;
             const open = openRow === row.id || locatorErrors[index];
             const locator = rowValues[index]?.locator.trim() ?? '';
+            const locatorLength = rowValues[index]?.locator.length ?? 0;
             // Read through the values, which an edited source rewrites in place.
             const entry = rowValues[index] ?? row;
             const name = shortCitationText(entry.link);
@@ -399,7 +408,7 @@ export function ReferencesField({
                   <div className="ingredient-form__tier-row">
                     <span className="ingredient-form__tier">
                       {sourceTierOf(entry.link)}
-                      {!editable && '. Only the site’s keepers can edit it.'}
+                      {!editable && '. Only the site’s Keepers can edit it.'}
                     </span>
                     {editable && (
                       <IconTip tip="Edit Source">
@@ -422,6 +431,13 @@ export function ReferencesField({
                   <FieldShell
                     label="Locator"
                     hint={LOCATOR_HINT}
+                    after={
+                      <WatchedCount<IngredientFormValues>
+                        name={`${list}.${index}.locator`}
+                        id={`${citationId}-locator-count`}
+                        limit={LOCATOR_MAX_LENGTH}
+                      />
+                    }
                     {...locatorField}
                     className="ingredient-form__locator"
                   >
@@ -430,12 +446,17 @@ export function ReferencesField({
                     <input
                       id={locatorField.controlId}
                       className="input"
-                      placeholder="Add a locator"
+                      placeholder="Add a Locator"
                       spellCheck={false}
                       autoComplete="off"
-                      aria-describedby={[citationId, locatorField.hintId, invalid && errorId]
-                        .filter(Boolean)
-                        .join(' ')}
+                      aria-describedby={describedByWithCount(
+                        [citationId, locatorField.hintId, invalid && errorId]
+                          .filter(Boolean)
+                          .join(' '),
+                        LOCATOR_MAX_LENGTH,
+                        `${citationId}-locator-count`,
+                        locatorLength,
+                      )}
                       aria-invalid={invalid || undefined}
                       {...register(`${list}.${index}.locator`, {
                         onBlur: (event: FocusEvent<HTMLInputElement>) => {
@@ -458,7 +479,7 @@ export function ReferencesField({
                         name={`${list}.${index}.nameBasis`}
                         label="Name Basis"
                         hint={NAME_BASIS_HINT}
-                        placeholder="Choose one"
+                        placeholder="Choose One"
                         options={NAME_BASIS_OPTIONS}
                       />
                       <MultiSelectField
@@ -469,7 +490,7 @@ export function ReferencesField({
                             ? 'The fields of this form that this source backs.'
                             : 'The fields of this entry that this source backs.'
                         }
-                        placeholder="Add a field"
+                        placeholder="Add a Field"
                         options={at ? VARIANT_SUPPORT_OPTIONS : ENTRY_SUPPORT_OPTIONS}
                       />
                     </>
@@ -512,7 +533,7 @@ export function ReferencesField({
         onKeep={() => setRemoving(null)}
       />
       {/* Labelled, so that it is told from the box's own status region. */}
-      <output className="visually-hidden" aria-label="References changes">
+      <output className="visually-hidden" aria-label="References Changes">
         {announcement}
       </output>
     </fieldset>

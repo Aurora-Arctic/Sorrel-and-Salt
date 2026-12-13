@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import MemberList from '.';
 import ListFrame, { ListBody } from '../ListFrame';
 import Notice from '../Notice';
 import type { MemberListEntry } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Member List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const MEMBERS: readonly MemberListEntry[] = [
   {
@@ -58,8 +58,8 @@ const ownerViewNode = (
 const SoleOwnerPage = () => (
   <ListFrame>
     <Notice kind="warn" quiet>
-      This coven has one steward. If that person loses access, nobody can manage its members. Make
-      another member a steward to be safe.
+      This coven has one Steward. If that person loses access, nobody can manage its members. Make
+      another member a Steward to be safe.
     </Notice>
     <ListBody skeleton={null}>
       <MemberList members={OWNER_VIEW} currentUserId="u-ada" showEmail showAccess />

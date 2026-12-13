@@ -2,12 +2,13 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { mockGraphQLMutation } from '../../support/msw/graphql';
+import { mockGraphQLMutation, mockGraphQLNoAnswer } from '../../support/msw/graphql';
 import SupportSenderRequest from '@/components/SupportSenderRequest';
 import { senderStatusLabel } from '@/components/SupportSenderRequest/status';
 import type { SupportSenderRequestEntry } from '@/components/SupportSenderRequest/types';
 import { router } from '../../support/next-navigation';
 import { expectBefore } from '../../support/interact';
+import { REPLY_NOT_SENT, REQUEST_NOT_RESOLVED } from '@/lib/graphql-failure';
 
 const request = (over: Partial<SupportSenderRequestEntry> = {}): SupportSenderRequestEntry => ({
   id: 'r1',
@@ -52,11 +53,11 @@ describe('SupportSenderRequest', () => {
     expect(error).toHaveTextContent(/^Error500$/);
   });
 
-  it('shows the sender their own message tagged You', () => {
+  it('names the sender of their own message once, as You', () => {
     render(<SupportSenderRequest request={request()} />);
     const thread = screen.getByRole('region', { name: 'Thread' });
     const [own] = within(thread).getAllByRole('listitem');
-    expect(within(own!).getAllByText('You')).toHaveLength(2);
+    expect(within(own!).getAllByText('You')).toHaveLength(1);
     expect(within(own!).getByText('I was sent a card.')).toBeInTheDocument();
   });
 
@@ -95,7 +96,7 @@ describe('SupportSenderRequest', () => {
     expect(screen.getByText('/coven/whitethorn')).toBeInTheDocument();
   });
 
-  it('puts the sender’s own follow-ups in the thread in order, tagged You', () => {
+  it('puts the sender’s own follow-ups in the thread in order, each naming You once', () => {
     render(
       <SupportSenderRequest
         request={request({
@@ -129,7 +130,7 @@ describe('SupportSenderRequest', () => {
       'The red one.',
       'Thanks.',
     ]);
-    expect(within(items[2]!).getAllByText('You')).toHaveLength(2);
+    expect(within(items[2]!).getAllByText('You')).toHaveLength(1);
     expect(within(items[3]!).getByText('Staff')).toBeInTheDocument();
   });
 
@@ -170,6 +171,14 @@ describe('SupportSenderRequest', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Reply' }));
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
     expect(sent).toEqual([{ requestId: 'r1', body: 'The red one.' }]);
+  });
+
+  it('says the reply was not sent when the reply got no answer', async () => {
+    mockGraphQLNoAnswer('SendSupportMessage');
+    render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your Reply' }), 'The red one.');
+    await userEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(REPLY_NOT_SENT);
   });
 
   it('keeps a reply past the limit, and holds the Reply button shut', () => {
@@ -241,6 +250,13 @@ describe('senderStatusLabel', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Resolve' }));
       await waitFor(() => expect(router.refresh).toHaveBeenCalled());
       expect(sent).toEqual([{ id: 'r1' }]);
+    });
+
+    it('says the request was not resolved when the resolve got no answer', async () => {
+      mockGraphQLNoAnswer('ResolveMySupportRequest');
+      render(<SupportSenderRequest request={request({ status: 'waiting_on_sender' })} />);
+      await userEvent.click(screen.getByRole('button', { name: 'Resolve' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_RESOLVED);
     });
 
     it('is offered on an open request too', () => {

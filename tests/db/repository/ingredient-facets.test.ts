@@ -21,6 +21,7 @@ import { variantIdOf } from '../../support/db/read-variants';
 import type { Logged } from '../../support/db/types';
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../support/fixtures';
 import type { Overrides } from '../../support/fixtures';
+import type { Kind } from './types';
 
 // The ingredient tables are emptied per test, so every row a count could come from is one this file wrote.
 
@@ -55,7 +56,6 @@ async function idOf(table: 'categories' | 'deities', name: string): Promise<stri
   return row.id as string;
 }
 
-type Kind = keyof IngredientFacets;
 const KINDS: Kind[] = [
   'forms',
   'deities',

@@ -41,7 +41,7 @@ The approved masks are `phoneMask` (`src/lib/phone-number.ts`), on the Business 
 
 `FormActions` is the row beneath `GroupForm`, `GroupedValueForm`, `IngredientForm` and its reference panel, and the admin invitation form.
 
-- **Save is the form's submit**, or with `onSave` a plain button, for the reference panel, which sits inside the ingredient form's own `<form>`. A form with several saves passes `busy` for the one pressed, its `saveValue`, and the others as children between Save and Cancel (the ingredient form's Save & Add Another). A form that sends rather than saves renames the submit with `label` and `busyLabel` in title case ("Send Invitation", "Sending"); `noun` still names Delete.
+- **Save is the form's submit**, or with `onSave` a plain button, for the reference panel, which sits inside the ingredient form's own `<form>`. A form with several saves passes `busy` for the one pressed, its `saveValue`, and the others as children between Save and Cancel (the ingredient form's Save & Add Another). A form that sends rather than saves renames the submit with `label` and `busyLabel` in title case ("Send Invitation", "Sending"); `noun` still names Delete, which is the delete icon (`BinButton`) at the row's far end, named `Delete <noun>`, and asks first where the form's `onDelete` does.
 - **`saveReason`** says why Save is off, in an `IconTip`. The button is then `aria-disabled`, not `disabled`, which would leave no hover or focus to open the tip from. It looks the same, and the press does nothing.
 - **Cancel is drawn only when `onCancel` is given.** A form that saves on close (the ingredient form, the Annotate dialog, the spell builder) leaves it out, since Cancel would only close as Close does. Record a Working and Edit Stock throw changes away on close and keep it, passing their discard guard's `request` ([`modal.md`](modal.md), "Unsaved changes"). `holdCancel` makes it wait while a save is in flight.
 - **`aside`** takes Delete's place for further choices that are not a delete (the Annotate dialog's More menu).
@@ -70,7 +70,7 @@ The approved masks are `phoneMask` (`src/lib/phone-number.ts`), on the Business 
 
 - The server and the hydrating render draw a native `<select>` whose first choice, `all` ("All Roles"), is blank, so a press on the magnifier before the script loads sends `role=` and the page reads no filter. A change to that select applies nothing until the magnifier is pressed.
 - Once hydrated (`useHydrated()`, `src/lib/hydrated.ts`) it is one of Combobox's boxes, so every closed set in the row looks alike.
-- It calls `onChange` only for a different choice from `defaultValue` (a type-ahead's once it settles), since the list keys its filter by the filter shown ([`filter-form.md`](filter-form.md)). `onChange` hands over the raw string; a caller narrowing it uses `oneOf` (`src/lib/search-params.ts`).
+- It calls `onChange` only for a different choice from `defaultValue` (a type-ahead's once it settles), since a list starts its filter again from the filter shown ([`filter-form.md`](filter-form.md)). `onChange` hands over the raw string; a caller narrowing it uses `oneOf` (`src/lib/search-params.ts`).
 - Every form stands in `filter-row__choice`, one width, so the swap moves nothing. It is not `SelectField`: a filter has no form state, and its select must submit natively.
 
 ## Character count
@@ -87,7 +87,7 @@ The approved masks are `phoneMask` (`src/lib/phone-number.ts`), on the Business 
 
 ## Errors wait for the pointer
 
-An error drawn when a field is left pushes everything below it down before a button comes up, so the click lands on whatever slid under the pointer (a press on Classification with Name empty never opened it). `useField` therefore keeps what it draws as it stood when the press began (`useSettledWhilePressed`, over `usePointerHeld`) and catches up on release: an error already showing stays, one just raised waits. Hiding errors during a press would take a showing one away and read as flicker; reserving room for the line leaves a gap under every field. Tab shows an error at once. `errorShown` stays pure, and the IngredientForm section flags stand still the same way, so a fold is not flagged a moment before its field.
+An error drawn when a field is left pushes everything below it down before a button comes up, so the click lands on whatever slid under the pointer (a press on Classification with Name empty never opened it). `useField`, and `PlainTextField` for a `check` it runs on leaving, therefore keep what they draw as it stood when the press began (`useSettledWhilePressed`, over `usePointerHeld`) and catch up on release: an error already showing stays, one just raised waits. Hiding errors during a press would take a showing one away and read as flicker; reserving room for the line leaves a gap under every field. Tab shows an error at once. `errorShown` stays pure, and the IngredientForm section flags stand still the same way, so a fold is not flagged a moment before its field.
 
 ## Undo and redo
 

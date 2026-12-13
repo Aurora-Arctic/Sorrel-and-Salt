@@ -1,20 +1,13 @@
 'use client';
 
 import { labelByKey } from '@/lib/options';
-import type { Route } from 'next';
+
 import { useRouter } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
-import type { MouseEvent, ReactElement, ReactNode } from 'react';
+import type { MouseEvent, ReactElement } from 'react';
 import { BackTo } from '../BackLink';
 import { listReturnHref } from './back-href';
-
-interface BackLinkProps {
-  href: Route;
-  label: string;
-  also?: readonly { path: string; label: string }[];
-  className?: string;
-  children?: ReactNode;
-}
+import type { BackLinkProps } from './types';
 
 function previousListHref(listPaths: readonly string[]): string | undefined {
   // An enhancement past the floor, behind the `in` check: without it the link stays bare.

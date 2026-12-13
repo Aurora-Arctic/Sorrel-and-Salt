@@ -1,17 +1,17 @@
 # Welcome
 
-`src/components/Welcome/` — the public entry page at `/`: what Sorrel & Salt is, that it is invite-only, the way in, and a link to the public compendium. `src/app/page.tsx` reads the session and hands down one prop, the signed-in visitor's `landing`; the component renders the same page for everyone and changes only the way-in link. It never sees a role.
+`src/components/Welcome/` — the public entry page at `/`: what Sorrel & Salt is, where the Compendium's lore comes from, that it is by invitation, that the Compendium is open to all, the way in, and a link to the public compendium. `src/app/page.tsx` reads the session and hands down one prop, the signed-in visitor's `landing`; the component renders the same page for everyone and changes only the way-in link. It never sees a role.
 
 ## The session contract
 
 - **The page reads `getSession()`, never `requireSession()`.** `/` is in the proxy's `PUBLIC_ROUTES` and must stay reachable signed out; `requireSession()` would redirect exactly the visitors the page exists for. The page never redirects.
-- **Signed out: Sign In** (`/sign-in`). **Signed in: Continue** to `signedInLanding(session)` (`src/lib/landing.ts`), the rule a sign-in with no return path lands by: `/keepers` for a keeper, `/curator` for a curator, the first coven the switcher lists for a member (entered directly, since `/coven`'s redirect would leave the browser a stop with nothing on it), `/coven` for someone in none, and for an unverified account the email page with that place as its `next`. Why the landing is not `/`: [`auth.md`, "Where the post-sign-in landing lives"](../design-decisions/auth.md#where-the-post-sign-in-landing-lives).
+- **Signed out: Sign In** (`/sign-in`, `rel="nofollow"`, as robots.txt blocks it). **Signed in: Continue** to `signedInLanding(session)` (`src/lib/landing.ts`), the rule a sign-in with no return path lands by: `/keepers` for a keeper, `/curator` for a curator, the first coven the switcher lists for a member (entered directly, since `/coven`'s redirect would leave the browser a stop with nothing on it), `/coven` for someone in none, and for an unverified account the email page with that place as its `next`. Why the landing is not `/`: [`auth.md`, "Where the post-sign-in landing lives"](../design-decisions/auth.md#where-the-post-sign-in-landing-lives).
 - **Browse the Compendium** (`/compendium`, `.btn .btn--quiet`) is offered to everyone, signed in or not: the compendium is the one public surface (MB.80).
 - **Every link is `next/link`**, and `landing` is typed as Next's `Route`, so `typedRoutes` checks it. The workshop aliases `next/link` to a plain anchor (`.storybook/UnoptimizedLink.tsx`).
 
 ## Copy
 
-The invite-only sentence names an invitation "from someone who already uses it" and nothing more specific (not a link, not an email), so the front door need not change with how invitations are delivered. The audience is "a coven or a household" (story 3's words); the page never says _workspace_ (CLAUDE.md, "Vocabulary").
+The page reads, top to bottom: the lede, "Every entry in the Compendium shows where its lore came from.", the by-invitation paragraph, "Come in and look round. The Compendium is open to all.", then the buttons. The by-invitation sentence names an invitation "from someone who already uses it" and nothing more specific (not a link, not an email), so the front door need not change with how invitations are delivered. The audience is "a coven or a household" (story 3's words); the page never says _workspace_ (CLAUDE.md, "Vocabulary").
 
 ## Styling
 

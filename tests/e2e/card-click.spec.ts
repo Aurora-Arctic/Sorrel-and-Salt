@@ -18,6 +18,7 @@ import {
 import { insertIngredient } from '../support/db/insert-ingredient';
 import { makeIngredient, makeVariant } from '../support/fixtures/ingredient';
 import { ingredientSlug } from '@/lib/slugify';
+import type { Point } from './types';
 
 // Each card is one stretched link (ingredient-card.md, "The whole card is the link"; spell-card.md, "The link"); jsdom does no hit-testing, so only a browser shows where a press lands.
 
@@ -30,8 +31,6 @@ const FORMAL = 'Fixtura tactilis';
 const faceOf = (card: Locator) => card.locator('article');
 
 const nameLink = (card: Locator, name: string) => card.getByRole('link', { name, exact: true });
-
-type Point = { x: number; y: number };
 
 /**
  * Presses the card at `point`, relative to its face, after checking the point is off every link and button: a

@@ -2,12 +2,8 @@ import { rm } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
 import { useTestDatabase } from '../support/db/database';
-import {
-  journalEntries,
-  migrationsWith,
-  runMigrate,
-  type MigrateRun,
-} from '../support/db/migrate-command';
+import { journalEntries, migrationsWith, runMigrate } from '../support/db/migrate-command';
+import type { MigrateRun } from '../support/db/types';
 
 // `npm run db:migrate` against this file's migrated clone with one pending probe migration that alters `users` while
 // another connection holds a read transaction open on it. Without a lock timeout the ALTER queues behind that reader

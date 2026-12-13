@@ -10,6 +10,7 @@ import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { makeIngredient, makeVariant } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import type { Converted } from './types';
 
 // convertCompendiumEntryToLocal over the wire: the own entry and what it could not carry as the payload answers them, and the viewer refused at the field.
 // Every rule of what is copied, what moves and what is refused is services/convert-compendium-to-local.test.ts's.
@@ -54,13 +55,6 @@ const CONVERT = `mutation ($workspaceId: ID!, $ingredientId: ID!) {
     dropped { forms folkNames substitutes categories references deities }
   }
 }`;
-
-interface Converted {
-  convertCompendiumEntryToLocal: {
-    entry: { id: string; slug: string; name: string };
-    dropped: Record<string, string[]>;
-  };
-}
 
 const convert = (session: Session) =>
   run<Converted>(session, CONVERT, { workspaceId: WORKSPACE_W_ID, ingredientId: entry });

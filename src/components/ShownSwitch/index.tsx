@@ -8,7 +8,6 @@ import IconTip, { LiddedEyeIcon } from '../IconTip';
 import Notice from '../Notice';
 import Spinner from '../Spinner';
 import type { ShownSwitchProps } from './types';
-import './index.scss';
 
 // Must equal `$fade` in index.scss.
 const RING_FADE_MS = 150;
@@ -24,6 +23,7 @@ export default function ShownSwitch({
   announcement,
   label,
   accessibleName,
+  failure,
 }: ShownSwitchProps): ReactElement {
   const { refresh } = usePendingNavigation();
   const announce = useAnnounce();
@@ -58,15 +58,16 @@ export default function ShownSwitch({
     setRefusal(undefined);
     const started = Date.now();
     let failed = false;
+    let sending = wanted.current;
     try {
       while (wanted.current !== saved.current) {
-        const sending = wanted.current;
+        sending = wanted.current;
         await save(sending);
         saved.current = sending;
       }
     } catch (error) {
       failed = true;
-      setRefusal(failureMessage(error));
+      setRefusal(failureMessage(error, failure?.(sending)));
       wanted.current = saved.current;
       setOn(saved.current);
     }

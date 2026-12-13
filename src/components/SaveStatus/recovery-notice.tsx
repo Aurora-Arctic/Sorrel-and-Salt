@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { clockTime } from '../LastEdit/relative';
+import { clockTime } from '../../lib/utc';
 import Notice from '../Notice';
 import type { RecoveryNoticeProps } from './types';
 

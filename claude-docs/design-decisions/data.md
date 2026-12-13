@@ -20,8 +20,9 @@ hand-created `staging` branch.
 
 ### Decided
 
-- **`main` and `staging` are created by hand**, `staging` as a child
-  branch of `main`. The task names the primary branch `production`; in
+- **`main` is created by hand; the staging copy is `preview/staging`**, a
+  child of `main` made by the Vercel integration (read in the Neon console on
+  2026-12-12; `auth.md`, "The sign-in secret and the data copies"). The task names the primary branch `production`; in
   practice it was created under Neon's own default name, `main`, and never
   renamed. These are permanent; nothing automated deletes them.
 - **Hotfix previews get ephemeral, automatically-created Neon branches.** The
@@ -830,7 +831,7 @@ Recorded here so they are follow-ups rather than omissions:
 
 ## Types live in type-only files
 
-**Decided:** every `type` and `interface` in `src/` and `scripts/` moves out of the code file that used it into a type-only file, by default a `types.ts` beside that code, except three kinds that stay put. A guard fails any new one written inline. MB.109 carries the rule to `tests/`. The summary is [`modules.md`](../modules.md), "Where types live".
+**Decided:** every `type` and `interface` in `src/` and `scripts/` moves out of the code file that used it into a type-only file, by default a `types.ts` beside that code, except three kinds that stay put. The lint rule `sorrel/types-in-type-only-files` fails any new one written inline, over `src/`, `scripts/` and `tests/`. The summary is [`modules.md`](../modules.md), "Where types live".
 
 ### Why
 

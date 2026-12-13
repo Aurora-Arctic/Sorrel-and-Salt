@@ -100,7 +100,7 @@ describe('WorkspaceSwitcher', () => {
     fireEvent.click(box());
 
     expect(screen.getByRole('option', { name: /Fixture Coven/ })).toHaveAccessibleName(
-      'Fixture Coven Paused until 1 January 2099, 00:00 UTC',
+      'Fixture Coven Paused until 1 January 2099, 12:00\u00a0am UTC',
     );
     expect(screen.getByRole('option', { name: /Testwort Circle/ })).toHaveAccessibleName(
       'Testwort Circle Paused, with no end date',

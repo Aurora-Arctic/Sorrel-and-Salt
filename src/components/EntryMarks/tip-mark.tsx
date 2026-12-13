@@ -2,12 +2,7 @@
 
 import { type ReactElement, useId } from 'react';
 import TipAnchor from '../InfoTip/tip-anchor';
-
-type TipMarkProps = {
-  label: string;
-  palette: 'retired' | 'annotated' | 'local';
-  tip: string;
-};
+import type { TipMarkProps } from './types';
 
 // A badge that opens a tip (Retired, Annotated), on the same `useTip` and classes as StockBadge's Low
 // badge. The tip's text stays in the page while closed and is listed in `aria-describedby`

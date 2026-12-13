@@ -1,4 +1,5 @@
 import { type MockInstance, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Issue, BoardItem, Field } from './types';
 
 // Every `gh` call the script makes goes through execFileSync, so a stub here
 // answers the reads from fixtures and records the writes: nothing reaches GitHub.
@@ -26,8 +27,6 @@ const {
   planPlacement,
   reorderMutationArgs,
 } = await import('../../scripts/task-board.mjs');
-
-type Issue = { number: number; title: string; milestone: string | null; state?: string };
 
 const issue = (number: number, id: string, milestone: string | null, state = 'OPEN'): Issue => ({
   number,
@@ -314,13 +313,6 @@ describe('main: move', () => {
   });
 });
 
-// The Project writes: Status and Estimate through `gh project item-edit`, and
-// `place`'s adds and removals. The stub keeps a small board that the writes
-// change, so a read after a write sees it, as GitHub's would.
-
-type BoardItem = { id: string; project: number; status: string | null; estimate: number | null };
-
-type Field = { id?: string; name?: string; options?: { id: string; name: string }[] };
 const FIELDS = (project: number): Field[] => [
   {
     id: `F${project}-status`,

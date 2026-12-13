@@ -1,8 +1,10 @@
 'use client';
 
 import { covenPath } from '@/lib/coven-path';
-import type { Route } from 'next';
-import { type ReactElement, useMemo, useState } from 'react';
+import { cutSearch } from '@/lib/search-cut';
+
+import { type ReactElement, useMemo } from 'react';
+import { useFilterDraft } from '../FilterForm/use-filter-draft';
 import { INGREDIENT_ELEMENTS } from '@/modules/ingredients/schema/ingredient-enums';
 import { buildSearchSentence } from '../IngredientSearch/sentence';
 import type { SearchSentenceLabels } from '../IngredientSearch/types';
@@ -24,21 +26,12 @@ import {
   covenIngredientsHref,
 } from './href';
 import { COMPENDIUM_PARAMS } from './params';
-import type { CompendiumFacetCounts, CompendiumListFilterProps } from './types';
+import type { CompendiumListFilterProps } from './types';
+import type { Held, RowProps, Where } from './types';
 
 // The compendium's filter row: the name search, the Filters button with its panel of facets and the
 // search sentence. The panel holds its changes until it shuts; a coven's list is the same row on
 // COVEN_PARAMS (claude-docs/components/compendium-list.md, "The filter row").
-
-type Held = CompendiumListFilterProps['filter'];
-
-/** The row's props, with the counts already drawn into choices once. */
-type RowProps = Omit<CompendiumListFilterProps, 'counts'> & { facets: CompendiumFacetCounts };
-
-interface Where {
-  path: Route;
-  covenSlug?: string;
-}
 
 const whereOf = ({
   audience = 'admin',
@@ -171,7 +164,7 @@ const PanelFacets = ({
   const shown = panelOf(filter, coven, audience === 'admin');
   const changed = JSON.stringify(panel) !== JSON.stringify(shown);
   const live = useLiveFacets({
-    held: heldFilter(filter, panel, text.trim()),
+    held: heldFilter(filter, panel, cutSearch(text.trim()).text),
     enabled: changed,
     categories,
     vocabulary,
@@ -215,12 +208,7 @@ const CompendiumListFilterRow = ({
   // shown again whenever a new list arrives (Back, Apply, Clear All). The row is not drawn
   // afresh for a facet, so the open panel and the focus in it survive.
   const shown = panelOf(filter, coven, audience === 'admin');
-  const [panel, setPanel] = useState(shown);
-  const [seen, setSeen] = useState(JSON.stringify(shown));
-  if (seen !== JSON.stringify(shown)) {
-    setSeen(JSON.stringify(shown));
-    setPanel(shown);
-  }
+  const [panel, setPanel] = useFilterDraft(shown);
 
   return (
     <IngredientSearchForm
@@ -337,9 +325,7 @@ const CompendiumListFilterWithSentence = ({
   );
   return (
     <>
-      {/* Keyed by the name searched, so another one starts the box again from it. */}
       <CompendiumListFilterRow
-        key={filter.query}
         filter={filter}
         facets={facets}
         categories={categories}

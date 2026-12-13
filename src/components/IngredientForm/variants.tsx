@@ -1,5 +1,6 @@
 'use client';
 
+import { TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 
 import { type ReactElement, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -250,7 +251,7 @@ export function VariantsField({ workspaceId, fold, folds }: VariantsFieldProps):
           <Combobox<FormOption>
             id={`${id}-box`}
             label="New Form"
-            placeholder="Add a form"
+            placeholder="Add a Form"
             value={field.value}
             onChange={(typed) => {
               clearRefusal();
@@ -320,7 +321,7 @@ export function VariantsField({ workspaceId, fold, folds }: VariantsFieldProps):
           onKeep={() => setRemoving(null)}
         />
         {/* Labelled, so that it is told from the box's own status region. */}
-        <output className="visually-hidden" aria-label="Forms changes">
+        <output className="visually-hidden" aria-label="Forms Changes">
           {announcement}
         </output>
       </fieldset>
@@ -467,6 +468,7 @@ function VariantFieldset({
             <TextField<IngredientFormValues>
               name={`${at}.description`}
               label="Description"
+              limit={TEXT_MAX_LENGTH}
               action={<CopyFromIngredient at={at} field="description" />}
               multiline
               rows={7}
@@ -474,7 +476,8 @@ function VariantFieldset({
             <TextField<IngredientFormValues>
               name={`${at}.safetyNotes`}
               label="Safety Notes"
-              placeholder="Add notes"
+              limit={TEXT_MAX_LENGTH}
+              placeholder="Add Notes"
               action={<CopyFromIngredient at={at} field="safetyNotes" />}
               multiline
             />
@@ -520,7 +523,8 @@ function VariantFieldset({
               name={`${at}.substitutes`}
               legend="Substitute Ingredients"
               entry="Substitute Ingredient"
-              placeholder="Add a substitute"
+              limit={TITLE_MAX_LENGTH}
+              placeholder="Add a Substitute"
               action={(announce) => (
                 <CopyFromIngredient
                   at={at}

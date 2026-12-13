@@ -166,10 +166,6 @@
   min-inline-size: calc(8ch + 2 * #{space(3)} + 2px);
 }
 
-.chip-color-field__caption-short {
-  display: none;
-}
-
 .chip-color-field__channel {
   @include stack(1);
   min-inline-size: 0;
@@ -273,7 +269,7 @@
 
 // A phone's width: closer gaps and a narrower hex, so the three channels
 // keep room for their values and captions beside it. 30rem is where the
-// picker's own grid stops fitting its full captions, not a form's width.
+// picker's own grid needs closer gaps, not a form's width.
 @include container-to(null, 30rem) {
   .chip-color-field__controls {
     column-gap: space(1);
@@ -283,19 +279,11 @@
     min-inline-size: calc(8ch + 2 * #{space(1)} + 2px);
   }
 
-  // Caption-size figures and slimmer sides, so "207.86" shows whole, and Chrome's
-  // single-letter captions, H, S and B, so the boxes can stand closer.
+  // Caption-size figures and slimmer sides, so "207.86" shows whole. The captions keep their full words:
+  // "Saturation" fits the share a channel has at 375.
   .chip-color-field .chip-color-field__channel-input,
   .chip-color-field .chip-color-field__hex {
     padding-inline: space(1);
     font-size: type-size('caption');
-  }
-
-  .chip-color-field__caption-full {
-    display: none;
-  }
-
-  .chip-color-field__caption-short {
-    display: inline;
   }
 }

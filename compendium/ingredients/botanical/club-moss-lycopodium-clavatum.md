@@ -1,5 +1,5 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Lycopodium clavatum
 safetyNotes: Cunningham marks it X, not recommended for internal use. Kynes cautions that these plants are unsafe to ingest.
@@ -36,7 +36,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Club Moss"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -60,7 +60,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Club Moss"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
@@ -70,9 +70,3 @@ variants:
 # Club Moss
 
 Club moss is not a true moss. It is a low plant with needlelike leaves that looks like tiny pine trees, with club-shaped spore cases on separate stems. Cunningham marks it X, not recommended for internal use, and calls it feminine, with the Moon and water. He gives protection and power, and says the herb must be gathered correctly: bathe in a running stream, offer bread and wine to the plant, then uproot it with the little finger or a silver blade. Kynes groups common club moss with fir club moss (Huperzia selago), so her lore may not belong to one plant alone. She cites Pliny on it as an amulet and hangs bundles tied with green yarn for prosperity.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Club Moss -->
-
-Does kynes-plants under "Club Moss", cited on the entry, describe Lycopodium clavatum alone? The heading groups common club moss (Lycopodium clavatum) with fir club moss (Huperzia selago), and the lore and powers are not split between them. Settle it as `stated` or `resolved` from the source, or replace the citation.

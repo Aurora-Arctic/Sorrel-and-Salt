@@ -1,10 +1,9 @@
 import { parseDocument } from 'yaml';
 import { parseEntryFile } from './parse-entry';
+import type { MarkResult } from './types';
 
 // `npm run seed:mark <file>`: writes `seedUpdate: <hash>` into the file's frontmatter, the hash of the file as it stands, so the seed applies the change only
 // while the file stays as read. Through yaml's `parseDocument`, so comments and key order survive; the body is kept byte for byte.
-
-export type MarkResult = { text: string; hash: string } | { issue: string };
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 

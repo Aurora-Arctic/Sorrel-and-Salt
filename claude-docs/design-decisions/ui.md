@@ -4,7 +4,7 @@ How the interface is styled, navigated and given feedback, and the design review
 
 ## Component styling is global Sass with BEM names, not CSS Modules
 
-**Decided:** every component keeps a plain `index.scss`, imported as a global stylesheet, with BEM class names (`block__element--modifier`) that stylelint enforces. No `.module.scss`. The summary is [`styling.md`](../styling.md), "Binding rules", and DESIGN.md §9, "Componentized Sass". The record rides in M6.14's PR as an along-the-way fix, because the choice needed writing down rather than a task.
+**Decided:** every component keeps a plain `index.scss`, loaded as a global stylesheet through one aggregate (below), with BEM class names (`block__element--modifier`) that stylelint enforces. No `.module.scss`. The summary is [`styling.md`](../styling.md), "Binding rules", and DESIGN.md §9, "Componentized Sass". The record rides in M6.14's PR as an along-the-way fix, because the choice needed writing down rather than a task.
 
 ### Why
 
@@ -14,10 +14,11 @@ The owner asked why the components do not use CSS Modules. They were a recorded 
 
 **What Modules would buy is already held by a linter.** Modules hash class names so that two files cannot collide. Here the BEM prefix does that, and `.stylelintrc.json`'s `selector-class-pattern` refuses any class that is not `block__element--modifier`, so a collision is a lint failure rather than a convention. Tests select by role and label only, never by class, so hashing would change nothing for them.
 
-**Per-route CSS does not depend on Modules.** Next chunks CSS from the import graph with `experimental.cssChunking` on by default, for global stylesheets and modules alike. The production build in `.next-e2e` at the time of writing emitted 44 CSS chunks, and the one prerendered page, the not-found page, linked three of them: the fonts with `globals.scss`, and two small per-component chunks. A component's `index.scss` reaches only the routes that render the component either way.
+**Per-route CSS does not depend on Modules.** Next chunks CSS from the import graph, for global stylesheets and modules alike, and merges a global stylesheet only with others used by exactly the same set of routes. A component's own sheet reaches only the routes that render it either way. Why that is not wanted here is in "One aggregate stylesheet" below.
 
 ### What it rules out
 
+- A component file importing a stylesheet that `src/scss/components.scss` already loads, in `src` or `.storybook`.
 - A `.module.scss` anywhere under `src/components` or `src/app`. A component that needs a class another component also uses takes it from `_primitives.scss` as a mixin emitted once, the way `data-table--roomy` is, not from a shared module import.
 - Any second scoping system beside BEM. The lint rule is the guard; a class that does not fit it is renamed, not exempted.
 
@@ -25,7 +26,19 @@ The owner asked why the components do not use CSS Modules. They were a recorded 
 
 `experimental.cssChunking: 'graph'`, Turbopack's cost-based grouping, trades more requests for less unused CSS per route. `next.config.ts` leaves it unset, and nothing measured calls for it. Turning it on is a config change, not a styling change, and this record does not need revisiting for it.
 
-## The browser floor
+## One aggregate stylesheet for every component
+
+**Decided:** no component imports its own stylesheet. `src/scss/components.scss` `@use`s every component sheet, once each, and is imported from the root layout (after `globals.scss`) and from `.storybook/preview.tsx`. It is hand-written, not generated: the order is a decision (below), and a guard checks the list is complete. The guard is `tests/guards/component-stylesheets.test.ts`: it fails when a component sheet is missing from the aggregate, and when any file in `src` or `.storybook` imports a sheet the aggregate loads.
+
+### Why
+
+The bundler merges a global stylesheet only with others used by exactly the same set of routes. Components are used by overlapping but different sets of routes, so almost none merge, and a page loaded one stylesheet file per component it used: 77 files on `/compendium`, 75 on an entry and 66 on `/terms`, each a separate request. No `cssChunking` setting or bundler changed that. One aggregate gives 2 files on each page (the fonts, and the aggregate), each still served `public,max-age=31536000,immutable`. The price is that every page loads every component's rules: on `/compendium` the stylesheets rose from 299 KB to 419 KB raw and fell from 75 KB to 64 KB gzipped (the sum of each file's gzip size), because fewer, larger files compress better.
+
+### The rule
+
+- A new component's sheet is added to `components.scss` in the same change, after the sheets of the components it renders. Where two rules of equal specificity meet, the outer component then wins, as it did when each sheet loaded after the sheets it imported.
+- A component's `index.tsx` does not import its `index.scss`. A story that needs a component's styles gets them from the preview.
+- A sheet a story alone uses (`index.stories.scss`) is not a component sheet and stays imported by its story.
 
 ### Decision
 
@@ -934,7 +947,7 @@ Option C's risks were each drawn two ways, and the owner picked one for each.
 
 ### The Decisions Every Option Shared
 
-1. **A route group, `src/app/(shell)/`,** wraps `account/`, `coven/` and `admin/`. URLs do not change. The root layout stays free of the session, so public pages stay static. The group's layout checks the session and reads the viewer and their memberships (both cached per request).
+1. **A route group, `src/app/(shell)/`,** wraps `account/`, `coven/` and `admin/`. URLs do not change. The root layout stays free of the session. It does read the request's nonce, so every page is rendered per request, public pages included (`claude-docs/security-headers.md`, "The nonce"). The group's layout checks the session and reads the viewer and their memberships (both cached per request).
 2. **The chrome takes plain props** (`viewer`, `workspaces`), with no fetching inside, so MB.83's client island can draw the same chrome from `me`.
 3. **An unverified account** gets the brand as plain text, no site links, no Add Ingredient, no switcher, and an account menu with Sign Out only. Every link would only send it back to `/account/email`.
 4. **The 403 renders inside the shell.** A signed-in non-keeper sees the chrome, without a Keeper entry, around the not-authorised page.
@@ -996,6 +1009,7 @@ The brand link and Your Coven both point at the `/coven` landing: a page that se
 ### The choices
 
 - **The rule `/$`.** `Allow: /` would open the whole site, and `Disallow: /` alone would shut the home page. RFC 9309 section 2.2.2 says the longest matching rule wins, and an allow beats a disallow of equal length; section 2.2.3 lets `$` end a pattern. Google's robots.txt specification ("URL matching based on path values") lists `/$` as matching the root alone. So `Allow: /$` opens `/` and nothing under it.
+- **Amazonbot is shut out.** Production adds a second group, `User-agent: Amazonbot` with `Disallow: /`. A crawler follows the group that names it and ignores `*` (RFC 9309 section 2.2.1), so it reads none of the allows. `Amzn-SearchBot` and `Amzn-User` are other user agents and still follow `*`.
 - **Why the home page is crawlable.** Google's site-names documentation asks for `WebSite` markup on a home page it can crawl, with `name` and `url` required and `alternateName` optional. We give `name` and `url` only: nothing sourced supports an alternate name. The page shows no reference or workspace data, so `/compendium` stays the one page with reference content (MB.80, amended).
 - **`og:type` is `website` on every public page.** `website` is the plain type for a site's pages and the owner approved it; an entry is a reference page, not a dated article. No `subjectOf` citations in the JSON-LD: the page already lists its references in HTML, and duplicating them in markup is a second thing to keep true.
 - **Every list view names `/compendium` as its canonical**, query string dropped, not only a filtered one. Since MB.289, two addresses name another: a pager page of the unfiltered list (`?after=` or `?before=`) names itself, cursor included, as it holds other entries than the first page, and a Quick Look address (`?entry=<id>`) names the entry's own page, `/compendium/ingredients/<slug>`. A filtered view is also `noindex, follow`, so category combinations are not a crawl trap while links on them are still followed. Since M15.67, on production the proxy also sends `X-Robots-Tag: noindex, follow` for any address carrying `entry`, `support`, `after` or `before` (`NOINDEX_PARAMS` in `src/proxy.ts`): those addresses open a dialog over a page, or show a pager page whose contents drift as entries change. `/sign-in` names itself as canonical, and its `?next=` and `?error=` addresses are `noindex, follow`.
@@ -1088,9 +1102,9 @@ The owner chose, on reviewing the proposals and screenshots:
 - **Invitation page.** On a panel, as the sign-in page is.
 - **Members.** The page heading says "Members", matching the nav item; the tabs stay Members and Invitations. (Not the recommended option.)
 - **After Leave or Delete.** The coven landing, `/coven`, followed by a refresh.
-- **A deleted coven's invitation.** Its own refusal reason, `closed`, reading "The coven this invitation was for has been deleted, so it can't be accepted."
+- **A deleted coven's invitation.** Its own refusal reason, `closed`, reading "The coven this invitation was for has been deleted, so it cannot be accepted."
 - **Revoke.** The dialogs say "Its link will say it was withdrawn."; the button stays Revoke.
-- **Role refusal.** "Your role in this coven doesn't allow that. Ask a steward if you need it."
+- **Role refusal.** "Your role in this coven does not allow that. Ask a Steward if you need it."
 - **Received invitations** sit in `/account`'s Invitations section, and the coven landing shows a notice linking there, so the landing draws no table.
 - **Pager types** live in `src/lib/` with one import path and no re-exports. `PagerHrefs<Href extends string = string>` is generic because `src/lib/types.ts` imports nothing, so it cannot name Next's `Route`; each list component asks for `PagerHrefs<Route>`.
 - **Screens say _coven_; code, schema and prose say _workspace_.**

@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import LastEdit from '@/components/LastEdit';
-import { clockTime, relativePhrase } from '@/components/LastEdit/relative';
 
 // The line is compact. Its visible text is the short date on the server and the relative
 // phrase once hydrated; the full sentence is the tip, which the button describes.
@@ -70,32 +69,5 @@ describe('LastEdit', () => {
   it('draws nothing for a moment that is not a date', () => {
     const { container } = render(<LastEdit by="Fixture A" at="not a date" />);
     expect(container).toBeEmptyDOMElement();
-  });
-});
-
-describe('relativePhrase', () => {
-  const now = new Date('2026-10-21T12:00:00.000Z');
-  const ago = (ms: number) => new Date(now.getTime() - ms);
-  const MIN = 60_000;
-
-  it('picks the largest whole unit', () => {
-    expect(relativePhrase(ago(5 * MIN), now)).toBe('5 minutes ago');
-    expect(relativePhrase(ago(120 * MIN), now)).toBe('2 hours ago');
-    expect(relativePhrase(ago(3 * 24 * 60 * MIN), now)).toBe('3 days ago');
-    expect(relativePhrase(ago(14 * 24 * 60 * MIN), now)).toBe('2 weeks ago');
-    expect(relativePhrase(ago(400 * 24 * 60 * MIN), now)).toBe('1 year ago');
-  });
-
-  it('reads just now under a minute and for a moment ahead of the clock', () => {
-    expect(relativePhrase(ago(10_000), now)).toBe('just now');
-    expect(relativePhrase(new Date(now.getTime() + 5 * MIN), now)).toBe('just now');
-  });
-});
-
-describe('clockTime', () => {
-  it('reads the time of day as hours and minutes on a 12-hour clock, with am or pm held to the time by a no-break space', () => {
-    expect(clockTime(new Date(2026, 9, 27, 14, 2, 59))).toBe('2:02\u00a0pm');
-    expect(clockTime(new Date(2026, 9, 27, 9, 5))).toBe('9:05\u00a0am');
-    expect(clockTime(new Date(2026, 9, 27, 0, 30))).toBe('12:30\u00a0am');
   });
 });

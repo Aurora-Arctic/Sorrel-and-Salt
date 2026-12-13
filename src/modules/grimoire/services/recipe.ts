@@ -6,14 +6,12 @@ import type { ValidationIssue } from '../../../lib/types';
 import type { Membership } from '@/modules/coven';
 import { jarsOfForms } from '@/modules/ingredients';
 import type { SpellStepRow } from '../types';
-import type { z } from 'zod';
-import type { SpellStepInput } from '../validation/spell-step';
+
 import { UNMEASURABLE_UNIT, measurable } from '../validation/step-unit';
+import type { ParsedStep } from '../types';
 
 // How a save writes a spell's recipe: the steps sent are the whole recipe, in order, so a step's place is its index, a saved step
 // left out is removed, and a step with no id is new (claude-docs/db/grimoire.md, "Saving a recipe").
-
-type ParsedStep = z.output<typeof SpellStepInput>;
 
 /** Every column stated, so a field left out is cleared. */
 function stepColumns(step: ParsedStep, place: number) {

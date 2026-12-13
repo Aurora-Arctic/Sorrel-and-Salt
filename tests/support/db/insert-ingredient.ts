@@ -1,4 +1,5 @@
 import type postgres from 'postgres';
+import { deitySlug, slugify } from '@/lib/slugify';
 import { toColumns } from '../fixtures/columns';
 import { ingredientColumns } from '../fixtures/ingredient';
 import type { IngredientFixture, VariantFixture } from '../fixtures/types';
@@ -139,6 +140,30 @@ export async function insertSubstituteLink(
     })}
     returning id`;
   return row.id as string;
+}
+
+// A compendium deity under a tradition, the tradition reused when one of that name is live; slugs as the keeper's form derives them.
+export async function insertDeity(
+  sql: postgres.Sql,
+  name: string,
+  tradition: string,
+  author: string,
+): Promise<{ id: string; slug: string }> {
+  const stamps = { description: 'Invented', created_by: author, updated_by: author };
+  const [live] = await sql`
+    select id from deity_traditions where slug = ${slugify(tradition)} and deleted_at is null`;
+  const traditionId = live
+    ? (live.id as string)
+    : ((
+        await sql`
+          insert into deity_traditions ${sql({ name: tradition, slug: slugify(tradition), ...stamps })}
+          returning id`
+      )[0].id as string);
+  const slug = deitySlug(name, tradition);
+  const [row] = await sql`
+    insert into deities ${sql({ name, slug, tradition_id: traditionId, ...stamps })}
+    returning id`;
+  return { id: row.id as string, slug };
 }
 
 // Raw: a test can write the row the service would refuse.

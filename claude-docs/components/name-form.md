@@ -11,6 +11,7 @@ and intro are the page's, not the component's.
 - **Save Name stays disabled until there is something to save.** The typed
   value, trimmed, must differ from the saved name, so outer whitespace alone
   is no change, since the service trims it away.
+- **The saved message is drawn inside a status region that is always in the page, empty before the save** (`<div role="status">` with `Notice` `inRegion`), so a screen reader is already listening when it arrives and the save is heard once.
 - The row is the shared `FormActions` ([`field.md`](field.md), "Form actions").
 - **The answer is the new baseline.** `setName` answers the renamed row, and
   the field and the comparison take its `name`, as stored, trimmed.
@@ -19,7 +20,7 @@ and intro are the page's, not the component's.
 - **Save runs the shared rule first.** `NameInput` in
   `src/modules/identity/validation/name.ts` is the schema the service runs, so a
   name cleared to nothing or to spaces is refused beneath the field in the
-  service's words ("Enter a name") with no request sent. Typing clears the error.
+  service's words ("Enter a name") with no request sent. Typing clears the error. A refused Save, by click or by Enter, moves the focus to the field (`useResultFocus`), as does a name the server refuses.
 - The typed value goes to the server untouched; the service trims it and runs
   the same rule again.
 
@@ -28,8 +29,8 @@ and intro are the page's, not the component's.
 As in EmailForm ([`email-form.md`](email-form.md), "Two error surfaces"), a
 `VALIDATION` issue pathed to `name` lands beneath the input. Anything else, such as
 the `FORBIDDEN` a provisional account would meet, goes to the `role="alert"`
-region in the server's words, or to `GENERIC_FAILURE` when there are none.
-The reading is the shared `readGraphqlFailure(error, ['name'])`
+region in the server's words, or to the `fallback` sentence the form gives `useNameField` ("The name was not saved. Try again.") when there are none.
+The reading is the shared `readGraphqlFailure(error, ['name'], fallback)`
 (`src/lib/graphql-failure.ts`), and both notices are the `Notice` component
 ([`notice.md`](notice.md)).
 

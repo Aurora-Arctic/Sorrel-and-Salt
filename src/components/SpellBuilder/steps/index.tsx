@@ -4,7 +4,7 @@ import { LiveRegion, useAnnouncement } from '@dnd-kit/accessibility';
 import { type ReactElement, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { StepPicker, oneOffKey } from './picker';
-import type { QuickLookCoven } from '../step-quick-look';
+import type { QuickLookCoven } from '../types';
 import { SortableSteps } from './sortable';
 import { BuilderStepRow } from './step-row';
 import type { SpellStepValue, SpellStepsValues } from './types';

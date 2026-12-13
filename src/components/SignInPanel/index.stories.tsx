@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { hangAuth, refuseAuth } from '../../../.storybook/mock-api';
 import { usePressOnMount } from '../../../.storybook/press';
@@ -6,12 +6,12 @@ import { authClient } from '../../lib/auth-client';
 import { LAST_USED_PROVIDER_COOKIE, signInErrorMessage } from '../../lib/sign-in';
 import SignInPanel from '.';
 import type { SignInPanelProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Sign In / Panel',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ALL_PROVIDERS = ['discord', 'google', 'facebook', 'microsoft'] as const;
 

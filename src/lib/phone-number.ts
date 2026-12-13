@@ -2,7 +2,7 @@
 // client-safe. The `min` metadata is the smallest build; it is enough to lay out and to validate.
 
 import { AsYouType, isValidPhoneNumber } from 'libphonenumber-js/min';
-import type { FieldFormat, FieldMask } from './formats';
+import type { FieldFormat, FieldMask } from './types';
 
 /** The country a number without a "+" is read in; the app is used mostly by US staff. */
 const DEFAULT_COUNTRY = 'US';

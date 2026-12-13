@@ -216,6 +216,31 @@ so it would leak staging's URL into every hotfix preview's OAuth `redirect_uri`.
   address, not the client's `Host` header, so Better Auth's default would make
   every local `redirect_uri` `0.0.0.0:8000`, not the `http://localhost:8000/...`
   registered with the providers (`redirect_uri_mismatch`).
+- **`DEV_EXTRA_ORIGIN`** lets a developer review `next dev` from another device,
+  such as through a Tailscale address. Set it to one plain `http` or `https`
+  origin (no path, query, fragment or credentials; a single trailing `/` is
+  dropped). Only `next dev` reads it, so a production build, the e2e servers
+  included, ignores even a malformed value. While it is set:
+  - `baseURL()` picks the address per request. A request whose `Host` is the
+    extra origin's host, on any port, gets that host over the extra origin's
+    protocol (https for a Tailscale address). Any other host gets
+    `http://localhost:<PORT>`. So Discord sign-in returns to the address it
+    started at: `http://localhost:<port>` or `https://<tailnet host>:<port>`,
+    for whichever port the server runs on. Forwarded headers
+    (`x-forwarded-host`, `x-forwarded-proto`) are ignored.
+  - The trusted origins list the extra origin as written; localhost on `PORT`
+    and the extra host on any port are trusted through the base URL itself.
+  - `allowedDevOrigins` in `next.config.ts` gains its host.
+  - A malformed value stops the config loading, with an error naming the
+    variable.
+
+  Discord's developer portal needs one callback address per address and port
+  the developer uses. For ports 8000 and 8001:
+  - `http://localhost:8000/api/auth/callback/discord`
+  - `http://localhost:8001/api/auth/callback/discord`
+  - `https://<tailnet host>:8000/api/auth/callback/discord`
+  - `https://<tailnet host>:8001/api/auth/callback/discord`
+
 - **The e2e servers** are production builds that answer the browser at
   `localhost`, the one plain-http host that lets it use a passkey, so they take
   the fixed host too, under the `plainSessionCookie()` gate that keeps every

@@ -1,4 +1,5 @@
 import { expectSummaryLinksTo } from '../../support/error-summary';
+import { expectCountNearLimit } from '../../support/character-count';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,6 +13,7 @@ import {
 } from '@/components/IngredientForm/values';
 import { DEBOUNCE_MS } from '@/lib/debounce';
 import { LocalIngredientInput } from '@/modules/ingredients/validation/ingredient';
+import { LOCATOR_MAX_LENGTH } from '@/modules/ingredients/validation/limits';
 import {
   chooseKind,
   inPanel,
@@ -111,7 +113,7 @@ const shownIn = (item: HTMLElement) => {
   copy.querySelectorAll('[hidden], [role="tooltip"]').forEach((node) => node.remove());
   return copy.textContent;
 };
-const changes = () => within(references()).getByRole('status', { name: 'References changes' });
+const changes = () => within(references()).getByRole('status', { name: 'References Changes' });
 const panel = () => referencePanel(references());
 const noPanel = () =>
   expect(within(references()).queryByRole('group', { name: 'New Reference' })).toBeNull();
@@ -562,7 +564,7 @@ describe('ReferencesField', () => {
         expect(within(list).queryByRole('button', { name: `Edit ${NOTES_SHORT}` })).toBeNull();
       }
       expect(
-        within(ingredient()).getByRole('status', { name: 'References changes' }),
+        within(ingredient()).getByRole('status', { name: 'References Changes' }),
       ).not.toBeEmptyDOMElement();
       expect(editSource(RENAMED_SHORT)).toHaveFocus();
 
@@ -721,5 +723,22 @@ describe('ReferencesField', () => {
       ).toHaveAccessibleDescription(HERBAL.citation);
       expectSummaryLinksTo(box());
     });
+  });
+});
+
+describe('ReferencesField’s character counts', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('counts down to a locator’s limit as it nears it', async () => {
+    renderField();
+    const calls = offerReferences([HERBAL]);
+    await pick(calls, 'testwort', HERBAL.citation);
+
+    expectCountNearLimit(locatorOf(HERBAL_SHORT), LOCATOR_MAX_LENGTH);
   });
 });

@@ -1,13 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import StockFields, { EMPTY_STOCK, type StockFormValues, stockFormValues } from '.';
+import type { Jars } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Ingredients / Stock Fields',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Form = ({ start }: { start: StockFormValues }): ReactElement => {
   const methods = useForm<StockFormValues>({ defaultValues: start });
@@ -25,10 +26,6 @@ const defaultNode = <Form start={stockFormValues({ quantity: 250, unit: 'g', thr
 const unmeasuredNode = <Form start={EMPTY_STOCK} />;
 
 const outOfStockNode = <Form start={stockFormValues({ quantity: 0, unit: 'ml', threshold: 15 })} />;
-
-interface Jars {
-  jars: StockFormValues[];
-}
 
 const RowsForm = (): ReactElement => {
   const methods = useForm<Jars>({

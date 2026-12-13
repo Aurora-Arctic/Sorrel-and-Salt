@@ -17,7 +17,7 @@ import {
 } from '../../../lib/support-messages';
 import { limitMessage, trimEnds } from '../../../lib/formats';
 import { limitedText } from '../../../lib/validation';
-import { supportRequestAbout } from '../schema/support-requests';
+import { SUPPORT_REQUEST_ABOUTS } from '../schema/support-enums';
 
 import {
   HTTP_STATUS_MAX,
@@ -38,7 +38,7 @@ export {
 // A request as its sender writes it. The reply's body shares the message's limits, so one schema serves both.
 export const SupportMessage = limitedText(MESSAGE_REQUIRED, MESSAGE_MAX_LENGTH, trimEnds);
 
-const About = z.enum(supportRequestAbout.enumValues, { error: ABOUT_REQUIRED });
+const About = z.enum(SUPPORT_REQUEST_ABOUTS, { error: ABOUT_REQUIRED });
 
 export const SupportRequestInput = z.object({
   about: About,

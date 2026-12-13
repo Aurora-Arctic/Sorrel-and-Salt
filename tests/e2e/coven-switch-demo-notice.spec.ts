@@ -2,8 +2,9 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
-import { type Coven, seedCoven, withSql } from './stories/coven-ingredients';
+import { seedCoven, withSql } from './stories/coven-ingredients';
 import { holdServerAnswers } from './hold-server-answers';
+import type { Coven } from './stories/types';
 
 // The demo coven's warning belongs to the demo coven: once a switch to another coven starts, it is gone while
 // that coven loads, and switching into the demo coven shows no warning until the demo coven arrives.

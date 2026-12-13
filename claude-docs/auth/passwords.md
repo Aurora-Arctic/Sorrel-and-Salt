@@ -36,7 +36,7 @@ It differs in three things:
   (`tests/support/password.ts`), never the real service.
 - **It fails closed.** A timeout, a refused connection, a non-2xx answer or a
   count that is not a whole number all refuse the password with a 500 and "We
-  couldn't check your password just now. Please try again later." A password the
+  could not check your password just now. Try again later." A password the
   check could not see is never accepted.
 - **Its endpoints.** `BREACHED_CHECK_PATHS` is `/sign-up/email`,
   `/change-password` and `/reset-password`, and `setPassword` is checked too:
@@ -118,10 +118,19 @@ and every endpoint that checks the password an account already holds, in
   `repository/sign-in-failures.ts` decides it in one statement.
 - **The owner is told.** When a failure starts a lock, `countFailure` mails
   `src/emails/password-locked.ts` to the account: how long the lock lasts, and a
-  reset link, so the owner can choose a new password at once. The link is made as
-  Better Auth makes its own (a `reset-password:` verification row, valid 15
-  minutes, `callbackURL` fixed to `/reset-password`), and goes, like the reset
-  mail, only to a verified, real address. The mail runs in the background, after
+  reset link, so the owner can choose a new password at once. The mail's job mints
+  the token when it sends (`issueResetToken`), so the run carries the account id
+  alone. Better Auth is told to store every `reset-password:` identifier as its
+  own `hashed` form (`verification.storeIdentifier`), a bare base64url SHA-256 with
+  no prefix, so the plain token exists only in the mail. Better Auth's fallback
+  looks a posted token up as `reset-password:` plus the token, so a stored hash
+  posted back, whole or without a prefix, matches nothing. Better Auth looks the row up the way it does any reset, and its
+  `/reset-password` deletes the row in the same transaction as the password change
+  (`consumeVerificationValue`, `better-auth/dist/api/routes/password.mjs`), so the
+  link works once. It is valid 15 minutes, with `callbackURL` fixed to
+  `/reset-password`, and goes, like the reset mail, only to a verified, real
+  address. A retried step replaces the account's earlier lockout row, so one link is
+  live. The mail runs in the background, after
   the answer, so a failure that starts a lock answers like any other. A mail that
   fails there is logged and otherwise silent, by design: failing the guess it
   followed would tell the guesser the mail was tried.
@@ -212,9 +221,11 @@ the forms are
   mail its call sent.
 - **The link.** It is Better Auth's `/reset-password/:token`, which redirects to
   `/reset-password?token=…`, or to `/reset-password?error=INVALID_TOKEN` for a
-  token spent or past its life. `resetPasswordTokenExpiresIn` is 15 minutes, short
-  because Better Auth stores the token unhashed in `verifications`; a reset deletes
-  it, so it works once.
+  token spent or past its life. `resetPasswordTokenExpiresIn` is 15 minutes, a reset
+  takes its row, so a link works once. The ordinary reset mail mints its token in the
+  mail step like the lockout mail does, and every mail keeps its own row until it
+  lapses: a second request does not cancel the first link. The row Better Auth
+  writes when the reset is requested is hashed too, and no mail carries its token.
 - **Resetting.** `/reset-password` posts the token and the new password.
   `revokeSessionsOnPasswordReset` signs out every session the account had. A reset
   gives no session: the person signs in with the new password.
@@ -222,6 +233,9 @@ the forms are
   password to `/change-password`. A `before` hook sets `revokeOtherSessions: true`
   whatever the request says, so every other session is signed out and the one that
   made the change is kept.
+- **Other changes that end sessions.** An email change's swap, a passkey's removal
+  and two-factor turning on each sign out every other session and keep the one
+  that made the change, through `revokeOtherSessions` in `src/lib/other-sessions.ts`.
 - **The rules.** `/reset-password` and `/change-password` are hashed through
   `ctx.password.hash`, so the length rules and the breached-password check, failing
   closed, hold for both as they do at sign-up. No rule makes anyone change a

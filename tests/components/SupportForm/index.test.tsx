@@ -1,12 +1,18 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SupportForm from '@/components/SupportForm';
+import { ABOUT_REQUIRED } from '@/lib/support-messages';
 import { SUPPORT_ABOUTS } from '@/lib/support-path';
 import type {
   SendSupportRequestMutation,
   SendSupportRequestMutationVariables,
 } from '@/gql/graphql';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import { REQUEST_NOT_SENT } from '@/lib/graphql-failure';
 
 const subject = () => screen.getByRole('textbox', { name: /Subject/ });
 const message = () => screen.getByRole('textbox', { name: /Message/ });
@@ -58,12 +64,12 @@ describe('SupportForm', () => {
     render(<SupportForm path="/a" />);
     fillText();
     fireEvent.click(send());
-    expect(aboutGroup()).toHaveAccessibleDescription('Error: Choose what this is about.');
+    expect(aboutGroup()).toHaveAccessibleDescription(`Error: ${ABOUT_REQUIRED}`);
     expect(calls).toHaveLength(0);
     expect(screen.queryByRole('status')).toBeNull();
 
     fireEvent.click(aboutRadio('Question'));
-    expect(aboutGroup()).not.toHaveAccessibleDescription('Error: Choose what this is about.');
+    expect(aboutGroup()).not.toHaveAccessibleDescription(`Error: ${ABOUT_REQUIRED}`);
   });
 
   it('shows what each about means inside its card', () => {
@@ -95,7 +101,7 @@ describe('SupportForm', () => {
 
     await waitFor(() => expect(within(aboutGroup()).getAllByRole('radio')[0]).toHaveFocus());
     expect(calls).toHaveLength(0);
-    expect(screen.getByText('Choose what this is about.')).toBeInTheDocument();
+    expect(screen.getByText(ABOUT_REQUIRED)).toBeInTheDocument();
     expect(subject()).toHaveAccessibleDescription(/Write a subject/);
     expect(message()).toHaveAccessibleDescription(/Write a message/);
     expect(subject()).toBeInvalid();
@@ -342,6 +348,16 @@ describe('SupportForm', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(subject()).toHaveValue(' Cannot read the menu ');
     await waitFor(() => expect(send()).toBeEnabled());
+  });
+
+  it('says the request was not sent when the send got no answer', async () => {
+    mockGraphQLNoAnswer('SendSupportRequest');
+    render(<SupportForm path="/a" />);
+    fillForm();
+    fireEvent.click(send());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(REQUEST_NOT_SENT);
+    expect(subject()).toHaveValue(' Cannot read the menu ');
   });
 
   it('closes from Cancel and, once sent, from Done', async () => {

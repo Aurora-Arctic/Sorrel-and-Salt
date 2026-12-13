@@ -1,17 +1,13 @@
 'use client';
 
 import { type ReactElement, useSyncExternalStore } from 'react';
+import { shortDayInZone, shortDayNoYearInZone } from '../../lib/utc';
 
 // The local zone never changes while a page is open, so there is nothing to subscribe to.
 const subscribe = (): (() => void) => () => undefined;
 
 const dayOf = (at: Date, withYear: boolean, timeZone?: string): string =>
-  at.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    ...(withYear ? { year: 'numeric' } : {}),
-    timeZone,
-  });
+  withYear ? shortDayInZone(at, timeZone) : shortDayNoYearInZone(at, timeZone);
 
 /** One day as `3 Oct 2026`, or `3 Oct` without the year; UTC until hydrated, then the viewer's zone, as `LocalTime` does. */
 export const LocalDay = ({ at, year = true }: { at: Date; year?: boolean }): ReactElement => {

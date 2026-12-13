@@ -8,13 +8,14 @@ import { listWorkspaceIngredients, workspaceIngredientFacets } from '@/modules/i
 import { A, B, C, D, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertCupboardEntry } from '../../../support/db/insert-cupboard-entry';
-import type { CupboardEntryFixture } from '../../../support/db/insert-cupboard-entry';
+
 import { insertDeityLink, insertIngredient } from '../../../support/db/insert-ingredient';
 import { insertStock } from '../../../support/db/insert-stock';
 import { variantIdOf } from '../../../support/db/read-variants';
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../../support/fixtures';
 import type { Overrides } from '../../../support/fixtures';
 import { JAR_STATES } from '../../../support/jar-states';
+import type { CupboardEntryFixture } from '../../../support/db/types';
 
 // The list: a coven's ingredients are its own entries and the compendium entries its cupboard names (one live `workspace_compendium_entries` row each), filtered as the compendium is but under the coven's proof and over the coven's overrides.
 // The ingredient tables are emptied per test, so every row a result could come from is one this file wrote.

@@ -84,7 +84,8 @@ project) and by the whole tree passing `npm run lint`:
   box, Locator and the help search, and an `aria-hidden` honeypot passes),
   `no-number-input` (`type="number"` outside a list of bounded whole numbers),
   `schema-limits-are-named` (a bare number in a zod `.max()` or `.min()`, bar
-  `.min(0)` and `.min(1)`), `no-max-length-attribute` (`maxLength` outside
+  `.min(0)` and `.min(1)`), `zod-arrays-have-max` (a zod array with no
+  `.max()`, bar the seed's own schemas), `no-max-length-attribute` (`maxLength` outside
   Field, bar the two-factor code inputs), `use-form-renders-error-summary` (a
   `useForm` component without `FormErrorSummary`) and `placeholder-is-short` (a
   placeholder over two words, not counting "a", "an" and "the").
@@ -99,7 +100,8 @@ schema, the repository's source, the config or the module graph, which lint
 cannot:
 
 - `pagination.test.ts` — no `Query` field is a bare list, and every
-  connection takes `first` and `after` (CLAUDE.md rule 8).
+  connection takes `first` and `after` (CLAUDE.md rule 8); no page hands a
+  service read a fixed size, bar the exemptions it names.
 - `soft-delete-finder-guard.test.ts` — every finder the repository's index
   exports filters tombstones, bar the escape hatches each named
   `…IncludingSoftDeleted` (rule 4).
@@ -117,6 +119,8 @@ cannot:
   a modal, and nothing that has gone ("Accessibility — axe-core", below).
 - `pulled-env-assertion.test.ts` — no value of a pulled Vercel environment
   reaches a CI log.
+- `vitest-waits.test.ts` — no Vitest code sleeps outside `requiredDelay` in
+  `tests/support/waits.ts` ("Waiting", below).
 - `daily-job-starts.test.ts` — a daily job starts from its Vercel Cron route alone; the set of callers is pinned.
 - `lint-job-boundary.test.ts` — only the adapter in `src/lib/jobs/` imports the Workflow SDK at runtime, and the ban still fires.
 - `no-admin-addresses.test.ts` — nothing in `src/` names an `/admin` address but Better Auth's own endpoints.
@@ -137,7 +141,7 @@ what it scans — an empty listing satisfies every `toEqual([])`.
 
 - **`unit`** — `environment: 'node'`, `globals: true`. `include`s
   `tests/**/*.test.ts`, excluding every file `db` runs, `tests/rsc/**`,
-  `tests/e2e/**` and the two `DOM_TS` files `dom`
+  `tests/e2e/**` and the `DOM_TS` files `dom`
   claims (below). `db`'s files are listed by a `globSync` when the config
   loads rather than excluded as two trees, since Vitest's `exclude` takes no
   negation and `DB_FREE` could not be carved back out of them; a file added
@@ -175,7 +179,11 @@ what it scans — an empty listing satisfies every `toEqual([])`.
   `location` all the same — `tests/lib/auth-client.test.ts`, because Better
   Auth's client reads `window.location.origin` and `document.cookie`, and
   `tests/support/msw/graphql.test.ts`, which fetches the relative
-  `/api/graphql` the helpers match — with `unit`'s excludes. The extension
+  `/api/graphql` the helpers match — and one `.ts` test that needs `dom`'s
+  separate processes (`pool: 'forks'`): `tests/lib/utc-viewer-zone.test.ts`
+  sets `TZ` to test the viewer's own zone, and a change to `TZ` takes effect
+  in a process of its own but not in `unit`'s worker threads. `dom` takes
+  `unit`'s excludes. The extension
   is the rule: a `.tsx` test renders and a `.ts` test does not, and
   happy-dom, jest-dom and React Testing Library together cost a `.ts` guard more
   than its own assertions do — `environment` was a third of CI's worker time
@@ -456,6 +464,32 @@ artifact on every run. `vitest.config.mts`'s coverage `reporter` also gained
 can show a coverage table (`.github/scripts/summarize-vitest.mjs`), and since
 MB.180 a slowest-files block ([`layer-ownership.md`](layer-ownership.md), "The
 file budget").
+
+### Waiting
+
+A Vitest test never sleeps, because a sleep makes the suite slower and still
+races a loaded machine. A timer the code under test sets runs on a fake clock:
+install it with `vi.useFakeTimers()` (with `shouldAdvanceTime: true` when the
+test also uses `waitFor`, which polls on the timers it fakes, or `typingClock()`
+from `tests/support/compendium-list.tsx` around `userEvent` typing), move it on
+with `vi.advanceTimersByTimeAsync(ms)`, and put real timers back when the test
+ends. A wait for React to settle is an `act` flush, never a timed pause.
+
+A wait that is itself the requirement goes through `requiredDelay(ms, reason)`
+from `tests/support/waits.ts`, whose reason says why: a lock or race that must
+hold for a stretch of wall time, the pause between two polls of `pg_locks` or
+`pg_stat_activity`, or a gap that gives two Postgres timestamps different
+values. No fake clock reaches Postgres or another connection, so these stay
+real. Three forms are not sleeps and need no helper: a zero-delay
+`setTimeout(resolve, 0)` or `setTimeout(resolve)`, which yields one task; MSW's
+`delay('infinite')`, a response that never answers; and `pg_sleep` inside SQL,
+which holds a database backend rather than the test.
+
+`tests/guards/vitest-waits.test.ts` refuses a timed `setTimeout` sleep, an
+import of `timers/promises`, and an MSW `delay` with a time anywhere under
+`tests/` outside `tests/e2e/` and the helper, and refuses a use of the helper
+without a reason in words. Its sleep scan is shared with the Playwright guard
+through `tests/support/repo-scan.ts`.
 
 ### Quiet under Claude Code
 

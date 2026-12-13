@@ -6,6 +6,7 @@ import { describe, expect, inject, it } from 'vitest';
 import { TABLET_BAND } from '@/lib/use-media-query';
 import { fromRoot } from '../support/paths';
 import { readSource, sourceFiles } from '../support/repo-scan';
+import type { BreakpointFile, Node, Source, Step, Leaf, Binding, Default } from './types';
 
 // A spec sets a window width (`setViewportSize`, or `test.use({ viewport })`) only to cross a breakpoint the code has, so each width comes from the one
 // shared breakpoint file, or is the 375px phone width (claude-docs/audits/test-performance.md, R-4). A
@@ -14,24 +15,6 @@ import { readSource, sourceFiles } from '../support/repo-scan';
 
 const BREAKPOINT_FILE = 'tests/e2e/breakpoints.ts';
 const BREAKPOINT_MODULE = BREAKPOINT_FILE.replace(/\.ts$/, '');
-
-// The shape the specs import. Each width is in CSS pixels.
-interface BreakpointFile {
-  // The one phone width outside the list.
-  PHONE_WIDTH: number;
-  // The desktop project's own window width (playwright.config.ts runs Desktop Chrome).
-  DESKTOP_WIDTH: number;
-  // Window widths a media query turns on. A key past these three is any other edge a stylesheet has.
-  BREAKPOINTS: { phone: number; tablet: number; pageWithNavWide: number } & Record<string, number>;
-  // A width inside a band rather than on its edge: above the phone edge, at or under the tablet edge.
-  BAND_WIDTHS: { tablet: number };
-  // The page header's own container widths: every edge a `page-header` container query has, once each.
-  PAGE_HEADER: Record<string, number>;
-  // What a page column takes off the window before the page header: its inline padding, both sides.
-  PAGE_HEADER_GUTTER: number;
-  // Widths that are not an edge: a shipped bug's width, or one a fixed reason names.
-  PURPOSE_WIDTHS: Record<string, number>;
-}
 
 const loadBreakpoints = () =>
   import(/* @vite-ignore */ fromRoot(BREAKPOINT_FILE)) as Promise<BreakpointFile>;
@@ -212,35 +195,6 @@ describe('the shared e2e breakpoint file', () => {
   });
 });
 
-// ---------------------------------------------------------------------------------------------------
-// The specs' widths, followed from each `setViewportSize` call back to where the width is written.
-
-// The parser's ESTree nodes, loosely: the guard reads a handful of fields by node type.
-interface Node {
-  type: string;
-  start: number;
-  end: number;
-  [field: string]: unknown;
-}
-
-interface Source {
-  file: string;
-  code: string;
-  program: Node;
-  parents: WeakMap<Node, Node>;
-}
-
-// A step into a value: a named property, an array index, or any element or property at all.
-type Step = { prop: string } | { index: number } | 'each';
-
-// Where a width was found to come from. `ok` is the breakpoint file or the page's own size read back.
-interface Leaf {
-  ok: boolean;
-  source: Source;
-  node: Node;
-  reason: string;
-}
-
 const isNode = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && typeof (value as Node).type === 'string';
 
@@ -281,19 +235,6 @@ const WRAPPERS = new Set([
   'ChainExpression',
 ]);
 const ARRAY_CALLBACKS = new Set(['forEach', 'map', 'flatMap', 'filter', 'some', 'every']);
-
-type Binding =
-  | { kind: 'import'; source: string; imported: string }
-  | { kind: 'value'; init: Node | undefined; steps: Step[]; defaults: Default[] }
-  | { kind: 'each'; of: Node; steps: Step[]; defaults: Default[] }
-  | { kind: 'param'; fn: Node; index: number; steps: Step[]; defaults: Default[] }
-  | { kind: 'other' };
-
-// A default in a pattern stands for the value the steps after it then read into.
-interface Default {
-  node: Node;
-  steps: Step[];
-}
 
 // Where in a destructuring pattern `name` is bound, as the steps that reach it.
 function stepsTo(pattern: Node, name: string): { steps: Step[]; defaults: Default[] } | undefined {

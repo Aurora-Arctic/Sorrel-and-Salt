@@ -8,15 +8,15 @@ import {
   BACK_PICTURE,
   backText,
   COLUMN,
-  type CardFonts,
   FRONT_QR,
   frontCode,
   frontText,
   PX_PER_INCH,
-  type TextItem,
 } from '@/lib/invitation-cards/layout';
+import type { CardFonts, TextItem } from '@/lib/invitation-cards/types';
 import { decodePng, GROUND_INK, PICTURE_LIGHT_INK, tintPicture } from '@/lib/invitation-cards/inks';
 import { textWidth } from '@/lib/invitation-cards/text';
+import type { Box } from './types';
 
 const FONTS = path.join(process.cwd(), 'public/invitation-cards/fonts');
 const font = (file: string) => fontkit.create(readFileSync(path.join(FONTS, file)));
@@ -26,13 +26,6 @@ const fonts: CardFonts = {
   lexend400: font('lexend-400.ttf'),
   lexend500: font('lexend-500.ttf'),
 };
-
-interface Box {
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-}
 
 const trim: Box = {
   left: ARTBOARD.trimInset,

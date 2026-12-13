@@ -3,7 +3,6 @@ import {
   Controller,
   FormProvider,
   type ResolverResult,
-  type UseFormReturn,
   useFieldArray,
   useForm,
 } from 'react-hook-form';
@@ -14,15 +13,8 @@ import {
   TextField,
   useFormHistory,
 } from '@/components/Field';
-import type { FormHistory, UseFormHistoryOptions } from '@/components/Field/types';
 
-interface ProbeValues {
-  title: string;
-  kind: string;
-  items: { value: string }[];
-  note: string;
-  level: number;
-}
+import type { ProbeValues, ProbeProps } from './types';
 
 const START: ProbeValues = {
   title: 'Fixture',
@@ -37,22 +29,6 @@ const KINDS = [
   { value: 'two', label: 'Two' },
   { value: 'three', label: 'Three' },
 ];
-
-export interface ProbeHandles {
-  methods: UseFormReturn<ProbeValues>;
-  history: FormHistory;
-}
-
-interface ProbeProps {
-  enabled?: boolean;
-  ignore?: (target: HTMLElement) => boolean;
-  onRestored?: UseFormHistoryOptions['onRestored'];
-  skip?: (name: string) => boolean;
-  onHandles?: (handles: ProbeHandles) => void;
-  openCombobox?: boolean | 'highlighted';
-  buttons?: boolean;
-  items?: ProbeValues['items'];
-}
 
 export function HistoryProbe({
   enabled,

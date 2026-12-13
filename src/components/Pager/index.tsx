@@ -2,7 +2,6 @@ import type { ReactElement } from 'react';
 import PagerEndContent from './end-content';
 import PagerLink from './pager-link';
 import type { PagerEndProps, PagerProps } from './types';
-import './index.scss';
 
 // An end with no page is disabled rather than hidden (claude-docs/components/pager.md).
 
@@ -25,8 +24,9 @@ const Pager = ({
   nextHref,
   soft = false,
   position,
+  drawOnOnePage = false,
 }: PagerProps): ReactElement | null => {
-  if (!previousHref && !nextHref) return null;
+  if (!drawOnOnePage && !previousHref && !nextHref) return null;
   return (
     <nav className="pager" aria-label="Pages">
       <ul>

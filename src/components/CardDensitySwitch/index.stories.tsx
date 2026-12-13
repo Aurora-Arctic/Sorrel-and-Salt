@@ -1,5 +1,5 @@
 import { ListBodySkeleton } from '../ListFrame/skeleton';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import CardDensitySwitch from '.';
 import type { CompendiumListFilter as Filter } from '../CompendiumList/types';
@@ -10,12 +10,12 @@ import IngredientSearch from '../IngredientSearch';
 import PublicFrame from '../PublicFrame';
 import { NO_COUNTS, NO_FILTER } from '../../../.storybook/compendium-fixtures';
 import { WorkshopPathname } from '../../../.storybook/navigation';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Forms / Card Density Switch',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const NAMES = ['Testwort', 'Fixture Salt', 'Sample Root'];
 

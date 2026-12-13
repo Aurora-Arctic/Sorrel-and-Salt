@@ -8,19 +8,10 @@ import type { IngredientFixture, Overrides } from '../../support/fixtures/types'
 import { withE2eSql } from '../database';
 import { signInAs } from '../session';
 import { insertWorkspace } from '../../support/db/insert-workspace';
+import type { Role, Coven, Held, Stock } from './types';
 export { graphqlFromPage } from '../graphql';
 
-// Rows go in through the raw client so setup does not depend on the code a story proves (CLAUDE.md, Testing).
-
-export type Role = 'owner' | 'member' | 'viewer';
-
 export { withE2eSql as withSql };
-
-export interface Coven {
-  id: string;
-  slug: string;
-  users: Record<string, string>;
-}
 
 // `signInAs` names every user alike, so each is renamed after its key.
 export async function seedCoven(
@@ -54,11 +45,6 @@ export async function seedCoven(
   );
 
   return { id, slug, users };
-}
-
-export interface Held {
-  ingredientId: string;
-  variantId: string;
 }
 
 export async function compendiumVariant(
@@ -102,13 +88,7 @@ export async function localIngredient(
 
 const DIMENSION_OF = { g: 'weight', ml: 'volume', piece: 'count' } as const;
 
-type StockUnit = keyof typeof DIMENSION_OF;
-
-export interface Stock {
-  quantity: number;
-  unit: StockUnit;
-  threshold: number;
-}
+export type StockUnit = keyof typeof DIMENSION_OF;
 
 // A compendium entry's jar puts the entry in the coven's cupboard first, since the list holds only what its cupboard names.
 export async function insertStock(

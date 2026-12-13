@@ -18,35 +18,22 @@ import { isRowId, parseInput } from '@/lib/validation';
 import type { z } from 'zod';
 import { assertSiteAdmin } from '@/modules/identity';
 import { helpArticles } from '../schema/help-articles';
-import type {
-  HelpArticle,
-  HelpArticleInput,
-  HelpArticleKind,
-  HelpArticlePatch,
-  HelpAudience,
-} from '../types';
+import type { HelpArticle, HelpArticleInput, HelpArticleKind, HelpArticlePatch } from '../types';
 import {
   HelpArticleInput as InputSchema,
   HelpArticlePatch as PatchSchema,
+  OrderedIds,
 } from '../validation/help';
+import { pingHelpPages } from './help-ping';
 import { requireHelpArticle } from './help-reads';
 import { assertMarksExist, assertWidgetsKnown } from './marks';
 import { NO_HELP_ARTICLE, toHelpArticles } from './rows';
+import type { Merged } from '../types';
 
 // The keeper's writing of the help centre. Every call is a keeper's alone: a curator reads staff help and writes none of it.
 
 // A slug is always slugify(title), never typed: a title change moves the address. Slugs the routes beneath /help take for themselves.
 const RESERVED_SLUGS = ['glossary', 'staff', 'search'];
-
-interface Merged {
-  kind: HelpArticleRow['kind'];
-  audience: HelpAudience;
-  slug: string;
-  position: number | null;
-  parentId: string | null;
-  /** The children the save sets, in order; undefined leaves them as they are. */
-  childIds: readonly string[] | undefined;
-}
 
 const KIND_NAMES: Record<HelpArticleKind, string> = {
   faq: 'FAQ entry',
@@ -286,7 +273,9 @@ export async function createHelpArticle(
     return inserted;
   });
   expireHelp();
-  return (await toHelpArticles([row], 'keeper'))[0];
+  const created = (await toHelpArticles([row], 'keeper'))[0];
+  if (created.shown) await pingHelpPages(created);
+  return created;
 }
 
 /**
@@ -304,6 +293,7 @@ export async function updateHelpArticle(
   assertSiteAdmin(session);
   const values = parseSaying(PatchSchema, patch);
   const current = await requireHelpArticle(id);
+  const [before] = await toHelpArticles([current], 'keeper');
 
   const slug = values.title == null ? current.slug : slugify(values.title);
   const merged: Merged = {
@@ -351,7 +341,10 @@ export async function updateHelpArticle(
   });
   if (!row) throw new NotFound(NO_HELP_ARTICLE);
   expireHelp();
-  return (await toHelpArticles([row], 'keeper'))[0];
+  const updated = (await toHelpArticles([row], 'keeper'))[0];
+  // The old address first: a page that moved or went hidden is told to the search engine along with the one it moved to.
+  await pingHelpPages(...[before, updated].filter((article) => article.shown));
+  return updated;
 }
 
 /**
@@ -361,12 +354,13 @@ export async function updateHelpArticle(
  */
 export async function deleteHelpArticle(session: Session, id: string): Promise<string> {
   assertSiteAdmin(session);
-  await requireHelpArticle(id);
+  const current = await requireHelpArticle(id);
   if ((await findAllHelpArticleChildren(id)).length > 0)
     throw fieldRefusal('id', 'Delete or move this article’s children first');
   const [row] = await withAudit(session, (write) => write.softDeleteByIds(helpArticles, [id]));
   if (!row) throw new NotFound(NO_HELP_ARTICLE);
   expireHelp();
+  if (current.shown) await pingHelpPages((await toHelpArticles([current], 'keeper'))[0]);
   return row.id;
 }
 
@@ -386,7 +380,10 @@ export async function setHelpArticleShown(
   const [row] = await withAudit(session, (write) => write.updateById(helpArticles, id, { shown }));
   if (!row) throw new NotFound(NO_HELP_ARTICLE);
   expireHelp();
-  return (await toHelpArticles([row], 'keeper'))[0];
+  const marked = (await toHelpArticles([row], 'keeper'))[0];
+  // Hiding or showing changes the page either way, so it is told whichever way the mark went.
+  await pingHelpPages(marked);
+  return marked;
 }
 
 const ORDERED_NAMES = { guides: 'guide', faq: 'FAQ entry' } as const;
@@ -397,6 +394,7 @@ async function placeAll(
   ids: readonly string[],
 ): Promise<HelpArticle[]> {
   assertSiteAdmin(session);
+  parseInput(OrderedIds, { ids });
   const name = ORDERED_NAMES[list];
   const live = await findAllHelpOrdered(list);
   const liveIds = new Set(live.map((row) => row.id));

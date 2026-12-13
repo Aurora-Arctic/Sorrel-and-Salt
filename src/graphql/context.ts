@@ -1,3 +1,4 @@
+import { clientAddress } from '../lib/client-address';
 import { emailVerificationSender } from '../lib/email-verification';
 import { invitationSender } from '../lib/invitation-mail';
 import { passwordSetter } from '../lib/password-setter';
@@ -6,7 +7,8 @@ import { documentMailingNotifier } from '../lib/document-mailing-mail';
 import { supportNotifier } from '../lib/support-mail';
 import { sessionStateFromHeaders } from '../lib/request-session';
 import { createLoaders } from './loaders';
-import { isSupportOperation, type OperationParams } from './paused-operations';
+import { isSupportOperation } from './paused-operations';
+import type { OperationParams } from './types';
 import type { Context } from './types';
 
 export async function createContext({
@@ -31,6 +33,6 @@ export async function createContext({
     support: supportNotifier(request),
     pauses: pauseNotifier(request),
     documents: documentMailingNotifier(request),
-    clientIp: request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || null,
+    clientIp: clientAddress(request.headers),
   };
 }

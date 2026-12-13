@@ -1,7 +1,5 @@
 import type { Page, Route } from '@playwright/test';
-
-/** What happens to a Next.js prefetch request: refused, let through, or held with the navigations. */
-export type PrefetchHandling = 'abort' | 'pass' | 'hold';
+import type { PrefetchHandling } from './types';
 
 /**
  * Holds back every server-component answer from `hold()` until `release()`, so a click waits on the

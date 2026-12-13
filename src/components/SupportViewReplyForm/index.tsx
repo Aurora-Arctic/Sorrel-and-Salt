@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { REPLY_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useFormSend } from '../../lib/use-form-send';
 import { BotTrapField } from '../SupportForm/bot-trap-field';
@@ -23,12 +24,14 @@ const SupportViewReplyForm = ({ token, onSent }: SupportViewReplyFormProps): Rea
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const sent = await send(() =>
-      graphqlRequest(ReplyByViewTokenDocument, {
-        token,
-        body: body.trim(),
-        ...(website !== '' && { website }),
-      }),
+    const sent = await send(
+      () =>
+        graphqlRequest(ReplyByViewTokenDocument, {
+          token,
+          body: body.trim(),
+          ...(website !== '' && { website }),
+        }),
+      REPLY_NOT_SENT,
     );
     if (!sent) return;
     setBody('');
@@ -43,7 +46,7 @@ const SupportViewReplyForm = ({ token, onSent }: SupportViewReplyFormProps): Rea
       busy={sending}
       failure={failure}
       label="Your Reply"
-      placeholder="Write a reply"
+      placeholder="Write a Reply"
       submitLabel="Reply"
       busyLabel="Sending"
       below={<BotTrapField value={website} onChange={setWebsite} />}

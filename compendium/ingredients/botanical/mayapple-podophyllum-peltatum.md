@@ -3,7 +3,7 @@ status: approved
 nomenclature: botanical
 canonicalName: Podophyllum peltatum
 toxic: true
-safetyNotes: 'Poisonous. AHPA places it in safety class 3: not to be used except under the supervision of an expert qualified in its use. Poisoning has followed both swallowing it and putting it on the skin, with nausea, vomiting, nerve damage in the limbs, difficulty breathing, lethargy and coma, and some cases have been fatal. It acts as an abortifacient, an emetic and a stimulant laxative; putting its compounds podophyllin and podophyllotoxin on the skin in pregnancy is strongly contraindicated, and its safety while nursing has not been established. Cunningham marks it Poison, never to be taken internally or put on the skin, and Kynes warns that the unripe fruit and other parts are toxic and can be fatal if eaten.'
+safetyNotes: 'Poisonous. AHPA places it in safety class 3, and says it is not to be used except under the supervision of an expert qualified in its use. Poisoning has followed both swallowing it and putting it on the skin, with nausea, vomiting, nerve damage in the limbs, difficulty breathing, lethargy, and coma, and some cases have been fatal. It acts as an abortifacient, an emetic, and a stimulant laxative. Putting its compounds podophyllin and podophyllotoxin on the skin in pregnancy is strongly contraindicated, and its safety while nursing has not been established. Cunningham marks it Poison, never to be taken internally or put on the skin, and Kynes warns that the unripe fruit and other parts are toxic and can be fatal if eaten.'
 elements:
   - fire
 celestialBodies:
@@ -28,8 +28,8 @@ categories:
   - Negativity
 references:
   - source: cunningham-herbs
-    locator: under "May Apple"; Part II, How to Read the Entries
-    nameBasis: unaudited
+    locator: under "May Apple" (Podophyllum peltatum); Part II, How to Read the Entries
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -40,8 +40,8 @@ references:
       - description
       - categories
   - source: kynes-plants
-    locator: under "Mayapple"
-    nameBasis: unaudited
+    locator: under "Mayapple" (Podophyllum peltatum)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -52,8 +52,8 @@ references:
       - toxic
       - description
   - source: ahpa-safety
-    locator: pp. 684–686; p. xxii
-    nameBasis: unaudited
+    locator: pp. 684–686, which prints Podophyllum peltatum; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
@@ -66,20 +66,20 @@ references:
       - folkNames
 variants:
   - form: Root
-    description: The root is the part used, sold cut, dried or powdered and often labelled as mandrake. Kynes has the powdered root sprinkled at the cardinal points of a property to raise protection around a home, and records an Appalachian belief that a couple’s hair wound around the root kept them faithful.
+    description: The root is the part used, sold cut, dried, or powdered and often labelled as mandrake. Kynes has the powdered root sprinkled at the cardinal points of a property to raise protection around a home, and records an Appalachian belief that a couple’s hair wound around the root kept them faithful.
     toxic: true
     safetyNotes: Applying the fresh or dried root to the skin again and again may cause irritation followed by festering, and the fresh or recently dried root has been described as an irritant poison. Workers processing dried mayapple or its resin have suffered irritation of the mucous membranes, including inflamed eyes.
     references:
       - source: ahpa-safety
-        locator: pp. 684–686
-        nameBasis: unaudited
+        locator: pp. 684–686, which prints Podophyllum peltatum
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
           - toxic
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -99,16 +99,15 @@ variants:
           - toxic
           - colours
       - source: kynes-plants
-        locator: under "Mayapple"
-        nameBasis: unaudited
+        locator: under "Mayapple" (Podophyllum peltatum)
+        nameBasis: stated
         supports:
           - description
           - safetyNotes
           - toxic
           - colours
-seedUpdate: dd83b6d163e394392a740b9628c736ca732a949a9fd679022868ceb77a39c4c4
 ---
 
 # Mayapple
 
-Mayapple is a herbaceous perennial of the barberry family from the woodlands of the eastern United States and south-eastern Canada, where it grows in colonies that spread from a single creeping rootstock. Its stems stand thirty to forty centimetres tall, each under one umbrella-like, deeply lobed leaf, or a pair on a flowering stem, and a white flower grows in the fork, usually hidden by the leaves. In some places it is the flower that appears in early May, while the egg-shaped yellow fruit, which looks like a small lemon, ripens later in the summer. All parts of the plant are poisonous, though the ripe fruit can be eaten in small amounts and is sometimes made into jelly. Indigenous Americans used it as an emetic, a purge and a remedy for worms, and two of its derivatives have shown promise against some cancers; one of them, etoposide, is on the World Health Organization’s list of essential medicines. Despite its name of American mandrake, it is no relation of the true mandrake, and Kynes traces the confusion to both plants being used as purgatives in England. Appalachian lore told of male and female plants, and the Delaware used it as a love charm. Cunningham treats it as a stand-in for European mandrake, with practically the same uses.
+Mayapple is a herbaceous perennial of the barberry family from the woodlands of the eastern United States and south-eastern Canada, where it grows in colonies that spread from a single creeping rootstock. Its stems stand thirty to forty centimetres tall, each under one umbrella-like, deeply lobed leaf, or a pair on a flowering stem, and a white flower grows in the fork, usually hidden by the leaves. In some places it is the flower that appears in early May, while the egg-shaped yellow fruit, which looks like a small lemon, ripens later in the summer. All parts of the plant are poisonous, though the ripe fruit can be eaten in small amounts and is sometimes made into jelly. Wikipedia says Indigenous Americans used it as an emetic, a purge, and a remedy for worms. Two of its derivatives have shown promise against some cancers; one of them, etoposide, is on the World Health Organization's list of essential medicines. Despite its name of American mandrake, it is no relation of the true mandrake, and Kynes traces the confusion to both plants being used as purgatives in England. Appalachian lore told of male and female plants, and the Delaware used it as a love charm. Cunningham treats it as a stand-in for European mandrake, with practically the same uses.

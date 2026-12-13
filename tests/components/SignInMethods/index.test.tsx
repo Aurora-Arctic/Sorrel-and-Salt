@@ -3,8 +3,7 @@ import type { ReactElement } from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import SignInMethods from '@/components/SignInMethods';
-import { GENERIC_FAILURE } from '@/lib/graphql-failure';
-import { GENERIC_LINK_ERROR, GENERIC_UNLINK_ERROR } from '@/lib/sign-in';
+import { GENERIC_LINK_ERROR, SIGN_OUT_FAILED, UNLINK_NOT_DONE } from '@/lib/sign-in';
 import type { LinkedAccount, ProviderId } from '@/lib/types';
 
 // Mocked wholesale, as in SignInPanel's test: a link assigns
@@ -300,7 +299,7 @@ describe('SignInMethods', () => {
     await act(async () => fail(new Error('offline')));
 
     expect(again).not.toHaveAttribute('aria-disabled');
-    await expectCalloutUnder(again, GENERIC_FAILURE);
+    await expectCalloutUnder(again, SIGN_OUT_FAILED);
   });
 
   it('asks before removing, naming the provider, and Cancel sends nothing', async () => {
@@ -348,7 +347,7 @@ describe('SignInMethods', () => {
 
     expect(unlinkAccountMock).toHaveBeenCalledWith({ accountId: 'a-microsoft' });
     expect(screen.queryByRole('dialog')).toBeNull();
-    await waitFor(() => expect(status).not.toBeEmptyDOMElement());
+    await waitFor(() => expect(screen.getByRole('status')).not.toBeEmptyDOMElement());
     expect(screen.getAllByRole('status')).toHaveLength(1);
     expect(screen.queryByRole('alert')).toBeNull();
     expect(within(row('Microsoft')).getByRole('button', { name: 'Add Microsoft' })).toHaveFocus();
@@ -407,7 +406,7 @@ describe('SignInMethods', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(/\S/);
-    expect(alert).not.toHaveTextContent(GENERIC_UNLINK_ERROR);
+    expect(alert).not.toHaveTextContent(UNLINK_NOT_DONE);
     expect(within(row('Microsoft')).getByRole('alert')).toBe(alert);
     await expectCalloutUnder(remove, alert.textContent ?? '');
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
@@ -426,10 +425,10 @@ describe('SignInMethods', () => {
 
     await removeAndConfirm(screen.getByRole('button', { name: 'Remove Discord' }));
 
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(GENERIC_UNLINK_ERROR));
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(UNLINK_NOT_DONE));
   });
 
-  it('says the generic removal sentence when the removal cannot be reached, and clears it at the next press', async () => {
+  it('says the sign-in method was not removed when the removal got no answer, and clears it at the next press', async () => {
     unlinkAccountMock.mockRejectedValueOnce(new Error('offline'));
     unlinkAccountMock.mockReturnValueOnce(new Promise(() => {}));
     render(
@@ -444,7 +443,7 @@ describe('SignInMethods', () => {
     remove.focus();
 
     await removeAndConfirm(remove);
-    expect(await screen.findByRole('alert')).toHaveTextContent(GENERIC_UNLINK_ERROR);
+    expect(await screen.findByRole('alert')).toHaveTextContent(UNLINK_NOT_DONE);
     expect(remove).toHaveFocus();
 
     await press(remove);

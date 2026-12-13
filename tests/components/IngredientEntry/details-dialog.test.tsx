@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import type { Route } from 'next';
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -7,8 +7,10 @@ import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { expectBefore, isBefore } from '../../support/interact';
 import { renderWithQuery } from '../../support/render-with-query';
+import { waitOutLoading } from '../../support/click-feedback';
 
 const { RouteModal, RouteModalProvider } = await import('@/components/Modal');
+const { StatusRegionProvider } = await import('@/components/ClickFeedback/status-region');
 const { default: DetailsDialog } = await import('@/components/IngredientEntry/details-dialog');
 const { detailsHeading } = await import('@/components/IngredientEntry/details');
 const { editHeading } = await import('@/components/CompendiumList/heading');
@@ -26,20 +28,10 @@ const ENTRY = {
 };
 const DETAILS_NAME = 'Testwort';
 
-/** Draws the dialog and waits out its loading body: the window's head and foot load on first open. */
+/** Draws the dialog in a page and waits out its loading body: the window's head and foot load on first open. */
 const render = async (ui: ReactElement) => {
-  const view = renderWithQuery(ui);
-  if (screen.queryByRole('dialog')) {
-    await waitFor(
-      () =>
-        expect(
-          within(screen.getByRole('dialog'))
-            .queryAllByRole('status')
-            .filter((s) => s.textContent === 'Loading'),
-        ).toHaveLength(0),
-      { timeout: 3000 },
-    );
-  }
+  const view = renderWithQuery(<StatusRegionProvider>{ui}</StatusRegionProvider>);
+  if (screen.queryByRole('dialog')) await waitOutLoading();
   return view;
 };
 

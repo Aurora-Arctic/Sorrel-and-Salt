@@ -3,13 +3,13 @@ import {
   choiceParam,
   defineSearchParams,
   flagParam,
-  type SearchFilter,
   listParam,
   searchParam,
   slugListParam,
   textListParam,
   textParam,
 } from '@/lib/search-param-table';
+import type { SearchFilter } from '@/lib/types';
 
 const KINDS = ['earth', 'fire'] as const;
 

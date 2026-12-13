@@ -5,6 +5,7 @@ import type { CategoryDetail, IngredientDetail, VariantDetail } from '@/modules/
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 import { entryDetail } from '../../support/entry-detail';
 import { expectBefore } from '../../support/interact';
+import { deitiesRow, expectNamedDeityCard, NAMED_DEITY } from '../../support/deity-card';
 
 // claude-docs/components/ingredient-entry.md, "The details modal"
 
@@ -99,12 +100,12 @@ describe('IngredientSummary', () => {
     expect(rowOf('Deities')).toBe('Fixtura (Fixture Pantheon)');
   });
 
-  it('names each deity with its tradition and its other names', () => {
+  it('names each deity by its name and tradition, a deity with other names opening a card of them and one with none staying plain text', () => {
     render(
       <IngredientSummary
         detail={full({
           deities: [
-            { name: 'Fixtura', tradition: 'Fixture Pantheon', otherNames: ['Fixtra', 'Testura'] },
+            NAMED_DEITY,
             { name: 'Mockis', tradition: null, otherNames: ['Mockon'] },
             { name: 'Testis', tradition: null, otherNames: [] },
           ],
@@ -112,9 +113,60 @@ describe('IngredientSummary', () => {
       />,
     );
 
-    expect(rowOf('Deities')).toBe(
-      'Fixtura (Fixture Pantheon; also called Fixtra, Testura), Mockis (also called Mockon), Testis',
-    );
+    // The exact names: the other names are in the card, not the row.
+    expect(
+      within(deitiesRow())
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['Fixtura (Fixture Pantheon)', 'Mockis']);
+    expect(deitiesRow()).toHaveTextContent(/Testis/);
+    expectNamedDeityCard();
+  });
+
+  describe('the disclaimer', () => {
+    const disclaimers = () => screen.queryAllByRole('link', { name: 'Read the Disclaimer' });
+
+    it('shows once, after the caution block, when the entry has a caution', () => {
+      render(<IngredientSummary detail={full()} />);
+
+      // Precondition: the one caution block is shown.
+      const caution = screen.getByRole('region', { name: 'Caution' });
+      expect(within(caution).getByText('Fixture entry caution.')).toBeInTheDocument();
+      expect(disclaimers()).toHaveLength(1);
+      expect(disclaimers()[0]).toHaveAttribute('href', '/disclaimer');
+    });
+
+    it('shows none when nothing carries a caution', () => {
+      render(
+        <IngredientSummary
+          detail={full({
+            entry: { ...full().entry, safetyNotes: null },
+            variants: [variant('testoil', null), variant('testroot', null)],
+          })}
+        />,
+      );
+
+      expect(screen.queryByRole('region', { name: 'Caution' })).not.toBeInTheDocument();
+      expect(disclaimers()).toHaveLength(0);
+    });
+
+    it('shows once, not once per form, when only forms carry a caution', () => {
+      render(
+        <IngredientSummary
+          detail={full({
+            entry: { ...full().entry, safetyNotes: null },
+            variants: [
+              variant('testoil', 'Fixture oil caution.'),
+              variant('testroot', 'Fixture root caution.'),
+            ],
+          })}
+        />,
+      );
+
+      // Precondition: the forms are named under one caution block.
+      expect(screen.getAllByRole('region', { name: 'Caution' })).toHaveLength(1);
+      expect(disclaimers()).toHaveLength(1);
+    });
   });
 
   it('names the forms that carry a caution of their own, and no form when none does', () => {

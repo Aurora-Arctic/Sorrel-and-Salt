@@ -1,0 +1,20 @@
+# Gathered for M14.29; the seed never reads this folder.
+entry: botanical/wild-rice-zizania
+status: approved
+listings:
+  - list: other
+    name: Conservation statement on the Wikipedia page about Texas wild rice, one of the genus's four species
+    value: in danger of extinction
+    listedAs: Zizania texana
+    scope: a small area along the San Marcos River in central Texas
+    nameBasis: stated
+    source: wikipedia-wild-rice
+    locator: 'Section "Species": "Texas wild rice is in danger of extinction due to pollution and loss of suitable habitat in its limited range."'
+  - list: other
+    name: Conservation statement on the Wikipedia page about Manchurian wild rice, one of the genus's four species
+    value: almost disappeared from the wild in its native range
+    listedAs: Zizania latifolia
+    scope: China
+    nameBasis: stated
+    source: wikipedia-wild-rice
+    locator: 'Section "Species": "Manchurian wild rice has almost disappeared from the wild in its native range"'

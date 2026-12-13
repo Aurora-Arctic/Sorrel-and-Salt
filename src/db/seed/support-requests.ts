@@ -9,6 +9,7 @@ import { insertStamped } from './idempotent';
 import { SANCTIONED_USERS } from './sanctioned-users';
 import { FIXTURE_USERS } from './standard';
 import type { InsertStamps, SeedTransaction } from './types';
+import type { SeedRequest, SeedReply, SeedTimeout } from './types';
 
 // Fake support requests for the `demo` scenario, so the admin Support tab, the account's own requests and the time-out display
 // have rows to show. Never in `standard` (cloned for every db test) nor in a reference seed (those run on staging and production).
@@ -19,37 +20,6 @@ const ISSUES = 'https://github.com/Aurora-Arctic/Sorrel-and-Salt/issues';
 
 const { A, B, C, D, E, F } = FIXTURE_USERS;
 const { I } = SANCTIONED_USERS;
-
-interface SeedRequest {
-  id: string;
-  /** The System account for a request already anonymised, which keeps no sender. */
-  sender: string;
-  about: 'accessibility' | 'bug' | 'account' | 'compendium' | 'privacy' | 'feedback' | 'question';
-  subject: string;
-  message: string;
-  path: string;
-  errorCode?: number;
-  /** The error page's digest. */
-  errorReference?: string;
-  /** The error's name and message, as the bug form sent it. */
-  errorDetail?: string;
-  assignedTo?: string;
-  /** Shared with the curators. */
-  curatorVisible?: boolean;
-  issueNumber?: number;
-  /** Who resolved it, and how many days before the first run. */
-  resolved?: { by: string; daysAgo: number };
-  /** Days before the first run: negative is in the past. */
-  daysAgo: number;
-  /** Waiting on the sender: the latest public reply is staff's and asks them something. */
-  waiting?: boolean;
-  /** Closed, by staff (`by`) or by the idle job (no `by`), and how many days before the first run. */
-  closed?: { by?: string; daysAgo: number };
-  /** The closed request this one follows up. */
-  linkedFrom?: string;
-  /** Days before the first run that staff last replied or closed, when the lifecycle sets it. */
-  staffActivityDaysAgo?: number;
-}
 
 const SUPPORT_REQUESTS: readonly SeedRequest[] = [
   {
@@ -289,17 +259,6 @@ const SUPPORT_REQUESTS: readonly SeedRequest[] = [
   },
 ];
 
-interface SeedReply {
-  id: string;
-  requestId: string;
-  by: string;
-  body: string;
-  /** Days before the first run. */
-  daysAgo: number;
-  /** Last written by the System account, as an anonymised request's replies are. */
-  anonymised?: boolean;
-}
-
 const [, , , R4, R5, R6, R7, , , R10, , R12, R13, R14, R15, , , R18, R19] = SUPPORT_REQUESTS.map(
   (request) => request.id,
 );
@@ -398,17 +357,6 @@ const SUPPORT_REPLIES: readonly SeedReply[] = [
     daysAgo: 370.2,
   },
 ];
-
-interface SeedTimeout {
-  id: string;
-  userId: string;
-  /** Days from the first run: negative is in the past, null for a time-out with no end date. */
-  untilInDays: number | null;
-  /** Days before the first run. */
-  daysAgo: number;
-  liftedDaysAgo?: number;
-  note: string;
-}
 
 // D has a time-out in force and an earlier one a keeper lifted, C one that has run out, B one a keeper lifted early, and I
 // (seeded beside H's site access pause, `sanctioned-users.ts`) one with no end date.

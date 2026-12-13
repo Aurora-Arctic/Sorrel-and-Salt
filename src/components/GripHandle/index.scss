@@ -1,0 +1,56 @@
+@use '../../scss/variables' as *;
+@use '../../scss/mixins' as *;
+
+// The grip and its stepper: Move Up over Move Down in a small box laid over what follows the grip (a row's position
+// number), shown while the focus is inside the handle (claude-docs/components/grip-handle.md).
+.grip-handle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.grip-handle__stepper {
+  position: absolute;
+  // A grip's hit area reaches 8px past its drawing; the gap keeps the box from covering it.
+  inset-inline-start: calc(100% + #{space(2)});
+  inset-block-start: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border: $hairline-border;
+  border-radius: radius('control');
+  background-color: $surface-card;
+  box-shadow: $shadow-floating;
+  transform: translateY(-50%);
+
+  // Transparent rather than display: none, so each button stays in the Tab order and a Tab to it shows the box.
+  opacity: 0;
+  pointer-events: none;
+
+  .grip-handle:focus-within & {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @include forced-colors {
+    border-color: CanvasText;
+  }
+}
+
+// The shared icon button, its chevron turned up for Move Up. At the end of its list a button stays focusable and is
+// drawn faded, never `disabled`.
+.grip-handle__move {
+  @include icon-button;
+
+  flex: none;
+
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.grip-handle__up {
+  transform: rotate(180deg);
+}

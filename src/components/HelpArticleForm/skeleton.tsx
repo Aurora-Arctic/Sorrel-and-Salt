@@ -1,51 +1,15 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { RichTextEditorSkeleton } from '../RichTextEditor/skeleton';
 import { BackChevron } from '../BackLink/chevron';
 import { HelpArticlePage } from './page';
+import { BinButton } from '../IconTip';
 import PageHeader from '../PageHeader';
 import Skeleton from '../Skeleton';
 import SkeletonText from '../Skeleton/text';
-import '../FacetPanel/choice-chip.scss';
-import '../IconTip/index.scss';
-import './index.scss';
-import { cx } from '@/lib/class-names';
+import { FieldFace as Field, FieldHint as Hint, FieldLabel as Label } from '../Skeleton/field';
 
 // The form while it loads, drawn from the form's own classes and fixed words: a guide's fields, as an article opens on, so
 // every label, control, hint and the Save row stand where the real ones will. Words are drawn as bars at their own size.
-
-const Label = ({ children, required }: { children: string; required?: boolean }): ReactElement => (
-  <div className="field__label-row">
-    <span className="field__label">
-      {children}
-      {required && <span className="field__required">*</span>}
-    </span>
-  </div>
-);
-
-const Hint = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <p className={cx('field__hint', className)}>
-    <SkeletonText>{children}</SkeletonText>
-  </p>
-);
-
-const Field = ({
-  label,
-  required,
-  note,
-  after,
-}: {
-  label: string;
-  required?: boolean;
-  note?: string;
-  after?: ReactNode;
-}): ReactElement => (
-  <div className="field">
-    <Label required={required}>{label}</Label>
-    {note && <Hint>{note}</Hint>}
-    <Skeleton shape="block" quiet />
-    {after}
-  </div>
-);
 
 const Caret = (): ReactElement => (
   <svg className="facet-chip__caret" viewBox="0 0 10 6" focusable="false">
@@ -136,7 +100,11 @@ const HelpArticleFormBody = ({ editing }: { editing: boolean }): ReactElement =>
           Save Article
         </button>
         <span className="btn btn--quiet">Cancel</span>
-        {editing && <span className="btn btn--destructive form__aside">Delete Article</span>}
+        {editing && (
+          <div className="form__aside">
+            <BinButton verb="Delete Article" name="" onClick={() => undefined} />
+          </div>
+        )}
       </div>
     </div>
   </div>

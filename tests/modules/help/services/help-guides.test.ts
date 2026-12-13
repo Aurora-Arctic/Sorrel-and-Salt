@@ -12,8 +12,9 @@ import {
 } from '@/modules/help';
 import { E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
-import { insertHelpArticle, type HelpArticleSeed } from '../../../support/db/insert-help-article';
+import { insertHelpArticle } from '../../../support/db/insert-help-article';
 import { clearDataCache } from '../../../support/next-data-cache';
+import type { HelpArticleSeed } from '../../../support/db/types';
 
 // A guide is a kind of its own: a top-level page that holds sub pages, beside the top-level article, which holds none
 // (claude-docs/components/help-article-form.md, "Fields by kind"). Each refusal is made by direct id, and each test shows the

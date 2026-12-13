@@ -1,22 +1,9 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/eyebright-euphrasia-officinalis
-status: needs-review
-listings:
-  - list: other
-    name: United Plant Savers Species At-Risk List
-    value: In Review
-    listedAs: Euphrasia spp.
-    scope: global
-    nameBasis: stated
-    source: ups-species-at-risk
-    locator: under the heading "In Review", entry for Eyebright
-  - list: iucn
-    name: IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox
-    value: LC
-    listedAs: Euphrasia officinalis
-    scope: Europe
-    nameBasis: stated
-    source: wikipedia-iucn-euphrasia-officinalis
-    locator: 'Taxobox: status = LC, status_system = IUCN3.1; its status_ref reads: "Euphrasia rostkoviana (Europe assessment)", Chadburn, H., 2026, 10.2305/IUCN.UK.2026-1.RLTS.T203371A209209053.en'
+status: approved
 questions:
-  - "The list prints a genus-level entry (spp.) and states its purpose as a list of wild medicinals of North America. I did not check where this species grows. Does the genus listing cover it? Recommendation: keep the listing but show it as the list's genus-level statement, or drop it; owner to decide."
+  - 'Decided by the owner 2026-12-10: the United Plant Savers row is dropped. The list prints the genus only, "Eyebright – Euphrasia spp.", on a list of wild medicinals of North America, and does not print Euphrasia officinalis. (Read on 2026-12-10 the page prints it under "At-Risk"; the row dropped here recorded "In Review".)'
+  - 'The Red List row dropped here was copied from Wikipedia''s taxobox (source wikipedia-iucn-euphrasia-officinalis: status = LC, status_system = IUCN3.1, scope Europe), whose status_ref names the assessment "Euphrasia rostkoviana (Europe assessment)", not Euphrasia officinalis.'
+  - "Checked 2026-12-10 in Plants of the World Online by the owner's signed-in browser session (I did not read the site myself): Euphrasia rostkoviana Hayne (record 802827-1) is a synonym of Euphrasia officinalis subsp. pratensis Fr. (record 77515107-1, accepted). Euphrasia officinalis L. (record 802732-1) is accepted and has five accepted subspecies: anglica, campestris, monticola, officinalis and pratensis. So the assessment's name maps to one subspecies of this entry's species, not to exactly this formal name."
+  - 'Checked 2026-12-10 on the IUCN Red List by the owner''s signed-in browser session (I did not read the site myself), at https://www.iucnredlist.org/species/203371/209209053: the page is headed "Eyebright" with Euphrasia rostkoviana beneath it; Least Concern, scope Europe, assessed 16 February 2024, published 2026, by Chadburn, H., Meredith, C.R. & Miller, H. Its Synonyms field has one line, "Euphrasia officinalis L. [nom. ambig.]". Its Taxonomic Notes, as the browser session paraphrased them, say some sources treat the species as a synonym of Euphrasia officinalis (GRIN 2014) or of Euphrasia officinalis subsp. pratensis (POWO 2023), that Stace (1997) notes E. officinalis is often used in an aggregate sense for the whole genus, that Marhold (2011+) treats E. officinalis as a partial synonym of E. rostkoviana, and that the assessment follows Stace and Marhold.'
+  - 'Decided by the owner 2026-12-10: the Red List row is dropped. Neither source maps Euphrasia rostkoviana to exactly Euphrasia officinalis. No listing row.'

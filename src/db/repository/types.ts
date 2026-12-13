@@ -1,4 +1,12 @@
-import type { ExtractTablesWithRelations, SQL, SQLWrapper } from 'drizzle-orm';
+import type { signInFailures } from '../../modules/identity/schema/auth';
+
+import type {
+  helpAudience,
+  helpArticleKind,
+  helpArticles,
+} from '../../modules/help/schema/help-articles';
+
+import type { ExtractTablesWithRelations, SQL, SQLWrapper, Subquery } from 'drizzle-orm';
 import type { AnyPgColumn, PgTable, PgTransaction } from 'drizzle-orm/pg-core';
 import type { PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
 import type { supportReplies } from '../../modules/support/schema/support-replies';
@@ -15,6 +23,7 @@ import type { userAccessPauses } from '../../modules/identity/schema/user-access
 import type { workspaceMemberPauses } from '../../modules/coven/schema/workspace-member-pauses';
 import type { userPrivilegeChanges } from '../../modules/identity/schema/user-privilege-changes';
 import type { auditColumns, users } from '../../modules/identity/schema/users';
+import type { deities } from '../../modules/vocabulary/schema/deities';
 import type { ingredientDeities } from '../../modules/ingredients/schema/ingredient-deities';
 import type { ingredientVariants } from '../../modules/ingredients/schema/ingredient-variants';
 import type {
@@ -192,11 +201,14 @@ export interface Aggregate<TRow extends Record<string, unknown>> {
   limit?: number;
 }
 
-export interface AggregateJoin {
+export type AggregateJoin = {
   type: 'inner' | 'left' | 'right';
-  table: PgTable;
   on: SQL | undefined;
-}
+} & (
+  | { table: PgTable; source?: never }
+  /** A derived relation, an aliased subquery that carries its own filters, so none is added to it. */
+  | { source: Subquery; table?: never }
+);
 
 /** The joined row takes no filter of its own; alias it when a correlated `where` reads the table too. */
 export interface LeftJoin<TJoined extends PgTable> {
@@ -218,6 +230,11 @@ export interface JoinedRow<TRow, TJoined> {
   row: TRow;
   joined: TJoined | null;
 }
+
+export type IngredientDeityLink = JoinedRow<
+  typeof ingredientDeities.$inferSelect,
+  typeof deities.$inferSelect
+>;
 
 export interface Derived<TRow extends Record<string, unknown>> {
   source: SQL;
@@ -427,24 +444,19 @@ export interface AuditWriter {
    * at once cannot both leave the other the last. A read, in the writer because the lock must be taken in the writing transaction.
    */
   lockLiveAdmins(admin: SiteAdmin): Promise<(typeof users.$inferSelect)[]>;
-  /** Write a document's title and lede, stamped from the session. No row comes back for a soft-deleted or missing document. */
-  updateDocument(
-    admin: SiteAdmin,
-    documentId: string,
-    values: DocumentTextInput,
-  ): Promise<DocumentRow[]>;
   /**
-   * Open the document's draft: the next number past every version it ever held, deleted ones included, with `body` when one is given, else
-   * the body of the latest live published version, or empty when it has none. A given body is written in the insert, so the draft
-   * starts at revision 1. No row comes back while a draft is open, or for a soft-deleted or missing document.
+   * Open the document's draft: the next number past every version it ever held, deleted ones included, with `body` and `heading` (title and
+   * lede) when given, else those of the latest live published version, or the document's heading and an empty body when it has none. A given
+   * body is written in the insert, so the draft starts at revision 1. No row comes back while a draft is open, or for a soft-deleted or missing document.
    */
   openDocumentDraft(
     admin: SiteAdmin,
     documentId: string,
     body?: string,
+    heading?: DocumentTextInput,
   ): Promise<DocumentVersionRow[]>;
   /**
-   * Write a draft's body while it is at `expectedRevision`: a draft that has moved on throws `StaleWrite` with its revision now, and
+   * Write a draft's body, and its title and lede when `heading` is given, while it is at `expectedRevision`: a draft that has moved on throws `StaleWrite` with its revision now, and
    * `null` writes whatever the draft holds. A published, deleted or missing version answers `[]`, never `StaleWrite`.
    */
   saveDocumentDraft(
@@ -452,8 +464,9 @@ export interface AuditWriter {
     versionId: string,
     expectedRevision: number | null,
     body: string,
+    heading?: DocumentTextInput,
   ): Promise<DocumentVersionRow[]>;
-  /** Publish a draft, dated now, under `saveDocumentDraft`'s revision contract. An already published version answers `[]`. */
+  /** Publish a draft, dated now, and copy its title and lede onto its document in the same transaction, under `saveDocumentDraft`'s revision contract. An already published version answers `[]`. */
   publishDocumentDraft(
     admin: SiteAdmin,
     versionId: string,
@@ -635,8 +648,8 @@ export interface AuditWriter {
     now: Date,
     windowSeconds: number,
   ): Promise<{ address: number; client: number }>;
-  /** Counts one read of a mailed link against the client key alone, in its own row, and returns the count for the window ending at `now`. */
-  countSignedOutView(clientKey: string, now: Date, windowSeconds: number): Promise<number>;
+  /** Counts one request against a client key alone, in its own row (a mailed-link read, a route or page load), and returns the count for the window ending at `now`. */
+  countClientRequest(clientKey: string, now: Date, windowSeconds: number): Promise<number>;
   /**
    * Moves a support request from one of `from` to `values.status` in a single guarded update, and returns the row, or none when
    * its status is no longer one of `from` (or, given `ownerId`, it is not that sender's): the guard is in the `where`, so two
@@ -1294,6 +1307,12 @@ export interface GrimoireQuery {
    * readable spell here lists nothing.
    */
   makerIds?: readonly string[];
+  /** One list per correspondence picker; `deities` holds a compendium slug or `typed:<name>`. */
+  celestialBodies?: readonly string[];
+  zodiacSigns?: readonly string[];
+  deities?: readonly string[];
+  elements?: readonly string[];
+  colors?: readonly string[];
 }
 
 export interface GrimoireFacetCounts {
@@ -1302,6 +1321,17 @@ export interface GrimoireFacetCounts {
   daysOfWeek: FacetCount[];
   visibilities: FacetCount<'private' | 'workspace'>[];
   makers: FacetCount[];
+  celestialBodies: FacetCount[];
+  zodiacSigns: FacetCount[];
+  deities: DeityFacetCount[];
+  elements: FacetCount[];
+  colors: FacetCount[];
+}
+
+/** A deity count: `name` and `tradition` belong to a compendium deity, a typed one has no tradition. */
+export interface DeityFacetCount extends FacetCount {
+  name: string;
+  tradition?: string;
 }
 
 export interface UserFilter {
@@ -1309,6 +1339,10 @@ export interface UserFilter {
   query?: string;
   awaitingApproval?: boolean;
   role?: (typeof users.$inferSelect)['role'];
+  /** Any of these roles; `role` names one. */
+  roles?: (typeof users.$inferSelect)['role'][];
+  /** A substring of the name alone, case-insensitive, its `%` and `_` read literally. */
+  nameQuery?: string;
   /** Only the users a support time-out stands on: not lifted, and with no end date or one still ahead. */
   timedOut?: boolean;
   /** Only the users a site access pause stands on: not lifted, and with no end date or one still ahead. */
@@ -1418,4 +1452,81 @@ export interface SupportMenuCounts {
 export interface SupportStatusCounts {
   open: number;
   closed: number;
+}
+
+export type CategoryLink = {
+  table: PgTable;
+  owner: AnyPgColumn;
+  category: AnyPgColumn;
+  /** The id the link's owner column must equal: the outer row's. */
+  outer: AnyPgColumn;
+  /** A further term every carrying link must meet. */
+  also?: SQL | undefined;
+};
+
+export type MailingAccount = Pick<typeof users.$inferSelect, 'id' | 'email' | 'name'>;
+
+export type TextColumn = typeof spells.moonPhase | typeof spells.dayOfWeek;
+
+export type HelpAudience = (typeof helpAudience.enumValues)[number];
+
+export type HelpReach = HelpAudience;
+
+export type HelpArticleKind = (typeof helpArticleKind.enumValues)[number];
+
+export type HelpArticleRow = typeof helpArticles.$inferSelect;
+
+// The columns the reader scope reads, so it applies to the table or to an alias of it.
+export type HelpTable = Record<'audience' | 'shown' | 'parentId', AnyPgColumn>;
+
+export interface HelpScore {
+  score: number;
+}
+
+export interface FacetRead {
+  scope: SQL | undefined;
+  membership?: Membership;
+}
+
+/** A grouped kind's counted values, in SQL order, and the chosen ones counting nothing. */
+export interface Counted {
+  counted: FacetCount[];
+  zeros: string[];
+}
+
+/**
+ * Every live id of a grouped kind in listing order, as `rankOf` reads it; empty
+ * where nothing is chosen, since only a chosen value can count zero.
+ */
+export interface Orders {
+  deities: string[];
+  categories: string[];
+}
+
+/** What became of a request to remove a passkey: removed, refused as the last way in, or not the account's own. */
+export type PasskeyRemoval = 'removed' | 'last-way-in' | 'not-held';
+
+/** The two columns every pause table (access, coven member, support time-out) shares. */
+export type PauseTable = PgTable & { liftedAt: AnyPgColumn; until: AnyPgColumn };
+
+export type SignInFailureRow = typeof signInFailures.$inferSelect;
+
+/** What a slug read does with a hidden entry: left out unless the caller curates or is checking the address is free. */
+export interface SlugReach {
+  includeHidden?: boolean;
+}
+
+/** One join of a `derivedUnion` arm; its `on` carries any tombstone filter itself. */
+export interface ArmJoin {
+  type: 'inner' | 'left';
+  table: PgTable;
+  on: SQL | undefined;
+}
+
+/** One `select` of a `derivedUnion`: every arm names the same fields, each sql field aliased. */
+export interface UnionArm {
+  fields: Record<string, unknown>;
+  from: PgTable;
+  joins?: ArmJoin[];
+  where: SQL | undefined;
 }

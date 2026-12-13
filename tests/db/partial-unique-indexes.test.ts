@@ -164,6 +164,8 @@ const documentVersion = (status: 'draft' | 'published') => async () =>
   stamped({
     document_id: await idOf('documents', await documentRow()),
     number: 1 + Math.floor(Math.random() * 1_000_000),
+    title: 'Testwort Terms',
+    lede: 'Testwort lede.',
     body: 'Testwort',
     status,
     published_at: status === 'published' ? new Date() : null,

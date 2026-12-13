@@ -1,8 +1,6 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react';
 import { EDGE } from '../DateField/calendar';
-
-/** Which edge of the field the two-month popover lines up with, or none where two months fit on neither. */
-export type TwoMonthAlign = 'start' | 'end' | null;
+import type { TwoMonthAlign } from './types';
 
 /**
  * Where two months fit: from the field's left edge going right, else ending on its right edge going left, each inside the

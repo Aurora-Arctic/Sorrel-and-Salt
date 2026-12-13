@@ -4,6 +4,7 @@ import { type ReactElement, useState } from 'react';
 import { CALENDAR_DAY_MESSAGE, isRealCalendarDay } from '../../lib/utc';
 import { PlainTextField } from '../Field/plain-text-field';
 import { shortDayWords } from '../DateField/day';
+import type { RangeEndsProps } from './types';
 
 // The Start and End boxes of the range popover: a typed day beside the calendar, never instead of it. A box takes a day as
 // the day fields' shared rule writes it, and settles when it is left or Enter is pressed (claude-docs/components/date-field.md).
@@ -52,18 +53,6 @@ function RangeBox({
       current={current}
     />
   );
-}
-
-export interface RangeEndsProps {
-  from: string;
-  to: string;
-  /** Whether the next calendar pick completes a range, so End is the box waited on. */
-  awaitingEnd: boolean;
-  min?: string;
-  max?: string;
-  /** Sets the range from a typed end; the box reports the error returned. */
-  onStart: (day: string) => string | undefined;
-  onEnd: (day: string) => string | undefined;
 }
 
 /** The two boxes side by side. Each settles a typed day through `onStart` or `onEnd`, which refuse by returning an error. */

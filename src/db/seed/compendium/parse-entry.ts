@@ -3,6 +3,7 @@ import { contentHash } from './content-hash';
 import { frontmatterSchema, toEntry, withoutBlanks } from './file-schema';
 import { ingredientSlug } from '../../../lib/slugify';
 import type { CompendiumFileSections, SeedCompendiumEntry, SeedCompendiumFile } from '../types';
+import type { ParsedEntryFile, Body } from './types';
 
 // One entry file to the entry the seed writes: frontmatter between the `---` lines (a duplicate key is refused), then one `# Name` heading, the description
 // up to the first `####`, and two optional trailing sections
@@ -13,12 +14,6 @@ export const SECTION_HEADINGS = {
   questions: 'Questions for the Curator',
   editNotes: 'Edit Notes for Claude',
 } as const;
-
-export interface ParsedEntryFile {
-  /** The file, when it parsed clean; absent when `issues` holds anything. */
-  file?: SeedCompendiumFile;
-  issues: string[];
-}
 
 /** The path an entry's file must have, relative to the compendium root: its folder is the nomenclature, its name the slug. */
 export function entryFilePath(
@@ -54,12 +49,6 @@ function readFrontmatter(yaml: string, issues: string[]): Record<string, unknown
     return null;
   }
   return raw as Record<string, unknown>;
-}
-
-interface Body {
-  name: string;
-  description: string | undefined;
-  sections: CompendiumFileSections;
 }
 
 /**

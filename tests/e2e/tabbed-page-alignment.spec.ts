@@ -3,7 +3,8 @@ import { recreateE2eDatabase } from './database';
 import { BAND_WIDTHS, DESKTOP_WIDTH, PAGE_HEADER, PAGE_HEADER_GUTTER } from './breakpoints';
 import { signInAgainAs } from './session';
 import { seedCoven } from './stories/coven-ingredients';
-import type { Coven } from './stories/coven-ingredients';
+
+import type { Coven } from './stories/types';
 
 // The tab row of a tabbed page stays at the start of the heading's line (or of the line beneath it) at every width, never
 // pushed to the end beside the action. The window that puts the header on the tabbed-plus edge (712px) is where the heading once grew to fill the line.

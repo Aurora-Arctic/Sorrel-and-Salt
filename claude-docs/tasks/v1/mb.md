@@ -90,7 +90,7 @@ Work that was not in the original breakdown. `MB.*` ids exist so a defect or a m
 
 **MB.248 — The compendium seed: stones and metals** · 8h
 
-**MB.249 — Close the compendium seed** · 3h
+**MB.249 — Close the compendium seed** · 17h
 
 _Story:_ As the owner, I want the seeded compendium counted against the candidate list and every entry shown to be sourced, so that I know what the 614 became and what was left out.
 
@@ -102,9 +102,17 @@ Minted on 2026-10-11 with MB.240 ([`ingredients.md`, "A researched, sourced comp
 
 **It checks the safety notes across every shard** (the owner, 2026-10-21). Two rules hold over the whole seed, and this task shows they do. A `safetyNotes` value records a hazard only: none, on an entry or a form, says the thing is safe, generally regarded as safe (GRAS), non-toxic or free of known hazards, and where a source says only that the field is empty. A note that mixes a safe claim with a hazard ("generally regarded as safe; avoid in pregnancy") keeps the hazard and loses the safe clause. And a note and the `toxic` flag agree: an entry or form whose note says it is poisonous, toxic or fatal if swallowed is flagged. Both can be checked by a test over the full `COMPENDIUM` rather than by reading: a note that makes a safety claim fails, whether or not a hazard sits beside it, while a phrase that states a hazard ("not safe in pregnancy") is not a safety claim and passes; and a note matching poison-wording on an unflagged entry or form fails. The task chooses the patterns and names their few exceptions in the PR body. Any entry an earlier part left in breach is repaired here, by the route the staging repair below takes, since the seed writes an entry once; the repair drops the safe clause from a mixed note and keeps the hazard text, and a note that only says "safe" becomes empty.
 
-**Staging is brought back in line with the literal.** The seed writes an entry once and skips it, with everything beneath it, on every later run (`claude-docs/compendium/compendium-seed/README.md`, "Write-once, and how a correction lands"). So an edit to a shard's literal made after a deploy seeded that entry never reaches staging. Two edits made during MB.115 are of that kind: commit `2aa282b5` rewrote 1,078 seed locator lines from "s.v." to "under", and `f007a51b` relinked Almond's Nut form from Apricot as a whole to Apricot's Seed form, since a form's linked substitute now names a form ([`ingredients.md`, "A form's linked substitute names a form"](../../design-decisions/ingredients.md#a-forms-linked-substitute-names-a-form)). Any entry staging seeded before those commits still holds the old locators and the whole-ingredient link. This task lists what differs on staging and repairs it, by one of two routes, chosen and argued in the PR body: a correction list a keeper works through on staging's compendium page, which is the README's own rule for a correction, or a one-off step that re-applies those two edits to entries already present. Staging's database has not been read for this entry, so the size of the drift is unknown until the task lists it.
+**It also deletes the adoption code and settles the `unaudited` citations** (the owner, 2026-12-12), as three stacked pull requests: the close-out, the adoption delete, and the citation audit.
 
-**The deploy and the seed say what they did.** `.github/workflows/deploy.yml` re-seeds only when a file on its watch list changed, and the list omits `src/db/seed/standard.ts`, which `compendium.ts` and `compendium/guard.ts` import `identityOf` from; the task adds it. `scripts/db-seed.ts` prints one fixed line for the compendium, so a deploy log cannot tell how many entries a run added; the seed prints the entries it inserted and the entries it skipped. And a seeded entry can stay out of the public pages for up to an hour, because the compendium reads are cached under the `compendium` tag for `COMPENDIUM_REVALIDATE_SECONDS` (3600, `src/lib/compendium-cache.ts`) and only a keeper write clears the tag; the tag is revalidated after a seed run, and how is part of this task's scoping.
+- **The adoption delete.** `compendium/.converted-hashes.json` and the `--adopt` flag exist to give a stored hash to a row the TypeScript seed wrote. Production's forced run of 2026-10-30 and every staging run since print `adopted 0`, so no row is left to adopt. The pull request deletes the file, the flag in `scripts/db-seed.ts`, `.github/workflows/migrate.yml` and `.github/workflows/seed-environment.yml`, the adoption branch of `src/db/seed/compendium/update.ts`, the `ADOPTED` line and the `adopted` count in `src/db/seed/compendium/report.ts`, and their tests and doc sections. A row with no stored hash is still refused as `no baseline` unless the run is forced.
+- **The citation audit.** Every citation whose `nameBasis` is `unaudited` (the files in `compendium/unaudited.txt`) is settled as `stated` or `resolved` from what its source prints, under the rule in `claude-docs/compendium/compendium-seed/README.md`, "Formal names", and its locator takes the name the source prints. A changed locator changes the entry's hash, so each changed file is marked for update with `overwriteEditor: true`. Nothing is guessed: a citation that cannot be settled from the source goes to the owner as a question. When none is left, `compendium/unaudited.txt` and `tests/db/seed/compendium/unaudited-baseline.txt` go, and the guard refuses `unaudited` everywhere.
+- **Three source files that nothing uses are deleted**: `era-thakur-kullu`, `grieve-bindweeds` and `grieve-calamint`, under `compendium/sources/`. The seed never deletes a source's row, so no database changes. Three more that no entry cites stay, because each is still used: `powo-alisma-orientale` and `wikipedia-mango` are the `resolvedBy` of a citation, and `de-groot-religious-system-of-china-v6` is read by `tests/db/migrations/0116-print-encyclopedia-entries.test.ts`.
+
+**What counts as a safety claim** (the owner, 2026-12-12). An AHPA "safety class 1" or "interaction class A" is a safety claim and comes out, with the hazard AHPA records kept. "Edible" is not a safety claim and stays, and "not edible" states a hazard. The task settles the Toxic mark for every entry or form its test finds, the owner deciding each one, the four that MC.69 once listed included. A note that says toxic only to horses, farm animals or fish does not earn the mark, so viper's bugloss loses its entry mark.
+
+**Staging is brought back in line by marks and a forced seed run.** The seed changes a present entry only from a file marked with `npm run seed:mark`, and a forced run of "Seed an environment" (`.github/workflows/seed-environment.yml`, `force` on) also overwrites an entry a person worked on (`claude-docs/compendium/compendium-seed/README.md`, "Write-once, and how a correction lands"). The two MB.115 edits are in the files: no locator reads "s.v.", and Almond's Nut form names Apricot's Seed form. The task proves staging holds them with a forced dry run that lists no entry to update, and names that route in the PR body.
+
+**The deploy re-seeds when a file the seed reads changes.** `.github/workflows/deploy.yml` re-seeds only when a file on its watch list changed. The list omits `src/db/seed/coven-content.ts`, which the compendium seed imports `identityOf` from, `src/lib/text.ts`, `src/lib/support-sender.ts` and `src/lib/system-actor.ts`. The task adds all four, with a test that fails when the seed imports a file under `src/db/seed/` or `src/lib/` that the list does not cover. A seed run already prints how many entries it inserted and skipped (`src/db/seed/compendium/report.ts`). An entry a deploy's seed adds shows at once, because the compendium cache key holds the deployment id (`src/lib/compendium-cache.ts`). A hand-started seed run does not deploy, so its changes can take up to `COMPENDIUM_REVALIDATE_SECONDS` (3600) to show, and `claude-docs/ci/deploy.md` says so.
 
 **It closes the addendum too** (the owner, 2026-10-23). The roster widened to 1,111 rows (M14.14), and the reconciliation, the left-out view and the final count cover the addendum shards M14.16 to M14.21 as well, so it starts after each of their final parts has merged.
 
@@ -113,22 +121,27 @@ The hours were re-estimated on review on 2026-10-12, from 1: the staging repair,
 Tests are written first:
 
 - every seeded entry has at least one live `reference_links` row on its `ingredient_id`
-- the seeded entries reconcile against `claude-docs/compendium/compendium-seed/candidates.md`, each candidate row seeded or listed as left out in `compendium/left-out.md`, read from the doc itself (no test reads it today)
-- no seeded `safetyNotes` value, on an entry or a form, makes a safety claim (safe, GRAS, non-toxic or free of known hazards), whether or not it also names a hazard; a phrase that states a hazard, such as "not safe in pregnancy", passes
-- no seeded entry or form is unflagged while its `safetyNotes` value says it is poisonous, toxic or fatal if swallowed
+- every row of `claude-docs/compendium/compendium-seed/candidates.md` has an `approved` entry file or is named in `compendium/left-out.md`, read from the two docs themselves
+- no `safetyNotes` value, on an entry or a form, makes a safety claim (safe, GRAS, non-toxic, free of known hazards, an AHPA safety class 1 or an interaction class A), whether or not it also names a hazard; a phrase that states a hazard, such as "not safe in pregnancy" or "not edible", passes
+- no entry or form is unflagged while its `safetyNotes` value says it is poisonous, toxic or fatal if swallowed
 - the "runs after the standard scenario" test in `tests/db/seed/compendium.test.ts`, which runs `seedCompendium` once, runs it twice and asserts the second run inserts nothing
+- every file the compendium seed imports under `src/db/seed/` and `src/lib/` is covered by the watch list in `.github/workflows/deploy.yml`
 
 _Acceptance criteria:_
 
-- The seeded, left-out and candidate counts are recorded and reconcile, the addendum shards M14.16 to M14.21 included
-- The entries and forms flagged toxic are counted beside them
-- Across every shard, no `safetyNotes` value makes a safety claim, and a mixed note keeps its hazard text with the safe clause removed; every entry or form whose note calls it poisonous, toxic or fatal if swallowed is flagged `toxic`
-- The tests above are green over the full `COMPENDIUM`
-- On staging, the admin compendium page's unsourced filter shows no seeded entry
-- On staging, every entry seeded before MB.115's two edits carries the literal's locators and links, and the PR body names the route taken
-- `src/db/seed/standard.ts` is on the deploy's re-seed watch list
-- A compendium seed run prints how many entries it inserted and how many it skipped
-- An entry a seed run adds shows on the public compendium without waiting for the hour's revalidation
+- Does the seed README record the candidate, seeded and left-out counts, the addendum shards M14.16 to M14.21 included, and do they add up?
+- Does the seed README record how many entries and how many forms are flagged toxic?
+- Does no `safetyNotes` value make a safety claim, with each mixed note keeping its hazard text?
+- Is every entry or form whose note calls it poisonous, toxic or fatal if swallowed flagged `toxic`, or named in the PR body as an exception the owner decided?
+- Are the tests above green over the `approved` files?
+- On staging, does the keepers' compendium page list no seeded entry with "No Refs" on?
+- On staging, does a forced dry run of "Seed an environment" list no entry to update, and does the PR body name that route?
+- Are `src/db/seed/coven-content.ts`, `src/lib/text.ts`, `src/lib/support-sender.ts` and `src/lib/system-actor.ts` on the deploy's re-seed watch list?
+- Does `claude-docs/commands.md` say that `npm run db:seed:compendium` fills a local compendium, beside `SEED_SCENARIO` and `db:reset`?
+- Does `claude-docs/ci/deploy.md` say what a refused seed leaves behind, and that a hand-started seed run can take up to an hour to show?
+- Is `compendium/.converted-hashes.json` gone, and does no file under `src/`, `scripts/` or `.github/workflows/` name `--adopt` or the manifest?
+- Does no citation under `compendium/ingredients/` have `nameBasis: unaudited`, are `compendium/unaudited.txt` and its baseline gone, and does the guard refuse `unaudited` in any file?
+- Are the three source files that nothing uses gone?
 - Per-file coverage of the touched `src/` directories not below the previous run's `.reports/coverage/coverage-summary.json`, or the exception named in the PR body
 
 **MB.250 — Retired into M14.14 on 2026-10-23.** The roster addendum it described is M14.14's work, widened by the owner from 614 to 1,111 rows. Its branch `feature/mb.250-compendium-roster-addendum` (commit 1c8ac0cbe) is superseded, and its mineral rule and notes were carried into the candidate list and `compendium/left-out.md`.
@@ -337,21 +350,7 @@ _Acceptance criteria:_
 
 **MB.77 — Mark the last-used provider on the sign-in page** · 2h
 
-**MB.78 — OAuth proxy, so a hotfix preview can complete a real sign-in** · 3h
-
-_Story:_ As a developer, I want to sign in to a hotfix preview, so that a fix to anything behind sign-in can be checked where it will ship, and MB.53's impersonation works there.
-
-**Post-launch, the owner's call.** It was minted into Wave 8 ahead of MB.53, but hotfixes are not needed until after launch, and the hotfix path needs infrastructure fixes before its branches work properly. It sits unscheduled at the end of the Bugfixes milestone, and its trigger is the first hotfix after launch that needs a sign-in to check ([`waves/v1/wave-15.md`](../../waves/v1/wave-15.md)).
-
-Every provider needs its redirect URI registered in advance, and a hotfix preview's `hotfix-<slug>.sorrelandsalt.com` does not exist until its PR does, so no hotfix preview can finish a sign-in today (`secrets.md`). Better Auth's `oAuthProxy` sends the provider's callback to a fixed `productionURL` whose URI is registered, where the code is exchanged and the profile encrypted, then redirects to the preview's own `/callback/:id/oauth-proxy`, which creates the user and session there. The redirect target must be a trusted origin, and `baseURL.allowedHosts` already names `hotfix-*.sorrelandsalt.com`. `productionURL` is staging's origin, which shares the Preview secret with every hotfix preview. The plugin is registered only at `VERCEL_ENV=preview`, the gate MB.53 uses, so at production and locally it is never constructed and its endpoint is absent rather than refusing. Two things to answer from running code: the preview completes on `/callback/:id/oauth-proxy`, which `src/lib/auth.ts`'s hooks do not match, so the provisional-account sweep and the promotion at sign-in do not run there; and staging's own callback also runs its hooks against a request it did not start. The record says what each means and whether either hook should also match the proxy path.
-
-_Acceptance criteria:_
-
-- Registered only when `VERCEL_ENV=preview`, asserted in both directions, with the endpoint absent, not refusing, at `production` and with `VERCEL_ENV` unset
-- `productionURL` is staging's origin, pinned by test
-- A real sign-in completes on a hotfix preview, and a recording or screenshot is linked from the PR
-- Which of `src/lib/auth.ts`'s callback hooks run on each side is asserted, and the decision on whether they should also match the proxy path is written into the MB.74 record
-- `secrets.md` and `../auth/README.md` drop "hotfix previews can't complete a real sign-in" and say how they do; MB.53's entry names MB.78 as what makes it usable on a hotfix preview
+**MB.78 — [RETIRED] OAuth proxy, so a hotfix preview can complete a real sign-in** · **RETIRED 2026-11-17, not done**
 
 **MB.79 — Record subscription billing as a v2 feature and the Stripe plugin's fit** · 1h
 
@@ -879,3 +878,170 @@ _Acceptance criteria:_
 - The postgres.js client in `src/db/connection.ts` sets an `idle_timeout`
 - The PR body reports the before and after measurements, which assumptions were confirmed and which were wrong, whether production's `DATABASE_URL` names the pooled host (the name only, never the value), and every anonymous request that still queries Postgres, with the reason
 - The docs the change makes wrong are corrected in the same PR, under `claude-docs/`
+
+**MB.301 — Help Search Shows Every Match a Page at a Time** · 3h
+
+_Story:_ As a reader searching the help centre, I want the results a page at a time with a pager, so that I can reach every match however many there are.
+
+The help search page, `src/app/(public)/help/search/page.tsx`, asks the search service `searchHelp` for one batch of at most `HELP_PAGE_LIMIT` results (200, in `src/lib/help-pages.ts`) and draws them all. It shows no pager and reads no page from the address. A search with more than 200 matches drops the rest, and nothing on screen says so.
+
+Found on 2026-11-17, during the M17.7 design audit, on a local production build, signed out. It happens on every search. Steps to reproduce:
+
+1. Start signed out, on a site whose help centre has more than 200 entries matching one word (assumed: the audit's seed has 43 matches for "coven")
+2. Open `/help/search?q=coven`
+3. Scroll to the end of the results
+
+Actual: every match up to 200 is drawn on one page, there is no pager, and matches past 200 are not shown.
+
+Expected: results come a page at a time with a pager, and every match can be reached.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix: with more matches seeded than one page holds, a match past the first page cannot be reached from `/help/search`
+- The search page reads its results through the numbered-page helpers the other pages use, and draws the shared `Pager` component; no new pager is written
+- With more matches than one page holds, the pager's next page shows the following matches, and the last page shows the last match
+- With one page of matches or fewer, no pager is drawn
+- The page number and the search words are in the address, so a page of results can be reloaded, and paging works without script
+- A reader sees only the help entries their audience allows on every page: a signed-out reader paging through never reaches a staff or Keeper entry, asserted with such an entry seeded
+- The search page stays uncached and unindexed
+- `tests/guards/pagination.test.ts` covers the page, with no exemption for it
+- The help doc under `claude-docs/` that describes the search page's bounded read is corrected in the same PR
+
+**MB.302 — Search Boxes Lose Typed Text, the Plus Lacks Its Coven Count, and "Used By" Notes Run Long** · 6h
+
+_Story:_ As a coven member, I want search boxes to keep what I type, the plus to show how many of my covens hold an ingredient, and "used by" notes to stay short, so that these screens stop getting in my way.
+
+Three bugs in one task, on the owner's call. Found on 2026-11-17, in production, signed in as a coven owner, as a member or viewer, and as a site admin. Not a hotfix.
+
+**Search boxes lose typed text.** Steps to reproduce:
+
+1. Sign in as a coven owner and open the coven's Ingredients list
+2. Type "rose" in the search box and press Enter
+3. Before the results arrive, type more, such as "mary"
+
+Actual: when the results arrive the box goes back to "rose" and "mary" is lost. Every search box does this.
+
+Expected: the box keeps everything typed, whenever the results arrive.
+
+The filter row is remounted by a `key` on the searched text (`src/components/CompendiumList/filter.tsx`, `GrimoireList/filter.tsx`, `UserList/index.tsx`, `AdminCards/index.tsx`, `HelpOutline/index.tsx`), and `src/components/HelpSearchForm/index.tsx` overwrites its input when the searched text changes.
+
+**The plus lacks its coven count.** Steps to reproduce:
+
+1. Sign in as a member of two covens, where one coven holds an ingredient and the other does not
+2. Open `/compendium` and find that ingredient's card; its plus button carries the number 1
+3. Open the ingredient's own page: the coven ingredient page, the compendium entry page, or the Quick Look dialog
+
+Actual: the plus button there carries no number.
+
+Expected: the plus button carries the number of the viewer's covens that hold the ingredient, as the card's does.
+
+**"Used by" notes run long.** Steps to reproduce:
+
+1. Sign in as a coven owner and open the form that adds or edits an ingredient
+2. Type in a lookup field whose suggestions carry a "Used by" note, such as Forms
+
+Actual: each suggestion's note lists the name of every ingredient that uses it (`src/components/IngredientForm/suggestions.tsx`).
+
+Expected: the note reads as a count, such as "Used by 12 ingredients", there and wherever else the same list-of-names note appears.
+
+_Acceptance criteria:_
+
+- Three regression tests that fail before the fix: text typed after a search is sent is still in the box when the results arrive; the plus on the ingredient page exposes the number of the viewer's covens holding the ingredient; a suggestion's note carries a count and no ingredient names
+- Every search box keeps typed text: the compendium, ingredients, grimoire, help, and each keeper and curator filter
+- The fix for the search boxes is one shared mechanism, not one per box
+- The plus carries the count on the coven ingredient page, the compendium entry page, and the Quick Look dialog, counting every coven the viewer has a seat in, as the card does (`HoldingCount`, `src/components/AddIcon/holding.tsx`)
+- The count reaches the page from `covensHolding` in `src/app/plus-covens.ts`; no other viewer's covens are counted
+- Every list-of-names "used by" note becomes a count
+
+**MB.303 — The Code Graph Builder Keeps Running When a File Is Named Like a Package** · 1.5h
+
+_Story:_ As a developer in the dev container, I want the code graph builder to keep running and rewriting its graph, so that the graphify MCP server and the graph pages answer from the current code.
+
+Found on 2026-11-19, locally, after `make docker-down` and a fresh dev container start. Not a hotfix: the dev container's graphify services are on `staging` only. Steps to reproduce:
+
+1. Start the dev container's compose stack with an existing `graphify-out/graph.json`
+2. Read the log of the `graphify-watch` service
+
+Actual: `graphify-watch` exits with code 1 on every start and is restarted until its `on-failure` policy gives up. Its log warns that the node `dependency_cruiser` is minted by two files, `.dependency-cruiser.cjs` and the `dependency-cruiser` package, and refuses to write a graph that dedup would shrink.
+
+Expected: `graphify-watch` stays running and its log shows a written graph.
+
+graphify takes a file's node id from its path without the extension, and drops a leading dot, so `.dependency-cruiser.cjs` gets the id `dependency_cruiser`. The file's JSDoc type, `import('dependency-cruiser')`, mints a node for the package under the same id, and the file's node is dropped. The file then has no nodes in the graph, so every incremental build extracts it again and refuses again.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix: no JavaScript or TypeScript file graphify reads has the node id of a package in `package.json`
+- `.graphifyignore` leaves `.dependency-cruiser.cjs` out of the graph; the builder is not run with `--allow-dedup-shrink`
+- `graphify-watch` stays running after a start, and its log shows a written graph
+- `claude-docs/docker.md` says why a file named like a package is left out of the graph
+
+**MB.304 — The Full PR Gate Runs on a Stacked PR's Top Layer** · 1.5h
+
+_Story:_ As the owner, I want the full checks (build, Vitest, Playwright, and stories) to run on a stack of pull requests, so that a stacked change cannot merge without its tests having run.
+
+Found on 2026-12-09, on stack #1878 (pull requests #1874–#1876). Not a hotfix: it breaks nothing users see on `main`. Steps to reproduce:
+
+1. Link three pull requests into a native stack on `staging` with `gh stack link --base staging`
+2. Edit or push to the top pull request
+
+Actual: no `pr-gate` run starts on the top or middle pull request. The bottom one's run takes the `lower` role and runs only format, lint, and types.
+
+Expected: the top pull request's gate starts, takes the `top` role, and runs the full checks over the whole stack's diff.
+
+`.github/workflows/pr-gate.yml` starts only for a pull request whose base is `main`, `staging`, or `release/**`. In a native `gh stack` only the bottom layer has such a base, and the gate gives that layer the cheap checks. The top layer, which the gate gives the full run over the whole stack's diff, has the layer below it as its base, so the gate never starts.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix, `tests/guards/pr-gate-trigger.test.ts`: it reads `pr-gate.yml` and fails unless the `pull_request` trigger covers a `feature/**` base as well as `main`, `staging`, and `release/**`
+- `pr-gate.yml`'s `pull_request` trigger also fires for a `feature/**` base
+- A pull request into a `feature/**` branch that is not in a stack takes the role `none` and runs the gate's normal jobs for its own diff
+- After the fix merges, the top pull request of stack #1878 gets a full gate run with the `top` role, proved by the run's log, not by a test
+- The gitflow check still passes for a stacked layer into a feature branch
+- `claude-docs/review-workflow.md`, step 4, says the top layer's full run needs the trigger to cover `feature/**`, if it does not already
+
+**MB.305 — A New Stack's First Gate Runs Ignore the Stack** · 3h
+
+_Story:_ As the owner whose CI queue every gate run joins, I want each layer of a stack to be gated by its place in the stack, however soon after it was opened it joined the stack, so that a lower layer runs only the cheap checks and the top layer's run tests the whole stack.
+
+Found on 2026-12-09, on `staging`, on the stacks for MC.51, MC.61, and MC.54. Not a hotfix: it breaks nothing users see on `main`. Steps to reproduce:
+
+1. Make a task branch with three layers, with `gh stack init --base staging`
+2. Open the pull requests with `gh stack submit --auto`
+3. Open each layer's first PR Gate run, job `changes`, step "Find this pull request's place in its stack"
+
+Actual: GitHub adds a pull request to its stack a second or more after it opens it, and the event that opened it usually carries no `stack`. On such a run the step prints `POSITION` and `SIZE` empty and decides the role `none`. A lower layer then runs the full gate (62 and 69 job-minutes measured, where a job-minute is one minute of one job's run time). A top layer is checked against its own files only: the top layer of MC.54, a docs layer, ran 11 jobs and ended green with none of the stack's code tested. Two pull requests opened by hand and stacked afterwards get no gate run from the stacking at all.
+
+Expected: a lower layer gets the role `lower` and runs only the cheap checks (about 9 job-minutes). The top layer gets the role `top` and is checked against the whole stack's diff.
+
+The gate reads a layer's place in its stack from the `stack` field of the pull request event (`.github/workflows/pr-gate.yml`, step "Find this pull request's place in its stack"), and that field is fixed when the event is made. GitHub sends a second `pull_request` event, with the action `stacked`, when a pull request joins a stack, and that event carries the stack. The gate does not listen for it.
+
+_Acceptance criteria:_
+
+- A regression test that fails before the fix: for a pull request whose event carries no `stack`, but which GitHub's API reports as layer 2 of 3, the role decided is `lower`; as layer 3 of 3 it is `top`, with the stack's base commit taken from the API's answer; for a pull request the API reports in no stack it stays `none`
+- When the event does carry `stack`, the role comes from the event as it does today
+- When GitHub's API cannot be read, the `changes` job fails; it never decides `none` on a doubt, since `none` on a top layer tests one layer and ends green
+- `pr-gate.yml`'s `pull_request` trigger lists the `stacked` type, and `tests/guards/pr-gate-trigger.test.ts` fails without it
+- A `stacked` run is in the pull request's concurrency group and cancels a run in flight, as a push's run does; it never stands down while the pull request is open
+- A pull request that is in no stack runs the same jobs as it does today
+- No layer is left with a head commit that no gate run has checked
+- On the scratch repository, a stand-in workflow holding the gate's trigger types, its concurrency group, and its "Find this pull request's place in its stack" step shows, on three layers opened with `gh stack submit --auto`, the roles `lower`, `lower`, and `top` on each layer's last run, and on two pull requests stacked after they were opened, a run each with the roles `lower` and `top`; the PR body links the runs
+- `claude-docs/ci/aggregating-workflows.md` and `claude-docs/review-poc/stacks.md` say what starts a run when a pull request joins a stack, that the event that opens a pull request may carry no stack, and that taking a stack apart starts no run, so a pull request removed from a stack keeps its last result until its next push
+
+**MB.306 — The Slow Documents Test and the Flaky Header Fold Test Run Reliably** · 3h
+
+_Story:_ As a developer opening a pull request, I want the gate's browser tests to fail only when my change is at fault, so that a failed or flaky run tells me something.
+
+Found on 2026-12-10, on the gate runs of MC.54 and MC.60. Not a hotfix: nothing on `main` is known to be broken for a visitor. Not yet reproduced on a developer machine.
+
+Two browser tests gave false signals on the gate. The disclaimer flow test in `tests/e2e/admin-documents.spec.ts` (three browser contexts and four accessibility scans in one test) runs at about the 30-second default limit on CI: 29.1 seconds on a run that passed, and over the limit twice on a run that failed. It has had a 60-second limit of its own since MC.54. The "keeps the bar to one line" test in `tests/e2e/header-fold.spec.ts` fails and then passes on retry for the compendium pages at a 200% root font, reporting controls of the bar that end past the window; the same cases for a coven page and the help page passed.
+
+The header test's failure is in the test, not the app. The test sets the 200% root font and reads the bar once, as soon as the page has loaded, but the bar folds only after its script has hydrated and measured it, and refits on a font change from a `ResizeObserver` callback that React runs as a later task. Until the first measurement the bar is the server's unfolded one, whose controls run past a narrow window. With the browser's processor slowed sixfold (Chrome's CPU throttling), the compendium cases failed 23 of 60 runs with the same message as CI, and the bar's end block had no `data-fit` attribute, the mark of its first measurement, when the font was set in all 20 runs checked. Unslowed on a developer machine they passed 120 of 120. The fix waits for that first measurement before setting the font, and retries the bar's checks until the refit lands. Why only the compendium pages failed on CI is not known; a heavier page that hydrates later would fit what was seen.
+
+_Acceptance criteria:_
+
+- The cause of the header test's failure is written in this entry, with what showed it, before any fix
+- If the cause is in the app (the bar is drawn before it has folded), the fix is in the app, and a regression test fails before it. If the cause is in the test, the test waits for the state it asserts. Either way: no fixed wait, no raised retry count, and no assertion removed
+- The compendium cases of "keeps the bar to one line" pass 20 runs in a row on a developer machine with retries off
+- The disclaimer flow is split along what it proves, and every assertion the one test made, the four accessibility scans included, is still made by one of the resulting tests
+- The disclaimer flow's tests set no time limit of their own; the 60-second line is gone. The mail test's own limit in the same file is left as it is
+- The Playwright configuration's time limit and retry count are unchanged

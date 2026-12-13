@@ -1,6 +1,8 @@
+import type { CategoryMode } from '@/modules/ingredients/schema/ingredient-enums';
+
 import type { Route } from 'next';
 import type { SpellStatus } from '@/modules/grimoire';
-import type { SearchCursor, SearchFilter } from '../../lib/search-param-table';
+import type { SearchCursor, SearchFilter } from '../../lib/types';
 import type { PagePosition } from '../../lib/types';
 import type { CompendiumCategoryChoice } from '../CompendiumList/types';
 import type { SpellCardProps } from '../SpellCard/types';
@@ -15,6 +17,7 @@ interface GrimoireFacetChoice {
   value: string;
   label: string;
   count: number;
+  group?: string;
 }
 
 export interface GrimoireFacets {
@@ -22,6 +25,11 @@ export interface GrimoireFacets {
   daysOfWeek: readonly GrimoireFacetChoice[];
   visibilities: readonly GrimoireFacetChoice[];
   makers: readonly GrimoireFacetChoice[];
+  celestialBodies: readonly GrimoireFacetChoice[];
+  zodiac: readonly GrimoireFacetChoice[];
+  deities: readonly GrimoireFacetChoice[];
+  elements: readonly GrimoireFacetChoice[];
+  colors: readonly GrimoireFacetChoice[];
 }
 
 export interface GrimoireListProps {
@@ -50,3 +58,17 @@ export interface EmptyGrimoireProps extends Pick<
   GrimoireListProps,
   'status' | 'filter' | 'canCreate' | 'path'
 > {}
+
+export interface Held {
+  categories: readonly string[];
+  categoryMode: CategoryMode;
+  moonPhases: readonly string[];
+  daysOfWeek: readonly string[];
+  visibility: GrimoireListFilter['visibility'];
+  makers: readonly string[];
+  celestialBodies: readonly string[];
+  zodiac: readonly string[];
+  deities: readonly string[];
+  elements: readonly string[];
+  colors: readonly string[];
+}

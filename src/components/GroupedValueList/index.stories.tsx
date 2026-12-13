@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -9,12 +9,12 @@ import { FIXTURE_EDIT, GROUP_NAMES, asSlugs } from '../../../.storybook/fixtures
 import { ListNavigationContext } from '../ListFrame';
 import { groupedValuesHref } from './href';
 import type { GroupedValueListFilter } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Admin / Grouped Value List',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const NO_FILTER: GroupedValueListFilter = { query: '', group: '' };
 

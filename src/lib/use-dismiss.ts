@@ -1,18 +1,5 @@
 import { useEffect, useRef } from 'react';
-
-type DismissOptions = {
-  /** Listens only while true, so a closed popover listens for nothing. */
-  active: boolean;
-  /** True for a target that belongs to the popover and its opener; needed with `onOutsidePress`. */
-  inside?: (target: Node) => boolean;
-  onOutsidePress?: (event: PointerEvent) => void;
-  onEscape?: (event: KeyboardEvent) => void;
-  /** The press is heard on the capture phase unless a caller needs the target's own handlers first. */
-  pressCapture?: boolean;
-  /** Escape is heard on the document unless the popover must hear it from anywhere in the window. */
-  escapeOn?: 'document' | 'window';
-  escapeCapture?: boolean;
-};
+import type { DismissOptions, EscapeEvent } from './types';
 
 // The latest callbacks are read through a ref so a caller's inline functions never re-attach
 // the listeners.
@@ -52,12 +39,6 @@ export function useDismiss({
     target.addEventListener('keydown', onKey as EventListener, escapeCapture);
     return () => target.removeEventListener('keydown', onKey as EventListener, escapeCapture);
   }, [active, hearsEscape, escapeOn, escapeCapture]);
-}
-
-interface EscapeEvent {
-  key: string;
-  defaultPrevented: boolean;
-  preventDefault: () => void;
 }
 
 /**

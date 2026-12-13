@@ -3,7 +3,6 @@ import { applyAudit } from '../../audit';
 import { BOOTSTRAP_SESSION, touched } from '../bootstrap-admin';
 import { insertStamped } from '../idempotent';
 import { insertMissingReferences } from '../reference-rows';
-import { identityOf } from '../coven-content';
 import {
   categoryRows,
   citing,
@@ -11,15 +10,13 @@ import {
   entryColumns,
   folkNameRows,
   linkColumns,
+  namesCategory,
   pick,
   pickedVariants,
   substituteRows,
   variantColumns,
-  type Citing,
-  type PickedVariant,
-  type Picks,
-  type SubstituteTarget,
 } from './rows';
+import type { Citing, Picks } from './types';
 import { citationText } from '../../../lib/citation';
 import { fold } from '../../../lib/text';
 import { ingredients } from '../../../modules/ingredients/schema/ingredients';
@@ -32,70 +29,27 @@ import { inventoryItems } from '../../../modules/ingredients/schema/inventory-it
 import { referenceLinks } from '../../../modules/ingredients/schema/reference-links';
 import { references } from '../../../modules/ingredients/schema/references';
 import { spellSteps } from '../../../modules/grimoire/schema/spell-steps';
+import type { SeedCompendiumEntry, SeedCompendiumVariant, SeedTransaction } from '../types';
 import type {
-  SeedCompendiumEntry,
-  SeedCompendiumVariant,
-  SeedTransaction,
-  SeedWork,
-} from '../types';
+  SeedItem,
+  IngredientRow,
+  VariantRow,
+  LinkRow,
+  PresentState,
+  UpdateContext,
+  VariantPlan,
+  Restate,
+  ChildDiffs,
+  UpdatePlan,
+  Decision,
+  LinkAttributes,
+} from './update-types';
 
 // The seed's update path for an entry already present (state table: "Write-once,
 // and how a correction lands"). Children are reconciled by key, never dropped and
 // re-created, because stock rows and spell layers hold a variant id.
 // (claude-docs/compendium/compendium-seed/README.md, "Reconciling an entry that
 // is already present")
-
-/** One approved entry file as the seed takes it. */
-export interface SeedItem {
-  entry: SeedCompendiumEntry;
-  /** The works and per-entry sources its citations may name, by handle. */
-  sources: Record<string, SeedWork>;
-  /** The entry file's path under the compendium root, which names the entry in the report. */
-  where: string;
-  /** `contentHash(entry)`, computed when the file was read. */
-  hash: string;
-  /** The hash the curator marked for update, when the file carries one. */
-  seedUpdate?: string;
-  /** Only beside `seedUpdate`: the update may overwrite a curator's or an editor's work. */
-  overwriteEditor?: true;
-}
-
-type IngredientRow = typeof ingredients.$inferSelect;
-type VariantRow = typeof ingredientVariants.$inferSelect;
-type FolkNameRow = typeof ingredientFolkNames.$inferSelect;
-type DeityRow = typeof ingredientDeities.$inferSelect;
-type CategoryRow = typeof ingredientCategories.$inferSelect;
-type SubstituteRow = typeof ingredientSubstitutes.$inferSelect;
-type LinkRow = typeof referenceLinks.$inferSelect;
-
-/** A present row with every child row beneath it, live and soft-deleted alike: what the decision reads. */
-export interface PresentState {
-  row: IngredientRow;
-  variants: VariantRow[];
-  folkNames: FolkNameRow[];
-  deities: DeityRow[];
-  categories: CategoryRow[];
-  substitutes: SubstituteRow[];
-  links: LinkRow[];
-}
-
-/** What every decision in a run shares, read once after the run's inserts. */
-export interface UpdateContext {
-  picks: Picks;
-  /** Every live compendium entry a substitute may link, the run's inserts included. */
-  targets: Map<string, SubstituteTarget>;
-  /** Each compendium-tier reference row's citation text by id, so a live link reads as the citation it came from. */
-  referenceTexts: Map<string, string>;
-  /** The variant ids a live stock row or spell layer holds. */
-  inUse: Set<string>;
-  /** The conversion manifest, identity to hash, or `null` when it is gone (load.ts). */
-  manifest: Record<string, string> | null;
-  /**
-   * The run's `--force`: lifts refusals 1 to 4 for every marked
-   * entry, as `overwriteEditor` lifts 1 to 3 for one file.
-   */
-  force: boolean;
-}
 
 /** Reads every child of `rows` in six statements, and the usage of their forms in two more. */
 export async function readStates(
@@ -192,22 +146,6 @@ function touchedChild(state: PresentState): string | null {
   return tables.find(([, rows]) => rows.some(touched))?.[0] ?? null;
 }
 
-/** The row and every child bootstrap-stamped and live: what adoption requires. */
-function wholeAndUntouched(state: PresentState): boolean {
-  const children = [
-    ...state.variants,
-    ...state.folkNames,
-    ...state.deities,
-    ...state.substitutes,
-    ...state.links,
-  ];
-  return (
-    !touched(state.row) &&
-    children.every((row) => row.deletedAt === null) &&
-    touchedChild(state) === null
-  );
-}
-
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 /** The scalar columns on which the file and the row disagree. */
@@ -230,17 +168,6 @@ function matchVariant(
     (form && live.find((row) => fold(row.form) === fold(form.name))) ??
     live.find((row) => fold(row.form) === fold(variant.form))
   );
-}
-
-interface VariantPlan {
-  /** A file form matched to its live row, picked or not: these rows stay. */
-  matched: Map<SeedCompendiumVariant, VariantRow>;
-  /** A matched, picked form whose columns differ. */
-  update: { row: VariantRow; columns: ReturnType<typeof variantColumns> }[];
-  /** A picked form with no live row. */
-  insert: PickedVariant[];
-  /** A live row no file form stands for. */
-  remove: VariantRow[];
 }
 
 function planVariants(entry: SeedCompendiumEntry, state: PresentState, picks: Picks): VariantPlan {
@@ -273,28 +200,6 @@ function planVariants(entry: SeedCompendiumEntry, state: PresentState, picks: Pi
 
 /** A key over the columns a child's unique index folds, so the file's rows and the live rows meet. */
 const keyed = (...parts: (string | null | undefined)[]) => parts.map((p) => p ?? '').join('|');
-
-interface Restate {
-  row: LinkRow;
-  cite: Citing;
-  differs: ('nameBasis' | 'supports')[];
-}
-
-interface ChildDiffs {
-  folkNames: { insert: { ingredientId: string; name: string }[]; remove: string[] };
-  deities: { rename: { id: string; name: string }[]; replace: boolean };
-  categories: {
-    insert: ReturnType<typeof categoryRows>;
-    remove: { ingredientId: string; variantId: string | null; categoryId: string }[];
-  };
-  substitutes: { insert: ReturnType<typeof substituteRows>; remove: string[] };
-  /**
-   * A link whose owner, work and locator match keeps its row. `restate` is one whose name basis or supports differ: provenance, not content,
-   * so it is left out of `differs` and written by `linkAttributes` whatever the entry's outcome.
-   */
-  references: { insert: Citing[]; remove: string[]; restate: Restate[] };
-  differs: string[];
-}
 
 /**
  * What the children of the entry and of the forms in `variantIdOf` must
@@ -467,18 +372,6 @@ function childDiffs(
   };
 }
 
-/** The whole difference between a file and its present row, and whether the update may land. */
-export interface UpdatePlan {
-  scalars: string[];
-  variants: VariantPlan;
-  /** The top-level fields that differ, scalars first, then the child lists, as the report prints them. */
-  differs: string[];
-  /** The update would change `name`, `canonicalName` or the slug: the keeper's to change. */
-  identityChange: boolean;
-  /** A removed form that stock or a spell layer holds. */
-  formInUse: boolean;
-}
-
 function planUpdate(item: SeedItem, state: PresentState, ctx: UpdateContext): UpdatePlan {
   const { entry } = item;
   const { picks } = ctx;
@@ -501,20 +394,6 @@ function planUpdate(item: SeedItem, state: PresentState, ctx: UpdateContext): Up
   };
 }
 
-/** What the run does with one present entry, the state table's rows. */
-type Outcome =
-  | { kind: 'skip' }
-  | { kind: 'retired' }
-  | { kind: 'pending'; differs: string[] }
-  | { kind: 'refused'; reason: string; differs: string[] }
-  | { kind: 'update'; plan: UpdatePlan };
-
-export interface Decision {
-  /** The manifest hash the row adopts as its baseline first, with what differs from the file, when it has none and may. */
-  adopt?: { hash: string; differs: string[] };
-  outcome: Outcome;
-}
-
 export const REASONS = {
   reviewed: 'curator-reviewed',
   edited: 'edited on the site',
@@ -533,32 +412,26 @@ export function decide(item: SeedItem, state: PresentState, ctx: UpdateContext):
   if (row.deletedAt !== null) return { outcome: { kind: 'retired' } };
 
   const plan = planUpdate(item, state, ctx);
-  let stored = row.seedContentHash;
-  let adopt: Decision['adopt'];
-  if (stored === null) {
-    const manifest = ctx.manifest?.[identityOf(item.entry)];
-    if (manifest !== undefined && wholeAndUntouched(state)) {
-      adopt = { hash: manifest, differs: plan.differs };
-      stored = manifest;
-    } else if (!ctx.force) {
-      return { outcome: { kind: 'refused', reason: REASONS.noBaseline, differs: plan.differs } };
-    }
-    // Forced with no baseline: `stored` stays null, so the entry goes on to
-    // the mark check below as an edit, never a skip.
+  const stored = row.seedContentHash;
+  // Forced with no baseline: `stored` stays null, so the entry goes on to
+  // the mark check below as an edit, never a skip.
+  if (stored === null && !ctx.force) {
+    return { outcome: { kind: 'refused', reason: REASONS.noBaseline, differs: plan.differs } };
   }
-  // A matching hash: a row matching its file is skipped; one differing because a person worked on it is skipped quietly, as the file has not changed since.
+  // A matching hash: a row matching its file is skipped; one differing because a person worked on it is kept and named, as the file has not changed since.
   // Only the run's --force goes past that skip; the file's overwriteEditor does not. One differing with nobody's work on it is drift and goes on as a changed file does.
   if (stored === item.hash) {
-    if (plan.differs.length === 0) return { adopt, outcome: { kind: 'skip' } };
+    if (plan.differs.length === 0) return { outcome: { kind: 'skip' } };
     const worked = row.curatorReviewedAt !== null || touched(row) || touchedChild(state) !== null;
-    if (worked && !ctx.force) return { adopt, outcome: { kind: 'skip' } };
+    if (worked && !ctx.force) {
+      return { outcome: { kind: 'edited', differs: plan.differs } };
+    }
   }
   if (item.seedUpdate !== item.hash) {
-    return { adopt, outcome: { kind: 'pending', differs: plan.differs } };
+    return { outcome: { kind: 'pending', differs: plan.differs } };
   }
 
   const refused = (reason: string): Decision => ({
-    adopt,
     outcome: { kind: 'refused', reason, differs: plan.differs },
   });
   if (plan.identityChange) return refused(REASONS.identity);
@@ -569,12 +442,7 @@ export function decide(item: SeedItem, state: PresentState, ctx: UpdateContext):
     if (child !== null) return refused(`child ${REASONS.edited}: ${child}`);
   }
   if (plan.formInUse) return refused(REASONS.formInUse);
-  return { adopt, outcome: { kind: 'update', plan } };
-}
-
-/** Stores `hash` as the row's baseline and nothing else: the trigger ignores the column, so the stamps stay. */
-export async function adoptHash(tx: SeedTransaction, id: string, hash: string): Promise<void> {
-  await tx.update(ingredients).set({ seedContentHash: hash }).where(eq(ingredients.id, id));
+  return { outcome: { kind: 'update', plan } };
 }
 
 /** The seed's one soft delete: the delete stamps, by the bootstrap user. */
@@ -607,6 +475,7 @@ export async function applyUpdate(
         {
           ...entryColumns(entry, picks),
           seedContentHash: item.hash,
+          ...(!state.row.shown && namesCategory(entry) ? { shown: true } : {}),
           ...(overwrites(item, ctx) ? { curatorReviewedAt: null, curatorReviewedBy: null } : {}),
         },
         BOOTSTRAP_SESSION,
@@ -723,12 +592,6 @@ export async function applyUpdate(
       return referenceId ? [{ referenceId, ...owner, ...linkColumns(citation) }] : [];
     }),
   );
-}
-
-/** What `linkAttributes` found: the links the seed writes, and the ones a person edited, kept. */
-export interface LinkAttributes {
-  write: Restate[];
-  kept: { source: string; differs: string[] }[];
 }
 
 /**

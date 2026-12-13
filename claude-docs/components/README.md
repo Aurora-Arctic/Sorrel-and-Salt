@@ -46,6 +46,9 @@ design is in [`ui.md`, "The navigation shell is a slim bar, a context row and a 
 ## Lists
 
 - [`ingredient-search.md`](ingredient-search.md) — The list shell for finding ingredients by name: a debounced dropdown, filters, action, pager.
+- [`table-frame.md`](table-frame.md) — The named, focusable region a table scrolls sideways in, used by every table frame.
+- [`grip-handle.md`](grip-handle.md) — A sortable row's grip and its Move Up and Move Down, shown only while the focus is inside the handle.
+- [`reorder-mode.md`](reorder-mode.md) — The Guides bar's Reorder toggle, the one list drawn differently while it is reordered.
 - [`category-chips.md`](category-chips.md) — The row of category chips with its +N panel, shared by the card and the admin table.
 - [`ingredient-card.md`](ingredient-card.md) — One ingredient in a list: its name as the one link, formal name and forms, marks, caution, a jar-line slot.
 - [`ingredient-card-list.md`](ingredient-card-list.md) — The grid of ingredient cards every list page shares, with its card skeleton.

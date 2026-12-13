@@ -14,17 +14,31 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+// On only where the environment is positively one it serves: Vercel's staging and previews (`VERCEL_ENV=preview`), a local
+// machine (`vercel dev`, or `next dev` off Vercel) and a test run. Anywhere else, an environment it cannot name included, it is off.
 describe('impersonationEnabled', () => {
   it.each([
-    { flag: 'true', target: undefined, enabled: true },
-    { flag: 'true', target: 'preview', enabled: true },
-    { flag: 'true', target: 'production', enabled: false },
-    { flag: undefined, target: 'preview', enabled: false },
-    { flag: '', target: 'preview', enabled: false },
-    { flag: 'false', target: 'preview', enabled: false },
-  ])('flag $flag at VERCEL_ENV=$target is $enabled', ({ flag, target, enabled }) => {
-    expect(impersonationEnabled({ ENABLE_IMPERSONATION: flag, VERCEL_ENV: target })).toBe(enabled);
-  });
+    { flag: 'true', target: 'preview', node: 'production', enabled: true },
+    { flag: 'true', target: 'development', node: 'development', enabled: true },
+    { flag: 'true', target: undefined, node: 'development', enabled: true },
+    { flag: 'true', target: undefined, node: 'test', enabled: true },
+    { flag: 'true', target: 'production', node: 'production', enabled: false },
+    { flag: 'true', target: 'production', node: 'test', enabled: false },
+    { flag: 'true', target: undefined, node: 'production', enabled: false },
+    { flag: 'true', target: undefined, node: undefined, enabled: false },
+    { flag: 'true', target: 'qa', node: 'production', enabled: false },
+    { flag: 'true', target: '', node: '', enabled: false },
+    { flag: undefined, target: 'preview', node: 'production', enabled: false },
+    { flag: '', target: 'preview', node: 'production', enabled: false },
+    { flag: 'false', target: undefined, node: 'test', enabled: false },
+  ])(
+    'flag $flag at VERCEL_ENV=$target, NODE_ENV=$node is $enabled',
+    ({ flag, target, node, enabled }) => {
+      expect(
+        impersonationEnabled({ ENABLE_IMPERSONATION: flag, VERCEL_ENV: target, NODE_ENV: node }),
+      ).toBe(enabled);
+    },
+  );
 });
 
 async function authUnder(flag: string, target: string) {

@@ -3,7 +3,7 @@ import { term } from './build';
 export const GLOSSARY_ENTRIES = [
   term(
     'Compendium',
-    'The shared reference of ingredients, kept by Keepers and curators. It shows what exists, and anyone can read it.',
+    'The shared reference of ingredients, kept by Keepers and Curators. It shows what exists, and anyone can read it.',
   ),
   term('Ingredients', "Your coven's own ingredients and their stock. It shows what you have."),
   term('Grimoire', "Your coven's spells. It shows what you make."),
@@ -13,11 +13,11 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Steward',
-    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses and removes members and deletes the coven.',
+    'The top coven role. A Steward can do everything a Practitioner can, and also invites, pauses, and removes members, and deletes the coven.',
   ),
   term(
     'Practitioner',
-    'A coven role that can add and change ingredients, spells and workings and update stock.',
+    'A coven role that can add and change ingredients, spells, and workings, and update stock.',
   ),
   term(
     'Observer',
@@ -25,15 +25,15 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Keeper',
-    'A site role for those who run the site: they curate the Compendium and the site documents, review support requests and grant site roles.',
+    'A site role for those who run the site: they curate the Compendium and the site documents, review support requests, and grant site roles.',
   ),
   term(
     'Curator',
-    'A site role that curates the Compendium and its vocabularies and answers support requests assigned to them. A curator has no Keeper powers.',
+    'A site role that curates the Compendium and its vocabularies and answers support requests assigned to them. A Curator has no Keeper powers.',
   ),
   term(
     'Spell',
-    "A recipe in a coven's Grimoire: a title, an intent, steps, optional timing and categories.",
+    "A recipe in a coven's Grimoire: a title, an intent, steps, optional timing, and categories.",
   ),
   term(
     'Working',
@@ -82,7 +82,7 @@ export const GLOSSARY_ENTRIES = [
   ),
   term(
     'Support Request',
-    "A message to the site's Keepers and curators asking for help or reporting a problem.",
+    "A message to the site's Keepers and Curators asking for help or reporting a problem.",
   ),
   term(
     'Pause',

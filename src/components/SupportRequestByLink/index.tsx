@@ -5,7 +5,7 @@ import { labelOf } from '@/lib/options';
 import { type ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, readGraphqlFailureCode } from '../../lib/graphql-failure';
+import { failureMessage, notDone, readGraphqlFailureCode } from '../../lib/graphql-failure';
 import { SUPPORT_ABOUTS } from '../../lib/support-path';
 import Notice from '../Notice';
 import PageHeader from '../PageHeader';
@@ -15,8 +15,11 @@ import type { SupportAbout, SupportStatus } from '../SupportRequests/types';
 import SupportSenderRequest from '../SupportSenderRequest';
 import { senderStatusLabel } from '../SupportSenderRequest/status';
 import SupportViewReplyForm from '../SupportViewReplyForm';
+import { SUPPORT_VIEW_TOKEN_KEY } from './storage';
 import type { LinkedRequest, LinkState } from './types';
 import { PendingLink } from '../../lib/navigation';
+
+export const REQUEST_NOT_LOADED = notDone('The request', 'loaded');
 
 // The token is in the URL fragment, which the browser never sends: it is read here, kept in sessionStorage and dropped from the address bar.
 
@@ -43,11 +46,10 @@ const NOT_FOUND = 'NOT_FOUND';
 
 /** The token in the address's fragment, or an empty string when there is none. */
 const readToken = (): string => decodeURIComponent(window.location.hash.replace(/^#/, ''));
-const STORAGE_KEY = 'support-view-token';
 
 function readStored(): string | null {
   try {
-    return window.sessionStorage.getItem(STORAGE_KEY);
+    return window.sessionStorage.getItem(SUPPORT_VIEW_TOKEN_KEY);
   } catch {
     return null;
   }
@@ -55,8 +57,8 @@ function readStored(): string | null {
 
 function writeStored(value: string | null): void {
   try {
-    if (value === null) window.sessionStorage.removeItem(STORAGE_KEY);
-    else window.sessionStorage.setItem(STORAGE_KEY, value);
+    if (value === null) window.sessionStorage.removeItem(SUPPORT_VIEW_TOKEN_KEY);
+    else window.sessionStorage.setItem(SUPPORT_VIEW_TOKEN_KEY, value);
   } catch {
     // Storage is blocked: the page falls back to showing not-found on a reload.
   }
@@ -92,7 +94,7 @@ const SupportRequestByLink = (): ReactElement => {
         writeStored(null);
         return { phase: 'missing' };
       }
-      return { phase: 'failed', message: failureMessage(error) };
+      return { phase: 'failed', message: failureMessage(error, REQUEST_NOT_LOADED) };
     }
   }, []);
 
@@ -152,9 +154,10 @@ const SupportRequestByLink = (): ReactElement => {
       <div className="page-with-nav">
         <PageHeader title="Request Not Found or Closed" />
         <p>
-          This link doesn’t open a request. The request may be closed, or this may not be the newest
-          link. Only the link in the latest email we sent works, and a link stops working after 30
-          days. To ask something new, <PendingLink href="/support">send a new request</PendingLink>.
+          This link does not open a request. The request may be closed, or this may not be the
+          newest link. Only the link in the latest email we sent works, and a link stops working
+          after 30 days. To ask something new,{' '}
+          <PendingLink href="/support">send a new request</PendingLink>.
         </p>
       </div>
     );

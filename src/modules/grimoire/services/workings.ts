@@ -16,11 +16,13 @@ import { NO_SUCH_SPELL } from './spell-not-found';
 import { Forbidden, NotFound, ValidationError } from '../../../lib/errors';
 import type { PageEntry, PageRequest } from '../../../lib/types';
 import type { Session } from '../../../lib/session';
+import { isoDayInUtc } from '../../../lib/utc';
 import { QUANTITY_SCALE } from '../../ingredients/schema/quantities';
 import { isRowId, parseInput } from '../../../lib/validation';
 import { assertMembership, type Membership } from '@/modules/coven';
 import { displayNamesOf } from '@/modules/identity';
-import { planDeductions, type PlanStep, type StepPlan } from '../plan-deductions';
+import { planDeductions } from '../plan-deductions';
+import type { PlanStep, StepPlan } from '../plan-deductions-types';
 import { spellWorkingDeductions } from '../schema/spell-working-deductions';
 import { spellWorkings } from '../schema/spell-workings';
 import { WorkingInput } from '../validation/working';
@@ -76,11 +78,12 @@ async function assertMayChange(membership: Membership, working: WorkingRow): Pro
 
 // The latest calendar day anywhere is today at UTC+14, so a browser's own today is never refused.
 function latestToday(): string {
-  return new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
+  return isoDayInUtc(new Date(Date.now() + 14 * 3_600_000));
 }
 
 function assertDayHasCome(workedOn: string): void {
-  if (workedOn > latestToday()) throw new Forbidden("A working can't be completed before its day.");
+  if (workedOn > latestToday())
+    throw new Forbidden('A working cannot be completed before its day.');
 }
 
 function assertSpellComplete(spell: SpellRow, doing: string): void {

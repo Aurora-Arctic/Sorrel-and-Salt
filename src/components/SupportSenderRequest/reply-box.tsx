@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
+import { REPLY_NOT_SENT } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
 import Notice from '../Notice';
 import TimedOutSentence from '../SupportRequests/timed-out-sentence';
@@ -30,7 +31,11 @@ const SupportSenderReplyBox = ({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
-      await run(() => graphqlRequest(SendDocument, { requestId, body: body.trim() }), 'Reply sent.')
+      await run(
+        () => graphqlRequest(SendDocument, { requestId, body: body.trim() }),
+        'Reply sent.',
+        REPLY_NOT_SENT,
+      )
     ) {
       setBody('');
     }
@@ -45,7 +50,7 @@ const SupportSenderReplyBox = ({
       shut={shut}
       failure={failure}
       label="Your Reply"
-      placeholder="Write a reply"
+      placeholder="Write a Reply"
       submitLabel="Reply"
       busyLabel="Replying"
       above={

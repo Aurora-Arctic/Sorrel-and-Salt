@@ -2,18 +2,7 @@
 
 import type { ReactElement } from 'react';
 import { SwitchField } from './switch-field';
-
-export interface VisibilitySwitchProps {
-  noun: 'spell' | 'working';
-  label?: string;
-  brief?: boolean;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  /** Shut on: already shared and complete, so it cannot be made private again. */
-  sharedForGood?: boolean;
-  /** Shut off by a rule outside this item, said in this line instead of the usual one. */
-  heldPrivate?: string;
-}
+import type { VisibilitySwitchProps } from './types';
 
 const MEANS = {
   workspace: (noun: string) =>

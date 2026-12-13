@@ -2,12 +2,15 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
 import { WORKSPACE_W_ID, WORKSPACE_X_ID } from '@/db/seed/standard';
 import type { Session } from '@/lib/session';
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { A, C, D, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertCupboardEntry } from '../../../support/db/insert-cupboard-entry';
 import { insertIngredient } from '../../../support/db/insert-ingredient';
 import { makeIngredient } from '../../../support/fixtures';
 import { run } from '../../../support/graphql/run';
+import { expectAnswerRefusedAt, textOf } from '../../../support/input-caps';
+import type { Matches } from './types';
 
 // `compendiumMatches(name, workspaceId)` and `Ingredient.inCupboard`: the Add flow's exact-name question.
 // Exact on the name or the formal name, case aside, and never a near spelling; `inCupboard` reads this coven's cupboard row alone; a caller outside the coven is refused by its id.
@@ -42,10 +45,6 @@ const QUERY = `query ($name: String!, $workspaceId: ID!) {
     edges { node { id name inCupboard(workspaceId: $workspaceId) } }
   }
 }`;
-
-interface Matches {
-  compendiumMatches: { edges: { node: { id: string; name: string; inCupboard: boolean } }[] };
-}
 
 const ask = (session: Session, name: string, workspaceId = WORKSPACE_W_ID) =>
   run<Matches>(session, QUERY, { name, workspaceId });
@@ -83,5 +82,17 @@ describe('compendiumMatches', () => {
 
     expect(nodes(result)).toEqual([]);
     expect(result.errors?.[0]).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+  });
+
+  // As A, a steward of W, who may read the coven's ingredients, so a refusal is the cap's and not the seat's.
+  // The name is an ingredient's name, so its cap is the name's, as for `possibleDuplicates`.
+  it('answers a name at the cap, and refuses one over it', async () => {
+    expect((await ask(asUser(A), textOf(TITLE_MAX_LENGTH))).errors).toBeUndefined();
+
+    expectAnswerRefusedAt(
+      await ask(asUser(A), textOf(TITLE_MAX_LENGTH + 1)),
+      ['name'],
+      TITLE_MAX_LENGTH,
+    );
   });
 });

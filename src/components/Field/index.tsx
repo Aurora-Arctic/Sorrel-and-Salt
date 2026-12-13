@@ -4,8 +4,9 @@
 
 export { FieldError, FieldShell, Required } from './shell';
 export { CharacterCount } from './character-count';
+export { describedByWithCount } from './text-control';
 export { fieldDescription } from './description';
-export { TextField } from './text-field';
+export { TextField, WatchedCount } from './text-field';
 export { PlainTextField } from './plain-text-field';
 export { EmailField } from './email-field';
 export { CodeField } from './code-field';
@@ -16,6 +17,7 @@ export { RadioGroupField } from './radio-group-field';
 export { SwitchField } from './switch-field';
 export { VisibilitySwitch } from './visibility-switch';
 export { SearchField } from './search-field';
+export { SearchCutProvider, useSearchCutNote } from './search-cut';
 export { SuggestField } from './suggest-field';
 export { FilterSelectField } from './filter-select-field';
 export { errorShown, useField } from './use-field';
@@ -24,7 +26,8 @@ export { usePointerHeld, useSettledWhilePressed } from './pointer-held';
 export { FormActions } from './form-actions';
 export { FormErrorSummary } from './form-error-summary';
 export { ReasonField, useReasonNote } from './reason-field';
-export { usePlainProblems, type PlainProblems } from './use-plain-problems';
+export { usePlainProblems } from './use-plain-problems';
+export type { PlainProblems } from './types';
 export { useFormHistory } from './use-form-history';
 export { useEntityForm } from './use-entity-form';
 export { FormHistoryContext, useFormHistoryContext } from './form-history-context';

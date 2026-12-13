@@ -7,6 +7,8 @@ folkNames:
   - Abuta
   - Laghu Patha
   - Ponmusutai
+categories:
+  - Healing
 references:
   - source: wikipedia-cissampelos-pareira
     locator: lead; Description; Uses
@@ -15,6 +17,11 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: watt-1889-dictionary-economic-products-india-v2
+    locator: p. 328, in the article on Cissampelos Pareira, under "Special Opinions"
+    nameBasis: stated
+    supports:
+      - categories
 variants:
   - form: Herb
     references:
@@ -22,6 +29,8 @@ variants:
         nameBasis: stated
         supports:
           - form
+overwriteEditor: true
+seedUpdate: e9f4b6dd87a12b49906e70b0f3fdb3cd8b8df1ddaff6ffb19a8018aaf3f07120
 ---
 
 # Pata

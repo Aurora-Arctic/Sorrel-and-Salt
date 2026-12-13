@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement } from 'react';
 import { userEvent, within } from 'storybook/test';
 import { AdminTabbedFrame } from '../../../.storybook/admin-frame';
@@ -6,10 +6,10 @@ import { answerOperations, useMockHandlers } from '../../../.storybook/mock-api'
 import AdminCards, { MintCards } from '.';
 import AdminArrivals from './arrivals';
 import type { ArrivalEntry, BatchEntry } from './types';
+import type { Story } from '../types';
 
 const meta = { title: 'Admin / Invitation Cards' } satisfies Meta;
 export default meta;
-type Story = StoryObj;
 
 const BATCH = '5b1c0000-0000-4000-8000-000000000001';
 const FUTURE = new Date('2099-01-01T00:00:00Z');

@@ -1,4 +1,4 @@
-type Keyed<K extends string> = readonly ({ label: string } & Record<K, string>)[];
+import type { Keyed } from './types';
 
 /**
  * The label the option whose `key` holds `value` gives, as a summary or a table says a choice:

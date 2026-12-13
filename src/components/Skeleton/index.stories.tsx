@@ -1,7 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import Skeleton from '.';
 import SwapPanel from './swap-panel';
+import type { StateStory as Story } from '../types';
 
 // Render-only; the skeleton announces itself once, as a status, and the bars
 // are hidden from assistive technology. Each state is one shape.
@@ -9,7 +10,6 @@ const meta = {
   title: 'Feedback / Skeleton',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 // What a panel shows while the next one loads: the skeleton in the panel's own place.
 const swapPendingNode = (

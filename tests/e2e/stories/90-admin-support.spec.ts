@@ -75,16 +75,22 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
       await expect(dialog.getByRole('region', { name: 'Thread' })).toContainText(
         'Thank you, we are looking at it.',
       );
-      await expect(dialog.getByRole('status')).toHaveText(/Reply sent\./);
+      await expect(dialog.getByRole('status').filter({ hasText: /Reply sent\./ })).toHaveCount(1);
     });
 
     await test.step('the admin assigns it and shares it with curators', async () => {
       const assignee = dialog.getByRole('combobox', { name: 'Assignee' });
-      await expect(assignee).toHaveText('Unassigned');
+      await expect(assignee).toHaveValue('');
       await assignee.click();
-      await page.getByRole('option', { name: 'Testwort Curator' }).click();
-      await expect(dialog.getByRole('status')).toHaveText(/Request assigned\./);
-      await expect(assignee).toHaveText('Testwort Curator');
+      await assignee.fill('Testwort Cur');
+      await page
+        .getByRole('listbox', { name: 'Assignee choices' })
+        .getByRole('option', { name: /^Testwort Curator/ })
+        .click();
+      await expect(
+        dialog.getByRole('status').filter({ hasText: /Request assigned\./ }),
+      ).toHaveCount(1);
+      await expect(assignee).toHaveValue('Testwort Curator');
       await dialog.getByRole('switch', { name: 'Shared With Curators' }).click();
       await expect(dialog.getByRole('switch', { name: 'Shared With Curators' })).toBeChecked();
     });
@@ -92,7 +98,7 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
     await test.step('A pasted address is checked', async () => {
       const address = dialog.getByLabel('GitHub Issue');
       await address.fill('https://example.com/not-an-issue');
-      await dialog.getByRole('button', { name: 'Save Address' }).click();
+      await dialog.getByRole('button', { name: 'Save Issue' }).click();
       await expect(
         dialog
           .getByRole('alert')
@@ -101,7 +107,7 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
       ).toBeVisible();
 
       await address.fill(`${ISSUES}/4242`);
-      await dialog.getByRole('button', { name: 'Save Address' }).click();
+      await dialog.getByRole('button', { name: 'Save Issue' }).click();
       await expect(
         dialog.getByRole('link', { name: 'Aurora-Arctic/Sorrel-and-Salt#4242' }),
       ).toBeVisible();
@@ -128,7 +134,8 @@ test.describe('Story 90: A Keeper Works Through a Support Request', { tag: '@sto
 
       const response = await send();
       const { errors } = (await response.json()) as { errors?: { message: string }[] };
-      expect(errors?.[0]?.message).toMatch(/cannot send support requests until \d{4}-\d{2}-\d{2}/);
+      // "until" is the refusal with an end time; one with no end says "no end date" instead.
+      expect(errors?.[0]?.message).toMatch(/cannot send support requests until /);
     });
 
     await test.step('Lift ends the time-out, and the sender can send again', async () => {

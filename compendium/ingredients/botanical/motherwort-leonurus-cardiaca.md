@@ -2,7 +2,7 @@
 status: approved
 nomenclature: botanical
 canonicalName: Leonurus cardiaca
-safetyNotes: Can cause contact dermatitis, and it is unsafe to ingest during pregnancy. The AHPA handbook (Safety Class 2b) says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and lists it as an emmenagogue, an herb that brings on menstrual flow.
+safetyNotes: Can cause contact dermatitis, and it is unsafe to ingest during pregnancy. The AHPA handbook (Safety Class 2b) says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and lists it as an emmenagogue, a herb that brings on menstrual flow.
 elements:
   - water
 celestialBodies:
@@ -66,7 +66,6 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 4746aaf9f8fd95acc7033d445b9e206c9f7c6000dfb552325483332d1f23125e
 ---
 
 # Motherwort

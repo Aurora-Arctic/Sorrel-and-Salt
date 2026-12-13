@@ -4,6 +4,7 @@ import { flip, offset, shift, size, useFloating } from '@floating-ui/react-dom';
 import type { Placement } from '@floating-ui/react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAutoPosition } from '../../lib/use-auto-position';
+import { stickyTopInset } from '../../lib/sticky-top';
 import { useDismiss } from '../../lib/use-dismiss';
 import { TIP_OPEN_DELAY_MS } from './constants';
 import type { Tip, TipOptions } from './types';
@@ -50,20 +51,6 @@ function sideFor(anchor: Element | null | undefined, fallback: Placement): Place
 }
 
 /**
- * The height of the sticky top bar over the reference, in pixels: the frame publishes it as the inherited
- * `--sticky-top` (a rem or px length), the one place the bar's height is stated. 0 where none is published.
- */
-function barInset(reference: Element): number {
-  const raw = getComputedStyle(reference).getPropertyValue('--sticky-top').trim();
-  const amount = parseFloat(raw);
-  if (!Number.isFinite(amount)) return 0;
-  if (raw.endsWith('rem')) {
-    return amount * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
-  }
-  return raw.endsWith('px') ? amount : 0;
-}
-
-/**
  * The edges a bubble keeps inside: the nearest ancestor marked
  * `data-tip-boundary` (the filter panel, which is narrower than the screen
  * and whose tips must not leave it), else the screen less the sticky top bar,
@@ -74,7 +61,7 @@ const edges = ({ elements }: { elements: { reference: unknown } }) => {
   const marked = reference instanceof Element ? reference.closest('[data-tip-boundary]') : null;
   if (marked) return { padding: EDGE_PX, boundary: marked };
   const top =
-    reference instanceof Element ? Math.max(EDGE_PX, barInset(reference) + EDGE_PX) : EDGE_PX;
+    reference instanceof Element ? Math.max(EDGE_PX, stickyTopInset(reference) + EDGE_PX) : EDGE_PX;
   return { padding: { top, right: EDGE_PX, bottom: EDGE_PX, left: EDGE_PX } };
 };
 
@@ -91,7 +78,6 @@ export function useTip(
     reference: referenceOverride,
     gapPx = GAP_PX,
     minWidthPx,
-    pinnable = false,
     onEscape,
   }: TipOptions = {},
 ): Tip {
@@ -155,13 +141,14 @@ export function useTip(
     clearTimeout(closing.current);
     if (pinned.current) return;
     const close = () => {
-      // A pinnable tip stays while focus is inside it.
-      if (pinnable && anchorNode.current?.matches(':focus-within')) return;
+      // The pointer leaving does not close a tip while focus is inside it: a touch tap focuses the
+      // control and can still send a stray mouseleave.
+      if (anchorNode.current?.matches(':focus-within')) return;
       setOpen(false);
     };
     if (closeDelayMs <= 0) close();
     else closing.current = setTimeout(close, closeDelayMs);
-  }, [closeDelayMs, pinnable]);
+  }, [closeDelayMs]);
   const toggle = useCallback(() => {
     if (pinned.current) hide();
     else {

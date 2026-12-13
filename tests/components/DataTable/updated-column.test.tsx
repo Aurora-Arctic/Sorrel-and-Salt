@@ -10,7 +10,7 @@ describe('updatedColumn', () => {
     cell({ updatedBy: 'Fixture A', updatedAt: new Date('2026-10-12T09:30:00Z') });
 
     expect(screen.getByText('Fixture A')).toBeInTheDocument();
-    const time = screen.getByText('2026-10-12');
+    const time = screen.getByText('12 Oct 2026');
     expect(time.tagName).toBe('TIME');
     expect(time).toHaveAttribute('dateTime', '2026-10-12T09:30:00.000Z');
   });

@@ -11,8 +11,8 @@ import {
   DEMO_COVEN_EXCEPTIONS,
   formatContentReport,
   seedDemoCovenContent,
-  type DemoCovenContent,
 } from '@/db/seed/demo-coven-content';
+import type { DemoCovenContent } from '@/db/seed/types';
 import { seedReferenceData } from '@/db/seed/reference-data';
 import { loadCompendium } from '@/db/seed/compendium/load';
 import { identityOf } from '@/db/seed/coven-content';
@@ -174,7 +174,7 @@ describe('the demo coven seed', () => {
 // test database holds only the standard fixtures.
 
 const compendium = loadCompendium(fromRoot('compendium'));
-const seedReference = () => seedReferenceData(drizzle(sql), { compendium, manifest: null });
+const seedReference = () => seedReferenceData(drizzle(sql), { compendium });
 
 const namedCompendium = (content: DemoCovenContent) => {
   const found = new Map<string, { name: string; canonicalName?: string | null }>();

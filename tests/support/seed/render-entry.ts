@@ -1,17 +1,7 @@
 import { stringify as stringifyYaml } from 'yaml';
 import { SECTION_HEADINGS } from '@/db/seed/compendium/parse-entry';
-import type {
-  SeedCitation,
-  SeedCompendiumFile,
-  SeedCompendiumVariant,
-  SeedSubstitute,
-} from '@/db/seed/types';
-
-// An entry as a file: the inverse of `parseEntryFile`, so a test can prove a file reads back as the entry it was written from. Keys go in one
-// fixed order with `status` first; a hand-edited file's order is free.
-
-/** What `renderEntryFile` takes: a file minus what it derives, the hash and the path. */
-export type RenderableEntryFile = Omit<SeedCompendiumFile, 'hash' | 'path'>;
+import type { SeedCitation, SeedCompendiumVariant, SeedSubstitute } from '@/db/seed/types';
+import type { RenderableEntryFile } from './types';
 
 /** `colors` to `colours`, in a key or a `supports` list: the file's spelling. */
 const toFileField = (field: string) => (field === 'colors' ? 'colours' : field);

@@ -1,22 +1,11 @@
-import type { ReactElement, ReactNode } from 'react';
+import { LIST_ITEM_MAX_LENGTH } from '@/lib/text-limits';
+import type { ReactElement } from 'react';
 import { ListField, MultiSelectField } from './fields';
 import { LookupListField, useCelestialBodySuggestions, useZodiacSuggestions } from './suggestions';
 import { ELEMENT_OPTIONS } from './options';
-import type { ListFieldName, MultiSelectFieldName, VariantPath } from './types';
+import type { ListFieldName, MultiSelectFieldName } from './types';
 import { FIELD_NOUNS } from './values';
-
-type CorrespondenceField = 'elements' | 'celestialBodies' | 'zodiacSigns' | 'colors';
-
-type CorrespondenceFieldsProps = {
-  workspaceId: string | null;
-  /** The path the four fields sit under in the form, such as a variant's `variants.0`. */
-  prefix?: VariantPath;
-  /** Suggest only from the compendium's curated values, as a compendium entry does. */
-  pickOnly?: boolean;
-  hints?: Partial<Record<CorrespondenceField, string>>;
-  /** What sits beside each field's label; the lists hand it a function to announce with. */
-  action?: (field: CorrespondenceField, announce?: (message: string) => void) => ReactNode;
-};
+import type { CorrespondenceField, CorrespondenceFieldsProps } from './types';
 
 /**
  * An ingredient's correspondences: its elements, celestial bodies, zodiac signs and colours, in the
@@ -42,7 +31,7 @@ const CorrespondenceFields = ({
         name={at('elements') as MultiSelectFieldName}
         label={FIELD_NOUNS.elements.label}
         hint={hints?.elements}
-        placeholder="Add an element"
+        placeholder="Add an Element"
         options={ELEMENT_OPTIONS}
         action={action?.('elements')}
       />
@@ -57,8 +46,9 @@ const CorrespondenceFields = ({
         pickOnly={pickOnly}
         legend={FIELD_NOUNS.celestialBodies.label}
         entry="Celestial Body"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.celestialBodies}
-        placeholder="Add a body"
+        placeholder="Add a Body"
         action={beside('celestialBodies')}
       />
       <LookupListField
@@ -69,8 +59,9 @@ const CorrespondenceFields = ({
         pickOnly={pickOnly}
         legend={FIELD_NOUNS.zodiacSigns.label}
         entry="Zodiac Sign"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.zodiacSigns}
-        placeholder="Add a sign"
+        placeholder="Add a Sign"
         action={beside('zodiacSigns')}
       />
       <ListField
@@ -78,8 +69,9 @@ const CorrespondenceFields = ({
         ordered
         legend={FIELD_NOUNS.colors.label}
         entry="Colour"
+        limit={LIST_ITEM_MAX_LENGTH}
         hint={hints?.colors}
-        placeholder="Add a colour"
+        placeholder="Add a Colour"
         action={beside('colors')}
       />
     </>

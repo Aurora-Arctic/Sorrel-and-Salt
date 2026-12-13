@@ -16,7 +16,7 @@ The long form of `CLAUDE.md`'s architecture rules 8 and 9, and the GraphQL layer
 
 ## Rule 8 — every list paginates through the M3.6 cursor helper
 
-Default 25, hard server maximum 100, returned silently when a client asks for more; cursors encode sort key + id and never an offset; and the complexity limit prices a connection at that effective page size. `tests/guards/pagination.test.ts` fails a bare list on `Query` (claude-docs/graphql/pagination.md, "Pagination").
+Default 25, hard server maximum 100, returned silently when a client asks for more; cursors encode sort key + id and never an offset; and the complexity limit prices a connection at that effective page size. `tests/guards/pagination.test.ts` fails a bare list on `Query`, and a page that hands a service read a fixed size, bar the exemptions it names (claude-docs/graphql/pagination.md, "Pagination").
 
 ## Rule 9 — DataLoader is not optional
 
@@ -37,6 +37,8 @@ Compute has a dollar cost on Vercel, which is what makes an N+1 a billing bug. `
 
 - **`/api/auth/*`**: the OAuth handshake.
 - **`/llms.txt` and `/.well-known/*.json`**: sessionless public files, serving only the public compendium.
+- **`/<INDEXNOW_KEY>.txt`**: the proxy answers it, signed out, with the IndexNow key as plain text; nothing is answered while no key is set. It carries no application data (`claude-docs/seo/ai-discovery.md`, "Telling IndexNow a page changed").
+- **`/api/compendium/deleted-slugs`**: a sessionless public list of the slugs of compendium entries that were shown when a curator deleted them, read only by `src/proxy.ts` to answer 410. It is held in the data cache under the `compendium` tag.
 - **Share-card images**: Next generates them from each `opengraph-image.tsx` for `/`, `/compendium` and a compendium entry. They are sessionless and draw only what the public compendium shows.
 - **`/.well-known/workflow/`**: the durable job routes the SDK generates. They carry no application data and run services as the seeded System account.
 - **`/api/cron/`**: the daily cron routes. Vercel Cron calls them with the `CRON_SECRET` bearer, they refuse any other call, carry no application data and only start a job (claude-docs/design-decisions/support.md, "Daily jobs start from Vercel Cron, and no job sleeps waiting").

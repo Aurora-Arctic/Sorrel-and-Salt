@@ -5,6 +5,7 @@ import type { MirrorEntry } from './types';
 // keeps what was typed. Storage can be absent, full or refused, so every access is in try/catch and a failure means no mirror.
 
 const MAX_AGE_MS = MS_PER_DAY;
+const KEY_PREFIX = 'autosave:';
 
 /** `autosave:<entity>:<id|new>:<userId>`: per row and per person, so two people on one browser never see each other's copy. */
 export function mirrorKey({
@@ -16,7 +17,7 @@ export function mirrorKey({
   id: string | null;
   userId: string;
 }): string {
-  return `autosave:${entity}:${id ?? 'new'}:${userId}`;
+  return `${KEY_PREFIX}${entity}:${id ?? 'new'}:${userId}`;
 }
 
 export function writeMirror(key: string, value: unknown, at: Date = new Date()): void {
@@ -28,6 +29,16 @@ export function writeMirror(key: string, value: unknown, at: Date = new Date()):
 export function clearMirror(key: string): void {
   try {
     window.localStorage.removeItem(key);
+  } catch {}
+}
+
+/** Removes every mirrored copy on this browser, whoever typed it: sign-out leaves no unsaved text for the next person. */
+export function clearAllMirrors(): void {
+  try {
+    const { localStorage } = window;
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(KEY_PREFIX)) localStorage.removeItem(key);
+    }
   } catch {}
 }
 

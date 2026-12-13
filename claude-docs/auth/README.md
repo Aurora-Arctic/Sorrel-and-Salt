@@ -7,7 +7,7 @@ Better Auth runs in-process as Next.js Route Handlers, with its own tables reach
 - `tables.md`: Better Auth's adapter tables and how they are kept.
 - `config.md`: `src/lib/auth.ts` settings, secrets, origins and session lifetimes, plus the one exception to the GraphQL-only rule and its boundary.
 - `plugins.md`: the registered plugins, including last login method.
-- `rate-limiting.md`: the limiter on `/api/auth/*` and its `rate_limits` table.
+- `rate-limiting.md`: the limiter on `/api/auth/*` and its `rate_limits` table, the app's own limits on the GraphQL route, two public pages and keeper invitations, and what the Vercel firewall does.
 - `passwords.md`: email and password sign-up and sign-in.
 - `two-factor.md`: the six-digit second step.
 - `display-names.md`: how a member's name is shown.

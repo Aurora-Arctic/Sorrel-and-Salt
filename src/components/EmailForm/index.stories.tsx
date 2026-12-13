@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import { verifyErrorMessage } from '../../lib/account-email';
 import EmailForm from '.';
 import type { EmailFormProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Account / Email Form',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = (props: EmailFormProps) => (
   <ShellFrame area="none" viewer={{ verified: props.verified }} open="/account/email">

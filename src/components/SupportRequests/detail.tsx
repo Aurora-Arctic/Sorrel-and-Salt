@@ -1,13 +1,15 @@
 'use client';
 
-import { type ReactElement, useState } from 'react';
+import type { ReactElement } from 'react';
 import { graphql } from '@/lib/graphql-document';
-import { repeatable } from '@/lib/repeat-announcement';
+import { notDone, REQUEST_NOT_RESOLVED } from '../../lib/graphql-failure';
 import { graphqlRequest } from '../../lib/graphql-client';
+import { useAnnounce } from '../ClickFeedback/status-region';
 import ConfirmedAction from '../ConfirmedAction';
-import { PlainSelectField, SwitchField } from '../Field';
+import { SwitchField } from '../Field';
 import LocalTime from '../LocalTime';
 import Notice from '../Notice';
+import AssigneePicker from './assignee-picker';
 import IssuePanel from './issue-panel';
 import ReplyForm from './reply-form';
 import TimeoutPanel from './timeout-panel';
@@ -18,6 +20,9 @@ import { DELETED_ACCOUNT, senderLabel } from './labels';
 import SenderName from './sender-name';
 import SupportFacts from './facts';
 import SupportThread from './thread';
+
+export const REQUEST_NOT_ASSIGNED = notDone('The request', 'assigned');
+export const REQUEST_VISIBILITY_NOT_CHANGED = notDone("The request's visibility", 'changed');
 
 const AssignDocument = graphql(`
   mutation AssignSupportRequest($id: ID!, $assigneeId: ID) {
@@ -43,7 +48,7 @@ const ResolveDocument = graphql(`
   }
 `);
 
-const DetailBody = ({ request, viewer, assignees, userHref }: SupportDetailProps): ReactElement => {
+const DetailBody = ({ request, viewer, userHref }: SupportDetailProps): ReactElement => {
   const isAdmin = viewer.role === 'admin';
   // An anonymised request is refused every change, so a keeper sees it as a curator does: the issue read-only, no settings.
   const edits = isAdmin && !request.anonymised;
@@ -51,15 +56,6 @@ const DetailBody = ({ request, viewer, assignees, userHref }: SupportDetailProps
   const open = request.status === 'open';
   const assign = useSupportAction();
   const visible = useSupportAction();
-  const current = request.assignee;
-  // An assignee paused since the assignment stays listed, chosen and not choosable again.
-  const assigneeChoices = [
-    { value: '', label: 'Unassigned' },
-    ...assignees.map((person) => ({ value: person.id, label: person.name })),
-    ...(current?.paused && !assignees.some((person) => person.id === current.id)
-      ? [{ value: current.id, label: current.name, disabled: true, note: 'Paused' }]
-      : []),
-  ];
   const failure = assign.failure.alert ?? visible.failure.alert;
 
   return (
@@ -170,6 +166,7 @@ const DetailBody = ({ request, viewer, assignees, userHref }: SupportDetailProps
                   confirmClass="btn btn--solid"
                   announcement="Request resolved."
                   inModal
+                  fallback={REQUEST_NOT_RESOLVED}
                   send={() => graphqlRequest(ResolveDocument, { id: request.id })}
                 />
               )
@@ -180,23 +177,16 @@ const DetailBody = ({ request, viewer, assignees, userHref }: SupportDetailProps
 
       {edits && (
         <aside className="support-detail__side" aria-label="Request Settings">
-          <PlainSelectField
-            label="Assignee"
-            value={request.assignee?.id ?? ''}
+          <AssigneePicker
+            current={request.assignee}
             busy={assign.busy}
-            disabled={assign.busy}
-            options={assigneeChoices}
-            onChange={(picked) => {
-              if (assign.busy) return;
+            onPick={(assigneeId) =>
               void assign.run(
-                () =>
-                  graphqlRequest(AssignDocument, {
-                    id: request.id,
-                    assigneeId: picked || null,
-                  }),
-                picked ? 'Request assigned.' : 'Request unassigned.',
-              );
-            }}
+                () => graphqlRequest(AssignDocument, { id: request.id, assigneeId }),
+                assigneeId ? 'Request assigned.' : 'Request unassigned.',
+                REQUEST_NOT_ASSIGNED,
+              )
+            }
           />
           <SwitchField
             label="Shared With Curators"
@@ -204,13 +194,14 @@ const DetailBody = ({ request, viewer, assignees, userHref }: SupportDetailProps
             value="1"
             checked={request.curatorVisible}
             busy={visible.busy}
-            hint="Any curator can read it, not only the assignee."
+            hint="Any Curator can read it, not only the assignee."
             onChange={(checked) =>
               void visible.run(
                 () => graphqlRequest(CuratorVisibleDocument, { id: request.id, visible: checked }),
                 checked
-                  ? 'Request shared with curators.'
-                  : 'Request no longer shared with curators.',
+                  ? 'Request shared with Curators.'
+                  : 'Request no longer shared with Curators.',
+                REQUEST_VISIBILITY_NOT_CHANGED,
               )
             }
           />
@@ -240,13 +231,9 @@ const standingTimeout = (timeouts: SupportTimeoutEntry[]): SupportTimeoutEntry |
   timeouts.find((timeout) => stands(timeout, Date.now()));
 
 const SupportDetail = (props: SupportDetailProps): ReactElement => {
-  // The last write's outcome. `repeatable` lets a repeat be spoken,
-  // since a live region speaks only a change.
-  const [said, setSaid] = useState({ text: '', count: 0 });
-  const announce = (text: string): void => setSaid(({ count }) => ({ text, count: count + 1 }));
+  const announce = useAnnounce();
   return (
     <AnnounceContext value={announce}>
-      <output className="visually-hidden">{repeatable(said.text, said.count)}</output>
       <DetailBody {...props} />
     </AnnounceContext>
   );

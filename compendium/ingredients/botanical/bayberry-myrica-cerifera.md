@@ -1,9 +1,9 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Myrica cerifera
 toxic: true
-safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA safety class 1; excessive doses of bayberry may cause vomiting.
+safetyNotes: Grieve says the leaves have been used in France as an emmenagogue and abortifacient and contain a poisonous volatile oil. AHPA records that excessive doses of bayberry may cause vomiting.
 folkNames:
   - Wax Myrtle
   - Candle Berry
@@ -14,6 +14,9 @@ folkNames:
   - Southern Bayberry
   - Candleberry
   - Bayberry Tree
+categories:
+  - Love
+  - Relationships
 references:
   - source: grieve-bayberry
     nameBasis: stated
@@ -37,6 +40,14 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: naeb
+    locator: 'Seminole, Drug: Love Medicine; Sturtevant 1954, p. 250 (NAEB record 23449), "Decoction of wood ashes placed on the tongue to cleanse the body and strengthen the marriage."; Seminole, Other: Cleaning Agent; Sturtevant 1954, p. 480 (NAEB record 23450); Seminole, Other: Smoke Plant; Sturtevant 1954, p. 480 (NAEB record 23451); Houma, Drug: Anthelmintic; Speck 1941, p. 56 (NAEB record 23438); Choctaw, Drug: Throat Aid; Taylor 1940, p. 13 (NAEB record 23437)'
+    nameBasis: resolved
+    headedAs: Morella cerifera (L.) Small
+    resolvedBy: powo-morella-cerifera
+    supports:
+      - categories
+      - description
 variants:
   - form: Bark
     description: Grieve gives the dried bark of the root, separated from the fresh root by pounding in late autumn, as the official part. It is red-brown under a thin mottled cork, aromatic, and astringent, bitter and very acrid to the taste.
@@ -73,12 +84,10 @@ variants:
         supports:
           - form
           - description
+overwriteEditor: true
+seedUpdate: a966c6105ffa153c9a5000cea3a1af0850e4b5de61b472decbb3e67318b1481a
 ---
 
 # Bayberry
 
-Bayberry, or southern wax myrtle, is an evergreen shrub or small tree, up to 14 metres in Wikipedia's account, though Grieve gives three to eight feet for the plants in the northern sand-belt. It is native to eastern North America, Central America and the Caribbean and grows in thickets near swamps and marshes, on dunes and in pine barrens. The leathery leaves are dotted with glands and smell sweet when rubbed. Male and female flowers are borne in catkins on different plants, and the female ones become small round fruits coated in a greenish-white wax. Boiled off, the wax makes the fragrant, long-burning bayberry candle. Grieve names the dried bark of the root as the official part, and describes its taste as astringent, bitter and very acrid.
-
-#### Questions for the Curator
-
-AHPA lists the species under the name _Morella cerifera_ (L.) Sm. and prints "syn: Myrica cerifera L."; Wikipedia (the cited revision) and Grieve both use _Myrica cerifera_. GBIF (evidence only, not an authority): https://api.gbif.org/v1/species/match?name=Morella%20cerifera gives _Morella cerifera_ (L.) Small, ACCEPTED, so GBIF favours the AHPA name. The two names are taken as one species; which one does the compendium use? My recommendation: keep _Myrica cerifera_ as the roster has it, since two of the three sources I cite print it.
+The sources mostly record bayberry as a wax-bearing shrub of the south-east, used for candles, cleansing, and medicine. Bayberry, or southern wax myrtle, is an evergreen shrub or small tree, up to 14 metres in Wikipedia's account, though Grieve gives three to eight feet for the plants in the northern sand-belt. It is native to eastern North America, Central America, and the Caribbean and grows in thickets near swamps and marshes, on dunes, and in pine barrens. The leathery leaves are dotted with glands and smell sweet when rubbed. Male and female flowers are borne in catkins on different plants, and the female ones become small round fruits coated in a greenish-white wax. Boiled off, the wax makes the fragrant, long-burning bayberry candle. Grieve names the dried bark of the root as the official part, and describes its taste as astringent, bitter, and very acrid. Sturtevant records that the Seminole placed a decoction of wood ashes on the tongue to cleanse the body and strengthen the marriage. Sturtevant also records that the Seminole made lye from the plant and used it as a tobacco substitute. Speck records that the Houma took a decoction of the leaves as a vermifuge, and Taylor records that the Choctaw used a decoction of the roots as a gargle for inflamed tonsils.

@@ -7,7 +7,8 @@ import { MoreMenu, useAskingMenu } from '../IconTip';
 import { covenChoiceModule } from '../IngredientEntry/lazy-coven-choice';
 import { ANNOTATE_HEADING } from '../IngredientEntry/annotate-heading';
 import AnnotatePicker from '../IngredientEntry/annotate-picker';
-import EditStock, { type StockPlace } from '../IngredientEntry/edit-stock';
+import EditStock from '../IngredientEntry/edit-stock';
+import type { StockPlace } from '../IngredientEntry/types';
 import {
   MakeItOursDialog,
   RemoveDialog,
@@ -18,13 +19,11 @@ import type { MenuButtonItem } from '../MenuButton/types';
 import { useOpenModalClick } from '../Modal';
 import Notice from '../Notice';
 import type { CompendiumCardMoreProps, CompendiumCardPlace } from './types';
+import type { Asking, Can } from './types';
 
 // The three dots on a compendium card: Edit Stock, Annotate, Make It Ours and Remove, in the dialogs
 // the entry page shares. Drawn only when it holds a choice; Quick Look carries `leaveHref`, where a
 // remove leads (claude-docs/components/compendium-cards.md, "The three dots").
-
-type Asking = 'stock' | 'annotate' | 'own' | 'remove';
-type Can = 'canAnnotate' | 'canMakeOurs' | 'canRemove';
 
 const among = (places: readonly CompendiumCardPlace[], can: Can) =>
   places.filter((place) => place[can]);

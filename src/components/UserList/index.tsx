@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import Day from '../Day';
 import UserListFilter from './filter';
-import { Mark, SignInMarks } from './marks';
+import { hasSignInMarks, Mark, SignInMarks } from './marks';
 import UntilMark from './until-mark';
 import HistoryLink from './history-link';
 import ImpersonateButton from './impersonate-button';
@@ -19,7 +19,6 @@ import { PendingLink } from '../../lib/navigation';
 import { USERS_PATH } from './href';
 import { emptyList, noMatchText } from '../../lib/text';
 import type { UserListEntry, UserListFilterProps, UserListProps } from './types';
-import './index.scss';
 
 // `/keepers/users`' filter, table and pager. Render-only: the filter is a GET form to the page itself, so a filtered page is
 // an address (claude-docs/components/user-list.md).
@@ -120,7 +119,10 @@ const columns = (canImpersonate: boolean): readonly (StackColumn<UserListEntry> 
     heading: 'Logins',
     className: 'user-list__fact user-list__mark-column',
     headingClassName: 'user-list__mark-column',
-    cell: (user) => <SignInMarks providers={user.providers} hasPasskey={user.hasPasskey} />,
+    cell: (user) =>
+      hasSignInMarks(user) && (
+        <SignInMarks providers={user.providers} hasPasskey={user.hasPasskey} />
+      ),
   },
   {
     heading: 'Terms',
@@ -161,7 +163,7 @@ const UserList = ({
 }: UserListProps): ReactElement => (
   <ListFrame className="user-list">
     <UserListFilter
-      key={`${query}\n${role ?? ''}\n${awaitingApproval}\n${timedOut}\n${paused}`}
+      key={`${role ?? ''}\n${awaitingApproval}\n${timedOut}\n${paused}`}
       query={query}
       awaitingApproval={awaitingApproval}
       role={role}
@@ -172,6 +174,7 @@ const UserList = ({
     <ListBody skeleton={<UserListBodySkeleton canImpersonate={canImpersonate} />}>
       {/* Roomy, and each cell on one line, the table scrolling in its frame. */}
       <StackTable
+        aria-label="Users"
         columns={columns(canImpersonate)}
         rows={users}
         rowKey={(user) => user.id}

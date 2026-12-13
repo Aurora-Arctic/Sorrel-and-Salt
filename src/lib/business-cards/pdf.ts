@@ -9,7 +9,8 @@ import {
 } from 'pdf-lib';
 import { addSheetPage, backPosition, drawSheet, embedAssets, LABEL_AT } from '../card-sheet/sheet';
 import { inkOf } from '../invitation-cards/inks';
-import { LABEL, type TextItem } from '../invitation-cards/layout';
+import { LABEL } from '../invitation-cards/layout';
+import type { TextItem } from '../invitation-cards/types';
 import { CARDS_PER_SHEET } from '../invitation-cards/limits';
 import type { CardAssets } from '../invitation-cards/types';
 import { BACK_PICTURE, backText, FRONT_PICTURE, frontLayout } from './layout';

@@ -9,6 +9,7 @@ import { stackCell, tableRole } from '../../lib/table-roles';
 import { useAnnounce } from '../ClickFeedback/status-region';
 import EmptyState from '../EmptyState';
 import Spinner from '../Spinner';
+import TableFrame from '../TableFrame';
 import { MoveFailedNotice, useOptimisticOrder } from './use-optimistic-order';
 import { SortableColumn } from '@/lib/sortable/column';
 import { useHelpSortableRow } from './sortable';
@@ -61,7 +62,7 @@ const OrderRow = ({
     <tr
       ref={setNodeRef}
       style={style}
-      className={dragging ? 'help-outline__order-row is-dragging' : 'help-outline__order-row'}
+      className={cx('help-outline__order-row', dragging && 'is-dragging')}
       {...tableRole('row')}
     >
       <td className="help-outline__grip-cell" {...stackCell('')}>
@@ -152,11 +153,14 @@ const HelpOrderTable = ({
       {failed && <MoveFailedNotice move={failed} onRetry={() => void save(failed)} />}
       {/* Round the table, not its body: dnd-kit draws its instructions in a div, which a table may not hold. */}
       <SortableColumn
+        saysMove
         ids={listed.map((row) => row.id)}
         names={listed.map((row) => row.title)}
         onMove={onMove}
       >
-        <div className="data-table-frame">
+        {/* The pane around this table is a region named by its heading, which is `label` too; a second region of that name fails the accessibility scan. */}
+        <TableFrame label={`${label} Table`}>
+          {/* Not DataTable: its cells are server functions and cannot hold a row's grip; the markup copies its roles. */}
           <table
             className="data-table data-table--stack help-outline__order-table"
             aria-label={label}
@@ -199,7 +203,7 @@ const HelpOrderTable = ({
               ))}
             </tbody>
           </table>
-        </div>
+        </TableFrame>
       </SortableColumn>
     </>
   );

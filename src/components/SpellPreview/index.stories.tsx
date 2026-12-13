@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import { type ReactNode, useEffect, useState } from 'react';
 import { cardCategories, RECIPE_STEPS } from '../../../.storybook/grimoire-fixtures';
 import { WorkshopSearch } from '../../../.storybook/navigation';
 import { useSteps } from '../../../.storybook/press';
 import { previewStepsOf } from './preview-steps';
 import SpellPreview from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Grimoire / Spell Preview',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: ReactNode }>;
 
 function useHeldWakeLock(): void {
   useState(() => {

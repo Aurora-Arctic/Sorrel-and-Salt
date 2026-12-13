@@ -9,6 +9,8 @@ import type { IngredientEntryProps } from '@/components/IngredientEntry/types';
 import type { IngredientFormProps } from '@/components/IngredientForm/types';
 import { EMPTY_VALUES } from '@/components/IngredientForm/values';
 import { Navigating } from '../../support/navigating';
+import { statusRegion } from '../../support/click-feedback';
+import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import type {
   IngredientRow,
   CategoryDetail,
@@ -24,7 +26,13 @@ import {
 } from '@/components/IngredientEntry/lazy-forms';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
-import { expectBefore, isBefore } from '../../support/interact';
+import { expectBefore, isBefore, press } from '../../support/interact';
+import {
+  deitiesRow,
+  expectNamedDeityCard,
+  NAMED_DEITY,
+  namedDeityButton,
+} from '../../support/deity-card';
 
 vi.mock('@/components/IngredientForm', () => ({
   default: ({
@@ -422,26 +430,123 @@ describe('IngredientEntry', () => {
     ).toHaveLength(3);
   });
 
-  it('says each empty block and correspondence is empty, where the details modal hides them', () => {
-    renderEntry({
-      detail: detail({
-        entry: entryRow({ elements: null, celestialBodies: null, zodiacSigns: null, colors: null }),
-        folkNames: [],
-        categories: [],
-        deities: [],
-      }),
-    });
-    const details = screen.getByRole('region', { name: 'Details' });
-    const body = details.parentElement!;
+  it('says each empty list block is empty, where the details modal hides them', () => {
+    renderEntry({ detail: detail({ folkNames: [], categories: [] }) });
+    const body = screen.getByRole('region', { name: 'Details' }).parentElement!;
 
-    expect(within(body).getByRole('heading', { name: 'Correspondences' })).toBeInTheDocument();
-    expect(
-      within(body).getAllByText(
-        /^No (elements|celestial bodies|zodiac signs|colours|deities) recorded\.$/,
-      ),
-    ).toHaveLength(5);
     expect(within(body).getByText('No folk names recorded.')).toBeInTheDocument();
     expect(within(body).getByText('No categories recorded.')).toBeInTheDocument();
+  });
+
+  it('draws only the correspondence groups that hold a value, and no line for an empty one', () => {
+    renderEntry({
+      detail: detail({
+        entry: entryRow({
+          elements: ['fire'],
+          celestialBodies: ['Fixture Moon'],
+          zodiacSigns: [],
+          colors: null,
+        }),
+        deities: [],
+        variants: [],
+      }),
+    });
+    const body = screen.getByRole('region', { name: 'Details' }).parentElement!;
+
+    // Preconditions: two groups hold values and three (signs, colours, deities) hold none.
+    expect(within(body).getByRole('heading', { name: 'Correspondences' })).toBeInTheDocument();
+    expect(within(body).getAllByRole('term')).toHaveLength(2);
+    const definitions = within(body).getAllByRole('definition');
+    expect(definitions).toHaveLength(2);
+    for (const definition of definitions) expect(definition.textContent?.trim()).not.toBe('');
+  });
+
+  // The side column's blocks either join Details' own section, a level beneath its h2, or stand
+  // beside it as h2s of their own: a level under a heading they do not sit beneath is a skip.
+  it.each(['Correspondences', 'Folk Names', 'Categories', 'Substitutes'])(
+    'heads the %s block a level beneath the section it sits in',
+    (name) => {
+      render(<IngredientEntry detail={detail({ variants: [] })} hrefOf={hrefOf} />);
+      const details = screen.getByRole('region', { name: 'Details' });
+
+      // Precondition: Details is the body's h2, and the block's heading is drawn.
+      expect(within(details).getByRole('heading', { level: 2, name: 'Details' })).toBeVisible();
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+
+      const beneathDetails = within(details).queryByRole('heading', { name, level: 3 });
+      const besideDetails = screen.queryByRole('heading', { name, level: 2 });
+      expect(beneathDetails ?? besideDetails).not.toBeNull();
+    },
+  );
+
+  describe("a deity's card", () => {
+    it('draws a deity with no other names, and every value of the other four rows, as plain text with no control and no tip, since one ingredient is its only source', () => {
+      renderEntry({
+        detail: detail({
+          entry: entryRow({ zodiacSigns: ['Fixture Sign'], colors: ['blue'] }),
+          deities: [
+            { name: 'Testis', tradition: 'Fixture Pantheon', otherNames: [] },
+            { name: 'Mockis', tradition: null, otherNames: ['Mockon'] },
+          ],
+        }),
+      });
+      const definitions = screen.getAllByRole('definition');
+
+      for (const text of ['Fire', 'Fixture Moon', 'Fixture Sign', 'Blue']) {
+        const value = definitions.find((definition) => definition.textContent === text);
+        expect(value, text).toBeDefined();
+        if (!value) continue;
+        expect(within(value).queryAllByRole('button')).toHaveLength(0);
+        expect(within(value).queryAllByRole('tooltip', { hidden: true })).toHaveLength(0);
+      }
+      // The row's one control is the deity with other names, so Testis is plain by its own lack of them.
+      expect(
+        within(deitiesRow())
+          .getAllByRole('button')
+          .map((button) => button.textContent),
+      ).toEqual(['Mockis']);
+      expect(deitiesRow()).toHaveTextContent(/Testis \(Fixture Pantheon\)/);
+    });
+
+    it('opens, for a deity with other names, a card of its tradition, its name and each other name under Also Called, with no Given By', () => {
+      renderEntry({ detail: detail({ deities: [NAMED_DEITY] }) });
+      expectNamedDeityCard();
+    });
+
+    it('describes the deity by its closed card, for a screen reader', () => {
+      renderEntry({ detail: detail({ deities: [NAMED_DEITY] }) });
+      const fixtura = namedDeityButton();
+
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      for (const part of ['Fixture Pantheon', 'Fixtra', 'Testura']) {
+        expect(fixtura).toHaveAccessibleDescription(expect.stringContaining(part));
+      }
+    });
+
+    it('keeps the card open after a press, and closes it on a second press, a press outside, Escape or leaving the control', () => {
+      renderEntry({ detail: detail({ deities: [NAMED_DEITY] }) });
+      const fixtura = namedDeityButton();
+      const open = () => {
+        press(fixtura);
+        expect(screen.getByRole('tooltip')).toBeInTheDocument();
+      };
+
+      open();
+      fireEvent.click(fixtura);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+
+      open();
+      fireEvent.pointerDown(document.body);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+
+      open();
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(screen.queryByRole('tooltip')).toBeNull();
+
+      open();
+      act(() => fixtura.blur());
+      expect(screen.queryByRole('tooltip')).toBeNull();
+    });
   });
 
   it('links a linked substitute to its page, naming the form a form link names, and leaves a typed one as text', () => {
@@ -463,24 +568,85 @@ describe('IngredientEntry', () => {
     expect(within(substitutes).queryAllByRole('link')).toHaveLength(0);
   });
 
-  it('links the disclaimer beside the safety notes of the details and of every form, notes or none', () => {
-    const { container } = renderEntry();
+  describe('the disclaimer', () => {
+    const disclaimers = (scope: HTMLElement = document.body) =>
+      within(scope).queryAllByRole('link', { name: 'Read the Disclaimer' });
+    const cautions = () => screen.queryAllByRole('region', { name: 'Caution' });
 
-    // Preconditions: the ingredient and the root form carry no notes, the oil does.
-    expect(detail().entry.safetyNotes).toBeNull();
-    const details = screen.getByRole('region', { name: 'Details' });
-    expect(within(details).queryByRole('region', { name: 'Caution' })).not.toBeInTheDocument();
-    const root = container.querySelector('#form-testroot') as HTMLElement;
-    const oil = container.querySelector('#form-testoil') as HTMLElement;
-    expect(within(root).queryByRole('region', { name: 'Caution' })).not.toBeInTheDocument();
-    expect(within(oil).getByRole('region', { name: 'Caution' })).toBeInTheDocument();
+    it('shows once on a page with no caution block, and in no form', () => {
+      const { container } = renderEntry({
+        detail: detail({ variants: [variantRow('testroot'), variantRow('testoil')] }),
+      });
 
-    for (const section of [details, root, oil]) {
-      expect(within(section).getByRole('link', { name: 'Read the Disclaimer' })).toHaveAttribute(
-        'href',
-        '/disclaimer',
-      );
-    }
+      // Preconditions: neither the ingredient nor any form carries a caution, and both forms are drawn.
+      expect(cautions()).toHaveLength(0);
+      const root = container.querySelector('#form-testroot') as HTMLElement;
+      const oil = container.querySelector('#form-testoil') as HTMLElement;
+      expect(root).toHaveRole('region');
+      expect(oil).toHaveRole('region');
+
+      expect(disclaimers()).toHaveLength(1);
+      expect(disclaimers()[0]).toHaveAttribute('href', '/disclaimer');
+      expect(disclaimers(root)).toHaveLength(0);
+      expect(disclaimers(oil)).toHaveLength(0);
+    });
+
+    it('shows once in the details and once beside a form’s caution, and not in a form without one', () => {
+      const { container } = renderEntry();
+
+      // Preconditions: the ingredient and the root form carry no notes, the oil does.
+      expect(detail().entry.safetyNotes).toBeNull();
+      const root = container.querySelector('#form-testroot') as HTMLElement;
+      const oil = container.querySelector('#form-testoil') as HTMLElement;
+      expect(within(root).queryByRole('region', { name: 'Caution' })).not.toBeInTheDocument();
+      expect(within(oil).getByRole('region', { name: 'Caution' })).toBeInTheDocument();
+      expect(cautions()).toHaveLength(1);
+
+      expect(disclaimers()).toHaveLength(2);
+      expect(disclaimers(screen.getByRole('region', { name: 'Details' }))).toHaveLength(1);
+      expect(disclaimers(oil)).toHaveLength(1);
+      expect(disclaimers(root)).toHaveLength(0);
+    });
+
+    it('shows exactly once in the details and once in each form that has a caution', () => {
+      const { container } = renderEntry({
+        detail: detail({
+          entry: entryRow({ safetyNotes: 'Fixture caution.' }),
+          variants: [
+            variantRow('testroot', { safetyNotes: 'Fixture root caution.' }),
+            variantRow('testoil', { safetyNotes: 'Fixture oil caution.' }),
+          ],
+        }),
+      });
+
+      // Precondition: three caution blocks, the details' and one in each form.
+      expect(cautions()).toHaveLength(3);
+
+      expect(disclaimers()).toHaveLength(3);
+      expect(disclaimers(screen.getByRole('region', { name: 'Details' }))).toHaveLength(1);
+      for (const slug of ['testroot', 'testoil']) {
+        expect(disclaimers(container.querySelector(`#form-${slug}`) as HTMLElement)).toHaveLength(
+          1,
+        );
+      }
+    });
+
+    it('shows once, inside the details, when only the details carry the caution block', () => {
+      renderEntry({
+        detail: detail({
+          entry: entryRow({ safetyNotes: 'Fixture caution.' }),
+          variants: [variantRow('testroot')],
+        }),
+      });
+
+      // Precondition: the one caution block is the details'.
+      const details = screen.getByRole('region', { name: 'Details' });
+      expect(within(details).getByRole('region', { name: 'Caution' })).toBeInTheDocument();
+      expect(cautions()).toHaveLength(1);
+
+      expect(disclaimers()).toHaveLength(1);
+      expect(disclaimers(details)).toHaveLength(1);
+    });
   });
 
   it('gives each form a section anchored on its slug, headed by the form, after the details', () => {
@@ -1070,9 +1236,11 @@ describe('IngredientEntry edit', () => {
 
   it('opens the dialog on a press of Edit, over a status, while the page with the form is on its way', async () => {
     render(
-      <Navigating push={router.push}>
-        <IngredientEntry detail={detail()} hrefOf={hrefOf} edit={edit()} />
-      </Navigating>,
+      <StatusRegionProvider>
+        <Navigating push={router.push}>
+          <IngredientEntry detail={detail()} hrefOf={hrefOf} edit={edit()} />
+        </Navigating>
+      </StatusRegionProvider>,
     );
     expect(dialog()).not.toBeInTheDocument();
 
@@ -1081,7 +1249,7 @@ describe('IngredientEntry edit', () => {
     });
 
     expect(router.push).toHaveBeenCalledWith(`${PUBLIC}?edit`, { scroll: false });
-    expect(within(dialog()!).getByRole('status')).toBeInTheDocument();
+    expect(statusRegion(dialog()!)).toHaveTextContent('Loading');
     expect(screen.queryByRole('form', { name: 'Fixture Form' })).not.toBeInTheDocument();
   });
 
@@ -1266,7 +1434,8 @@ describe('IngredientEntry on a coven page', () => {
     expect(screen.queryByText('Testwort', { exact: true })).not.toBeInTheDocument();
     expect(screen.getByText('A fixture herb.')).toBeInTheDocument();
     expect(rowOf('Elements')).toBe('Water');
-    expect(rowOf('Celestial Bodies')).not.toBe('Fixture Moon');
+    // The emptied group is left out, not drawn as an empty line.
+    expect(screen.queryByText('Celestial Bodies', { selector: 'dt' })).not.toBeInTheDocument();
     expect(screen.queryByText('Fixture Moon')).not.toBeInTheDocument();
     // Annotated stands in place of Compendium; the next test is the precondition (held and unannotated shows Compendium).
     expect(screen.getByRole('button', { name: 'Annotated' })).toBeInTheDocument();
@@ -1402,8 +1571,10 @@ describe('IngredientEntry stock', () => {
 
     const headings = screen
       .getAllByRole('heading', { level: 2 })
-      .map((heading) => heading.textContent);
-    expect(headings.slice(0, 3)).toEqual(['Stock', 'Details', 'Forms']);
+      .map((heading) => heading.textContent)
+      // The side column's blocks are h2s too; the sections are what is ordered here.
+      .filter((text) => ['Stock', 'Details', 'Forms'].includes(text ?? ''));
+    expect(headings).toEqual(['Stock', 'Details', 'Forms']);
 
     const nav = screen.getByRole('navigation', { name: 'On This Page' });
     expect(

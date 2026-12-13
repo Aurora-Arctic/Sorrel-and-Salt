@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ShellFrame } from '../../../.storybook/shell-frame';
 import Backdrop from '../Backdrop';
 import ErrorPage from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Pages / Error Page',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const notFound = (
   <ErrorPage title="Page Not Found" reason="There is nothing at this address.">

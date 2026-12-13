@@ -4,6 +4,20 @@
 @use 'sass:string';
 @use './variables' as *;
 
+// The line height each heading level is set at, beside the size $heading-sizes gives it.
+$heading-line-heights: (
+  1: 1.1,
+  2: 1.15,
+  3: 1.2,
+  4: 1.25,
+);
+
+// A heading level's size and line height together, so a component that draws a level on another element sets both.
+@mixin heading-level($level) {
+  font-size: heading-size($level);
+  line-height: map.get($heading-line-heights, $level);
+}
+
 // The breakpoints. Each owns its `@media` condition once; a stylesheet never writes a width query itself
 // (tests/guards/breakpoints.test.ts). `above-` is the edge plus 0.01rem, so a width is on exactly one side.
 @mixin width-from($width) {
@@ -404,7 +418,7 @@
   @if $state == full {
     @include chip-wash($color);
   } @else if $state == quiet {
-    // Only the card's +N control wears it; a category is always full.
+    // Uncoloured, for what is not a category: the card's +N control and a deity's other names. A category is always full.
     background-color: transparent;
     border-color: $hairline;
     color: $text-primary;
@@ -807,6 +821,31 @@
   @include tip-bubble;
 }
 
+// A lifted card in place of the tip's tint, for a tip that is read rather than glanced at, so it takes the body's colours.
+@mixin tip-card($layer: 1) {
+  box-sizing: content-box;
+  @include tip-above($layer);
+
+  padding: space(3);
+  border-color: $hairline;
+  border-radius: radius('control');
+  background-color: $surface-card;
+  box-shadow: $shadow-floating;
+  color: $text-primary;
+  font-size: type-size('small');
+  font-weight: 400;
+}
+
+// The card's title, in the heading face.
+@mixin tip-card-title {
+  display: block;
+  margin-block-end: space(1);
+  font-family: $font-heading;
+  font-size: type-size('title');
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 // Clipped so no dot leads or ends a line. `$item` is the class of its direct children (claude-docs/styling.md, "Dotted lists").
 @mixin dotted-row($item, $gap: space(5), $dot: space(1)) {
   --dots-gap: #{$gap};
@@ -945,7 +984,10 @@
   z-index: $layer;
   // The hairline is an inset shadow, not a border: a collapsed border is the table's to paint, so it would stay where the cell began
   // while the scrolling columns slide over it.
-  box-shadow: inset 1px 0 0 $hairline;
+  // The soft shade beside it shows the columns slide under this one, so a heading cut by it reads as scrolled, not clipped.
+  box-shadow:
+    inset 1px 0 0 $hairline,
+    $shadow-edge;
   background-color: $surface-page;
 
   // The shadow is dropped, so a line drawn at the cell's start edge travels with the sticky cell
@@ -1014,6 +1056,33 @@
       box-shadow:
         inset 1px 0 0 $secondary,
         inset 0 -1px 0 $secondary;
+    }
+  }
+}
+
+// Grows a control's hit area to at least $size (WCAG 2.5.8, 24px) by padding, on the axis whose content measure is given:
+// $content-inline and $content-block are the length of what is inside (`1lh` for a line of text, a rem for a mark). $edge is the
+// border each side adds and $floor the padding it keeps at least. $pull takes the growth back out of the layout with an
+// equal negative margin, for a control that sits in a line of text or beside a field and must not move its neighbours.
+// `min-*-size` catches a sub-pixel shortfall (23.98px) that the padding alone leaves.
+@mixin target-size(
+  $content-inline: null,
+  $content-block: null,
+  $size: $icon-size,
+  $edge: 0px,
+  $floor: 0px,
+  $pull: false
+) {
+  @each $axis, $content in (inline: $content-inline, block: $content-block) {
+    @if $content {
+      $grow: string.unquote('max(#{$floor}, calc((#{$size} - #{$content} - #{2 * $edge}) / 2))');
+
+      padding-#{$axis}: $grow;
+      min-#{$axis}-size: $size;
+
+      @if $pull {
+        margin-#{$axis}: calc(#{$grow} * -1);
+      }
     }
   }
 }
@@ -1159,6 +1228,7 @@
   --focus-ring-tab-strength: #{$focus-ring-strength};
   --shadow-elevated: 0 20px 45px #{$shadow-dark};
   --shadow-floating: 0 2px 8px #{$shadow-dark};
+  --shadow-edge: -6px 0 8px -3px #{$shadow-dark};
   --shadow-lifted: 0 8px 20px #{$shadow-dark};
   --surface-card-hover: #{$soot-lifted};
   --drawer-slot: #{$drawer-slot-dark};
@@ -1176,6 +1246,15 @@
   --preview-ember-core: #{$preview-ember-core-dark};
   --preview-ember-char: #{$preview-ember-char-dark};
   --preview-ash: #{$preview-ash-dark};
+  --preview-ash-edge: #{$preview-ash-edge-dark};
+  --preview-ember-glow: #{$preview-ember-glow-dark};
+  --preview-ember-halo: #{$preview-ember-halo-dark};
+  --preview-heat-line: #{$preview-heat-line-dark};
+  --preview-char: #{$preview-char-dark};
+  --preview-char-line: #{$preview-char-line-dark};
+  --preview-scorch: #{$preview-scorch-dark};
+  --preview-heat-near: #{$preview-heat-near-dark};
+  --preview-heat-far: #{$preview-heat-far-dark};
   --dismiss-ink: #{$dismiss-ink-dark};
   --card-more-ink: #{$card-more-ink-dark};
   --list-marker-ink: #{$list-marker-ink-dark};
@@ -1216,6 +1295,7 @@
   --focus-ring-tab-strength: #{$focus-ring-tab-strength-light};
   --shadow-elevated: 0 20px 45px #{$shadow-light};
   --shadow-floating: 0 2px 8px #{$shadow-light};
+  --shadow-edge: -6px 0 8px -3px #{$shadow-light};
   --shadow-lifted: 0 8px 20px #{$shadow-light};
   --surface-card-hover: #{$parchment-lifted};
   --drawer-slot: #{$drawer-slot-light};
@@ -1233,6 +1313,15 @@
   --preview-ember-core: #{$preview-ember-core-light};
   --preview-ember-char: #{$preview-ember-char-light};
   --preview-ash: #{$preview-ash-light};
+  --preview-ash-edge: #{$preview-ash-edge-light};
+  --preview-ember-glow: #{$preview-ember-glow-light};
+  --preview-ember-halo: #{$preview-ember-halo-light};
+  --preview-heat-line: #{$preview-heat-line-light};
+  --preview-char: #{$preview-char-light};
+  --preview-char-line: #{$preview-char-line-light};
+  --preview-scorch: #{$preview-scorch-light};
+  --preview-heat-near: #{$preview-heat-near-light};
+  --preview-heat-far: #{$preview-heat-far-light};
   --dismiss-ink: var(--text-primary);
   --card-more-ink: #{$iron-gall};
   --list-marker-ink: #{$iron-gall};

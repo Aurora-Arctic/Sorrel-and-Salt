@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { GENERIC_LINK_ERROR, linkErrorMessage } from '../../lib/sign-in';
 import { hangAuth, refuseAuth } from '../../../.storybook/mock-api';
@@ -9,13 +9,13 @@ import PageNav from '../PageNav';
 import ReceivedInvitations from '../ReceivedInvitations';
 import SignInMethods from '.';
 import type { LinkedAccount, ProviderId } from '../../lib/types';
-import type { SignInMethodsProps } from './types';
+import type { StoryProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Sign In / Sign-In Methods',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ALL_PROVIDERS: readonly ProviderId[] = ['discord', 'google', 'facebook', 'microsoft'];
 const DISCORD: LinkedAccount = { id: 'a-discord', providerId: 'discord' };
@@ -34,9 +34,6 @@ const Section = ({ id, children }: { id?: string; children: ReactNode }) => (
     {children}
   </section>
 );
-
-type StoryProps = Omit<SignInMethodsProps, 'passwordHeld' | 'passkeyCount'> &
-  Partial<SignInMethodsProps>;
 
 const withDefaults = (props: StoryProps) => ({
   passwordHeld: true,

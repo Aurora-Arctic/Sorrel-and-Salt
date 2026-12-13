@@ -32,7 +32,9 @@ references:
       - nomenclature
   - source: cunningham-herbs
     locator: under "Deerstongue"; p. 266
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Liatris odoratissima
+    resolvedBy: gbif-liatris-odoratissima
     supports:
       - elements
       - celestialBodies
@@ -41,8 +43,8 @@ references:
       - description
       - safetyNotes
   - source: kynes-plants
-    locator: under "Deer's Tongue"
-    nameBasis: unaudited
+    locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+    nameBasis: stated
     supports:
       - canonicalName
       - nomenclature
@@ -54,7 +56,9 @@ references:
       - description
       - safetyNotes
   - source: grieve-deer-s-tongue
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: Liatris odoratissima
+    resolvedBy: gbif-liatris-odoratissima
     supports:
       - folkNames
       - description
@@ -62,12 +66,14 @@ variants:
   - form: Leaf
     references:
       - source: grieve-deer-s-tongue
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: Liatris odoratissima
+        resolvedBy: gbif-liatris-odoratissima
         supports:
           - form
       - source: kynes-plants
-        locator: under "Deer's Tongue"
-        nameBasis: unaudited
+        locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+        nameBasis: stated
         supports:
           - form
   - form: Seed
@@ -76,15 +82,14 @@ variants:
       - Love
     references:
       - source: kynes-plants
-        locator: under "Deer's Tongue"
-        nameBasis: unaudited
+        locator: under "Deer's Tongue" (Carphephorus odoratissimus)
+        nameBasis: stated
         supports:
           - form
           - description
           - categories
-seedUpdate: 7ffc8d576e3d1e1d48b15e8a3e2daefa2767a36372aae84046a837f81d477986
 ---
 
 # Deer's Tongue
 
-Deer's tongue is a perennial composite of North America, standing three to five feet tall on purplish-brown stems that branch towards the top. Its basal leaves are fleshy, smooth and shaped like a spatula or a tongue, while those higher on the stem are oval and clasp it at the base, and small clusters of purple flowers open on the branching stems. Bruised, the plant smells of vanilla, which accounts for its folk names vanilla leaf and wild vanilla; Grieve put the scent down largely to coumarin, which can be seen as crystals on the upper face of the leaves. Grieve also notes that it was grown in England and that the leaves were used to flavour tobacco. The Cherokee, Creek and Choctaw used it in just that way, adding it to tobacco or using it to soften the harshness of smoking mixtures, and the Cherokee also used it to clear the mind and to keep evil spirits away. In magic, Cunningham and Kynes both give it to Mars and to fire. Cunningham makes it a herb of lust and psychic power: worn, carried or sprinkled on the bed it attracts men, and worn it aids the psychic powers. Kynes adds love and protection, and scatters the dried leaves on an altar or table to strengthen any kind of psychic work.
+Deer's tongue is a perennial composite of North America, standing three to five feet tall on purplish-brown stems that branch towards the top. Its basal leaves are fleshy, smooth, and shaped like a spatula or a tongue, while those higher on the stem are oval and clasp it at the base, and small clusters of purple flowers open on the branching stems. Bruised, the plant smells of vanilla, which accounts for its folk names vanilla leaf and wild vanilla; Grieve put the scent down largely to coumarin, which can be seen as crystals on the upper face of the leaves. Grieve also notes that it was grown in England and that the leaves were used to flavour tobacco. The Cherokee, Creek, and Choctaw used it in just that way, adding it to tobacco or using it to soften the harshness of smoking mixtures, and the Cherokee also used it to clear the mind and to keep evil spirits away. In magic, Cunningham and Kynes both give it to Mars and to fire. Cunningham makes it a herb of lust and psychic power: worn, carried, or sprinkled on the bed it attracts men, and worn it aids the psychic powers. Kynes adds love and protection, and scatters the dried leaves on an altar or table to strengthen any kind of psychic work.

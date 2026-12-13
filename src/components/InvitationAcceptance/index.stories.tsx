@@ -1,17 +1,17 @@
 import type { Route } from 'next';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { AcceptInvitationDocument } from '@/gql/graphql';
 import { answerMutation, refusal } from '../../../.storybook/mock-api';
 import { usePressOnMount } from '../../../.storybook/press';
 import InvitationAcceptance from '.';
 import type { InvitationAcceptanceProps } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Pages / Invitation Acceptance',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const Page = (props: InvitationAcceptanceProps) => (
   <main className="page-frame page-frame--narrow">
@@ -27,19 +27,19 @@ const COVEN_LANDING = '/coven/fixture-coven' as Route;
 // The service's own sentences, copied because a story cannot import a server-only module.
 // Keep in step with INVITATION_REFUSAL_MESSAGES in modules/identity/services/invitation-acceptance.ts.
 const INVALID =
-  "This invitation link isn't valid. Check that you opened the whole link from the email.";
+  'This invitation link is not valid. Check that you opened the whole link from the email.';
 const ACCEPTED = 'This invitation has already been accepted.';
 const REVOKED = 'This invitation was withdrawn. Ask whoever sent it for a new one.';
 const EXPIRED = 'This invitation has expired. Ask whoever sent it for a new one.';
 const DECLINED =
   'This invitation was declined. If you change your mind, ask whoever sent it for a new one.';
-const CLOSED = "The coven this invitation was for has been deleted, so it can't be accepted.";
+const CLOSED = 'The coven this invitation was for has been deleted, so it cannot be accepted.';
 const DIFFERENT_ADDRESS =
   'This invitation was sent to a different email address. Sign in with the account that uses that address.';
 const UNVERIFIED =
-  "Your email address isn't confirmed yet. Confirm it, then open this link again to accept.";
+  'Your email address is not confirmed yet. Confirm it, then open this link again to accept.';
 const PAUSED =
-  "Keeper changes are paused, so this invitation can't be accepted until they are resumed.";
+  'Keeper changes are paused, so this invitation cannot be accepted until they are resumed.';
 
 const SignedOutView = () => (
   <Page status="signed-out" lead="sign-in" next={INVITATION} configured={PROVIDERS} />

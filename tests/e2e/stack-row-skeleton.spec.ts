@@ -3,10 +3,11 @@ import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAs, signInAgainAs } from './session';
 import { seedCoven, withSql } from './stories/coven-ingredients';
-import type { Coven } from './stories/coven-ingredients';
+
 import { holdServerAnswers } from './hold-server-answers';
 import { hydrated } from './waits';
 import { PHONE_WIDTH } from './breakpoints';
+import type { Coven } from './stories/types';
 
 // At phone width a table's rows are cards, and a table on its way draws each row as one block in the
 // card's frame, as tall as that list's real stacked row (claude-docs/loading.md).

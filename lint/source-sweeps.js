@@ -43,7 +43,7 @@ function children(node) {
   return out;
 }
 
-function* walk(node) {
+export function* walk(node) {
   yield node;
   for (const child of children(node)) yield* walk(child);
 }
@@ -325,6 +325,8 @@ export const rules = {
         'a list filter that applies as it changes: nothing typed waits on a Save',
       'src/components/IngredientForm/reference-panel.tsx':
         'a panel inside IngredientForm, which it tells of its changes (`useReportPanelChanges`) and whose guard holds them',
+      'src/components/DocumentEditor/title-form.tsx':
+        'a form inside DocumentEditor, which it tells of its changes (`onDirtyChange`) and whose guard holds them',
       'src/components/IngredientEntry/coven-choice.tsx':
         'a single select inside a confirmation, a form only because SelectField is react-hook-form’s; nothing is submitted through it',
       'src/components/SpellBuilder/skeleton.tsx':
@@ -714,6 +716,66 @@ export const rules = {
     },
   },
 
+  // A zod array carries a .max(LIMIT), so no input list is unbounded. The seed's own schemas read files in the repository, not requests.
+  'zod-arrays-have-max': {
+    create: (context) => {
+      const file = fileOf(context);
+      if (
+        !isComponentFile(file, { ts: true }) ||
+        file.startsWith('src/gql/') ||
+        file.startsWith('src/db/seed/')
+      )
+        return {};
+      let zod = false;
+      const arrays = [];
+      const rootedAtZ = (expression) => {
+        let current = expression;
+        while (current.type === 'MemberExpression' || current.type === 'CallExpression') {
+          current = current.type === 'MemberExpression' ? current.object : current.callee;
+        }
+        return current.type === 'Identifier' && current.name === 'z';
+      };
+      const hasMax = (call) => {
+        let current = call;
+        for (;;) {
+          const member = current.parent;
+          if (member?.type !== 'MemberExpression' || member.object !== current) return false;
+          const outer = member.parent;
+          if (outer?.type !== 'CallExpression' || outer.callee !== member) return false;
+          if (!member.computed && member.property.name === 'max') return true;
+          current = outer;
+        }
+      };
+      return {
+        ImportDeclaration(node) {
+          if (node.source.value === 'zod') zod = true;
+        },
+        CallExpression(node) {
+          const { callee } = node;
+          if (
+            callee.type !== 'MemberExpression' ||
+            callee.computed ||
+            callee.property.name !== 'array' ||
+            // A bare `.array()` on a schema constant is a zod array too: only a zod method takes none.
+            !(rootedAtZ(callee.object) || node.arguments.length === 0)
+          )
+            return;
+          if (!hasMax(node)) arrays.push(node);
+        },
+        'Program:exit'() {
+          if (!zod) return;
+          for (const node of arrays) {
+            context.report({
+              node,
+              message:
+                'Give a zod array a .max(LIMIT) with a named constant, so no input list is unbounded',
+            });
+          }
+        },
+      };
+    },
+  },
+
   // A length limit is soft: Field's limit prop shows a count and the schema refuses past it, because a hard maxLength silently cuts
   // pasted text (R4). Only a fixed-length code, where an extra character is always a typo, keeps one.
   'no-max-length-attribute': {
@@ -793,6 +855,48 @@ export const rules = {
     },
   },
 
+  // A Delete is the delete icon (`BinButton`), never a text button; Delete Coven is a named red control and stays text
+  // (.claude/rules/components.md, "Destructive controls"). Reads the first words of a `btn` element's text or `label`.
+  'delete-is-the-bin': {
+    create: (context) => {
+      const file = fileOf(context);
+      if (!isComponentFile(file) || !file.startsWith('src/components/')) return {};
+      const firstText = (element) => {
+        for (const child of element.children) {
+          if (child.type === 'JSXText') {
+            if (child.value.trim() !== '') return child.value.trim();
+          } else if (child.type === 'JSXExpressionContainer') {
+            const { expression } = child;
+            if (expression.type === 'Literal' && typeof expression.value === 'string') {
+              return expression.value.trim();
+            }
+            if (expression.type === 'TemplateLiteral')
+              return expression.quasis[0].value.cooked.trim();
+            return '';
+          } else {
+            return '';
+          }
+        }
+        return '';
+      };
+      return {
+        JSXElement(node) {
+          const opening = node.openingElement;
+          const classes = literalValue(jsxAttribute(opening, 'className'));
+          if (typeof classes !== 'string' || !/(^|\s)btn(\s|-|$)/.test(classes)) return;
+          const label = literalValue(jsxAttribute(opening, 'label'));
+          const text = typeof label === 'string' ? label.trim() : firstText(node);
+          if (!/^Delete\b/.test(text) || /^Delete Coven\b/.test(text)) return;
+          context.report({
+            node: opening,
+            message:
+              'A Delete is the delete icon: use BinButton from @/components/IconTip, not a text button (MC.19, .claude/rules/components.md "Destructive controls")',
+          });
+        },
+      };
+    },
+  },
+
   // A class name is joined by `cx` (src/lib/class-names.ts), not by `.filter(Boolean).join(' ')` or a `className` added by a
   // ternary. Two shapes only: the same join building an id list or a sentence, and a template with an optional part, are other jobs.
   'class-names-joined-through-cx': {
@@ -859,6 +963,104 @@ export const rules = {
             node,
             message: 'Add a className with cx from @/lib/class-names, not by a ternary',
           });
+        },
+      };
+    },
+  },
+
+  // A date or time is printed only by a formatter in `src/lib/utc.ts`, so its zone and its pattern are one edit.
+  'dates-format-through-utc': {
+    create: (context) => {
+      const file = fileOf(context);
+      if (!/^src\/.*\.tsx?$/.test(file) || file === 'src/lib/utc.ts') return {};
+      const message =
+        'Dates and times format only through `src/lib/utc.ts`: call one of its formatters, or add the form there.';
+      const ALWAYS_DATE = new Set([
+        'toLocaleDateString',
+        'toLocaleTimeString',
+        'toUTCString',
+        'toDateString',
+        'toTimeString',
+      ]);
+      const DATE_OPTIONS = new Set([
+        'dateStyle',
+        'timeStyle',
+        'day',
+        'month',
+        'year',
+        'hour',
+        'minute',
+        'second',
+        'weekday',
+        'era',
+        'timeZone',
+        'timeZoneName',
+        'hour12',
+        'hourCycle',
+        'fractionalSecondDigits',
+        'dayPeriod',
+      ]);
+      const methodOf = (call) =>
+        call.callee?.type === 'MemberExpression' && !call.callee.computed
+          ? call.callee.property?.name
+          : undefined;
+      const isNewDate = (node) =>
+        node?.type === 'NewExpression' &&
+        node.callee.type === 'Identifier' &&
+        node.callee.name === 'Date';
+      const isIntl = (callee, name) =>
+        callee.type === 'MemberExpression' &&
+        callee.object.type === 'Identifier' &&
+        callee.object.name === 'Intl' &&
+        callee.property.name === name;
+      const hasDateOption = (arg) =>
+        arg?.type === 'ObjectExpression' &&
+        arg.properties.some(
+          (property) =>
+            property.type === 'Property' &&
+            (property.key.name ?? property.key.value) !== undefined &&
+            DATE_OPTIONS.has(property.key.name ?? property.key.value),
+        );
+      const isMonthPlusOne = (node) =>
+        node.operator === '+' &&
+        node.right.type === 'Literal' &&
+        node.right.value === 1 &&
+        node.left.type === 'CallExpression' &&
+        (methodOf(node.left) === 'getMonth' || methodOf(node.left) === 'getUTCMonth');
+      const takesMonthNumber = (parent) =>
+        parent?.type === 'NewExpression'
+          ? isNewDate(parent)
+          : parent?.type === 'CallExpression' &&
+            (['setMonth', 'setUTCMonth'].includes(methodOf(parent)) ||
+              (parent.callee.type === 'MemberExpression' &&
+                parent.callee.object.name === 'Date' &&
+                methodOf(parent) === 'UTC'));
+      const report = (node) => context.report({ node, message });
+      const reportIntl = (node) => {
+        if (isIntl(node.callee, 'DateTimeFormat') || isIntl(node.callee, 'RelativeTimeFormat')) {
+          report(node);
+        }
+      };
+      return {
+        CallExpression(node) {
+          // Both `Intl` formatters also work when called without `new`.
+          reportIntl(node);
+          const method = methodOf(node);
+          if (ALWAYS_DATE.has(method)) return report(node);
+          if (method === 'toLocaleString') {
+            if (isNewDate(node.callee.object) || node.arguments.some(hasDateOption)) {
+              report(node);
+            }
+            return;
+          }
+          if (['slice', 'substring', 'split'].includes(method)) {
+            const inner = node.callee.object;
+            if (inner.type === 'CallExpression' && methodOf(inner) === 'toISOString') report(node);
+          }
+        },
+        NewExpression: reportIntl,
+        BinaryExpression(node) {
+          if (isMonthPlusOne(node) && !takesMonthNumber(node.parent)) report(node);
         },
       };
     },

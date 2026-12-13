@@ -1,5 +1,13 @@
+import type { UseFormReturn, Path } from 'react-hook-form';
+import type { DiscardGuard } from '../Modal/types';
+import type { ValidationIssue } from '../../lib/types';
+
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+
+import type { DateFieldProps } from '../DateField/types';
+
 import type { AutoFill, HTMLInputTypeAttribute, ReactNode, RefObject } from 'react';
-import type { FieldMask } from '../../lib/formats';
+import type { FieldMask } from '../../lib/types';
 import type { FieldPath, FieldValues } from 'react-hook-form';
 import type { ComboboxOption, ComboboxQualifier, Suggestions } from '../Combobox/types';
 
@@ -382,6 +390,99 @@ export interface SuggestFieldProps<O extends ComboboxOption = ComboboxOption> ex
   offerTyped?: boolean;
   typedIcon?: ReactNode;
   after?: ReactNode;
+  /** A soft limit in characters, as on a text field. */
+  limit?: number;
   autoCapitalize?: AutoCapitalize;
   enterKeyHint?: EnterKeyHint;
+}
+
+export type CodeFieldProps = Omit<
+  PlainTextFieldProps,
+  'type' | 'inputMode' | 'autoComplete' | 'spellCheck' | 'placeholder' | 'label'
+> & {
+  label?: string;
+};
+
+export type EmailFieldProps = Omit<PlainTextFieldProps, 'type' | 'format' | 'check' | 'label'> & {
+  label?: string;
+};
+
+export type Problem = { id: string; label: string; message: string };
+
+export interface Values {
+  name: string;
+  group: string;
+}
+
+export type ActionHandlers = { onCancel: () => void; onDelete: () => void; onSave: () => void };
+
+export type InUseArgs = ActionHandlers & {
+  status: 'editing' | 'saving' | 'saved' | 'cancelled' | 'deleted';
+};
+
+export interface SummaryValues {
+  name: string;
+  email: string;
+}
+
+export type Deletion = 'backward' | 'forward' | null;
+
+export interface MaskEdit {
+  /** What the control held before this edit. */
+  previous: string;
+  /** What it holds now, before the mask has touched it. */
+  text: string;
+  /** The caret in `text`. */
+  caret: number;
+  deletion: Deletion;
+}
+
+export interface MaskedText {
+  value: string;
+  caret: number;
+}
+
+export type DateShellProps = FieldProps &
+  Pick<DateFieldProps, 'value' | 'onChange' | 'min' | 'max' | 'disabled'> & {
+    action?: ReactNode;
+  };
+
+/** What both text fields hand the control: the props they build from the form or from state. */
+export type ControlAttributes = InputHTMLAttributes<HTMLInputElement> &
+  TextareaHTMLAttributes<HTMLTextAreaElement>;
+
+export interface EntityFormOptions<Values extends FieldValues> {
+  methods: UseFormReturn<Values>;
+  /** The form's own guard, called in the form so the leaving-guard lint rule sees it. */
+  discard: DiscardGuard;
+  save: (values: Values) => Promise<void>;
+  onDone: () => void;
+  /** The field a server issue belongs on, or undefined to say it at the top of the form. */
+  toField: (issue: ValidationIssue) => Path<Values> | undefined;
+  /** True while a question the form asks has the keyboard, so undo and redo stand down. */
+  asking?: boolean;
+  /** The sentence when the save got no usable answer; absent, `GENERIC_FAILURE`. A message the server sends still wins. */
+  fallback?: string;
+}
+
+export type ShownState = {
+  isSubmitted: boolean;
+  touchedFields: unknown;
+  edited?: ReadonlySet<string> | null;
+  /** The field holds no text. */
+  empty?: boolean;
+};
+
+export type PlainProblems<K extends string> = Partial<Record<K, string>>;
+
+export interface VisibilitySwitchProps {
+  noun: 'spell' | 'working';
+  label?: string;
+  brief?: boolean;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  /** Shut on: already shared and complete, so it cannot be made private again. */
+  sharedForGood?: boolean;
+  /** Shut off by a rule outside this item, said in this line instead of the usual one. */
+  heldPrivate?: string;
 }

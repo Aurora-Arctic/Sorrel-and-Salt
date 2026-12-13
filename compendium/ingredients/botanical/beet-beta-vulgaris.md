@@ -13,8 +13,8 @@ categories:
   - Love
 references:
   - source: cunningham-herbs
-    locator: under "Beet"
-    nameBasis: unaudited
+    locator: under "Beet" (Beta vulgaris)
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -24,12 +24,15 @@ references:
       - description
   - source: culpeper-herbal
     locator: under "Beets"
-    nameBasis: unaudited
+    nameBasis: resolved
+    headedAs: BEETS
+    resolvedBy: wikipedia-beta-vulgaris
     supports:
       - celestialBodies
       - description
   - source: grieve-beetroots
-    nameBasis: unaudited
+    locator: prints Beta vulgaris
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -46,12 +49,15 @@ variants:
       - yellow
     references:
       - source: grieve-beetroots
-        nameBasis: unaudited
+        locator: prints Beta vulgaris
+        nameBasis: stated
         supports:
           - form
       - source: culpeper-herbal
         locator: under "Beets"
-        nameBasis: unaudited
+        nameBasis: resolved
+        headedAs: BEETS
+        resolvedBy: wikipedia-beta-vulgaris
         supports:
           - form
           - colours
@@ -65,13 +71,14 @@ variants:
     safetyNotes: Cunningham marks large amounts of the leaf as not recommended for internal use. Beet greens are high in oxalate, which can contribute to kidney stones.
     references:
       - source: cunningham-herbs
-        locator: under "Beet"; p. 266
-        nameBasis: unaudited
+        locator: under "Beet" (Beta vulgaris); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
       - source: grieve-beetroots
-        nameBasis: unaudited
+        locator: prints Beta vulgaris
+        nameBasis: stated
         supports:
           - form
           - description
@@ -85,4 +92,4 @@ variants:
 
 # Beet
 
-Beet is a single species of the amaranth family that people have bred into several quite different crops: the red root vegetable called beetroot, the leafy chard, the sugar beet, and the mangelwurzel grown as cattle fodder. All descend from the sea beet, a wild plant of shorelines from western Europe and the Mediterranean to North Africa and western Asia. Usually grown as a biennial, it can reach about 120 centimetres, and the swollen roots of cultivated plants may be deep red, white or yellow. Its earliest written record comes from Mesopotamia in the eighth century BC; Romans gave the root for fevers and constipation, and Grieve records that the ancients presented it on silver to Apollo at Delphi. Jewish households serve it at Rosh Hashana, praying that their enemies depart, a pun on its Aramaic name. Culpeper treats the red and white sorts as two plants under different planets, putting the red beet under Saturn. In magic it is a love plant: Cunningham says a couple who eat from one beet will fall in love, and that its juice serves as an ink for love spells and as a stand-in for blood.
+Beet is a single species of the amaranth family that people have bred into several quite different crops: the red root vegetable called beetroot, the leafy chard, the sugar beet, and the mangelwurzel grown as cattle fodder. All descend from the sea beet, a wild plant of shorelines from western Europe and the Mediterranean to North Africa and western Asia. Usually grown as a biennial, it can reach about 120 centimetres, and the swollen roots of cultivated plants may be deep red, white, or yellow. Its earliest written record comes from Mesopotamia in the eighth century BC. Romans gave the root for fevers and constipation, and Grieve records that the ancients presented it on silver to Apollo at Delphi. Jewish households serve it at Rosh Hashana, praying that their enemies depart, a pun on its Aramaic name. Culpeper treats the red and white sorts as two plants under different planets, putting the red beet under Saturn. In magic it is a love plant: Cunningham says a couple who eat from one beet will fall in love, and that its juice serves as an ink for love spells and as a stand-in for blood.

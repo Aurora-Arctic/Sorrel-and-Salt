@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { maskError as yogaMaskError, type YogaServerOptions } from 'graphql-yoga';
 import {
   AccessPaused,
+  SecondFactorRequired,
   Forbidden,
   InUse,
   NotFound,
@@ -27,10 +28,11 @@ function extensionsFor(error: unknown): ErrorExtensions | null {
       http: { status: 429, headers: { 'Retry-After': String(error.retryAfterSeconds) } },
     };
   }
-  // These two before `Forbidden`, which each extends.
+  // These three before `Forbidden`, which each extends.
   if (error instanceof AccessPaused) {
     return { code: 'ACCESS_PAUSED', pausedUntil: error.until?.toISOString() ?? null };
   }
+  if (error instanceof SecondFactorRequired) return { code: 'SECOND_FACTOR_REQUIRED' };
   if (error instanceof InUse) return { code: 'IN_USE', heldBy: error.heldBy };
   if (error instanceof Forbidden) return { code: 'FORBIDDEN' };
   if (error instanceof NotFound) return { code: 'NOT_FOUND' };

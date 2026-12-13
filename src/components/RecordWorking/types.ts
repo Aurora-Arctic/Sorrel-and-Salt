@@ -1,3 +1,5 @@
+import type { WorkingDeductionPreviewQuery } from '../../gql/graphql';
+
 import type { StockDialogProps } from '../StockDialog/types';
 
 /** An ingredient step of the spell, named so a preview line can say which step it is about and draw its jar. */
@@ -79,3 +81,12 @@ export type RecordWorkingButtonProps = Omit<
 > & {
   spellName: string;
 };
+
+export type Plan = WorkingDeductionPreviewQuery['workingDeductionPreview'];
+
+export type Taken = Plan['deductions'][number];
+
+export type Skipped = Plan['warnings'][number];
+
+export type PreviewRow =
+  { step: WorkingStep; taken: Taken } | { step: WorkingStep; skipped: Skipped };

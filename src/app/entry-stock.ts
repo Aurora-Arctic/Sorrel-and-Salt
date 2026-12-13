@@ -2,7 +2,8 @@ import 'server-only';
 import type { StockData } from '@/components/StockDialog/types';
 import { stockDialogOf } from '@/app/coven-stock';
 import { getSession } from '@/lib/request-session';
-import { heldFormsOf, stockOf, variantsOf, type StockKey } from '@/modules/ingredients';
+import { heldFormsOf, stockOf, variantsOf } from '@/modules/ingredients';
+import type { StockAsk } from './types';
 
 // What Edit Stock in the compendium's three dots reads: the forms an entry comes in and the jars a
 // coven holds of it. Per viewer, so never inside the cached compendium read (rule 6); one call to each
@@ -10,9 +11,6 @@ import { heldFormsOf, stockOf, variantsOf, type StockKey } from '@/modules/ingre
 
 export const stockKey = (workspaceId: string, ingredientId: string): string =>
   `${workspaceId}:${ingredientId}`;
-
-/** A pair to read; own marks the coven's own entry, whose forms are read in that coven. */
-export type StockAsk = StockKey & { own?: boolean };
 
 /**
  * The stock for each (coven, entry) pair under `stockKey`; a pair the service refuses is left out,

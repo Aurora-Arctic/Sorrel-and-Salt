@@ -1,18 +1,18 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
+import { LIST_ITEM_MAX_LENGTH, TEXT_MAX_LENGTH, TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { type ReactElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useOnEachSubmit } from './on-submit';
 import { createPortal, flushSync } from 'react-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { graphql } from '@/lib/graphql-document';
-import type {
-  CompendiumIngredientInput,
-  CompendiumIngredientUpdateInput,
-  IngredientUpdateInput,
-} from '../../gql/graphql';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage, placeServerIssues } from '../../lib/graphql-failure';
+import {
+  failureMessage,
+  notDone,
+  placeServerIssues,
+  INGREDIENT_NOT_ADDED,
+  INGREDIENT_NOT_DELETED,
+} from '../../lib/graphql-failure';
 import BusyButton from '../BusyButton';
 import { BinButton } from '../IconTip';
 import { ConfirmQuestion, useModalHeaderNote } from '../Modal';
@@ -25,17 +25,13 @@ import {
   readMirror,
   useAutosave,
 } from '../../lib/autosave';
-import { GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
+import { fieldsRefused, GraphQLClientError, StaleWriteError } from '../../lib/graphql-client-error';
 import { useViewerId } from '../../lib/viewer-id';
 import SaveStatus, { RecoveryNotice } from '../SaveStatus';
 import { useSaveOnClose } from '../SpellBuilder/save-on-close';
 import { PanelChangesContext, usePanelChanges } from './panel-changes';
-import {
-  PromoteFolkNameQuestion,
-  usePromoteFolkName,
-  type PromotedIngredient,
-  type PromotedName,
-} from './promote';
+import { PromoteFolkNameQuestion, usePromoteFolkName } from './promote';
+import type { PromotedIngredient, PromotedName } from './types';
 import { PromoteIcon } from './icons';
 import { DeleteUsers } from './delete-users';
 import Notice from '../Notice';
@@ -43,7 +39,8 @@ import { SetCompendiumEntryReviewedDocument } from '../IngredientEntry/review-ma
 import { COMPENDIUM_EDIT_NOTICE } from './compendium-notice';
 import { NAMELESS_KIND, UNSETTLED_KIND } from '@/modules/ingredients/schema/ingredient-enums';
 import { CategoryField } from './categories';
-import { NameField, useDuplicateWarning } from './duplicates';
+import { NameField } from './duplicates';
+import { useDuplicateWarning } from './use-duplicate-warning';
 import { ReferencesField } from './references';
 import { CollapsibleSection, FoldAll } from '../CollapsibleSection';
 import type { SectionFold } from '../CollapsibleSection/types';
@@ -79,12 +76,12 @@ import type {
   IngredientFormInput,
   IngredientFormProps,
   IngredientFormValues,
-  IngredientSend,
   RedirectQuestion,
   RestoredVariant,
   SavedIngredient,
   SectionKey,
 } from './types';
+
 import {
   EMPTY_VALUES,
   SECTION_KEYS,
@@ -100,110 +97,16 @@ import {
   variantsWithErrors,
 } from './values';
 import { VariantsField, useVariantFolds } from './variants';
-import './index.scss';
 import ReviewRow from '../IngredientEntry/review-row';
 import ShownToggle from '../IngredientEntry/shown-toggle';
 import { reportLeaving } from '../../lib/navigation';
+import type { AutosaveValue } from './types';
+import { AddCupboardEntryDocument } from './documents';
+import { useIngredientWrites } from './use-ingredient-writes';
 
 // Every property of an ingredient, validated by the shared schema before the mutation is sent and by
 // the service after; an error lands beside the field its path names, or above them all. A coven's
 // ingredient or a compendium entry, new or edited (claude-docs/components/ingredient-form.md).
-
-const CreateWorkspaceIngredientDocument = graphql(`
-  mutation CreateWorkspaceIngredient($workspaceId: ID!, $input: IngredientInput!) {
-    createWorkspaceIngredient(workspaceId: $workspaceId, input: $input) {
-      id
-      name
-      slug
-      revision
-      stock(workspaceId: $workspaceId) {
-        quantityOnHand
-        unit
-        variant {
-          form
-        }
-      }
-    }
-  }
-`);
-
-const UpdateWorkspaceIngredientDocument = graphql(`
-  mutation UpdateWorkspaceIngredient(
-    $workspaceId: ID!
-    $id: ID!
-    $input: IngredientUpdateInput!
-    $expectedRevision: Int
-  ) {
-    updateIngredient(
-      workspaceId: $workspaceId
-      id: $id
-      input: $input
-      expectedRevision: $expectedRevision
-    ) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const AddCupboardEntryDocument = graphql(`
-  mutation AddCupboardEntryFromForm(
-    $workspaceId: ID!
-    $ingredientId: ID!
-    $input: CupboardEntryInput
-  ) {
-    addCupboardEntry(workspaceId: $workspaceId, ingredientId: $ingredientId, input: $input) {
-      id
-    }
-  }
-`);
-
-const CreateCompendiumIngredientDocument = graphql(`
-  mutation CreateCompendiumIngredient($input: CompendiumIngredientInput!, $endRedirect: Boolean) {
-    createCompendiumIngredient(input: $input, endRedirect: $endRedirect) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const UpdateCompendiumIngredientDocument = graphql(`
-  mutation UpdateCompendiumIngredient(
-    $id: ID!
-    $input: CompendiumIngredientUpdateInput!
-    $endRedirect: Boolean
-    $expectedRevision: Int
-  ) {
-    updateCompendiumIngredient(
-      id: $id
-      input: $input
-      endRedirect: $endRedirect
-      expectedRevision: $expectedRevision
-    ) {
-      id
-      name
-      slug
-      revision
-    }
-  }
-`);
-
-const DeleteCompendiumIngredientDocument = graphql(`
-  mutation DeleteCompendiumIngredient($id: ID!) {
-    deleteCompendiumIngredient(id: $id)
-  }
-`);
-
-// A coven's own entry is deleted from this coven alone: a spell holding it still reaches it.
-const DeleteWorkspaceIngredientDocument = graphql(`
-  mutation DeleteWorkspaceIngredient($id: ID!, $workspaceId: ID!) {
-    deleteIngredient(id: $id, workspaceId: $workspaceId)
-  }
-`);
 
 const inReferencePanel = (target: HTMLElement): boolean =>
   target.closest('.ingredient-form__panel') !== null;
@@ -213,19 +116,15 @@ const isPanelState = (name: string): boolean => /(^|\.)referencePanelOpen$/.test
 /** The error path of the refusal when a write would end another entry's redirect. */
 const END_REDIRECT = 'endRedirect';
 
-const FIX_FIELDS = 'Some fields need fixing before this can be saved.';
+export const INGREDIENT_NOT_SAVED = notDone('The ingredient', 'saved');
+export const REVIEW_MARK_AFTER_SAVE =
+  'The ingredient was saved, but the review mark was not. Change the Reviewed switch on its page.';
 
-const fieldsRefused = (): GraphQLClientError =>
-  new GraphQLClientError({
-    status: 400,
-    errors: [{ message: FIX_FIELDS, extensions: { code: 'VALIDATION' } }],
-  });
-
-interface AutosaveValue {
-  fields: IngredientFormValues;
-  reviewed: boolean;
-  shown: boolean;
-}
+/** The sentence for a review mark refused after its entry was saved: the server's own words behind a prefix, else a fixed sentence. */
+const reviewMarkRefusal = (error: unknown): string => {
+  const said = failureMessage(error, '');
+  return said ? `Saved, but the review mark was not: ${said}` : REVIEW_MARK_AFTER_SAVE;
+};
 
 const IngredientForm = ({
   workspaceId,
@@ -421,109 +320,11 @@ const IngredientForm = ({
     form.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
   }, [saves, reset, clearHistory, clearEdited]);
 
-  const send = async ({
-    input,
-    endRedirect,
-    revision,
-    shown,
-  }: IngredientSend): Promise<SavedIngredient & { revision?: number | null }> => {
-    const id = savedIdRef.current;
-    const expectedRevision = revision ?? revisionRef.current ?? undefined;
-    if (workspaceId !== null && id) {
-      // A saved entry always holds a classification, and the select offers no
-      // way back to none, so the whole input the update needs is what is sent.
-      const answer = await graphqlRequest(UpdateWorkspaceIngredientDocument, {
-        workspaceId,
-        id,
-        input: input as IngredientUpdateInput,
-        expectedRevision,
-      });
-      return answer.updateIngredient;
-    }
-    if (workspaceId !== null) {
-      const answer = await graphqlRequest(CreateWorkspaceIngredientDocument, {
-        workspaceId,
-        input,
-      });
-      return answer.createWorkspaceIngredient;
-    }
-    // The compendium resolver has refused a missing classification, so the
-    // input is the compendium's, whose `nomenclature` is required.
-    if (id) {
-      // The update takes the whole entry, every field present, which the form's input always is.
-      const answer = await graphqlRequest(UpdateCompendiumIngredientDocument, {
-        id,
-        input: {
-          ...input,
-          ...(shown !== undefined && { shown }),
-        } as CompendiumIngredientUpdateInput,
-        endRedirect,
-        expectedRevision,
-      });
-      return answer.updateCompendiumIngredient;
-    }
-    const answer = await graphqlRequest(CreateCompendiumIngredientDocument, {
-      input: { ...input, ...(shown !== undefined && { shown }) } as CompendiumIngredientInput,
-      endRedirect,
-    });
-    return answer.createCompendiumIngredient;
-  };
-
-  // Writes go one at a time, each reading the id and revision the one before answered: Save's press
-  // and the autosave's flush as the button goes busy would otherwise both create the entry.
-  const writes = useRef<Promise<unknown>>(Promise.resolve());
-  // True from Save's press to its answer. The press disables Save, which blurs it with nothing
-  // focused next, and the autosave's flush on leaving the form would write before Save has asked
-  // its questions (a name the compendium bears) and so could create the entry unasked.
-  const submitting = useRef(false);
-  useEffect(() => {
-    const node = form.current;
-    if (!node) return;
-    const hold = (event: FocusEvent) => {
-      if (submitting.current) event.stopPropagation();
-    };
-    // Capture, so it runs before the autosave's own listener on this element.
-    node.addEventListener('focusout', hold, true);
-    return () => node.removeEventListener('focusout', hold, true);
-  }, []);
-  const createdByWrite = useRef(false);
-  // What the last write sent, so a write queued behind it with the same input has nothing to add.
-  const lastSent = useRef<{
-    input: string;
-    answer: SavedIngredient & { revision?: number | null };
-  } | null>(null);
-  const mutation = useMutation({
-    mutationFn: (sending: IngredientSend): Promise<SavedIngredient> => {
-      const turn = writes.current.then(async () => {
-        const input = JSON.stringify([sending.input, sending.shown]);
-        if (
-          savedIdRef.current !== null &&
-          sending.revision === undefined &&
-          !sending.endRedirect &&
-          lastSent.current?.input === input
-        ) {
-          createdByWrite.current = false;
-          return lastSent.current.answer;
-        }
-        createdByWrite.current = savedIdRef.current === null;
-        const answer = await send(sending);
-        lastSent.current = { input, answer };
-        savedIdRef.current = answer.id;
-        revisionRef.current = answer.revision ?? null;
-        return answer;
-      });
-      writes.current = turn.catch(() => undefined);
-      return turn;
-    },
-  });
-
-  const remove = useMutation({
-    // Each tier answers with its own field and nothing reads it: a refusal throws, success is
-    // the entry gone.
-    mutationFn: async (id: string): Promise<void> => {
-      if (workspaceId === null) await graphqlRequest(DeleteCompendiumIngredientDocument, { id });
-      else await graphqlRequest(DeleteWorkspaceIngredientDocument, { id, workspaceId });
-    },
+  const { mutation, remove, createdByWrite, submitting } = useIngredientWrites({
+    workspaceId,
+    form,
+    savedIdRef,
+    revisionRef,
   });
 
   const deliver = async (input: IngredientFormInput, endRedirect: boolean): Promise<boolean> => {
@@ -542,7 +343,7 @@ const IngredientForm = ({
           await graphqlRequest(SetCompendiumEntryReviewedDocument, { id: row.id, reviewed });
           setReviewedSaved(reviewed);
         } catch (error) {
-          reviewRefusal = `Saved, but the review mark was not: ${failureMessage(error)}`;
+          reviewRefusal = reviewMarkRefusal(error);
         }
       }
       if (mirror) clearMirror(mirror);
@@ -577,11 +378,16 @@ const IngredientForm = ({
       // setError, as the resolver's own errors are set: the next submit or an
       // edit to the field clears them the same way. The end-redirect refusal is a
       // question rather than an error: it asks before the save goes again.
-      placeServerIssues(error, setError, ({ path, message }) => {
-        if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
-        setQuestion({ message, input });
-        return false;
-      });
+      placeServerIssues(
+        error,
+        setError,
+        ({ path, message }) => {
+          if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
+          setQuestion({ message, input });
+          return false;
+        },
+        INGREDIENT_NOT_SAVED,
+      );
       return false;
     }
   };
@@ -619,7 +425,7 @@ const IngredientForm = ({
       return true;
     } catch (error) {
       // Nothing sent comes from the name now, so every issue is said at the form's head.
-      placeServerIssues(error, setError, () => undefined);
+      placeServerIssues(error, setError, () => undefined, INGREDIENT_NOT_ADDED);
       return false;
     }
   };
@@ -704,11 +510,16 @@ const IngredientForm = ({
       });
     } catch (error) {
       if (error instanceof GraphQLClientError && !(error instanceof StaleWriteError)) {
-        placeServerIssues(error, setError, ({ path, message }) => {
-          if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
-          setQuestion({ message, input: toInput(sent.fields) });
-          return false;
-        });
+        placeServerIssues(
+          error,
+          setError,
+          ({ path, message }) => {
+            if (path[0] !== END_REDIRECT) return fieldNameOf(path, getValues());
+            setQuestion({ message, input: toInput(sent.fields) });
+            return false;
+          },
+          INGREDIENT_NOT_SAVED,
+        );
       }
       throw error;
     }
@@ -720,7 +531,7 @@ const IngredientForm = ({
         });
         setReviewedSaved(sent.reviewed);
       } catch (error) {
-        setRefusal('Saved, but the review mark was not: ' + failureMessage(error));
+        setRefusal(reviewMarkRefusal(error));
       }
     }
     if (shownField) setShownSaved(sent.shown);
@@ -919,7 +730,7 @@ const IngredientForm = ({
                       name="nomenclature"
                       label="Classification"
                       hint='Botanical for a plant, mineral for a stone, and so on. "Unknown" if you are not sure which, with or without a formal name. "None" takes no formal name.'
-                      placeholder="Choose a classification"
+                      placeholder="Choose a Classification"
                       options={NOMENCLATURE_OPTIONS}
                       required={compendium}
                       deps={['canonicalName']}
@@ -930,7 +741,8 @@ const IngredientForm = ({
                     <TextField<IngredientFormValues>
                       name="canonicalName"
                       label="Formal Name"
-                      placeholder="Add a name"
+                      limit={TITLE_MAX_LENGTH}
+                      placeholder="Add a Name"
                       spellCheck={false}
                       autoComplete="off"
                       note={
@@ -963,7 +775,8 @@ const IngredientForm = ({
                       }}
                       legend="Folk Names"
                       entry="Folk Name"
-                      placeholder="Add a name"
+                      limit={LIST_ITEM_MAX_LENGTH}
+                      placeholder="Add a Name"
                     />
                   </CollapsibleSection>
                   <CollapsibleSection
@@ -974,13 +787,15 @@ const IngredientForm = ({
                     <TextField<IngredientFormValues>
                       name="description"
                       label="Description"
+                      limit={TEXT_MAX_LENGTH}
                       multiline
                       rows={7}
                     />
                     <TextField<IngredientFormValues>
                       name="safetyNotes"
                       label="Safety Notes"
-                      placeholder="Add notes"
+                      limit={TEXT_MAX_LENGTH}
+                      placeholder="Add Notes"
                       multiline
                     />
                     {/* Its own flag: a toxic form says so on its own. */}
@@ -1006,7 +821,8 @@ const IngredientForm = ({
                       pickOnly={compendium}
                       legend="Deities"
                       entry="Deity"
-                      placeholder="Add a deity"
+                      limit={TITLE_MAX_LENGTH}
+                      placeholder="Add a Deity"
                     />
                   </CollapsibleSection>
                   <CollapsibleSection
@@ -1028,7 +844,8 @@ const IngredientForm = ({
                       name="substitutes"
                       legend="Substitute Ingredients"
                       entry="Substitute Ingredient"
-                      placeholder="Add a substitute"
+                      limit={TITLE_MAX_LENGTH}
+                      placeholder="Add a Substitute"
                     />
                     {/* Which form of each linked ingredient, when it comes in several. */}
                     <SubstituteForms name="substitutes" />
@@ -1151,6 +968,7 @@ const IngredientForm = ({
                     busyLabel="Saving Ingredient"
                     busy={mutation.isPending}
                     onConfirm={endRedirect}
+                    fallback={INGREDIENT_NOT_SAVED}
                     onKeep={() => setQuestion(null)}
                   />
                 ) : (
@@ -1160,12 +978,13 @@ const IngredientForm = ({
                     question={
                       <>
                         Delete <strong>{entry?.values.name}</strong>? It leaves the{' '}
-                        {compendium ? 'compendium' : 'coven'}, but any spell that uses it keeps it.
+                        {compendium ? 'Compendium' : 'coven'}, but any spell that uses it keeps it.
                       </>
                     }
                     details={compendium && entry ? <DeleteUsers id={entry.id} /> : undefined}
                     busy={remove.isPending}
                     onConfirm={confirmDelete}
+                    fallback={INGREDIENT_NOT_DELETED}
                     onKeep={() => setDeleting(false)}
                     onRefused={(message) => {
                       setDeleting(false);

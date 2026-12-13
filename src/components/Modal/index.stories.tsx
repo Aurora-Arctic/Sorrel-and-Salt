@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { Route } from 'next';
@@ -14,12 +14,12 @@ import Modal, {
 } from '.';
 import { RouteModalContext } from './route-modal-provider';
 import { usePressOnMount } from '../../../.storybook/press';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Surfaces / Modal',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const DefaultView = () => {
   const [open, setOpen] = useState(true);
@@ -341,7 +341,7 @@ const WithPickersView = () => {
                 value={group}
                 onChange={setGroup}
                 choices={PICKS}
-                placeholder="Choose a group"
+                placeholder="Choose a Group"
               />
             </div>
             <div className="field">
@@ -355,7 +355,7 @@ const WithPickersView = () => {
                 values={colours}
                 onChange={setColours}
                 choices={PICKS}
-                placeholder="Add a colour"
+                placeholder="Add a Colour"
               />
             </div>
           </form>

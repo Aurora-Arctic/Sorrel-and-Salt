@@ -38,6 +38,7 @@ import type {
   SortPart,
   WriterContext,
 } from './types';
+import type { MailingAccount } from './types';
 
 const publishedOf = (documentId: string) =>
   and(
@@ -215,8 +216,6 @@ export function findUnsentDocumentMailingRecipientPage(
   );
 }
 
-export type MailingAccount = Pick<typeof users.$inferSelect, 'id' | 'email' | 'name'>;
-
 // The accounts a mailing reaches: live, with a verified address a mailbox can hold (RFC 2606 reserves `.invalid`).
 const mailable = and(
   notSoftDeleted(users),
@@ -324,7 +323,6 @@ export function documentWrites({
   updateAtRevision,
 }: WriterContext): Pick<
   AuditWriter,
-  | 'updateDocument'
   | 'openDocumentDraft'
   | 'saveDocumentDraft'
   | 'publishDocumentDraft'
@@ -346,10 +344,8 @@ export function documentWrites({
     and(eq(documentVersions.id, versionId), eq(documentVersions.status, 'draft'));
 
   return {
-    updateDocument: (_admin, documentId, values) =>
-      update(documents, values, eq(documents.id, documentId)),
     // The document row is locked first, so two keepers opening at once take turns and the second finds the first's draft.
-    openDocumentDraft: async (_admin, documentId, givenBody) => {
+    openDocumentDraft: async (_admin, documentId, givenBody, givenHeading) => {
       const [document] = await selectFrom(
         documents,
         and(notSoftDeleted(documents), eq(documents.id, documentId)),
@@ -372,7 +368,11 @@ export function documentWrites({
         .from(documentVersions)
         .where(eq(documentVersions.documentId, documentId));
       const [latest] = await tx
-        .select({ body: documentVersions.body })
+        .select({
+          title: documentVersions.title,
+          lede: documentVersions.lede,
+          body: documentVersions.body,
+        })
         .from(documentVersions)
         .where(publishedOf(documentId))
         .orderBy(desc(documentVersions.number))
@@ -383,18 +383,36 @@ export function documentWrites({
           stampInsert({
             documentId,
             number: (highest ?? 0) + 1,
+            title: givenHeading?.title ?? latest?.title ?? document.title,
+            lede: givenHeading?.lede ?? latest?.lede ?? document.lede,
             body: givenBody ?? latest?.body ?? '',
           }),
         )
         .returning();
     },
-    saveDocumentDraft: (_admin, versionId, expectedRevision, body) =>
-      updateAtRevision(documentVersions, draftById(versionId), expectedRevision, { body }),
-    publishDocumentDraft: (_admin, versionId, expectedRevision) =>
+    saveDocumentDraft: (_admin, versionId, expectedRevision, body, heading) =>
       updateAtRevision(documentVersions, draftById(versionId), expectedRevision, {
-        status: 'published',
-        publishedAt: sql`now()`,
+        ...heading,
+        body,
       }),
+    // The document takes the published version's heading in the publish's own transaction, so a reader never sees one without the other.
+    publishDocumentDraft: async (_admin, versionId, expectedRevision) => {
+      const published: (typeof documentVersions.$inferSelect)[] = await updateAtRevision(
+        documentVersions,
+        draftById(versionId),
+        expectedRevision,
+        { status: 'published', publishedAt: sql`now()` },
+      );
+      const [version] = published;
+      if (version) {
+        await update(
+          documents,
+          { title: version.title, lede: version.lede },
+          eq(documents.id, version.documentId),
+        );
+      }
+      return published;
+    },
     // The revision check rides in the delete's own WHERE; only a refused delete reads the draft again, under a lock, to tell a stale revision from a draft that is gone.
     discardDocumentDraft: async (_admin, versionId, expectedRevision) => {
       const deleted: DocumentVersionRow[] = await softDelete(

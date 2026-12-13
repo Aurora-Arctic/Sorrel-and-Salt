@@ -1,3 +1,5 @@
+import type { listGrimoire } from '@/modules/grimoire';
+
 import type { SpellStatus } from '@/modules/grimoire';
 
 export interface GrimoireTabParams {
@@ -13,3 +15,5 @@ export interface GrimoireTabProps extends GrimoireTabParams {
 export interface NewSpellActionProps {
   covenName: string;
 }
+
+export type Query = Parameters<typeof listGrimoire>[3];

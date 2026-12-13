@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CREATE_COVEN_LEDE, CREATE_COVEN_TITLE } from './head';
+import { CARD_ACCEPTED_NOTICE, CREATE_COVEN_LEDE, CREATE_COVEN_TITLE } from './head';
 import { pageTitle } from '@/lib/page-metadata';
 import { getMe } from '@/modules/identity';
 import CreateWorkspaceForm from '@/components/CreateWorkspaceForm';
@@ -8,6 +8,7 @@ import Notice from '@/components/Notice';
 import WorkspaceSwitcher from '@/components/WorkspaceSwitcher';
 import { requireSession } from '@/lib/request-session';
 import { viewerOf } from '@/lib/viewer';
+import SupportLink from '@/components/SupportLink';
 import NarrowPanelPage from '@/components/NarrowPanelPage';
 
 export const metadata: Metadata = pageTitle(CREATE_COVEN_TITLE);
@@ -39,7 +40,7 @@ export default async function NewCovenPage({
     >
       {fromCard && me.canCreateWorkspace && (
         <Notice kind="success" quiet>
-          Your card is accepted: you can now start a coven.
+          {CARD_ACCEPTED_NOTICE}
         </Notice>
       )}
       {me.canCreateWorkspace ? (
@@ -47,7 +48,7 @@ export default async function NewCovenPage({
       ) : (
         <Notice kind="warn" quiet>
           Creating a coven needs an invitation from someone already using Sorrel &amp; Salt, or a
-          keeper&rsquo;s approval.
+          Keeper&rsquo;s approval. If you are stuck, <SupportLink>Support</SupportLink> can help.
         </Notice>
       )}
     </NarrowPanelPage>

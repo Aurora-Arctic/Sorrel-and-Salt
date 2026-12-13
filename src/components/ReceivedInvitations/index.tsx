@@ -4,12 +4,10 @@ import ListFrame, { ListBody } from '../ListFrame';
 import { ReceivedInvitationsBodySkeleton } from './skeleton';
 import Pager from '../Pager';
 import { workspaceRoleLabel } from '../MemberList/roles';
-import { emptyList } from '../../lib/text';
 import LocalTime from '../LocalTime';
 import AcceptControl from './accept-control';
 import DeclineControl from './decline-control';
 import type { ReceivedInvitationsProps } from './types';
-import './index.scss';
 
 // The coven invitations addressed to the signed-in account, in the account page's Invitations
 // section, with Accept and Decline on each. The service filters to the session's verified address;
@@ -48,7 +46,7 @@ const ReceivedInvitations = ({
             {
               heading: 'Expires',
               className: 'received-invitations__expires',
-              cell: (invitation) => <LocalTime at={invitation.expiresAt} long />,
+              cell: (invitation) => <LocalTime at={invitation.expiresAt} />,
             },
             {
               heading: 'Answer',
@@ -63,7 +61,7 @@ const ReceivedInvitations = ({
           ]}
           rows={invitations}
           rowKey={(invitation) => invitation.id}
-          empty={emptyList('invitations')}
+          empty="Your invitations gather here, and none has arrived yet."
           className="data-table--nowrap"
         />
         <Pager previousHref={previousHref} nextHref={nextHref} position={position} soft />

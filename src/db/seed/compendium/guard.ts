@@ -9,7 +9,7 @@ import { citationText } from '../../../lib/citation';
 import { ingredientSlug, slugify } from '../../../lib/slugify';
 import { fold } from '../../../lib/text';
 import { entryFilePath } from './parse-entry';
-import { UNAUDITED_LIST, type LoadedCompendium } from './load';
+import type { LoadedCompendium } from './types';
 import type { CitationFields } from '../../../lib/types';
 import type {
   CompendiumEntryField,
@@ -21,24 +21,12 @@ import type {
   SeedCompendiumVariant,
   SeedSubstitute,
 } from '../types';
+import type { CuratedNames, GuardOptions, FilesGuardOptions } from './types';
 
 // The compendium seed's guard: every rule the entry files are written to that a function can check, run by a database-free
 // test and by `seedCompendium` before its transaction opens. `checkCompendium` takes a list of shards (the loader hands it
 // the files as one) and returns every issue, not the first
 // (claude-docs/compendium/compendium-seed/README.md).
-
-/**
- * The curated vocabularies an entry may name, each by the slug of a name its
- * seed literal holds. A deity may be named by one of its other names too,
- * so `deities` answers the curated deities a name can mean.
- */
-export interface CuratedNames {
-  forms: ReadonlySet<string>;
-  categories: ReadonlySet<string>;
-  deities: (name: string) => readonly string[];
-  celestialBodies: ReadonlySet<string>;
-  zodiacSigns: ReadonlySet<string>;
-}
 
 const slugsOf = (rows: readonly { name: string }[]) =>
   new Set(rows.map((row) => slugify(row.name)));
@@ -117,26 +105,6 @@ function repeats(values: readonly string[]): string[] {
     seen.add(folded);
   }
   return [...repeated];
-}
-
-/**
- * Every issue in `shards`, in shard and entry order; empty when the list is
- * fit to seed. `works` and `curated` are the shared works and the curated
- * vocabularies, given so a test can hold them still.
- */
-export interface GuardOptions {
-  works?: Record<string, CitationFields>;
-  curated?: CuratedNames;
-  /**
-   * How an issue names an entry: `<shard>: <label>` by default, the file's
-   * path for a file, since two files may share a label (the two Aspens).
-   */
-  whereOf?: (shard: SeedCompendiumShard, entry: SeedCompendiumEntry) => string;
-  /**
-   * Which entries the content rules are reported for: every one by default; the files' guard passes the `approved` ones, as a
-   * `needs-review` file may be unfinished but its identity, slug and path rules still run on every entry.
-   */
-  reportContent?: (entry: SeedCompendiumEntry) => boolean;
 }
 
 export function checkCompendium(
@@ -427,11 +395,6 @@ export function releaseBranch(
   return null;
 }
 
-export interface FilesGuardOptions extends Pick<GuardOptions, 'works' | 'curated'> {
-  /** The branch the run is for; `releaseBranch()` by default. `null` is no release branch. */
-  branch?: string | null;
-}
-
 /**
  * Every issue the files raise: the loader's, then each file's own rules (path, sections, `seedUpdate`, `nameBasis`, legacy
  * list, status gate), then `checkCompendium` over the one shard for `approved` files only. Empty means sound on `branch`.
@@ -442,7 +405,6 @@ export function checkCompendiumFiles(
 ): string[] {
   const issues = [...loaded.issues];
   const registered = new Set([...Object.keys(works), ...Object.keys(loaded.sources)]);
-  const unaudited = new Set(loaded.unaudited);
   const onRelease = branch !== null && RELEASE_BRANCHES.includes(branch);
   const pathOf = new Map(loaded.files.map((file) => [file.entry, file.path]));
 
@@ -472,22 +434,7 @@ export function checkCompendiumFiles(
         `${path} is a draft, which ${branch} does not take: finish it or mark it needs-review.`,
       );
     }
-    checkNameBases(file, registered, unaudited, issues);
-  }
-
-  // The legacy list names only files that still carry the flag: a listed file
-  // that has been audited, or that no longer exists, is a stale line.
-  const carrying = new Set(
-    loaded.files
-      .filter((file) => citationsOf(file).some((c) => c.nameBasis === 'unaudited'))
-      .map((file) => file.path),
-  );
-  for (const path of loaded.unaudited) {
-    if (!carrying.has(path)) {
-      issues.push(
-        `${UNAUDITED_LIST} lists ${path}, which carries no unaudited citation: remove the line.`,
-      );
-    }
+    checkNameBases(file, registered, issues);
   }
 
   issues.push(
@@ -512,13 +459,11 @@ function citationsOf(file: SeedCompendiumFile): SeedCitation<string>[] {
 
 /**
  * The formal-name rule, per citation (CLAUDE.md, "What the compendium says, it sources"): each says how the source's name was
- * matched; `resolved` names its heading and an authority other than itself, doubt keeps the file out of `approved`, and
- * `unaudited` is accepted only on the legacy list.
+ * matched; `resolved` names its heading and an authority other than itself, and doubt keeps the file out of `approved`.
  */
 function checkNameBases(
   file: SeedCompendiumFile,
   registered: ReadonlySet<string>,
-  unaudited: ReadonlySet<string>,
   issues: string[],
 ): void {
   const { entry, path } = file;
@@ -553,13 +498,6 @@ function checkNameBases(
           );
         }
         break;
-      case 'unaudited':
-        if (!unaudited.has(path)) {
-          issues.push(
-            `${at} as unaudited, and ${UNAUDITED_LIST} does not list the file: the legacy list only shrinks.`,
-          );
-        }
-        break;
       case 'stated':
         break;
     }
@@ -567,27 +505,4 @@ function checkNameBases(
       issues.push(`${at} with headedAs or resolvedBy, which only a resolved citation carries.`);
     }
   }
-}
-
-/**
- * The ratchet on the legacy list: `unaudited.txt` may only shrink. `baseline` is the list as last committed, so a path the
- * list gains is refused, and a dropped path asks for the baseline to drop it, or it could come back unnoticed.
- */
-export function unauditedGrowth(listed: readonly string[], baseline: readonly string[]): string[] {
-  const was = new Set(baseline);
-  const is = new Set(listed);
-  return [
-    ...[...is]
-      .filter((path) => !was.has(path))
-      .map(
-        (path) =>
-          `${UNAUDITED_LIST} gained ${path}: the legacy list only shrinks. Audit the file's citations instead.`,
-      ),
-    ...[...was]
-      .filter((path) => !is.has(path))
-      .map(
-        (path) =>
-          `${UNAUDITED_LIST} no longer lists ${path}: remove it from the ratchet's baseline too.`,
-      ),
-  ];
 }

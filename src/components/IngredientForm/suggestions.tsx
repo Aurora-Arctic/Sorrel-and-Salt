@@ -1,5 +1,6 @@
 'use client';
 
+import { TITLE_MAX_LENGTH } from '@/lib/text-limits';
 import { formLabel } from '@/modules/ingredients/validation/form-label';
 
 import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
@@ -16,6 +17,7 @@ import type {
   CelestialBodySuggestionsQuery,
   ZodiacSuggestionsQuery,
 } from '../../gql/graphql';
+import { cutSearch } from '@/lib/search-cut';
 import { useDebouncedValue } from '../../lib/debounce';
 import { graphqlQuery } from '../../lib/graphql-client';
 import type { VariablesArg } from '../../lib/types';
@@ -36,7 +38,7 @@ import type {
   UseSuggestions,
 } from './types';
 import { COMPENDIUM_HEADING, YOUR_INGREDIENTS, draftOf, renamedTo, tierOf } from './values';
-import { bracketedName } from '../../lib/ingredient-name';
+import { plural } from '../../lib/text';
 
 // The lookups on the form's boxes: each waits for the typing to settle, asks /api/graphql for a
 // page and shapes the answer into the combobox's rows. None asks until its box has been focused, so
@@ -187,8 +189,7 @@ const SUGGESTION_ROWS = 10;
 
 function usedBy(claimants: Claimant[]): string | undefined {
   if (claimants.length === 0) return undefined;
-  const names = claimants.map(({ name, canonicalName }) => bracketedName(name, canonicalName));
-  return `Used by ${names.join(', ')}`;
+  return `Used by ${claimants.length} ${plural(claimants.length, 'ingredient', 'ingredients')}`;
 }
 
 const qualified = (value: string, by: string | null | undefined): string =>
@@ -203,7 +204,8 @@ export function useLookup<TResult, TScope extends object, O extends ComboboxOpti
   active: boolean,
   shape: (data: TResult) => O[],
 ): Suggestions<O> {
-  const query = useDebouncedValue(text.trim());
+  const typed = cutSearch(text.trim()).text;
+  const query = useDebouncedValue(typed);
   const { data, isFetching } = useQuery({
     // Spread as the tuple `graphqlQuery` takes: its conditional type over the
     // variables cannot resolve while the scope is generic.
@@ -212,12 +214,12 @@ export function useLookup<TResult, TScope extends object, O extends ComboboxOpti
       ...([{ ...scope, query, first: SUGGESTION_ROWS }] as VariablesArg<TScope & LookupText>),
     ),
     // Only the settled text is asked for: a caller that switches on a render before `query` catches up would otherwise send the stale one.
-    enabled: active && text.trim() === query,
+    enabled: active && typed === query,
     placeholderData: keepPreviousData,
     throwOnError: false,
   });
   const options = useMemo(() => (data === undefined ? [] : shape(data)), [data, shape]);
-  return { options, pending: text.trim() !== query || isFetching };
+  return { options, pending: typed !== query || isFetching };
 }
 
 const formOptions = (data: FormSuggestionsQuery): FormOption[] =>
@@ -383,8 +385,9 @@ export function FormField({ workspaceId, at, pickOnly }: FormFieldProps): ReactE
     <SuggestField
       name={`${at}.form`}
       label="Form"
+      limit={TITLE_MAX_LENGTH}
       hint={pickOnly ? undefined : 'Pick a suggestion, or type a form that is not listed.'}
-      placeholder="Add a form"
+      placeholder="Add a Form"
       suggestions={suggestions}
       onActivate={() => setActive(true)}
       onPick={(option) => setValue(`${at}.formLink`, option?.link ?? null)}

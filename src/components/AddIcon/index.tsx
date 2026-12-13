@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { type ReactElement, useEffect, useRef, useState } from 'react';
 import { graphqlRequest } from '../../lib/graphql-client';
-import { failureMessage } from '../../lib/graphql-failure';
+import { failureMessage, INGREDIENT_NOT_ADDED } from '../../lib/graphql-failure';
 import { usePendingNavigation } from '../../lib/navigation';
 import { useClickFeedback } from '../ClickFeedback';
 import { useFade } from '../ClickFeedback/fade';
@@ -14,7 +14,7 @@ import AddGlyph from './glyph';
 import { HoldingCount, holdingText } from './holding';
 import type { NamedAddIconProps } from './types';
 import { ADD, HELD_MARK } from './wording';
-import './index.scss';
+import type { Added } from './types';
 
 // Add to My Ingredients as an icon, at a compendium card's bottom right and beside the entry page's
 // pencil. Tip and accessible name are ADD then the entry's name; a client component of its own so the
@@ -22,11 +22,6 @@ import './index.scss';
 
 /** How long the check holds before fading back to the plus: long enough to be seen. */
 export const ADDED_HOLD_MS = 1000;
-
-interface Added {
-  to: string;
-  last: boolean;
-}
 
 /**
  * The plus: with one writable coven it adds there directly, with no quantity, and the page reads
@@ -67,7 +62,7 @@ const AddIcon = ({
       refresh();
     },
     // No fields of its own, so the reader always answers with an alert.
-    onError: (error) => feedback.report(failureMessage(error)),
+    onError: (error) => feedback.report(failureMessage(error, INGREDIENT_NOT_ADDED)),
   });
   const refused = add.isError;
   useEffect(() => {

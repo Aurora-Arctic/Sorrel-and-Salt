@@ -1,21 +1,10 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import IconTip, { CopyIcon } from '../IconTip';
 import LocalTime from '../LocalTime';
+import type { SupportFactsProps } from './types';
 
 // The facts at the head of an opened request: Sent, Page, Error and Error Details, with a fact before them and one beside Sent for the
 // facts only one screen shows (From and Resolved for staff). Page takes a row of its own, so a path never sits beside a date.
-
-interface SupportFactsProps {
-  createdAt: Date;
-  path: string | null;
-  errorCode: number | null;
-  /** The crash digest; staff only, so the sender's dialog leaves it out and the Error fact shows the code alone. */
-  errorReference?: string | null;
-  /** The error's name and message; staff only, like the reference. */
-  errorDetail?: string | null;
-  lead?: ReactNode;
-  afterSent?: ReactNode;
-}
 
 const SupportFacts = ({
   createdAt,

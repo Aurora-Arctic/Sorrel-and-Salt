@@ -556,14 +556,32 @@ These are also unwritten, for the reasons given:
 
 A tradition is a people or a religion. These are medical systems, practices, regions or nationalities: Ayurveda, Siddha, Unani, Sinhala folk medicine, Traditional Chinese medicine, Tibetan medicine, Traditional Mongolian medicine, Kampo, Traditional Korean medicine, Japanese incense, Chinese incense, African traditional medicine, Zimbabwean traditional medicine, West African and Central African traditional medicine, South African traditional medicine, Central African ordeal practice, East African animist practice, the Middle Eastern, Arabian, Arabic, Iranian, Iraqi, Jordanian, Lebanese, Moroccan, Saudi, Turkish, Yemeni, Omani and Emirati medicine and culinary entries, and the nationalities and regions Filipino, Vietnamese, Cambodian, Thai, Malaysian, Indonesian, Southeast Asian and Pacific Islander.
 
+## M14.16 — Africa and the African diaspora
+
+- 625 Bitumen: removed by the owner, 2026-12-10. The only source (Wikipedia, "Beauty and cosmetics in ancient Egypt", oldid 1371082101) is not about bitumen. It names it in three sentences, each saying that during mummification bitumen, resins and beeswax were used to seal, protect or reshape the body. It gives no other use, so the entry had no category. Mumia is the one entry that covers bitumen.
+- 641 Central African Rock Python: removed by the owner, 2026-12-10. The only source (Wikipedia, "Pythonidae", oldid 1378682149) prints Python sebae only as a snake that eats antelope and is sold as bushmeat in Cameroon. Its two uses name no species: the Yoruba line says "the African Python" and is marked "citation needed" by Wikipedia, and the Benin line says "pythons". The page names two African pythons, so neither line could be cited on the entry.
+- 650 Dracaena: removed by the owner, 2026-12-10. The only source (Wikipedia, "Chagga religion", oldid 1321675902) no longer exists: Wikipedia deleted the page on 2026-11-01, and its deletion log gives the reason as "Presumptive removal of LLM-generated content". Nothing the entry said can be checked. Wikipedia, "Dracaena fragrans" (revision 1386513291), says only that the plant "is known as "masale" to the Chagga people of Tanzania, who regard it as holy"; no entry was written from it.
+
 ## M14.19 — West Asia and North Africa
 
-No row of the 60 (861 to 920) was left out; every one has an entry file. Thirty-two are `needs-review`, each with its questions in the file. Rows whose Wikipedia page is only a genus page, a common-name page or a short stub were written as `needs-review` with a "too thin" or identity question rather than cited for a formal name the page does not print.
+Four rows of the 60 (861 to 920) were left out, and every other one has an entry file. Thirty-two are `needs-review`, each with its questions in the file. Rows whose Wikipedia page is only a genus page, a common-name page or a short stub were written as `needs-review` with a "too thin" or identity question rather than cited for a formal name the page does not print.
+
+- 871 Black Stone: removed by the owner, 2026-12-10. The only source (Wikipedia, "Black Stone", oldid 1381216581) is about one object, the stone set into the eastern corner of the Kaaba in Mecca, and not a kind of stone a coven can hold. The page says it "has never been analysed with modern techniques", so no material stands in for it. The entry had no category.
+- 874 Camel Urine: removed by the owner, 2026-12-10. The only source (Wikipedia, "Camel urine", oldid 1373250176) gives only medical uses, in Ayurvedic and Islamic Prophetic medicine, and says that "According to the World Health Organization, the use of camel urine as a medicine lacks scientific evidence" and that the WHO urged people to refrain from drinking it. It gives no ritual or magical use, so the entry had no category.
+- 876 Carbuncle: removed by the owner, 2026-12-10. The only source (Wikipedia, "Carbuncle (gemstone)", oldid 1380724174) says the term "referred to any red gemstone, most often a red garnet", so it names no single mineral. Garnet and Ruby carry "Carbuncle" as a folk name. The medieval lore the page gives the name (the stone that lights a dark room, Prester John's letter, the Bible translations of nopekh) is on no entry.
+- 901 Mumia: removed by the owner, 2026-12-10. The only source (Wikipedia, "Mummia", oldid 1354561081) gives only medical uses: the page calls mummia "any of several different preparations in the history of medicine, from "mineral pitch" to "powdered human mummies"". The later drug was human remains, and the page says apothecaries sold "fraudulent mummia prepared by embalming and desiccating fresh corpses". The entry had no category, deity or element.
 
 ## M14.18 — East Asia
 
+- 795 Cattle Gallstone: removed by the owner, 2026-12-10. The only source (Wikipedia, "Calculus bovis", oldid 1379496097) says these are "dried gallstones of cattle used in Chinese herbology" and gives only medical uses. It gives no ritual or magical use, so the entry had no category. "Calculus bovis" is a drug name, and the page prints an animal's name only for the steers slaughtered for the stones.
+- 807 Cicada Shells: removed by the owner, 2026-12-10. The only source (Wikipedia, "Cicada", oldid 1374922032) covers all cicadas and says one thing about the shells: "Shells of cicadas are employed in traditional Chinese medicines, claiming that they possess anti-convulsive, sedative, and hypothermic effects". It names no species for them and gives no ritual or magical use, so the entry had no formal name and no category.
 - 816 Dragon Bones: the only source is a disambiguation page whose one relevant sentence says dragon bones (long gu) are fossilised remains of prehistoric life used in traditional Chinese medicine. It names no species or formal name and is too short for a description. It needs a source that says what the fossils are.
 - 826 Hisakaki (Eurya japonica): the only source (Wikipedia, oldid 1267052140) has three sentences on the plant (size, range, ornamental use, a sacred tree in Shinto whose leaves are offerings), too short for 100 words without padding. It needs a second source on its Shinto use.
+- 841 Musk: removed by the owner, 2026-12-10. The entry had no formal name, so no listing prints its name; the owner decided it. Its uses (De Groot, The Religious System of China, vol. 6, pp. 1082 to 1083) are of deer musk, "perfume from the navel of the musk-deer", and the Wikipedia page "Musk" (oldid 1368729305) says the pod "is normally obtained by killing the male deer through traps laid in the wild". The IUCN Red List (read by the owner, 2026-12-10) assesses seven Moschus species, all with global scope: Moschus anhuiensis, Endangered (https://www.iucnredlist.org/species/136643/61979276); Moschus berezovskii, Endangered (https://www.iucnredlist.org/species/13894/103431781); Moschus chrysogaster, Endangered (https://www.iucnredlist.org/species/13895/61977139); Moschus cupreus, Endangered (https://www.iucnredlist.org/species/136750/61979453); Moschus fuscus, Endangered (https://www.iucnredlist.org/species/13896/61977357); Moschus leucogaster, Endangered (https://www.iucnredlist.org/species/13901/61977764); Moschus moschiferus, Vulnerable (https://www.iucnredlist.org/species/13897/61977573). The CITES Checklist lists "Moschus spp.": the populations of Afghanistan, Bhutan, India, Myanmar, Nepal and Pakistan in Appendix I, and "All other populations are included in Appendix II".
+
+## M14.20 — Southeast Asia, the Pacific and Indigenous peoples
+
+- 1009 Sea Cucumber: removed by the owner, 2026-12-10. The only source (Wikipedia, "Sea cucumber", oldid 1380796557) covers the whole class Holothuroidea, so the entry had no formal name, and it had no category. Of the 11 species the page lists as commonly found in markets, three were read on the IUCN Red List, each a global assessment made in 2025: Apostichopus japonicus is Endangered (`iucn-apostichopus-japonicus`), Isostichopus fuscus is Critically Endangered (`iucn-isostichopus-fuscus`) and Holothuria scabra is Vulnerable (`iucn-holothuria-scabra`). The other eight were not read. Its ethics file stays as the record of the page's own words on overfishing.
 
 ## M14.29 — Endangered species (owner, 2026-10-29)
 
@@ -578,3 +596,71 @@ The owner ruled "No endangered species in the compendium please." These entries 
 - pepper-bark-tree-warburgia-salutaris: IUCN Endangered (IUCN 2.3), scope global, listed as Warburgia salutaris, source `wikipedia-warburgia-salutaris`.
 - costus-dolomiaea-costus: CITES Appendix I, scope global, listed as Saussurea costus, source `cites-appendices`.
 - grey-parrot-psittacus-erithacus: IUCN Endangered (IUCN 3.1), scope global, listed as Psittacus erithacus, source `wikipedia-grey-parrot`; CITES Appendix I, scope global, listed as Psittacus erithacus, source `cites-appendices`.
+
+## M14.42 — Common herbs, spices, fruits and flowers not picked (owner, 2026-12-10)
+
+81 plants with no entry were read from the culinary herbs and spices, culinary fruits, edible flowers, and cut flowers lists, and the owner picked 29. These 52 were not picked. The reasons and the 29 picks are in `claude-docs/compendium/compendium-seed/missing-common-plants.md`. Each is written as "Name (_Formal name_): reason", where the notes hold a formal name.
+
+### No folk or ritual use found (30)
+
+- Grape Hyacinth: no folk or ritual use found.
+- Kokum: no folk or ritual use found.
+- Clementine: no folk or ritual use found.
+- Meyer Lemon: no folk or ritual use found.
+- Tangelo: no folk or ritual use found.
+- Lychee: no folk or ritual use found.
+- Dragon Fruit: no folk or ritual use found.
+- Açaí: no folk or ritual use found.
+- Cape Gooseberry: no folk or ritual use found.
+- Lisianthus: no folk or ritual use found; the list spells the species "russelliana" and the accepted spelling is "russellianum".
+- Moth Orchid: no folk or ritual use found; its CITES status was not read.
+- Corsage Orchid: no folk or ritual use found; its CITES status was not read.
+- Bird of Paradise: no folk or ritual use found.
+- Flamingo Lily: no folk or ritual use found.
+- Cosmos: no folk or ritual use found.
+- Dutch Iris: no folk or ritual use found.
+- Busy Lizzie: no folk or ritual use found.
+- Tuberous Begonia: no folk or ritual use found.
+- Panicled Hydrangea: no folk or ritual use found.
+- Strawflower: no folk or ritual use found.
+- Pincushion Flower: no folk or ritual use found; the name means _Leucospermum_ or _Scabiosa_.
+- Scarlet Runner Bean: no folk or ritual use found.
+- Sour Cherry: no folk or ritual use found.
+- Cherry Plum: no folk or ritual use found.
+- Loganberry: no folk or ritual use found.
+- Chokeberry: no folk or ritual use found.
+- Staghorn Sumac: no folk or ritual use found.
+- Freesia: no folk or ritual use found.
+- Inca Lily: no folk or ritual use found.
+- Persian Buttercup: no folk or ritual use found.
+
+### Thin evidence (6)
+
+- Red Currant (_Ribes rubrum_): the uses noted are a culinary section on Wikipedia and a Grieve page that is not a registered source; both are weak.
+- French Marigold (_Tagetes patula_): Wikipedia says "Many cultures use medicinal infusions" and names no culture; Greenaway's "French Marigold: Jealousy" prints no formal name.
+- Fuchsia (genus _Fuchsia_): the name covers a genus of about 100 species; Wikipedia names no use; the only use is Greenaway's "Fuchsia, Scarlet: Taste".
+- Pandan Leaf (_Pandanus amaryllifolius_): one use, under Wikipedia's "Fragrance and traditional medicine"; weak.
+- Mahleb (_Prunus mahaleb_): Wikipedia calls it only "a likely candidate" for a tree in early Sumerian writings.
+- Asian Pear (_Pyrus pyrifolia_): the uses are a Chinese custom that rests on a play on words, and a season word in haiku.
+
+### Borderline use (3)
+
+- Daylily: the use rests on "traditional oriental medicine" without a named people.
+- Cloudberry: only a food or commercial use was found.
+- Saskatoon: only a food or commercial use was found.
+
+### Formal name in doubt (13)
+
+- Gamboge: the list's name, _Garcinia morella_, is a synonym of _Garcinia cambogioides_.
+- Pumpkin and Squash: the name covers several _Cucurbita_ species, and the article names five.
+- Rocket (_Eruca vesicaria_): the article does not use the word "rocket", and some botanists treat it as one species with _E. sativa_.
+- Cranberry: the article's taxon is the subgenus _Vaccinium_ subg. _Oxycoccus_, and the name means different species in Britain and North America.
+- Cockscomb (_Celosia argentea_): the article says "plumed cockscomb", and the cultivar var. _cristata_ is also called cockscomb.
+- Sorb: the list's name, _Sorbus domestica_, is a synonym of _Cormus domestica_.
+- Wild Fig (_Ficus palmata_): "wild fig" is not in the article, which gives "Punjab fig" and "Bedu".
+- Szechuan Pepper: the list prints "_Zanthoxylum_ spp." and the article names three species.
+- Lemon Basil: the article's taxon is _Ocimum_ × _africanum_, not the list's _Ocimum_ × _citriodorum_; no folk use on record.
+- Lemon Thyme (_Thymus citriodorus_): the article says the plant's correct name and origin have been confused.
+- Tangerine: the article gives three treatments of the name; no folk use on record.
+- Kumquat: the article's taxon is a group and its taxonomy is disputed; the article's "Uses" section was not read.
+- Boysenberry: the article's taxobox names two parents and its text names four; no folk use on record.

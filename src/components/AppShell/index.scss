@@ -82,12 +82,20 @@
 
 .app-shell__theme {
   display: inline-flex;
+  flex: none;
 }
 
 @include tablet-down {
   .app-shell__nav {
     display: none;
   }
+}
+
+// The end block's last step: the site links leave the bar for the account panel (shell-end.tsx). Unseen and out of
+// the row, but still laid out, unlike at a tablet's width, so the end block can read the room the nav would take back.
+.app-shell__bar-inner:has(> .app-shell__end[data-fit='4']) > .app-shell__nav {
+  position: absolute;
+  visibility: hidden;
 }
 
 // What an Add Ingredient save left behind, beside the button: a short line,
@@ -173,4 +181,20 @@
 // grows to its longest label. Its copy takes the band's place.
 .app-shell__main:has(.ingredient-entry__pause) .app-shell__pause {
   display: none;
+}
+
+// The shell's end block may give up width, which only the account button can, inside its own box: at its last step
+// the block may still outrun a 320px bar at a large text size by a few pixels (shell-end.tsx).
+// Add Ingredient as a plus: a square as tall as the label's button, its name kept for a screen reader. The icon's
+// box is a line tall, as the label is, and its padding draws the plus at 1rem inside it. Two classes: `.btn--medium`'s
+// padding comes later in the cascade.
+.app-shell__add-group .app-shell__add--plus {
+  padding: space(1);
+
+  svg {
+    flex: none;
+    width: 1lh;
+    height: 1lh;
+    padding: calc((1lh - 1rem) / 2);
+  }
 }

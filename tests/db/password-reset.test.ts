@@ -4,7 +4,20 @@ import { setupServer } from 'msw/node';
 import { PROVIDER_CREDENTIALS, cookieHeader, signIn as oauthSignIn } from '../support/oauth';
 import { asTouch } from '../support/db/touch-row';
 import { importAuth } from '../support/auth-module';
-import { get, post, pwnedRange, pwnedUnreachable } from '../support/password';
+import {
+  get,
+  isSignedIn,
+  post,
+  postStoredIdentifiers,
+  pwnedRange,
+  pwnedUnreachable,
+  resetWith,
+} from '../support/password';
+import {
+  deleteVerificationsOf,
+  verificationRowsOf,
+  verificationsHold,
+} from '../support/db/verification-rows';
 import type { passwordSetter as PasswordSetterFactory } from '@/lib/password-setter';
 import type {
   Forbidden as ForbiddenClass,
@@ -60,12 +73,12 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await sql`truncate user_privilege_changes`;
+  await deleteVerificationsOf(sql, DOMAIN);
   const mine = sql`select id from users where email like ${`%${DOMAIN}`}`;
   await sql`delete from workspace_members where user_id in (${mine})`;
   await sql`delete from sessions where user_id in (${mine})`;
   await sql`delete from accounts where user_id in (${mine})`;
   await sql`delete from users where email like ${`%${DOMAIN}`}`;
-  await sql`delete from verifications where identifier like 'reset-password:%'`;
   send.mockReset();
 });
 
@@ -85,11 +98,6 @@ async function sessionOf(password = OLD, email = OWNER): Promise<string> {
   return cookieHeader(response);
 }
 
-async function isSignedIn(cookie: string): Promise<boolean> {
-  const response = await get(auth, '/get-session', cookie);
-  return ((await response.json()) as { user?: unknown } | null)?.user !== undefined;
-}
-
 const requestReset = (email = OWNER) => post(auth, '/request-password-reset', { email });
 
 function mailedResetLink(): { link: string; token: string } {
@@ -106,8 +114,10 @@ async function mailedToken(): Promise<string> {
   return token;
 }
 
-const reset = (token: string, newPassword = NEW) =>
-  post(auth, '/reset-password', { token, newPassword });
+const reset = (token: string, newPassword = NEW) => resetWith(auth, token, newPassword);
+
+const ownerId = async () =>
+  (await sql`select id from users where email = ${OWNER}`)[0]!.id as string;
 
 const change = (cookie: string, body: Record<string, unknown>) =>
   post(auth, '/change-password', body, cookie);
@@ -178,6 +188,26 @@ describe('Story 71: asking for a reset', () => {
 });
 
 describe('Story 71: the reset link', () => {
+  it('keeps an earlier mailed link working after a second request, and each link works once', async () => {
+    await verifiedAccount();
+    const older = await mailedToken();
+    const newer = await mailedToken();
+    expect(newer).not.toBe(older);
+    const NEWER = 'Testwort follows the second link';
+
+    expect((await reset(older)).status).toBe(200);
+    const olderAgain = await reset(older, 'Testwort tries the older link twice');
+    expect(olderAgain.status).toBe(400);
+    expect(await codeOf(olderAgain)).toBe('INVALID_TOKEN');
+    expect((await signIn(NEW)).status).toBe(200);
+
+    expect((await reset(newer, NEWER)).status).toBe(200);
+    const newerAgain = await reset(newer, 'Testwort tries the newer link twice');
+    expect(newerAgain.status).toBe(400);
+    expect(await codeOf(newerAgain)).toBe('INVALID_TOKEN');
+    expect((await signIn(NEWER)).status).toBe(200);
+  });
+
   it('opens the reset page carrying its token, then works once', async () => {
     await verifiedAccount();
     expect((await requestReset()).status).toBe(200);
@@ -196,26 +226,34 @@ describe('Story 71: the reset link', () => {
     expect((await signIn(NEW)).status).toBe(200);
   });
 
-  it('lives 15 minutes', async () => {
+  it('lives 15 minutes from when it was made', async () => {
     await verifiedAccount();
-    const asked = Date.now();
     const token = await mailedToken();
+    const made = Date.now();
+    const id = await ownerId();
+    const rows = await verificationRowsOf(sql, id);
+    // Precondition: the account holds a row for the mailed token to be redeemed against.
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row.expires_at.getTime()).toBeLessThanOrEqual(made + 15 * 60_000 + 5_000);
+    }
 
-    const [{ expires_at }] = await sql`
-      select expires_at from verifications where identifier = ${`reset-password:${token}`}
-    `;
-    const life = (expires_at as Date).getTime() - asked;
-    expect(life).toBeGreaterThan(14 * 60_000);
-    expect(life).toBeLessThanOrEqual(15 * 60_000 + 5_000);
+    // Fourteen of its minutes gone, the mailed token still sets the password.
+    await sql`update verifications set expires_at = expires_at - interval '14 minutes' where value = ${id}`;
+
+    expect((await reset(token)).status).toBe(200);
+    expect((await signIn(NEW)).status).toBe(200);
   });
 
   it('is refused once expired, at the page and at the reset, and the password stays', async () => {
     await verifiedAccount();
     const token = await mailedToken();
-    await sql`
+    const expired = await sql`
       update verifications set expires_at = now() - interval '1 second'
-      where identifier = ${`reset-password:${token}`}
+      where value = ${await ownerId()}
     `;
+    // Precondition: the account held a row to expire.
+    expect(expired.count).toBeGreaterThan(0);
 
     const opened = await get(auth, `/reset-password/${token}?callbackURL=%2Freset-password`);
     expect(opened.status).toBe(302);
@@ -230,19 +268,55 @@ describe('Story 71: the reset link', () => {
   });
 });
 
+describe('Story 71: the reset token is stored only as a hash', () => {
+  it('holds the mailed token in no column of any verification row, and the token still sets the password', async () => {
+    await verifiedAccount();
+    const token = await mailedToken();
+    // Precondition: the account holds a row for the mailed token to be redeemed against.
+    expect((await verificationRowsOf(sql, await ownerId())).length).toBeGreaterThan(0);
+
+    expect(await verificationsHold(sql, token)).toBe(false);
+    expect((await reset(token)).status).toBe(200);
+    expect((await signIn(NEW)).status).toBe(200);
+  });
+
+  it('refuses every stored identifier of the account posted back as a token, whole or without its prefix, and keeps the rows', async () => {
+    await verifiedAccount();
+    const token = await mailedToken();
+    const id = await ownerId();
+    const before = await verificationRowsOf(sql, id);
+    // Precondition: there is a stored identifier to post back.
+    expect(before.length).toBeGreaterThan(0);
+
+    const answers = await postStoredIdentifiers(
+      auth,
+      before.map((row) => row.identifier),
+      'Testwort posts what the table holds',
+    );
+
+    expect(
+      answers.filter((answer) => answer.status !== 400 || answer.code !== 'INVALID_TOKEN'),
+    ).toEqual([]);
+    expect(await verificationRowsOf(sql, id)).toEqual(before);
+    expect((await signIn(OLD)).status).toBe(200);
+    // The mailed token, which no row holds, is what still works.
+    expect((await reset(token)).status).toBe(200);
+  });
+});
+
 describe('Story 71: resetting', () => {
   it('signs out every session the account held', async () => {
     await verifiedAccount();
     const first = await sessionOf();
     const second = await sessionOf();
     // The precondition: both sessions are live before the reset.
-    expect(await isSignedIn(first)).toBe(true);
-    expect(await isSignedIn(second)).toBe(true);
+    expect(await isSignedIn(auth, first)).toBe(true);
+    expect(await isSignedIn(auth, second)).toBe(true);
 
     expect((await reset(await mailedToken())).status).toBe(200);
 
-    expect(await isSignedIn(first)).toBe(false);
-    expect(await isSignedIn(second)).toBe(false);
+    expect(await isSignedIn(auth, first)).toBe(false);
+    expect(await isSignedIn(auth, second)).toBe(false);
     expect(await liveSessions()).toBe(0);
   });
 
@@ -312,7 +386,7 @@ describe('Story 71: changing a password', () => {
     const other = await sessionOf();
     const mine = await sessionOf();
     // The precondition: the other session is live before the change.
-    expect(await isSignedIn(other)).toBe(true);
+    expect(await isSignedIn(auth, other)).toBe(true);
 
     const response = await change(mine, {
       currentPassword: OLD,
@@ -321,9 +395,9 @@ describe('Story 71: changing a password', () => {
     });
 
     expect(response.status, await response.clone().text()).toBe(200);
-    expect(await isSignedIn(other)).toBe(false);
+    expect(await isSignedIn(auth, other)).toBe(false);
     const kept = cookieHeader(response) || mine;
-    expect(await isSignedIn(kept)).toBe(true);
+    expect(await isSignedIn(auth, kept)).toBe(true);
     expect(await liveSessions()).toBe(1);
     expect((await signIn(NEW)).status).toBe(200);
     expect((await signIn(OLD)).status).toBe(401);
@@ -376,7 +450,7 @@ describe('Story 71: a provider-only account sets a password', () => {
       verified: true,
     });
     const cookie = cookieHeader(response);
-    expect(await isSignedIn(cookie)).toBe(true);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
     return cookie;
   }
 
@@ -451,7 +525,7 @@ describe('Story 71: a provider-only account sets a password', () => {
       update sessions set created_at = now() - interval '25 hours'
       where user_id = (select id from users where email = ${PROVIDER_OWNER})
     `;
-    expect(await isSignedIn(cookie)).toBe(true);
+    expect(await isSignedIn(auth, cookie)).toBe(true);
 
     const refusal = setPassword(await serviceSession(), NEW, setterFor(cookie));
     await expect(refusal).rejects.toBeInstanceOf(Forbidden);
@@ -478,6 +552,6 @@ describe('Story 71: no periodic change', () => {
     expect(response.status).toBe(200);
     const body = (await response.json()) as Record<string, unknown>;
     expect(body).not.toHaveProperty('redirect', true);
-    expect(await isSignedIn(cookieHeader(response))).toBe(true);
+    expect(await isSignedIn(auth, cookieHeader(response))).toBe(true);
   });
 });

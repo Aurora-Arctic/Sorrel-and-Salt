@@ -14,6 +14,7 @@ import { agreeToTerms } from '@/modules/identity';
 import { A, B, E, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../../support/db/insert-document';
+import type { AgreementRow } from './types';
 
 // The versions in force are each agreed document's highest published version number: the terms, the disclaimer and the code of
 // ethics, which the terms include. An account has agreed when it recorded all three. Agreement is recorded by the service alone,
@@ -24,14 +25,6 @@ let sql: postgres.Sql;
 useTestDatabase((client) => {
   sql = client;
 });
-
-interface AgreementRow {
-  agreed_terms_version: number | null;
-  agreed_disclaimer_version: number | null;
-  agreed_ethics_version: number | null;
-  terms_accepted_at: Date | null;
-  updated_by: string;
-}
 
 async function row(id: string): Promise<AgreementRow> {
   const [found] = await sql`
@@ -183,7 +176,11 @@ describe('a newly published document', () => {
   async function publishAnEdit(key: DocumentKey): Promise<void> {
     const documentId = documentIds[key] as string;
     const editing = await readDocumentForEditing(asUser(E), key);
+    // The heading as the editor opens on it: the draft's, else the published version's, else the document's.
+    const { title, lede } = { ...editing, ...editing.published, ...editing.draft };
+    const heading = { title, lede };
     const draft = await saveDocumentDraft(asUser(E), documentId, {
+      ...heading,
       body: `${editing.draft?.body ?? editing.published?.body ?? ''}\n\nFixture added sentence.`,
       expectedRevision: editing.draft?.revision ?? null,
     });

@@ -26,7 +26,13 @@ import { db } from '../db/connection';
 import { workspaceMembers } from '../modules/coven/schema/workspaces';
 import { users } from '../modules/identity/schema/users';
 import { defaultPasskeyName } from './passkey-name';
-import { findDemoWorkspace, removePasskeyKeepingAWayIn } from '../db/repository';
+import { revokeOtherSessions } from './other-sessions';
+import {
+  RESET_IDENTIFIER_PREFIX,
+  RESET_TOKEN_SECONDS,
+  findDemoWorkspace,
+  removePasskeyKeepingAWayIn,
+} from '../db/repository';
 import {
   sessions,
   accounts,
@@ -40,7 +46,7 @@ import { SOCIAL_PROVIDERS } from './social-providers';
 // oxlint-disable-next-line no-restricted-imports
 import { PROFILE, clientCredentials } from './social-providers-config';
 import type { HookContext } from './session';
-import { toUserRole } from './session-role';
+import { sessionOfAccount } from './session-builder';
 import { requiredInProduction } from './env';
 import { authSecrets } from './auth-secrets';
 import { SITE_NAME } from './site';
@@ -48,8 +54,9 @@ import { runInBackground } from './background-tasks';
 import { emailPagePath, returnPathOf } from './account-email';
 import { LAST_USED_PROVIDER_COOKIE, SIGN_IN_TO_VERIFY_PATH } from './sign-in';
 import { signedInLanding } from './landing';
+import { devExtraOrigin } from './dev-origin';
 import { e2eTrustedOrigins, plainSessionCookie } from './e2e-session-cookie';
-import { impersonation, impersonationEnabled } from './impersonation';
+import { impersonation, impersonationEnabled, impersonationTargetRefused } from './impersonation';
 import { breachedPasswordCheck } from './breached-password';
 import { HELD_PASSWORD_FIELDS } from './held-password-paths';
 import { isFreshSession } from './session-fresh';
@@ -140,7 +147,8 @@ function socialProviders(): BetterAuthOptions['socialProviders'] {
 }
 
 // Per request, not a `BETTER_AUTH_URL` variable: production spans three origins. The e2e servers take a fixed localhost
-// host under a gate that keeps every deploy off it (claude-docs/auth/config.md, "Base URL").
+// host under a gate that keeps every deploy off it; `next dev` takes `DEV_EXTRA_ORIGIN` when set
+// (claude-docs/auth/config.md, "Base URL").
 function baseURL(): BetterAuthOptions['baseURL'] {
   if (process.env.NODE_ENV === 'production' && !plainSessionCookie()) {
     return {
@@ -154,7 +162,25 @@ function baseURL(): BetterAuthOptions['baseURL'] {
       protocol: 'https',
     };
   }
+  const extra = devExtraOrigin();
+  if (!extra) return localOrigin();
+  const { hostname, protocol } = new URL(extra);
+  return {
+    // `host:*` names any port; localhost stays out because one `protocol` covers every allowed host.
+    allowedHosts: [`${hostname}:*`],
+    fallback: localOrigin(),
+    protocol: protocol === 'https:' ? 'https' : 'http',
+  };
+}
+
+function localOrigin(): string {
   return `http://localhost:${process.env.PORT || '8000'}`;
+}
+
+// The base URL's own entries cover localhost and the extra host on any port; the extra origin is listed as written.
+function trustedOrigins(): string[] {
+  const extra = devExtraOrigin();
+  return [...e2eTrustedOrigins(), ...(extra ? [extra] : [])];
 }
 
 // The provider's fresh profile, carried from `validateUserInfo` — the one hook
@@ -169,6 +195,30 @@ const actingUser = defineRequestState<string | undefined>(() => undefined);
 
 // Set by the update hook when it writes a change link's swap, so the hooks that follow know the swap verified the row.
 const addressSwapped = defineRequestState<boolean>(() => false);
+
+async function refuseUnfitTarget(ctx: HookContext) {
+  // Only a keeper is told: this hook runs before the plugin's own check, and anyone else's 403 would mark the id as deleted.
+  const session = await sessionOf(ctx);
+  if (session?.user.role !== 'admin') return;
+  // The plugin trusts the stored role, so the staff second-step gate is applied here (claude-docs/auth/two-factor.md, "Staff need a second step").
+  const caller = await sessionOfAccount({
+    id: session.user.id,
+    role: session.user.role,
+    twoFactorEnabled: Reflect.get(session.user, 'twoFactorEnabled'),
+  });
+  if (caller.awaitingSecondFactor)
+    throw new APIError('FORBIDDEN', {
+      message: 'Add a second step to your account before you impersonate anyone',
+    });
+  const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
+  if (typeof userId !== 'string') return;
+  const target = await ctx.context.internalAdapter.findUserById(userId);
+  if (target && impersonationTargetRefused(target as { id: string; deletedAt?: Date | null }))
+    throw new APIError('FORBIDDEN', { message: 'This user cannot be impersonated' });
+}
+
+// Set by the update hook when it writes two-factor on, so the hook that follows ends the account's other sessions.
+const twoFactorTurnedOn = defineRequestState<boolean>(() => false);
 
 // Refusals are logged by user id, never address: a sign-in page must not
 // reveal that an address is special.
@@ -234,7 +284,7 @@ async function requireOwnResend(ctx: HookContext): Promise<void> {
   if (!session || session.user.email.toLowerCase() !== email) {
     throw new APIError('UNAUTHORIZED', {
       code: 'SIGN_IN_TO_RESEND',
-      message: 'Sign in to this account to send its confirmation again.',
+      message: 'Sign in to this account to send its confirmation again',
     });
   }
 }
@@ -253,7 +303,7 @@ function pinPasskeyOrigin(ctx: HookContext): void {
   if (origin !== new URL(ctx.context.baseURL).origin) {
     throw new APIError('FORBIDDEN', {
       code: 'PASSKEY_ORIGIN_MISMATCH',
-      message: 'Use a passkey from a page on this site.',
+      message: 'Use a passkey from a page on this site',
     });
   }
 }
@@ -276,9 +326,10 @@ async function keepAWayIn(ctx: HookContext) {
   if (outcome === 'last-way-in') {
     throw new APIError('BAD_REQUEST', {
       code: 'LAST_SIGN_IN_METHOD',
-      message: 'This passkey is the only way to sign in to this account, so it cannot be removed.',
+      message: 'This passkey is the only way to sign in to this account, so it cannot be removed',
     });
   }
+  await revokeOtherSessions(ctx);
   return ctx.json({ status: true });
 }
 
@@ -335,9 +386,6 @@ async function mailExistingHolder({ user }: { user: { id: string } }) {
   });
 }
 
-/** How long a reset link lasts. Short, because Better Auth stores the reset token unhashed in `verifications`. */
-const RESET_TOKEN_SECONDS = 15 * 60;
-
 function endpointOrigin(): string {
   return new URL(getCurrentAuthEndpointContext().context.baseURL).origin;
 }
@@ -358,7 +406,7 @@ async function mailResetLink({
 
 const PASSWORD_SIGN_IN_PAUSED = {
   code: 'PASSWORD_SIGN_IN_PAUSED',
-  message: 'Password sign-in is paused for this account.',
+  message: 'Password sign-in is paused for this account',
 };
 
 // The account a password sign-in, or an endpoint checking a held password, names, and whether its lock was on when the
@@ -427,13 +475,7 @@ async function countFailure(ctx: HookContext, userId: string) {
 async function mailLockNotice(ctx: HookContext, userId: string, length: number) {
   const user = await ctx.context.internalAdapter.findUserById(userId);
   if (!user?.emailVerified || isPlaceholderEmail(user.email)) return;
-  const token = randomBytes(18).toString('base64url');
-  await ctx.context.internalAdapter.createVerificationValue({
-    value: user.id,
-    identifier: `reset-password:${token}`,
-    expiresAt: new Date(Date.now() + RESET_TOKEN_SECONDS * 1000),
-  });
-  // The job reads this token back when it sends, so the run carries the account id alone.
+  // The job mints the link's token when it sends, so the run carries the account id alone.
   await scheduleSecretLinkMail({
     kind: 'lockout',
     userId: user.id,
@@ -543,11 +585,16 @@ async function finishVerifiedAddress(
 ): Promise<void> {
   await noticeCompletedChange(user.id, request);
   // The adapter returns the whole row; the hook's type omits additionalFields.
-  const role = toUserRole(Reflect.get(user, 'role'));
-  await promotePrimaryAdminAtVerification(
-    { userId: user.id, role },
-    { accountEmail: user.email, primaryAdminEmail: primaryAdminEmail() },
-  );
+  const session = await sessionOfAccount({
+    id: user.id,
+    role: Reflect.get(user, 'role'),
+    emailVerified: Reflect.get(user, 'emailVerified'),
+    twoFactorEnabled: Reflect.get(user, 'twoFactorEnabled'),
+  });
+  await promotePrimaryAdminAtVerification(session, {
+    accountEmail: user.email,
+    primaryAdminEmail: primaryAdminEmail(),
+  });
 }
 
 // /api/auth/* is the one exception to the GraphQL-only rule (CLAUDE.md rule 1).
@@ -579,13 +626,21 @@ export const auth = betterAuth({
   baseURL: baseURL(),
   // Empty but on the e2e servers, whose browsers post from localhost or
   // devcontainer (claude-docs/testing/e2e.md).
-  trustedOrigins: e2eTrustedOrigins(),
+  trustedOrigins: trustedOrigins(),
   socialProviders: socialProviders(),
   database: drizzleAdapter(db, {
     provider: 'pg',
     usePlural: true,
     schema: { users, sessions, accounts, verifications, rateLimits, passkeys, twoFactors },
   }),
+  // Reset rows are stored as a bare hash, which the library's plain-identifier fallback cannot match; every other identifier
+  // stays as Better Auth writes it.
+  verification: {
+    storeIdentifier: {
+      default: 'plain',
+      overrides: { [RESET_IDENTIFIER_PREFIX]: 'hashed' },
+    },
+  },
   // Better Auth's default, stated so a bump cannot move it; counted in the database, as each instance would otherwise
   // count alone (claude-docs/auth/rate-limiting.md, "Rate limiting").
   rateLimit: {
@@ -739,6 +794,8 @@ export const auth = betterAuth({
       // Declared so the update hook below can set it at the swap; the account notice job clears it.
       formerEmail: { type: 'string', required: false, input: false, returned: false },
       // NOT NULL with no database default, so every insert must supply these.
+      // Declared so the impersonation check can read it; Better Auth's own lookup ignores deletion.
+      deletedAt: { type: 'date', required: false, input: false, returned: false },
       createdBy: { type: 'string', input: false, returned: false },
       updatedBy: { type: 'string', input: false, returned: false },
     },
@@ -753,6 +810,7 @@ export const auth = betterAuth({
       if (PASSKEY_VERIFY_PATHS.has(ctx.path)) return pinPasskeyOrigin(ctx);
       if (ctx.path === '/passkey/delete-passkey') return keepAWayIn(ctx);
       if (ctx.path === '/sign-up/email') return answerHeldSignUp(ctx);
+      if (ctx.path === '/admin/impersonate-user') return refuseUnfitTarget(ctx);
     }),
     after: createAuthMiddleware(async (ctx) => {
       // A new account answers with the same body a held address does; only its session cookie differs.
@@ -772,14 +830,11 @@ export const auth = betterAuth({
       if (ctx.path !== '/callback/:id' || !newSession) return;
 
       const { user } = newSession;
-      const outcome = await promotePrimaryAdmin(
-        { userId: user.id, role: toUserRole(user.role) },
-        {
-          accountEmail: user.email,
-          profile: await signInProfile.get(),
-          primaryAdminEmail: primaryAdminEmail(),
-        },
-      );
+      const outcome = await promotePrimaryAdmin(await sessionOfAccount(user), {
+        accountEmail: user.email,
+        profile: await signInProfile.get(),
+        primaryAdminEmail: primaryAdminEmail(),
+      });
       if (UNQUALIFIED.has(outcome)) {
         ctx.context.logger.warn(`primary admin not promoted: user ${user.id} (${outcome})`);
       }
@@ -800,9 +855,9 @@ export const auth = betterAuth({
 
       // With no return path the landing is the role's after any promotion (`signedInLanding`).
       if (noReturnPath) {
-        const role = outcome === 'promoted' ? 'admin' : toUserRole(user.role);
+        const role = outcome === 'promoted' ? 'admin' : user.role;
         throw new APIError('FOUND', undefined, {
-          Location: await signedInLanding({ userId: user.id, role }),
+          Location: await signedInLanding(await sessionOfAccount({ ...user, role })),
         });
       }
     }),
@@ -874,6 +929,10 @@ export const auth = betterAuth({
           await claimForVerifiedAccount(user, ctx);
           if ((await hasRequestState()) && (await addressSwapped.get())) {
             await finishVerifiedAddress(user, ctx?.request);
+            if (ctx) await revokeOtherSessions(ctx);
+          }
+          if (ctx && (await hasRequestState()) && (await twoFactorTurnedOn.get())) {
+            await revokeOtherSessions(ctx);
           }
         },
         // The same self-stamp as the create hook, outside `withAudit` for the
@@ -901,6 +960,7 @@ export const auth = betterAuth({
             data.verificationSentAt = null;
             await addressSwapped.set(true);
           }
+          if (patch.twoFactorEnabled === true) await twoFactorTurnedOn.set(true);
           // And the address being left is held for its notice, which reads it from the row.
           const leaving =
             typeof patch.email === 'string' && actor

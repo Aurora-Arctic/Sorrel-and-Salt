@@ -5,6 +5,7 @@ import type {
   SeedCompendiumVariant,
   SeedSubstitute,
 } from '../types';
+import type { CanonicalValue } from './types';
 
 // The content hash of a compendium entry: what the seed compares a file against the
 // row it last wrote (claude-docs/compendium/compendium-seed/README.md, "The hash").
@@ -16,10 +17,6 @@ import type {
  * and the task that changes it says what happens to them.
  */
 export const HASH_VERSION = 'compendium-hash-v1';
-
-/** A value the canonical projection may hold: JSON with no null, no empty string, no empty list. */
-export type CanonicalValue =
-  string | true | readonly CanonicalValue[] | { readonly [key: string]: CanonicalValue };
 
 /** Unicode-normalised, trimmed, and its runs of whitespace folded to one space. */
 function canonicalText(value: string): string {

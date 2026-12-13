@@ -44,8 +44,8 @@ categories:
   - Snake Repelling
 references:
   - source: cunningham-herbs
-    locator: under "Lemongrass"; p. 266
-    nameBasis: unaudited
+    locator: under "Lemongrass" (Cymbopogon citratus); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -54,8 +54,8 @@ references:
       - categories
       - safetyNotes
   - source: kynes-plants
-    locator: under "Lemongrass"
-    nameBasis: unaudited
+    locator: under "Lemongrass" (C. citratus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -65,15 +65,15 @@ references:
       - categories
       - folkNames
   - source: ahpa-safety
-    locator: pp. 297–299; p. xxii
-    nameBasis: unaudited
+    locator: pp. 297–299, which prints Cymbopogon citratus; p. xxii
+    nameBasis: stated
     supports:
       - canonicalName
       - safetyNotes
       - folkNames
   - source: kynes-remedies
-    locator: pp. 234–235
-    nameBasis: unaudited
+    locator: pp. 234–235, which prints Cymbopogon citratus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -89,8 +89,8 @@ variants:
   - form: Herb
     references:
       - source: ahpa-safety
-        locator: p. 297
-        nameBasis: unaudited
+        locator: p. 297, which prints Cymbopogon citratus
+        nameBasis: stated
         supports:
           - form
   - form: Stem
@@ -102,8 +102,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Lemongrass"
-        nameBasis: unaudited
+        locator: under "Lemongrass" (C. citratus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,13 +112,13 @@ variants:
     safetyNotes: In a test of fragrance-sensitive volunteers the oil caused reactions in 1.6% of them, and applied undiluted to broken rabbit skin it was moderately irritating, though a 4% dilution caused no irritation in a patch test.
     references:
       - source: ahpa-safety
-        locator: pp. 298–299
-        nameBasis: unaudited
+        locator: pp. 298–299, which prints Cymbopogon citratus
+        nameBasis: stated
         supports:
           - safetyNotes
       - source: kynes-plants
-        locator: under "Lemongrass"
-        nameBasis: unaudited
+        locator: under "Lemongrass" (C. citratus)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -127,9 +127,8 @@ variants:
         supports:
           - form
           - description
-seedUpdate: 4f841d93d77d4fcef2eec7c274324b065a8674a0ecbd288f70433a571ce87942
 ---
 
 # Lemongrass
 
-Lemongrass, also called West Indian lemongrass, is a tropical grass of the family Poaceae, native to South Asia and Maritime Southeast Asia and now naturalised across the tropics and subtropics. It grows in large, dense clumps of long, narrow, bluish-green leaves, cannot survive frost, and is often sold in markets as stems. Its leaves season roast meats in the Philippines, it is essential to the Thai soups tom yam and tom kha kai, and its dried leaves make a mild, lemony tea. Its essential oil, mostly citral, goes into aromatherapy blends, and beekeepers bait swarm traps with it. Kynes records that the ancient Greeks, Romans and Egyptians used lemongrass in food and medicine, and that it was widely used in perfumery in the Middle East and India, but finds no older magical use outside hoodoo, where it goes into Van Van oil to clear negative energy and spirits from a home, counter magic and bring luck. Cunningham plants it around the house and garden to keep snakes away, adds it to lust potions, and drinks it as an infusion to develop psychic powers. Kynes dresses a candle with its oil before divination, and diffuses the oil to open the way to intuition.
+Lemongrass, also called West Indian lemongrass, is a tropical grass of the family Poaceae, native to South Asia and Maritime Southeast Asia and now naturalised across the tropics and subtropics. It grows in large, dense clumps of long, narrow, bluish-green leaves, cannot survive frost, and is often sold in markets as stems. Its leaves season roast meats in the Philippines. It is essential to the Thai soups tom yam and tom kha kai, and its dried leaves make a mild, lemony tea. Its essential oil, mostly citral, goes into aromatherapy blends, and beekeepers bait swarm traps with it. Kynes records that the ancient Greeks, Romans, and Egyptians used lemongrass in food and medicine, and that it was widely used in perfumery in the Middle East and India. Kynes finds no older magical use outside hoodoo, where it goes into Van Van oil to clear negative energy and spirits from a home, counter magic, and bring luck. Cunningham plants it around the house and garden to keep snakes away, adds it to lust potions, and drinks it as an infusion to develop psychic powers. Kynes dresses a candle with its oil before divination, and diffuses the oil to open the way to intuition.

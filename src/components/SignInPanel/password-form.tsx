@@ -2,12 +2,13 @@
 
 import { type FormEvent, type ReactElement, useState } from 'react';
 import { getSession, signIn, signUp } from '../../lib/auth-client';
-import { settled, type AuthFailure } from '../../lib/auth-call';
+import { settled } from '../../lib/auth-call';
+import type { AuthFailure } from '../../lib/types';
 import { reportLeaving, PendingLink } from '../../lib/navigation';
 import { TOO_MANY_ATTEMPTS, WRONG_CREDENTIALS, rateLimited } from '../../lib/auth-messages';
 import { newPasswordRefusal } from '../../lib/password-refusals';
 import { validateEmailAddress } from '../../lib/email-address';
-import { signInPath } from '../../lib/sign-in';
+import { GENERIC_SIGN_IN_ERROR, signInPath } from '../../lib/sign-in';
 import { useResultFocus } from '../../lib/use-result-focus';
 import BusyButton from '../BusyButton';
 import { EmailField, PlainTextField } from '../Field';
@@ -16,25 +17,18 @@ import PasswordField from '../PasswordField';
 import ModeSwitch from './mode-switch';
 import TwoFactorStep from './two-factor-step';
 import type { PasswordFormProps, SignInMode } from './types';
+import type { Refusal } from './types';
 
 // The email and password half of the panel: sign in, or switch to create an account. Every refusal is
 // the server's, said where it belongs; nothing here judges a password but the meter's advice
 // (claude-docs/components/sign-in-panel.md, "Contracts").
 
-export const SIGN_UP_UNAVAILABLE =
-  "We couldn't create your account just now. Please try again later.";
-const GENERIC_PASSWORD_SIGN_IN_ERROR = "We couldn't sign you in. Please try again.";
-export const GENERIC_SIGN_UP_ERROR = "We couldn't create your account. Please try again.";
+export const SIGN_UP_UNAVAILABLE = 'Your account was not created. Try again later.';
+export const GENERIC_SIGN_UP_ERROR = 'Your account was not created. Try again.';
 
 const FIELD_ERRORS: Record<string, { field: 'email' | 'password'; message: string }> = {
   INVALID_EMAIL: { field: 'email', message: 'Enter an email address, such as name@example.com.' },
 };
-
-interface Refusal {
-  alert?: string;
-  email?: string;
-  password?: string;
-}
 
 // Better Auth answers `{ error }` for a refusal and throws for a dropped connection; both arrive
 // here.
@@ -46,7 +40,7 @@ function refusal(mode: SignInMode, failure: AuthFailure): Refusal {
   if (failure.code === 'PASSWORD_COMPROMISED') return { password: failure.message };
   if (rateLimited(failure)) return { alert: TOO_MANY_ATTEMPTS };
   if (mode === 'sign-in') {
-    return { alert: failure.status === 401 ? WRONG_CREDENTIALS : GENERIC_PASSWORD_SIGN_IN_ERROR };
+    return { alert: failure.status === 401 ? WRONG_CREDENTIALS : GENERIC_SIGN_IN_ERROR };
   }
   // A 500 at sign-up is the breached-password check unreachable, which refuses rather than waves through.
   return { alert: failure.status === 500 ? SIGN_UP_UNAVAILABLE : GENERIC_SIGN_UP_ERROR };
@@ -80,8 +74,11 @@ const PasswordForm = ({
   const { ref, settle } = useResultFocus<HTMLDivElement>();
 
   const signingUp = mode === 'sign-up';
+  // Sign In is enabled once anything is typed, so pressing it with a field empty can say which one; a sign-up still waits for all three.
   const ready =
-    email.trim() !== '' && password !== '' && (!signingUp || name.trim() !== '') && !pending;
+    (signingUp
+      ? email.trim() !== '' && password !== '' && name.trim() !== ''
+      : email.trim() !== '' || password !== '') && !pending;
 
   const switchTo = (to: SignInMode): void => {
     onModeChange(to);
@@ -94,8 +91,13 @@ const PasswordForm = ({
     // A disabled submit stops a click, not Enter in a field.
     if (!ready) return;
     const invalid = validateEmailAddress(email.trim());
-    if (invalid) {
-      setProblem({ email: invalid.message });
+    const missing: Refusal = {
+      ...(invalid && { email: invalid.message }),
+      ...(password === '' && { password: 'Enter your password' }),
+    };
+    if (Object.keys(missing).length > 0) {
+      setProblem(missing);
+      settle();
       return;
     }
     setPending(true);
@@ -180,7 +182,7 @@ const PasswordForm = ({
             label="Name"
             required
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Your Name"
             value={name}
             onChange={setName}
           />

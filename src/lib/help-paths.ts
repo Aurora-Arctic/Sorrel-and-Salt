@@ -1,10 +1,4 @@
-/** The one address of a help row, read from its kind, audience and parent's slug (claude-docs/design/help.md, "Addresses"). */
-export interface HelpAddressed {
-  kind: string;
-  audience: string;
-  slug: string;
-  parentSlug: string | null;
-}
+import type { HelpAddressed } from './types';
 
 export const STAFF_HELP = '/help/staff';
 
@@ -25,3 +19,7 @@ export function helpPath({ kind, audience, slug, parentSlug }: HelpAddressed): s
   if (kind === 'faq') return `${base}#${slug}`;
   return parentSlug ? `${base}/${parentSlug}/${slug}` : `${base}/${slug}`;
 }
+
+/** The public help pages whose heading is the word Help: the front page and the search page. Every other help page is headed by its own title, with Help above it as a label. */
+export const isHelpFront = (pathname: string): boolean =>
+  pathname === '/help' || pathname === '/help/search';

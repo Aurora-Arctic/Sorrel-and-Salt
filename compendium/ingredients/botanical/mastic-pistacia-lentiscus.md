@@ -29,8 +29,8 @@ categories:
   - Purification
 references:
   - source: cunningham-herbs
-    locator: under "Mastic"
-    nameBasis: unaudited
+    locator: under "Mastic" (Pistacia lentiscus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -39,8 +39,8 @@ references:
       - folkNames
       - categories
   - source: kynes-plants
-    locator: under "Mastic and Pistachio"
-    nameBasis: unaudited
+    locator: under "Mastic and Pistachio" (Pistacia lentiscus)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -50,7 +50,8 @@ references:
       - deities
       - categories
   - source: grieve-mastic
-    nameBasis: unaudited
+    locator: prints Pistacia Lentiscus
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -63,7 +64,8 @@ references:
       - description
       - folkNames
   - source: wikipedia-mastic-plant-resin
-    nameBasis: unaudited
+    locator: prints Pistacia lentiscus
+    nameBasis: stated
     supports:
       - description
       - folkNames
@@ -75,29 +77,31 @@ variants:
       - yellow
     references:
       - source: wikipedia-mastic-plant-resin
-        nameBasis: unaudited
+        locator: prints Pistacia lentiscus
+        nameBasis: stated
         supports:
           - form
           - description
           - safetyNotes
       - source: grieve-mastic
-        nameBasis: unaudited
+        locator: prints Pistacia Lentiscus
+        nameBasis: stated
         supports:
           - form
           - description
           - colours
       - source: cunningham-herbs
-        locator: under "Mastic"
-        nameBasis: unaudited
+        locator: under "Mastic" (Pistacia lentiscus)
+        nameBasis: stated
         supports:
           - form
       - source: kynes-plants
-        locator: under "Mastic and Pistachio"
-        nameBasis: unaudited
+        locator: under "Mastic and Pistachio" (Pistacia lentiscus)
+        nameBasis: stated
         supports:
           - form
 ---
 
 # Mastic
 
-Mastic is the resin of Pistacia lentiscus, the lentisk, a dioecious evergreen shrub or small tree of the family Anacardiaceae, native around the Mediterranean from Morocco and Iberia through southern France and Turkey to Iraq and Iran, and to the Canary Islands. It usually stands one to five metres high, smells strongly of resin, thrives on dry, rocky and even salty ground near the sea, and bears leathery compound leaves and small fruit that ripen from red to black. Although the tree grows across the region, it yields resin only in a few places, above all the south of Chios, where the mastic villages tap it, and around Çeşme in Turkey; Chios mastic carries an EU protected designation of origin. The name goes back to words for chewing, and mastic was among the first chewing gums. It flavours liqueurs, sweets, festival breads and Turkish delight, goes into varnish, and is an essential ingredient of the chrism of the Orthodox churches. Hippocrates used it against digestive trouble and colds and to sweeten the breath, Egyptians burned it as temple incense and used it in embalming, and in Greece it was a symbol of virginity. Cunningham burns it to draw a spirit into manifestation and to strengthen psychic powers, notes its old use in Middle Eastern lust potions, and adds it to any incense to lend it power; Kynes burns it to prepare ritual space and in meditation for clarity.
+Mastic is the resin of Pistacia lentiscus, the lentisk, a dioecious evergreen shrub or small tree of the family Anacardiaceae, native around the Mediterranean from Morocco and Iberia through southern France and Turkey to Iraq and Iran, and to the Canary Islands. It usually stands one to five metres high, smells strongly of resin, thrives on dry, rocky, and even salty ground near the sea, and bears leathery compound leaves and small fruit that ripen from red to black. Although the tree grows across the region, it yields resin only in a few places, above all the south of Chios, where the mastic villages tap it, and around Çeşme in Turkey; Chios mastic carries an EU protected designation of origin. The name goes back to words for chewing, and mastic was among the first chewing gums. It flavours liqueurs, sweets, festival breads, and Turkish delight, goes into varnish, and is an essential ingredient of the chrism of the Orthodox churches. Hippocrates used it against digestive trouble and colds and to sweeten the breath. Egyptians burned it as temple incense and used it in embalming, and in Greece it was a symbol of virginity. Cunningham burns it to draw a spirit into manifestation and to strengthen psychic powers, notes its old use in Middle Eastern lust potions, and adds it to any incense to lend it power. Kynes burns it to prepare ritual space and in meditation for clarity.

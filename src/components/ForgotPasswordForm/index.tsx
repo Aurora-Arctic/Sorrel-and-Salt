@@ -9,11 +9,10 @@ import BusyButton from '../BusyButton';
 import { EmailField } from '../Field';
 import Notice from '../Notice';
 import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
-import './index.scss';
 
 // Every address gets the same answer, so the page never says whether one has an account (claude-docs/components/forgot-password-form.md).
 
-export const GENERIC_RESET_REQUEST_ERROR = "We couldn't send the link. Please try again.";
+export const GENERIC_RESET_REQUEST_ERROR = 'The link was not sent. Try again.';
 
 const ForgotPasswordForm = (): ReactElement => {
   const [email, setEmail] = useState('');
@@ -45,7 +44,7 @@ const ForgotPasswordForm = (): ReactElement => {
     if (!ready) return;
     const invalid = validateEmailAddress(email.trim());
     setEmailError(invalid?.message);
-    if (invalid) return;
+    if (invalid) return settle();
     void request(email.trim());
   };
 

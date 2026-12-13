@@ -8,12 +8,13 @@ import { findCompendiumPage } from '@/db/repository';
 import { useTestDatabase } from '../../support/db/database';
 import { insertIngredient } from '../../support/db/insert-ingredient';
 import {
-  type CitationFields,
   insertReference,
   insertReferenceLink,
   insertVariantReferenceLink,
 } from '../../support/db/insert-reference';
 import { type IngredientFixture, makeIngredient, makeVariant } from '../../support/fixtures';
+import type { CitationFields } from '../../support/db/types';
+import type { ListFilter } from './types';
 
 let sql: postgres.Sql;
 useTestDatabase((client) => {
@@ -228,8 +229,6 @@ describe('the compendium list sorted by sourcing score', () => {
     await expect(listCompendium({}, PAGE, null)).resolves.toBeDefined();
   });
 });
-
-type ListFilter = Parameters<typeof listCompendium>[0];
 
 async function walkBothWays(
   filter: ListFilter,

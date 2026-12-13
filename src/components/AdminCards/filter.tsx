@@ -1,8 +1,9 @@
 'use client';
 
-import { type ReactElement, useId, useState } from 'react';
+import { type ReactElement, useId } from 'react';
+import { useFilterDraft, useSearchDraft } from '../FilterForm/use-filter-draft';
 import { ComboboxSelect } from '../Combobox/select';
-import { isoDay } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import DateRangeField from '../DateRangeField';
 import type { DayRange, QuickPick } from '../DateRangeField/types';
 import { FieldShell } from '../Field/shell';
@@ -13,6 +14,7 @@ import { FacetShell } from '../FacetPanel/shell';
 import { BATCH_STATUSES, STATUS_LABEL } from './batches';
 import { CARDS_PATH, cardsHref } from './href';
 import type { CardsFilter, CardsFilterProps } from './types';
+import type { Held } from './types';
 
 // The Cards tab's filter: a batch search in the row and a Filters (n) drawer applied in one navigation when it shuts.
 // A range field has no name, so two hidden inputs carry it for the native submit before hydration
@@ -22,8 +24,6 @@ const STATUS_OPTIONS: { value: CardsFilter['status']; label: string }[] = [
   { value: '', label: 'Any' },
   ...BATCH_STATUSES.map((value) => ({ value, label: STATUS_LABEL[value] })),
 ];
-
-type Held = Omit<CardsFilter, 'batch'>;
 
 const heldOf = ({ status, mintedFrom, mintedTo, expiresFrom, expiresTo }: CardsFilter): Held => ({
   status,
@@ -41,13 +41,13 @@ const countOf = ({ status, mintedFrom, mintedTo, expiresFrom, expiresTo }: Held)
 const day = (shift: number): string => {
   const at = new Date();
   at.setDate(at.getDate() + shift);
-  return isoDay(at);
+  return localIsoDay(at);
 };
 const monthOf = (shift: number): DayRange => {
   const at = new Date();
   return {
-    from: isoDay(new Date(at.getFullYear(), at.getMonth() + shift, 1)),
-    to: isoDay(new Date(at.getFullYear(), at.getMonth() + shift + 1, 0)),
+    from: localIsoDay(new Date(at.getFullYear(), at.getMonth() + shift, 1)),
+    to: localIsoDay(new Date(at.getFullYear(), at.getMonth() + shift + 1, 0)),
   };
 };
 const MINTED_PICKS: QuickPick[] = [
@@ -124,9 +124,8 @@ const StatusFilter = ({
 };
 
 const CardsFilterForm = ({ filter }: CardsFilterProps): ReactElement => {
-  const [draftBatch, setDraftBatch] = useState(filter.batch);
-  // Started from the filter shown; the tab keys this form by it, so a new list starts it again.
-  const [held, setHeld] = useState(() => heldOf(filter));
+  const [draftBatch, setDraftBatch] = useSearchDraft(filter.batch);
+  const [held, setHeld] = useFilterDraft(heldOf(filter));
   const apply = useApplyFilter();
   const changed = JSON.stringify(held) !== JSON.stringify(heldOf(filter));
   const hold = (patch: Partial<Held>) => setHeld({ ...held, ...patch });
@@ -144,7 +143,7 @@ const CardsFilterForm = ({ filter }: CardsFilterProps): ReactElement => {
       <SearchField
         label="Batch"
         name="batch"
-        placeholder="Search batches"
+        placeholder="Search Batches"
         value={draftBatch}
         onChange={setDraftBatch}
       />

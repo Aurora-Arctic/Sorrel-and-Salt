@@ -4,8 +4,8 @@ import {
   covenFacetCounts,
   facetChoices,
   vocabulariesOf,
-  type FacetVocabularies,
 } from '@/components/CompendiumList/facets';
+import type { FacetVocabularies } from '@/components/CompendiumList/types';
 import type { CompendiumCategoryChoice } from '@/components/CompendiumList/types';
 import type { CompendiumFacets, WorkspaceIngredientFacets } from '@/modules/ingredients';
 

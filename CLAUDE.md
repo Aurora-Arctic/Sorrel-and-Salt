@@ -22,7 +22,7 @@ Code, schema and prose say _workspace_; the URL prefix `/coven/` and the screens
 
 ## Commands
 
-The devcontainer has no `make`, no `docker` and **no Python**: run the npm scripts, and script with `node -e`, `jq`, `grep` or `sed`. claude-docs/commands.md is the full table.
+The devcontainer has no `make`, no `docker` and **no Python** (the graphify sidecar image has its own, outside this rule): run the npm scripts, and script with `node -e`, `jq`, `grep` or `sed`. claude-docs/commands.md is the full table.
 
 | Command                         | Purpose                                          |
 | ------------------------------- | ------------------------------------------------ |
@@ -51,7 +51,7 @@ The long forms of rules 2–5 and 10 are `.claude/rules/database.md`, of 8 and 9
 
 **4. Soft-delete filtering happens in the repository, never at call sites.** No exported finder returns a `deleted_at IS NOT NULL` row and no writer touches one, bar a short named list (`.claude/rules/database.md`, Rule 4). Every unique index is partial (`WHERE deleted_at IS NULL`). Nothing outside the database layer imports `drizzle-orm` at runtime; `import type` is legal.
 
-**5. Two authorization layers, deliberately: the service check, and the `Membership` proof it returns.** `assertMembership(session, workspaceId, permission)` returns a branded `Membership` only the membership service can build, and every workspace-scoped finder and writer takes it first and ANDs its `workspace_id` itself. `assertSiteAdmin` does the same for the compendium tier. A `permission` is a per-role statement, never a rank. Three named exceptions take no proof (`.claude/rules/database.md`, Rule 5). RLS is deferred, not rejected (MB.29).
+**5. Two authorization layers, deliberately: the service check, and the `Membership` proof it returns.** `assertMembership(session, workspaceId, permission)` returns a branded `Membership` only the membership service can build, and every workspace-scoped finder and writer takes it first and ANDs its `workspace_id` itself. `assertSiteAdmin` does the same for the compendium tier. A `permission` is a per-role statement, never a rank. The exceptions that take no proof are named and pinned (`.claude/rules/database.md`, Rule 5). RLS is deferred, not rejected (MB.29).
 
 **6. Never cache anything not keyed by viewer identity.** The compendium, categories and the keeper-curated vocabularies are cacheable (`unstable_cache`, tag `compendium`, `revalidateTag` on every keeper mutation), and so are the site's published documents (tag `documents`, `src/lib/documents-cache.ts`) and the help articles open to everyone (tag `help`, `src/lib/help-cache.ts`; the staff and keeper reads and search are never cached). Anything workspace-scoped is not.
 
@@ -95,6 +95,9 @@ TDD throughout: write the failing test, watch it fail, write the minimum, refact
 
 - **One task per PR.** Do not combine tasks, even small adjacent ones. A sub-hour fix noticed along the way rides in that task's PR and is named in its body (MB.31).
 - **The browser floor is Baseline Widely Available, and below it the app degrades, never breaks.** `package.json`'s `browserslist` is the one statement of it; the build lowers CSS to it and `npm run lint:css` refuses CSS past it. A feature past it is allowed only as a pure enhancement behind `@supports` or a `typeof`/`in` check, and says so in a comment (`.claude/rules/components.md`).
+- **Write the acceptance criteria first.** A task's criteria are written, and each can be answered yes or no, before any code (`claude-docs/review-workflow.md`, step 1).
+- **The failing tests are the first commit, reviewed before the implementation.** Commit the failing tests alone and stop for the owner to read them (step 2).
+- **One PR per task by default.** Stack a task only when its diff is over 400 changed lines (the `oversized` label's limit, `.github/scripts/label-oversized.mjs`); then write the implementation as layers of about 30 minutes of reading each, and run `gh stack` only as step 3 describes (step 3).
 - **A table task, then a behaviour task.** Never bundle `CREATE TABLE` with the policy or service that governs it.
 - **The sweep-task rule.** A sweep over database objects lands once, after the last object, under a catalogue-introspection test. A sweep over code lands as a mechanism plus a mechanical guard as early as it can be written. The tell: can the thing be made _impossible_, or only _absent_? A code mechanism lands with its guard in the same commit, seen failing once with a copy put back, and any allowlist in the guard is empty before the PR opens.
 - **Modules:** `src/modules/<name>/` (`identity`, `coven`, `vocabulary`, `ingredients`, `grimoire`, `support`, `documents`) each own their tables and services, and another module reaches one only through `@/modules/<name>` (claude-docs/modules.md).
@@ -106,6 +109,7 @@ TDD throughout: write the failing test, watch it fail, write the minimum, refact
 - **Gitflow:** `feature/*` → `staging` → `main` via `release/MAJOR.MINOR.PATCH`; `hotfix/*` and `main-sync/*` as DESIGN.md §12 sets out.
 - **Document as you go** in `claude-docs/`, correcting a doc in the PR that makes it wrong (MB.31). A doc holds only what adding a feature needs, each fact once: a binding fact (rule, reason, exception, command, path, env var, number) stays however old; history (what was tried, who decided, when, which task) goes (claude-docs/README.md, "What a doc holds"). Text leaving a live doc moves to another live doc, or is deleted, or goes into a tarball under `claude-docs/archive/`, which is never read. When a doc and the code disagree, establish which is wrong first.
 - **Write plainly**, for developers of every level: say what a thing does before naming it (`.claude/rules/writing.md`).
+- **Copy has one voice**: plain, sourced, welcoming, craft-grounded, and a little whimsical. Every string a person reads follows .claude/rules/voice.md: a screen, a help entry, an email, a document, a printed card, or a Compendium entry. The traits, the tone for each situation, and the examples are claude-docs/voice.md.
 - **A comment is only what warns the reader of a nuance the code cannot show**: what this is and, in one present-tense clause, why not the obvious alternative. The detail, the history, task ids and dates live in `claude-docs/`, never in code (claude-docs/README.md, "Comments in code").
 - **Flag an architecture decision that costs more than it buys.** Do not route around it or change it unasked: put it to the user with the code it made harder and the change you recommend. An accepted change corrects `DESIGN.md` or this file and gets a section in the area doc under `claude-docs/design-decisions/`.
 
@@ -124,6 +128,7 @@ The issues of `Aurora-Arctic/Sorrel-and-Salt`, under two org Projects, **Sorrel 
 - A passing run prints only its verdict; on a failure read the failing part (`tail`, `grep`, `jq`). Read a file over ~300 lines by section.
 - Never mask an exit code with a pipe: log to `.reports/<name>.log`, print `exit $?`, then tail the log.
 - Verify once: run the specs a change touches, named together in one command so the servers start once; the full suites only when the owner says so.
+- **Ask the code graph before a broad search.** For what calls a function, what a module reaches or how two symbols connect, use the `graphify` MCP tools, then read the files they name; search text with `grep` (`claude-docs/review-workflow.md`, "How an agent uses the tools").
 - At a task boundary, suggest `/clear` to the owner. Each rule gives way when the owner asks otherwise, or when following it would thin a test (claude-docs/token-efficiency.md).
 
 ## Out of scope for v1

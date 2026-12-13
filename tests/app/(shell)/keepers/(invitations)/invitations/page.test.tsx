@@ -4,6 +4,7 @@ import { encodeCursor } from '@/lib/pagination';
 import type { PageRequest } from '@/lib/types';
 import { filterForm } from '../../../../../support/filter-form';
 import { requireAdminSession } from '../../../../../support/request-session';
+import { itCutsALongSearch, valuesIn } from '../../../../../support/search-cap';
 
 // The `/keepers/invitations` page, the People page's Invitations tab with New Invitation beside the heading: the guard, then the identity reads (a page of pending invitations and their count, shown with no hash),
 // the cursor and the pager's links, the invite form `?invite` opens, and the pause locking Invite and Revoke.
@@ -71,6 +72,14 @@ beforeEach(() => {
   listPendingAdminInvitations.mockResolvedValue([{ node: PENDING, cursor: entry(1).cursor }]);
   countPendingAdminInvitations.mockReset();
   countPendingAdminInvitations.mockResolvedValue({ totalCount: 1, countBefore: 0 });
+});
+
+describe("the /keepers/invitations page's email search", () => {
+  itCutsALongSearch({
+    open: (email) => renderPage({ email }),
+    searched: valuesIn('email', listPendingAdminInvitations, countPendingAdminInvitations),
+    box: () => within(filterForm('Filter Invitations')).getByRole('searchbox', { name: 'Email' }),
+  });
 });
 
 describe('the /keepers/invitations page', () => {

@@ -1,9 +1,9 @@
 ---
-status: needs-review
+status: approved
 nomenclature: botanical
 canonicalName: Paeonia officinalis
 toxic: true
-safetyNotes: Kynes says the roots, flowers and seeds of peony are toxic if ingested. The American Herbal Products Association says contact dermatitis from European peony has been reported in people occupationally exposed to the plants.
+safetyNotes: Kynes says the roots, flowers, and seeds of peony are toxic if ingested. The American Herbal Products Association says contact dermatitis from European peony has been reported in people occupationally exposed to the plants.
 elements:
   - fire
 celestialBodies:
@@ -46,7 +46,7 @@ references:
       - description
   - source: kynes-plants
     locator: under "Peony"
-    nameBasis: unresolved
+    nameBasis: stated
     supports:
       - elements
       - celestialBodies
@@ -72,7 +72,7 @@ references:
       - description
 variants:
   - form: Root
-    description: Cunningham has the root worn, kept in the home and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.
+    description: Cunningham has the root worn, kept in the home, and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.
     toxic: true
     safetyNotes: Kynes says the roots of peony are toxic if ingested.
     references:
@@ -84,20 +84,20 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peony"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
           - safetyNotes
           - description
   - form: Flower
-    description: Kynes sells whole dried flowers, dried petals and a flower essence, and has dried petals burned outdoors to send negative spirits away from a house. She warns that the flowers are toxic if ingested.
+    description: Kynes sells whole dried flowers, dried petals, and a flower essence, and has dried petals burned outdoors to send negative spirits away from a house. She warns that the flowers are toxic if ingested.
     toxic: true
     safetyNotes: Kynes says the flowers of peony are toxic if ingested.
     references:
       - source: kynes-plants
         locator: under "Peony"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -116,7 +116,7 @@ variants:
           - description
       - source: kynes-plants
         locator: under "Peony"
-        nameBasis: unresolved
+        nameBasis: stated
         supports:
           - form
           - toxic
@@ -126,10 +126,4 @@ variants:
 
 # Peony
 
-The common peony, or garden peony, is a flowering plant native mainly to the mountains of southern Europe, grown first for medicine and then as an ornamental. Cunningham calls it masculine, with the Sun and fire, and gives it the powers of protection and exorcism. He says it is worn to guard the wearer, kept in the home against evil spirits, planted in the garden against evil and storms, and that seeds or roots hung around a child's neck guard the child. Kynes adds the sign Leo, Jupiter, the deity Pan, and uses against nightmares, for peace and for release. She cautions that the roots, flowers and seeds are toxic if ingested, and the American Herbal Products Association records contact dermatitis in people who work with the plant. Kynes puts the common and wild peony under one heading, so her citation is left for the curator.
-
-#### Questions for the Curator
-
-<!-- audit:kynes-plants:Peony -->
-
-Does kynes-plants under "Peony", cited on the entry and the Root, Flower and Seed, describe Paeonia officinalis alone? Kynes heads the common or garden peony (P. officinalis) and the wild or English peony (P. mascula) together, so her element, sign, planets, powers, available forms and toxicity caution may belong to either. Settle it as `stated` or `resolved` from the source, or replace the citation.
+The common peony, or garden peony, is a flowering plant native mainly to the mountains of southern Europe, grown first for medicine and then as an ornamental. Cunningham calls it masculine, with the Sun and fire, and gives it the powers of protection and exorcism. He says it is worn to guard the wearer, kept in the home against evil spirits, planted in the garden against evil and storms, and that seeds or roots hung around a child's neck guard the child. Kynes adds the sign Leo, Jupiter, the deity Pan, and uses against nightmares, for peace, and for release. She cautions that the roots, flowers, and seeds are toxic if ingested, and the American Herbal Products Association records contact dermatitis in people who work with the plant. Kynes puts the common and wild peony under one heading.

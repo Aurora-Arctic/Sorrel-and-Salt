@@ -1,14 +1,5 @@
 import type postgres from 'postgres';
-
-// The one raw way a test seeds a support request and its replies, without the send or reply services, so setup writes no
-// audit and starts no mail (claude-docs/testing/fixture-factories.md, "Fixture factories").
-
-export interface SupportRequestFixture {
-  createdBy: string;
-  senderEmail?: string | null;
-  subject?: string;
-  status?: 'open' | 'resolved' | 'closed';
-}
+import type { SupportRequestFixture, SupportReplyFixture } from './types';
 
 export async function insertSupportRequest(
   sql: postgres.Sql,
@@ -25,13 +16,6 @@ export async function insertSupportRequest(
       ${createdBy}, ${createdBy})
     returning id`;
   return row!.id as string;
-}
-
-export interface SupportReplyFixture {
-  role: 'sender' | 'staff';
-  createdBy: string;
-  body: string;
-  visibility?: 'public' | 'internal';
 }
 
 export async function insertSupportReply(

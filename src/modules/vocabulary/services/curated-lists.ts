@@ -1,7 +1,7 @@
 import 'server-only';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
 import { trimmedOrUndefined } from '../../../lib/text';
-import { isRowId } from '../../../lib/validation';
+import { assertSearchText, isRowId } from '../../../lib/validation';
 
 // How a curated vocabulary's list and its count read their filter, written
 // once for the three filtered by a group (categories, forms, deities). Each
@@ -21,6 +21,7 @@ export function readableFilter<Filter extends { query?: string }>(
   filter: Filter,
   idKey?: Exclude<keyof Filter, 'query'>,
 ): Filter | undefined {
+  assertSearchText(filter.query);
   const id = idKey === undefined ? undefined : filter[idKey];
   if (id !== undefined && !isRowId(id)) return undefined;
   return { ...filter, query: trimmedOrUndefined(filter.query) };

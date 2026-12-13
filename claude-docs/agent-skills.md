@@ -4,18 +4,18 @@ Claude skills for this repo, at `.claude/skills/<name>/SKILL.md`, invoked as
 `/<name>`. Each session lists every skill with its description, which is its
 trigger; this page holds the shape.
 
-| Skill                 | Does                                                                                                                                                                                                                                                                                                                                            |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `start-task`          | Finds a task's issue by exact id (`scripts/task-board.mjs find`) and dispatches to `create-hotfix` on the `hotfix` label or hotfix wording, `create-feature` otherwise, passing the task through.                                                                                                                                               |
-| `create-feature`      | Branches `feature/<slug>` off latest `origin/staging`, asking for the name first. A wrapper over `create-feature/reference-branch.md`, the steps it shares with `create-hotfix`.                                                                                                                                                                |
-| `create-hotfix`       | Branches `hotfix/<slug>` off latest `origin/main` through the same `create-feature/reference-branch.md`. The two differ only in base and prefix.                                                                                                                                                                                                |
-| `create-pr`           | Commits (after asking), pushes, opens a PR against a target `.github/workflows/gitflow.yml` allows, and ends each PR's body with the `project-progress` tally, and lists each PR under its task's Development section with `task-board.mjs link-pr`. `hotfix/*` opens PRs into both `main` and `staging` — see `create-pr/reference-hotfix.md`. |
-| `create-release`      | Computes the next semver, branches `release/<version>` off `staging`, tags `v<version>`, opens a PR into `main`. The merged-PR lookup and the notes it shares with `create-main-sync` are `create-release/reference-shared.md`.                                                                                                                 |
-| `create-main-sync`    | Branches `main-sync/<timestamp>` off `main`, opens a PR bringing `main`-only commits back into `staging`, through the same `create-release/reference-shared.md`.                                                                                                                                                                                |
-| `create-bug-task`     | Asks for a bug and its steps to reproduce, drafts a story, acceptance criteria and a name for review, then mints an `MB.*` `Bug` issue in the `Z. Bugfixes` milestone and its entry in `tasks/v1/mb.md`. The mechanics it shares with `create-feature-task` are `create-bug-task/reference-mint.md`.                                            |
-| `create-feature-task` | Asks for a feature, drafts the same for review, suggests a wave milestone and waits for approval, then mints an `M<wave>.<n>` `Task` issue there and its entry in that milestone's task docs.                                                                                                                                                   |
-| `prune-branches`      | Deletes merged/gone local branches automatically, asks about never-pushed ones. Never touches `main`/`staging`.                                                                                                                                                                                                                                 |
-| `project-progress`    | Tasks and hours completed, remaining and total, from local data only: the `· Nh` estimates in `claude-docs/tasks/` joined to what has merged into `origin/staging`. The issue tracker is read only in its opt-in verify mode, via `task-board.mjs list`; work done outside git is a short list in `project-progress/tally.mjs`.                 |
+| Skill                 | Does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start-task`          | Finds a task's issue by exact id (`scripts/task-board.mjs find`) and dispatches to `create-hotfix` on the `hotfix` label or hotfix wording, `create-feature` otherwise, passing the task through.                                                                                                                                                                                                                                                                                                               |
+| `create-feature`      | Branches `feature/<slug>` off latest `origin/staging`, asking for the name first. A wrapper over `create-feature/reference-branch.md`, the steps it shares with `create-hotfix`.                                                                                                                                                                                                                                                                                                                                |
+| `create-hotfix`       | Branches `hotfix/<slug>` off latest `origin/main` through the same `create-feature/reference-branch.md`. The two differ only in base and prefix.                                                                                                                                                                                                                                                                                                                                                                |
+| `create-pr`           | Stops until the owner has approved an Inbox curated review of the branch, then commits (after asking), pushes, opens a PR against a target `.github/workflows/gitflow.yml` allows, and ends each PR's body with the `project-progress` tally, and lists each PR under its task's Development section with `task-board.mjs link-pr`. `hotfix/*` opens PRs into both `main` and `staging` — see `create-pr/reference-hotfix.md`. A stack of layered PRs, only when asked, follows `create-pr/reference-stack.md`. |
+| `create-release`      | Computes the next semver, branches `release/<version>` off `staging`, tags `v<version>`, opens a PR into `main`. The merged-PR lookup and the notes it shares with `create-main-sync` are `create-release/reference-shared.md`.                                                                                                                                                                                                                                                                                 |
+| `create-main-sync`    | Branches `main-sync/<timestamp>` off `main`, opens a PR bringing `main`-only commits back into `staging`, through the same `create-release/reference-shared.md`.                                                                                                                                                                                                                                                                                                                                                |
+| `create-bug-task`     | Asks for a bug and its steps to reproduce, drafts a story, acceptance criteria and a name for review, then mints an `MB.*` `Bug` issue in the `Z. Bugfixes` milestone and its entry in `tasks/v1/mb.md`. The mechanics it shares with `create-feature-task` are `create-bug-task/reference-mint.md`.                                                                                                                                                                                                            |
+| `create-feature-task` | Asks for a feature, drafts the same for review, suggests a wave milestone and waits for approval, then mints an `M<wave>.<n>` `Task` issue there and its entry in that milestone's task docs.                                                                                                                                                                                                                                                                                                                   |
+| `prune-branches`      | Deletes merged/gone local branches automatically, asks about never-pushed ones. Never touches `main`/`staging`.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `project-progress`    | Tasks and hours completed, remaining and total, from local data only: the `· Nh` estimates in `claude-docs/tasks/` joined to what has merged into `origin/staging`. The issue tracker is read only in its opt-in verify mode, via `task-board.mjs list`; work done outside git is a short list in `project-progress/tally.mjs`.                                                                                                                                                                                 |
 
 All but `start-task` and `project-progress` implement the Gitflow lane in
 `CLAUDE.md` → Conventions; `.github/workflows/gitflow.yml` enforces which
@@ -37,19 +37,18 @@ settings below only lower cost:
 | `start-task`                                      | none     | none     | Step 6 implements the task, so it uses whatever the session is set to.                                        |
 
 `project-progress` also pre-approves its three read-only commands with
-`allowed-tools`. No skill pre-approves a push or a PR: the `permissions.ask`
-entries below still win over `allowed-tools`, on purpose. `start-task` follows
+`allowed-tools`. No skill pre-approves a push or a PR. `start-task` follows
 `create-feature/reference-branch.md` itself rather than calling the two branch
 skills, so their `haiku` setting only applies to a direct `/create-feature` or
 `/create-hotfix`.
 
-- **`.claude/settings.json` is shared, committed config** — it carries the
-  `permissions.ask` entries (`git push origin *`, `git push -u origin *`,
-  `gh pr create/view/comment/list`) the skills tell the reader to expect a
-  prompt on. **Personal permission grants and MCP configuration belong in
+- **`.claude/settings.json` is shared, committed config.** It holds no
+  `permissions.ask` rules: a project `ask` rule makes Claude Code ask again in
+  the terminal after the Plannotator Inbox has answered, so the prompt would be
+  answered twice. **Personal permission grants and MCP configuration belong in
   `.claude/settings.local.json`**, which is not committed.
 - **A skill's supporting files sit beside its `SKILL.md`**:
-  `create-pr/reference-hotfix.md`, `project-progress/tally.mjs`,
+  `create-pr/reference-hotfix.md`, `create-pr/reference-stack.md`, `project-progress/tally.mjs`,
   `create-feature/reference-branch.md`, which `create-hotfix` also follows,
   and `create-release/reference-shared.md`, which `create-main-sync` also
   follows. A file two skills share goes inside one of them, so that every
@@ -102,6 +101,10 @@ it can never load); `CLAUDE.md` stays under 20 KB and names every rule file; an
 architecture rule is never renumbered or gutted, since code cites them by
 number (`CLAUDE.md rule 4`); and a rule file's citation into `claude-docs/`
 resolves.
+
+## Under OpenCode
+
+`opencode2` reads `.claude/skills/` and needs no second copy. `create-feature`, `create-hotfix` and `project-progress` are Markdown that runs `git`, `gh` and `node` scripts, and work under OpenCode unchanged. The rule files do not: OpenCode has no `paths:` trigger, so `.opencode/rule-index.md` stands in for it ([`docker.md`](docker.md), "OpenCode").
 
 ## Splitting work among agents
 

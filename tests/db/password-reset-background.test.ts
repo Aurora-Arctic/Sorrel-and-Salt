@@ -7,6 +7,7 @@ import { importAuth } from '../support/auth-module';
 import { post, pwnedRange } from '../support/password';
 import type { AuthInstance } from '../support/types';
 import { useTestDatabase } from '../support/db/database';
+import { deleteVerificationsOf } from '../support/db/verification-rows';
 
 // The reset mail runs after the answer, so the answer does not wait on the mail transport: a verified address,
 // which is mailed, and any other, which is not, answer without the difference a send would make (DESIGN.md §8,
@@ -45,12 +46,12 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  await deleteVerificationsOf(sql, DOMAIN);
   const mine = sql`select id from users where email like ${`%${DOMAIN}`}`;
   await sql`delete from workspace_members where user_id in (${mine})`;
   await sql`delete from sessions where user_id in (${mine})`;
   await sql`delete from accounts where user_id in (${mine})`;
   await sql`delete from users where email like ${`%${DOMAIN}`}`;
-  await sql`delete from verifications where identifier like 'reset-password:%'`;
   send.mockReset();
   held.length = 0;
 });

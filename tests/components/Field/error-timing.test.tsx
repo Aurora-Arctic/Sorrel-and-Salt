@@ -2,8 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { FormProvider, useForm, type Resolver } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
 import { TextField } from '@/components/Field';
-
-type Values = { name: string };
+import type { Values } from './error-timing.types';
 
 function Form() {
   const methods = useForm<Values>({

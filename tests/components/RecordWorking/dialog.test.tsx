@@ -1,5 +1,5 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi, beforeAll } from 'vitest';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, onTestFinished, vi, beforeAll } from 'vitest';
 import RecordWorkingButton, { RecordWorkingDialog } from '@/components/RecordWorking';
 import type {
   RecordWorkingMembersQuery,
@@ -15,13 +15,18 @@ import {
   graphqlLink,
   mockGraphQLError,
   mockGraphQLMutation,
+  mockGraphQLNoAnswer,
   mockGraphQLQuery,
 } from '../../support/msw/graphql';
+import { STOCK_PREVIEW_NOT_LOADED } from '@/components/RecordWorking/completion';
+import { WORKING_NOT_DELETED, WORKING_NOT_SAVED } from '@/components/RecordWorking/form';
 import { dayPickerModule } from '@/components/DateField/lazy-day-picker';
 import { server } from '../../support/msw/server';
 import { WORKSPACE_ID } from '../../support/constants';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import { type } from '../../support/interact';
+import { answer } from '../../support/discard-guard';
 
 // claude-docs/components/record-working.md
 
@@ -129,11 +134,15 @@ describe('Record a Working', () => {
   });
 
   it('asks nothing of the server on opening, though the participant box takes the focus', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     const asked = mockMembers();
     openButton();
     const people = within(dialog()).getByRole('combobox', { name: 'Participants' });
     await waitFor(() => expect(people).toHaveFocus());
-    await new Promise((resolve) => setTimeout(resolve, 400));
+    await act(() => vi.advanceTimersByTimeAsync(400));
     expect(asked).toEqual([]);
   });
 
@@ -170,7 +179,35 @@ describe('Record a Working', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Complete' }));
     await waitFor(() => expect(calls).toHaveLength(1));
     expect(await screen.findByRole('list', { name: 'Deductions' })).toHaveTextContent('Testwort');
-    expect(screen.getByRole('button', { name: 'Mark Complete' })).toBeEnabled();
+    expect(within(dialog()).getByRole('button', { name: 'Complete' })).toBeEnabled();
+  });
+
+  // One action, one name: the confirm is the same Complete, and is the only one on its step.
+  it('names the complete action Complete in both steps, and describes what completing does on the first', async () => {
+    mockRecording();
+    openButton();
+    const first = within(dialog()).getByRole('button', { name: 'Complete' });
+    expect(first).toHaveAccessibleDescription(/.+/);
+
+    fireEvent.click(first);
+    await within(dialog()).findByRole('list', { name: 'Deductions' });
+
+    expect(within(dialog()).getAllByRole('button', { name: 'Complete' })).toHaveLength(1);
+    expect(within(dialog()).getByRole('button', { name: 'Complete' })).toBeEnabled();
+    expect(within(dialog()).queryByRole('button', { name: 'Mark Complete' })).toBeNull();
+  });
+
+  // The same title the row's own Complete opens its confirm under.
+  it('titles the confirm step Complete Working, the action it confirms', async () => {
+    mockRecording();
+    openButton();
+    expect(screen.getByRole('dialog', { name: 'Record a Working' })).toBe(dialog());
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Complete' }));
+    await within(dialog()).findByRole('list', { name: 'Deductions' });
+
+    expect(screen.getByRole('dialog', { name: 'Complete Working' })).toBe(dialog());
+    expect(screen.queryByRole('dialog', { name: 'Record a Working' })).toBeNull();
   });
 
   it('draws the loading skeleton while the deduction preview is read', async () => {
@@ -197,6 +234,29 @@ describe('Record a Working', () => {
     expect(within(dialog()).queryByRole('list', { name: 'Deductions' })).toBeNull();
     answer();
     expect(await within(dialog()).findByRole('list', { name: 'Deductions' })).toBeInTheDocument();
+  });
+
+  // A read that never reached the server is asked twice more, a second and then two apart, before it fails.
+  it('says the stock preview was not loaded when its read got no answer', async () => {
+    const calls = mockRecording();
+    mockGraphQLNoAnswer('WorkingDeductionPreview');
+    openButton();
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Complete' }));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(await within(dialog()).findByRole('alert', {}, { timeout: 6000 })).toHaveTextContent(
+      STOCK_PREVIEW_NOT_LOADED,
+    );
+    expect(within(dialog()).getByRole('button', { name: 'Back' })).toBeInTheDocument();
+  }, 10_000);
+
+  it('says the working was not saved when the save got no answer', async () => {
+    mockGraphQLNoAnswer('RecordWorking');
+    openButton();
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(WORKING_NOT_SAVED);
+    expect(router.refresh).not.toHaveBeenCalled();
   });
 
   it('shuts Participants with the other fields while the save is on its way, so no name is lost', async () => {
@@ -284,6 +344,62 @@ describe('Record a Working', () => {
     expect(calls[0]?.input.participants).toEqual([{ userId: 'u1' }, { name: 'Guest Witness' }]);
   });
 
+  // Text typed and not added is no participant yet: Save and Complete refuse it and say so, rather than drop it.
+  describe('with a name typed into Participants and not added', () => {
+    const TYPED = 'Guest Witness';
+    const people = () => within(dialog()).getByRole('combobox', { name: 'Participants' });
+
+    it.each(['Save Working', 'Complete'])(
+      'sends nothing on %s, flags Participants and focuses it',
+      async (name) => {
+        const calls = mockRecording();
+        openButton();
+        type('Participants', TYPED);
+
+        fireEvent.click(within(dialog()).getByRole('button', { name }));
+
+        await waitFor(() => expect(people()).toBeInvalid());
+        expect(people()).toHaveFocus();
+        expect(people()).toHaveAccessibleDescription(
+          'Error: Press Enter to add this name, or clear it',
+        );
+        expect(calls).toEqual([]);
+        expect(dialog()).toBeInTheDocument();
+      },
+    );
+
+    it('sends the name once Enter has added it', async () => {
+      const calls = mockRecording();
+      openButton();
+      type('Participants', TYPED);
+      fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+      await waitFor(() => expect(people()).toBeInvalid());
+
+      fireEvent.keyDown(people(), { key: 'Enter' });
+      await within(dialog()).findByRole('button', { name: /Remove.*Guest Witness/ });
+      expect(people()).not.toBeInvalid();
+      fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.input.participants).toEqual([{ userId: 'u1' }, { name: TYPED }]);
+    });
+
+    it('drops the flag once the text is cleared, and then sends', async () => {
+      const calls = mockRecording();
+      openButton();
+      type('Participants', TYPED);
+      fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+      await waitFor(() => expect(people()).toBeInvalid());
+
+      type('Participants', '');
+      expect(people()).not.toBeInvalid();
+      fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+
+      await waitFor(() => expect(calls).toHaveLength(1));
+      expect(calls[0]?.input.participants).toEqual([{ userId: 'u1' }]);
+    });
+  });
+
   it('starts with the recorder as a participant, and sends them', async () => {
     const calls = mockRecording();
     openButton();
@@ -347,6 +463,57 @@ describe('Edit Working', () => {
     participants: [{ userId: 'u1', name: 'Testa Owner' }],
   };
 
+  // Typed text in Participants is something to save, so Save is held only while nothing is typed or changed.
+  it('enables Save Working once text is typed into Participants on an unchanged working', () => {
+    renderWithQuery(
+      <RecordWorkingDialog
+        workspaceId={WORKSPACE_ID}
+        spellId={SPELL}
+        spellVisibility="workspace"
+        steps={STEPS}
+        working={working}
+        onClose={vi.fn()}
+      />,
+    );
+    const saveButton = within(dialog()).getByRole('button', { name: 'Save Working' });
+    expect(saveButton).toBeDisabled();
+
+    fireEvent.change(within(dialog()).getByRole('combobox', { name: 'Participants' }), {
+      target: { value: 'Mocka' },
+    });
+
+    expect(saveButton).toBeEnabled();
+  });
+
+  it('sends nothing on Save Working while a typed name is not added, and flags Participants', async () => {
+    const calls: UpdateWorkingMutationVariables[] = [];
+    mockGraphQLMutation<UpdateWorkingMutation, UpdateWorkingMutationVariables>(
+      'UpdateWorking',
+      (variables) => {
+        calls.push(variables);
+        return {} as UpdateWorkingMutation;
+      },
+    );
+    renderWithQuery(
+      <RecordWorkingDialog
+        workspaceId={WORKSPACE_ID}
+        spellId={SPELL}
+        spellVisibility="workspace"
+        steps={STEPS}
+        working={working}
+        onClose={vi.fn()}
+      />,
+    );
+    const people = within(dialog()).getByRole('combobox', { name: 'Participants' });
+    fireEvent.change(people, { target: { value: 'Guest Witness' } });
+
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Save Working' }));
+
+    await waitFor(() => expect(people).toBeInvalid());
+    expect(people).toHaveFocus();
+    expect(calls).toEqual([]);
+  });
+
   it('changes the working it was given, rather than recording another', async () => {
     const calls: UpdateWorkingMutationVariables[] = [];
     mockGraphQLMutation<UpdateWorkingMutation, UpdateWorkingMutationVariables>(
@@ -391,6 +558,30 @@ describe('Edit Working', () => {
       input: { note: 'Second try', participants: [{ userId: 'u1' }] },
     });
     await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  it('says the working was not deleted when the delete got no answer', async () => {
+    const onClose = vi.fn();
+    renderWithQuery(
+      <RecordWorkingDialog
+        workspaceId={WORKSPACE_ID}
+        spellId={SPELL}
+        spellVisibility="workspace"
+        steps={STEPS}
+        working={working}
+        deleteWorking={{
+          name: '1 October 2026',
+          remove: () => Promise.reject(new TypeError('Failed to fetch')),
+        }}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.click(within(dialog()).getByRole('button', { name: /^Delete Working/ }));
+    const question = (await waitFor(() => answer('Cancel'))).closest('fieldset')!;
+    fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(WORKING_NOT_DELETED);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('draws no Delete Working when recording a new working', () => {

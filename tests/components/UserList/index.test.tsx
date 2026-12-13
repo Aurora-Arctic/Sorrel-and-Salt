@@ -11,12 +11,21 @@ import type { RouteModalOpener } from '@/components/Modal/types';
 import { FILTER_ROWS, drawnOnServer, filterForm } from '../../support/filter-form';
 import { useNavigationState } from '@/lib/navigation';
 import { Navigating } from '../../support/navigating';
-import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
+import {
+  mockGraphQLError,
+  mockGraphQLMutation,
+  mockGraphQLNoAnswer,
+} from '../../support/msw/graphql';
+import {
+  KEEPER_CHANGES_NOT_PAUSED,
+  KEEPER_CHANGES_NOT_RESUMED,
+} from '@/components/UserList/pause-control';
+import { impersonationRefusal } from '@/components/UserList/impersonation';
 import type { FilterFormSubject } from '../../support/types';
 import { leavingAtEachLoad, stubLocationAssign } from '../../support/location';
 import { announced, expectRefusalUnder } from '../../support/click-feedback';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
-import { rowCells } from '../../support/table';
+import { emptyCellMark, rowCells } from '../../support/table';
 import { router } from '../../support/next-navigation';
 
 // Mocked wholesale: a real call would reach /api/auth, and its success
@@ -168,8 +177,8 @@ describe('UserList', () => {
 
     const [, ada, bo] = screen.getAllByRole('row');
     for (const [row, user, date] of [
-      [ada, ADA, '2026-03-04'],
-      [bo, BO, '2026-05-06'],
+      [ada, ADA, '4 Mar 2026'],
+      [bo, BO, '6 May 2026'],
     ] as const) {
       expect(row).toHaveTextContent(user.name);
       expect(row).toHaveTextContent(user.email);
@@ -200,7 +209,7 @@ describe('UserList', () => {
       for (const user of props().users) {
         const row = screen.getByRole('row', { name: new RegExp(user.name) });
         const link = within(row).getByRole('link', {
-          name: `Privilege changes for ${user.name}`,
+          name: `Privilege Changes for ${user.name}`,
         });
         expect(link).toHaveAttribute(
           'href',
@@ -215,7 +224,7 @@ describe('UserList', () => {
       render(<UserList {...props({ users: [{ ...ADA, email: 'Ada@Users.Test' }] })} />);
 
       expect(
-        screen.getByRole('link', { name: 'Privilege changes for Ada Fixturewort' }),
+        screen.getByRole('link', { name: 'Privilege Changes for Ada Fixturewort' }),
       ).toHaveAttribute('href', '/keepers/privilege-changes?query=ada%40users.test');
     });
   });
@@ -281,6 +290,15 @@ describe('UserList', () => {
     expect(screen.getByRole('cell', { name: 'Email & Password' })).toBe(
       cellUnder('Bo Fixturewort', 'Logins'),
     );
+  });
+
+  it('draws the shared empty mark under Logins for a user with no way in, as any empty cell does', () => {
+    const mark = emptyCellMark();
+    expect(mark.trim()).not.toBe('');
+
+    render(<UserList {...props({ users: [{ ...BO, providers: [], hasPasskey: false }] })} />);
+
+    expect(cellUnder('Bo Fixturewort', 'Logins').textContent).toBe(mark);
   });
 
   it('draws no table when no user matches', () => {
@@ -365,6 +383,22 @@ describe('UserList impersonation', () => {
     expect(assignMock).not.toHaveBeenCalled();
   });
 
+  it('names the row’s user in the refusal when the endpoint gave no answer', async () => {
+    impersonateUserMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    stubLocationAssign(assignMock);
+    render(<UserList {...props({ canImpersonate: true })} />);
+
+    openFor(BO.name);
+    fireEvent.click(within(asking()).getByRole('button', { name: 'Impersonate' }));
+
+    const said = await expectRefusalUnder(
+      screen.getByRole('button', { name: `Impersonate ${BO.name}` }),
+      `Impersonate ${BO.name}`,
+    );
+    expect(said).toContain(impersonationRefusal(BO.name));
+    expect(assignMock).not.toHaveBeenCalled();
+  });
+
   // The bar and the busy hint stay up through a full page load only when the page reports it is leaving first.
   it('reports the page is leaving before it opens the site as the row’s user', async () => {
     const leaving = leavingAtEachLoad(assignMock);
@@ -428,6 +462,17 @@ describe('UserList filter', () => {
       },
     ],
     searched: '/keepers/users?query=Two+words&awaiting&role=admin&timed-out&paused',
+    searchedList: (
+      <UserList
+        {...props({
+          query: 'Two words',
+          role: 'admin',
+          awaitingApproval: true,
+          timedOut: true,
+          paused: true,
+        })}
+      />
+    ),
   };
 
   it.each(FILTER_ROWS)('%s', (_title, run) => run(SUBJECT));
@@ -614,7 +659,7 @@ describe('UserList keeper changes switch', () => {
   it('says why under Resume when the service refuses, the focus still on it', async () => {
     mockGraphQLError('ResumeAdminRoleChanges', {
       code: 'FORBIDDEN',
-      message: 'Only the primary keeper may pause or resume keeper changes',
+      message: 'Only the primary Keeper may pause or resume Keeper changes',
     });
     render(<PauseControl paused={true} canToggle={true} />);
     const resume = screen.getByRole('button', { name: 'Resume Keeper Changes' });
@@ -625,6 +670,28 @@ describe('UserList keeper changes switch', () => {
     await expectRefusalUnder(resume, 'Resume Keeper Changes');
     expect(resume).not.toHaveAttribute('aria-disabled');
     expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('says keeper changes were not paused when the pause got no answer', async () => {
+    mockGraphQLNoAnswer('PauseAdminRoleChanges');
+    render(<PauseControl paused={false} canToggle={true} />, { wrapper: StatusRegionProvider });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pause Keeper Changes' }));
+    fireEvent.click(within(confirming()).getByRole('button', { name: 'Pause Keeper Changes' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(KEEPER_CHANGES_NOT_PAUSED);
+  });
+
+  it('says keeper changes were not resumed when the resume got no answer', async () => {
+    mockGraphQLNoAnswer('ResumeAdminRoleChanges');
+    render(<PauseControl paused={true} canToggle={true} />);
+    const resume = screen.getByRole('button', { name: 'Resume Keeper Changes' });
+
+    act(() => resume.focus());
+    fireEvent.click(resume);
+
+    const said = await expectRefusalUnder(resume, 'Resume Keeper Changes');
+    expect(said).toContain(KEEPER_CHANGES_NOT_RESUMED);
   });
 
   // Only the primary keeper may pause, so another keeper is shown no switch at all.

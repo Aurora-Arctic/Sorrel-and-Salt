@@ -1,5 +1,5 @@
 import type { Route } from 'next';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const pathname = vi.fn<() => string>();
@@ -97,7 +97,77 @@ describe('AccountMenu', () => {
     expect(button()).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('offers Sign Out alone to an unverified account', async () => {
+  describe('with a control folded into it from the bar', () => {
+    const lead = (onSelect = vi.fn()) => ({ label: 'Add Ingredient', icon: null, onSelect });
+
+    it('shows the folded control as the panel’s first item', async () => {
+      render(<AccountMenu name="Fixture Owner" verified lead={lead()} />);
+      await openPanel(button());
+
+      const panel = document.getElementById(button().getAttribute('aria-controls') ?? '')!;
+      const [first] = within(panel).getAllByRole('listitem');
+      expect(first).toContainElement(screen.getByRole('button', { name: 'Add Ingredient' }));
+      expect(within(panel).getByRole('link', { name: 'Your Account' })).toBeInTheDocument();
+    });
+
+    it('runs the folded control’s action, closing the panel with the focus back on the account button', async () => {
+      const onSelect = vi.fn();
+      render(<AccountMenu name="Fixture Owner" verified lead={lead(onSelect)} />);
+      await openPanel(button());
+      const item = screen.getByRole('button', { name: 'Add Ingredient' });
+      item.focus();
+
+      fireEvent.click(item);
+
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(button()).toHaveAttribute('aria-expanded', 'false');
+      expect(button()).toHaveFocus();
+    });
+
+    it('closes on Escape from the folded control, giving the focus back to the account button', async () => {
+      render(<AccountMenu name="Fixture Owner" verified lead={lead()} />);
+      await openPanel(button());
+      screen.getByRole('button', { name: 'Add Ingredient' }).focus();
+
+      fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+
+      expect(button()).toHaveAttribute('aria-expanded', 'false');
+      expect(button()).toHaveFocus();
+    });
+
+    it('has no such item when nothing is folded', async () => {
+      render(<AccountMenu name="Fixture Owner" verified />);
+      await openPanel(button());
+
+      expect(screen.queryByRole('button', { name: 'Add Ingredient' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Sign Out' })).toBeInTheDocument();
+    });
+  });
+
+  it('offers an unverified account Sign Out and the Compendium, the one site link open to everyone', async () => {
+    const links = [
+      { label: 'Compendium', href: '/compendium' as Route, base: '/compendium', open: true },
+      { label: 'Your Coven', href: '/coven/fixture-coven' as Route, base: '/coven' },
+      { label: 'Curator', href: '/curator' as Route, base: '/curator' },
+      { label: 'Keepers', href: '/keepers' as Route, base: '/keepers' },
+    ];
+    // Precondition: the same links, given to a verified account, are all offered, so the unverified menu leaves the rest out by its own rule.
+    const { unmount } = render(<AccountMenu name="Fixture Owner" verified links={links} />);
+    await openPanel(button());
+    expect(
+      screen.getAllByRole('link', { name: /Compendium|Your Coven|Curator|Keepers/ }),
+    ).toHaveLength(4);
+    unmount();
+
+    render(<AccountMenu name="Fixture Owner" verified={false} links={links} />);
+    await openPanel(button());
+
+    expect(screen.getByRole('button', { name: 'Sign Out' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Compendium' })).toHaveAttribute('href', '/compendium');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('offers an unverified account Sign Out alone when no link is open to everyone', async () => {
     render(<AccountMenu name="Fixture Owner" verified={false} />);
 
     await openPanel(button());

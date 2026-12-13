@@ -50,6 +50,7 @@ import {
   PATH_MAX_LENGTH,
   SUBJECT_MAX_LENGTH,
 } from '../validation/support';
+import type { ViewedReply } from '../types';
 
 const SupportAboutEnum = builder.enumType('SupportAbout', {
   description: 'What a support request is about.',
@@ -352,8 +353,6 @@ builder.mutationField('sendSignedOutSupportRequest', (t) =>
     },
   }),
 );
-
-type ViewedReply = SupportRequestView['replies'][number];
 
 const SupportViewReplyRef = builder.objectRef<ViewedReply>('SupportViewReply').implement({
   description:

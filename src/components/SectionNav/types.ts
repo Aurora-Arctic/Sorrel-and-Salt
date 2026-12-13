@@ -34,3 +34,11 @@ export interface SectionNavProps {
   label: string;
   sections: readonly SectionNavItem[];
 }
+
+export type Natural = {
+  widths: number[];
+  // The first tab's own width, kept to tell a change of text size from a change of the row's width.
+  first: number;
+  gap: number;
+  more: number;
+};

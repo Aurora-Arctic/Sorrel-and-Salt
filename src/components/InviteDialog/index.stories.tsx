@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import type { RequestHandler } from 'msw';
 import { CreateInvitationDocument } from '@/gql/graphql';
 import { answerMutation, refusal, useMockHandlers } from '../../../.storybook/mock-api';
 import { press, setInputValue, submitForm, useSteps } from '../../../.storybook/press';
 import InviteDialog from '.';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Invite Dialog',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const WORKSPACE = '00000000-0000-0000-0000-000000000001';
 

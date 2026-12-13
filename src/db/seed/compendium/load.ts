@@ -5,30 +5,16 @@ import { z } from 'zod';
 import { parseEntryFile } from './parse-entry';
 import { withoutBlanks } from './file-schema';
 import { NOMENCLATURE_KINDS } from '../../../modules/ingredients/schema/ingredient-enums';
-import type { SeedCompendiumFile, SeedCompendiumShard, SeedWork } from '../types';
+import type { SeedCompendiumFile, SeedWork } from '../types';
+import type { LoadedCompendium } from './types';
 
-// The compendium's files read as one shard: entry files under `ingredients/<nomenclature>/`, per-entry sources under `sources/`, and `unaudited.txt`.
+// The compendium's files read as one shard: entry files under `ingredients/<nomenclature>/` and per-entry sources under `sources/`.
 // Synchronous, as the seed and the guard both want the whole corpus first. Reports only what stops it reading (a stray file, an unknown folder, a non-citation source); parse-entry.ts and guard.ts judge content.
 
 export const COMPENDIUM_ROOT = 'compendium';
 
 /** The template a new file is copied from, skipped by name: it is not an entry. */
 const TEMPLATE_FILE = 'base.md';
-
-/** The file naming the entry files whose citations still carry `nameBasis: unaudited`, one path per line. */
-export const UNAUDITED_LIST = 'unaudited.txt';
-
-export interface LoadedCompendium {
-  root: string;
-  files: SeedCompendiumFile[];
-  /** The per-entry sources, by handle, from `sources/<handle>.yaml`. The shared works are `WORKS`. */
-  sources: Record<string, SeedWork>;
-  /** One synthetic shard named `compendium`, so `checkCompendium` and the seed take the files as they took the literals. */
-  shards: SeedCompendiumShard[];
-  unaudited: string[];
-  /** What could not be read: a file's parse issues, a stray file, a folder for no naming system. */
-  issues: string[];
-}
 
 /** A source file's fields: `CitationFields`, every key named, nothing else, and the work's `scholarly` mark. */
 const citationFieldsSchema = z.strictObject({
@@ -128,20 +114,6 @@ function readSources(root: string, issues: string[]): Record<string, SeedWork> {
   return sources;
 }
 
-/** A list of paths, one per line, blank lines and `#` comments skipped: `unaudited.txt` and its ratchet's baseline. */
-export function pathList(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('#'));
-}
-
-function readUnaudited(root: string): string[] {
-  const path = join(root, UNAUDITED_LIST);
-  if (!existsSync(path)) return [];
-  return pathList(readFileSync(path, 'utf8'));
-}
-
 /**
  * Reads the compendium under `root` (relative to the working directory, or
  * absolute). Every file that parses is in `files` and in the one shard;
@@ -157,24 +129,6 @@ export function loadCompendium(root: string = COMPENDIUM_ROOT): LoadedCompendium
     files,
     sources,
     shards: [{ name: 'compendium', sources, entries: files.map((file) => file.entry) }],
-    unaudited: readUnaudited(absolute),
     issues,
   };
-}
-
-/**
- * The conversion manifest: the content hash of each converted file by entry identity, stored as the baseline of a row seeded before the hash
- * existed ("Adoption"). Deleted once production has adopted.
- */
-const CONVERSION_MANIFEST = '.converted-hashes.json';
-
-const manifestSchema = z.record(z.string().min(1), z.string().regex(/^[0-9a-f]{64}$/));
-
-/** The manifest under `root`, or `null` when the file is gone; a manifest that is not identity → hash throws. */
-export function readConversionManifest(
-  root: string = COMPENDIUM_ROOT,
-): Record<string, string> | null {
-  const path = join(resolve(root), CONVERSION_MANIFEST);
-  if (!existsSync(path)) return null;
-  return manifestSchema.parse(JSON.parse(readFileSync(path, 'utf8')));
 }

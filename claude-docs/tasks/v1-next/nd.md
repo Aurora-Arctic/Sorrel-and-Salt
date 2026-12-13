@@ -2,7 +2,7 @@
 
 The tasks on the **N · Z. Deferred** milestone: each waits for a trigger, named in its entry, and starts only when it fires.
 
-_3 tasks · 11 hours_
+_10 tasks · 28.5 hours_
 
 **ND.1 — Move the Account Expiry and the Address-Change Lapse to Hourly Cron Jobs on Vercel Pro** · 3h
 
@@ -67,3 +67,66 @@ _Acceptance criteria:_
 - The 404 for a missing compendium entry, the 404 for a coven the viewer is not a member of, and the 403 for a keeper page each carry their heading and links back in the server's HTML.
 - The status codes stay 404 and 403, and the 308 redirects are unchanged.
 - `claude-docs/loading.md`, or the error-page doc, is corrected wherever it describes how these pages render.
+
+**ND.4 — Put The Deploy Build Behind An Environment** · 3h
+
+_Story:_ As the site owner, I want the job that builds pull-request code to hold no production secrets without a reviewer, so that a writer cannot read them by editing a workflow.
+
+Minted from the security audit (M17.34). Finding: SEC-2; it is in `claude-docs/audits/security.md`. The job that builds a hotfix pull request's code can read repository secrets, the deploy token included, with no reviewer in front of it, and the rulesets the audit could read require no status checks before a merge. Using it needs write access to the repository, which one person holds today. **Trigger:** a second person, or an automation that can push, is given write access to the repository.
+
+_Acceptance criteria:_
+
+- The build job names a GitHub Environment with a required reviewer, or holds secrets only in the steps that need them.
+- A required-status-checks rule exists on `main` and `staging`.
+- A hotfix pull request still deploys a preview.
+- `npm run format:check` and `npm run lint` pass.
+
+**ND.5 — Reach the Local Model Server From the Dev Container** · 1h
+
+_Story:_ As the owner, I want to know the dev container can reach my Mac's model server, so that OpenCode's failures are never a network problem.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+
+_Acceptance criteria:_
+
+- From the container, a request for the model list at `LLAMA_BASE_URL` lists `qwen3.8:latest`
+- Ollama cannot be reached from another device on the owner's network
+- `claude-docs/docker.md` records the check as a command, with no address or key
+
+**ND.6 — [RETIRED] Do One Real Task With the Local Model** · **RETIRED 2026-12-09, `qwen3.8` on the Mac was too slow to finish a cleanup task**
+
+**ND.7 — [RETIRED] Claude Reviews the Local Model's Work** · **RETIRED 2026-12-09, ND.6 was retired, so there is no diff to review**
+
+**ND.8 — Run the Plannotator Loop From OpenCode** · 2h
+
+_Story:_ As the owner, I want OpenCode agents to ask me through the Plannotator Inbox and open plan reviews, so that working with them feels the same as with Claude Code.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+
+_Acceptance criteria:_
+
+- With `PLANNOTATOR_INBOX_TOOL=1`, an OpenCode agent sends an Inbox question, and the owner's answer comes back to the same OpenCode session
+- An OpenCode plan review opens in Plannotator, and its verdict returns to the agent
+
+**ND.9 — Port the Skills to OpenCode** · 4h
+
+_Story:_ As the owner, I want the repo's skills to work under OpenCode, so that a local model follows the same branch, task and PR workflows.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. Seven skills ask with `AskUserQuestion` or notify with `PushNotification`, which OpenCode lacks, and eight call another skill by its slash command, where OpenCode runs a skill only by `@skill-id`. The Claude Code versions keep working unchanged. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+
+_Acceptance criteria:_
+
+- Each of the ten skills loads in OpenCode by `@skill-id`
+- No skill run under OpenCode calls a tool OpenCode lacks
+- Each skill still works under Claude Code, checked by running create-feature and start-task there
+
+**ND.10 — Decide Whether to Keep OpenCode** · 3h
+
+_Story:_ As the owner, I want to decide whether OpenCode stays after using it on real work, so that the repo does not carry tooling I do not use.
+
+Minted on the owner's call of 2026-12-09, as part of the OpenCode setup that M17.46 describes: OpenCode runs beside Claude Code and replaces nothing, and the local models are served by Ollama on the owner's Mac, the same computer that runs the dev container. There is no measured rule: the owner decides by how it feels after use. **Trigger:** the Mac's Ollama has `qwen3.8`, and the dev container has `LLAMA_BASE_URL` set.
+
+_Acceptance criteria:_
+
+- The owner's decision and its reason are recorded in one sentence in `claude-docs/design-decisions/`
+- If OpenCode stays, the task closes with that record; if it goes, one PR removes the config, the agents folder, the image layer, the compose variables and the docs together, and Claude Code is unchanged

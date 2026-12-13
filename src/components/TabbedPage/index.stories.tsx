@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactElement, ReactNode } from 'react';
 import AddAction from '@/app/(shell)/_admin/add-action';
 import { AdminFrame, AdminTabbedFrame } from '../../../.storybook/admin-frame';
@@ -9,12 +9,12 @@ import PrivilegeLedger from '../PrivilegeLedger';
 import TabbedPage from '.';
 import { TabSwitchContext } from './tab-switch';
 import type { TabSwitch } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Layout / Tabbed Page',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const ON_ITS_WAY = { pending: true, target: ADMIN_PAGES.people.tabs[0], go: () => undefined };
 

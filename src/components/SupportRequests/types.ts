@@ -1,3 +1,8 @@
+import type { FormEvent } from 'react';
+import type { Failure } from '../../lib/types';
+
+import type { ReactNode } from 'react';
+
 import type { Route } from 'next';
 import type { SupportAboutParam, SupportSenderGroup, SupportView } from '../../lib/support-path';
 import type { PagePosition, PagerHrefs } from '../../lib/types';
@@ -68,6 +73,13 @@ interface SupportAssignee extends SupportPerson {
   paused?: boolean;
 }
 
+export interface AssigneePickerProps {
+  current: SupportAssignee | null;
+  busy: boolean;
+  /** The chosen person's id, or null for none. */
+  onPick: (assigneeId: string | null) => void;
+}
+
 export interface SupportRequestDetailEntry extends SupportRequestEntry {
   assignee: SupportAssignee | null;
   message: string;
@@ -106,7 +118,6 @@ export interface SupportRequestsProps extends Partial<PagerHrefs<Route>> {
   cursor?: SupportRequestsCursor;
   position?: PagePosition;
   opened?: SupportRequestDetailEntry;
-  assignees?: SupportPerson[];
 }
 
 export interface SupportRequestsFilterProps {
@@ -116,6 +127,56 @@ export interface SupportRequestsFilterProps {
 export interface SupportDetailProps {
   request: SupportRequestDetailEntry;
   viewer: SupportViewer;
-  assignees: SupportPerson[];
   userHref?: (id: string) => Route;
 }
+
+export interface SupportFactsProps {
+  createdAt: Date;
+  path: string | null;
+  errorCode: number | null;
+  /** The crash digest; staff only, so the sender's dialog leaves it out and the Error fact shows the code alone. */
+  errorReference?: string | null;
+  /** The error's name and message; staff only, like the reference. */
+  errorDetail?: string | null;
+  lead?: ReactNode;
+  afterSent?: ReactNode;
+}
+
+export type Mode = 'reply' | 'note';
+
+export interface SupportReplyShellProps {
+  body: string;
+  onBody: (next: string) => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  busy: boolean;
+  /** The box and button are closed, as for a sender who is timed out. */
+  shut?: boolean;
+  failure: Failure;
+  label: string;
+  placeholder: string;
+  /** The field's tip. */
+  hint?: string;
+  required?: boolean;
+  submitLabel: string;
+  busyLabel: string;
+  /** Before the box. */
+  above?: ReactNode;
+  /** Between the box and the buttons. */
+  below?: ReactNode;
+  /** Beside the submit button. */
+  actions?: ReactNode;
+  /** Questions the form may ask, shown after the discard question. */
+  questions?: ReactNode;
+}
+
+export interface SupportThreadEntry {
+  id: string;
+  name?: string;
+  // Left out when the name already says who wrote it.
+  tag?: string;
+  internal?: boolean;
+  at: Date;
+  body: string;
+}
+
+export type TimeoutTarget = { userId: string } | { requestId: string };

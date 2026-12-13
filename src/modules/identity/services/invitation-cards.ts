@@ -30,27 +30,24 @@ import {
 } from '../../../lib/invitation-cards/limits';
 import { newCardToken } from '../../../lib/invitation-token';
 import { isNotFuture } from '../../../lib/pause-message';
-import { isCalendarDay } from '../../../lib/utc';
+import { isoDayInUtc, isRealCalendarDay } from '../../../lib/utc';
 import type { Session } from '../../../lib/session';
 import type { Cursor, PageCount, PageEntry, PageRequest } from '../../../lib/types';
-import { RowId, parseInput } from '../../../lib/validation';
+import { RowId, assertSearchText, parseInput } from '../../../lib/validation';
 import { users } from '../schema/users';
 import { assertSiteAdmin } from './site-admin';
 import { trimmedOrNull, trimmedOrUndefined } from '../../../lib/text';
 import type { CardState, LiveCard, MintedCards } from '../types';
+import type { OwnedCovenLookup } from '../types';
 
 // What a card admits is invitation-acceptance.ts's (claude-docs/design-decisions/auth.md, "An invitation card is a third shape of `invitations`").
 
 // A blank text part is no filter, and a day is checked here: the database would refuse a malformed one with an error.
 function parsedBatchFilter(filter: CardBatchFilter): CardBatchFilter {
+  assertSearchText(filter.batch, 'batch');
   const day = (value: string | undefined) => {
     if (!value) return undefined;
-    if (
-      !isCalendarDay(value) ||
-      Number.isNaN(Date.parse(value)) ||
-      new Date(value).toISOString().slice(0, 10) !== value
-    )
-      throw fieldRefusal('day', 'A day is written YYYY-MM-DD');
+    if (!isRealCalendarDay(value)) throw fieldRefusal('day', 'A day is written YYYY-MM-DD');
     return value;
   };
   return {
@@ -64,10 +61,11 @@ function parsedBatchFilter(filter: CardBatchFilter): CardBatchFilter {
 }
 
 function parsedArrivalFilter(filter: CardArrivalFilter): CardArrivalFilter {
+  assertSearchText(filter.query);
   return { query: trimmedOrUndefined(filter.query) };
 }
 
-const REFUSAL = 'Only a site keeper may mint, list or revoke invitation cards';
+const REFUSAL = 'Only a site Keeper may mint, list or revoke invitation cards';
 
 /**
  * Answers the tokens: the only time any is readable, as the rows hold the hash alone.
@@ -216,10 +214,6 @@ export async function countCardArrivals(
 const CSV_HEADER = ['Account', 'Email', 'Accepted On', 'Batch', 'Beta', 'Covens Owned'];
 const ARRIVAL_PAGE = 100;
 
-export type OwnedCovenLookup = (
-  userIds: string[],
-) => Promise<ReadonlyMap<string, readonly string[]>>;
-
 /**
  * `identity` may import no module, so the caller supplies `ownedCovens`. A formula-opening cell is prefixed with an apostrophe.
  * @throws {Forbidden} the session's role is not `admin`.
@@ -258,7 +252,7 @@ export async function cardArrivalsCsv(
       [
         account?.name ?? '',
         account?.email ?? '',
-        node.acceptedAt.toISOString().slice(0, 10),
+        isoDayInUtc(node.acceptedAt),
         batchName(node.batchId),
         node.beta ? 'Yes' : 'No',
         (owned.get(node.acceptedBy) ?? []).join('; '),

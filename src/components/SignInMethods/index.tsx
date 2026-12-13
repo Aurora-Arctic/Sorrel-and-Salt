@@ -1,14 +1,16 @@
 'use client';
 
 import { type ReactElement, useId, useState } from 'react';
+import { clearAllMirrors } from '../../lib/autosave';
 import { linkSocial, signOut, unlinkAccount } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
-import { GENERIC_FAILURE } from '../../lib/graphql-failure';
 import {
   ACCOUNT_PASSKEYS_PATH,
   ACCOUNT_PASSWORD_PATH,
   ACCOUNT_SIGN_IN_PATH,
   GENERIC_LINK_ERROR,
+  SIGN_OUT_FAILED,
+  UNLINK_NOT_DONE,
   signInPath,
   unlinkErrorMessage,
 } from '../../lib/sign-in';
@@ -23,7 +25,6 @@ import { useRestoredFromCache } from '../../lib/use-restored-from-cache';
 import { ProviderRow } from './provider-row';
 import { SectionRow } from './section-row';
 import type { ProviderRemoval, SignInMethodError, SignInMethodsProps } from './types';
-import './index.scss';
 import { plural } from '@/lib/text';
 
 // The account page's list of the ways into this account. A session too old to remove one is offered a fresh sign-in in
@@ -90,9 +91,11 @@ const SignInMethods = ({
     setPending(account.id);
     // A refusal answers `error` with a code; a dropped connection throws, and takes the generic
     // sentence.
-    const result = await settled(unlinkAccount({ accountId: account.id }));
+    // A thrown call never answered, which says what was not done; an answer without a code is a refusal.
+    const result = await unlinkAccount({ accountId: account.id }).catch(() => undefined);
     setPending(undefined);
     // The row survives a refusal, so the sentence goes under its Remove.
+    if (result === undefined) return UNLINK_NOT_DONE;
     if (result?.error) return unlinkErrorMessage(result.error.code);
     setAccounts((current) => current.filter((candidate) => candidate.id !== account.id));
     announce(`${label} was removed from your sign-in methods.`);
@@ -109,9 +112,10 @@ const SignInMethods = ({
     const { error: failure } = await settled(signOut());
     if (failure) {
       setSigningOut(false);
-      signInAgain.report(GENERIC_FAILURE);
+      signInAgain.report(SIGN_OUT_FAILED);
       return;
     }
+    clearAllMirrors();
     reportLeaving();
     window.location.assign(signInPath(ACCOUNT_SIGN_IN_PATH));
   };

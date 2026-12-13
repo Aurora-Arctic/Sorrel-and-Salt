@@ -6,6 +6,7 @@ import { SYSTEM_ACTOR_ID } from '@/lib/system-actor';
 import { A, E } from '../../support/as-user';
 import { sql, useRawClient } from '../../support/db/probe-tables';
 import { makeWorkspace, workspaceColumns } from '../../support/fixtures';
+import type { Stamps } from './types';
 
 useRawClient();
 
@@ -19,15 +20,6 @@ const sha256 = (value: string) => createHash('sha256').update(value).digest('hex
 beforeEach(async () => {
   await sql`truncate card_invitation_attempts, invitations`;
 });
-
-type Stamps = {
-  accepted_at?: Date | null;
-  accepted_by?: string | null;
-  revoked_at?: Date | null;
-  declined_at?: Date | null;
-  expires_at?: Date;
-  deleted_at?: Date | null;
-};
 
 /** A coven invitation into W from A, through the raw client. */
 async function covenInvitation(stamps: Stamps = {}): Promise<string> {

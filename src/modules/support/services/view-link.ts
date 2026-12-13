@@ -80,7 +80,7 @@ export async function getSupportRequestByViewToken(
   context: { clientIp: string | null; now?: Date } = { clientIp: null },
 ): Promise<SupportRequestView> {
   const counted = await withAudit({ userId: SIGNED_OUT_SENDER_ID }, (write) =>
-    write.countSignedOutView(
+    write.countClientRequest(
       clientCountKey(`view|${context.clientIp ?? 'unknown'}`),
       context.now ?? new Date(),
       SIGNED_OUT_WINDOW_SECONDS,

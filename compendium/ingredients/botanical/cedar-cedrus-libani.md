@@ -51,8 +51,8 @@ substitutes:
   - name: Eastern Red Cedar
 references:
   - source: cunningham-herbs
-    locator: under "Cedar"; p. 266
-    nameBasis: unaudited
+    locator: under "Cedar" (Cedrus libani); p. 266
+    nameBasis: stated
     supports:
       - canonicalName
       - elements
@@ -61,8 +61,8 @@ references:
       - substitutes
       - description
   - source: kynes-plants
-    locator: under "Cedar"
-    nameBasis: unaudited
+    locator: under "Cedar" (C. libani)
+    nameBasis: stated
     supports:
       - canonicalName
       - description
@@ -81,19 +81,19 @@ references:
       - folkNames
 variants:
   - form: Wood
-    description: Twigs are burned or smouldered, or made into incense, and the smoke purifies and keeps bad dreams away. A piece of cedar hung in the home guards it against lightning; a cedar stick carved into three prongs and set prongs-up in the ground near the house protects it from evil; a piece kept in a wallet or purse draws money; and a cedarwood amulet is carried in legal matters. Cedarwood incense is burned to encourage dream work and psychic abilities. The wood itself is yellow and fragrant.
+    description: Twigs are burned or smouldered, or made into incense, and the smoke purifies and keeps bad dreams away. Cunningham says a piece of cedar hung in the home guards it against lightning. Cunningham says a cedar stick carved into three prongs and set prongs-up in the ground near the house protects it from evil. Cunningham says a piece kept in a wallet or purse draws money. A cedarwood amulet is carried in legal matters. Cedarwood incense is burned to encourage dream work and psychic abilities. The wood itself is yellow and fragrant.
     colours:
       - yellow
     references:
       - source: cunningham-herbs
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (Cedrus libani)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -112,8 +112,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -126,8 +126,8 @@ variants:
           - form
           - description
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
@@ -136,20 +136,19 @@ variants:
     safetyNotes: Cunningham's health codes mark cedar leaf (with the berry) as not to be taken internally during pregnancy.
     references:
       - source: kynes-plants
-        locator: under "Cedar"
-        nameBasis: unaudited
+        locator: under "Cedar" (C. libani)
+        nameBasis: stated
         supports:
           - form
           - description
       - source: cunningham-herbs
-        locator: under "Cedar"; p. 266
-        nameBasis: unaudited
+        locator: under "Cedar" (Cedrus libani); p. 266
+        nameBasis: stated
         supports:
           - form
           - safetyNotes
-seedUpdate: ad06a365f323d2b9775ec4186d9f6ab2b2bc3420875dd1d21a0519726e1febe0
 ---
 
 # Cedar
 
-The cedar of Lebanon, Cedrus libani, also called Lebanon or Lebanese cedar, is a large conifer of the pine family, Pinaceae, native to the mountains of the eastern Mediterranean in Lebanon, western Syria and south-central Turkey, with a variety on Cyprus. It can reach forty metres, with a massive trunk, needles in clusters along short shoots, and upright barrel-shaped cones that ripen from green to grey-brown. Its wood is fine-grained, yellow, fragrant and very durable, and resists insects. The tree appears in the Epic of Gilgamesh, whose heroes travel to a cedar forest to fell it, and often in the Bible: Moses ordered priests to treat leprosy with its bark, and Solomon built the Temple in Jerusalem with its timber. The Phoenicians built ships of it and traded it across the ancient world, and it is now the national emblem of Lebanon. Centuries of felling have left only remnants of the old forests, and large replanting schemes are under way in Turkey and Lebanon. Across the Middle East cedar wood was burned as a sacred offering, the Egyptians made perfume and incense from the resin and used cedar in embalming, and the Romans carved statues of gods and ancestors from the wood. Magical tradition burns it to purify and to banish bad dreams, hangs it in the house against lightning, keeps a piece in a purse to draw money, and burns it to awaken psychic powers.
+The cedar of Lebanon, Cedrus libani, also called Lebanon or Lebanese cedar, is a large conifer of the pine family, Pinaceae, native to the mountains of the eastern Mediterranean in Lebanon, western Syria, and south-central Turkey, with a variety on Cyprus. It can reach forty metres, with a massive trunk, needles in clusters along short shoots, and upright barrel-shaped cones that ripen from green to grey-brown. Its wood is fine-grained, yellow, fragrant, and very durable, and resists insects. The tree appears in the Epic of Gilgamesh, whose heroes travel to a cedar forest to fell it, and often in the Bible: Moses ordered priests to treat leprosy with its bark, and Solomon built the Temple in Jerusalem with its timber. The Phoenicians built ships of it and traded it across the ancient world, and it is now the national emblem of Lebanon. Centuries of felling have left only remnants of the old forests, and large replanting schemes are under way in Turkey and Lebanon. Across the Middle East cedar wood was burned as a sacred offering. The Egyptians made perfume and incense from the resin and used cedar in embalming. The Romans carved statues of gods and ancestors from the wood. Magical tradition burns it to purify and to banish bad dreams, hangs it in the house against lightning, keeps a piece in a purse to draw money, and burns it to awaken psychic powers.

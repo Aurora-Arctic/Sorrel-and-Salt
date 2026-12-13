@@ -1,14 +1,15 @@
 # Gathered for M14.29; the seed never reads this folder.
 entry: botanical/cabbage-brassica-oleracea
-status: needs-review
+status: approved
 listings:
   - list: iucn
-    name: IUCN Red List of Threatened Species, as printed in Wikipedia's taxobox
-    value: DD
+    name: IUCN Red List of Threatened Species
+    value: Data Deficient
     listedAs: Brassica oleracea
     scope: global
     nameBasis: stated
-    source: wikipedia-iucn-brassica-oleracea
-    locator: 'Taxobox: status = DD, status_system = IUCN3.1; its status_ref reads: (no assessment named)'
+    source: iucn-brassica-oleracea
+    locator: 'Assessment e.T170110A6717557, headed "Wild Cabbage" with Brassica oleracea beneath it, followed by "(This concept is no longer recognised)": Data Deficient, scope "Global & Europe", assessed 12 April 2010, published 2011, annotated "Needs updating"'
 questions:
-  - 'The assessment Wikipedia names for Brassica oleracea is not identified by title (the cited assessment is titled "null"). Raw status_ref: Holubec, V., Uzundzhalieva, K., Vörösváry, G., Donnini, D., Bulińska, Z. & Strajeru, S. 2011. ''''Brassica oleracea''''. The [[IUCN Red List]] of Threatened Species 2011: e.T170110A6717557. https://dx.doi.org/10.2305/IUCN.UK.2011-1.RLTS.T170110A6717557.en. Downloaded on 02 July 2021.. Recommendation: do not list until the assessment is read for Brassica oleracea.'
+  - "Checked 2026-12-10: the owner's signed-in browser session read the assessment page on iucnredlist.org and reported the values recorded above. I did not read the site myself. The one assessment covers both scopes: its justification says the Data Deficient result applies to the Global, European regional and EU 27 regional assessments. The row replaces one copied from Wikipedia's taxobox (source wikipedia-iucn-brassica-oleracea, status DD), whose cited assessment could not be read by title; the category is the same."
+  - 'The page prints "(This concept is no longer recognised)" beside the scientific name, and the browser session found no explanation on the page of what replaced the concept. The listing is recorded as the page prints it.'

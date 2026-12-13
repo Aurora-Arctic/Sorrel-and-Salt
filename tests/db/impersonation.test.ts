@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { createHmac, randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import postgres from 'postgres';
+import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { WORKSPACE_W_ID } from '@/db/seed/standard';
 import { cookieHeader } from '../support/oauth';
 import { liftUserAccessPause, pauseUserAccess } from '@/modules/identity';
@@ -10,6 +11,7 @@ import { asManualFix } from '../support/db/privileges';
 import type { AuthInstance } from '../support/types';
 import { noPauseNotifier, PAUSE_MESSAGE } from '../support/email-verification';
 import { useTestDatabase } from '../support/db/database';
+import { sessionCookieFor } from '../support/db/session-cookie';
 import { ORIGIN } from '../support/constants';
 
 let sql: ReturnType<typeof postgres>;
@@ -32,17 +34,7 @@ beforeEach(async () => {
   await sql`delete from sessions`;
 });
 
-async function signedInAs(userId: string): Promise<string> {
-  const context = await auth.$context;
-  const token = randomBytes(24).toString('base64url');
-  await sql`
-    insert into sessions (token, user_id, expires_at, updated_at)
-    values (${token}, ${userId}, now() + interval '1 day', now())
-  `;
-  // better-call's `signCookieValue`: `<value>.<base64 HMAC-SHA256>`, percent-encoded.
-  const signature = createHmac('sha256', context.secret).update(token).digest('base64');
-  return `${context.authCookies.sessionToken.name}=${encodeURIComponent(`${token}.${signature}`)}`;
-}
+const signedInAs = (userId: string) => sessionCookieFor(sql, auth, userId);
 
 function post(path: string, cookie: string, body?: unknown): Promise<Response> {
   return auth.handler(
@@ -56,6 +48,13 @@ function post(path: string, cookie: string, body?: unknown): Promise<Response> {
 
 const impersonate = (cookie: string, userId: string) =>
   post('/admin/impersonate-user', cookie, { userId });
+
+async function impersonationsOf(userId: string): Promise<number> {
+  const [{ count }] = await sql`
+    select count(*)::int as count from sessions where user_id = ${userId} and impersonated_by is not null
+  `;
+  return count as number;
+}
 
 async function insertUser(role: 'user' | 'admin'): Promise<string> {
   const id = randomUUID();
@@ -93,6 +92,60 @@ describe('impersonating a user', () => {
     );
 
     expect((await impersonate(asE, target)).status).toBe(403);
+  });
+
+  it('refuses a soft-deleted user, where the same user live is handed over', async () => {
+    const asE = await signedInAs(E.id);
+    const target = await insertUser('user');
+    // The precondition: the live user is a target the endpoint hands over.
+    expect((await impersonate(asE, target)).status).toBe(200);
+    await sql`delete from sessions where impersonated_by = ${E.id}`;
+
+    await sql`update users set deleted_at = now(), deleted_by = ${E.id} where id = ${target}`;
+    const [row] =
+      await sql`select role, deleted_at is not null as deleted from users where id = ${target}`;
+    expect(row).toEqual({ role: 'user', deleted: true });
+
+    expect((await impersonate(asE, target)).ok).toBe(false);
+    expect(await impersonationsOf(target)).toBe(0);
+  });
+
+  it('refuses the seed’s bootstrap user, an ordinary live user to the plugin', async () => {
+    const asE = await signedInAs(E.id);
+    // The preconditions: the bootstrap user is live and holds no keeper role, as B does, and B is handed over.
+    const [row] = await sql`
+      select role, deleted_at is null as live from users where id = ${BOOTSTRAP_USER_ID}`;
+    expect(row).toEqual({ role: 'user', live: true });
+    expect((await impersonate(asE, B.id)).status).toBe(200);
+
+    expect((await impersonate(asE, BOOTSTRAP_USER_ID)).ok).toBe(false);
+    expect(await impersonationsOf(BOOTSTRAP_USER_ID)).toBe(0);
+  });
+
+  // The plugin reads the caller's role from the stored row, so the staff second-step gate would not reach it
+  // (claude-docs/auth/two-factor.md, "Staff need a second step").
+  it('refuses a keeper with no second factor, where a keeper with two-factor on is handed the same user', async () => {
+    const [seeded] = await sql`select role, two_factor_enabled from users where id = ${E.id}`;
+    expect(seeded).toEqual({ role: 'admin', two_factor_enabled: true });
+    expect((await impersonate(await signedInAs(E.id), B.id)).status).toBe(200);
+
+    const bare = randomUUID();
+    await asManualFix(
+      sql,
+      (tx) => tx`
+        insert into users (id, name, email, email_verified, role, can_create_workspace, two_factor_enabled, created_by, updated_by)
+        values (${bare}, 'Keeper Testwort', ${`${bare}@impersonation.test`}, true, 'admin', true, false, ${bare}, ${bare})
+      `,
+    );
+    const [row] = await sql`select role, two_factor_enabled from users where id = ${bare}`;
+    expect(row).toEqual({ role: 'admin', two_factor_enabled: false });
+    const [{ count: passkeys }] =
+      await sql`select count(*)::int as count from passkeys where user_id = ${bare}`;
+    expect(passkeys).toBe(0);
+
+    const refused = await impersonate(await signedInAs(bare), B.id);
+    expect(refused.status).toBe(403);
+    expect(await impersonationsOf(B.id)).toBe(1);
   });
 
   // A curator holds no permission in the plugin, whose admin roles

@@ -5,7 +5,7 @@
 Facts the types (`DocumentPageProps`) cannot say:
 
 - `updatedOn` is a `Date` shown in UTC, so no server zone moves it.
-- `body` is the document's markdown, rendered on the server: `##` and `###` headings, paragraphs, lists, tables and footnotes. Raw HTML is shown as text. A link that is not a site path, `#`, `?`, `https:` or `mailto:` is dropped to its text, and a link into `/account` carries `rel="nofollow"`.
+- `body` is the document's markdown, rendered on the server: `##` and `###` headings, paragraphs, lists, tables and footnotes. Raw HTML is shown as text. A link that is not a site path, `#`, `?`, `https:` or `mailto:` is dropped to its text, and a link into `/account`, or one with a `?support=` parameter (it only opens the support dialog), carries `rel="nofollow"`.
 
 ## Contracts
 
@@ -28,6 +28,7 @@ The article is `.page-with-nav` ([`page-nav.md`](page-nav.md), "Where it stands"
 - **The columns differ from `.page-with-nav`'s:** the reading measure, and a menu column of 18rem (`$document-menu-column`), through the same `page-with-nav-grid` mixin, which recomputes the breakpoints.
 - **The rule that sets the columns names both classes** (`.document-page.page-with-nav`), because the primitives are emitted under `body` and a lone class loses to them.
 - **The menu starts level with the frame's top**, on the head's row, because beside the sections its box began the head's height lower and that much hung below the window, out of reach of its own scrolling.
+- **The column's 24px gap alone stands between the head and the text**, as on the help front: the text's first element drops its own top margin at every width (a first `##` would otherwise add 32px).
 - **The entries are long**, so each takes more air than PageNav's default, and the wider column keeps the longest to two lines.
 - **The skeleton's pending entries take the entries' spacing** (`padding-block` and `line-height`, one rule for `a` and `.page-nav__pending`), so the skeleton's menu is as tall and its bars sit where the labels will, and nothing shifts when the text replaces it. From a tablet up its bars end at the column's right edge, as the labels do, in widths that cycle (`PageNav`'s stylesheet), since the entries are not yet known.
 - **From a tablet up the sticky menu scrolls inside itself**, because a document has more sections than a short window shows. It is capped at the room under the shell's bar (`100dvh` less the bar, the frame's padding and a step of air). With the paused viewer's notice above the frame, the cap gives up the notice's height (`$pause-notice-height`, sized for three lines of its text, its longest shape at the narrowest tablet width), through `:has()` on the shell's main.
@@ -37,7 +38,7 @@ The article is `.page-with-nav` ([`page-nav.md`](page-nav.md), "Where it stands"
 ### The text
 
 - **Each document's text lives in a markdown file under `documents/`**, which `npm run db:seed:documents` writes to the database as a new published version when the text differs. The public routes read the database: `/<key>` shows the current version and `/<key>/versions/<n>` one earlier version. The About Us page is the exception: it has no version pages (`UNVERSIONED_DOCUMENT_KEYS` in `src/lib/unversioned-documents.ts`), so it passes `DocumentPage` neither `number` nor `history`, and also no `updatedOn`, so the head has no "Last updated" line and no earlier-versions list. `updatedOn` is optional; the line is drawn only when it is given.
-- **A version page is titled with the document and its number**, such as "Terms of Use, Version 1". Its canonical address, the one a search engine treats as the real page, is the document page while it is the current version, and itself once a newer version is published (`versionDocumentMetadata` in `src/app/(public)/_documents.tsx`).
+- **A version page is titled with the document and its number**, such as "Terms of Use, Version 1". Its canonical address, the one a search engine treats as the real page, is the document page while it is the current version, and itself once a newer version is published; a version that is not the current one is also `noindex, follow`, and the current one carries no robots value (`versionDocumentMetadata` in `src/app/(public)/_documents.tsx`).
 - **A document that cites a source lists it at its end in Chicago form**, as the compendium's references are. A source is a markdown footnote.
   - Its number in the text is a superscript link written `#N` with `aria-label="Source N"`.
   - The list is headed "Sources". Each entry carries one return arrow per place that cites it, labelled "Back to citation 1", "Back to citation 2" when there are several and "Back to the text" when there is one.
@@ -49,7 +50,7 @@ A paragraph that opens with `>` in a document's markdown is a plain `<blockquote
 
 `variant` is an optional prop only the About Us page passes (`'about'`). It adds a modifier class that sets that page's own typography: a larger lede (the About page passes none today), and a hairline over each section heading. Every other document passes none and draws as before. The About page also hands the component two placeholders, `{aboutPillars}` and `{aboutRoles}` ([`about-pillars.md`](about-pillars.md), [`about-roles.md`](about-roles.md)).
 
-A table sits in the `.data-table-frame` primitive, so a wide table scrolls inside its frame rather than widening the page. `sup` takes `line-height: 0` inside the page, so a line holding a source number is no taller than its neighbours.
+A table sits in a [`TableFrame`](table-frame.md), named from the heading above it (or "Table", or the name a caller passes as `untitledTable`; a second table under one heading adds ", Table 2", so no two regions share a name), so a wide table scrolls inside its frame rather than widening the page. `sup` takes `line-height: 0` inside the page, so a line holding a source number is no taller than its neighbours.
 
 ## Disclaimer notice
 

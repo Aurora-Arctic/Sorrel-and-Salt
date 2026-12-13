@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GraphQLClientError, StaleWriteError } from '@/lib/graphql-client-error';
 import { useLeaveGuard } from '@/lib/navigation';
 import { clearMirror, writeMirror } from './mirror';
-import type { Autosave, AutosaveOptions, AutosaveView, SaveContext, SaveResult } from './types';
+import type { Autosave, AutosaveOptions, AutosaveView, SaveResult } from './types';
+import type { Latest, Waiter, Timer } from './types';
 
 // A plain closure, not state and effects, as timers and an in-flight promise must see each other's latest state. Why each number: claude-docs/autosave.md.
 
@@ -21,18 +22,6 @@ const INITIAL: AutosaveView = {
   conflict: null,
   id: null,
 };
-
-type Latest<TValue> = {
-  value: TValue;
-  save: (value: TValue, context: SaveContext) => Promise<SaveResult>;
-  enabled: boolean;
-  mirror: string | undefined;
-  delay: number;
-  maxWait: number;
-};
-
-type Waiter = { resolve: () => void; reject: (error: Error) => void };
-type Timer = ReturnType<typeof setTimeout> | undefined;
 
 function createEngine<TValue>(
   latest: { readonly current: Latest<TValue> },

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta } from '@storybook/nextjs-vite';
 import type { ReactNode } from 'react';
 import { press, pressLast, useSteps } from '../../../.storybook/press';
 import { route } from '../../../.storybook/route';
@@ -7,12 +7,12 @@ import InviteDialog from '../InviteDialog';
 import TabbedPage from '../TabbedPage';
 import PendingInvitations from '.';
 import type { PendingInvitationEntry } from './types';
+import type { StateStory as Story } from '../types';
 
 const meta = {
   title: 'Coven / Invitations Sent',
 } satisfies Meta;
 export default meta;
-type Story = StoryObj<{ state?: import('react').ReactNode }>;
 
 const INVITATIONS: readonly PendingInvitationEntry[] = [
   {

@@ -81,3 +81,34 @@ export interface MyCoven {
   name: string;
   paused: { until: Date | null } | null;
 }
+
+export type Phase = 'closed' | 'opening' | 'open' | 'closing';
+
+export interface ChoiceChipOption<T extends string> {
+  value: T;
+  label: string;
+  display?: ReactNode;
+  count?: number;
+  icon?: ReactNode;
+  /** Shown in the menu but cannot be chosen. */
+  disabled?: boolean;
+}
+
+export interface ChoiceChipProps<T extends string> {
+  legend: string;
+  name: string;
+  options: ReadonlyArray<ChoiceChipOption<T>>;
+  value: T;
+  onChange: (value: T) => void;
+  /** Rests on its value and cannot be changed; the chip does not open and takes no focus. */
+  disabled?: boolean;
+  hint?: string;
+  /** What the choice means, in a tip bubble on pointer or (while enabled) focus, with no icon; hidden while the menu is open. */
+  chipHint?: string;
+  /** A line under the chip, always visible, that describes the group. */
+  note?: ReactNode;
+  /** A message under the chip that describes the group and marks it and its radios invalid. */
+  error?: string;
+  /** False where no labelled field sits beside the chip, such as in a stacked column, so no empty line stands above it. */
+  spacer?: boolean;
+}

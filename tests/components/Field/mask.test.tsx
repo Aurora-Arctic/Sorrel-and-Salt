@@ -3,7 +3,8 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { PlainTextField, TextField } from '@/components/Field';
-import { type Deletion, applyMask } from '@/components/Field/mask';
+import { applyMask } from '@/components/Field/mask';
+import type { Deletion } from '@/components/Field/types';
 import { phoneMask } from '@/lib/phone-number';
 
 describe('applyMask', () => {

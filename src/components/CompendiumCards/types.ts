@@ -76,3 +76,7 @@ export interface CompendiumCardsProps extends Pick<
   covens?: readonly CompendiumCoven[];
   myCovens?: readonly MyCoven[];
 }
+
+export type Asking = 'stock' | 'annotate' | 'own' | 'remove';
+
+export type Can = 'canAnnotate' | 'canMakeOurs' | 'canRemove';

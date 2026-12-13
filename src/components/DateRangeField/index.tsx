@@ -8,14 +8,15 @@ import {
   CalendarIcon,
   parseDay,
 } from '../DateField/calendar';
-import { dayCount, isoDay, shortDayWords as shortWords } from '../DateField/day';
+import { dayCount, shortDayWords as shortWords } from '../DateField/day';
+import { localIsoDay } from '../../lib/utc';
 import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { CalendarPanel, dayBounds, useDayPopover } from '../DateField/popover';
 import { preloadOnIntent } from '../../lib/use-lazy-module';
 import { RangeEnds } from './range-ends';
-import { type TwoMonthAlign, useRoomForTwoMonths } from './use-room-for-two-months';
+import { useRoomForTwoMonths } from './use-room-for-two-months';
+import type { TwoMonthAlign } from './types';
 import type { DateRangeFieldProps, DayRange } from './types';
-import './index.scss';
 
 // A day-range field: a button showing the range in short words, opening a two-month calendar with quick picks. The
 // calendar is the day field's, in the same popover (claude-docs/components/date-field.md).
@@ -55,7 +56,7 @@ export default function DateRangeField({
   quickPicks = [],
   min,
   max,
-  placeholder = 'Any day',
+  placeholder = 'Any Day',
   past = false,
   ...aria
 }: DateRangeFieldProps): ReactElement {
@@ -112,7 +113,7 @@ export default function DateRangeField({
 
   const pick = (day: Date) => {
     setPickCount((count) => count + 1);
-    const picked = isoDay(day);
+    const picked = localIsoDay(day);
     if (pending === null) {
       setPending(picked);
       onChange({ from: picked, to: '' });

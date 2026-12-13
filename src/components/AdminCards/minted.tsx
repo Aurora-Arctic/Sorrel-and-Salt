@@ -11,13 +11,7 @@ import { batchName } from '../../lib/invitation-cards/batch-name';
 import { saveFile } from '../../lib/save-file';
 import { CARDS_PER_SHEET } from '../../lib/invitation-cards/limits';
 import { plural } from '@/lib/text';
-
-// The tokens live in this component's props alone: nothing stores them, the PDF keeps them.
-export interface MintedBatch {
-  batchId: string;
-  expiresAt: Date | string;
-  tokens: string[];
-}
+import type { MintedBatch } from './types';
 
 const linkOf = (token: string): string => `${window.location.origin}/i/${token}`;
 
@@ -105,7 +99,7 @@ const MintedCards = ({
       </div>
       {guard.asking && (
         <ConfirmQuestion
-          question="You haven't downloaded the PDF. These cards can't be printed later."
+          question="You have not downloaded the PDF. These cards cannot be printed later."
           details={<p>The cards stay minted. To cancel them, revoke the batch from the list.</p>}
           confirmLabel="Close Anyway"
           keepLabel="Keep Open"

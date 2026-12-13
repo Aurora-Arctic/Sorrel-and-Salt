@@ -2,14 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { BOOTSTRAP_USER_ID } from '@/db/bootstrap';
 import { findWorkspaceRole } from '@/db/repository';
 import { Forbidden, ValidationError } from '@/lib/errors';
-import { LastOwner, updateMemberRole } from '@/modules/coven';
+import { LastOwner, SYSTEM_SEAT_REFUSAL, updateMemberRole } from '@/modules/coven';
 import { A, B, C, D, asUser } from '../../../support/as-user';
 import { sql, useRawClient } from '../../../support/db/probe-tables';
 import { insertWorkspace } from '../../../support/db/insert-workspace';
+import type { Role } from './member-role.types';
 
 useRawClient();
-
-type Role = 'owner' | 'member' | 'viewer';
 
 const roleOf = async (workspaceId: string, userId: string) => {
   const [row] = await sql`
@@ -164,7 +163,7 @@ describe('updateMemberRole', () => {
     await expect(findWorkspaceRole(BOOTSTRAP_USER_ID, covenId)).resolves.toBe('owner');
 
     await expect(updateMemberRole(asUser(A), covenId, BOOTSTRAP_USER_ID, 'viewer')).rejects.toThrow(
-      "The system user's seat can't be changed.",
+      SYSTEM_SEAT_REFUSAL,
     );
 
     expect(await roleOf(covenId, BOOTSTRAP_USER_ID)).toBe('owner');

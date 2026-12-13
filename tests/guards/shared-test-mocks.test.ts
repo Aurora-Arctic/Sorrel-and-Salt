@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fromRoot } from '../support/paths';
 import { readSource, sourceFiles } from '../support/repo-scan';
+import type { SharedMock } from './types';
 
 // Four stand-ins nearly every component and service test needs are written once under tests/support/ and mocked in
 // by import, as `next/cache` is from tests/support/next-data-cache.ts. A copy in a test file drifts from the module
@@ -68,19 +69,6 @@ const ownRouter = (text: string): boolean =>
   /\buseRouter\s*\([^)]*\)\s*\{/.test(text) ||
   /\b(?:const|let|var)\s+useRouter\b/.test(text) ||
   mockCalls(text, 'next/navigation').some((call) => /\buseRouter\b/.test(call));
-
-interface SharedMock {
-  /** The support module every test uses instead. */
-  home: string;
-  /** The names `home` must export. */
-  exports: string[];
-  /** True of a test file that writes its own copy. */
-  copies: (text: string) => boolean;
-  /** Copies in each shape tests write them, which `copies` must catch. */
-  copy: string[];
-  /** The shared form, which `copies` must let through. */
-  shared: string;
-}
 
 const MOCKS: Record<string, SharedMock> = {
   'the next/navigation router': {

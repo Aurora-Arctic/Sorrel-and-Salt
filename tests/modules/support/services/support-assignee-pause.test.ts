@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type postgres from 'postgres';
-import { readAssignees, readOpened } from '@/app/(shell)/keepers/support/reads';
+import { readOpened } from '@/app/(shell)/keepers/support/reads';
 import { ValidationError } from '@/lib/errors';
-import { liftUserAccessPause, standingAccessPause } from '@/modules/identity';
+import { listSupportAssignees, liftUserAccessPause, standingAccessPause } from '@/modules/identity';
 import { assignSupportRequest } from '@/modules/support';
 import { C, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
@@ -55,7 +55,10 @@ async function assignedTo(requestId: string): Promise<string | null> {
   return row!.assigned_to as string | null;
 }
 
-const assigneeIds = async () => (await readAssignees(asUser(E))).map((person) => person.id);
+const assigneeIds = async () =>
+  (await listSupportAssignees(asUser(E), {}, { limit: 101, inverted: false })).map(
+    (entry) => entry.node.id,
+  );
 
 describe('assignSupportRequest to a paused curator or keeper', () => {
   it.each(ROLES)(

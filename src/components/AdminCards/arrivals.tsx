@@ -16,7 +16,6 @@ import ArrivalsFilterForm from './arrivals-filter';
 import DownloadCsv from './download-csv';
 import { NO_ARRIVALS_FILTER } from './href';
 import type { AdminArrivalsProps, ArrivalsActionsProps, ArrivalsFilter } from './types';
-import './index.scss';
 
 // (claude-docs/components/admin-cards.md)
 
@@ -42,10 +41,10 @@ const AdminArrivals = ({
 }: AdminArrivalsProps): ReactElement => (
   <section className="admin-cards" aria-label="Card Sign-Ups">
     <ListFrame>
-      {/* Keyed by the filter shown, so another one starts the form again from it. */}
-      <ArrivalsFilterForm key={JSON.stringify(filter)} filter={filter} />
+      <ArrivalsFilterForm filter={filter} />
       <ListBody skeleton={<CardArrivalsBodySkeleton />}>
         <StackTable
+          aria-label="Card Sign-Ups"
           columns={[
             {
               heading: 'Name',
@@ -92,8 +91,8 @@ const AdminArrivals = ({
   </section>
 );
 
-export const ArrivalsActions = ({ filter }: ArrivalsActionsProps): ReactElement => (
-  <DownloadCsv read={() => readArrivalsCsv(filter)} />
+export const ArrivalsActions = ({ filter, empty }: ArrivalsActionsProps): ReactElement => (
+  <DownloadCsv read={() => readArrivalsCsv(filter)} empty={empty} />
 );
 
 export default AdminArrivals;

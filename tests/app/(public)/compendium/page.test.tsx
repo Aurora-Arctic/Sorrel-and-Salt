@@ -4,6 +4,7 @@ import { loadCompendiumEntryForm } from '@/components/CompendiumEntryForm/lazy';
 import { CARD_PAGE_SIZE, encodeCursor } from '@/lib/pagination';
 import { EMPTY_VALUES } from '@/components/IngredientForm/values';
 import { NotFound } from '@/lib/errors';
+import { SEARCH_TEXT_MAX_LENGTH } from '@/lib/text-limits';
 import { entryDetail } from '../../../support/entry-detail';
 import { getSession } from '../../../support/request-session';
 import { renderWithQuery } from '../../../support/render-with-query';
@@ -238,6 +239,30 @@ describe('the public compendium page', () => {
       expect(screen.queryByRole('link', { name: 'Sign In' })).toBeNull();
     },
   );
+});
+
+describe('the public compendium page, searching', () => {
+  const searchBox = () => screen.getByRole('combobox', { name: 'Name' });
+  const facetsRead = () => JSON.parse(readFacets.mock.lastCall![0] as string);
+
+  it('searches with the first characters up to the cap of a longer query, and describes the box', async () => {
+    const kept = 'a'.repeat(SEARCH_TEXT_MAX_LENGTH);
+
+    await renderPage({ query: `${kept}${'b'.repeat(50)}` });
+
+    expect(variablesRead().query).toBe(kept);
+    expect(facetsRead().query).toBe(kept);
+    expect(searchBox()).toHaveAccessibleDescription();
+  });
+
+  it('searches with a query at the cap whole, and leaves the box undescribed', async () => {
+    const whole = 'a'.repeat(SEARCH_TEXT_MAX_LENGTH);
+
+    await renderPage({ query: whole });
+
+    expect(variablesRead().query).toBe(whole);
+    expect(searchBox()).not.toHaveAccessibleDescription();
+  });
 });
 
 describe('the public compendium page, narrowed to the viewer’s covens', () => {

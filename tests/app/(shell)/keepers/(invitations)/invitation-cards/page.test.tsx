@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { requireAdminSession } from '../../../../../support/request-session';
+import { itCutsALongSearch, valuesIn } from '../../../../../support/search-cap';
 
 // The `/keepers/invitation-cards` page: the guard first, then the identity reads. What the guard and services decide is
 // tests/lib/request-session.test.ts's and tests/modules/identity/services/invitation-cards.test.ts's.
@@ -24,6 +25,20 @@ beforeEach(() => {
   listCardBatches.mockReset();
   countCardBatches.mockReset();
   cardBatchTotals.mockReset();
+});
+
+describe("/keepers/invitation-cards' batch search", () => {
+  beforeEach(() => {
+    listCardBatches.mockResolvedValue([]);
+    countCardBatches.mockResolvedValue({ total: 0, before: 0 });
+    cardBatchTotals.mockResolvedValue([]);
+  });
+
+  itCutsALongSearch({
+    open: async (batch) => render(await CardsPage({ searchParams: Promise.resolve({ batch }) })),
+    searched: valuesIn('batch', listCardBatches, countCardBatches),
+    box: () => screen.getByRole('searchbox', { name: 'Batch' }),
+  });
 });
 
 describe('/keepers/invitation-cards', () => {

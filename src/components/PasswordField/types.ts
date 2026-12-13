@@ -1,3 +1,5 @@
+import type { translations } from '@zxcvbn-ts/language-en';
+
 export type PasswordPurpose = 'current' | 'new';
 
 export interface PasswordFieldProps {
@@ -14,3 +16,5 @@ export interface PasswordStrength {
   score: 0 | 1 | 2 | 3 | 4;
   warning: string | undefined;
 }
+
+export type Warnings = typeof translations.warnings;

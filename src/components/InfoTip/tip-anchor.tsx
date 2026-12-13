@@ -1,62 +1,21 @@
 'use client';
 
 import {
-  type AriaRole,
   type FocusEvent,
-  type HTMLAttributes,
   type ReactElement,
-  type ReactNode,
-  type Ref,
-  type RefObject,
   useCallback,
   useImperativeHandle,
   useRef,
 } from 'react';
-import type { Placement } from '@floating-ui/react-dom';
+
 import { setRef } from '../../lib/set-ref';
 import { useDismiss } from '../../lib/use-dismiss';
-import type { TipOptions } from './types';
+
 import { useTip } from './use-tip';
+import type { TipControls, TipAnchorProps } from './types';
 
 // A hover tip's anchor and bubble, wired to `useTip` once: the anchor takes the pointer, the bubble is
 // the faded-out text that stays in the page (claude-docs/components/info-tip.md, "Contracts").
-
-/** What a trigger inside the anchor calls. */
-export interface TipControls {
-  open: boolean;
-  /** Opens it at once: focus and a tap. */
-  show: () => void;
-  hide: () => void;
-  /** Pins it open, or closes it if pinned (a `pinnable` anchor). */
-  toggle: () => void;
-}
-
-interface TipAnchorProps extends TipOptions {
-  /** The anchor's class. */
-  className: string;
-  /** The bubble's class; the open state adds `is-open`. */
-  bubbleClass: string;
-  /** What the bubble says. Left out, the anchor takes no pointer and draws no bubble. */
-  bubble?: ReactNode | ((tip: TipControls) => ReactNode);
-  bubbleId?: string;
-  /** The bubble's role; `tooltip` unless asked. `none` draws it hidden from assistive technology, with no role. */
-  bubbleRole?: AriaRole | 'none';
-  /** Re-keys the bubble when it changes, so a screen reader reads it again. */
-  bubbleKey?: string | number;
-  bubbleProps?: Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'id' | 'role' | 'style'>;
-  /** Keeps the bubble shut while true, as when the thing it describes is itself open. */
-  suppressed?: boolean;
-  canOpen?: () => boolean;
-  placement?: Placement;
-  as?: 'span' | 'div';
-  /** Filled with the anchor element. */
-  anchorRef?: Ref<HTMLElement>;
-  /** Filled with the controls, for a trigger that sits outside the anchor. */
-  handle?: Ref<TipControls>;
-  /** Where focus goes when Escape closes a pinnable tip. */
-  returnFocusTo?: RefObject<HTMLElement | null>;
-  children: ReactNode | ((tip: TipControls) => ReactNode);
-}
 
 const TipAnchor = ({
   className,

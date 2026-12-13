@@ -2,12 +2,7 @@
 // It never overwrites, so a second run, or a run over a configured checkout, changes nothing (claude-docs/day-1.md, "The first hour").
 import { constants, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-
-export interface SetupResult {
-  from: string;
-  to: string;
-  outcome: 'copied' | 'kept';
-}
+import type { SetupResult } from './types.ts';
 
 function pairs(root: string): [from: string, to: string][] {
   const vscode = existsSync(join(root, '.vscode'))

@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sourcingScore } from '@/modules/ingredients';
 import type { CitedReference, SourcingInput } from '@/modules/ingredients';
 import type { NameBasis, ReferenceKind } from '@/modules/ingredients/schema/ingredient-enums';
-
-type ReferenceRow = CitedReference['reference'];
+import type { ReferenceRow } from './types';
 
 let nextId = 0;
 

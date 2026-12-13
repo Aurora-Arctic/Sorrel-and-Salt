@@ -7,10 +7,11 @@ import {
   FILE_SOURCES,
   fileOf,
   fixtureFolder,
+  markUnaudited,
   SAMPLEWORT,
   TESTWORT,
-  type FixtureFolder,
 } from './files-fixture';
+import type { FixtureFolder } from './types';
 
 // The loader reads a folder of entry files as the one shard the seed and the guard take.
 // The folder is the invented fixture in a temporary directory; each case adds one thing that does not belong and expects the one issue naming it.
@@ -38,7 +39,6 @@ describe('loadCompendium', () => {
     expect(loaded.shards).toEqual([
       { name: 'compendium', sources: FILE_SOURCES, entries: [SAMPLEWORT, TESTWORT] },
     ]);
-    expect(loaded.unaudited).toEqual([]);
   });
 
   it('reads each sources/<handle>.yaml as that handle', () => {
@@ -113,10 +113,20 @@ describe('loadCompendium', () => {
     expect(loaded.issues).toEqual([expect.stringContaining('sources/unsure.yaml scholarly')]);
   });
 
-  it('reads unaudited.txt one path per line, skipping blank lines and # comments', () => {
+  it('reports a citation marked unaudited, by path, and leaves its file out of the shard', () => {
     const made = folder();
-    made.write('unaudited.txt', `# converted 2026\n\n${entryFilePath(TESTWORT)}\n  \n`);
-    expect(loadCompendium(made.root).unaudited).toEqual([entryFilePath(TESTWORT)]);
+    made.writeEntry(fileOf(TESTWORT, (file) => markUnaudited(file.entry.references[0])));
+    const loaded = loadCompendium(made.root);
+    expect(loaded.files.map((file) => file.path)).toEqual([entryFilePath(SAMPLEWORT)]);
+    expect(loaded.issues).toEqual([expect.stringContaining(entryFilePath(TESTWORT))]);
+  });
+
+  it('reads no list of unaudited files, and returns none', () => {
+    const made = folder();
+    made.write('unaudited.txt', `${entryFilePath(TESTWORT)}\n`);
+    const loaded = loadCompendium(made.root);
+    expect(loaded.files).toHaveLength(2);
+    expect(loaded).not.toHaveProperty('unaudited');
   });
 
   it('reports a root with no ingredients/ folder', () => {
