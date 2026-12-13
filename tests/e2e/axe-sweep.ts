@@ -358,7 +358,8 @@ export const MODAL_OPENERS: Record<ScannedModal, (page: Page, world: World) => P
       .getByRole('main')
       .getByLabel(/^Subject/)
       .fill('Fixture subject');
-    await page.getByRole('banner').getByRole('link', { name: 'Compendium' }).first().click();
+    // The home link, since the phone folds the Compendium link into the account menu.
+    await page.getByRole('banner').getByRole('link', { name: 'Sorrel & Salt' }).click();
     return dialogNamed(page, 'Discard Changes?');
   },
   'sign-in': async (page) => {
