@@ -127,6 +127,20 @@ async function closePane(page: Page, pane: Locator) {
   await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
 }
 
+// Firefox grows a full-screen window to the screen and ignores a smaller viewport, so a phone's width can only be measured
+// without the full screen the pane asks for: iPhone Safari has no element full screen either, and the pane falls back to the dialog.
+async function withoutElementFullscreen(page: Page, browserName: string) {
+  if (browserName !== 'firefox') return;
+  await page.addInitScript(() => {
+    for (const prototype of [Element.prototype, HTMLElement.prototype, HTMLHtmlElement.prototype]) {
+      Object.defineProperty(prototype, 'requestFullscreen', {
+        configurable: true,
+        value: undefined,
+      });
+    }
+  });
+}
+
 async function seedLongSpell(page: Page, slug: string) {
   const coven = await seedCoven(page, `Fixture Coven ${slug}`, `${slug}.test`, { A: 'owner' });
   const spellId = await withSql(async (sql) => {
@@ -320,7 +334,8 @@ test(
 test(
   'the pane sets the Ingredients beside the steps and spaces the parts as the printed page does',
   { tag: '@story-85' },
-  async ({ page }) => {
+  async ({ page, browserName }) => {
+    await withoutElementFullscreen(page, browserName);
     const coven = await seedCoven(page, 'Fixture Coven Columns', 'preview-columns.test', {
       A: 'owner',
     });
@@ -444,7 +459,8 @@ test(
 test(
   'the eye tip opens below the eye, inside the phone window',
   { tag: '@story-86' },
-  async ({ page }) => {
+  async ({ page, browserName }) => {
+    await withoutElementFullscreen(page, browserName);
     const coven = await seedCoven(page, 'Fixture Coven Tip', 'preview-eye-tip.test', {
       A: 'owner',
       B: 'member',
