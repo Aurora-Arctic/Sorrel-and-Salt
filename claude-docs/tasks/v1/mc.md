@@ -2247,6 +2247,21 @@ _Acceptance criteria:_
 - After the PR merges to `staging`, the next scan of `staging` lists no open alert that was not dismissed
 - `claude-docs/` names where code scanning alerts are read and how one is dismissed, written once
 
+**MC.87 — Hand 35 Help Entries Back to the Seed** · 4h
+
+_Story:_ As a Keeper, I want the deploy to rewrite the help entries a sub-page reorder marked as edited, so that the live help holds the repository's text, including the screenshot alt text the editor cannot reach.
+
+The help seed (`src/db/seed/help.ts`) restates a row only while nobody but the bootstrap user has created or edited it (`touched()`, `src/db/seed/bootstrap-admin.ts`). On staging and production, 35 entries kept their old text after MC.75 deployed, because a Keeper action had already stamped them as edited; saving a guide's sub-page order rewrites every child row as the Keeper (`src/modules/help/services/help-writes.ts`). A Keeper then hand-edited 34 of them during MC.71. The 35th, Build a Spell, cannot be fixed by hand, because the help editor shows its screenshot as an empty block (MB.308).
+
+_Acceptance criteria:_
+
+- The owner has run a read-only query on staging and production for the 35 rows, and none is deleted or created by anyone but the bootstrap user, or the migration leaves those rows out
+- No live row's position, parent or search terms differ from the help list's, or the owner has chosen to let the seed overwrite them
+- An add-only migration sets `created_by` and `updated_by` to the bootstrap user on the 35 live rows, found by `seed_key`, and changes no text
+- The pull request changes a path the deploy's `seed-changed` job watches, with a real change, so the deploy runs the help seed
+- A db test seeds a help row, stamps it as edited by a person, applies the migration's update, re-runs `seedHelpEntries`, and finds the list's text on the row; a row a person deleted stays deleted
+- `claude-docs/design-decisions/support.md`, "The help seed", says that saving a guide's sub-page order marks every child as edited by a person, and how a migration hands rows back to the seed
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
