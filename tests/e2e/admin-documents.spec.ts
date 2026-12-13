@@ -729,35 +729,34 @@ test('Add Link before the editor has ever been clicked into still adds the addre
   );
 });
 
-// The title and lede are on the document's row: a save changes the public page at once, with no new version to publish.
-test('a keeper changes the privacy policy’s lede, and the public page shows it at once', async ({
+// A version holds its own title and lede: a saved draft's lede stays off the public page until Publish makes it live.
+test('a keeper changes the privacy policy’s lede in a draft, and the public page shows it once published', async ({
   page,
   browser,
 }) => {
   await signInAs(page, 'a-lede-admin@admin-documents.test', ['discord'], 'admin');
   const reader = await (await browser.newContext()).newPage();
   const LEDE = 'Fixturewort lede from the keepers editor.';
-  const versionsOfPrivacy = () =>
+  const privacyRow = () =>
     withE2eSql(async (sql) => {
       const [row] = await sql`
-        select d.lede, count(v.id)::int as versions
+        select d.lede, count(v.id) filter (where v.status = 'published')::int as published
         from documents d left join document_versions v on v.document_id = d.id and v.deleted_at is null
         where d.key = 'privacy' and d.deleted_at is null
         group by d.id`;
-      return row as { lede: string; versions: number };
+      return row as { lede: string; published: number };
     });
-  const before = await versionsOfPrivacy();
+  const before = await privacyRow();
   // Precondition: the seeded lede is another, and the public page shows it.
   expect(before.lede).not.toBe(LEDE);
   await reader.goto('/privacy');
   await expect(reader.getByRole('main')).toContainText(before.lede);
-  await expect(reader.getByRole('main')).not.toContainText(LEDE);
 
   await page.goto('/keepers/documents/privacy');
   await hydrated(page, EDITOR_TOOLBAR_BUTTON);
   const main = page.getByRole('main');
   const lede = main.getByRole('textbox', { name: 'Lede' });
-  const save = main.getByRole('button', { name: 'Save Title and Lede' });
+  const save = main.getByRole('button', { name: 'Save Draft' });
   await expect(lede).toHaveValue(before.lede);
   await expect(save).toBeDisabled();
 
@@ -766,10 +765,22 @@ test('a keeper changes the privacy policy’s lede, and the public page shows it
   await save.click();
   await expect(save).toBeDisabled();
 
-  await reader.goto('/privacy');
-  await expect(reader.getByRole('main')).toContainText(LEDE);
-  expect(await versionsOfPrivacy()).toEqual({ lede: LEDE, versions: before.versions });
+  // The draft holds the new lede, and the reader still sees the old one.
   await page.reload();
   await expect(main.getByRole('textbox', { name: 'Lede' })).toHaveValue(LEDE);
+  await reader.goto('/privacy');
+  await expect(reader.getByRole('main')).toContainText(before.lede);
+  await expect(reader.getByRole('main')).not.toContainText(LEDE);
+  expect(await privacyRow()).toEqual(before);
+
+  await hydrated(page, EDITOR_TOOLBAR_BUTTON);
+  await main.getByRole('button', { name: 'Publish', exact: true }).click();
+  const confirmation = page.getByRole('dialog');
+  await confirmation.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(confirmation).toHaveCount(0);
+
+  await reader.goto('/privacy');
+  await expect(reader.getByRole('main')).toContainText(LEDE);
+  expect(await privacyRow()).toEqual({ lede: LEDE, published: before.published + 1 });
   await reader.context().close();
 });

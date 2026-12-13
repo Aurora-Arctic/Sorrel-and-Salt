@@ -46,9 +46,9 @@ async function aVersion(
   { body = `Testwort text ${number}`, daysAgo = 0, deleted = false } = {},
 ): Promise<string> {
   const [row] = await sql`
-    insert into document_versions (document_id, number, body, status, published_at, created_by, updated_by, deleted_at, deleted_by)
+    insert into document_versions (document_id, number, title, lede, body, status, published_at, created_by, updated_by, deleted_at, deleted_by)
     values (
-      ${documentId}, ${number}, ${body}, ${status},
+      ${documentId}, ${number}, 'Testwort Charter', 'What the Testwort Charter says.', ${body}, ${status},
       ${status === 'published' ? sql`now() - make_interval(days => ${daysAgo})` : null},
       ${ADMIN}, ${ADMIN},
       ${deleted ? sql`now()` : null}, ${deleted ? ADMIN : null}

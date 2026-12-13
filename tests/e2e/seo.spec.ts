@@ -142,7 +142,7 @@ test('once a newer version is published, the older version page is noindex with 
 }) => {
   const newer = await withE2eSql(async (sql) => {
     const [current] = await sql`
-      select v.document_id, v.number, v.body from document_versions v
+      select v.document_id, v.number, v.title, v.lede, v.body from document_versions v
       join documents d on d.id = v.document_id
       where d.key = 'code-of-ethics' and d.deleted_at is null
         and v.status = 'published' and v.deleted_at is null
@@ -154,6 +154,8 @@ test('once a newer version is published, the older version page is noindex with 
       insert into document_versions ${sql({
         document_id: current!.document_id as string,
         number,
+        title: current!.title as string,
+        lede: current!.lede as string,
         body: current!.body as string,
         status: 'published',
         published_at: new Date(),

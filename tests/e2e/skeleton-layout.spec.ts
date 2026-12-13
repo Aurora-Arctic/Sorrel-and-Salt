@@ -254,7 +254,7 @@ const navigations: Navigation[] = [
     from: () => '/privacy',
     to: () => '/keepers/documents/privacy',
     arrivedControl: '.document-editor__heading input',
-    // The Title and Lede fields, the row holding their Save button, and the text box beneath them.
+    // The Title and Lede fields of the one form, and the text box beneath them.
     parts: {
       titleField: {
         selector: '.document-editor__heading .field',
@@ -263,10 +263,6 @@ const navigations: Navigation[] = [
       ledeField: {
         selector: '.document-editor__heading .field + .field',
         dimensions: ['x', 'y', 'w', 'h'],
-      },
-      saveRow: {
-        selector: '.document-editor__heading .form__actions',
-        dimensions: ['x', 'y', 'h'],
       },
       textBox: { selector: '.document-editor .rich-text-editor', dimensions: ['x', 'y', 'w'] },
     },

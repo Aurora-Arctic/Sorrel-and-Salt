@@ -13,7 +13,6 @@ import {
   updateDocument,
 } from '@/modules/documents';
 import { assertCurator } from '@/modules/identity';
-import { agreementVersionInForce } from '@/lib/current-agreement-version';
 import { A, B, E, F, asUser } from '../../../support/as-user';
 import { useTestDatabase } from '../../../support/db/database';
 import { insertDocument, insertDocumentVersion } from '../../../support/db/insert-document';
@@ -27,6 +26,19 @@ useTestDatabase((client) => {
 
 let privacyId: string;
 let disclaimerId: string;
+
+// What each document's versions hold as their heading unless a case says otherwise; a save sends the heading with the text.
+const PRIVACY = { title: 'Fixture Policy', lede: 'What the fixture keeps.' };
+const DRAFTED = { title: 'Fixture Policy Drafted', lede: 'What the drafted fixture keeps.' };
+const DISCLAIMER = { title: 'Fixture Disclaimer', lede: 'What the fixture disclaims.' };
+const DISCLAIMER_DRAFTED = {
+  title: 'Fixture Disclaimer Drafted',
+  lede: 'What the drafted fixture disclaims.',
+};
+const NEWER = { title: 'Fixture Policy Newer', lede: 'What the newer fixture keeps.' };
+const FORGED = { title: 'Fixture Forged', lede: 'Forged.' };
+const RETITLED = { ...DRAFTED, title: 'Fixture Policy Retitled' };
+const OLDER = { ...NEWER, title: 'Fixture Policy Older' };
 
 beforeEach(async () => {
   vi.mocked(revalidateTag).mockClear();
@@ -46,7 +58,7 @@ beforeEach(async () => {
   await insertDocumentVersion(
     sql,
     privacyId,
-    { number: 3, body: 'Fixture draft.', status: 'draft' },
+    { number: 3, ...DRAFTED, body: 'Fixture draft.', status: 'draft' },
     E.id,
   );
   disclaimerId = await insertDocument(
@@ -59,9 +71,17 @@ beforeEach(async () => {
 
 async function versionsOf(documentId: string) {
   return sql<
-    { number: number; body: string; status: string; revision: number; updated_by: string }[]
+    {
+      number: number;
+      title: string;
+      lede: string;
+      body: string;
+      status: string;
+      revision: number;
+      updated_by: string;
+    }[]
   >`
-    select number, body, status::text as status, revision, updated_by
+    select number, title, lede, body, status::text as status, revision, updated_by
     from document_versions where document_id = ${documentId} and deleted_at is null
     order by number`;
 }
@@ -69,6 +89,19 @@ async function versionsOf(documentId: string) {
 async function lastVersionOf(documentId: string) {
   const versions = await versionsOf(documentId);
   return versions[versions.length - 1];
+}
+
+async function documentRowOf(documentId: string) {
+  const [row] = await sql<{ title: string; lede: string; updated_at: Date }[]>`
+    select title, lede, updated_at from documents where id = ${documentId}`;
+  return row;
+}
+
+async function refusalOf(work: Promise<unknown>): Promise<unknown> {
+  return work.then(
+    () => null,
+    (error: unknown) => error,
+  );
 }
 
 describe('readDocumentForEditing', () => {
@@ -82,10 +115,11 @@ describe('readDocumentForEditing', () => {
       lede: 'What the fixture keeps.',
       published: {
         number: 2,
+        ...PRIVACY,
         body: 'Fixture second.',
         publishedAt: new Date('2026-04-05T12:30:00Z'),
       },
-      draft: { id: expect.any(String), number: 3, body: 'Fixture draft.', revision: 1 },
+      draft: { id: expect.any(String), number: 3, ...DRAFTED, body: 'Fixture draft.', revision: 1 },
     });
   });
 
@@ -104,6 +138,7 @@ describe('readDocumentForEditing', () => {
 describe('saveDocumentDraft', () => {
   it('opens a draft past the published version when none is open, and leaves the public text as it was', async () => {
     const draft = await saveDocumentDraft(asUser(E), disclaimerId, {
+      ...DISCLAIMER,
       body: 'Fixture disclaimer, edited.',
       expectedRevision: null,
     });
@@ -126,6 +161,7 @@ describe('saveDocumentDraft', () => {
 
   it('writes into the open draft at the revision the editor holds, and raises it', async () => {
     const draft = await saveDocumentDraft(asUser(E), privacyId, {
+      ...DRAFTED,
       body: 'Fixture draft, edited.',
       expectedRevision: 1,
     });
@@ -139,9 +175,14 @@ describe('saveDocumentDraft', () => {
   });
 
   it('refuses a stale revision with the one stored, and keeps the newer text', async () => {
-    await saveDocumentDraft(asUser(E), privacyId, { body: 'Fixture newer.', expectedRevision: 1 });
+    await saveDocumentDraft(asUser(E), privacyId, {
+      ...DRAFTED,
+      body: 'Fixture newer.',
+      expectedRevision: 1,
+    });
 
     const refusal = await saveDocumentDraft(asUser(E), privacyId, {
+      ...DRAFTED,
       body: 'Fixture older.',
       expectedRevision: 1,
     }).then(
@@ -160,6 +201,7 @@ describe('saveDocumentDraft', () => {
   // The editor opened on no draft, and another keeper opened one since: saving would overwrite text this editor never saw.
   it('refuses to open a draft when one was opened since the editor loaded', async () => {
     const refusal = await saveDocumentDraft(asUser(E), privacyId, {
+      ...PRIVACY,
       body: 'Fixture overwrite.',
       expectedRevision: null,
     }).then(
@@ -172,11 +214,98 @@ describe('saveDocumentDraft', () => {
     expect(await lastVersionOf(privacyId)).toMatchObject({ body: 'Fixture draft.' });
   });
 
+  it('stores a new title and lede on the draft it opens, and leaves the document row and the reader as they were', async () => {
+    const before = await documentRowOf(disclaimerId);
+
+    const draft = await saveDocumentDraft(asUser(E), disclaimerId, {
+      ...DISCLAIMER_DRAFTED,
+      body: 'Fixture disclaimer.',
+      expectedRevision: null,
+    });
+
+    expect(draft).toMatchObject({ number: 2, ...DISCLAIMER_DRAFTED });
+    expect(await versionsOf(disclaimerId)).toEqual([
+      expect.objectContaining({ number: 1, ...DISCLAIMER, status: 'published' }),
+      expect.objectContaining({ number: 2, ...DISCLAIMER_DRAFTED, status: 'draft' }),
+    ]);
+    expect(await documentRowOf(disclaimerId)).toEqual(before);
+    expect(await readDocument('disclaimer')).toMatchObject({ ...DISCLAIMER, number: 1 });
+  });
+
+  it('writes a change to the title or the lede alone into the open draft, and raises the revision', async () => {
+    const draft = await saveDocumentDraft(asUser(E), privacyId, {
+      ...RETITLED,
+      body: 'Fixture draft.',
+      expectedRevision: 1,
+    });
+
+    expect(draft).toMatchObject({ number: 3, title: 'Fixture Policy Retitled', revision: 2 });
+    expect(await lastVersionOf(privacyId)).toMatchObject({
+      number: 3,
+      title: 'Fixture Policy Retitled',
+      lede: DRAFTED.lede,
+      body: 'Fixture draft.',
+      revision: 2,
+    });
+    expect(await readDocument('privacy')).toMatchObject({ ...PRIVACY, number: 2 });
+  });
+
+  it('refuses a title-only save at a stale revision, and keeps the newer title and lede', async () => {
+    await saveDocumentDraft(asUser(E), privacyId, {
+      ...NEWER,
+      body: 'Fixture draft.',
+      expectedRevision: 1,
+    });
+
+    const refusal = await refusalOf(
+      saveDocumentDraft(asUser(E), privacyId, {
+        ...OLDER,
+        body: 'Fixture draft.',
+        expectedRevision: 1,
+      }),
+    );
+
+    expect(refusal).toBeInstanceOf(StaleWrite);
+    expect((refusal as StaleWrite).currentRevision).toBe(2);
+    expect(await lastVersionOf(privacyId)).toMatchObject({ ...NEWER, revision: 2 });
+  });
+
+  it.each([
+    ['title', { ...DRAFTED, title: '   ' }],
+    ['lede', { ...DRAFTED, lede: '' }],
+  ] as const)('refuses a blank %s on that field, and writes nothing', async (field, heading) => {
+    const before = await versionsOf(privacyId);
+
+    const refusal = await refusalOf(
+      saveDocumentDraft(asUser(E), privacyId, {
+        ...heading,
+        body: 'Fixture draft, edited.',
+        expectedRevision: 1,
+      }),
+    );
+
+    expect(refusal).toBeInstanceOf(ValidationError);
+    expect((refusal as ValidationError).issues.map((issue) => issue.path)).toEqual([[field]]);
+    expect(await versionsOf(privacyId)).toEqual(before);
+    // The precondition: the same save with the field filled goes through.
+    await expect(
+      saveDocumentDraft(asUser(E), privacyId, {
+        ...DRAFTED,
+        body: 'Fixture draft, edited.',
+        expectedRevision: 1,
+      }),
+    ).resolves.toMatchObject({ revision: 2 });
+  });
+
   it('throws NotFound for a deleted document', async () => {
     await sql`update documents set deleted_at = now(), deleted_by = ${E.id} where id = ${disclaimerId}`;
 
     await expect(
-      saveDocumentDraft(asUser(E), disclaimerId, { body: 'Fixture.', expectedRevision: null }),
+      saveDocumentDraft(asUser(E), disclaimerId, {
+        ...DISCLAIMER,
+        body: 'Fixture.',
+        expectedRevision: null,
+      }),
     ).rejects.toBeInstanceOf(NotFound);
   });
 });
@@ -187,6 +316,7 @@ describe('publishDocumentDraft', () => {
 
     expect(published).toMatchObject({
       number: 3,
+      ...DRAFTED,
       body: 'Fixture draft.',
       publishedAt: expect.any(Date),
     });
@@ -199,6 +329,20 @@ describe('publishDocumentDraft', () => {
     expect(await readDocument('privacy')).toMatchObject({ number: 3, body: 'Fixture draft.' });
   });
 
+  it('copies the published title and lede onto the document in the same transaction, and the reader then shows them', async () => {
+    // Precondition: until the publish, the reader and the document row hold the old heading, not the draft's.
+    expect(await readDocument('privacy')).toMatchObject(PRIVACY);
+    expect(await documentRowOf(privacyId)).toMatchObject(PRIVACY);
+
+    const published = await publishDocumentDraft(asUser(E), privacyId, { expectedRevision: 1 });
+
+    const document = await documentRowOf(privacyId);
+    expect(document).toMatchObject(DRAFTED);
+    // The updated_at trigger stamps a transaction's start time, so the two times match only when one transaction wrote both.
+    expect(document?.updated_at).toEqual(published.publishedAt);
+    expect(await readDocument('privacy')).toMatchObject({ ...DRAFTED, number: 3 });
+  });
+
   it('throws NotFound when no draft is open', async () => {
     await expect(
       publishDocumentDraft(asUser(E), disclaimerId, { expectedRevision: null }),
@@ -208,7 +352,11 @@ describe('publishDocumentDraft', () => {
 
   // The editor publishes what it shows: a draft saved elsewhere since would publish text nobody here read.
   it('refuses a stale revision, and leaves the draft a draft', async () => {
-    await saveDocumentDraft(asUser(E), privacyId, { body: 'Fixture newer.', expectedRevision: 1 });
+    await saveDocumentDraft(asUser(E), privacyId, {
+      ...DRAFTED,
+      body: 'Fixture newer.',
+      expectedRevision: 1,
+    });
 
     const refusal = await publishDocumentDraft(asUser(E), privacyId, {
       expectedRevision: 1,
@@ -221,6 +369,7 @@ describe('publishDocumentDraft', () => {
     expect((refusal as StaleWrite).currentRevision).toBe(2);
     expect(await lastVersionOf(privacyId)).toMatchObject({ status: 'draft' });
     expect((await readDocument('privacy')).number).toBe(2);
+    expect(await documentRowOf(privacyId)).toMatchObject(PRIVACY);
   });
 });
 
@@ -259,6 +408,7 @@ describe('discardDocumentDraft', () => {
     await discardDocumentDraft(asUser(E), privacyId, { expectedRevision: 1 });
 
     const draft = await saveDocumentDraft(asUser(E), privacyId, {
+      ...PRIVACY,
       body: 'Fixture fresh draft.',
       expectedRevision: null,
     });
@@ -269,7 +419,11 @@ describe('discardDocumentDraft', () => {
 
   // The editor discards what it shows: a draft saved elsewhere since holds text nobody here read.
   it('refuses a stale revision with the one stored, and keeps the draft', async () => {
-    await saveDocumentDraft(asUser(E), privacyId, { body: 'Fixture newer.', expectedRevision: 1 });
+    await saveDocumentDraft(asUser(E), privacyId, {
+      ...DRAFTED,
+      body: 'Fixture newer.',
+      expectedRevision: 1,
+    });
 
     const refusal = await discardDocumentDraft(asUser(E), privacyId, { expectedRevision: 1 }).then(
       () => null,
@@ -330,36 +484,17 @@ describe('updateDocument', () => {
     const [row] = await sql`select title from documents where id = ${disclaimerId}`;
     expect(row?.title).toBe('Fixture Disclaimer');
   });
-
-  // The disclaimer is one the terms include, so a new version of it would ask every account to agree again.
-  it('asks no account to agree again when an agreement document is renamed', async () => {
-    const before = await agreementVersionInForce();
-    // Precondition: the disclaimer has a published version, which the agreement in force counts.
-    expect(before.disclaimer).toBe(1);
-
-    await updateDocument(asUser(E), disclaimerId, {
-      title: 'Fixture Disclaimer Renamed',
-      lede: 'What the renamed fixture disclaims.',
-    });
-
-    expect((await sql`select title from documents where id = ${disclaimerId}`)[0]?.title).toBe(
-      'Fixture Disclaimer Renamed',
-    );
-    expect(await agreementVersionInForce()).toEqual(before);
-  });
 });
 
 // Direct-id calls: E's same call succeeds, A holds no site role and F passes only the curation check, so each refusal is the admin check's.
 describe('the About Us document is edited by a keeper alone', () => {
   it('refuses a direct write from a non-keeper, and the same request succeeds for a keeper', async () => {
-    const aboutId = await insertDocument(
-      sql,
-      { key: 'about', title: 'Fixture About', lede: 'Who the fixture is.' },
-      E.id,
-    );
+    const ABOUT = { title: 'Fixture About', lede: 'Who the fixture is.' };
+    const aboutId = await insertDocument(sql, { key: 'about', ...ABOUT }, E.id);
     await insertDocumentVersion(sql, aboutId, { number: 1, body: 'Fixture about.' }, E.id);
     const write = (session: Session) =>
       saveDocumentDraft(session, aboutId, {
+        ...ABOUT,
         body: 'Fixture about, edited.',
         expectedRevision: null,
       });
@@ -386,7 +521,11 @@ describe('the editing services are a keeper’s alone', () => {
     [
       'saveDocumentDraft',
       (session) =>
-        saveDocumentDraft(session, privacyId, { body: 'Fixture forged.', expectedRevision: 1 }),
+        saveDocumentDraft(session, privacyId, {
+          ...FORGED,
+          body: 'Fixture forged.',
+          expectedRevision: 1,
+        }),
     ],
     [
       'publishDocumentDraft',
@@ -396,10 +535,7 @@ describe('the editing services are a keeper’s alone', () => {
       'discardDocumentDraft',
       (session) => discardDocumentDraft(session, privacyId, { expectedRevision: 1 }),
     ],
-    [
-      'updateDocument',
-      (session) => updateDocument(session, privacyId, { title: 'Fixture Forged', lede: 'Forged.' }),
-    ],
+    ['updateDocument', (session) => updateDocument(session, privacyId, FORGED)],
   ];
 
   it.each(CALLS)('%s refuses a curator, a member and a coven owner', async (_name, call) => {

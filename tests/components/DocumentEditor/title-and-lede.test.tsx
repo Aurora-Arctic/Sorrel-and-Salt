@@ -1,12 +1,19 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type {
+  PublishDocumentDraftMutation,
+  PublishDocumentDraftMutationVariables,
+} from '@/gql/graphql';
 import { router } from '../../support/next-navigation';
 import { mockGraphQLError, mockGraphQLMutation } from '../../support/msw/graphql';
 import { fill } from '../../support/interact';
 import { expectFocusOnError } from '../../support/error-summary';
-import { DocumentInput } from '@/modules/documents/validation/documents';
 import { warmImport } from '../../support/warm-import';
-import type { UpdateDocumentMutation, UpdateDocumentMutationVariables } from './types';
+import type {
+  DiscardVariables,
+  SaveDraftWithHeading,
+  SaveDraftWithHeadingVariables,
+} from './types';
 
 vi.mock('next/navigation', async () => ({
   ...(await import('../../support/next-navigation')),
@@ -19,15 +26,26 @@ const { default: DocumentEditor } = await import('@/components/DocumentEditor');
 warmImport(() => import('@/components/DocumentEditor/editor'));
 const { NavigationProvider, usePendingNavigation } = await import('@/lib/navigation');
 
-// The Title and Lede form above the text: its own Save sends `updateDocument`, which makes no new version.
+// The Title and the Lede are fields of the editor's one form: Save Draft, autosave and Publish carry them with the text.
 
-const TITLE = 'Disclaimer';
-const LEDE = 'What the site does not promise.';
-const SAVE_NAME = 'Save Title and Lede';
+const PUBLISHED = { title: 'Disclaimer', lede: 'What the site does not promise.' };
+const DRAFTED = {
+  title: 'Fixture Disclaimer Drafted',
+  lede: 'What the drafted fixture disclaims.',
+};
+const BODY = 'Fixturewort grows here.';
+const RESTORE = 'Restore Published Version';
+/** Longer than the autosave waits after a change, so a save it would make has been sent. */
+const PAST_AUTOSAVE_MS = 3100;
 
 beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
   router.push.mockClear();
   router.refresh.mockClear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 function Go() {
@@ -39,18 +57,22 @@ function Go() {
   );
 }
 
-async function renderOnPage(): Promise<void> {
+/** Opens on the published heading with no draft, or on a draft's heading at revision 3. */
+async function renderOnPage({ draft = false }: { draft?: boolean } = {}): Promise<void> {
+  const opening = draft ? DRAFTED : PUBLISHED;
+  const published = { publishedTitle: PUBLISHED.title, publishedLede: PUBLISHED.lede };
   render(
     <NavigationProvider>
       <DocumentEditor
         documentId="d1"
         documentKey="disclaimer"
-        title={TITLE}
-        lede={LEDE}
-        body="Fixturewort grows here."
-        publishedBody="Fixturewort grows here."
-        revision={null}
+        title={opening.title}
+        lede={opening.lede}
+        body={BODY}
+        publishedBody={BODY}
+        revision={draft ? 3 : null}
         nextNumber={2}
+        {...published}
       />
       <Go />
     </NavigationProvider>,
@@ -60,17 +82,26 @@ async function renderOnPage(): Promise<void> {
 
 const titleField = () => screen.getByRole('textbox', { name: 'Title' });
 const ledeField = () => screen.getByRole('textbox', { name: 'Lede' });
-const saveHeading = () => screen.getByRole('button', { name: SAVE_NAME });
+const saveDraft = () => screen.getByRole('button', { name: 'Save Draft' });
 const link = () => screen.getByRole('button', { name: 'Compendium' });
 const asking = () => screen.queryByRole('dialog', { name: 'Discard Changes?' });
 
-function acceptUpdates(): UpdateDocumentMutationVariables[] {
-  const sent: UpdateDocumentMutationVariables[] = [];
-  mockGraphQLMutation<UpdateDocumentMutation, UpdateDocumentMutationVariables>(
-    'UpdateDocument',
+function acceptSaves(): SaveDraftWithHeadingVariables[] {
+  const sent: SaveDraftWithHeadingVariables[] = [];
+  mockGraphQLMutation<SaveDraftWithHeading, SaveDraftWithHeadingVariables>(
+    'SaveDocumentDraft',
     (variables) => {
       sent.push(variables);
-      return { updateDocument: { id: variables.id, ...variables.input } };
+      return {
+        saveDocumentDraft: {
+          id: 'v2',
+          number: 2,
+          title: variables.title,
+          lede: variables.lede,
+          body: variables.body,
+          revision: (variables.expectedRevision ?? 0) + 1,
+        },
+      };
     },
   );
   return sent;
@@ -82,16 +113,26 @@ function unload(): boolean {
   return event.defaultPrevented;
 }
 
-const refusalOf = (input: { title: string; lede: string }, field: 'title' | 'lede') =>
-  DocumentInput.safeParse(input).error?.issues.find((issue) => issue.path[0] === field)?.message;
+async function restoreAndConfirm(): Promise<void> {
+  fireEvent.click(screen.getByRole('button', { name: RESTORE }));
+  const question = await screen.findByRole('dialog', { name: RESTORE });
+  await act(async () => {
+    fireEvent.click(within(question).getByRole('button', { name: RESTORE }));
+  });
+}
 
-describe('the title and lede', () => {
-  it('opens on the document’s title and lede, with nothing to save', async () => {
-    await renderOnPage();
+const waitPastAutosave = () =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(PAST_AUTOSAVE_MS);
+  });
 
-    expect(titleField()).toHaveValue(TITLE);
-    expect(ledeField()).toHaveValue(LEDE);
-    expect(saveHeading()).toBeDisabled();
+describe('the one form', () => {
+  it('draws the Title and Lede with the text, and Save Draft as the only save', async () => {
+    await renderOnPage({ draft: true });
+
+    expect(titleField()).toHaveValue(DRAFTED.title);
+    expect(ledeField()).toHaveValue(DRAFTED.lede);
+    expect(screen.getAllByRole('button', { name: /^Save/ })).toEqual([saveDraft()]);
   });
 
   it('tidies each field with the server’s own transform when it is left', async () => {
@@ -103,116 +144,179 @@ describe('the title and lede', () => {
     expect(titleField()).toHaveValue('Fixture Disclaimer Renamed');
     expect(ledeField()).toHaveValue('What the  fixture disclaims.');
   });
+});
 
-  it('sends updateDocument with the edited title and lede, and has nothing to save after', async () => {
-    const sent = acceptUpdates();
+describe('Save Draft', () => {
+  it('is enabled by a change to the title or the lede alone, and off again once it is put back', async () => {
+    await renderOnPage();
+    // Precondition: nothing changed, nothing to save.
+    expect(saveDraft()).toBeDisabled();
+
+    fill('Title', DRAFTED.title);
+    expect(saveDraft()).toBeEnabled();
+    fill('Title', PUBLISHED.title);
+    expect(saveDraft()).toBeDisabled();
+
+    fill('Lede', DRAFTED.lede);
+    expect(saveDraft()).toBeEnabled();
+  });
+
+  it('sends the title, the lede and the text in one call, and has nothing to save after', async () => {
+    const sent = acceptSaves();
     await renderOnPage();
 
-    fill('Title', 'Fixture Disclaimer Renamed');
-    fill('Lede', 'What the renamed fixture disclaims.');
-    fireEvent.click(saveHeading());
+    fill('Title', DRAFTED.title);
+    fill('Lede', DRAFTED.lede);
+    fireEvent.click(saveDraft());
 
     await waitFor(() =>
       expect(sent).toEqual([
         {
-          id: 'd1',
-          input: {
-            title: 'Fixture Disclaimer Renamed',
-            lede: 'What the renamed fixture disclaims.',
-          },
+          documentId: 'd1',
+          ...DRAFTED,
+          body: expect.stringContaining('Fixturewort'),
+          expectedRevision: null,
         },
       ]),
     );
-    await waitFor(() => expect(saveHeading()).toBeDisabled());
-    expect(titleField()).toHaveValue('Fixture Disclaimer Renamed');
-    expect(ledeField()).toHaveValue('What the renamed fixture disclaims.');
+    await waitFor(() => expect(saveDraft()).toBeDisabled());
+    expect(titleField()).toHaveValue(DRAFTED.title);
   });
 
-  it('sends the unchanged field beside the changed one', async () => {
-    const sent = acceptUpdates();
-    await renderOnPage();
+  it('is saved by autosave after a change to the lede alone', async () => {
+    const sent = acceptSaves();
+    await renderOnPage({ draft: true });
 
-    fill('Lede', 'What the renamed fixture disclaims.');
-    fireEvent.click(saveHeading());
+    fill('Lede', 'What the autosaved fixture disclaims.');
+    // Precondition: nothing goes before the autosave's wait is over.
+    expect(sent).toEqual([]);
+    await waitPastAutosave();
 
-    await waitFor(() =>
-      expect(sent).toEqual([
-        { id: 'd1', input: { title: TITLE, lede: 'What the renamed fixture disclaims.' } },
-      ]),
+    expect(sent).toEqual([
+      expect.objectContaining({
+        documentId: 'd1',
+        title: DRAFTED.title,
+        lede: 'What the autosaved fixture disclaims.',
+        expectedRevision: 3,
+      }),
+    ]);
+  });
+});
+
+describe('Publish', () => {
+  it('saves an unsaved title with the lede and text first, then publishes', async () => {
+    const calls: string[] = [];
+    const sent: SaveDraftWithHeadingVariables[] = [];
+    mockGraphQLMutation<SaveDraftWithHeading, SaveDraftWithHeadingVariables>(
+      'SaveDocumentDraft',
+      (variables) => {
+        calls.push('save');
+        sent.push(variables);
+        return {
+          saveDocumentDraft: {
+            id: 'v3',
+            number: 3,
+            title: variables.title,
+            lede: variables.lede,
+            body: variables.body,
+            revision: 4,
+          },
+        };
+      },
     );
+    mockGraphQLMutation<PublishDocumentDraftMutation, PublishDocumentDraftMutationVariables>(
+      'PublishDocumentDraft',
+      () => {
+        calls.push('publish');
+        return { publishDocumentDraft: { number: 3 } };
+      },
+    );
+    await renderOnPage({ draft: true });
+
+    fill('Title', 'Fixture Disclaimer Final');
+    fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
+    const question = await screen.findByRole('dialog', { name: /^Publish/ });
+    fireEvent.click(within(question).getByRole('button', { name: 'Publish' }));
+
+    await waitFor(() => expect(calls).toEqual(['save', 'publish']));
+    expect(sent).toEqual([
+      expect.objectContaining({
+        title: 'Fixture Disclaimer Final',
+        lede: DRAFTED.lede,
+        expectedRevision: 3,
+      }),
+    ]);
   });
 });
 
-// Never off for an empty required field: the refusal comes on Save instead (claude-docs/components/field.md).
-describe('Save Title and Lede', () => {
-  it('is disabled only while nothing differs from what was opened', async () => {
-    await renderOnPage();
-    // Precondition: nothing changed, nothing to save.
-    expect(saveHeading()).toBeDisabled();
+describe('Restore Published Version', () => {
+  it('brings back the published title and lede over an open draft’s', async () => {
+    const discards: DiscardVariables[] = [];
+    mockGraphQLMutation<{ discardDocumentDraft: string }, DiscardVariables>(
+      'DiscardDocumentDraft',
+      (variables) => {
+        discards.push(variables);
+        return { discardDocumentDraft: 'v3' };
+      },
+    );
+    await renderOnPage({ draft: true });
+    // Precondition: the editor shows the draft's heading, not the published one.
+    expect(titleField()).toHaveValue(DRAFTED.title);
 
-    fill('Title', 'Fixture Disclaimer Renamed');
-    expect(saveHeading()).toBeEnabled();
+    await restoreAndConfirm();
 
-    fill('Title', TITLE);
-    expect(saveHeading()).toBeDisabled();
-
-    fill('Lede', 'What the renamed fixture disclaims.');
-    expect(saveHeading()).toBeEnabled();
+    await waitFor(() => expect(discards).toHaveLength(1));
+    await waitFor(() => expect(titleField()).toHaveValue(PUBLISHED.title));
+    expect(ledeField()).toHaveValue(PUBLISHED.lede);
+    expect(saveDraft()).toBeDisabled();
   });
 
-  it.each(['Title', 'Lede'])('stays enabled with the %s emptied', async (label) => {
+  it('puts the published title and lede back over unsaved changes with no draft open, sending nothing', async () => {
+    const sent = acceptSaves();
     await renderOnPage();
+    fill('Title', DRAFTED.title);
+    fill('Lede', DRAFTED.lede);
 
-    fill(label, '');
+    await restoreAndConfirm();
 
-    expect(screen.getByRole('textbox', { name: label })).toHaveValue('');
-    expect(saveHeading()).toBeEnabled();
+    await waitFor(() => expect(titleField()).toHaveValue(PUBLISHED.title));
+    expect(ledeField()).toHaveValue(PUBLISHED.lede);
+    expect(saveDraft()).toBeDisabled();
+    await waitPastAutosave();
+    expect(sent).toEqual([]);
   });
 });
 
-describe('a refusal', () => {
+// Never off for an empty required field: the refusal comes from the server on Save (claude-docs/components/field.md).
+describe('a blank title or lede', () => {
   it.each([
     ['Title', 'title'],
     ['Lede', 'lede'],
   ] as const)(
-    'puts the refusal of an emptied %s on that field, in the server’s words',
+    'is sent as it is, and the server’s refusal of an emptied %s lands on that field',
     async (label, field) => {
-      const input = { title: TITLE, lede: LEDE, [field]: '' };
-      const refusal = refusalOf(input, field);
-      // Precondition: the server's own rule refuses the emptied field.
-      expect(refusal).toBeTruthy();
-      mockGraphQLError('UpdateDocument', {
-        code: 'VALIDATION',
-        fieldErrors: [{ path: [field], message: refusal! }],
-      });
+      const sent: SaveDraftWithHeadingVariables[] = [];
+      mockGraphQLError<SaveDraftWithHeadingVariables>(
+        'SaveDocumentDraft',
+        { code: 'VALIDATION', fieldErrors: [{ path: [field], message: 'Fixture refusal' }] },
+        (variables) => sent.push(variables),
+      );
       await renderOnPage();
 
       fill(label, '');
-      fireEvent.click(saveHeading());
+      expect(saveDraft()).toBeEnabled();
+      fireEvent.click(saveDraft());
 
+      // No rule in the form stops it: the emptied value reaches the server.
+      await waitFor(() => expect(sent).toEqual([expect.objectContaining({ [field]: '' })]));
       const control = screen.getByRole('textbox', { name: label });
       await waitFor(() => expect(control).toHaveAttribute('aria-invalid', 'true'));
-      expect(control).toHaveAccessibleDescription(expect.stringContaining(refusal!));
+      expect(control).toHaveAccessibleDescription(expect.stringContaining('Fixture refusal'));
       expectFocusOnError(control);
+      // The change is still unsaved, so Save Draft stays on.
+      expect(saveDraft()).toBeEnabled();
     },
   );
-
-  it('puts a server refusal on `lede` beside the Lede field alone', async () => {
-    mockGraphQLError('UpdateDocument', {
-      code: 'VALIDATION',
-      fieldErrors: [{ path: ['lede'], message: 'Fixture refusal of the lede' }],
-    });
-    await renderOnPage();
-
-    fill('Lede', 'What the renamed fixture disclaims.');
-    fireEvent.click(saveHeading());
-
-    await waitFor(() => expect(ledeField()).toHaveAttribute('aria-invalid', 'true'));
-    expect(ledeField()).toHaveAccessibleDescription(/\S/);
-    expect(titleField()).not.toHaveAttribute('aria-invalid', 'true');
-    // The change is still unsaved, so Save stays on.
-    expect(saveHeading()).toBeEnabled();
-  });
 });
 
 // The guard's shape is tests/components/Modal/discard.test.tsx's; this is the title and lede's wiring into it.
@@ -233,16 +337,16 @@ describe('leaving with an unsaved title or lede', () => {
     },
   );
 
-  it('lets a link and a tab close go once the change is saved', async () => {
-    const sent = acceptUpdates();
+  it('lets a link and a tab close go once Save Draft has saved the change', async () => {
+    const sent = acceptSaves();
     await renderOnPage();
-    fill('Lede', 'What the renamed fixture disclaims.');
+    fill('Lede', DRAFTED.lede);
     // Precondition: the change is held before it is saved.
     expect(unload()).toBe(true);
 
-    fireEvent.click(saveHeading());
+    fireEvent.click(saveDraft());
     await waitFor(() => expect(sent).toHaveLength(1));
-    await waitFor(() => expect(saveHeading()).toBeDisabled());
+    await waitFor(() => expect(saveDraft()).toBeDisabled());
 
     expect(unload()).toBe(false);
     fireEvent.click(link());

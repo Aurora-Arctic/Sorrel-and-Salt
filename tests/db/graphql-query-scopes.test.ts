@@ -439,7 +439,7 @@ const REFERENCE = '{ kind: book, title: "A Herbal of Fixture Covens" }';
 const MUTATION_PROBES: Record<string, ScopeProbe> = {
   setEmail: write('mutation { setEmail(email: "fixture@example.org") { id } }'),
   saveDocumentDraft: write(
-    `mutation { saveDocumentDraft(documentId: "${NOWHERE}", body: "Fixture", expectedRevision: null) { id } }`,
+    `mutation { saveDocumentDraft(documentId: "${NOWHERE}", title: "Fixture", lede: "Fixture", body: "Fixture", expectedRevision: null) { id } }`,
   ),
   publishDocumentDraft: write(
     `mutation { publishDocumentDraft(documentId: "${NOWHERE}", expectedRevision: null) { number } }`,

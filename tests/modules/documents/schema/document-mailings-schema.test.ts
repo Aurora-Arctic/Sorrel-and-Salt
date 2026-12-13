@@ -140,8 +140,8 @@ async function aPublishedVersion(): Promise<string> {
     returning id
   `;
   const [version] = await sql`
-    insert into document_versions (document_id, number, body, status, published_at, created_by, updated_by)
-    values (${document.id}, 1, 'Testwort', 'published', now(), ${ADMIN}, ${ADMIN})
+    insert into document_versions (document_id, number, title, lede, body, status, published_at, created_by, updated_by)
+    values (${document.id}, 1, 'Testwort Charter', 'What the Testwort Charter says.', 'Testwort', 'published', now(), ${ADMIN}, ${ADMIN})
     returning id
   `;
   return version.id;
