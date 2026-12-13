@@ -1062,3 +1062,25 @@ _Acceptance criteria:_
 - The Body editor shows an image block for each screenshot in a help entry's body, with its alt text editable
 - Saving an entry with a screenshot, unchanged, leaves the body's image and alt text as they were
 - A regression test opens an entry with a screenshot, edits its alt text, saves, and finds the new alt text in the stored body
+
+**MB.309 — Production Is Backed Up by Neon Snapshots, Daily and Before Each Migration** · 4h
+
+_Story:_ As a Keeper, I want production backed up by Neon snapshots every day and before each migration, so that lost or damaged data can be restored in one step without using up the branch limit.
+
+Found on 2026-12-13. Production is on Neon's Launch plan. Before each production migration, `migrate.yml` makes a copy of the database as a child branch named `snapshot-<short sha>`, not as a Neon snapshot. Neon's snapshot is the feature built for backups. A child branch counts against the project's 10-branch limit, which is why `neon-snapshot-prune.yml` keeps only 3. Restoring a child branch takes the six manual steps in `claude-docs/db/snapshot-and-restore.md`. A snapshot restores into the existing branch in one call and keeps its connection string. Production also has no scheduled backup. Between migrations the only protection is Neon's history window, which is 1 day by default on Launch.
+
+Steps to reproduce:
+
+1. Open `.github/workflows/migrate.yml` at the step "Snapshot production before migrating".
+2. Actual: the step calls Neon's branch-creation endpoint (`POST /branches`), and no step sets a backup schedule.
+3. Expected: the step calls the snapshot endpoint (`POST /branches/{id}/snapshot`) with an expiry, and production's `main` branch has a daily backup schedule.
+
+_Acceptance criteria:_
+
+- A regression test under `tests/` reads `migrate.yml` and fails while the pre-migration step creates a branch instead of a snapshot
+- `migrate.yml` creates a snapshot named `pre-migration-<short sha>` that expires after 30 days, and a rerun on the same commit keeps the existing snapshot
+- `migrate.yml` sets a daily backup schedule on production's `main` branch, with each backup kept for 14 days, and setting it again changes nothing
+- `neon-snapshot-prune.yml` deletes only the old `snapshot-*` branches
+- `claude-docs/db/snapshot-and-restore.md` describes restoring a snapshot into `main` with `finalize_restore`
+- The restore drill is run once and its result recorded: a manual snapshot of `main`, restored to a new branch that is checked and then deleted. Neon takes snapshots of root branches only, so `staging`, a branch of `main`, cannot hold the drill
+- `claude-docs/ci/deploy.md`, "Neon snapshots", is corrected
