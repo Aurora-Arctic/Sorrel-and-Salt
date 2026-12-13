@@ -38,7 +38,7 @@ nothing and this workflow is the only path.
 - **Every _preview_ `vercel pull` passes `--git-branch`, and no production one
   does**. Vercel resolves a branch-scoped environment variable only when the
   pull names the branch, and `staging`'s `DATABASE_URL` is such a variable — the
-  override that keeps staging off the Neon integration's per-preview ephemeral
+  override that keeps staging off the Neon integration's per-preview
   branches (`claude-docs/design-decisions/data.md`, "Neon branch strategy: persistent staging vs. ephemeral hotfix branches"). Drop
   the flag and nothing fails: the build and the migration quietly address
   whichever database the integration last injected Preview-wide. **Pass it on
@@ -105,26 +105,34 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   misspelt name reads as an unset value; the guard pins the names in use.
 
   `migrate.yml` picks `DATABASE_URL_PRODUCTION` or `DATABASE_URL_STAGING` — the
-  first by the Vercel environment, the second by the branch. A hotfix preview has
-  no secret to name its database, so `migrate.yml` takes the pulled
-  `POSTGRES_URL_NON_POOLING` (the direct address; the pooler refuses a
-  migration's startup options, [`db/expand-contract.md`](../db/expand-contract.md),
-  "It needs the direct URL") and `deploy.yml` the pulled `POSTGRES_URL`, the
-  pooled address of the same database. `deploy.yml` writes its choice **into the pulled dotfile**, because
-  `vercel build` reads the file and a step-level `env:` would not reach the
-  Next build. The two selections must stay together: choosing differently would
-  migrate one database and serve another.
+  first by the Vercel environment, the second by the branch. A hotfix preview
+  has no secret to name its database, so the workflow makes one. The composite
+  action `.github/actions/hotfix-neon-branch` creates a Neon branch named
+  `hotfix-pr-<N>`, a child of the project's default (production) branch, through
+  Neon's `create-branch-action`, which returns the existing branch on a second
+  push. It sets the branch to expire 7 days after the push, a backstop for a PR
+  left open, and refreshes that expiry on a reused branch. GitHub drops a job
+  output that holds a secret, so an address cannot pass from `migrate` to
+  `deploy`; each job runs the action as its own `neon-branch` step and both
+  reach the same branch by its name. `migrate` reads the branch's direct address
+  (the pooler refuses a migration's startup options,
+  [`db/expand-contract.md`](../db/expand-contract.md), "It needs the direct
+  URL"), and `deploy` its pooled address. The action logs the branch name, never
+  an address.
 
-  Before a hotfix preview migrates, `migrate.yml` asks the Neon API which branch
-  its address names (the endpoint id is the host's first label) and refuses
-  `main`, `staging`, or the project's default branch. It logs the branch name,
-  never the address. The integration's behaviour is unverified
-  ([`design-decisions/data.md`](../design-decisions/data.md), "Neon branch
-  strategy"), and the address is pulled before the deployment exists, so it may
-  be the Preview-wide value rather than a branch of the hotfix's own; the check
-  makes that a refused migration instead of a migrated production database. The
-  build still reads the dotfile only: the running preview takes `DATABASE_URL`
-  from Vercel's settings.
+  `deploy.yml` writes its address **into the pulled dotfile**, because
+  `vercel build` reads the file and a step-level `env:` would not reach the Next
+  build. The `pin-database` step then sets that pooled address as the Preview
+  `DATABASE_URL` scoped to the hotfix's git branch (`vercel env add`, address on
+  stdin), before Deploy, because the running preview reads `DATABASE_URL` from
+  Vercel's settings, not the dotfile. Deploy adds `--meta hotfixPr=<N>` so
+  teardown can list the PR's deployments. The step that refuses a
+  permanent Neon branch still runs before `migrate` connects.
+
+  On close, `teardown` deletes the Neon branch through Neon's API (a branch
+  already gone, for example an expired one, counts as deleted), removes the
+  branch-scoped `DATABASE_URL`, and removes every deployment carrying that
+  `hotfixPr` meta, one per push, besides the domain alias.
 
 - **Both jobs assert the pulled environment before using it**, via
   `scripts/assert-pulled-env.ts`. It **asserts** the keys the job needs, failing
@@ -274,7 +282,7 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   Sundays at 06:00 UTC, outside any deploy window, plus `workflow_dispatch`.
   Nothing calls it. **Neon's free tier caps a project at 10 branches in
   total**, and `production`, `staging`, every retained snapshot and every open
-  hotfix preview's ephemeral branch draw on that quota, so the workflow keeps
+  hotfix preview's branch draw on that quota, so the workflow keeps
   the newest `KEEP_SNAPSHOTS` (3) `snapshot-*` branches and deletes the rest. It
   carries the same inline warn-and-skip guard on those two secrets, not the
   `vercel-secrets-guard` action, which checks three others
