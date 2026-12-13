@@ -42,6 +42,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: cd5e6b2240bdbe75f113a9e38770cbfde33e4bf575b37e98d5b3cd81df84308f
 ---
 
 # Indian Physic

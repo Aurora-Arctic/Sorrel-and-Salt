@@ -74,6 +74,7 @@ variants:
           - safetyNotes
           - toxic
 overwriteEditor: true
+seedUpdate: 24c20d6637fec23710931a9869703faeeea114a887d5b6e06decca9bc43e8ca7
 ---
 
 # Mayweed

@@ -58,6 +58,7 @@ variants:
           - safetyNotes
           - toxic
 overwriteEditor: true
+seedUpdate: 81deb3183a71245966a032db110ed0d086c1a1b04603af3d96ae503099f9e52a
 ---
 
 # Gelsemium

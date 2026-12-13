@@ -48,6 +48,7 @@ variants:
         supports:
           - toxic
 overwriteEditor: true
+seedUpdate: c561932d11d3836e222728c528b9a41c335564d71eec05b6859302b0830d0a8e
 ---
 
 # Mountain Laurel

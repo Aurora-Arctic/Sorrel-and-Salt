@@ -24,6 +24,7 @@ variants:
           - form
           - categories
 overwriteEditor: true
+seedUpdate: a332322a468dcbd85dfc2c1f23e4e062f9da39afe4df5408ac60919531c9a1e3
 ---
 
 # Doum Palm

@@ -38,6 +38,7 @@ variants:
           - description
           - colours
 overwriteEditor: true
+seedUpdate: 919a41b806791709019d96136aeec7854967b94fe23a1683096befd3e35e9e4b
 ---
 
 # Navajo Tea

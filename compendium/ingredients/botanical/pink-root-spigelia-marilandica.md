@@ -66,6 +66,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 6417b4959177132834d244b2731bdc7483378f77a1f8058fd5bf0000b5852f15
 ---
 
 # Pink Root

@@ -58,6 +58,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: a85e0e16d882be09b1f51bb8f2e7efb84907de484b66ae3f98ffd9bfc37b6bd5
 ---
 
 # Sal

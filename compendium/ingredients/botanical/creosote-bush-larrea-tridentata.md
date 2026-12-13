@@ -33,6 +33,7 @@ variants:
           - description
           - safetyNotes
 overwriteEditor: true
+seedUpdate: ef1df3fd5e4d486fbcb7b93768499bc31c74366d53d46a742d7808db4fc2c72d
 ---
 
 # Creosote Bush

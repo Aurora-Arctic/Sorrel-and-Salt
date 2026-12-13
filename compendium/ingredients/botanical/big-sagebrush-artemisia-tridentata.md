@@ -33,6 +33,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: 82a1fd0b5b803e5a8420bdeccb2347541c6b65ec19f1ddc8610e3da5b698167c
 ---
 
 # Big Sagebrush

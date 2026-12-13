@@ -27,6 +27,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: eac203c66b3fa10190509544e23d6229b1a2d2e95ce9883601f7b42ac127ca85
 ---
 
 # Egyptian Mimusops

@@ -67,6 +67,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: 4ab1c4fbff3e04e14af925a36a84ee238765d8205215d9f691f5831b7c348e5f
 ---
 
 # Rosebay Willowherb

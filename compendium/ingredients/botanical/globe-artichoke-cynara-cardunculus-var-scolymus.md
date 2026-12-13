@@ -47,6 +47,7 @@ variants:
         supports:
           - description
 overwriteEditor: true
+seedUpdate: ead5da8b42dda02ac9ce3195b4e56c6481257b4e9dbfd75f2f650b9300f9e7a2
 ---
 
 # Globe Artichoke

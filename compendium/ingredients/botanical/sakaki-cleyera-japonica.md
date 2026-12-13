@@ -25,6 +25,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 44f9ab5c78cfb92de10e801562d4561ba9e939eb298944246a2306cb2f89e4d8
 ---
 
 # Sakaki

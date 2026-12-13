@@ -28,6 +28,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 4431722895b2b047c310974d51716e5955193c348e15013df8856a664bcad0eb
 ---
 
 # Rum

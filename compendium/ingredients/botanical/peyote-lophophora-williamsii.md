@@ -32,6 +32,7 @@ variants:
           - description
           - safetyNotes
 overwriteEditor: true
+seedUpdate: f43f0b30a508b1a8b5559cc3c4cfa211f072921814d10c7018e69da5eb501de5
 ---
 
 # Peyote

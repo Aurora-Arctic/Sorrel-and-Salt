@@ -63,6 +63,7 @@ variants:
           - description
           - colours
 overwriteEditor: true
+seedUpdate: fbe2750e2a0444be0573c01fadde701ffad0ff39c595ea1dee2c1b50395762aa
 ---
 
 # Red Osier Dogwood

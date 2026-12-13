@@ -54,6 +54,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 53fabdef8f0d1a27d246913cc36785f077c791cb551604ac1404f911750ad170
 ---
 
 # Pride Of India

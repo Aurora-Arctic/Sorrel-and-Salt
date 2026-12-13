@@ -23,6 +23,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 02064754a61a56a31d2d60ccc2d34133d96cecdd7416ba9227438b90e8914b4b
 ---
 
 # Philenoptera laxiflora

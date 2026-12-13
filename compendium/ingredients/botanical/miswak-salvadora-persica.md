@@ -36,6 +36,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 92156e9edfff2a0f75992fff1d222fd08bdf2f907aaf5c1c1806a9cdc0f4df7f
 ---
 
 # Miswak

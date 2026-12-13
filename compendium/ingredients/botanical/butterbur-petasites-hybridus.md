@@ -73,6 +73,7 @@ variants:
           - safetyNotes
           - toxic
 overwriteEditor: true
+seedUpdate: c648ab215453e570b72cc831fef84cdc4573c5bad43019259a58bd76d650a281
 ---
 
 # Butterbur

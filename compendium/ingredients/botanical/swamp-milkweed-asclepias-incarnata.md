@@ -47,6 +47,7 @@ variants:
           - description
           - safetyNotes
 overwriteEditor: true
+seedUpdate: 43fc4aee9c62b9b81cf033b3425246e2882ab600ae7d6b0062c27d51a70e40d1
 ---
 
 # Swamp Milkweed

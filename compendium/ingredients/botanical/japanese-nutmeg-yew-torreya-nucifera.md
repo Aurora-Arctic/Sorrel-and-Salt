@@ -23,6 +23,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 045870dc7d5ff9d83c5515acc076a1faaa490f88f11beaf89352ee798b89c550
 ---
 
 # Japanese Nutmeg Yew

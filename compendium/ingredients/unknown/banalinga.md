@@ -23,6 +23,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: f8e0266ae8ff4223bd3b44f408697a6cd6771e42d9f9068e6427b4040c5410aa
 ---
 
 # Banalinga

@@ -55,6 +55,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 6ef42b6cb16984bee6261feae5f524a2b07060aa7d658014ac53f36c93e3f8eb
 ---
 
 # Mahua

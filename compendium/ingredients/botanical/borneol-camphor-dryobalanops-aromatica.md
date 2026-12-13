@@ -54,6 +54,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: e9b52e96fe7d295344f07593ac22f30e69bc6ad674e250dacce092b6ef672574
 ---
 
 # Borneol Camphor

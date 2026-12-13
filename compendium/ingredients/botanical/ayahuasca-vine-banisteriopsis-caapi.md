@@ -38,6 +38,7 @@ variants:
           - description
           - categories
 overwriteEditor: true
+seedUpdate: 1b40ffc1e3bc8f42c455f3a41cec4d786bfb8528cb3dfc01a2fd628966f1f7a9
 ---
 
 # Ayahuasca Vine

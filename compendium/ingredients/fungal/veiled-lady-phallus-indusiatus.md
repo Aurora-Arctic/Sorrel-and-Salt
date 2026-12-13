@@ -29,6 +29,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: 2d27a2e6b5edaac4aa34f982483c77e4dfd87f63605a30c322f327a82a5f7c42
 ---
 
 # Veiled Lady

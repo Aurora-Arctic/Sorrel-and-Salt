@@ -37,6 +37,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: c6a3daa2bdbd97eb9c0a68bb372feaf378dcfc925b1e7eb2c78cd3b531736c0b
 ---
 
 # Bush Basil

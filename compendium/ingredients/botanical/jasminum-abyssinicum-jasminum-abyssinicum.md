@@ -31,6 +31,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: ca2a2a7addcf057bae8c876fb487131cd6eff65c772aa454ba82514365f7e5ac
 ---
 
 # Jasminum abyssinicum

@@ -62,6 +62,7 @@ variants:
         supports:
           - safetyNotes
 overwriteEditor: true
+seedUpdate: 9ede99af8c32f9c26cc65d1e40336d6f587c61f45e788b99dc11c35009194b59
 ---
 
 # Shepherd's Purse

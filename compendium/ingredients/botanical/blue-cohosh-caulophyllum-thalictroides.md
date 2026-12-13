@@ -40,6 +40,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: 44249861b53ea2fe68d57029a6f712d07b2e3b6982e617e7461ceb949f455822
 ---
 
 # Blue Cohosh

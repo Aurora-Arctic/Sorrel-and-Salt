@@ -41,6 +41,7 @@ variants:
           - description
           - colours
 overwriteEditor: true
+seedUpdate: b21171d0228d4a328e6b8e4e81c818bb042b0e55b6a7beeeecdd6f490fc3fcc8
 ---
 
 # Spicebush

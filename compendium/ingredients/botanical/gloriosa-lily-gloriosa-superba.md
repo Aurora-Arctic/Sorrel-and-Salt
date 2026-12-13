@@ -33,6 +33,7 @@ variants:
           - safetyNotes
           - toxic
 overwriteEditor: true
+seedUpdate: d30d61265af042b970dc8c138ad63e6d8907fb96a1db4dc86c875550f7267b18
 ---
 
 # Gloriosa Lily

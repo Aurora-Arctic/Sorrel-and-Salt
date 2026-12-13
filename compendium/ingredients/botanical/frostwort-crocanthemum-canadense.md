@@ -47,6 +47,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: b102b61b8d50dbcc6086b75243fdfa7aace5678c6ee996d51f66af49f511a1aa
 ---
 
 # Frostwort

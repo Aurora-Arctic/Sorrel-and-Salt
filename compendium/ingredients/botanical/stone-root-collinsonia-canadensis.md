@@ -44,6 +44,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: 64abf9eabaed48f6fa7f7dbcf20931f131c26fcd442c73cda1f653cc0a1ba755
 ---
 
 # Stone Root

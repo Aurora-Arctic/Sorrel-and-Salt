@@ -32,6 +32,7 @@ variants:
         supports:
           - form
 overwriteEditor: true
+seedUpdate: c56588db940d7b2bc515ae7fb07a6b8bdf3045e67c8a4897d2ec37d406e54715
 ---
 
 # Limonite

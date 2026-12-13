@@ -31,6 +31,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: e7ae71000c5ac1e2f4f0df87f232d5b579235e84b7cf05001e44f2bc6768d840
 ---
 
 # Areca Nut

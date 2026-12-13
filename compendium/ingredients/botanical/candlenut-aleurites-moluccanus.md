@@ -53,6 +53,7 @@ variants:
           - form
           - description
 overwriteEditor: true
+seedUpdate: 4443a8b801aaf7844f7ea8087336f26e732ec6c871229c5bdb8c4f30a037b7e0
 ---
 
 # Candlenut
