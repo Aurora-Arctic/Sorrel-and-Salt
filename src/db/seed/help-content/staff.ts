@@ -135,7 +135,7 @@ const documentsArticle = guide(
   18,
   'Editing Site Documents',
   'Changing the privacy policy, disclaimer, code of ethics, and terms.',
-  `[[Keeper|Keepers]] edit the site's documents. An edit opens a draft; publishing the draft makes a new version and shows it at once. You can discard a draft, and published versions stay. If someone else has changed the draft since you opened it, your save is refused and the editor shows where it stands now. To change a document's title or its lede, the line under the title, edit the **Title** and **Lede** fields above the text and choose **Save Title and Lede**. The public page shows the change at once. It makes no new version, so no account is asked to agree again. Leaving the page with an unsaved change asks first.`,
+  `[[Keeper|Keepers]] edit the site's documents. An edit opens a draft; publishing the draft makes a new version and shows it at once. You can discard a draft, and published versions stay. If someone else has changed the draft since you opened it, your save is refused and the editor shows where it stands now. A document's title, and its lede, the line under the title, are edited in the **Title** and **Lede** fields above the text, in the same form. **Save Draft** saves the title, the lede and the text together, and so does the autosave. Nobody else sees them until you publish: publishing makes them live with the text. **Restore Published Version** brings back the published title, lede and text. Leaving the page with an unsaved change asks first.`,
   'keeper',
 );
 
