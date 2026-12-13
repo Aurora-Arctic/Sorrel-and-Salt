@@ -6,6 +6,7 @@ import { SIGNED_OUT_SENDER_ID } from '@/lib/support-sender';
 import { accessibilityFindings, COLOUR_RULES, switchColourScheme } from './axe';
 import type { ScannedModal, ScannedRoute } from './axe-scans';
 import { PASSWORD, signInAgainAs, signInAs } from './session';
+import { gotoSettled } from './waits';
 import {
   compendiumVariant,
   insertSpell,
@@ -327,7 +328,7 @@ const confirmNamed = (page: Page, name: string) =>
 
 /** Opens `path` and waits for what it loads to finish showing. */
 export async function visit(page: Page, path: string, status?: number): Promise<void> {
-  const response = await page.goto(path);
+  const response = await gotoSettled(page, path);
   if (response && (status ? response.status() !== status : response.status() >= 400)) {
     throw new Error(`${path} answered ${response.status()}`);
   }

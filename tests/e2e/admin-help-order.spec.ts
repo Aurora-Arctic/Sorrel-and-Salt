@@ -6,6 +6,7 @@ import { assertNoAccessibilityViolations, scanBothThemes } from './axe';
 import { recreateE2eDatabase, withE2eSql } from './database';
 import { signInAs } from './session';
 import { PHONE_WIDTH } from './breakpoints';
+import { reloadWhenIdle } from './waits';
 
 // Ordering on Keepers › Help: Reorder Mode moves a guide among its own audience's and saves the whole order at each move;
 // a guide's sub pages and the FAQ save each drop at once (claude-docs/components/help-outline.md, "Reorder Mode" and
@@ -110,7 +111,12 @@ async function moveUp(page: Page, grip: Locator, name: string): Promise<void> {
 
 test('a keeper reorders the guides within their audience, and each move saves at the drop', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(
+    isMobile,
+    'The phone draws the guides as a select, not the nav these steps read; its sheet is the test below.',
+  );
   await signInAs(page, 'e@admin-help-order.test', ['discord'], 'admin');
   await page.goto(PATH);
   // Precondition: Ash before Birch, both public, and Cedar under Staff.
@@ -161,7 +167,7 @@ test('a keeper reorders the guides within their audience, and each move saves at
   await expect(said(page, 'Moved ' + BIRCH)).toBeAttached();
   await nav(page).getByRole('button', { name: 'Reorder' }).click();
   await expect(nav(page).getByRole('button', { name: 'Reorder' })).toBeFocused();
-  await page.reload();
+  await reloadWhenIdle(page);
   await expect
     .poll(async () => mine(await audienceList(page, 'Public').getByRole('link').allTextContents()))
     .toEqual([BIRCH, ASH]);
@@ -179,7 +185,14 @@ test('at a phone, Reorder Mode as a sheet passes the scans', async ({ page }) =>
   await scanBothThemes(page);
 });
 
-test('a keeper drops a sub page above another, and the guide keeps the order', async ({ page }) => {
+test('a keeper drops a sub page above another, and the guide keeps the order', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(
+    isMobile,
+    'The phone draws the guides as a select, not the nav these steps read; its sheet is the test below.',
+  );
   await signInAs(page, 'e2@admin-help-order.test', ['discord'], 'admin');
   await page.goto(PATH);
   await nav(page).getByRole('link', { name: ASH }).click();
@@ -192,7 +205,7 @@ test('a keeper drops a sub page above another, and the guide keeps the order', a
 
   await moveUp(page, table.getByRole('button', { name: `Move ${ASH_TWO}` }), ASH_TWO);
   await expect(said(page, `Moved ${ASH_TWO} to position 1.`)).toBeAttached();
-  await page.reload();
+  await reloadWhenIdle(page);
   await expect.poll(async () => mine(await titles())).toEqual([ASH_TWO, ASH_ONE]);
 });
 
@@ -209,6 +222,6 @@ test('a keeper drops an FAQ entry above another, and the FAQ keeps the order', a
   await expect(
     said(page, new RegExp(`^Moved ${FAQ_TWO.replace('?', '\\?')} to position`)),
   ).toBeAttached();
-  await page.reload();
+  await reloadWhenIdle(page);
   await expect.poll(async () => mine(await titles())).toEqual([FAQ_TWO, FAQ_ONE]);
 });
