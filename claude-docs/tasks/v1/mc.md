@@ -582,6 +582,9 @@ _Acceptance criteria:_
 - The R6 and R7 rule texts are added to `.claude/rules/testing.md`, "Process".
 - The 14 unknown e2e tests and 11 unknown stories are traced once each, and each is fixed or recorded with its cause.
 - The owner runs the two audit suites once; every failure left is listed with its cause.
+- The Vercel CLI is on a release whose `alias remove` takes `--confirm-name`, and `.github/workflows/deploy.yml` passes it.
+- The overrides under `vercel` in `package.json` lift each vulnerable transitive package of the Vercel CLI to a patched release within the major version it already asks for, and `npm ls --package-lock-only --all` shows no invalid entry that `staging` does not show.
+- Every advisory `npm audit` still reports is listed in `claude-docs/ci/README.md` with the package, the path that reaches it, and why it stays open.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.33 — Carry The Share Image On Every Public Page** · 2h
@@ -2273,6 +2276,24 @@ _Acceptance criteria:_
 - Under **Support Requests**, the sentence "A request sent from an error page also keeps the reference that page showed and the error's name and message (its error details)." is bold, full stop included
 - Under **How Long It Is Kept**, the words "error details," are bold, comma included
 - `git diff documents/privacy.md` shows only those two lines changed, and only by the added `**` markers
+
+**MC.89 — A Deploy Waits Only For Migrations On Its Own Database** · 2h
+
+_Story:_ As the site's owner, I want a deploy to wait only for a migration or seed run on the database it targets, and to seed what an earlier run missed, so that a staging deploy never delays or cancels a production deploy and no seed change is skipped.
+
+The `migrate` job in `.github/workflows/deploy.yml` and the job in `.github/workflows/seed-environment.yml` share one repository-wide concurrency group (a lock: GitHub runs one job per group at a time), named `migrate`. Production, staging, and each hotfix preview migrate separate databases, so the shared lock only makes them wait on each other. GitHub also keeps one waiting job per group, so a third run can cancel a waiting production migrate. The task names the group after the target database.
+
+The same waiting rule skips a seed. A deploy run that waits behind another is cancelled when a newer merge arrives, and the `seed-changed` job of the newer run compares only against the push's previous commit, which is the cancelled merge. Seed changes in the cancelled merge are then never seeded. The task compares against the last commit that deployed instead.
+
+_Acceptance criteria:_
+
+- In `deploy.yml`, the `migrate` job's group names the database it migrates (production, staging, or the hotfix preview's own), so two runs share a group only when they migrate the same database
+- In `seed-environment.yml`, the job takes the same group a deploy to that database takes, so a manual seed and a migration on one database still never run together
+- `cancel-in-progress` stays `false` on both
+- The workflow-level `deploy-<branch>` lock is unchanged
+- On a push, `seed-changed` compares the pushed commit against the commit of the last deploy run on that branch that succeeded, so seed changes in a cancelled or failed run are seeded by the next run
+- When no such run can be found or its commit is not in the clone, `seed-changed` seeds
+- `claude-docs/ci/deploy.md` and the comments in both workflows say the lock is per database and what the seed check compares against
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 

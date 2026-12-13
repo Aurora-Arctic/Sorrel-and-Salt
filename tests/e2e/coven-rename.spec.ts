@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAgainAs } from './session';
+import { gotoRedirected, gotoSettled } from './waits';
 import { seedCoven, withSql } from './stories/coven-ingredients';
 import type { Coven } from './stories/types';
 
@@ -33,13 +34,13 @@ test('a non-member at an old address is told the page does not exist', async ({ 
   // Why the page could have been served: D is signed in and reads a coven of D's own, and A
   // reaches this coven at its old address.
   await signInAgainAs(page, coven.users.A);
-  await page.goto(`/coven/${old}`);
+  await gotoRedirected(page, `/coven/${old}`);
   await expect(page).toHaveURL(/\/coven\/fixture-rename-gate-after$/);
   await signInAgainAs(page, theirs.users.D);
   const own = await page.goto(`/coven/${theirs.slug}`);
   expect(own?.status()).toBe(200);
 
-  const refused = await page.goto(`/coven/${old}`);
+  const refused = await gotoSettled(page, `/coven/${old}`);
   expect(refused?.status()).toBe(404);
   await expect(page).toHaveURL(new RegExp(`/coven/${old}$`));
 
@@ -71,18 +72,18 @@ test("once another coven takes an old address, the old coven's member there is t
 
   // Why the page could have been served: before the claim, the old address takes C to the moved coven.
   await signInAgainAs(page, moved.users.C);
-  await page.goto(`/coven/${old}`);
+  await gotoRedirected(page, `/coven/${old}`);
   await expect(page).toHaveURL(/\/coven\/fixture-rename-left-behind$/);
 
   await signInAgainAs(page, claimer.users.D);
   await renameInPage(page, claimer.slug, 'Fixture Rename Left');
   await expect(page).toHaveURL(new RegExp(`/coven/${old}$`));
-  const taken = await page.goto(`/coven/${old}`);
+  const taken = await gotoSettled(page, `/coven/${old}`);
   expect(taken?.status()).toBe(200);
   await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Fixture Rename Left');
 
   await signInAgainAs(page, moved.users.C);
-  const refused = await page.goto(`/coven/${old}`);
+  const refused = await gotoSettled(page, `/coven/${old}`);
   expect(refused?.status()).toBe(404);
   await expect(page).toHaveURL(new RegExp(`/coven/${old}$`));
 });
@@ -97,14 +98,14 @@ test('after a second rename, the first address is told not to exist and the seco
   await expect(page).toHaveURL(/\/coven\/fixture-rename-second$/);
 
   // Why the first address could still lead somewhere: after one rename it redirects.
-  await page.goto(`/coven/${first}`);
+  await gotoRedirected(page, `/coven/${first}`);
   await expect(page).toHaveURL(/\/coven\/fixture-rename-second$/);
 
   await renameInPage(page, 'fixture-rename-second', 'Fixture Rename Third');
   await expect(page).toHaveURL(/\/coven\/fixture-rename-third$/);
 
-  const dropped = await page.goto(`/coven/${first}`);
+  const dropped = await gotoSettled(page, `/coven/${first}`);
   expect(dropped?.status()).toBe(404);
-  await page.goto('/coven/fixture-rename-second');
+  await gotoRedirected(page, '/coven/fixture-rename-second');
   await expect(page).toHaveURL(/\/coven\/fixture-rename-third$/);
 });

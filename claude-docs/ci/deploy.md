@@ -85,9 +85,13 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
 - **`migrate.yml`** — reusable (`workflow_call`-only) workflow, applying
   `npm run db:migrate` against the environment's `DATABASE_URL`. In
   `deploy.yml` the `migrate` job sits between `resolve-target` and `deploy`. It
-  is called with `secrets: inherit` and carries its own `group: migrate` /
-  `cancel-in-progress: false` concurrency lock so two merges never migrate at
-  once. `deploy`'s `if: success()` is load-bearing: a custom `if:` on a job with
+  is called with `secrets: inherit` and carries its own concurrency lock (GitHub
+  runs one job per group at a time), `cancel-in-progress: false`, named after
+  the database it migrates: `migrate-production`, `migrate-staging`, or
+  `migrate-hotfix/<slug>`. Two runs never migrate one database at once, and a
+  deploy to one database never waits on another: GitHub keeps one waiting job
+  per group and cancels an earlier one, so a shared group would let a third run
+  cancel a waiting production migration. `deploy`'s `if: success()` is load-bearing: a custom `if:` on a job with
   `needs:` replaces the implicit needs-all-succeeded check, so any other
   condition would let a failed `migrate` through. Same `vercel-secrets-guard`
   skip as `deploy.yml`. It pulls through the same two steps, one per target, and
@@ -229,8 +233,9 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   or not at all (`migrate.yml` runs the seven apart, each committing on its
   own). `force` passes `--force` to the compendium seed
   (claude-docs/compendium/compendium-seed/README.md, "Refusals"). Its job takes
-  the `migrate` concurrency group, which is repository-wide: a run started
-  during a migration waits, and a deploy waits for the run. The job summary says
+  the same concurrency group a deploy to that database takes
+  (`migrate-production` or `migrate-staging`): a run started during a migration
+  of it waits, and a deploy to it waits for the run. The job summary says
   whether the run was dry or forced and lists every `UPDATED`, `REFUSED`,
   `RETIRED`, `PENDING` and `KEPT` line with the counts. It posts no pull
   request comment. A change it makes can take up to an hour to show on the
@@ -238,8 +243,12 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   (`COMPENDIUM_REVALIDATE_SECONDS` in `src/lib/compendium-revalidate.ts`, used
   by `src/lib/compendium-cache.ts`), and only the keeper and curator services
   expire it sooner.
-- **`deploy.yml`'s `seed-changed` job** diffs `github.event.before`..`github.sha`
-  over the seeds' own files (`src/db/seed/categories.ts` and the
+- **`deploy.yml`'s `seed-changed` job** diffs the commit of the last push deploy
+  on the branch that succeeded, read from the workflow's own runs (hence the
+  job's `actions: read`), against `github.sha`. Never the push's previous
+  commit: a run cancelled while it waited behind another, or one that failed,
+  leaves its seed changes unseeded, and the next run has to pick them up. The
+  diff runs over the seeds' own files (`src/db/seed/categories.ts` and the
   `category-groups.ts` data it reads, `forms.ts`, `astrology.ts`, `deities.ts`,
   `sources.ts` with `src/lib/citation.ts`, the deity and astrology seed docs,
   `reference-rows.ts`, `compendium.ts` and its modules under
@@ -253,8 +262,8 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   helper a place in this list. It carries **no job-level `if:`**: a skipped
   dependency skips its dependents, so gating on `github.event_name == 'push'`
   would take every hotfix preview deploy down; non-push events answer
-  `changed=false` from inside the step. An unusable `before` (a new branch, or a
-  force-push past what the runner fetched) seeds rather than guesses: the seed
+  `changed=false` from inside the step. No such run (a new branch), or a commit the
+  clone lacks (a force-push), seeds rather than guesses: the seed
   is additive, so a false positive costs one extra `npm run` where a false
   negative is an empty vocabulary in production.
 

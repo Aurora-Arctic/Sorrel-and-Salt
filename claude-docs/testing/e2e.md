@@ -126,10 +126,13 @@ line per server and waits; stop it with Ctrl-C. While it is up, `npm run e2e`
 and `npm run test:stories` attach to the servers (`reuseExistingServer`, on
 whenever `CI` is unset), which skips the build and the boots. Nothing watches
 the code, so after a change stop it and start it again, which rebuilds; a run
-against servers left over from older code tests that older code. The servers
-are shared by every checkout on the machine, because the ports are fixed: a
-run from another worktree attaches to them and tests this checkout's build, so
-stop them before switching.
+against servers left over from older code tests that older code. The ports are fixed, so
+only one checkout can hold them. The script writes
+`.reports/e2e-servers/owner.json` (its pid and checkout) when it starts
+servers, and a run attaches only when that file names this checkout and a live
+process. When something else answers on the first port, the script exits
+non-zero before building and prints the port and the answering server's
+`Server` header; stop that server, or set another `E2E_PORT_BASE`.
 
 ### The two extra servers
 
@@ -454,7 +457,7 @@ sign-off rather than during it, at the cost of one image pull and no CI minutes.
   `playwright.config.ts`, with no `testIgnore`), and `npm run test:stories:audit`
   runs them. The story reporter counts a story passing only when its test
   passed in every project that ran.
-- **`npm run e2e:audit`** sets `E2E_AUDIT=1` and runs the three projects under
+- **`npm run e2e:audit`** sets `E2E_AUDIT=1` and runs the three projects (spec paths may follow, after `--`) under
   `flock /tmp/sorrel-e2e.lock`. It needs what `npm run e2e` needs from the
   devcontainer: `BETTER_AUTH_SECRET` on the command line, and the ports free. A
   failure it finds becomes its own task, never a fix in the PR that ran it. The

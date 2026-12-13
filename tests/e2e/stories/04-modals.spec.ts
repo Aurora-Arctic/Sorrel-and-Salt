@@ -5,6 +5,7 @@ import { recreateE2eDatabase } from '../database';
 import { insertIngredient } from '../../support/db/insert-ingredient';
 import { makeIngredient } from '../../support/fixtures/ingredient';
 import { signInAgainAs, signInAs } from '../session';
+import { siteLink } from '../site-links';
 import {
   graphqlFromPage,
   ingredientList,
@@ -576,9 +577,8 @@ test(
       await page.goto('/coven/new');
       const covenName = page.getByRole('textbox', { name: 'Name' });
       await covenName.fill('Fixture Unmade Coven Story 32');
-      const away = page
-        .getByRole('navigation', { name: 'Site' })
-        .getByRole('link', { name: 'Compendium' });
+      // A phone folds the site links into the menu, which each press opens again.
+      const away = { click: async () => (await siteLink(page, 'Compendium')).click() };
       const discard = page.getByRole('button', { name: 'Discard Changes' });
       const keep = page.getByRole('button', { name: 'Keep Editing' });
 

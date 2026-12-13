@@ -13,7 +13,9 @@ test.beforeAll(async () => {
 
 test('the Shared switch stands above the footer buttons and Delete Spell shares the Save Spell row', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'The footer buttons stack on a phone, so the row layout is a desktop one');
   await page.setViewportSize({ width: page.viewportSize()!.width, height: 900 });
   const coven = await seedCoven(page, 'Fixture Coven Footer', 'spell-footer-layout.test', {
     A: 'owner',

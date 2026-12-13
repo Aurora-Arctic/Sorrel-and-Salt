@@ -1,6 +1,6 @@
 # DateField
 
-`src/components/DateField/` is a day field: a button showing the day in words ("12 March 2026") with a calendar mark at its end, opening a calendar that floats over the fields below it. It replaces the browser's `<input type="date">`, whose look and highlight differ by browser. Props are in `types.ts`. `labelledBy` is the id of the label, so the button reads "Date, 12 March 2026". `value` and `onChange` carry a `YYYY-MM-DD` string. `min` and `max` are the first and last pickable days.
+`src/components/DateField/` is a day field: a button showing the day in words ("12 March 2026") with a calendar mark at its end, opening a calendar that floats over the fields below it. It replaces the browser's `<input type="date">`, whose look and highlight differ by browser. Props are in `types.ts`. `label` is the visible label's words, set as the button's `aria-label` (never `aria-labelledby`, which crashes Firefox when axe reads it), so the button reads "Date 12 March 2026". `value` and `onChange` carry a `YYYY-MM-DD` string. `min` and `max` are the first and last pickable days.
 
 The [date range field](#date-range-field) below picks two days in the same calendar.
 

@@ -14,6 +14,8 @@ import { plural } from '@/lib/text';
 // The jar's steps in the Jar section: the add box, Add Instruction and the list, one step open at a time, each moved by a handle
 // (claude-docs/components/spell-builder.md, "Steps").
 
+const STEPS_HEADING = 'What Goes In';
+
 export function SpellSteps({
   workspaceId,
   look,
@@ -155,7 +157,6 @@ export function SpellSteps({
       ),
     [steps],
   );
-  const headingId = useId();
   const ingredients = steps.filter((step) => !isInstruction(step)).length;
   const counts = [
     `${steps.length} ${plural(steps.length, 'step', 'steps')}`,
@@ -163,12 +164,10 @@ export function SpellSteps({
   ].join(' · ');
 
   return (
-    <section className="spell-steps" ref={root} aria-labelledby={headingId}>
+    <section className="spell-steps" ref={root} aria-label={STEPS_HEADING}>
       <div className="spell-steps__head">
         {/* h4: the jar sits in the builder's Jar section, whose heading is an h3. */}
-        <h4 className="spell-steps__heading" id={headingId}>
-          What Goes In
-        </h4>
+        <h4 className="spell-steps__heading">{STEPS_HEADING}</h4>
         {steps.length > 0 && <p className="spell-steps__summary">{counts}</p>}
       </div>
       {/* One grid holds the list, then the add row: the box and Add Instruction, beneath the

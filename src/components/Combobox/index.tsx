@@ -212,7 +212,6 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
 }: ComboboxProps<O>): ReactElement {
-  const headingId = useId();
   const qualifierId = useId();
   const detail = qualifier?.detail;
   // Opened on the box's focus as well as the qualifier's hover; the first printable key and the list opening close it, and the box's description still holds the detail.
@@ -433,6 +432,9 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
                   enterKeyHint,
                   [SEARCH_TEXT_ATTRIBUTE]: searchText || undefined,
                   'aria-required': required || undefined,
+                  // Named by text, not `aria-labelledby`: Firefox crashes when axe reads a name through it.
+                  'aria-label': label,
+                  'aria-labelledby': undefined,
                   // One character wide of its own, so that the slot, not the
                   // browser's default of twenty, decides how wide the text is.
                   size: 1,
@@ -532,11 +534,7 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
               bucket.heading === null ? (
                 bucket.rows.map(row)
               ) : (
-                <OptionGroup
-                  key={bucket.key}
-                  headingId={`${headingId}-${bucket.key}`}
-                  heading={bucket.heading}
-                >
+                <OptionGroup key={bucket.key} heading={bucket.heading}>
                   {bucket.rows.map(row)}
                 </OptionGroup>
               ),

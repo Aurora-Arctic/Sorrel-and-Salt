@@ -106,12 +106,12 @@ function Jar({ index, label, added, onRemove, onUndo }: JarProps): ReactElement 
   return (
     <fieldset
       className="stock-dialog__jar"
-      aria-labelledby={`${id}-name`}
+      aria-label={label}
       aria-describedby={error ? `${id}-error` : undefined}
     >
       <div className="stock-dialog__head">
         <h3 className="stock-dialog__heading">
-          <span id={`${id}-name`}>{removed ? <s>{label}</s> : label}</span>
+          <span>{removed ? <s>{label}</s> : label}</span>
           {added && <span className="stock-dialog__new">New</span>}
         </h3>
         {removed ? (

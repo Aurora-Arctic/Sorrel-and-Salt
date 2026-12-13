@@ -40,22 +40,18 @@ export function OptionLabel({
 
 /** A group's heading above its rows. */
 export function OptionGroup({
-  headingId,
   heading,
   children,
 }: {
-  headingId: string;
-  heading: ReactNode;
+  heading: string;
   children: ReactNode;
 }): ReactElement {
   return (
     // A div with ARIA's `group` inside a presentational li: ARIA allows no `group` role on an li.
     // oxlint-disable jsx-a11y/prefer-tag-over-role
     <li role="presentation" className="combobox__group">
-      <div role="group" aria-labelledby={headingId}>
-        <div id={headingId} className="combobox__heading">
-          {heading}
-        </div>
+      <div role="group" aria-label={heading}>
+        <div className="combobox__heading">{heading}</div>
         <ul role="presentation" className="combobox__rows">
           {children}
         </ul>

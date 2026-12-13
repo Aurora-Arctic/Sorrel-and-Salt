@@ -7,6 +7,7 @@ import { recreateE2eDatabase, withE2eSql } from '../database';
 import { test, expect } from '../fixtures';
 import { holdSaves } from './ingredient-dialogs';
 import { signInAgainAs, signInAs } from '../session';
+import { expectSiteLink } from '../site-links';
 import { makeCoven } from './accounts-setup';
 
 test.beforeAll(async () => {
@@ -87,9 +88,7 @@ test.describe('story 17: everyone but a keeper is kept from editing the compendi
         await expect(page.getByRole('banner').getByRole('link', { name: 'Keepers' })).toHaveCount(
           0,
         );
-        await expect(
-          page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Compendium' }),
-        ).toBeVisible();
+        await expectSiteLink(page, 'Compendium');
         await assertNoSidewaysScroll(page, { restore: true });
         // Sweep gap: the not-authorized page a signed-in steward meets at a curator or keepers address, with the shell around it.
         await assertNoAccessibilityViolations(page);

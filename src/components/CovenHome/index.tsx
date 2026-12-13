@@ -20,18 +20,21 @@ const ROLE_NAME = { owner: 'a Steward', member: 'a Practitioner', viewer: 'an Ob
 const Section = ({
   name,
   title,
+  label,
   pending,
   children,
 }: {
   name: string;
   title: ReactNode;
+  /** The heading's words as plain text, which names the section. */
+  label: string;
   pending: boolean;
   children: ReactNode;
 }): ReactElement => (
   <section
     id={pending ? undefined : `coven-${name}`}
     className="page-frame__section"
-    aria-labelledby={pending ? undefined : `coven-${name}-heading`}
+    aria-label={pending ? undefined : label}
   >
     <h2 id={pending ? undefined : `coven-${name}-heading`}>{title}</h2>
     {children}
@@ -114,7 +117,7 @@ const CovenHome = ({
         }
       />
       <PageNav label="On This Page" entries={entries} pending={pending} />
-      <Section name="contents" title={bar('Contents')} pending={pending}>
+      <Section name="contents" label="Contents" title={bar('Contents')} pending={pending}>
         <ul className="admin-contents__list">
           {pages.map(({ key, label, description }) => (
             <li key={key}>
@@ -142,18 +145,23 @@ const CovenHome = ({
           still be able to go. Delete asks for the permission its service
           checks, never a rank
           (claude-docs/auth/coven-guard.md, "The coven index page"). */}
-      <Section name="membership" title={bar('Your Membership')} pending={pending}>
+      <Section
+        name="membership"
+        label="Your Membership"
+        title={bar('Your Membership')}
+        pending={pending}
+      >
         <div className="form__actions">
           {pending ? <span className="btn btn--pending">{bar('Leave Coven')}</span> : leave}
         </div>
       </Section>
       {showRename && (
-        <Section name="rename" title={bar('Rename Coven')} pending={pending}>
+        <Section name="rename" label="Rename Coven" title={bar('Rename Coven')} pending={pending}>
           {pending ? <SkeletonText>Name</SkeletonText> : rename}
         </Section>
       )}
       {canDelete && (
-        <Section name="delete" title={bar('Delete Coven')} pending={pending}>
+        <Section name="delete" label="Delete Coven" title={bar('Delete Coven')} pending={pending}>
           <p>
             {bar(
               'Closes its ingredients and its grimoire to every member, other Stewards included.',

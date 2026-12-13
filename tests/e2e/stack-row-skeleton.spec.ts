@@ -14,6 +14,8 @@ import type { Coven } from './stories/types';
 
 /** How far a placeholder row may be from a real stacked row's height, in pixels. */
 const HEIGHT_TOLERANCE = 2;
+// Firefox's line metrics lay the stacked placeholder row up to 4px away from the real one.
+const FIREFOX_HEIGHT_TOLERANCE = 4;
 
 let coven: Coven;
 let keeperId: string;
@@ -117,6 +119,7 @@ const lists: {
 for (const theme of ['light', 'dark'] as const) {
   for (const entry of lists) {
     test(`at 375px, ${theme}, the ${entry.kind} list's placeholder row is as tall as a real row`, async ({
+      browserName,
       page,
     }) => {
       const at = (address: string) => address.replace('{coven}', coven.slug);
@@ -144,7 +147,12 @@ for (const theme of ['light', 'dark'] as const) {
       await expect.poll(() => heightOf(page, scope + PLACEHOLDER)).toBeNull();
       await expect.poll(() => heightOf(page, scope + REAL)).not.toBeNull();
       const real = await heightOf(page, scope + REAL);
-      expect(Math.abs((placeholder ?? 0) - (real ?? 0))).toBeLessThanOrEqual(HEIGHT_TOLERANCE);
+      expect(
+        Math.abs((placeholder ?? 0) - (real ?? 0)),
+        `placeholder ${placeholder}px, real ${real}px`,
+      ).toBeLessThanOrEqual(
+        browserName === 'firefox' ? FIREFOX_HEIGHT_TOLERANCE : HEIGHT_TOLERANCE,
+      );
     });
   }
 }
