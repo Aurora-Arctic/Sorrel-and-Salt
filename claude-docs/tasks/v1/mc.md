@@ -2274,6 +2274,24 @@ _Acceptance criteria:_
 - Under **How Long It Is Kept**, the words "error details," are bold, comma included
 - `git diff documents/privacy.md` shows only those two lines changed, and only by the added `**` markers
 
+**MC.89 — A Deploy Waits Only For Migrations On Its Own Database** · 2h
+
+_Story:_ As the site's owner, I want a deploy to wait only for a migration or seed run on the database it targets, and to seed what an earlier run missed, so that a staging deploy never delays or cancels a production deploy and no seed change is skipped.
+
+The `migrate` job in `.github/workflows/deploy.yml` and the job in `.github/workflows/seed-environment.yml` share one repository-wide concurrency group (a lock: GitHub runs one job per group at a time), named `migrate`. Production, staging, and each hotfix preview migrate separate databases, so the shared lock only makes them wait on each other. GitHub also keeps one waiting job per group, so a third run can cancel a waiting production migrate. The task names the group after the target database.
+
+The same waiting rule skips a seed. A deploy run that waits behind another is cancelled when a newer merge arrives, and the `seed-changed` job of the newer run compares only against the push's previous commit, which is the cancelled merge. Seed changes in the cancelled merge are then never seeded. The task compares against the last commit that deployed instead.
+
+_Acceptance criteria:_
+
+- In `deploy.yml`, the `migrate` job's group names the database it migrates (production, staging, or the hotfix preview's own), so two runs share a group only when they migrate the same database
+- In `seed-environment.yml`, the job takes the same group a deploy to that database takes, so a manual seed and a migration on one database still never run together
+- `cancel-in-progress` stays `false` on both
+- The workflow-level `deploy-<branch>` lock is unchanged
+- On a push, `seed-changed` compares the pushed commit against the commit of the last deploy run on that branch that succeeded, so seed changes in a cancelled or failed run are seeded by the next run
+- When no such run can be found or its commit is not in the clone, `seed-changed` seeds
+- `claude-docs/ci/deploy.md` and the comments in both workflows say the lock is per database and what the seed check compares against
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
