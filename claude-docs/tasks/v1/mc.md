@@ -2214,11 +2214,13 @@ _Story:_ As a Keeper, I want to change a site document's title and lede in the s
 
 _Acceptance criteria:_
 
-- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags nothing
+- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags the `SET NOT NULL`, so the migration carries its `.ack.md` sidecar
 - On `/keepers/documents/[key]` the **Title**, the **Lede** and the text are one form, with no save of their own
 - **Save Draft**, autosave and the save before **Publish** send the title, the lede and the text in one call, and a change to the title or lede alone enables **Save Draft** and starts autosave
 - A draft's title and lede never reach a reader; publishing copies the published version's title and lede onto the document in the same transaction, and the public page then shows them
 - **Restore Published Version** brings back the published title and lede with the text
+- An older version's page (such as `/terms/versions/[number]`) shows that version's own title and lede, not the document's current ones
+- `updateDocument` is removed (the service, its GraphQL mutation and input, and its repository writer), so publishing is the only way to change a live title; the owner's decision
 - A save against a stale revision is refused for the title and lede as it is for the text
 - A blank title or lede is refused on **Save Draft** with a field error, from the server's own rules, with no rule copied into the form
 - Leaving the page with an unsaved title or lede change asks first, as the document text does
