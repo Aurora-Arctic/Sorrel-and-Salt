@@ -811,9 +811,9 @@ A permission is a per-role statement, never a rank. Reusing `spell: ['update']` 
 
 ### Decision
 
-A spell has a **kind** picked from a keeper-curated list: 17 kinds and Something Else. The kind sits beside a free-text **Description**, which replaces `jarDescription`. The code and the screens never assume a spell is worked in a jar.
+A spell has a **kind** picked from a list that curators and keepers maintain: 17 kinds and Something Else. The kind sits beside a free-text **Description**, which replaces `jarDescription`. The code and the screens never assume a spell is worked in a jar.
 
-- **The colour field depends on the kind.** Seal Wax on Jar and Bottle, Candle Colour on Candle and Cord Cutting, Cord Colour on Knot Magic. Every other kind, a spell with no kind, and Something Else show no colour field and no drawing.
+- **The colour field depends on the kind.** Seal Wax on Jar and Bottle, Candle Colour on Candle and Cord Cutting, Cord Colour on Knot Magic. Every other kind shows no colour field. A spell with no kind, and a spell whose kind is Something Else, shows no colour field and no drawing.
 - **A saved colour moves into the note.** The M17.60 migration adds a line such as "Seal wax: Green" to the end of the spell's note and leaves the new colour column empty. It never replaces the note.
 - **Editing uses the full builder; a new spell goes step by step** (Kind, Purpose, Crafting, When), with no button to leave the steps.
 - **A kind change that drops the colour field** removes the value from the form, shows one plain line, and Undo restores it.
@@ -827,7 +827,7 @@ The demo seed already held spells that are not jars (a bag, a pouch, a tin, a bo
 ### Rules out
 
 - A kind typed as free text, which could not carry a drawing or a colour label.
-- Altar as a kind: an altar is where a spell is worked, not a way of working.
+- Altar as a kind: the owner left it out of the list.
 - Replacing a saved note when the colour moves.
 
 The rest (the sources for each kind, every place a spell assumed a jar, the ten build tasks and the design) is in [m17.54-plan.md](m17.54-plan.md).
