@@ -2247,6 +2247,18 @@ _Acceptance criteria:_
 - After the PR merges to `staging`, the next scan of `staging` lists no open alert that was not dismissed
 - `claude-docs/` names where code scanning alerts are read and how one is dismissed, written once
 
+**MC.88 — Bring Two Bold Passages From the Live Privacy Policy Into the Repository** · 0.25h
+
+_Story:_ As the site's owner, I want `documents/privacy.md` to match the live Privacy Policy, so that the repository holds the text readers see.
+
+Production's live Privacy Policy, and the drafts saved on staging and production, set two passages in bold that `documents/privacy.md` has as plain text. The site never rewrites a document that already has a published version, so this change reaches no live site; it keeps the repository in step.
+
+_Acceptance criteria:_
+
+- Under **Support Requests**, the sentence "A request sent from an error page also keeps the reference that page showed and the error's name and message (its error details)." is bold, full stop included
+- Under **How Long It Is Kept**, the words "error details," are bold, comma included
+- `git diff documents/privacy.md` shows only those two lines changed, and only by the added `**` markers
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
