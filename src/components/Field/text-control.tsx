@@ -109,7 +109,8 @@ function useEarlyTypedText(
       // The ref is called again for the same element on every render; only the first call can see pre-hydration text.
       if (!node || node === seen.current) return;
       seen.current = node;
-      if (typed === '') return;
+      // Text equal to the rendered default is the saved value, not typing.
+      if (typed === '' || typed === node.defaultValue) return;
       // A controlled field was rendered with `value`, so only a different text was typed; a registered one has none, and any text is typed.
       if (value !== undefined && typed === String(value)) return;
       node.value = typed;
