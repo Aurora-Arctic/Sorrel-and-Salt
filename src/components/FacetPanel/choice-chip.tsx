@@ -208,7 +208,7 @@ export function ChoiceChip<T extends string>({
                       alignEnd && 'facet-chip__menu--end',
                     )}
                     onTransitionEnd={onFadeEnd}
-                    // A press on a label moves focus off the summary to the nearest focusable ancestor in Firefox, whose blur shuts the menu before the click lands; holding focus where it is keeps the press whole.
+                    // Keeps focus on the summary, since Firefox's label press would blur it and shut the menu before the click.
                     onMouseDown={(event) => event.preventDefault()}
                   >
                     {options.map((option) => (
