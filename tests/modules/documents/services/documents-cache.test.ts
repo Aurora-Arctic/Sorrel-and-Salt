@@ -90,6 +90,8 @@ describe('the editing services expire the documents tag', () => {
     expect(await numbersListed()).toEqual([1]);
 
     const draft = await saveDocumentDraft(asUser(E), documentId, {
+      title: 'Testwort Privacy',
+      lede: 'What the fixture says.',
       body: 'Fixture published edit.',
       expectedRevision: null,
     });
@@ -100,6 +102,8 @@ describe('the editing services expire the documents tag', () => {
 
     expect(await readDocument('privacy')).toMatchObject({
       number: 2,
+      title: 'Testwort Privacy',
+      lede: 'What the fixture says.',
       body: 'Fixture published edit.',
     });
     expect(await numbersListed()).toEqual([2, 1]);

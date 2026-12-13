@@ -53,6 +53,8 @@ async function renderEditor(body: string) {
       documentKey="disclaimer"
       title="Disclaimer"
       lede="What the site does not promise."
+      publishedTitle="Disclaimer"
+      publishedLede="What the site does not promise."
       body={body}
       publishedBody={body}
       revision={null}

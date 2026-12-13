@@ -15,21 +15,46 @@ import { assertSiteAdmin } from '@/modules/identity';
 import { NO_DOCUMENT, NO_DRAFT } from './not-found';
 import type {
   DocumentDraft,
-  DocumentHeading,
   DocumentForEditing,
+  DocumentHeading,
   PublishedDocumentVersion,
 } from '../types';
-import { DocumentDraftBody, DocumentInput } from '../validation/documents';
+import { DocumentDraftInput, DocumentInput } from '../validation/documents';
 
 // The keeper's editing of the site's documents. Every call is a keeper's alone: a curator curates the compendium and reaches none of it.
 
 function toDraft(row: {
   id: string;
   number: number;
+  title: string;
+  lede: string;
   body: string;
   revision: number;
 }): DocumentDraft {
-  return { id: row.id, number: row.number, body: row.body, revision: row.revision };
+  return {
+    id: row.id,
+    number: row.number,
+    title: row.title,
+    lede: row.lede,
+    body: row.body,
+    revision: row.revision,
+  };
+}
+
+function toPublished(row: {
+  number: number;
+  title: string;
+  lede: string;
+  body: string;
+  publishedAt: Date;
+}): PublishedDocumentVersion {
+  return {
+    number: row.number,
+    title: row.title,
+    lede: row.lede,
+    body: row.body,
+    publishedAt: row.publishedAt,
+  };
 }
 
 /**
@@ -53,30 +78,32 @@ export async function readDocumentForEditing(
     title: document.title,
     lede: document.lede,
     published: version?.publishedAt
-      ? { number: version.number, body: version.body, publishedAt: version.publishedAt }
+      ? toPublished({ ...version, publishedAt: version.publishedAt })
       : null,
     draft: draft ? toDraft(draft) : null,
   };
 }
 
 /**
- * With no `expectedRevision` it opens the draft, refusing if one is open; with one it writes only while the draft is at that revision.
+ * The title, lede and text are one write. With no `expectedRevision` it opens the draft, refusing if one is open; with one it writes only while the draft is at that revision. A draft's title and lede reach no reader until it is published.
  *
  * @throws {Forbidden} not a keeper.
+ * @throws {ValidationError} the title or lede is blank, or past its limit.
  * @throws {NotFound} the document is missing or deleted, or a revision was given and no draft is open.
  * @throws {StaleWrite} the draft has moved on, carrying the revision it is at now.
  */
 export async function saveDocumentDraft(
   session: Session,
   documentId: string,
-  input: { body: string; expectedRevision: number | null },
+  input: { title: string; lede: string; body: string; expectedRevision: number | null },
 ): Promise<DocumentDraft> {
   const admin = assertSiteAdmin(session);
   const { expectedRevision } = input;
-  const { body } = parseInput(DocumentDraftBody, { body: input.body });
+  const { title, lede, body } = parseInput(DocumentDraftInput, input);
+  const heading = { title, lede };
   if (expectedRevision === null) {
     const [opened] = await withAudit(session, (write) =>
-      write.openDocumentDraft(admin, documentId, body),
+      write.openDocumentDraft(admin, documentId, body, heading),
     );
     if (opened) return toDraft(opened);
     if (!(await findOneById(documents, documentId))) throw new NotFound(NO_DOCUMENT);
@@ -87,14 +114,14 @@ export async function saveDocumentDraft(
   const open = await findDocumentDraft(admin, documentId);
   if (!open) throw new NotFound(NO_DRAFT);
   const [saved] = await withAudit(session, (write) =>
-    write.saveDocumentDraft(admin, open.id, expectedRevision, body),
+    write.saveDocumentDraft(admin, open.id, expectedRevision, body, heading),
   );
   if (!saved) throw new NotFound(NO_DRAFT);
   return toDraft(saved);
 }
 
 /**
- * Empties the cached public reads so the page shows it at once.
+ * Copies the version's title and lede onto the document, and empties the cached public reads so the page shows it at once.
  *
  * @throws {Forbidden} the session is not a site keeper.
  * @throws {NotFound} no draft is open.
@@ -113,7 +140,7 @@ export async function publishDocumentDraft(
   );
   if (!published?.publishedAt) throw new NotFound(NO_DRAFT);
   expireDocuments();
-  return { number: published.number, body: published.body, publishedAt: published.publishedAt };
+  return toPublished({ ...published, publishedAt: published.publishedAt });
 }
 
 /**

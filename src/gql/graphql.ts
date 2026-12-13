@@ -118,11 +118,6 @@ export type DeityTraditionInput = {
   name: string;
 };
 
-export type DocumentInput = {
-  lede: string;
-  title: string;
-};
-
 /** What changed in one pending document, in the keeper’s words. */
 export type DocumentMailingSummaryInput = {
   summary: string;
@@ -707,6 +702,8 @@ export type DeleteWorkspaceMutation = { deleteWorkspace: boolean };
 
 export type SaveDocumentDraftMutationVariables = Exact<{
   documentId: string | number;
+  title: string;
+  lede: string;
   body: string;
   expectedRevision?: number | null | undefined;
 }>;
@@ -729,14 +726,6 @@ export type PublishDocumentDraftMutationVariables = Exact<{
 
 
 export type PublishDocumentDraftMutation = { publishDocumentDraft: { number: number } };
-
-export type UpdateDocumentMutationVariables = Exact<{
-  id: string | number;
-  input: DocumentInput;
-}>;
-
-
-export type UpdateDocumentMutation = { updateDocument: { id: string, title: string, lede: string } };
 
 export type EmailDocumentsToEveryAccountMutationVariables = Exact<{
   summaries: Array<DocumentMailingSummaryInput> | DocumentMailingSummaryInput;
@@ -2002,9 +1991,11 @@ export const DeleteWorkspaceDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<DeleteWorkspaceMutation, DeleteWorkspaceMutationVariables>;
 export const SaveDocumentDraftDocument = new TypedDocumentString(`
-    mutation SaveDocumentDraft($documentId: ID!, $body: String!, $expectedRevision: Int) {
+    mutation SaveDocumentDraft($documentId: ID!, $title: String!, $lede: String!, $body: String!, $expectedRevision: Int) {
   saveDocumentDraft(
     documentId: $documentId
+    title: $title
+    lede: $lede
     body: $body
     expectedRevision: $expectedRevision
   ) {
@@ -2031,15 +2022,6 @@ export const PublishDocumentDraftDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<PublishDocumentDraftMutation, PublishDocumentDraftMutationVariables>;
-export const UpdateDocumentDocument = new TypedDocumentString(`
-    mutation UpdateDocument($id: ID!, $input: DocumentInput!) {
-  updateDocument(id: $id, input: $input) {
-    id
-    title
-    lede
-  }
-}
-    `) as unknown as TypedDocumentString<UpdateDocumentMutation, UpdateDocumentMutationVariables>;
 export const EmailDocumentsToEveryAccountDocument = new TypedDocumentString(`
     mutation EmailDocumentsToEveryAccount($summaries: [DocumentMailingSummaryInput!]!) {
   emailDocumentsToEveryAccount(summaries: $summaries) {

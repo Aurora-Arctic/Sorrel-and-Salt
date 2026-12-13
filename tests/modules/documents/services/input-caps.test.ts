@@ -27,6 +27,8 @@ describe('saveDocumentDraft', () => {
     const [atCap, overCap] = [await documentToEdit('privacy'), await documentToEdit('disclaimer')];
     const save = (documentId: string, length: number) =>
       saveDocumentDraft(asUser(E), documentId, {
+        title: 'Testwort Disclaimer',
+        lede: 'What the fixture says.',
         body: textOf(length),
         expectedRevision: null,
       });

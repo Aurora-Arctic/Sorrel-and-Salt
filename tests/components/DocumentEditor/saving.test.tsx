@@ -51,6 +51,8 @@ async function renderOnPage({ revision = null }: { revision?: number | null } = 
         documentKey="disclaimer"
         title="Disclaimer"
         lede="What the site does not promise."
+        publishedTitle="Disclaimer"
+        publishedLede="What the site does not promise."
         body="Fixturewort grows here."
         publishedBody="Fixturewort grows here."
         revision={revision}

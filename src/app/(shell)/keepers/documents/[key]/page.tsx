@@ -17,8 +17,10 @@ export default async function AdminDocumentPage({ params }: { params: Promise<{ 
     <DocumentEditor
       documentId={document.id}
       documentKey={document.key}
-      title={document.title}
-      lede={document.lede}
+      title={draft?.title ?? document.title}
+      lede={draft?.lede ?? document.lede}
+      publishedTitle={published?.title ?? document.title}
+      publishedLede={published?.lede ?? document.lede}
       body={draft?.body ?? published?.body ?? ''}
       publishedBody={published?.body ?? ''}
       revision={draft?.revision ?? null}

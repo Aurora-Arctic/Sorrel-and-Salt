@@ -29,6 +29,8 @@ const DocumentVersionRef = builder
     description: 'A published version of a document.',
     fields: (t) => ({
       number: t.exposeInt('number'),
+      title: t.exposeString('title'),
+      lede: t.exposeString('lede'),
       body: t.exposeString('body'),
       publishedAt: t.expose('publishedAt', { type: 'DateTime' }),
     }),
@@ -39,6 +41,8 @@ const DocumentDraftRef = builder.objectRef<DocumentDraft>('DocumentDraft').imple
   fields: (t) => ({
     id: t.exposeID('id'),
     number: t.exposeInt('number'),
+    title: t.exposeString('title'),
+    lede: t.exposeString('lede'),
     body: t.exposeString('body'),
     revision: t.exposeInt('revision'),
   }),
@@ -97,12 +101,16 @@ builder.mutationField('saveDocumentDraft', (t) =>
     type: DocumentDraftRef,
     args: {
       documentId: t.arg.id({ required: true }),
+      title: t.arg.string({ required: true }),
+      lede: t.arg.string({ required: true }),
       body: t.arg.string({ required: true }),
       expectedRevision: t.arg.int(),
     },
     authScopes: { admin: true },
-    resolve: (_root, { documentId, body, expectedRevision }, context) =>
+    resolve: (_root, { documentId, title, lede, body, expectedRevision }, context) =>
       saveDocumentDraft(sessionOf(context), documentId, {
+        title,
+        lede,
         body,
         expectedRevision: expectedRevision ?? null,
       }),
