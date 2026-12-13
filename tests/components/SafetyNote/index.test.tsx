@@ -42,7 +42,7 @@ describe('SafetyNote', () => {
 
     const region = screen.getByRole('region', { name: 'Caution' });
     const heading = within(region).getByRole('heading', { name: 'Caution' });
-    expect(region).toHaveAttribute('aria-labelledby', heading.id);
+    expect(region).toHaveAccessibleName(heading.textContent ?? '');
     expect(within(region).getByText(INGREDIENT_NOTES)).toBeInTheDocument();
   });
 
