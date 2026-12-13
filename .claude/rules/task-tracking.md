@@ -37,14 +37,16 @@ The objects (repo, Projects, fields, milestones, issue types, labels, sub-issues
 
 ## Status
 
-| Status        | Set it when                                                                                                                                                                                                                             |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Not Started` | Never set by hand: the Project's **Item added to project** workflow sets it once the auto-add has placed the issue, seconds after `gh issue create --label tracked`. `find` printing `status: null` means the auto-add has not run yet. |
-| `In Progress` | The feature branch for the task exists and work has started — not when the task is merely read or planned.                                                                                                                              |
-| `In Review`   | The PR is open. Set it in the same turn the PR is created, alongside the comment carrying the PR link. A stack sets it once, with one comment listing every layer.                                                                      |
-| `Done`        | The PR is **merged** — by mechanism, never by hand, and a green CI run is not a merge. The issue's closing on merge sets it (claude-docs/task-tracking.md, "Status").                                                                   |
+A task's status is its issue's own GitHub status, and both Projects sync their `Status` field from it.
 
-`node scripts/task-board.mjs status <ID> "<Status>"` sets it: a status left stale says work is happening that is not. It never skips a state — a task that goes `Not Started` → `Done` hides the review step — and a closed issue outranks its field. A PR closed without merging sends its task back to `In Progress` by hand, since the script refuses a step back — not to `Done`, not to `Not Started`. The Project's own workflows set the first and last states, so never `gh project item-add` a task and never set `Not Started` (claude-docs/task-tracking.md, "Status").
+| Status        | Set it when                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Backlog`     | Never set by hand: GitHub sets it when the issue is created. An open issue with no status counts as `Backlog`, and `find` prints it so.                                                                                                                                                           |
+| `In progress` | The feature branch for the task exists and work has started — not when the task is merely read or planned.                                                                                                                                                                                        |
+| `In review`   | The PR is open. GitHub sets it when a ready PR that closes the issue opens; set it by hand as well in the same turn the PR is created, alongside the comment carrying the PR link, since a PR into `staging` is not linked by GitHub. A stack sets it once, with one comment listing every layer. |
+| `Done`        | The PR is **merged** — by mechanism, never by hand, and a green CI run is not a merge. The issue's closing on merge sets it (claude-docs/task-tracking.md, "Status").                                                                                                                             |
+
+`node scripts/task-board.mjs status <ID> "<Status>"` sets it: a status left stale says work is happening that is not. It never skips a state — a task that goes `Backlog` → `Done` hides the review step — and a closed issue outranks its status. A PR closed without merging moves its task back to `In progress` by itself. GitHub sets the first state and the closing sets the last, so never `gh project item-add` a task and never set `Backlog`; the script refuses the old name `Not Started` (claude-docs/task-tracking.md, "Status").
 
 ## Finding a task by its id
 

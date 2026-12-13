@@ -119,7 +119,7 @@ The issues of `Aurora-Arctic/Sorrel-and-Salt`, under two org Projects, **Sorrel 
 
 - **Everything goes through `node scripts/task-board.mjs`** (`find`, `status`, `comment`, `estimate`, `sync`, `list`, `reorder`, `move`, `milestone`, `retire`, `place`, `renumber`), each on whichever Project holds the task. Never hand-compose `gh issue`.
 - **`find <ID>` matches the title on `<ID> — ` exactly.** Zero matches, or several: stop and say so.
-- **Status moves forward, in the same turn as the event**: `In Progress` once work starts, `In Review` when the PR opens (with a comment carrying its link), `Done` at the merge. Never close a task by hand.
+- **Status moves forward, in the same turn as the event**: `In progress` once work starts, `In review` when the PR opens (with a comment carrying its link), `Done` at the merge. Never close a task by hand.
 - **A PR body opens with `Closes #N`**, or `Refs #N` for a PR that does not finish the task.
 - **Comments name, never carry values**: an env var, a file or a provider, never a value, token, connection string, address or dashboard URL.
 

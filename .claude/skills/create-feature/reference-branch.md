@@ -31,15 +31,15 @@
 6. **Create and switch to the new branch.**
    - Run `git checkout --no-track -b <prefix>/<slug> origin/<base>`. This branches off the fetched remote ref, not a possibly-stale local `<base>`. `--no-track` matters: without it the new branch's upstream becomes `origin/<base>`, and a later bare `git push` targets that base (the table's bare-push row) instead of this branch (MB.13).
 
-7. **Mark the task `In Progress`.**
+7. **Mark the task `In progress`.**
    - Skip this step entirely if step 2 produced no task ID.
-   - The branch now exists and work is starting, which is the trigger for `In Progress`. Do it now, in this same turn.
+   - The branch now exists and work is starting, which is the trigger for `In progress`. Do it now, in this same turn.
    - Run `node scripts/task-board.mjs find <ID>`. It matches the title on `<ID> — ` exactly, prints the issue as JSON, and exits non-zero unless exactly one issue matches.
-   - If exactly one issue matches, run `node scripts/task-board.mjs comment <ID> "Branch <prefix>/<slug> created off origin/<base>; work started."`. Then, **only if its `status` is `Not Started`**, run `node scripts/task-board.mjs status <ID> "In Progress"`. An issue that is already `In Progress`, `In Review` or closed keeps its status.
-   - If zero issues match, or more than one, don't guess. Tell the user you couldn't uniquely identify the task and that they'll need to move it to `In Progress` themselves.
+   - If exactly one issue matches, run `node scripts/task-board.mjs comment <ID> "Branch <prefix>/<slug> created off origin/<base>; work started."`. Then, **only if its `status` is `Backlog`**, run `node scripts/task-board.mjs status <ID> "In progress"`. An issue that is already `In progress`, `In review` or closed keeps its status.
+   - If zero issues match, or more than one, don't guess. Tell the user you couldn't uniquely identify the task and that they'll need to move it to `In progress` themselves.
 
 8. **Report the result.**
-   - Confirm the new branch name and that it's based on current `origin/<base>`. If step 7 ran, say the task is now `In Progress`. Say what `/create-pr` will do, from the table's `/create-pr` row.
+   - Confirm the new branch name and that it's based on current `origin/<base>`. If step 7 ran, say the task is now `In progress`. Say what `/create-pr` will do, from the table's `/create-pr` row.
 
 ## Notes
 

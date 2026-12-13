@@ -81,9 +81,9 @@ Before step 1: confirm the owner has approved an Inbox curated review (`submit_g
    - Then, for each task on the body's `Closes` lines only, run `node scripts/task-board.mjs link-pr <ID> <PR number>`, whether the PR was created or updated. GitHub links a closing keyword only on a PR into the default branch (`main`), so a PR into `staging` or a `release/*` branch would not otherwise show under the issue's Development section; `link-pr` links it and then reads `closedByPullRequestsReferences` to check it shows. A PR into `main` with a `Closes` line is already linked by the keyword and needs no call. A `Refs` task is never linked: the link is a closing reference, and a PR that leaves the task open must not close it. If `link-pr` exits non-zero, tell the user in plain words that the PR is not listed under the task, and continue.
    - Report the PR URL to the user.
 
-10. **Move the task to `In Review` and post the PR link.**
+10. **Move the task to `In review` and post the PR link.**
     - Do this in the same turn the PR is created, for the task step 7 identified. Skip it if step 7 found none.
-    - When step 9 **created** a PR, run `node scripts/task-board.mjs comment <ID> "PR opened into <target>: <url>"`, then `node scripts/task-board.mjs status <ID> "In Review"`. A `hotfix/*` branch lists every PR it opened in one comment and sets `In Review` once; see [reference-hotfix.md](reference-hotfix.md).
+    - When step 9 **created** a PR, run `node scripts/task-board.mjs comment <ID> "PR opened into <target>: <url>"`, then `node scripts/task-board.mjs status <ID> "In review"`. A `hotfix/*` branch lists every PR it opened in one comment and sets `In review` once; see [reference-hotfix.md](reference-hotfix.md).
     - When step 9 only **updated** an open PR, post a `task-board.mjs comment` saying so, and leave the status alone.
     - Never close the issue by hand; the merge does (claude-docs/task-tracking.md, "Status").
 
