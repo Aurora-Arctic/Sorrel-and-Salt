@@ -57,6 +57,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: d09cf60fb1f05aae2759628949a0bd421ff559f442f5766e19abc679c5ddebd5
 ---
 
 # Guggul

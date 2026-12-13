@@ -128,6 +128,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 74825e5f73ef918bb81057b96f8cc4b9b9755b7410cb069aa1d4392ae6eb56e4
 ---
 
 # Bee Balm

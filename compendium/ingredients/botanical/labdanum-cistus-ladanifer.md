@@ -46,6 +46,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 1bf7a281a13cc832a23f47deb0cd1789a973a7afda2338434187c56729bb7f9a
 ---
 
 # Labdanum

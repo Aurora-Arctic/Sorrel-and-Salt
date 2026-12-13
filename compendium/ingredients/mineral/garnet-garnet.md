@@ -95,6 +95,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 2930dfbbc9e6b503e9c16ee1f034466cd5ea02c8b040d3c9178a2039f8f9a964
 ---
 
 # Garnet

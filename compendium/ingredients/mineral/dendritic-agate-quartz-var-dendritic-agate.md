@@ -41,6 +41,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: de58a56109dd0ffac96f839f0a483b1a2ca7763b094b222b88bd1782857ed92e
 ---
 
 # Dendritic Agate

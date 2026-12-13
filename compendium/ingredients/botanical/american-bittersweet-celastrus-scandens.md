@@ -80,6 +80,7 @@ variants:
         supports:
           - form
           - toxic
+seedUpdate: 595754ba47571d0bbb6c83c56bce9c870e24126d4ff0061ad0dd4bf07b680d5a
 ---
 
 # American Bittersweet

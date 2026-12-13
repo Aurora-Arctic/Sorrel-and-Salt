@@ -65,6 +65,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 765a4213c352c61c73945cef2e9577f4bde30ac69d7c78f03ecee0d93d531cb3
 ---
 
 # Tourmaline

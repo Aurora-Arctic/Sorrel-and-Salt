@@ -122,6 +122,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: d1fab27544eef424450472399b00d4fdaffae8c9428abe97c50ffd4a784cc0be
 ---
 
 # Sweet Gum

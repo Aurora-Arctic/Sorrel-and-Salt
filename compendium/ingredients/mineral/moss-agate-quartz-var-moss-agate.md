@@ -71,6 +71,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 352eefbf137abcfaf292a2bee6a355b9654f416f28eb10fe43eb7dadb1a42216
 ---
 
 # Moss Agate

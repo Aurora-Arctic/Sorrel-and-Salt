@@ -50,6 +50,7 @@ variants:
         resolvedBy: wikipedia-catlinite
         supports:
           - form
+seedUpdate: 82a3050eb1ddc70c290fa2847ab03b00c1e0fc03519bcb97eeed565bc923b26d
 ---
 
 # Pipestone

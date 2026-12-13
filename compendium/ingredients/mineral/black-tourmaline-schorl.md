@@ -65,6 +65,7 @@ variants:
         supports:
           - form
           - description
+seedUpdate: 3401bcbc1f69bbf14c4739bdb8161f687d491c9edc508f13fe9938490c73f62b
 ---
 
 # Black Tourmaline

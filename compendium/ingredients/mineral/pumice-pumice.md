@@ -39,6 +39,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 4bfaf672138f8745515c00b6e34024d66928ae6af87ffe03ee2efa12b64ee97b
 ---
 
 # Pumice

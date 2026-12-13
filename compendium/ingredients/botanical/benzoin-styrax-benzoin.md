@@ -115,6 +115,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 9f83a9346b9de754e6a05ef3a7089da4704550cd6968474620c9dcf4034fe5eb
 ---
 
 # Benzoin

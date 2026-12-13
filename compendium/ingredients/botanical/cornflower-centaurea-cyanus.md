@@ -119,6 +119,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 9028229f5d9667d299b51a1749d9cda9ec81cc7926a91d03209e646d6307761a
 ---
 
 # Cornflower

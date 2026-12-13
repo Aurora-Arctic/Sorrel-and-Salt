@@ -61,6 +61,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: d44f26ae25ffce765ff909f109ddf3bb6d479962a540052c2e8aac0e6ee451ee
 ---
 
 # Masterwort

@@ -64,6 +64,7 @@ variants:
         nameBasis: stated
         supports:
           - form
+seedUpdate: 55a4ee3ac0e702dd39b8c004eac6138e189d1a1a5601fe28a1b60cee2b205709
 ---
 
 # Cat's Eye
