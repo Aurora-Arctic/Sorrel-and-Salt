@@ -43,6 +43,13 @@ on:
         required: false
         default: false
         type: boolean
+      pr-number:
+        description: >-
+          The hotfix PR's number, which names the Neon branch its preview
+          runs on. Empty for a push.
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -109,21 +116,32 @@ jobs:
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/assert-pulled-env.ts \
             --file ".vercel/.env.${{ inputs.environment }}.local"
 
+      # A hotfix preview runs on a Neon branch of its own. deploy.yml runs the
+      # same action and reaches the same branch by name, because GitHub drops a
+      # job output that holds a secret.
+      - name: Make the hotfix preview's Neon branch
+        id: neon-branch
+        if: steps.guard.outputs.enabled == 'true' && inputs.environment == 'preview' && inputs.git-branch != 'staging'
+        uses: ./.github/actions/hotfix-neon-branch
+        with:
+          api-key: ${{ secrets.NEON_API_KEY }}
+          project-id: ${{ secrets.NEON_PROJECT_ID }}
+          pr-number: ${{ inputs.pr-number }}
+
       # DATABASE_URL is Sensitive in Vercel, so the pull writes `[SENSITIVE]`
       # and CI holds its own secret per long-lived target — named secrets
       # rather than GitHub Environments, which would add an input, an output
       # and an `environment:` key to say what the name says. A hotfix preview
-      # has no secret of its own, so it takes the Neon integration's pulled
-      # POSTGRES_URL_NON_POOLING, which is not Sensitive: the pooled
-      # POSTGRES_URL refuses the lock_timeout startup option a migration sets.
+      # takes its own Neon branch's direct address: the pooled one refuses
+      # the lock_timeout startup option a migration sets.
       - name: Resolve DATABASE_URL
         if: steps.guard.outputs.enabled == 'true'
         env:
           DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
           DATABASE_URL_STAGING: ${{ secrets.DATABASE_URL_STAGING }}
+          HOTFIX_DATABASE_URL: ${{ steps.neon-branch.outputs.db-url }}
           ENVIRONMENT: ${{ inputs.environment }}
           GIT_BRANCH: ${{ inputs.git-branch }}
-          ENV_FILE: .vercel/.env.${{ inputs.environment }}.local
           RESOLVED_ENV_FILE: ${{ runner.temp }}/resolved.env
         run: |
           # Production by Vercel environment, not branch name: a mis-picked
@@ -135,8 +153,8 @@ jobs:
             db_url="$DATABASE_URL_STAGING"
             source="the DATABASE_URL_STAGING secret"
           else
-            db_url=$(grep -m1 '^POSTGRES_URL_NON_POOLING=' "$ENV_FILE" | cut -d '=' -f2- | sed -e 's/^"//' -e 's/"$//' || true)
-            source="the pulled POSTGRES_URL_NON_POOLING"
+            db_url="$HOTFIX_DATABASE_URL"
+            source="the hotfix preview's Neon branch"
           fi
 
           if [ -z "$db_url" ]; then

@@ -1,0 +1,120 @@
+name: Hotfix Neon branch
+description: >-
+  Gives a hotfix PR's preview a Neon branch of its own, a child of Neon's
+  default branch that expires 7 days after the PR's last push, and returns its
+  addresses. Run by migrate.yml and by deploy.yml, each as step `neon-branch`:
+  GitHub drops a job output that holds a secret, so the address cannot travel
+  between the jobs, and both reach the same branch by its name instead.
+
+# `secrets` is not in scope inside a composite action, so the two arrive as
+# inputs; a `${{ secrets.X }}` for a secret that does not exist is ''.
+inputs:
+  api-key:
+    description: secrets.NEON_API_KEY
+    required: true
+  project-id:
+    description: secrets.NEON_PROJECT_ID
+    required: true
+  pr-number:
+    description: The hotfix PR's number, which names the branch
+    required: true
+
+outputs:
+  db-url:
+    description: The branch's direct address
+    value: ${{ steps.branch.outputs.db_url }}
+  db-url-pooled:
+    description: The branch's pooled address
+    value: ${{ steps.branch.outputs.db_url_pooled }}
+  branch-name:
+    description: The branch's name
+    value: ${{ steps.plan.outputs.branch-name }}
+
+runs:
+  using: composite
+  steps:
+    - name: Plan the branch
+      id: plan
+      shell: bash
+      env:
+        NEON_API_KEY: ${{ inputs.api-key }}
+        NEON_PROJECT_ID: ${{ inputs.project-id }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+      run: |
+        if [ -z "$NEON_API_KEY" ]; then
+          echo "::error::A hotfix preview needs NEON_API_KEY to make its Neon branch."
+          exit 1
+        fi
+        if [ -z "$NEON_PROJECT_ID" ]; then
+          echo "::error::A hotfix preview needs NEON_PROJECT_ID to make its Neon branch."
+          exit 1
+        fi
+        case "$PR_NUMBER" in
+          ''|*[!0-9]*)
+            echo "::error::A hotfix preview's Neon branch is named for its PR, and this run has no PR number."
+            exit 1 ;;
+        esac
+
+        if ! branches=$(curl -sS --fail-with-body "https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches" \
+            -H "Authorization: Bearer ${NEON_API_KEY}"); then
+          echo "::error::Neon would not list the project's branches, so the hotfix preview's parent cannot be found."
+          exit 1
+        fi
+        parent_id=$(jq -r 'first(.branches[] | select(.default == true) | .id) // empty' <<< "$branches")
+        parent_name=$(jq -r 'first(.branches[] | select(.default == true) | .name) // empty' <<< "$branches")
+        if [ -z "$parent_id" ]; then
+          echo "::error::Neon has no default branch in this project, so the hotfix preview has no production branch to start from."
+          exit 1
+        fi
+
+        branch_name="hotfix-pr-${PR_NUMBER}"
+        echo "branch-name=$branch_name" >> "$GITHUB_OUTPUT"
+        echo "parent-id=$parent_id" >> "$GITHUB_OUTPUT"
+        echo "expires-at=$(date -u -d '+7 days' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+        echo "Neon branch $branch_name, from $parent_name."
+
+    - name: Create or reuse the branch
+      id: branch
+      uses: neondatabase/create-branch-action@fb620d43d4c565abaf088b848a4e28e5c4ea4d9c # 6.3.1
+      with:
+        api_key: ${{ inputs.api-key }}
+        project_id: ${{ inputs.project-id }}
+        branch_name: ${{ steps.plan.outputs.branch-name }}
+        parent_branch: ${{ steps.plan.outputs.parent-id }}
+        expires_at: ${{ steps.plan.outputs.expires-at }}
+
+    - name: Mask the branch's addresses and extend its expiry
+      shell: bash
+      env:
+        NEON_API_KEY: ${{ inputs.api-key }}
+        NEON_PROJECT_ID: ${{ inputs.project-id }}
+        BRANCH_NAME: ${{ steps.plan.outputs.branch-name }}
+        BRANCH_ID: ${{ steps.branch.outputs.branch_id }}
+        CREATED: ${{ steps.branch.outputs.created }}
+        EXPIRES_AT: ${{ steps.plan.outputs.expires-at }}
+        DB_URL: ${{ steps.branch.outputs.db_url }}
+        DB_URL_POOLED: ${{ steps.branch.outputs.db_url_pooled }}
+        DB_HOST: ${{ steps.branch.outputs.db_host }}
+        DB_HOST_POOLED: ${{ steps.branch.outputs.db_host_pooled }}
+        DB_PASSWORD: ${{ steps.branch.outputs.password }}
+      run: |
+        # The create action masks what it prints; masking again costs nothing
+        # and does not rest on that.
+        for value in "$DB_URL" "$DB_URL_POOLED" "$DB_HOST" "$DB_HOST_POOLED" "$DB_PASSWORD"; do
+          [ -n "$value" ] && echo "::add-mask::$value"
+        done
+
+        # The create action does not move the expiry of a branch it reuses, so
+        # each push restarts the 7 days here.
+        if [ "$CREATED" = "false" ]; then
+          if ! curl -sS --fail-with-body -X PATCH "https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches/${BRANCH_ID}" \
+              -H "Authorization: Bearer ${NEON_API_KEY}" \
+              -H "Content-Type: application/json" \
+              -d "{\"branch\":{\"expires_at\":\"${EXPIRES_AT}\"}}" > /dev/null; then
+            echo "::error::Neon would not move the expiry of the branch $BRANCH_NAME."
+            exit 1
+          fi
+          echo "Neon branch $BRANCH_NAME reused; expiry moved to 7 days from now."
+        else
+          echo "Neon branch $BRANCH_NAME created."
+        fi

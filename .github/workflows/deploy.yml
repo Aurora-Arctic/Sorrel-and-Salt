@@ -161,6 +161,7 @@ jobs:
       environment: ${{ needs.resolve-target.outputs.environment }}
       git-branch: ${{ needs.resolve-target.outputs.git_branch }}
       seed-reference: ${{ needs.seed-changed.outputs.changed == 'true' }}
+      pr-number: ${{ github.event.pull_request.number }}
     secrets: inherit
 
   deploy:
@@ -220,13 +221,23 @@ jobs:
         env:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
 
+      # The same action migrate.yml runs: both jobs reach one Neon branch by its name.
+      - name: Make the hotfix preview's Neon branch
+        id: neon-branch
+        if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'preview' && needs.resolve-target.outputs.git_branch != 'staging'
+        uses: ./.github/actions/hotfix-neon-branch
+        with:
+          api-key: ${{ secrets.NEON_API_KEY }}
+          project-id: ${{ secrets.NEON_PROJECT_ID }}
+          pr-number: ${{ github.event.pull_request.number }}
+
       # DATABASE_URL and BETTER_AUTH_SECRET are Sensitive in Vercel, and
       # `vercel pull` writes the literal `[SENSITIVE]` for those. Written into
       # the file because `vercel build` reads the file, not step `env:`. The
       # selection mirrors migrate.yml's and must stay with it: choosing
       # differently would migrate one database and serve another. A hotfix
-      # preview serves the pulled pooled POSTGRES_URL, the same Neon database
-      # migrate.yml reaches through POSTGRES_URL_NON_POOLING.
+      # preview serves its Neon branch's pooled address, the branch
+      # migrate.yml migrates through the direct one.
       - name: Override what the pull could not read
         if: steps.guard.outputs.enabled == 'true'
         env:
@@ -235,6 +246,7 @@ jobs:
           GIT_BRANCH: ${{ needs.resolve-target.outputs.git_branch }}
           DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
           DATABASE_URL_STAGING: ${{ secrets.DATABASE_URL_STAGING }}
+          HOTFIX_DATABASE_URL: ${{ steps.neon-branch.outputs.db-url-pooled }}
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
         run: |
           if [ ! -f "$ENV_FILE" ]; then
@@ -249,8 +261,8 @@ jobs:
             db_url="$DATABASE_URL_STAGING"
             db_source="the DATABASE_URL_STAGING secret"
           else
-            db_url=$(grep -m1 '^POSTGRES_URL=' "$ENV_FILE" | cut -d '=' -f2- | sed -e 's/^"//' -e 's/"$//' || true)
-            db_source="the pulled POSTGRES_URL"
+            db_url="$HOTFIX_DATABASE_URL"
+            db_source="the hotfix preview's Neon branch"
           fi
 
           # An empty value leaves the pulled one alone. Never echoes a value.
@@ -271,6 +283,28 @@ jobs:
 
           override DATABASE_URL "$db_url" "$db_source"
           override BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET" "the BETTER_AUTH_SECRET secret"
+
+      # Vercel reads a variable only into deployments made after it is set, so
+      # this runs before Deploy. The address goes in on stdin: argv is visible
+      # to every process on the runner.
+      - name: Pin the preview's DATABASE_URL
+        id: pin-database
+        if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'preview' && needs.resolve-target.outputs.git_branch != 'staging'
+        env:
+          VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
+          VERCEL_SCOPE: ${{ secrets.VERCEL_SCOPE }}
+          GIT_BRANCH: ${{ needs.resolve-target.outputs.git_branch }}
+          HOTFIX_DATABASE_URL: ${{ steps.neon-branch.outputs.db-url-pooled }}
+        run: |
+          if [ -z "$HOTFIX_DATABASE_URL" ]; then
+            echo "::error::The hotfix preview's Neon branch gave no address to pin for $GIT_BRANCH."
+            exit 1
+          fi
+          echo "::add-mask::$HOTFIX_DATABASE_URL"
+          scope_arg=""
+          [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
+          printf '%s' "$HOTFIX_DATABASE_URL" | npx --no vercel env add DATABASE_URL preview "$GIT_BRANCH" --force --sensitive --token="$VERCEL_DEPLOY_TOKEN" $scope_arg > /dev/null
+          echo "Pinned DATABASE_URL to the preview branch $GIT_BRANCH."
 
       # `vercel build` fails on a missing secret or placeholder URL with the
       # value masked out of the trace; this names the cause first, and prints
@@ -315,7 +349,11 @@ jobs:
           VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
           PROD_FLAG: ${{ needs.resolve-target.outputs.prod_flag }}
           GIT_BRANCH: ${{ needs.resolve-target.outputs.git_branch }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          # --meta hotfixPr is what teardown lists the PR's deployments by.
+          pr_meta=""
+          [ -n "$PR_NUMBER" ] && pr_meta="--meta hotfixPr=$PR_NUMBER"
           # --archive=tgz uploads one tarball: unarchived, each output file is an
           # upload, and the free plan refuses more than 5,000 a day.
           # --meta is the runtime half of --git-branch: actions/checkout leaves
@@ -323,7 +361,7 @@ jobs:
           # association and resolves the Preview-wide DATABASE_URL. Production
           # ignores it. stdout is the URL and stderr the build log; keep them apart.
           if npx --no vercel deploy --prebuilt --archive=tgz $PROD_FLAG \
-              --meta githubDeployment=1 --meta githubCommitRef="$GIT_BRANCH" \
+              --meta githubDeployment=1 --meta githubCommitRef="$GIT_BRANCH" $pr_meta \
               --token="$VERCEL_DEPLOY_TOKEN" \
               > deploy-url.txt 2> deploy.log; then
             url="$(cat deploy-url.txt)"
@@ -438,3 +476,81 @@ jobs:
           npx --no vercel alias rm "hotfix-${slug}.sorrelandsalt.com" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg || {
             echo "::notice::alias hotfix-${slug}.sorrelandsalt.com already gone"
           }
+
+      # The Neon branch is named for the PR in .github/actions/hotfix-neon-branch.
+      # One step, through Neon's API: a branch already gone, as one that
+      # expired is, counts as deleted.
+      - name: Delete the preview's Neon branch
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$NEON_API_KEY" ]; then
+            echo "::error::Taking down a hotfix preview needs NEON_API_KEY to delete its Neon branch."
+            exit 1
+          fi
+          if [ -z "$NEON_PROJECT_ID" ]; then
+            echo "::error::Taking down a hotfix preview needs NEON_PROJECT_ID to delete its Neon branch."
+            exit 1
+          fi
+
+          branch_name="hotfix-pr-${PR_NUMBER}"
+          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
+          if ! branches=$(curl -sS --fail-with-body "$api/branches" -H "Authorization: Bearer ${NEON_API_KEY}"); then
+            echo "::error::Neon would not list the project's branches, so $branch_name cannot be deleted."
+            exit 1
+          fi
+          branch_id=$(jq -r --arg name "$branch_name" 'first(.branches[] | select(.name == $name) | .id) // empty' <<< "$branches")
+          if [ -z "$branch_id" ]; then
+            echo "::notice::Neon branch $branch_name already gone"
+            exit 0
+          fi
+          if ! curl -sS --fail-with-body -X DELETE "$api/branches/$branch_id" -H "Authorization: Bearer ${NEON_API_KEY}" > /dev/null; then
+            echo "::error::Neon would not delete the branch $branch_name."
+            exit 1
+          fi
+          echo "Deleted Neon branch $branch_name."
+
+      - name: Remove the preview's pinned DATABASE_URL
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
+          VERCEL_SCOPE: ${{ secrets.VERCEL_SCOPE }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          scope_arg=""
+          [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
+          npx --no vercel env rm DATABASE_URL preview "$HEAD_REF" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg > /dev/null || {
+            echo "::notice::DATABASE_URL for $HEAD_REF already gone"
+          }
+
+      - name: Remove the PR's deployments
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          VERCEL_DEPLOY_TOKEN: ${{ secrets.VERCEL_DEPLOY_TOKEN }}
+          VERCEL_SCOPE: ${{ secrets.VERCEL_SCOPE }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          scope_arg=""
+          [ -n "$VERCEL_SCOPE" ] && scope_arg="--scope=$VERCEL_SCOPE"
+          ids=()
+          next=""
+          while :; do
+            next_arg=""
+            [ -n "$next" ] && next_arg="--next=$next"
+            page=$(npx --no vercel list --meta "hotfixPr=$PR_NUMBER" --json --limit 100 --token="$VERCEL_DEPLOY_TOKEN" $scope_arg $next_arg)
+            while IFS= read -r id; do
+              [ -n "$id" ] && ids+=("$id")
+            done < <(jq -r '.deployments[].id' <<< "$page")
+            next=$(jq -r '.pagination.next // empty' <<< "$page")
+            [ -z "$next" ] && break
+          done
+
+          if [ "${#ids[@]}" -eq 0 ]; then
+            echo "No deployments to remove for PR $PR_NUMBER."
+            exit 0
+          fi
+          npx --no vercel remove "${ids[@]}" --yes --token="$VERCEL_DEPLOY_TOKEN" $scope_arg > /dev/null
+          echo "Removed ${#ids[@]} deployments of PR $PR_NUMBER."
