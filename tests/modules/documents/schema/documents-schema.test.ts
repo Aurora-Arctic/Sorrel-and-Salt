@@ -52,6 +52,8 @@ describe('document_versions schema', () => {
         'id',
         'document_id',
         'number',
+        'title',
+        'lede',
         'body',
         'status',
         'published_at',
@@ -62,11 +64,17 @@ describe('document_versions schema', () => {
   });
 
   it('declares every column required but the publish date, and a version a draft by default', () => {
-    for (const column of ['document_id', 'number', 'body', 'status', 'revision']) {
+    for (const column of ['document_id', 'number', 'title', 'lede', 'body', 'status', 'revision']) {
       expect(byName[column].notNull, column).toBe(true);
     }
     expect(byName.published_at.notNull).toBe(false);
     expect(byName.status.default).toBe('draft');
+  });
+
+  // No default, so a write that forgets the heading is refused rather than storing a blank one.
+  it('gives the title and lede no default', () => {
+    expect(byName.title.hasDefault).toBe(false);
+    expect(byName.lede.hasDefault).toBe(false);
   });
 
   it('declares its number and one-draft indexes, each unique and partial', () => {
@@ -103,8 +111,8 @@ function aVersion(
   publishedAt: Date | null = status === 'published' ? new Date() : null,
 ) {
   return sql`
-    insert into document_versions (document_id, number, body, status, published_at, created_by, updated_by)
-    values (${documentId}, ${number}, '# Testwort', ${status}, ${publishedAt}, ${AUTHOR}, ${AUTHOR})
+    insert into document_versions (document_id, number, title, lede, body, status, published_at, created_by, updated_by)
+    values (${documentId}, ${number}, 'Testwort Charter', 'What the Testwort Charter says.', '# Testwort', ${status}, ${publishedAt}, ${AUTHOR}, ${AUTHOR})
     returning *
   `;
 }
@@ -166,10 +174,38 @@ describe('document_versions table', () => {
     await aVersion(documentId, 2, 'draft');
   });
 
+  it.each(['title', 'lede'])(
+    'refuses a version with no %s, in the catalogue as well as the schema',
+    async (column) => {
+      const [catalogued] = await sql`
+      select is_nullable, column_default from information_schema.columns
+      where table_name = 'document_versions' and column_name = ${column}`;
+      expect(catalogued).toEqual({ is_nullable: 'NO', column_default: null });
+
+      const error = await failureOf(sql`
+      insert into document_versions ${sql({
+        document_id: documentId,
+        number: 1,
+        title: 'Testwort Charter',
+        lede: 'What the Testwort Charter says.',
+        body: 'Testwort',
+        created_by: AUTHOR,
+        updated_by: AUTHOR,
+        [column]: null,
+      })}
+    `);
+
+      expect(error.code).toBe('23502');
+      expect(error.column_name).toBe(column);
+      // The precondition: the same row with both filled goes in.
+      await aVersion(documentId, 1, 'draft');
+    },
+  );
+
   it('refuses a status that is neither draft nor published', async () => {
     const error = await failureOf(sql`
-      insert into document_versions (document_id, number, body, status, created_by, updated_by)
-      values (${documentId}, 1, 'Testwort', 'archived', ${AUTHOR}, ${AUTHOR})
+      insert into document_versions (document_id, number, title, lede, body, status, created_by, updated_by)
+      values (${documentId}, 1, 'Testwort Charter', 'What the Testwort Charter says.', 'Testwort', 'archived', ${AUTHOR}, ${AUTHOR})
     `);
 
     expect(error.code).toBe('22P02');

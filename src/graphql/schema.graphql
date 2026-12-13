@@ -343,21 +343,16 @@ input DeityTraditionInput {
   name: String!
 }
 
-"""A site document’s title and lede."""
-type Document {
-  id: ID!
-  lede: String!
-  title: String!
-}
-
 """
 The open draft of a document. `revision` is what a save or publish sends back.
 """
 type DocumentDraft {
   body: String!
   id: ID!
+  lede: String!
   number: Int!
   revision: Int!
+  title: String!
 }
 
 """
@@ -369,11 +364,6 @@ type DocumentForEditing {
   key: String!
   lede: String!
   published: DocumentVersion
-  title: String!
-}
-
-input DocumentInput {
-  lede: String!
   title: String!
 }
 
@@ -420,8 +410,10 @@ input DocumentMailingSummaryInput {
 """A published version of a document."""
 type DocumentVersion {
   body: String!
+  lede: String!
   number: Int!
   publishedAt: DateTime!
+  title: String!
 }
 
 """
@@ -1478,7 +1470,7 @@ type Mutation {
   Stops a user creating covens; those they own stay theirs. Refused for an admin, and for a user who cannot.
   """
   revokeWorkspaceCreation(note: String, userId: ID!): User!
-  saveDocumentDraft(body: String!, documentId: ID!, expectedRevision: Int): DocumentDraft!
+  saveDocumentDraft(body: String!, documentId: ID!, expectedRevision: Int, lede: String!, title: String!): DocumentDraft!
 
   """
   Creates, changes and deletes one ingredient's jars in one transaction, and answers the entry's live jars. Every jar and form must be the ingredient's, or the whole save is refused; a bad row's issues are pathed `create.<i>.input.<field>` or `update.<i>.input.<field>`.
@@ -1594,7 +1586,6 @@ type Mutation {
   Replaces the tradition; the slug follows the name, and so does the slug of every deity under it.
   """
   updateDeityTradition(id: ID!, input: DeityTraditionInput!): DeityTradition!
-  updateDocument(id: ID!, input: DocumentInput!): Document!
   updateHelpArticle(id: ID!, input: HelpArticlePatch!): HelpArticle!
   updateIngredient(
     """

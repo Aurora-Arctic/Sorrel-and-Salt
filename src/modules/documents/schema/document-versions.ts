@@ -26,6 +26,9 @@ export const documentVersions = namedWrites(
         .notNull()
         .references(() => documents.id),
       number: integer('number').notNull(),
+      // The heading this version publishes: a publish copies it onto the document, and a draft's never reaches a reader.
+      title: text('title').notNull(),
+      lede: text('lede').notNull(),
       body: text('body').notNull(),
       status: documentVersionStatus('status').notNull().default('draft'),
       publishedAt: timestamp('published_at'),

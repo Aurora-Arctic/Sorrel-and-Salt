@@ -444,24 +444,19 @@ export interface AuditWriter {
    * at once cannot both leave the other the last. A read, in the writer because the lock must be taken in the writing transaction.
    */
   lockLiveAdmins(admin: SiteAdmin): Promise<(typeof users.$inferSelect)[]>;
-  /** Write a document's title and lede, stamped from the session. No row comes back for a soft-deleted or missing document. */
-  updateDocument(
-    admin: SiteAdmin,
-    documentId: string,
-    values: DocumentTextInput,
-  ): Promise<DocumentRow[]>;
   /**
-   * Open the document's draft: the next number past every version it ever held, deleted ones included, with `body` when one is given, else
-   * the body of the latest live published version, or empty when it has none. A given body is written in the insert, so the draft
-   * starts at revision 1. No row comes back while a draft is open, or for a soft-deleted or missing document.
+   * Open the document's draft: the next number past every version it ever held, deleted ones included, with `body` and `heading` (title and
+   * lede) when given, else those of the latest live published version, or the document's heading and an empty body when it has none. A given
+   * body is written in the insert, so the draft starts at revision 1. No row comes back while a draft is open, or for a soft-deleted or missing document.
    */
   openDocumentDraft(
     admin: SiteAdmin,
     documentId: string,
     body?: string,
+    heading?: DocumentTextInput,
   ): Promise<DocumentVersionRow[]>;
   /**
-   * Write a draft's body while it is at `expectedRevision`: a draft that has moved on throws `StaleWrite` with its revision now, and
+   * Write a draft's body, and its title and lede when `heading` is given, while it is at `expectedRevision`: a draft that has moved on throws `StaleWrite` with its revision now, and
    * `null` writes whatever the draft holds. A published, deleted or missing version answers `[]`, never `StaleWrite`.
    */
   saveDocumentDraft(
@@ -469,8 +464,9 @@ export interface AuditWriter {
     versionId: string,
     expectedRevision: number | null,
     body: string,
+    heading?: DocumentTextInput,
   ): Promise<DocumentVersionRow[]>;
-  /** Publish a draft, dated now, under `saveDocumentDraft`'s revision contract. An already published version answers `[]`. */
+  /** Publish a draft, dated now, and copy its title and lede onto its document in the same transaction, under `saveDocumentDraft`'s revision contract. An already published version answers `[]`. */
   publishDocumentDraft(
     admin: SiteAdmin,
     versionId: string,

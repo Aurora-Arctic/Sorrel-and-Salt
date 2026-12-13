@@ -1,0 +1,1 @@
+Destructive DDL acknowledged: the two columns are added empty, every version is filled from its document in the same migration, and only then set NOT NULL, so no existing row can break the constraint. The columns are new, so no running code reads them as required until this ships.

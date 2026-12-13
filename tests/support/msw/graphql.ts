@@ -95,12 +95,20 @@ function thrownFor({
   }
 }
 
-export function mockGraphQLError(operationName: string, error: MockedError) {
+/** `record` receives each refused request's variables, for a test that proves what was sent. */
+export function mockGraphQLError<Variables extends GraphQLVariables = GraphQLVariables>(
+  operationName: string,
+  error: MockedError,
+  record?: (variables: Variables) => void,
+) {
   const body: GraphQLResponseBody<GraphQLQuery> = {
     errors: [maskError(thrownFor(error), 'Unexpected error.')],
     data: null,
   };
-  const resolver = () => HttpResponse.json<GraphQLResponseBody<GraphQLQuery>>(body);
+  const resolver = ({ variables }: { variables: GraphQLVariables }) => {
+    record?.(variables as Variables);
+    return HttpResponse.json<GraphQLResponseBody<GraphQLQuery>>(body);
+  };
   server.use(
     graphqlLink.query(operationName, resolver),
     graphqlLink.mutation(operationName, resolver),

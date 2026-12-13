@@ -2206,6 +2206,28 @@ _Acceptance criteria:_
 - Every decision D6 to D17 recorded under MC.72 → MC.74 is applied, and the open items stay marked open
 - No fact is written in two places
 
+**MC.85 — Draft and Publish a Document's Title and Lede with Its Text** · 5h
+
+_Story:_ As a Keeper, I want to change a site document's title and lede in the same form as its text, saved and published with it, so that a live document's heading can match the repository after the deploy, which never rewrites a published document.
+
+`/keepers/documents/[key]` edits a document's text only, and only the text is versioned: the title and the lede (the line under the title) are on the `documents` row. The documents seed (`src/db/seed/documents.ts`) skips a document that already has a version, so a lede changed in the repository never reaches a live site. This task makes each version hold its own title and lede, so the editor's one form drafts all three and Publish makes them live together. The owner chose to land the table change in this task's PR rather than in a table task of its own.
+
+_Acceptance criteria:_
+
+- `document_versions` gains `title` and `lede` (not null) in an add-only migration that fills every existing version from its document's current title and lede, and `npm run check:destructive-ddl` flags the `SET NOT NULL`, so the migration carries its `.ack.md` sidecar
+- On `/keepers/documents/[key]` the **Title**, the **Lede** and the text are one form, with no save of their own
+- **Save Draft**, autosave and the save before **Publish** send the title, the lede and the text in one call, and a change to the title or lede alone enables **Save Draft** and starts autosave
+- A draft's title and lede never reach a reader; publishing copies the published version's title and lede onto the document in the same transaction, and the public page then shows them
+- **Restore Published Version** brings back the published title and lede with the text
+- An older version's page (such as `/terms/versions/[number]`) shows that version's own title and lede, not the document's current ones
+- `updateDocument` is removed (the service, its GraphQL mutation and input, and its repository writer), so publishing is the only way to change a live title; the owner's decision
+- A save against a stale revision is refused for the title and lede as it is for the text
+- A blank title or lede is refused on **Save Draft** with a field error, from the server's own rules, with no rule copied into the form
+- Leaving the page with an unsaved title or lede change asks first, as the document text does
+- A Curator and an account with no site role are refused by the draft mutation when they send a document's id directly
+- An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
+- The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
