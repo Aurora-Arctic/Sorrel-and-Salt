@@ -244,6 +244,13 @@ test.describe('Add Ingredient', () => {
       'Add Ingredient',
     );
     await expect(add).toBeVisible();
+    // Firefox makes a panel that scrolls a Tab stop before its first item.
+    const tabToFirstItem = async () => {
+      await page.keyboard.press('Tab');
+      if (await panel.evaluate((element) => element === document.activeElement)) {
+        await page.keyboard.press('Tab');
+      }
+    };
     // The panel is wider than the room left of the account button at this size, and still opens inside the window.
     const { left, right, edge } = await panel.evaluate((element) => {
       const box = element.getBoundingClientRect();
@@ -253,7 +260,7 @@ test.describe('Add Ingredient', () => {
     expect(left).toBeGreaterThanOrEqual(0);
     expect(right).toBeLessThanOrEqual(edge);
 
-    await page.keyboard.press('Tab');
+    await tabToFirstItem();
     await expect(add).toBeFocused();
     await assertNoAccessibilityViolations(page);
 
@@ -262,7 +269,7 @@ test.describe('Add Ingredient', () => {
     await expect(account).toBeFocused();
 
     await page.keyboard.press('Enter');
-    await page.keyboard.press('Tab');
+    await tabToFirstItem();
     await expect(add).toBeFocused();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog', { name: /^Add Ingredient/ });
