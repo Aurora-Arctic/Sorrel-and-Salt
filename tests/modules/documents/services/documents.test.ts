@@ -94,6 +94,35 @@ describe('readDocumentVersion', () => {
     });
   });
 
+  it('answers an older version with the title and lede it was published under, not the newest', async () => {
+    const id = await insertDocument(
+      sql,
+      { key: 'privacy', title: 'Testwort Policy', lede: 'What Testwort keeps now.' },
+      E.id,
+    );
+    await insertDocumentVersion(
+      sql,
+      id,
+      { number: 1, title: 'Testwort Notice', lede: 'What Testwort kept first.' },
+      E.id,
+    );
+    await insertDocumentVersion(
+      sql,
+      id,
+      { number: 2, title: 'Testwort Policy', lede: 'What Testwort keeps now.' },
+      E.id,
+    );
+    // Precondition: the document row carries the newest title and lede, so reading it would differ from version 1.
+    const [document] = await sql`select title, lede from documents where id = ${id}`;
+    expect(document).toEqual({ title: 'Testwort Policy', lede: 'What Testwort keeps now.' });
+
+    await expect(readDocumentVersion('privacy', 1)).resolves.toMatchObject({
+      number: 1,
+      title: 'Testwort Notice',
+      lede: 'What Testwort kept first.',
+    });
+  });
+
   // Direct-number access to a draft: the row exists under that number, so only the status keeps it from the public.
   it('throws NotFound for a draft, by its number', async () => {
     const id = await policyWithDraft();
