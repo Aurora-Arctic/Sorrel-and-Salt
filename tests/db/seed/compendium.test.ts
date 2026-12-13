@@ -637,33 +637,117 @@ describe('the update path', () => {
       values (${A_ID}, 'Fixture Person A', ${`${A_ID}@users.test`}, ${A_ID}, ${A_ID})`;
   });
 
-  const shownOf = async () =>
-    (
-      await sql<{ seed_key: string; shown: boolean }[]>`
-        select seed_key, shown from ingredients order by seed_key`
-    ).map((row) => row.shown);
-
-  it('never changes the flag on a later run, a marked update included', async () => {
-    await sql`update ingredients set shown = false where seed_key = ${identityOf(TESTWORT)}`;
-    const before = await shownOf();
-    expect(before).toContain(false);
-
-    const plain = await run(baseline());
-    expect(plain.hidden).toBe(0);
-    expect(await shownOf()).toEqual(before);
-
-    const emptied = edited(TESTWORT, (entry) => {
-      entry.categories = [];
+  const shownOfEntry = async (entry: SeedCompendiumEntry) => {
+    const [row] = await sql<{ shown: boolean }[]>`
+      select shown from ingredients where seed_key = ${identityOf(entry)}`;
+    return row.shown;
+  };
+  const hide = (entry: SeedCompendiumEntry) =>
+    sql`update ingredients set shown = false where seed_key = ${identityOf(entry)}`;
+  const stripCategories = (entry: SeedCompendiumEntry) => {
+    entry.categories = [];
+    entry.variants.forEach((variant) => {
+      variant.categories = [];
     });
-    const report = await run([emptied, fileOf(SAMPLEWORT)]);
-    expect(report.updated).toEqual([PATH]);
-    expect(await shownOf()).toEqual(before);
+  };
+  const SAMPLE_PATH = entryFilePath(SAMPLEWORT);
+  // The file guard needs a citation supporting every category an entry names.
+  const giveCategory = (entry: SeedCompendiumEntry) => {
+    entry.categories = ['Protection'];
+    entry.references[0].supports = [...(entry.references[0].supports ?? []), 'categories'];
+  };
 
-    await sql`update ingredients set shown = true`;
-    const flipped = await shownOf();
-    const again = await run([edited(TESTWORT, reword(125)), fileOf(SAMPLEWORT)]);
-    expect(again.updated).toEqual([PATH]);
-    expect(await shownOf()).toEqual(flipped);
+  describe('the shown flag on a marked update', () => {
+    it('shows a hidden entry whose file names a category on the entry', async () => {
+      await hide(TESTWORT);
+      expect(TESTWORT.categories?.length).toBeGreaterThan(0);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, reword(121)), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('shows a hidden entry whose file names a category only on a form', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+      const formOnly = edited(TESTWORT, (entry) => {
+        entry.categories = [];
+        entry.variants.forEach((variant) => {
+          variant.categories = variant.form === 'Oil' ? ['Healing'] : [];
+        });
+      });
+      expect(formOnly.entry.categories).toEqual([]);
+      expect(formOnly.entry.variants.some((variant) => variant.categories?.length)).toBe(true);
+
+      const report = await run([formOnly, fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('shows an entry that landed hidden once a marked update gives it a category', async () => {
+      // Samplewort's file names no category, so the baseline run landed it hidden.
+      expect(SAMPLEWORT.categories ?? []).toEqual([]);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+
+      const report = await run([fileOf(TESTWORT), edited(SAMPLEWORT, giveCategory)]);
+
+      expect(report.updated).toEqual([SAMPLE_PATH]);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(true);
+    });
+
+    it('keeps hidden an entry whose file names no category', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, reword(121)), edited(SAMPLEWORT, reword(111))]);
+
+      expect([...report.updated].sort()).toEqual([PATH, SAMPLE_PATH].sort());
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(false);
+      // Positive check beside the absence: the same run showed the entry that names categories.
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('keeps hidden an entry the update strips of every category', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([edited(TESTWORT, stripCategories), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+    });
+
+    it('never hides a shown entry, even one the update strips of every category', async () => {
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+
+      const report = await run([edited(TESTWORT, stripCategories), fileOf(SAMPLEWORT)]);
+
+      expect(report.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
+    });
+
+    it('leaves the flag on an entry it does not update: unchanged, or edited without a mark', async () => {
+      await hide(TESTWORT);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const plain = await run(baseline());
+      expect(plain.updated).toEqual([]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const report = await run([
+        edited(TESTWORT, reword(121), { mark: false }),
+        edited(SAMPLEWORT, giveCategory),
+      ]);
+
+      expect(report.pending).toEqual([{ where: PATH, differs: ['description'] }]);
+      expect(report.updated).toEqual([SAMPLE_PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+      // Positive check beside the absence: the marked entry in the same run was shown.
+      expect(await shownOfEntry(SAMPLEWORT)).toBe(true);
+    });
   });
 
   it('refuses to run at all on a mark gone stale, because the guard fails it', async () => {
@@ -892,6 +976,29 @@ describe('the update path', () => {
     it.each(SITE_WORK)('$name', async ({ reason, setUp }) => {
       await setUp();
       await expectRefusedThenLanded(reason, { overwrite: true });
+    });
+  });
+
+  describe('keeps a hidden entry hidden while its update is refused, and shows it once the file overwrites', () => {
+    it.each(SITE_WORK)('$name', async ({ reason, setUp }) => {
+      await hide(TESTWORT);
+      await setUp();
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const refused = await run([edited(TESTWORT, reword(121)), fileOf(SAMPLEWORT)]);
+
+      expect(refused.refused).toHaveLength(1);
+      expect(refused.refused[0]).toMatchObject({ where: PATH, reason });
+      expect(refused.updated).toEqual([]);
+      expect(await shownOfEntry(TESTWORT)).toBe(false);
+
+      const landed = await run([
+        edited(TESTWORT, reword(121), { overwrite: true }),
+        fileOf(SAMPLEWORT),
+      ]);
+
+      expect(landed.updated).toEqual([PATH]);
+      expect(await shownOfEntry(TESTWORT)).toBe(true);
     });
   });
 
