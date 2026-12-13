@@ -8,7 +8,7 @@
 
 The props are typed in `types.ts`; the facts that file cannot carry are here and under "Props in detail".
 
-- **`label` is a visually hidden `<label>`**, not an `aria-label`, because Chrome's Issues panel flags an input no `<label>` names; `labelId` names a caller's own label instead, and then none is rendered.
+- **`label` is a visually hidden `<label>`**, not an `aria-label`, because Chrome's Issues panel flags an input no `<label>` names; `labelId` gives a caller's own visible label its target instead, and then no hidden one is rendered. Either way the input is also named by `label` as its `aria-label`, never `aria-labelledby`, because Firefox crashes when axe reads a name through it.
 - **The text is the caller's.** `onPick(value, option)` gets the typed row with `null`, and the caller changes the text: a field fills itself, a list empties its box.
 - **A `ComboboxOption` is keyed** by `key` when it has one, else by its bucket, heading, label and value. Two substitute suggestions can share all three (a compendium entry and the coven's copy of it), and only the ingredient's id tells them apart.
 - **Icons are `ReactNode`s the caller draws**; the box has no icon vocabulary. They are `aria-hidden`, outside the name.

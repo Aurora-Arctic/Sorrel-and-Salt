@@ -433,6 +433,9 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
                   enterKeyHint,
                   [SEARCH_TEXT_ATTRIBUTE]: searchText || undefined,
                   'aria-required': required || undefined,
+                  // Named by text, not `aria-labelledby`: Firefox crashes when axe reads a name through it.
+                  'aria-label': label,
+                  'aria-labelledby': undefined,
                   // One character wide of its own, so that the slot, not the
                   // browser's default of twenty, decides how wide the text is.
                   size: 1,
