@@ -39,6 +39,7 @@ import {
 } from './reference-fields';
 import { PanelHead, HowToCite, ReferenceDayField, ScholarlyField } from './reference-panel-parts';
 
+const EDIT_SOURCE_TITLE = 'Edit Source';
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
 // A fieldset running its own react-hook-form, as a <form> cannot nest in the ingredient's; opened
 // on a recorded source it edits that one (claude-docs/components/ingredient-form.md, "The new reference panel").
@@ -70,11 +71,11 @@ function EditSourcePanel({ editing, ...props }: EditSourcePanelProps): ReactElem
 
   if (defaults) return <PanelForm {...props} editing={editing} defaults={defaults} />;
   return (
-    <fieldset className="fieldset ingredient-form__panel" aria-labelledby={legendId}>
+    <fieldset className="fieldset ingredient-form__panel" aria-label={EDIT_SOURCE_TITLE}>
       <legend className="fieldset__legend" id={legendId}>
-        Edit Source
+        {EDIT_SOURCE_TITLE}
       </legend>
-      <PanelHead legend="Edit Source" onClose={props.onCancel}>
+      <PanelHead legend={EDIT_SOURCE_TITLE} onClose={props.onCancel}>
         {!isError && <output className="ingredient-form__panel-note">Loading the source…</output>}
       </PanelHead>
       {isError && (
@@ -178,7 +179,7 @@ function PanelForm({
         <fieldset
           ref={panel}
           className="fieldset ingredient-form__panel"
-          aria-labelledby={legendId}
+          aria-label={legend}
           aria-describedby={editing ? `${noteId} ${citeId}` : citeId}
           onKeyDown={onKeyDown}
         >

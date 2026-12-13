@@ -248,6 +248,16 @@ const Modal = ({
     pressedOutside.current = false;
   };
 
+  // Named by text where the name is plain text, not `aria-labelledby`: Firefox crashes when axe reads a
+  // name through it. A qualifier that is markup cannot be written out, so that dialog keeps the ids.
+  const richQualifier = qualifier != null && typeof qualifier !== 'string';
+  const titleText = typeof qualifier === 'string' && qualifier ? `${title}, ${qualifier}` : title;
+  const dialogName = eyebrow
+    ? `${eyebrow}, ${titleText}`
+    : destination
+      ? `${titleText} to ${destination}`
+      : titleText;
+
   const titleHeading = (
     <h2 id={titleId} className="modal-dialog__title" tabIndex={focusTitle ? -1 : undefined}>
       {title}
@@ -269,12 +279,16 @@ const Modal = ({
       className={cx('modal modal-dialog', size && `modal-dialog--${size}`, closing && 'is-closing')}
       // Focusable by script alone, for a dialog with no field to take the focus.
       tabIndex={-1}
-      aria-labelledby={(eyebrow
-        ? [eyebrowId, titleId]
-        : destination
-          ? [titleId, eyebrowId]
-          : [titleId]
-      ).join(' ')}
+      {...(richQualifier
+        ? {
+            'aria-labelledby': (eyebrow
+              ? [eyebrowId, titleId]
+              : destination
+                ? [titleId, eyebrowId]
+                : [titleId]
+            ).join(' '),
+          }
+        : { 'aria-label': dialogName })}
       onCancel={handleCancel}
       onMouseDown={handleMouseDown}
       onClick={handleClick}
@@ -348,7 +362,11 @@ const Modal = ({
           // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling body must take a Tab stop so a keyboard can scroll it
           tabIndex={readingBody ? 0 : undefined}
           role={readingBody ? 'region' : undefined}
-          aria-labelledby={readingBody ? titleId : undefined}
+          {...(readingBody
+            ? richQualifier
+              ? { 'aria-labelledby': titleId }
+              : { 'aria-label': titleText }
+            : {})}
         >
           <CloseGuardContext.Provider value={guard}>
             <HeaderSlotContext.Provider value={headerSlot}>

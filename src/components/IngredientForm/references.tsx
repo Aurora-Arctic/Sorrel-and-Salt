@@ -79,6 +79,8 @@ const referenceOptions = (data: ReferenceSuggestionsQuery): ReferenceOption[] =>
 const useReferenceSuggestions = (workspaceId: string | null, text: string, active: boolean) =>
   useLookup(ReferenceSuggestionsDocument, { workspaceId }, text, active, referenceOptions);
 
+const REFERENCES_TITLE = 'References';
+
 const LOCATOR_HINT =
   'Where in the source this ingredient is written about, so a reader can turn to it: a page, p. 112; pages, pp. 12–19; a chapter, chap. 13; an entry, under "Hecate". Cited in several places? Give them all here: pp. 12–19, 40; chap. 3. Leave it empty to cite the whole work.';
 
@@ -270,10 +272,10 @@ export function ReferencesField({
   };
 
   return (
-    <fieldset className="fieldset ingredient-form__list" aria-labelledby={legendId}>
+    <fieldset className="fieldset ingredient-form__list" aria-label={REFERENCES_TITLE}>
       <legend className="fieldset__legend field__label-row">
-        <span id={legendId}>References</span>
-        <InfoTip id={hintId} label="References">
+        <span id={legendId}>{REFERENCES_TITLE}</span>
+        <InfoTip id={hintId} label={REFERENCES_TITLE}>
           Where what this entry says comes from: a book, an article, a web page. Search for one
           already recorded, or choose New Reference at the end of the list to write one, and give a
           locator to point within it: p. 112, chap. 13.
