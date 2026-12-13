@@ -16,7 +16,7 @@ describe('SpellCardFrame', () => {
 
   it('names the card by the heading it is told', () => {
     render(
-      <SpellCardFrame labelledBy="t">
+      <SpellCardFrame label="Testing Charm">
         <h2 id="t">Testing Charm</h2>
       </SpellCardFrame>,
     );

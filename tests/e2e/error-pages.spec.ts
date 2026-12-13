@@ -2,6 +2,7 @@ import { test, expect } from './fixtures';
 import { assertNoAccessibilityViolations, assertNoSidewaysScroll } from './axe';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
+import { expectSiteLink } from './site-links';
 
 // Against the built server: the 404 page a signed-in visitor lands on,
 // with its way onward. The 500 boundary is covered by tests/app/error.test.tsx;
@@ -56,7 +57,7 @@ test('a signed-in visitor at an unknown address gets the 404 inside the shell', 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const banner = page.getByRole('banner');
-  await expect(page.getByRole('navigation', { name: 'Site' })).toBeVisible();
+  await expectSiteLink(page, 'Compendium');
   await expect(banner.getByRole('button', { name: 'Fixture Person' })).toBeVisible();
 });
 
@@ -78,5 +79,5 @@ test('a signed-out visitor at an unknown address gets a 404 in the public frame'
   const signIn = new URL(signInHref!, 'http://localhost');
   expect(signIn.pathname).toBe('/sign-in');
   expect(signIn.searchParams.get('next')).toBe('/nothing-here');
-  await expect(page.getByRole('navigation', { name: 'Site' })).toBeVisible();
+  await expectSiteLink(page, 'Compendium');
 });

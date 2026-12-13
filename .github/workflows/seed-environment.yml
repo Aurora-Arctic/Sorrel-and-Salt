@@ -44,12 +44,13 @@ permissions:
 jobs:
   seed:
     runs-on: ubuntu-26.04
-    # The same lock migrate.yml's caller takes in deploy.yml: concurrency
-    # groups are repository-wide, so a run started during a migration waits
-    # for it, and a deploy started during this run waits for this. Never
-    # cancelled: a run that has started finishes or rolls back whole.
+    # The same lock migrate.yml's caller takes in deploy.yml for this database
+    # (`migrate-production` or `migrate-staging`): a run started during a
+    # migration of it waits, and a deploy to it started during this run waits
+    # for this. Never cancelled: a run that has started finishes or rolls back
+    # whole.
     concurrency:
-      group: migrate
+      group: migrate-${{ inputs.environment == 'production' && 'production' || 'staging' }}
       cancel-in-progress: false
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

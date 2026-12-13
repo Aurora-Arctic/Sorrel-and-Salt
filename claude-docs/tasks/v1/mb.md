@@ -1045,3 +1045,20 @@ _Acceptance criteria:_
 - The disclaimer flow is split along what it proves, and every assertion the one test made, the four accessibility scans included, is still made by one of the resulting tests
 - The disclaimer flow's tests set no time limit of their own; the 60-second line is gone. The mail test's own limit in the same file is left as it is
 - The Playwright configuration's time limit and retry count are unchanged
+
+**MB.308 — The Help Editor Shows a Screenshot as an Empty Block** · 3h
+
+_Story:_ As a Keeper, I want the help editor to show a help entry's screenshot, so that I can edit its alt text and a save keeps it.
+
+Found on 2026-12-13 during MC.71. A help entry whose Body holds a screenshot shows an empty block in the Body editor at `/keepers/help`, so the screenshot's alt text cannot be edited, and a save may drop the image. Grimoire › Build a Spell is one such entry.
+
+Steps to reproduce:
+
+1. Sign in as a Keeper and open the help editor for Grimoire › Build a Spell.
+2. Look at the Body field where the screenshot sits: it shows an empty block, with no image and no alt text.
+
+_Acceptance criteria:_
+
+- The Body editor shows an image block for each screenshot in a help entry's body, with its alt text editable
+- Saving an entry with a screenshot, unchanged, leaves the body's image and alt text as they were
+- A regression test opens an entry with a screenshot, edits its alt text, saves, and finds the new alt text in the stored body

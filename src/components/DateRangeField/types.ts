@@ -10,8 +10,7 @@ export interface QuickPick {
 
 export interface DateRangeFieldProps {
   id: string;
-  /** The id of the label element, so the button reads "Minted, 1 Oct 2026 to 30 Oct 2026". */
-  labelledBy: string;
+  /** The visible label's words, so the button reads "Minted 1 Oct 2026 to 30 Oct 2026". */
   label: string;
   from: string;
   to: string;

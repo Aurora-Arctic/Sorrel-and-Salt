@@ -1,14 +1,7 @@
 import type { Locator } from '@playwright/test';
+import { chooseChip } from './stories/coven-ingredients';
 
-/**
- * Picks a mode in a keeper support dialog's Send As chip: opens its menu, then clicks the option's label, since the
- * native radio is drawn invisible. The dialog opens on Internal Note.
- */
+/** Picks a mode in a keeper support dialog's Send As chip. The dialog opens on Internal Note. */
 export async function sendAs(dialog: Locator, mode: 'Reply' | 'Internal Note'): Promise<void> {
-  const group = dialog.getByRole('group', { name: 'Send As' });
-  await group.locator('summary').click();
-  await group
-    .getByRole('radio', { name: mode })
-    .locator('xpath=ancestor::label[1]')
-    .click({ position: { x: 10, y: 10 } });
+  await chooseChip(dialog.getByRole('group', { name: 'Send As' }), mode);
 }

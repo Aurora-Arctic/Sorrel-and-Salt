@@ -8,7 +8,7 @@ import {
   CalendarIcon,
   parseDay,
 } from '../DateField/calendar';
-import { dayCount, shortDayWords as shortWords } from '../DateField/day';
+import { dayCount, rangeWords } from '../DateField/day';
 import { localIsoDay } from '../../lib/utc';
 import { dayPickerModule } from '../DateField/lazy-day-picker';
 import { CalendarPanel, dayBounds, useDayPopover } from '../DateField/popover';
@@ -33,22 +33,12 @@ const HINT = {
 const daysSelected = (days: number) => `${days} ${days === 1 ? 'day' : 'days'} selected`;
 
 function RangeText({ from, to, placeholder }: DayRange & { placeholder: string }): ReactElement {
-  if (from && to && from === to) return <>{shortWords(from)}</>;
-  if (from && to)
-    return (
-      <>
-        {/* "to" is shown, not a dash, so the name holds the visible text and is read in words (WCAG 2.5.3). */}
-        {shortWords(from)} to {shortWords(to)}
-      </>
-    );
-  if (from) return <>From {shortWords(from)}</>;
-  if (to) return <>To {shortWords(to)}</>;
-  return <span className="date-range-field__placeholder">{placeholder}</span>;
+  if (!from && !to) return <span className="date-range-field__placeholder">{placeholder}</span>;
+  return <>{rangeWords(from, to, placeholder)}</>;
 }
 
 export default function DateRangeField({
   id,
-  labelledBy,
   label,
   from,
   to,
@@ -137,8 +127,8 @@ export default function DateRangeField({
         id={id}
         type="button"
         className="input date-range-field__button"
-        // The label, then the range's words: the button itself would be named by its own <label>.
-        aria-labelledby={`${labelledBy} ${id}-text`}
+        // Named by text, not `aria-labelledby`: Firefox crashes when axe reads a name through it.
+        aria-label={`${label} ${rangeWords(from, to, placeholder)}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
@@ -151,7 +141,7 @@ export default function DateRangeField({
           setOpen(!open);
         }}
       >
-        <span id={`${id}-text`} className="date-range-field__text">
+        <span className="date-range-field__text">
           <RangeText from={from} to={to} placeholder={placeholder} />
         </span>
         <CalendarIcon />

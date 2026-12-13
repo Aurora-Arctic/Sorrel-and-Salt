@@ -34,7 +34,12 @@ async function drawings(page: Page): Promise<Record<'sorrel' | 'salt', Box>> {
 for (const width of [DESKTOP_WIDTH, PHONE_WIDTH]) {
   test(`the drawings sit as they do on the Ingredients list, on an ingredient's page and a spell's, at ${width} wide`, async ({
     page,
+    isMobile,
   }) => {
+    test.skip(
+      isMobile,
+      'The placements are measured at fixed desktop and phone widths, and a phone project sets its own layout',
+    );
     await page.setViewportSize({ width, height: 800 });
     const coven = await seedCoven(page, 'Fixture Coven Backdrop', 'backdrop.test', {
       A: 'owner',

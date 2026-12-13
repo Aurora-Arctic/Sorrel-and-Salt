@@ -23,7 +23,7 @@ GitHub refuses a comment over 65,536 characters. Details over 40,000 characters,
 
 ## Single-result and sectioned comments
 
-A **single-result** comment reports one check: each `checks.yml` leg, gitflow, the migrate and deploy steps, and the audit. `success-mode: minimize` resolves an earlier failure comment when the check passes and otherwise posts nothing; `comment` always posts. A merge-queue caller posts only failures.
+A **single-result** comment reports one check: each `checks.yml` leg, gitflow, the migrate and deploy steps, the audit, and the CodeQL scan (claude-docs/ci/security.md). `success-mode: minimize` resolves an earlier failure comment when the check passes and otherwise posts nothing; `comment` always posts. A merge-queue caller posts only failures.
 
 A **sectioned** comment is shared by several jobs. There are two, each with a table of its sections and, below it, a block for each section that has details or a log. Each comment's last section (Coverage, or Coverage and Slowest Files) is a **final** section (`final: true` in the layout, `LAYOUTS` in `pr-comment.cjs`): it has no row in the table, its summary line heads its own block, and that block comes after every other section's, whichever job writes first. Until its job writes, it is the one line "<label> has not run yet." (or "<label> was skipped."), because with no row nothing else would show that it is still to come. Its status still counts toward the heading's.
 

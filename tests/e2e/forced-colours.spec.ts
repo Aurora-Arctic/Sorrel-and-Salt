@@ -134,6 +134,7 @@ async function seedSourcedEntry(author: string, name: string) {
 
 test.describe('under forced colours', () => {
   test.use({ forcedColors: 'active' });
+  test.skip(({ browserName }) => browserName === 'webkit', 'WebKit ignores forcedColors');
   // Each test walks many screens, and a failing soft check waits out its own two seconds.
   test.describe.configure({ timeout: 90_000 });
 

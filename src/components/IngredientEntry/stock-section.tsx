@@ -44,11 +44,11 @@ export default function StockSection({
   };
 
   return (
-    <section id="stock" className="ingredient-entry__section" aria-labelledby="stock-heading">
+    <section id="stock" className="ingredient-entry__section" aria-label="Stock">
       {/* The head and the shelf, spaced as one stack, in no box. */}
       <div className="ingredient-entry__stock-panel">
         <div className="ingredient-entry__stock-head">
-          <h2 id="stock-heading">Stock</h2>
+          <h2>Stock</h2>
           {stock.mayEdit && (
             // In the head's own icon wrapper, as EditPencil is, so the button is the
             // heading pencils' size wherever that is set.

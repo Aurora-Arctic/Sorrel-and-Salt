@@ -190,7 +190,7 @@ export default function SpellPreview(props: SpellPreviewProps): ReactElement {
       <dialog
         ref={pane}
         className="spell-preview"
-        aria-labelledby={titleId}
+        aria-label={title}
         onCancel={(event) => {
           event.preventDefault();
           close();

@@ -28,7 +28,7 @@ export default function DateField({
   max,
   min,
   disabled,
-  labelledBy,
+  label,
   ...aria
 }: DateFieldProps): ReactElement {
   const { panelId, panel, open, setOpen, floating, picker, closeAndFocus } = useDayPopover(id);
@@ -42,8 +42,8 @@ export default function DateField({
         id={id}
         type="button"
         className="input date-field__button"
-        // The label, then the day's words: the button itself would be named by its own <label>.
-        aria-labelledby={`${labelledBy} ${id}-text`}
+        // Named by text, not `aria-labelledby`: Firefox crashes when axe reads a name through it.
+        aria-label={`${label} ${selected ? dayWords(value) : 'Choose a day'}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
@@ -52,9 +52,7 @@ export default function DateField({
         {...preloadOnIntent(dayPickerModule)}
         onClick={() => setOpen(!open)}
       >
-        <span id={`${id}-text`} className="date-field__text">
-          {selected ? dayWords(value) : 'Choose a day'}
-        </span>
+        <span className="date-field__text">{selected ? dayWords(value) : 'Choose a day'}</span>
         <CalendarIcon />
       </button>
       {open && (

@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
+import { siteLink } from './site-links';
 import { signInAs } from './session';
 import { holdServerAnswers } from './hold-server-answers';
 import type { Press } from './types';
@@ -40,10 +41,17 @@ for (const [index, { name, presses }] of destinations.entries()) {
     expect((await page.goto('/keepers'))?.status()).toBe(200);
     const server = await holdServerAnswers(page, { prefetch: 'hold' });
     for (const [step, { nav, link }] of presses.entries()) {
-      const area = nav ? page.getByRole('navigation', { name: nav }) : page.getByRole('main');
       const last = step === presses.length - 1;
+      // A phone folds the Site nav into the menu, which siteLink opens.
+      const target =
+        nav === 'Site'
+          ? await siteLink(page, link)
+          : (nav ? page.getByRole('navigation', { name: nav }) : page.getByRole('main')).getByRole(
+              'link',
+              { name: link, exact: true },
+            );
       if (last) server.hold();
-      await area.getByRole('link', { name: link, exact: true }).click();
+      await target.click();
       // The page in between arrives in full before the next press: its own heading, and no wait.
       if (!last) await expect(page.getByRole('heading', { level: 1, name: link })).toBeVisible();
     }

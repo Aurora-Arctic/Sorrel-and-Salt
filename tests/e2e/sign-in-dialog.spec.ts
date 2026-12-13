@@ -61,11 +61,14 @@ const clickInPlace = async (page: Page, target: Locator) => {
 test.describe('the sign-in dialog', () => {
   test('opens over a public page from the bar, passes axe in both themes, and Close, Escape and a click outside each leave the page as it was, and a new email account stays on it, told to check its inbox', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'Mouse wheel is not supported in mobile WebKit');
     await page.goto('/help/glossary?x=1');
     await page.mouse.wheel(0, 400);
-    // The wheel scrolls in a later frame; a reading before it would compare 0 with 0 and prove nothing.
-    await page.waitForFunction(() => window.scrollY > 0);
+    // The wheel scrolls in a later frame, and the root scrolls smoothly, so a reading before the wheel's whole
+    // distance is in would compare a point mid-scroll with the end of it (WebKit read 279, then 400).
+    await page.waitForFunction((distance) => window.scrollY === distance, 400);
     const at = await scrolled(page);
     const signIn = page.getByRole('banner').getByRole('link', { name: 'Sign In' });
     const dialog = page.getByRole('dialog', { name: 'Sign In' });
@@ -128,7 +131,9 @@ test.describe('the sign-in dialog', () => {
 
   test('a signed-out invitation offers Create Account and Sign In as equal choices, and either brings the visitor back to press Accept Invitation', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'The two choices stack on a phone, so they share no row');
     const main = page.getByRole('main');
     // A verification link refused on its way back, opened in a browser with no session: an error above the choices, never the code.
     await page.goto(`${INVITATION}?error=TOKEN_EXPIRED`);

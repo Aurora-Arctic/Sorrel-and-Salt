@@ -148,9 +148,7 @@ export default function PageNav({
               <span className="page-nav__group" id={`${groupId}-${at}`}>
                 {pending ? <SkeletonText>{item.label}</SkeletonText> : item.label}
               </span>
-              <ul aria-labelledby={`${groupId}-${at}`}>
-                {item.entries.map((entry) => link(entry, false))}
-              </ul>
+              <ul aria-label={item.label}>{item.entries.map((entry) => link(entry, false))}</ul>
             </li>
           ),
         )}

@@ -319,10 +319,10 @@ services:
     # fetching the package; `ipc: host` is Playwright's own Docker advice for
     # Chromium, which can run out of shared memory without it.
     profiles: ['audit']
-    image: mcr.microsoft.com/playwright:v1.64.0-noble
+    image: mcr.microsoft.com/playwright:v1.65.0-noble
     init: true
     ipc: host
-    command: ['npx', '-y', 'playwright@1.64.0', 'run-server', '--host', '0.0.0.0', '--port', '4444']
+    command: ['npx', '-y', 'playwright@1.65.0', 'run-server', '--host', '0.0.0.0', '--port', '4444']
 
   lighthouse-chrome:
     # A Chromium with an open DevTools port, for `npm run lighthouse:seo` from
@@ -340,7 +340,7 @@ services:
     # both are bind-mounted, as `playwright-entrypoint.sh` is, so an edit needs
     # no image build.
     profiles: ['audit']
-    image: mcr.microsoft.com/playwright:v1.64.0-noble
+    image: mcr.microsoft.com/playwright:v1.65.0-noble
     init: true
     ipc: host
     volumes:

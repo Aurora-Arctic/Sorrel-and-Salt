@@ -11,6 +11,7 @@ import type { SpellStepValue } from '../SpellBuilder/steps/types';
 import {
   CATEGORY_MATCH_ID,
   CORRESPONDENCES_ID,
+  CORRESPONDENCES_TITLE,
   CORRESPONDENCES_TITLE_ID,
   INVENTORY_ID,
 } from './sections';
@@ -61,13 +62,9 @@ export default function SpellRecipeAside({
         <section
           id={CORRESPONDENCES_ID}
           className="spell-recipe__correspondences"
-          aria-labelledby={CORRESPONDENCES_TITLE_ID}
+          aria-label={CORRESPONDENCES_TITLE}
         >
-          <CorrespondenceBlock
-            block={{ id: CORRESPONDENCES_TITLE_ID, labelledBy: CORRESPONDENCES_TITLE_ID }}
-            rows={rows}
-            level={2}
-          />
+          <CorrespondenceBlock block={{ id: CORRESPONDENCES_TITLE_ID }} rows={rows} level={2} />
         </section>
       )}
     </>

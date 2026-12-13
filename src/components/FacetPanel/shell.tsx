@@ -25,6 +25,8 @@ import { FacetCount } from './facet-count';
 import type { FacetShellProps } from './types';
 import { cx } from '@/lib/class-names';
 
+const FILTERS_TITLE = 'Filters';
+
 // The Filters button and the panel it opens, a native `<dialog>`: `show()` from the tablet width
 // up, `showModal()` below it. Before the script it is drawn inline and open, and every control
 // submits through the GET form (claude-docs/components/facet-panel.md).
@@ -225,7 +227,7 @@ export function FacetShell({
         )}
         tabIndex={-1}
         data-tip-boundary=""
-        aria-labelledby={titleId}
+        aria-label={FILTERS_TITLE}
         open={!hydrated}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -243,7 +245,7 @@ export function FacetShell({
             <div className="facet-panel__pad">
               <div className="facet-panel__head">
                 <h2 id={titleId} className="facet-panel__title">
-                  Filters
+                  {FILTERS_TITLE}
                 </h2>
                 <CloseButton className="facet-panel__phone-only" onClick={dismiss} />
               </div>

@@ -134,7 +134,8 @@ export interface ConfirmLayer {
 
 export interface ConfirmOverlayProps {
   question?: ReactNode;
-  labelledBy?: string;
+  /** The question's words as plain text, for a question that is markup. A string `question` needs none. */
+  name?: string;
   /** The safe answer, Cancel or Keep Editing: it takes the focus when the question comes and on each flash. Never the destructive one. */
   safe: RefObject<HTMLElement | null>;
   flashes?: number;

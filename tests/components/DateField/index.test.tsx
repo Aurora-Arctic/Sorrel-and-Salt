@@ -26,7 +26,7 @@ function Harness({
       <span id="label">Date</span>
       <DateField
         id="d"
-        labelledBy="label"
+        label="Date"
         value={value}
         max={max ?? undefined}
         min={min}
@@ -55,7 +55,7 @@ describe('DateField', () => {
         <label id="shell-label" htmlFor="shelled">
           Expires On
         </label>
-        <DateField id="shelled" labelledBy="shell-label" value="2026-11-02" onChange={() => {}} />
+        <DateField id="shelled" label="Expires On" value="2026-11-02" onChange={() => {}} />
       </>,
     );
     expect(screen.getByRole('button', { name: 'Expires On 2 November 2026' })).toBeInTheDocument();

@@ -57,9 +57,9 @@ export default function SourcingScore({
   sourcing,
   headingLevel = 4,
 }: SourcingScoreProps): ReactElement {
-  const heading = useId();
   const tip = useId();
   const Heading = `h${headingLevel}` as const;
+  const title = `Sourcing Score: ${sourcing.score}`;
 
   const gained = sourcing.facts.reduce((sum, { points }) => sum + Math.max(points, 0), 0);
   const cost = sourcing.facts.reduce((sum, { points }) => sum - Math.min(points, 0), 0);
@@ -68,11 +68,9 @@ export default function SourcingScore({
   const costShare = Math.min(cost, MAXIMUM - gainShare);
 
   return (
-    <section aria-labelledby={heading} className="sourcing-score">
+    <section aria-label={title} className="sourcing-score">
       <div className="sourcing-score__head">
-        <Heading id={heading} className="sourcing-score__heading">
-          Sourcing Score: {sourcing.score}
-        </Heading>
+        <Heading className="sourcing-score__heading">{title}</Heading>
         <InfoTip id={tip} label="Sourcing Score">
           {TIP}
         </InfoTip>

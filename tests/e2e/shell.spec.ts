@@ -344,7 +344,12 @@ test('at a tablet width, More stays More and carries the current page when its t
 // from Forms would overflow on Compendium.
 test('at a tablet width, a navigation fits the row afresh for the new current tab', async ({
   page,
+  browserName,
 }) => {
+  test.skip(
+    browserName !== 'chromium',
+    "The width where Forms and Compendium fit different counts is Chromium's font metrics; Firefox and WebKit fit four tabs on both",
+  );
   await signInAgainAs(page, users.admin.id);
   // From about 774px to 780px in Chromium, the bolder current tab tips the count.
   await page.setViewportSize({ width: PURPOSE_WIDTHS.shellTabs, height: 800 });

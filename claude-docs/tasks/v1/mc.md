@@ -582,6 +582,9 @@ _Acceptance criteria:_
 - The R6 and R7 rule texts are added to `.claude/rules/testing.md`, "Process".
 - The 14 unknown e2e tests and 11 unknown stories are traced once each, and each is fixed or recorded with its cause.
 - The owner runs the two audit suites once; every failure left is listed with its cause.
+- The Vercel CLI is on a release whose `alias remove` takes `--confirm-name`, and `.github/workflows/deploy.yml` passes it.
+- The overrides under `vercel` in `package.json` lift each vulnerable transitive package of the Vercel CLI to a patched release within the major version it already asks for, and `npm ls --package-lock-only --all` shows no invalid entry that `staging` does not show.
+- Every advisory `npm audit` still reports is listed in `claude-docs/ci/README.md` with the package, the path that reaches it, and why it stays open.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.33 — Carry The Share Image On Every Public Page** · 2h
@@ -2230,6 +2233,67 @@ _Acceptance criteria:_
 - A Curator and an account with no site role are refused by the draft mutation when they send a document's id directly
 - An e2e spec signs in as a Keeper, changes a lede, publishes, and finds the new lede on the public page, and finds the old lede there before publishing
 - The loading skeleton draws the one form, and `claude-docs/components/document-editor.md` and the Keeper help guide **Editing Site Documents** say how a title and lede are drafted and published
+
+**MC.86 — Triage The Code Scanning Alerts On Staging** · 3h
+
+_Story:_ As the site's owner, I want every open code scanning alert on `staging` either fixed or dismissed with a written reason, so that a new alert stands out and is not lost among old ones.
+
+CodeQL, the static analyser MC.45 added to CI, uploads its findings to the repository's Security tab. The scan of `staging` lists 22 open alerts; `main` has none. 18 are in test code, one is in a CI script and three are in `src/`. A first reading found two real but small faults: a check that treats any URL _containing_ `wikipedia.org` as a Wikipedia source (`src/modules/ingredients/schema/sourcing-weights.ts`), and a PR-comment table cell that escapes `|` but not backslashes (`.github/scripts/lib/pr-comment.cjs`). The SHA-1 alert in `src/lib/breached-password.ts` reads as a false positive, because the breached-password range lookup only accepts SHA-1.
+
+_Acceptance criteria:_
+
+- Every one of the 22 alerts is read and classed as a real fault, a false positive or test-only
+- A real fault in `src/` or `.github/scripts/` is fixed, with a test that fails before the fix
+- The Wikipedia check matches on the URL's host, so a URL whose path contains `wikipedia.org` does not count as a Wikipedia source
+- A PR-comment table cell holding a backslash or `|` renders as one cell
+- Every alert not fixed is dismissed on GitHub with a reason (false positive, used in tests, or won't fix) and a one-line comment saying why
+- After the PR merges to `staging`, the next scan of `staging` lists no open alert that was not dismissed
+- `claude-docs/` names where code scanning alerts are read and how one is dismissed, written once
+
+**MC.87 — Hand 35 Help Entries Back to the Seed** · 4h
+
+_Story:_ As a Keeper, I want the deploy to rewrite the help entries a sub-page reorder marked as edited, so that the live help holds the repository's text, including the screenshot alt text the editor cannot reach.
+
+The help seed (`src/db/seed/help.ts`) restates a row only while nobody but the bootstrap user has created or edited it (`touched()`, `src/db/seed/bootstrap-admin.ts`). On staging and production, 35 entries kept their old text after MC.75 deployed, because a Keeper action had already stamped them as edited; saving a guide's sub-page order rewrites every child row as the Keeper (`src/modules/help/services/help-writes.ts`). A Keeper then hand-edited 34 of them during MC.71. The 35th, Build a Spell, cannot be fixed by hand, because the help editor shows its screenshot as an empty block (MB.308).
+
+_Acceptance criteria:_
+
+- The owner has run a read-only query on staging and production for the 35 rows, and none is deleted or created by anyone but the bootstrap user, or the migration leaves those rows out
+- No live row's position, parent or search terms differ from the help list's, or the owner has chosen to let the seed overwrite them
+- An add-only migration sets `created_by` and `updated_by` to the bootstrap user on the 35 live rows, found by `seed_key`, and changes no text
+- The pull request changes a path the deploy's `seed-changed` job watches, with a real change, so the deploy runs the help seed
+- A db test seeds a help row, stamps it as edited by a person, applies the migration's update, re-runs `seedHelpEntries`, and finds the list's text on the row; a row a person deleted stays deleted
+- `claude-docs/design-decisions/support.md`, "The help seed", says that saving a guide's sub-page order marks every child as edited by a person, and how a migration hands rows back to the seed
+
+**MC.88 — Bring Two Bold Passages From the Live Privacy Policy Into the Repository** · 0.25h
+
+_Story:_ As the site's owner, I want `documents/privacy.md` to match the live Privacy Policy, so that the repository holds the text readers see.
+
+Production's live Privacy Policy, and the drafts saved on staging and production, set two passages in bold that `documents/privacy.md` has as plain text. The site never rewrites a document that already has a published version, so this change reaches no live site; it keeps the repository in step.
+
+_Acceptance criteria:_
+
+- Under **Support Requests**, the sentence "A request sent from an error page also keeps the reference that page showed and the error's name and message (its error details)." is bold, full stop included
+- Under **How Long It Is Kept**, the words "error details," are bold, comma included
+- `git diff documents/privacy.md` shows only those two lines changed, and only by the added `**` markers
+
+**MC.89 — A Deploy Waits Only For Migrations On Its Own Database** · 2h
+
+_Story:_ As the site's owner, I want a deploy to wait only for a migration or seed run on the database it targets, and to seed what an earlier run missed, so that a staging deploy never delays or cancels a production deploy and no seed change is skipped.
+
+The `migrate` job in `.github/workflows/deploy.yml` and the job in `.github/workflows/seed-environment.yml` share one repository-wide concurrency group (a lock: GitHub runs one job per group at a time), named `migrate`. Production, staging, and each hotfix preview migrate separate databases, so the shared lock only makes them wait on each other. GitHub also keeps one waiting job per group, so a third run can cancel a waiting production migrate. The task names the group after the target database.
+
+The same waiting rule skips a seed. A deploy run that waits behind another is cancelled when a newer merge arrives, and the `seed-changed` job of the newer run compares only against the push's previous commit, which is the cancelled merge. Seed changes in the cancelled merge are then never seeded. The task compares against the last commit that deployed instead.
+
+_Acceptance criteria:_
+
+- In `deploy.yml`, the `migrate` job's group names the database it migrates (production, staging, or the hotfix preview's own), so two runs share a group only when they migrate the same database
+- In `seed-environment.yml`, the job takes the same group a deploy to that database takes, so a manual seed and a migration on one database still never run together
+- `cancel-in-progress` stays `false` on both
+- The workflow-level `deploy-<branch>` lock is unchanged
+- On a push, `seed-changed` compares the pushed commit against the commit of the last deploy run on that branch that succeeded, so seed changes in a cancelled or failed run are seeded by the next run
+- When no such run can be found or its commit is not in the clone, `seed-changed` seeds
+- `claude-docs/ci/deploy.md` and the comments in both workflows say the lock is per database and what the seed check compares against
 
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 

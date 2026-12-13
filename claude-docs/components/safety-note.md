@@ -18,7 +18,7 @@ This directory owns safety presentation for the whole project; the card, the ent
 - **`compact`** is a small block for a crowded place (the spell builder's open step): the Caution heading is body-sized ink and runs on in the line with the notes.
 - **`footnote`** is a line after the notes, inside the caution, for a consumer that shows no forms (the details modal names the forms that carry their own). With it, the caution shows even with no notes.
 - **`level`** is the Caution heading's level, 2 to 6, one below the heading it sits under; 3 if unset.
-- **A region named by its visible heading**: a `<section>` with `aria-labelledby` pointing at its Caution heading.
+- **A region named by its visible heading**: a `<section>` whose `aria-label` is the Caution heading's own words, since an `aria-labelledby` name crashed Firefox during the accessibility scan.
 - **Text, not a control.** Nothing takes focus. The meaning never rests on colour: the note carries its Caution heading, and the mark the word Toxic.
 
 ### Styling

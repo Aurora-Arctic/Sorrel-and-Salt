@@ -6,6 +6,8 @@ import { workspaceRoleLabel } from '../MemberList/roles';
 import CovenAccessPanel from './coven-access-panel';
 import type { MemberDetailProps } from './types';
 
+const MEMBERSHIP_TITLE = 'Membership';
+
 // The body of the modal over `/coven/[slug]/members` on a member: the row's facts, and for a steward the role change,
 // the pause on their access to the coven and their removal (claude-docs/components/member-detail.md). Laid out as the
 // user modal is, on its classes; render-only, the page deciding what the viewer may do.
@@ -21,9 +23,9 @@ const MemberDetail = ({
 }: MemberDetailProps): ReactElement => (
   <div className="user-detail">
     {/* One level below the modal's own title, an h2. */}
-    <section aria-labelledby="member-detail-membership" className="user-detail__section">
+    <section aria-label={MEMBERSHIP_TITLE} className="user-detail__section">
       <h3 id="member-detail-membership" className="user-detail__title">
-        Membership
+        {MEMBERSHIP_TITLE}
       </h3>
       {/* The address is the heading's, under the name, so it is not repeated. */}
       <dl className="user-detail__facts">

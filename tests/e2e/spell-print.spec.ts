@@ -18,7 +18,9 @@ test.beforeAll(async () => {
 
 test('a viewer prints a one-page recipe with the summary beside the steps and no controls', async ({
   page,
+  browserName,
 }) => {
+  test.skip(browserName !== 'chromium', 'page.pdf() is headless Chromium only');
   const coven = await seedCoven(page, 'Fixture Coven Print', 'spell-print.test', {
     A: 'owner',
     C: 'viewer',
@@ -189,7 +191,9 @@ test('the printed recipe names the coven with no line under it, leads with the i
 
 test('the printed recipe is an A4 sheet on white with no drawings, its note ruled the width of the facts and a step note at the body size', async ({
   page,
+  browserName,
 }) => {
+  test.skip(browserName !== 'chromium', 'page.pdf() is headless Chromium only');
   const coven = await seedCoven(page, 'Fixture Coven Sheet', 'spell-print-sheet.test', {
     A: 'owner',
   });

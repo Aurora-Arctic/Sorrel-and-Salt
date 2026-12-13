@@ -5,6 +5,7 @@ import { recreateE2eDatabase } from './database';
 import { HELP, SCREENSHOT_ALT, STAFF_WORD, helpRowState, seedHelpArticles } from './help-articles';
 import { signInAs } from './session';
 import { DESKTOP_WIDTH, PHONE_WIDTH } from './breakpoints';
+import { sectionNavLink } from './site-links';
 
 // The public help pages, the staff help pages and the help search against the built server (DESIGN.md §10, "Help and
 // FAQ articles"). A sub page has one address, under its parent's; a row answers only at its audience's address.
@@ -151,11 +152,7 @@ test.describe('the staff help pages', () => {
     await signInAs(page, 'f@help-pages-flow.test', ['discord'], 'curator');
 
     await page.goto('/curator');
-    await page
-      .getByRole('navigation', { name: 'Curator' })
-      .getByRole('link', { name: 'Staff Help' })
-      .first()
-      .click();
+    await (await sectionNavLink(page, 'Curator', 'Staff Help')).click();
     await expect(page).toHaveURL(/\/help\/staff$/);
     await expect(page.getByRole('link', { name: new RegExp(HELP.curation.title) })).toHaveAttribute(
       'href',
@@ -199,7 +196,7 @@ test.describe('the staff help pages', () => {
     await signInAs(page, 'e@help-pages-flow.test', ['discord'], 'admin');
 
     await page.goto('/keepers');
-    await page.locator('a[href="/help/staff"]').first().click();
+    await (await sectionNavLink(page, 'Keepers', 'Staff Help')).click();
     await expect(page).toHaveURL(/\/help\/staff$/);
     await expect(page.getByRole('link', { name: new RegExp(HELP.keeper.title) })).toHaveAttribute(
       'href',

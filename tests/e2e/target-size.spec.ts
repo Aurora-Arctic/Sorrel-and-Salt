@@ -10,6 +10,8 @@ import { DESKTOP_WIDTH, PHONE_WIDTH } from './breakpoints';
 // "Edited" line is measured by card-click.spec.ts.
 
 const MIN = 24;
+// Firefox lays a 24px control out as 23.99997px; a hundredth of a pixel is not a smaller target.
+const ROUNDING = 0.01;
 
 async function boxOf(
   control: Locator,
@@ -22,8 +24,8 @@ async function boxOf(
 
 async function expectAtLeast24(control: Locator, label: string): Promise<void> {
   const box = await boxOf(control);
-  expect(box.width, `${label} width`).toBeGreaterThanOrEqual(MIN);
-  expect(box.height, `${label} height`).toBeGreaterThanOrEqual(MIN);
+  expect(box.width, `${label} width`).toBeGreaterThanOrEqual(MIN - ROUNDING);
+  expect(box.height, `${label} height`).toBeGreaterThanOrEqual(MIN - ROUNDING);
 }
 
 /** Where typed text starts in the box, from the start edge: its border and inline-start padding. */
@@ -87,7 +89,7 @@ test('on a phone, the date range quick picks are at least 24 tall, with a gap be
   const boxes = [];
   for (const name of names) {
     const box = await boxOf(minted.getByRole('button', { name, exact: true }));
-    expect(box.height, `${name} height`).toBeGreaterThanOrEqual(MIN);
+    expect(box.height, `${name} height`).toBeGreaterThanOrEqual(MIN - ROUNDING);
     boxes.push({ name, ...box });
   }
   // Neighbours do not touch: each pick ends before the next begins, across or down.

@@ -242,6 +242,17 @@ const SearchPane = ({
   </>
 );
 
+const paneNameOf = (pane: HelpOutlineProps['pane']): string =>
+  pane.kind === 'guide'
+    ? pane.guide.title
+    : pane.kind === 'faq'
+      ? 'FAQ'
+      : pane.kind === 'glossary'
+        ? 'Glossary'
+        : pane.kind === 'search'
+          ? 'Search Results'
+          : 'No Matches';
+
 const HelpOutline = ({ filter, guides, others, order, pane }: HelpOutlineProps): ReactElement => (
   <ListFrame>
     <HelpOutlineFilterRow filter={filter} />
@@ -253,7 +264,7 @@ const HelpOutline = ({ filter, guides, others, order, pane }: HelpOutlineProps):
           others={others}
           select={pane.kind !== 'search'}
         />
-        <section className="help-outline__pane" aria-labelledby="help-outline-pane">
+        <section className="help-outline__pane" aria-label={paneNameOf(pane)}>
           {pane.kind === 'guide' && <GuidePane guide={pane.guide} />}
           {pane.kind === 'faq' && (
             <FaqPane rows={pane.rows} order={pane.order} address={pane.address} />
