@@ -1146,7 +1146,12 @@ test('No Form lists the entries with no form, counts them, and lives in the addr
 
 test('the Sourcing Score heading sorts lowest first, then highest first, and each row shows the score its edit dialog does', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(
+    isMobile,
+    'The table turns into stacked cards on a phone and its column headings are hidden',
+  );
   await signInAs(page, 'sort-admin@admin-compendium.test', ['discord'], 'admin');
   await page.goto('/curator/compendium');
   const nameHead = page.getByRole('columnheader', { name: /^Name/ });

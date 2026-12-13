@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures';
 import { recreateE2eDatabase } from './database';
 import { signInAs } from './session';
+import { expectSiteLink } from './site-links';
 import { DESKTOP_WIDTH } from './breakpoints';
 
 // The chrome round the public compendium, for what no story walks: it is in the HTML with no script, a
@@ -29,7 +30,8 @@ test.describe('without script', () => {
       'href',
       '#main',
     );
-    await expect(page.getByRole('navigation', { name: 'Site' })).toBeVisible();
+    // Attached, not visible: a phone's bar folds the nav away with CSS.
+    await expect(page.getByRole('navigation', { name: 'Site' })).toBeAttached();
     // The skip link's target is an empty span; the wrapper after it holds the layout's main.
     await expect(page.locator('span#main[tabindex="-1"] + .app-shell__main main')).toBeVisible();
   });
@@ -41,9 +43,7 @@ test('a signed-in request gets the application shell from the same layout', asyn
 
   await expect(page).toHaveURL(/\/compendium$/);
   await expect(page.getByRole('link', { name: 'Sign In' })).toHaveCount(0);
-  await expect(
-    page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Compendium' }),
-  ).toBeVisible();
+  await expectSiteLink(page, 'Compendium');
   // The shell's #main is the skip link's empty target; the wrapper after it holds the layout's main.
   await expect(page.locator('span#main[tabindex="-1"] + .app-shell__main main')).toBeVisible();
 });
@@ -75,9 +75,7 @@ for (const route of [
   }) => {
     await page.goto(route);
 
-    await expect(
-      page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Compendium' }),
-    ).toBeVisible();
+    await expectSiteLink(page, 'Compendium');
     await expect(page.getByRole('main')).toHaveCount(1);
   });
 }

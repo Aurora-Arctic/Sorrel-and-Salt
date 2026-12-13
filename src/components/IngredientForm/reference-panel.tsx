@@ -40,6 +40,7 @@ import {
 } from './reference-fields';
 import { PanelHead, HowToCite, ReferenceDayField, ScholarlyField } from './reference-panel-parts';
 
+const EDIT_SOURCE_TITLE = 'Edit Source';
 export const REFERENCE_NOT_SAVED = notDone('The reference', 'saved');
 
 // The citation sub-form: a new source written to this coven without leaving the ingredient form.
@@ -73,11 +74,11 @@ function EditSourcePanel({ editing, ...props }: EditSourcePanelProps): ReactElem
 
   if (defaults) return <PanelForm {...props} editing={editing} defaults={defaults} />;
   return (
-    <fieldset className="fieldset ingredient-form__panel" aria-labelledby={legendId}>
+    <fieldset className="fieldset ingredient-form__panel" aria-label={EDIT_SOURCE_TITLE}>
       <legend className="fieldset__legend" id={legendId}>
-        Edit Source
+        {EDIT_SOURCE_TITLE}
       </legend>
-      <PanelHead legend="Edit Source" onClose={props.onCancel}>
+      <PanelHead legend={EDIT_SOURCE_TITLE} onClose={props.onCancel}>
         {!isError && <output className="ingredient-form__panel-note">Loading the source…</output>}
       </PanelHead>
       {isError && (
@@ -188,7 +189,7 @@ function PanelForm({
         <fieldset
           ref={panel}
           className="fieldset ingredient-form__panel"
-          aria-labelledby={legendId}
+          aria-label={legend}
           aria-describedby={editing ? `${noteId} ${citeId}` : citeId}
           onKeyDown={onKeyDown}
         >

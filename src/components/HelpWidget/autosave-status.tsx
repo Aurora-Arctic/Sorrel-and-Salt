@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { RETRY_DELAYS_MS, type AutosaveStatus } from '@/lib/autosave';
 import { joinList } from '@/lib/join-list';
 import SaveStatus from '../SaveStatus';
@@ -42,14 +42,13 @@ function seconds(delays: readonly number[]): string {
 const nothing = (): void => {};
 
 const AutosaveStatusWidget = (): ReactElement => {
-  const id = useId();
   return (
     <figure className="figure help-widget">
       <dl className="help-widget__states">
         {(Object.keys(STATUS_LABELS) as AutosaveStatus[]).map((status) => (
           <div key={status} className="help-widget__state">
-            <dt id={`${id}-${status}`}>{STATUS_LABELS[status]}</dt>
-            <dd aria-labelledby={`${id}-${status}`}>
+            <dt>{STATUS_LABELS[status]}</dt>
+            <dd aria-label={STATUS_LABELS[status]}>
               <div className="help-widget__sample">
                 <SaveStatus
                   status={status}

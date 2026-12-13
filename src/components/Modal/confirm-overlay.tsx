@@ -38,7 +38,7 @@ export function ConfirmOverlay(props: ConfirmOverlayProps): ReactElement | null 
 
 function Card({
   question,
-  labelledBy,
+  name,
   safe,
   flashes,
   children,
@@ -46,6 +46,9 @@ function Card({
 }: ConfirmOverlayProps & { overlay: boolean }): ReactElement {
   const layer = useContext(ConfirmLayerContext);
   const id = useId();
+  // Named by text where the words are plain text: Firefox crashes when axe reads a name through
+  // `aria-labelledby`. A question that is markup, with no `name`, keeps the id.
+  const plainName = name ?? (typeof question === 'string' ? question : undefined);
   const self = useRef<HTMLFieldSetElement>(null);
 
   // As it comes, before paint: the form behind held inert, the focus on the safe answer. As it
@@ -87,7 +90,7 @@ function Card({
           before the question moved (modal.md). */}
       <fieldset
         ref={self}
-        aria-labelledby={labelledBy ?? id}
+        {...(plainName ? { 'aria-label': plainName } : { 'aria-labelledby': id })}
         className="confirm-overlay__card"
         data-flash={flashes}
       >

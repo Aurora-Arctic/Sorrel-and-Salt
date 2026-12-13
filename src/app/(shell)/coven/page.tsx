@@ -26,13 +26,15 @@ export default async function CovenLandingPage() {
 
   const pending = viewer.pendingInvitations;
 
+  const title = viewer.canCreate ? 'Start a Coven' : 'Join a Coven';
+
   return (
     <PageFrame narrow>
-      <section className="page-frame__section" aria-labelledby="coven-landing-heading">
+      <section className="page-frame__section" aria-label={title}>
         <PageHeader
           id="coven-landing-heading"
           eyebrow="Welcome"
-          title={viewer.canCreate ? 'Start a Coven' : 'Join a Coven'}
+          title={title}
           lede={
             viewer.canCreate
               ? 'You are not in a coven yet, but the hearth is laid: start one of your own and invite others to it.'

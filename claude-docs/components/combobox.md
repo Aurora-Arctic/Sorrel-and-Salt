@@ -8,7 +8,7 @@
 
 The props are typed in `types.ts`; the facts that file cannot carry are here and under "Props in detail".
 
-- **`label` is a visually hidden `<label>`**, not an `aria-label`, because Chrome's Issues panel flags an input no `<label>` names; `labelId` names a caller's own label instead, and then none is rendered.
+- **`label` is a visually hidden `<label>`**, not an `aria-label`, because Chrome's Issues panel flags an input no `<label>` names; `labelId` gives a caller's own visible label its target instead, and then no hidden one is rendered. Either way the input is also named by `label` as its `aria-label`, never `aria-labelledby`, because Firefox crashes when axe reads a name through it.
 - **The text is the caller's.** `onPick(value, option)` gets the typed row with `null`, and the caller changes the text: a field fills itself, a list empties its box.
 - **A `ComboboxOption` is keyed** by `key` when it has one, else by its bucket, heading, label and value. Two substitute suggestions can share all three (a compendium entry and the coven's copy of it), and only the ingredient's id tells them apart.
 - **Icons are `ReactNode`s the caller draws**; the box has no icon vocabulary. They are `aria-hidden`, outside the name.
@@ -111,7 +111,7 @@ Users: "See All Results" ends the ingredient search's dropdown when there is ano
 
 `ComboboxSelect` (`select.tsx`) is a closed set on the same control and list, for a field nothing is typed into: every closed enum. It replaces the native `<select>` so a form's fields share one look ([`ingredients.md`, "A closed set wears the combobox"](../design-decisions/ingredients.md#a-closed-set-wears-the-combobox)). The DateField's month and year pickers are two of these ([`date-field.md`](date-field.md)).
 
-- **It is Downshift's `useSelect`**, ARIA 1.2's select-only combobox: the control itself is the `role="combobox"` element, a `div` in the tab order, labelled through `aria-labelledby`. Without `labelId`, `label` is its `aria-label`.
+- **It is Downshift's `useSelect`**, ARIA 1.2's select-only combobox: the control itself is the `role="combobox"` element, a `div` in the tab order, named by `label` as its `aria-label`, never `aria-labelledby`, because Firefox crashes when axe reads a name through it. `labelId` only gives the visible label its target.
 - **A choice with value `''`** clears the set ("None"). `placeholder` shows while the value is none of the choices and is never in the list.
 - **A choice's `group`** sets it under a heading: each run of consecutive choices with the same `group` is a `role="group"` named by its heading, on a `div` inside a presentational `li`, as the typed box's buckets are. A choice with none sits outside every group. The flat order is still Downshift's, so the arrows run straight through the headings (the keepers' help guide select, grouped by audience).
 - **A disabled choice** is listed where it stands, stepped over by the arrows and refused a press, its `note` on a second line (the coven picker's coven that already holds the entry).

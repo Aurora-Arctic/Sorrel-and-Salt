@@ -582,6 +582,9 @@ _Acceptance criteria:_
 - The R6 and R7 rule texts are added to `.claude/rules/testing.md`, "Process".
 - The 14 unknown e2e tests and 11 unknown stories are traced once each, and each is fixed or recorded with its cause.
 - The owner runs the two audit suites once; every failure left is listed with its cause.
+- The Vercel CLI is on a release whose `alias remove` takes `--confirm-name`, and `.github/workflows/deploy.yml` passes it.
+- The overrides under `vercel` in `package.json` lift each vulnerable transitive package of the Vercel CLI to a patched release within the major version it already asks for, and `npm ls --package-lock-only --all` shows no invalid entry that `staging` does not show.
+- Every advisory `npm audit` still reports is listed in `claude-docs/ci/README.md` with the package, the path that reaches it, and why it stays open.
 - The test files the change touches pass, and `npm run pre-commit` and `npm run lint` pass.
 
 **MC.33 — Carry The Share Image On Every Public Page** · 2h

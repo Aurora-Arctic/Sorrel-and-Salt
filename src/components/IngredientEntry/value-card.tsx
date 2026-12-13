@@ -1,18 +1,15 @@
-import { type ReactElement, useId } from 'react';
+import type { ReactElement } from 'react';
 import { cx } from '@/lib/class-names';
 import type { CardSectionProps, ValueCardProps } from './types';
 
 function CardSection({ label, items, chips = false }: CardSectionProps): ReactElement {
-  const labelId = useId();
   return (
     <span className="ingredient-entry__card-section">
-      <span id={labelId} className="ingredient-entry__card-label">
-        {label}
-      </span>
+      <span className="ingredient-entry__card-label">{label}</span>
       <span
         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the card is a span, so its lists are phrasing content, which a ul is not
         role="list"
-        aria-labelledby={labelId}
+        aria-label={label}
         className={cx('ingredient-entry__card-list', chips && 'ingredient-entry__card-list--chips')}
       >
         {items.map((item, index) => (

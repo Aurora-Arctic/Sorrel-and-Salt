@@ -46,7 +46,7 @@ const SpellCard = ({
         ? 'Made once'
         : `Made ${workingCount} times`;
   return (
-    <SpellCardFrame labelledBy={spellTitleId(id)}>
+    <SpellCardFrame label={name}>
       <div className="specimen__top">
         <div className="spell-card__heading">
           <Heading id={spellTitleId(id)} className="spell-card__title">

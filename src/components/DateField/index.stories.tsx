@@ -40,7 +40,7 @@ const Field = ({
     <FieldShell label="Date" required {...field}>
       <DateField
         id={field.controlId}
-        labelledBy={field.labelId}
+        label="Date"
         value={value}
         max={max}
         min={min}

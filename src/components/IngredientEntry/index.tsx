@@ -96,7 +96,7 @@ function FormSection({
   hrefOf: IngredientEntryProps['hrefOf'];
 }): ReactElement {
   const { variant, icon, categories, substitutes } = detail;
-  const nameId = `${anchor}-name`;
+  const formName = formLabel(variant.form);
   const rows = correspondences(variant);
   const hasLists = rows.length > 0 || categories.length > 0 || substitutes.length > 0;
   const addsNothing =
@@ -106,10 +106,9 @@ function FormSection({
     numbers.length === 0;
 
   return (
-    <section id={anchor} className="ingredient-entry__section" aria-labelledby={nameId}>
+    <section id={anchor} className="ingredient-entry__section" aria-label={formName}>
       <h3 className="ingredient-entry__form-heading">
-        <FormIcon name={icon} /> <span id={nameId}>{formLabel(variant.form)}</span>{' '}
-        <ToxicMark toxic={variant.toxic} />
+        <FormIcon name={icon} /> <span>{formName}</span> <ToxicMark toxic={variant.toxic} />
       </h3>
       <div className="ingredient-entry__text">
         {hasText(variant.description) && (
@@ -123,20 +122,20 @@ function FormSection({
               : 'This form adds nothing to what the ingredient says.'}
           </p>
         )}
-        <NoteMarks section={anchor} numbers={numbers} />
+        <NoteMarks numbers={numbers} />
       </div>
       {hasLists && (
         <div className="ingredient-entry__side">
           {rows.length > 0 && (
             <CorrespondenceBlock
-              block={blockOf(anchor, 'correspondences', nameId)}
+              block={blockOf(anchor, 'correspondences', formName)}
               rows={rows}
               level={4}
             />
           )}
           {categories.length > 0 && (
             <ListBlock
-              block={blockOf(anchor, 'categories', nameId)}
+              block={blockOf(anchor, 'categories', formName)}
               title="Categories"
               level={4}
               className="ingredient-entry__chips"
@@ -145,7 +144,11 @@ function FormSection({
             </ListBlock>
           )}
           {substitutes.length > 0 && (
-            <ListBlock block={blockOf(anchor, 'substitutes', nameId)} title="Substitutes" level={4}>
+            <ListBlock
+              block={blockOf(anchor, 'substitutes', formName)}
+              title="Substitutes"
+              level={4}
+            >
               {substituteItems(substitutes, hrefOf)}
             </ListBlock>
           )}
@@ -190,7 +193,7 @@ function ReplacesBlock({
       </div>
       <ul
         className="ingredient-entry__list ingredient-entry__replaced"
-        aria-labelledby={block.id}
+        aria-label={heading}
         aria-describedby={whyId}
       >
         {replaces.entries.map(({ title, href }) => (
@@ -396,12 +399,8 @@ const IngredientEntry = ({
           />
         )}
 
-        <section
-          id="details"
-          className="ingredient-entry__section"
-          aria-labelledby="details-heading"
-        >
-          <h2 id="details-heading">Details</h2>
+        <section id="details" className="ingredient-entry__section" aria-label="Details">
+          <h2>Details</h2>
           <div className="ingredient-entry__text">
             {hasText(shown.description) ? (
               <p className="ingredient-entry__description">{shown.description}</p>
@@ -409,7 +408,7 @@ const IngredientEntry = ({
               <p className="ingredient-entry__empty">No description recorded.</p>
             )}
             <SafetyNoteWithDisclaimer safetyNotes={shown.safetyNotes} level={3} />
-            <NoteMarks section={DETAILS} numbers={notes.numbersOf(DETAILS)} />
+            <NoteMarks numbers={notes.numbersOf(DETAILS)} />
             {/* The details' one disclaimer: after the text here when there is no caution; the caution carries its own. */}
             {!hasText(shown.safetyNotes) && <DisclaimerNotice />}
           </div>
@@ -456,8 +455,8 @@ const IngredientEntry = ({
 
         {/* The forms, headed so they read as one part of the page, each form a level beneath. */}
         {variants.length > 0 && (
-          <section id="forms" className="ingredient-entry__forms" aria-labelledby="forms-heading">
-            <h2 id="forms-heading">Forms</h2>
+          <section id="forms" className="ingredient-entry__forms" aria-label="Forms">
+            <h2>Forms</h2>
             {variants.map((variant, at) => (
               <FormSection
                 key={variant.variant.id}

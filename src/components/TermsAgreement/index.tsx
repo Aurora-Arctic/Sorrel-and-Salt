@@ -18,6 +18,8 @@ export const AGREEMENT_NOT_RECORDED = notDone('Your agreement', 'recorded');
 
 // The server refuses a version no longer in force (claude-docs/auth/admin-bootstrap.md, "The terms page").
 
+const CHANGED_TITLE = 'Updated Since You Last Agreed';
+
 const DOCUMENT_TITLES: Record<AgreementDocumentKey, string> = {
   terms: TERMS_TITLE,
   disclaimer: 'Disclaimer',
@@ -76,8 +78,8 @@ const TermsAgreement = ({
         , and agreeing to the terms is agreeing to them too.
       </p>
       {changed.length > 0 && (
-        <section className="terms-agreement__changed" aria-labelledby="terms-agreement-changed">
-          <h2 id="terms-agreement-changed">Updated Since You Last Agreed</h2>
+        <section className="terms-agreement__changed" aria-label={CHANGED_TITLE}>
+          <h2>{CHANGED_TITLE}</h2>
           <ul>
             {changed.map((key) => (
               <li key={key}>

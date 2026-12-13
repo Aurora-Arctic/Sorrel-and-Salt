@@ -2,7 +2,7 @@
 
 import { arrayMove } from '@dnd-kit/sortable';
 import type { Route } from 'next';
-import { type ReactElement, useEffect, useId, useRef, useState } from 'react';
+import { type ReactElement, useEffect, useRef, useState } from 'react';
 import { graphql } from '@/lib/graphql-document';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { useDismiss } from '../../lib/use-dismiss';
@@ -32,6 +32,7 @@ const OrderHelpGuidesDocument = graphql(`
   }
 `);
 
+const REFERENCE_TITLE = 'Reference';
 const AUDIENCES: readonly HelpOutlineAudience[] = ['public', 'staff', 'keeper'];
 
 /** The entries of each audience that has any, in the order given, Public first. */
@@ -84,7 +85,6 @@ const HelpGuidesBar = ({
   /** Draws the phone's Guide select, which a search's results stand without. */
   select?: boolean;
 }): ReactElement => {
-  const id = useId();
   const { refresh } = usePendingNavigation();
   const announce = useAnnounce();
   const grouped = byAudience(order).map((entry) => entry.id);
@@ -202,11 +202,9 @@ const HelpGuidesBar = ({
           {others.length > 0 && (
             <>
               <div className="help-outline__heading">
-                <p id={`${id}-others`} className="help-outline__group">
-                  Reference
-                </p>
+                <p className="help-outline__group">{REFERENCE_TITLE}</p>
               </div>
-              <ul aria-labelledby={`${id}-others`}>
+              <ul aria-label={REFERENCE_TITLE}>
                 {others.map((other) => (
                   <li key={other.label}>
                     <PendingLink
@@ -230,10 +228,7 @@ const HelpGuidesBar = ({
             <div className="help-outline__mode" ref={modeRef}>
               {byGroup(rows).map(({ audience, entries }) => (
                 <div key={audience} className="help-outline__run">
-                  <p
-                    id={`${id}-mode-${audience}`}
-                    className="help-outline__group help-outline__group--sub"
-                  >
+                  <p className="help-outline__group help-outline__group--sub">
                     {HELP_AUDIENCE_LABELS[audience]}
                   </p>
                   {/* One sortable per audience, so neither a pointer nor a key carries a guide out of its own. */}
@@ -245,7 +240,7 @@ const HelpGuidesBar = ({
                   >
                     <ul
                       className="help-outline__reorder"
-                      aria-labelledby={`${id}-mode-${audience}`}
+                      aria-label={HELP_AUDIENCE_LABELS[audience]}
                       aria-busy={saving !== undefined || undefined}
                     >
                       {entries.map((entry, at) => (
@@ -267,13 +262,10 @@ const HelpGuidesBar = ({
             <>
               {byGroup(guides).map(({ audience, entries }) => (
                 <div key={audience} className="help-outline__run">
-                  <p
-                    id={`${id}-run-${audience}`}
-                    className="help-outline__group help-outline__group--sub"
-                  >
+                  <p className="help-outline__group help-outline__group--sub">
                     {HELP_AUDIENCE_LABELS[audience]}
                   </p>
-                  <ul aria-labelledby={`${id}-run-${audience}`}>
+                  <ul aria-label={HELP_AUDIENCE_LABELS[audience]}>
                     {entries.map((guide) => (
                       <li key={guide.id}>
                         <PendingLink

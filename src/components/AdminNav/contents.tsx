@@ -21,13 +21,9 @@ const Contents = ({ sections, pending = false }: ContentsProps): ReactElement =>
       <section
         key={name ?? at}
         className="page-frame__section"
-        aria-labelledby={pending || !name ? undefined : `admin-section-${at}`}
+        aria-label={pending || !name ? undefined : name}
       >
-        {name && (
-          <h2 id={pending ? undefined : `admin-section-${at}`}>
-            {pending ? <SkeletonText>{name}</SkeletonText> : name}
-          </h2>
-        )}
+        {name && <h2>{pending ? <SkeletonText>{name}</SkeletonText> : name}</h2>}
         <ul className="admin-contents__list">
           {pages.map(({ label, description, tabs: [{ href }] }) => (
             // Each page at its first tab, as the nav links it.

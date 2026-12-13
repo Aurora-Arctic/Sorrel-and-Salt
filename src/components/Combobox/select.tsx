@@ -99,7 +99,9 @@ export function ComboboxSelect({
               preventDownshiftDefault(event);
             }
           },
-          'aria-label': labelId ? undefined : label,
+          // Named by text, not `aria-labelledby`: Firefox crashes when axe reads a name through it.
+          'aria-label': label,
+          'aria-labelledby': undefined,
           'aria-describedby': describedBy,
           'aria-invalid': invalid,
           'aria-required': required,
@@ -152,11 +154,7 @@ export function ComboboxSelect({
             run.group === undefined ? (
               run.rows.map(option)
             ) : (
-              <OptionGroup
-                key={`group-${run.at}`}
-                headingId={`${id}-group-${run.at}`}
-                heading={run.group}
-              >
+              <OptionGroup key={`group-${run.at}`} heading={run.group}>
                 {run.rows.map(option)}
               </OptionGroup>
             ),

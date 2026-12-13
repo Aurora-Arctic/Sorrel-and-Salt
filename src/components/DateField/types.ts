@@ -5,8 +5,8 @@ export interface DateFieldProps {
   max?: string;
   min?: string;
   disabled?: boolean;
-  /** The id of the label element, so the button reads "Date, 4 March 2026". */
-  labelledBy: string;
+  /** The visible label's words, with any hidden suffix, so the button reads "Date 4 March 2026". */
+  label: string;
   'aria-invalid'?: boolean;
   'aria-describedby'?: string;
 }
