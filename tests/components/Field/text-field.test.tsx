@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { FormProvider, useForm } from 'react-hook-form';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { TextField } from '@/components/Field';
 import type { TextFieldProps } from '@/components/Field/types';
 import type { SavedValues, Values } from './text-field.types';
@@ -154,6 +154,7 @@ describe('a saved value in the server render', () => {
     const container = document.createElement('div');
     container.innerHTML = renderToString(<Saved />);
     document.body.append(container);
+    onTestFinished(() => container.remove());
     const title = within(container).getByRole('textbox', { name: 'Title' }) as HTMLInputElement;
     const notes = within(container).getByRole('textbox', {
       name: 'Notes',
