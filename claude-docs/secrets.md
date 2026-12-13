@@ -51,17 +51,17 @@ Set per Vercel **Environment** (Production, Preview), not per branch: `staging` 
 
 **`vercel pull` cannot give CI `DATABASE_URL` or `BETTER_AUTH_SECRET`, by design.** Both are Sensitive in Vercel, and a Sensitive variable cannot be read back: the pull writes `[SENSITIVE]` in place of the value. That is a non-empty string, so a check that asks only whether something is set lets it through, and no `vercel pull` flag changes it. So **CI keeps its own copy of exactly those two**, and nothing else:
 
-| Value                | CI source                                          | Why                                                                 |
-| -------------------- | -------------------------------------------------- | ------------------------------------------------------------------- |
-| `DATABASE_URL`       | `DATABASE_URL_PRODUCTION` / `DATABASE_URL_STAGING` | Differs per target, so one named secret each                        |
-| `BETTER_AUTH_SECRET` | `BETTER_AUTH_SECRET`                               | One value for both environments, so one secret                      |
-| a hotfix preview     | the pulled `POSTGRES_URL`                          | Its Neon branch is created per deployment; no static value names it |
+| Value                | CI source                                                               | Why                                                                 |
+| -------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `DATABASE_URL`       | `DATABASE_URL_PRODUCTION` / `DATABASE_URL_STAGING`                      | Differs per target, so one named secret each                        |
+| `BETTER_AUTH_SECRET` | `BETTER_AUTH_SECRET`                                                    | One value for both environments, so one secret                      |
+| a hotfix preview     | the pulled `POSTGRES_URL_NON_POOLING` (migrate), `POSTGRES_URL` (build) | Its Neon branch is created per deployment; no static value names it |
 
 - **The runtime is untouched.** Deployed functions take their environment from the Vercel platform, not the pulled file. Only `vercel build` and `npm run db:migrate` read that file, and both run in CI, so the Sensitive flag stays on.
 - **Named secrets rather than GitHub Environments**: an environment would add an input, an output and two `environment:` keys to the workflows to say what the secret's name already says. How the workflows select between the secrets is [`ci/deploy.md`](ci/deploy.md), "Deploy". `deploy.yml` and `migrate.yml` select between the same two secrets the same way, and must go on doing so.
 - **The connection string lives in two places.** Rotating a database credential means changing it in Vercel _and_ in the matching GitHub secret. A drifted copy does not error: it migrates the wrong database silently, while the deployed app queries one that was never migrated and fails on its first query with a missing-column error. No CI step catches it, because CI never connects with Vercel's copy. After a rotation, sign in on staging before trusting it.
 - **`--git-branch` stays on the preview pull**: the OAuth secrets exist only as `staging`-branch-scoped rows and are absent from an unscoped pull. The production pull passes no branch and must not, so each workflow pulls through two steps, one per target ([`ci/deploy.md`](ci/deploy.md) has the rejected single-step form).
-- **A possible retirement of the CI copy of `DATABASE_URL`**: `GET /projects/{id}/connection_uri?branch_id=…` could give every branch its connection string from Neon directly, and `NEON_API_KEY`/`NEON_PROJECT_ID` are already set. It is not used because the snapshot key can create branches, and this would put it on every deploy's path, staging's included. It would not replace `BETTER_AUTH_SECRET`.
+- **A possible retirement of the CI copy of `DATABASE_URL`**: `GET /projects/{id}/connection_uri?branch_id=…` could give every branch its connection string from Neon directly, and `NEON_API_KEY`/`NEON_PROJECT_ID` are already set. It is not used because the snapshot key can create branches, and this would put it on every deploy's path, staging's included. The key does reach one deploy path: a hotfix preview's migrate job reads which Neon branch its address names and refuses a permanent one ([`ci/deploy.md`](ci/deploy.md), "Deploy"); staging and production never send it. It would not replace `BETTER_AUTH_SECRET`.
 
 ## GitHub Actions repository secrets
 

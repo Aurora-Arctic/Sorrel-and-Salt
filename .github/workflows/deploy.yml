@@ -224,7 +224,9 @@ jobs:
       # `vercel pull` writes the literal `[SENSITIVE]` for those. Written into
       # the file because `vercel build` reads the file, not step `env:`. The
       # selection mirrors migrate.yml's and must stay with it: choosing
-      # differently would migrate one database and serve another.
+      # differently would migrate one database and serve another. A hotfix
+      # preview serves the pulled pooled POSTGRES_URL, the same Neon database
+      # migrate.yml reaches through POSTGRES_URL_NON_POOLING.
       - name: Override what the pull could not read
         if: steps.guard.outputs.enabled == 'true'
         env:
@@ -242,29 +244,33 @@ jobs:
 
           if [ "$ENVIRONMENT" = "production" ]; then
             db_url="$DATABASE_URL_PRODUCTION"
+            db_source="the DATABASE_URL_PRODUCTION secret"
           elif [ "$GIT_BRANCH" = "staging" ]; then
             db_url="$DATABASE_URL_STAGING"
+            db_source="the DATABASE_URL_STAGING secret"
           else
-            # A hotfix preview has no named secret; leave what the pull carried.
-            db_url=""
+            db_url=$(grep -m1 '^POSTGRES_URL=' "$ENV_FILE" | cut -d '=' -f2- | sed -e 's/^"//' -e 's/"$//' || true)
+            db_source="the pulled POSTGRES_URL"
           fi
 
-          # An empty secret leaves the pulled value alone. Never echoes a value.
+          # An empty value leaves the pulled one alone. Never echoes a value.
           override() {
             key="$1"
             value="$2"
+            source="$3"
             if [ -z "$value" ]; then
-              echo "no GitHub secret for $key — leaving whatever the pull carried"
+              echo "nothing in $source for $key — leaving whatever the pull carried"
               return 0
             fi
+            echo "::add-mask::$value"
             grep -v "^${key}=" "$ENV_FILE" > "$ENV_FILE.tmp" || true
             mv "$ENV_FILE.tmp" "$ENV_FILE"
             printf '%s="%s"\n' "$key" "$value" >> "$ENV_FILE"
-            echo "overrode $key from a GitHub secret"
+            echo "overrode $key from $source"
           }
 
-          override DATABASE_URL "$db_url"
-          override BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET"
+          override DATABASE_URL "$db_url" "$db_source"
+          override BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET" "the BETTER_AUTH_SECRET secret"
 
       # `vercel build` fails on a missing secret or placeholder URL with the
       # value masked out of the trace; this names the cause first, and prints
