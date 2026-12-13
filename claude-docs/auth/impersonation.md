@@ -31,9 +31,8 @@ so one mis-scoped Vercel variable is not the whole defence.
 - The variable's row, and the rule that it is never set on Production, are in
   [`secrets.md`](../secrets.md).
 - A hotfix preview cannot finish an OAuth sign-in, since no provider has its
-  address registered, and none deploys until N7.1
-  ([`waves/v1-next/wave-07.md`](../waves/v1-next/wave-07.md)), so a keeper
-  cannot yet sign in there to impersonate anyone.
+  address registered, so a keeper signs in there with a password to
+  impersonate anyone.
 
 ### Only the two impersonation endpoints are mounted
 

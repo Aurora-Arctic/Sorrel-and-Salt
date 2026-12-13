@@ -25,11 +25,14 @@ hand-created `staging` branch.
   2026-12-12; `auth.md`, "The sign-in secret and the data copies"). The task names the primary branch `production`; in
   practice it was created under Neon's own default name, `main`, and never
   renamed. These are permanent; nothing automated deletes them.
-- **Hotfix previews get ephemeral, automatically-created Neon branches.** The
-  integration's automatic branch-per-preview-deployment feature is left on,
-  scoped to Preview deployments generally — this is what gives each
-  `hotfix/<slug>` PR its own disposable database, deleted when the PR closes.
-- **`staging` is shielded from that same automation with a branch-scoped
+- **Hotfix previews get a Neon branch the workflow makes, not the
+  integration.** The hotfix workflow creates `hotfix-pr-<N>`, a child of `main`,
+  with Neon's `create-branch-action`, sets it to expire 7 days after the last
+  push, and deletes it through Neon's API when the PR closes
+  ([`ci/deploy.md`](../ci/deploy.md), "Deploy"). The workflow owns the branch because the integration's behaviour for
+  a hotfix preview could not be relied on: the address a Vercel pull returns named
+  `main`, not a branch of the hotfix's own.
+- **`staging` and each hotfix preview are pinned with a branch-scoped
   environment variable**, added via the CLI (the dashboard's equivalent
   control is inconsistent across UI revisions):
 
@@ -37,29 +40,21 @@ hand-created `staging` branch.
   vercel env add DATABASE_URL preview staging
   ```
 
-  This ties a `DATABASE_URL` value to Preview deployments from the `staging`
-  git branch specifically. Vercel resolves a branch-scoped variable ahead of
-  the environment-wide one the integration injects, so a `staging` deploy
-  gets the pinned, persistent connection string while a `hotfix/*` deploy
-  falls through to the integration's auto-created branch.
-
-- **Add the integration first, then the override.** The branch-scoped
-  variable is only meaningful once the integration has already injected a
-  Preview-wide `DATABASE_URL` to override.
+  This ties a `DATABASE_URL` value to Preview deployments from that git branch
+  specifically. Vercel resolves a branch-scoped variable ahead of the
+  environment-wide one the integration injects. `staging` is pinned by hand to its
+  persistent connection string; the workflow's `pin-database` step pins a hotfix
+  branch to its own Neon branch before Deploy, and teardown removes that variable.
 
 ### Rules this sets
 
-- Only `main` and `staging` are permanent Neon branches; any other
-  branch existing in the project is an ephemeral hotfix preview and safe to
-  ignore or manually delete if orphaned.
+- Only `main` and `staging` are permanent Neon branches; a branch named
+  `hotfix-pr-<N>` belongs to an open hotfix PR and is safe to delete by hand if
+  orphaned.
 - A `staging` deploy's `DATABASE_URL` must always be the branch-scoped
   override, never the integration's generic Preview injection — if that
-  override is ever removed, `staging` silently starts sharing (or losing)
-  its database with the next hotfix branch's ephemeral one.
-- Verify this exact behavior in the live dashboards before trusting it: a
-  `staging` push must not spawn a new Neon branch, and a hotfix PR must both
-  get one and lose it on close. Not yet verified as of this record — the
-  project doesn't exist yet.
+  override is ever removed, `staging` silently starts sharing its database with
+  whatever the integration injects.
 
 ## The seed writes through the handle it is given, not through `withAudit`
 
