@@ -76,7 +76,8 @@ function runServers(base: number): Promise<ServersRun> {
         // Already gone.
       }
     };
-    const timer = setTimeout(stop, 30_000);
+    // A deadline, not a sleep: it stops a run that neither refuses nor reports ready.
+    AbortSignal.timeout(30_000).addEventListener('abort', stop);
     const read = (chunk: Buffer) => {
       output += chunk.toString();
       if (output.includes(SERVERS_READY)) stop();
@@ -84,7 +85,6 @@ function runServers(base: number): Promise<ServersRun> {
     child.stdout.on('data', read);
     child.stderr.on('data', read);
     child.on('exit', (code) => {
-      clearTimeout(timer);
       resolve({ code, output });
     });
   });
