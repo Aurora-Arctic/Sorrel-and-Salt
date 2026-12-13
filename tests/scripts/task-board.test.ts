@@ -20,6 +20,7 @@ vi.mock('node:timers/promises', () => ({ setTimeout: () => Promise.resolve() }))
 const {
   BoardError,
   REPO,
+  STATUSES,
   findMilestone,
   issueEditArgs,
   main,
@@ -336,6 +337,12 @@ describe('main: move', () => {
   it('writes nothing when the task is already in place', async () => {
     await main(['move', 'MB.3', '--after', 'MB.1']);
     expect(writes()).toEqual([]);
+  });
+});
+
+describe('the status list', () => {
+  it("is GitHub's issue statuses, in order, Backlog first", () => {
+    expect(STATUSES).toEqual(['Backlog', 'In progress', 'In review', 'Done']);
   });
 });
 
@@ -786,6 +793,35 @@ describe('the Project writes', () => {
       const text = output().join('\n');
       for (const id of ['MB.1', 'MB.78', 'N1.1']) expect(text).toContain(id);
       for (const id of ['MB.3', 'MB.4', 'MB.5']) expect(text).not.toContain(id);
+    });
+
+    // A closed-category status closes the issue, so an open task whose item says Done is skipped, not written.
+    describe.each([['--apply'], ['(dry run)']])('a skipped task, %s', (mode) => {
+      const run = () => main(['backfill-status', ...(mode === '--apply' ? ['--apply'] : [])]);
+      const lineNaming = (id: string) =>
+        output()
+          .flatMap((text) => text.split('\n'))
+          .find((line) => line.includes(id));
+
+      it('skips an open task whose Project item is Done, naming it with the reason', async () => {
+        rawIssues.push(rawIssue(17, 'MB.60', 'Z. Bugfixes'));
+        board.set(17, [{ id: 'i17', project: 1, status: 'Done', estimate: null }]);
+        expect(rawOf(17).status).toBeNull();
+        await run();
+        expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/17`)).toEqual([]);
+        expect(lineNaming('MB.1')).toBeDefined();
+        expect(lineNaming('MB.60')).toMatch(/Done/);
+      });
+
+      it('skips an open task with no Project item, naming it with the reason', async () => {
+        rawIssues.push(rawIssue(18, 'MB.70', 'Z. Bugfixes'));
+        expect(board.has(18)).toBe(false);
+        expect(rawOf(18).status).toBeNull();
+        await run();
+        expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/18`)).toEqual([]);
+        expect(lineNaming('MB.1')).toBeDefined();
+        expect(lineNaming('MB.70')).toMatch(/Project/);
+      });
     });
 
     it('plans zero writes on a second run, once the statuses are set', async () => {
