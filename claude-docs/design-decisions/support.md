@@ -3709,6 +3709,7 @@ included, in one transaction.
   is revived and restated. Only a row a person deleted (`deleted_by` not the
   bootstrap user) stays deleted.
 - **Every live top-level article holding a live sub page becomes a guide** (`makeGuides`), in the same run. The step lives in the seed, not in the migration that adds `guide` to the enum: drizzle's migrator runs every pending migration in one transaction, and Postgres refuses a new enum value inside the transaction that adds it. A seeded entry names its kind (`guide` or `subPage` in `help-content/build.ts`), and the seed refuses a sub page listed under an entry that is not a guide.
+- **A row a Keeper's save stamped is skipped by the seed** until a migration restamps it as the bootstrap user. A sub-page reorder is one such save, because it rewrites every child row. Once restamped, the seed restates the row's text on the next deploy.
 - **`--dry-run`** runs all of this, prints the same lines and rolls back.
 
 ### The module: `help`

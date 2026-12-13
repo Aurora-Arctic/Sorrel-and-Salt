@@ -8,3 +8,12 @@ export interface Fields {
   title?: string;
   accessed?: string;
 }
+
+export interface HelpStamps {
+  title: string;
+  body: string;
+  created_by: string;
+  updated_by: string;
+  deleted_at: string | null;
+  deleted_by: string | null;
+}
