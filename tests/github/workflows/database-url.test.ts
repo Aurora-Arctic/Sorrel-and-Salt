@@ -5,12 +5,13 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { envFileText, readableLog, valueIn } from './env-file';
 import { stepScript } from './step-script';
 import type { DeployTarget as Target } from './types';
 
 // migrate.yml picks the address it migrates and deploy.yml the address it serves; they must name the
-// same database, or one is migrated and another served. Neon's connection pooler refuses the startup
-// options a migration sets (src/db/connection-url.ts), so the migration connects past it.
+// same database, or one is migrated and another served. A hotfix preview's own Neon branch is
+// tests/github/workflows/hotfix-preview-database.test.ts.
 
 const HOST = 'ep-testwort-a1b2c3.us-east-2.aws.neon.tech';
 const POOLER_HOST = 'ep-testwort-a1b2c3-pooler.us-east-2.aws.neon.tech';
@@ -20,7 +21,7 @@ const STAGING =
   'postgresql://staging_owner:np_Staging7@ep-staging-d4e5f6.us-east-2.aws.neon.tech/neondb';
 const PRODUCTION = 'postgresql://main_owner:np_Main5@ep-main-g7h8i9.us-east-2.aws.neon.tech/neondb';
 
-/** What `vercel pull` writes for a hotfix preview: the Sensitive DATABASE_URL empty, the Neon integration's addresses present. */
+/** What `vercel pull` writes on a preview: the Sensitive DATABASE_URL empty, the Neon integration's addresses present. */
 const HOTFIX_PULL: Record<string, string> = {
   DATABASE_URL: '',
   BETTER_AUTH_SECRET: '',
@@ -43,27 +44,6 @@ beforeEach(() => {
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
-
-const envFileText = (pull: Record<string, string>) =>
-  Object.entries(pull)
-    .map(([key, value]) => `${key}="${value}"`)
-    .join('\n') + '\n';
-
-/** The value a dotenv-style file gives `key`, quotes removed; undefined when the file has no line for it. */
-function valueIn(text: string, key: string): string | undefined {
-  const line = text
-    .split('\n')
-    .reverse()
-    .find((candidate) => candidate.startsWith(`${key}=`));
-  return line?.slice(key.length + 1).replace(/^"(.*)"$/, '$1');
-}
-
-/** The log lines a person reads: GitHub consumes `::add-mask::` commands rather than printing them. */
-const readableLog = (log: string) =>
-  log
-    .split('\n')
-    .filter((line) => !line.startsWith('::add-mask::'))
-    .join('\n');
 
 function runStep(script: string, env: Record<string, string>) {
   writeFileSync(join(dir, 'step.sh'), script);
@@ -116,65 +96,6 @@ function deployServes(target: Target, pull: Record<string, string> = HOTFIX_PULL
   return { ...run, url: valueIn(readFileSync(envFile, 'utf8'), 'DATABASE_URL') };
 }
 
-/** One Neon database: its role, its database name, and its endpoint with the pooler suffix taken off. */
-function database(url: string | undefined) {
-  const parsed = new URL(url ?? 'postgresql://unset@unset/unset');
-  return {
-    user: parsed.username,
-    name: parsed.pathname,
-    endpoint: parsed.hostname.replace(/-pooler(?=\.)/, ''),
-  };
-}
-
-describe('the address a hotfix preview migrates', () => {
-  it('skips the connection pooler when the pull offers a pooled address', () => {
-    // Precondition: the pull's own address goes through the pooler.
-    expect(new URL(HOTFIX_PULL.POSTGRES_URL!).hostname).toContain('-pooler');
-
-    const run = migrateResolves(HOTFIX);
-
-    expect(run.status).toBe(0);
-    expect(run.url).toBe(PREVIEW_DIRECT);
-    expect(new URL(run.url!).hostname).not.toContain('-pooler');
-    // The probe checks the address that migrates.
-    expect(run.probeUrl).toBe(run.url);
-  });
-
-  it('fails by name when the pull carries no address past the pooler', () => {
-    const { POSTGRES_URL_NON_POOLING: _direct, ...pooledOnly } = HOTFIX_PULL;
-    // Precondition: a pooled address is still there to fall back to.
-    expect(pooledOnly.POSTGRES_URL).toBe(PREVIEW_POOLED);
-
-    const run = migrateResolves(HOTFIX, pooledOnly);
-
-    expect(run.status).not.toBe(0);
-    expect(run.url).toBeUndefined();
-    expect(run.log).toContain('POSTGRES_URL_NON_POOLING');
-  });
-});
-
-describe('the address a hotfix preview serves', () => {
-  it('is the pulled pooled address, written over the empty DATABASE_URL', () => {
-    // Precondition: the pull could not read the Sensitive DATABASE_URL.
-    expect(HOTFIX_PULL.DATABASE_URL).toBe('');
-
-    const run = deployServes(HOTFIX);
-
-    expect(run.status).toBe(0);
-    expect(run.url).toBe(PREVIEW_POOLED);
-  });
-
-  it('is the database the migrate job migrated', () => {
-    const migrated = migrateResolves(HOTFIX);
-    const served = deployServes(HOTFIX);
-
-    // Preconditions: both steps resolved an address.
-    expect(migrated.url).toBeTruthy();
-    expect(served.url).toBeTruthy();
-    expect(database(served.url)).toEqual(database(migrated.url));
-  });
-});
-
 describe('staging and production', () => {
   it.each([
     ['staging', STAGING_TARGET, STAGING],
@@ -193,7 +114,6 @@ describe('staging and production', () => {
 
 describe('the log', () => {
   it.each([
-    ['a hotfix preview', HOTFIX],
     ['staging', STAGING_TARGET],
     ['production', PRODUCTION_TARGET],
   ])('names no address for %s', (_label, target) => {

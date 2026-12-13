@@ -8,7 +8,7 @@
 
 **The order is the order of the row.**
 
-1. **N7.1 comes first.** The hotfix preview does not deploy today: the only hotfix preview run among the last 40 deploy runs (PR #1688, 2026-11-11) failed at the `migrate` job. N7.5, N7.6, and N7.10 are each rehearsed on a hotfix preview, so they need N7.1 working.
+1. **N7.1 comes first.** The hotfix preview does not deploy today: MB.307's step refuses to migrate the production Neon branch, which is the one the Vercel pull names, so every hotfix preview stops at the `migrate` job until N7.1 gives it a branch of its own. N7.5, N7.6, and N7.10 are each rehearsed on a hotfix preview, so they need N7.1 working.
 2. **N7.2, N7.3, and N7.4 are small settings and config changes** with no dependency on each other. N7.2 needs the Vercel function region from the owner, who chooses it after finding the Neon project's region; without that value the task cannot write the `regions` line.
 3. **N7.5 and N7.6 change the production deploy path.** N7.5 adds the rollback workflow and N7.6 adds the check before promotion. Both are proved by one rehearsal each on a throwaway `hotfix/*` branch, after N7.1.
 4. **N7.7 caches the form reads** that the Compendium page still repeats on every request, and does not depend on the tasks above. N7.8 is retired: the sitemap and the robots file are already held at the CDN.

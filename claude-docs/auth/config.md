@@ -46,10 +46,10 @@
   extended at most once a day while in use, and counts as fresh for a day.
   `tests/lib/auth.test.ts` reads the resolved values off `auth.$context`, so a
   dependency bump that moves a default fails there.
-- **Hotfix sign-in does not complete.** Google and Microsoft still require the
-  redirect URI to be pre-registered, and a hotfix slug cannot be registered
-  ahead of time. Real sign-in completes only on `staging` and Production
-  (`claude-docs/secrets.md`).
+- **A hotfix preview completes a password sign-in, not an OAuth one.** Google
+  and Microsoft still require the redirect URI to be pre-registered, and a
+  hotfix slug cannot be registered ahead of time. A real OAuth sign-in
+  completes only on `staging` and Production (`claude-docs/secrets.md`).
 
 ### Rotating the secret
 
