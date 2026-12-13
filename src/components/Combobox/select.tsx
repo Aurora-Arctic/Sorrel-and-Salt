@@ -154,11 +154,7 @@ export function ComboboxSelect({
             run.group === undefined ? (
               run.rows.map(option)
             ) : (
-              <OptionGroup
-                key={`group-${run.at}`}
-                headingId={`${id}-group-${run.at}`}
-                heading={run.group}
-              >
+              <OptionGroup key={`group-${run.at}`} heading={run.group}>
                 {run.rows.map(option)}
               </OptionGroup>
             ),

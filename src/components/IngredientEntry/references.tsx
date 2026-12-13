@@ -71,22 +71,13 @@ export const BIBLIOGRAPHY_ID = 'bibliography';
 
 const entryId = (reference: ReferenceRow) => `ref-${reference.id}`;
 
-/** A section's note numbers on a line of their own under a small "References" label (not a heading), each a superscript link; `section` keeps the label's id unique. */
-export function NoteMarks({
-  section,
-  numbers,
-}: {
-  section: string;
-  numbers: readonly number[];
-}): ReactElement | null {
+/** A section's note numbers on a line of their own under a small "References" label (not a heading), each a superscript link; */
+export function NoteMarks({ numbers }: { numbers: readonly number[] }): ReactElement | null {
   if (numbers.length === 0) return null;
-  const labelId = `${section}-marks`;
   return (
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset or details would add a legend or a disclosure; this is a plain labelled group
-    <div className="ingredient-entry__marks" role="group" aria-labelledby={labelId}>
-      <p id={labelId} className="eyebrow">
-        References
-      </p>
+    <div className="ingredient-entry__marks" role="group" aria-label="References">
+      <p className="eyebrow">References</p>
       <p>
         <sup>
           {numbers.map((number) => (
@@ -171,27 +162,23 @@ export function ReferencesSection({
 }): ReactElement {
   const { notes, bibliography } = model;
   return (
-    <section
-      id="references"
-      className="ingredient-entry__references"
-      aria-labelledby="references-heading"
-    >
-      <h2 id="references-heading">References</h2>
+    <section id="references" className="ingredient-entry__references" aria-label="References">
+      <h2>References</h2>
       {notes.length === 0 ? (
         <p className="ingredient-entry__empty">No sources recorded.</p>
       ) : (
         <>
           <div id={NOTES_ID} className="ingredient-entry__block">
-            <h3 id="notes-heading">Notes</h3>
-            <ol className="ingredient-entry__notes" aria-labelledby="notes-heading">
+            <h3>Notes</h3>
+            <ol className="ingredient-entry__notes" aria-label="Notes">
               {notes.map((note) => (
                 <NoteItem key={note.number} note={note} />
               ))}
             </ol>
           </div>
           <div id={BIBLIOGRAPHY_ID} className="ingredient-entry__block">
-            <h3 id="bibliography-heading">Bibliography</h3>
-            <ul className="ingredient-entry__list" aria-labelledby="bibliography-heading">
+            <h3>Bibliography</h3>
+            <ul className="ingredient-entry__list" aria-label="Bibliography">
               {bibliography.map((entry) => (
                 <BibliographyItem key={entry.reference.id} entry={entry} />
               ))}

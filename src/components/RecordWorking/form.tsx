@@ -85,6 +85,7 @@ const RecordWorkingMembersDocument = graphql(`
 `);
 
 /** What the recipe page calls a member it cannot name. */
+const PEOPLE_TITLE = 'Participants';
 const FORMER_MEMBER = 'A former member';
 
 const memberOptions = (data: RecordWorkingMembersQuery) =>
@@ -263,13 +264,11 @@ export default function RecordWorkingForm({
         error={fieldMessage(failure, 'workedOn')}
       />
       {/* A fieldset so `disabled` shuts the box, its chevron and every chip's x at once while the save runs. */}
-      <fieldset className="fieldset" aria-labelledby={`${ids}-people-label`} disabled={submitting}>
-        <span id={`${ids}-people-label`} className="fieldset__legend">
-          Participants
-        </span>
+      <fieldset className="fieldset" aria-label={PEOPLE_TITLE} disabled={submitting}>
+        <span className="fieldset__legend">{PEOPLE_TITLE}</span>
         <Combobox
           id={`${ids}-people`}
-          label="Participants"
+          label={PEOPLE_TITLE}
           labelId={`${ids}-people-label`}
           value={text}
           onChange={(next) => {

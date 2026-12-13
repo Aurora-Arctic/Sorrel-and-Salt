@@ -19,8 +19,8 @@ const liveCard = cache(liveCardOf);
 const LEDE = `${WORDMARK} is ${BACK_LEDE.charAt(0).toLowerCase()}${BACK_LEDE.slice(1)}`;
 
 const Welcome = ({ beta }: { beta: boolean }): ReactElement => (
-  <section className="card-landing__part" aria-labelledby="card-welcome-text">
-    <p id="card-welcome-text">{LEDE}</p>
+  <section className="card-landing__part" aria-label={LEDE}>
+    <p>{LEDE}</p>
     <p>
       This card admits one person: it gives you an account and the right to start a coven of your
       own. Once you’re in, invite whoever you like.
@@ -34,8 +34,8 @@ const Welcome = ({ beta }: { beta: boolean }): ReactElement => (
 );
 
 const Early = (): ReactElement => (
-  <section className="card-landing__part" aria-labelledby="card-early">
-    <h2 id="card-early">You’re Among the First</h2>
+  <section className="card-landing__part" aria-label="You’re Among the First">
+    <h2>You’re Among the First</h2>
     <p>
       {WORDMARK} is still being built. Explore it, and tell us about anything that goes wrong or
       gets in your way. Open <SupportLink>Support</SupportLink> here, or from{' '}

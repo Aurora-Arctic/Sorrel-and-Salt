@@ -12,6 +12,8 @@ import type { HelpFormAudience, HelpSubPageChoice } from './types';
 // drawn outlined with that guide's name, and a line under the control says it moves when the form is saved
 // (claude-docs/components/help-article-form.md, "Sub Pages").
 
+const SUB_PAGES_TITLE = 'Sub Pages';
+
 export function HelpSubPagesField({
   guideId,
   audience,
@@ -31,7 +33,6 @@ export function HelpSubPagesField({
   disabled?: boolean;
 }): ReactElement {
   const id = useId();
-  const legendId = `${id}-legend`;
   const noteId = `${id}-note`;
   const errorId = `${id}-error`;
   const empty = value.length === 0;
@@ -87,12 +88,12 @@ export function HelpSubPagesField({
   return (
     <fieldset
       className="fieldset help-article-form__sub-pages"
-      aria-labelledby={legendId}
+      aria-label={SUB_PAGES_TITLE}
       aria-describedby={describedBy}
       disabled={disabled}
     >
       <legend className="fieldset__legend">
-        <span id={legendId}>Sub Pages</span>
+        <span>{SUB_PAGES_TITLE}</span>
       </legend>
       <Combobox
         id={`${id}-box`}

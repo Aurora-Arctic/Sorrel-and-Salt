@@ -18,7 +18,6 @@ const Working = ({
   editAction: SpellWorkingsProps['editAction'];
 }): ReactElement => {
   const day = dayWords(working.workedOn);
-  const takenId = `working-${working.id}-taken`;
   const showsComplete = working.status === 'draft' && Boolean(working.editable);
   return (
     <li>
@@ -46,10 +45,8 @@ const Working = ({
       {working.note && <p className="spell-workings__note">{working.note}</p>}
       {working.deductions.length > 0 && (
         <>
-          <p id={takenId} className="spell-workings__taken">
-            Taken From the Jars
-          </p>
-          <ol className="spell-workings__deductions" aria-labelledby={takenId}>
+          <p className="spell-workings__taken">{TAKEN_TITLE}</p>
+          <ol className="spell-workings__deductions" aria-label={TAKEN_TITLE}>
             {working.deductions.map((line) => (
               <li key={line.id} className="spell-workings__deduction">
                 <span>{line.name}</span>
@@ -65,6 +62,8 @@ const Working = ({
   );
 };
 
+const TAKEN_TITLE = 'Taken From the Jars';
+
 const SpellWorkings = ({
   workings,
   completeAction,
@@ -74,7 +73,7 @@ const SpellWorkings = ({
   <section
     id={WORKINGS_ID}
     className="spell-workings page-frame__section"
-    aria-labelledby={WORKINGS_TITLE_ID}
+    aria-label={WORKINGS_TITLE}
   >
     <div className="spell-workings__title">
       <h2 id={WORKINGS_TITLE_ID}>{WORKINGS_TITLE}</h2>
@@ -83,7 +82,7 @@ const SpellWorkings = ({
     {workings.length === 0 ? (
       <p className="meta">This spell has not been worked yet.</p>
     ) : (
-      <ul className="spell-workings__list" aria-labelledby={WORKINGS_TITLE_ID}>
+      <ul className="spell-workings__list" aria-label={WORKINGS_TITLE}>
         {workings.map((working) => (
           <Working
             key={working.id}

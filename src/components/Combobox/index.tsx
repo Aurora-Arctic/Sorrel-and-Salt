@@ -212,7 +212,6 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
 }: ComboboxProps<O>): ReactElement {
-  const headingId = useId();
   const qualifierId = useId();
   const detail = qualifier?.detail;
   // Opened on the box's focus as well as the qualifier's hover; the first printable key and the list opening close it, and the box's description still holds the detail.
@@ -535,11 +534,7 @@ function Combobox<O extends ComboboxOption = ComboboxOption>({
               bucket.heading === null ? (
                 bucket.rows.map(row)
               ) : (
-                <OptionGroup
-                  key={bucket.key}
-                  headingId={`${headingId}-${bucket.key}`}
-                  heading={bucket.heading}
-                >
+                <OptionGroup key={bucket.key} heading={bucket.heading}>
                   {bucket.rows.map(row)}
                 </OptionGroup>
               ),

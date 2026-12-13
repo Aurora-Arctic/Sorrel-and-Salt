@@ -1,7 +1,7 @@
 'use client';
 
 import EmptyState from '../EmptyState';
-import { type ReactElement, useId, useMemo } from 'react';
+import { type ReactElement, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useCategoryIndex } from '../CategoryPicker/categories';
 import CategoryChips, { type CardCategory } from '../CategoryChips';
@@ -91,7 +91,6 @@ export function ComparisonPanel({
   heading: Heading = 'h4',
   id,
 }: ComparisonPanelProps): ReactElement {
-  const headingId = useId();
   const intendedIds = intended.map(({ id }) => id);
   const ingredientSteps = steps.filter((step) => step.ingredientId !== null);
   const gaps = compareJar(intendedIds, steps);
@@ -129,8 +128,8 @@ export function ComparisonPanel({
   }
 
   return (
-    <section id={id} className="comparison-panel" aria-labelledby={headingId}>
-      <Heading id={headingId}>{CATEGORY_MATCH_TITLE}</Heading>
+    <section id={id} className="comparison-panel" aria-label={CATEGORY_MATCH_TITLE}>
+      <Heading>{CATEGORY_MATCH_TITLE}</Heading>
       {body}
     </section>
   );

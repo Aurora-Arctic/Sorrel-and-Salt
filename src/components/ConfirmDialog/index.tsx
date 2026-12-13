@@ -61,7 +61,7 @@ const ConfirmDialog = ({
       ref={ref}
       className="modal modal-dialog confirm-dialog"
       role="alertdialog"
-      aria-labelledby={titleId}
+      aria-label={title}
       aria-describedby={questionId}
       // Escape is the safe answer: nothing is confirmed, and the owner closes it.
       onCancel={(event) => {

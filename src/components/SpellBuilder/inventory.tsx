@@ -103,8 +103,8 @@ export function InCovenInventory({
       ingredients.findIndex((other) => other.variantId === step.variantId) === index,
   );
   return (
-    <section id={id} className="spell-inventory" aria-labelledby="spell-inventory-heading">
-      <h2 id="spell-inventory-heading">{INVENTORY_TITLE}</h2>
+    <section id={id} className="spell-inventory" aria-label={INVENTORY_TITLE}>
+      <h2>{INVENTORY_TITLE}</h2>
       {lines.length === 0 ? (
         <EmptyState size="compact">Nothing in the jar yet.</EmptyState>
       ) : (

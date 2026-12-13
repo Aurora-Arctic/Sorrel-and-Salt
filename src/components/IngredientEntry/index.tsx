@@ -122,7 +122,7 @@ function FormSection({
               : 'This form adds nothing to what the ingredient says.'}
           </p>
         )}
-        <NoteMarks section={anchor} numbers={numbers} />
+        <NoteMarks numbers={numbers} />
       </div>
       {hasLists && (
         <div className="ingredient-entry__side">
@@ -193,7 +193,7 @@ function ReplacesBlock({
       </div>
       <ul
         className="ingredient-entry__list ingredient-entry__replaced"
-        aria-labelledby={block.id}
+        aria-label={heading}
         aria-describedby={whyId}
       >
         {replaces.entries.map(({ title, href }) => (
@@ -399,12 +399,8 @@ const IngredientEntry = ({
           />
         )}
 
-        <section
-          id="details"
-          className="ingredient-entry__section"
-          aria-labelledby="details-heading"
-        >
-          <h2 id="details-heading">Details</h2>
+        <section id="details" className="ingredient-entry__section" aria-label="Details">
+          <h2>Details</h2>
           <div className="ingredient-entry__text">
             {hasText(shown.description) ? (
               <p className="ingredient-entry__description">{shown.description}</p>
@@ -412,7 +408,7 @@ const IngredientEntry = ({
               <p className="ingredient-entry__empty">No description recorded.</p>
             )}
             <SafetyNoteWithDisclaimer safetyNotes={shown.safetyNotes} level={3} />
-            <NoteMarks section={DETAILS} numbers={notes.numbersOf(DETAILS)} />
+            <NoteMarks numbers={notes.numbersOf(DETAILS)} />
             {/* The details' one disclaimer: after the text here when there is no caution; the caution carries its own. */}
             {!hasText(shown.safetyNotes) && <DisclaimerNotice />}
           </div>
@@ -459,8 +455,8 @@ const IngredientEntry = ({
 
         {/* The forms, headed so they read as one part of the page, each form a level beneath. */}
         {variants.length > 0 && (
-          <section id="forms" className="ingredient-entry__forms" aria-labelledby="forms-heading">
-            <h2 id="forms-heading">Forms</h2>
+          <section id="forms" className="ingredient-entry__forms" aria-label="Forms">
+            <h2>Forms</h2>
             {variants.map((variant, at) => (
               <FormSection
                 key={variant.variant.id}
