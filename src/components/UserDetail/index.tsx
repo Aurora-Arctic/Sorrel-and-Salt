@@ -13,6 +13,9 @@ import ImpersonateAction from './impersonate-action';
 import { workspaceRoleLabel, workspaceRoleRank } from '../MemberList/roles';
 import type { UserCoven, UserDetailProps } from './types';
 
+const ACCOUNT_TITLE = 'Account';
+const COVENS_TITLE = 'Covens';
+
 // The body of the modal over `/keepers/users` on a user: the table's facts read-only, their covens
 // and the action to act as them (claude-docs/components/user-detail.md). Laid out as the ingredient
 // modal is, in hairline-parted sections; render-only.
@@ -50,9 +53,9 @@ const UserDetail = ({
 }: UserDetailProps): ReactElement => (
   <div className="user-detail">
     {/* One level below the modal's own title, an h2. */}
-    <section aria-labelledby="user-detail-account" className="user-detail__section">
+    <section aria-label={ACCOUNT_TITLE} className="user-detail__section">
       <h3 id="user-detail-account" className="user-detail__title">
-        Account
+        {ACCOUNT_TITLE}
       </h3>
       {/* The address is the heading's, under the name, so it is not repeated. */}
       <dl className="user-detail__facts">
@@ -137,14 +140,14 @@ const UserDetail = ({
         </div>
       </dl>
     </section>
-    <section aria-labelledby="user-detail-covens" className="user-detail__section">
+    <section aria-label={COVENS_TITLE} className="user-detail__section">
       <h3 id="user-detail-covens" className="user-detail__title">
-        Covens
+        {COVENS_TITLE}
       </h3>
       {memberships.length === 0 ? (
         <p className="user-detail__none">This user does not belong to any coven yet.</p>
       ) : (
-        <ul className="user-detail__covens" aria-labelledby="user-detail-covens">
+        <ul className="user-detail__covens" aria-label={COVENS_TITLE}>
           {ordered(memberships).map((coven) => (
             <li key={coven.workspaceId}>
               {/* Text, never a link: a keeper is no member of these covens,
