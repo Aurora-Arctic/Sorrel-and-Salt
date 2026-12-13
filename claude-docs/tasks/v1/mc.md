@@ -2262,6 +2262,18 @@ _Acceptance criteria:_
 - A db test seeds a help row, stamps it as edited by a person, applies the migration's update, re-runs `seedHelpEntries`, and finds the list's text on the row; a row a person deleted stays deleted
 - `claude-docs/design-decisions/support.md`, "The help seed", says that saving a guide's sub-page order marks every child as edited by a person, and how a migration hands rows back to the seed
 
+**MC.88 — Bring Two Bold Passages From the Live Privacy Policy Into the Repository** · 0.25h
+
+_Story:_ As the site's owner, I want `documents/privacy.md` to match the live Privacy Policy, so that the repository holds the text readers see.
+
+Production's live Privacy Policy, and the drafts saved on staging and production, set two passages in bold that `documents/privacy.md` has as plain text. The site never rewrites a document that already has a published version, so this change reaches no live site; it keeps the repository in step.
+
+_Acceptance criteria:_
+
+- Under **Support Requests**, the sentence "A request sent from an error page also keeps the reference that page showed and the error's name and message (its error details)." is bold, full stop included
+- Under **How Long It Is Kept**, the words "error details," are bold, comma included
+- `git diff documents/privacy.md` shows only those two lines changed, and only by the added `**` markers
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
