@@ -6,12 +6,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import {
   evaluateMap,
+  evaluateValue,
   loadWorkflow,
   runJob,
   runStepScript,
   stringify,
 } from '../../support/github-workflow';
-import type { Context, Job, UsesHandler } from '../../support/types';
+import type { Context, Job, Step, UsesHandler } from '../../support/types';
 import { database, envFileText, readableLog, valueIn } from './env-file';
 import type { BranchCreation, Deployment, NeonBranch, DeployTarget as Target } from './types';
 
@@ -58,6 +59,8 @@ const SECRETS: Record<string, string> = {
   VERCEL_DEPLOY_TOKEN: VERCEL_TOKEN,
   VERCEL_ORG_ID: 'team_testwort',
   VERCEL_PROJECT_ID: 'prj_testwort',
+  TEST_KEEPER_EMAIL: 'keeper@testwort.example',
+  TEST_KEEPER_PASSWORD: 'keeper-pass-testwort-9Z',
 };
 
 const HOTFIX: Target = { environment: 'preview', branch: 'hotfix/testwort-fix' };
@@ -318,10 +321,27 @@ async function migrate(target: Target, pr?: number, secrets: Record<string, stri
     log: readableLog(run.log),
     url: valueIn(readFileSync(join(root, 'github-env'), 'utf8'), 'DATABASE_URL'),
     probeUrl: valueIn(probeFile, 'DATABASE_URL'),
+    outputs: calledMigrateOutputs(run.outputs),
   };
 }
 
-function deployContext(target: Target, pr?: number, secrets: Record<string, string> = SECRETS) {
+/** migrate.yml's `workflow_call` outputs, as deploy.yml's `needs.migrate.outputs` reads them, from its job's outputs. */
+function calledMigrateOutputs(jobOutputs: Record<string, string>): Record<string, string> {
+  const declared = loadWorkflow('migrate.yml').on.workflow_call?.outputs ?? {};
+  return Object.fromEntries(
+    Object.entries(declared).map(([name, { value }]) => [
+      name,
+      stringify(evaluateValue(value, { jobs: { migrate: { outputs: jobOutputs } } })),
+    ]),
+  );
+}
+
+function deployContext(
+  target: Target,
+  pr?: number,
+  secrets: Record<string, string> = SECRETS,
+  migrateOutputs: Record<string, string> = {},
+) {
   const production = target.environment === 'production';
   return {
     needs: {
@@ -339,7 +359,7 @@ function deployContext(target: Target, pr?: number, secrets: Record<string, stri
               : `hotfix-${target.branch.replace('hotfix/', '')}.sorrelandsalt.com`,
         },
       },
-      migrate: { result: 'success', outputs: {} },
+      migrate: { result: 'success', outputs: migrateOutputs },
     },
     secrets,
     github: githubContext(target, pr),
@@ -348,7 +368,22 @@ function deployContext(target: Target, pr?: number, secrets: Record<string, stri
 }
 
 /** deploy.yml's `deploy` job from its Neon branch to the deploy: what it serves, pins and deploys. */
-async function deploy(target: Target, pr?: number, secrets: Record<string, string> = SECRETS) {
+async function deploy(
+  target: Target,
+  pr?: number,
+  secrets: Record<string, string> = SECRETS,
+  {
+    migrateOutputs = {},
+    also = [],
+    stubs = STUBS,
+    env = {},
+  }: {
+    migrateOutputs?: Record<string, string>;
+    also?: string[];
+    stubs?: Record<string, string>;
+    env?: Record<string, string>;
+  } = {},
+) {
   writePull(target);
   const job = jobWith('deploy.yml', 'deploy', [
     'guard',
@@ -356,12 +391,13 @@ async function deploy(target: Target, pr?: number, secrets: Record<string, strin
     'Override what the pull could not read',
     'pin-database',
     'deploy',
+    ...also,
   ]);
   const run = await runJob(job, {
-    context: deployContext(target, pr, secrets),
+    context: deployContext(target, pr, secrets, migrateOutputs),
     root,
-    stubs: STUBS,
-    env: stubEnv(),
+    stubs,
+    env: { ...stubEnv(), ...env },
     uses: actions,
   });
   const envFile = readFileSync(join(root, '.vercel', `.env.${target.environment}.local`), 'utf8');
@@ -629,6 +665,158 @@ describe('the address a hotfix preview migrates and serves', () => {
     );
     expect(run.result).toBe('failure');
     expect(valueIn(readFileSync(join(root, 'github-env'), 'utf8'), 'DATABASE_URL')).toBeUndefined();
+  });
+});
+
+// A new copy holds production's sign-in rows, so the deploy job clears them with scripts/clear-sign-in-rows.ts before the
+// preview serves it (claude-docs/design-decisions/data.md, "Clearing the sign-in rows from a database copy").
+// Only a copy the push made: a reused copy was cleared when it was made, and clearing it again would sign
+// every tester out on each push.
+describe('clearing the sign-in rows from a new hotfix copy', () => {
+  const CLEAN = 'scripts/clear-sign-in-rows.ts';
+
+  /** The deploy job's one step that runs the clean. */
+  function cleanStep(): Step {
+    const found = (loadWorkflow('deploy.yml').jobs.deploy?.steps ?? []).filter((step) =>
+      step.run?.includes(CLEAN),
+    );
+    if (found.length !== 1) {
+      throw new Error(`deploy.yml's deploy job has ${found.length} steps that run ${CLEAN}, not 1`);
+    }
+    return found[0]!;
+  }
+
+  // The clean, under `node` or `npx` alike, records its argv and the variables it reads, then exits with
+  // $STUB_CLEAN_EXIT; any other call goes on to the real node or the Vercel stub.
+  const recordClean = (fallback: string) => `#!/usr/bin/env bash
+if [[ " $* " == *"${CLEAN}"* ]]; then
+  "${process.execPath}" -e '
+    const names = ["DATABASE_URL", "DATABASE_URL_PRODUCTION", "TEST_KEEPER_EMAIL", "TEST_KEEPER_PASSWORD"];
+    const env = Object.fromEntries(names.map((name) => [name, process.env[name] ?? ""]));
+    require("node:fs").appendFileSync(process.env.STUB_CLEAN_CALLS, JSON.stringify({ argv: process.argv.slice(1), env }) + "\\n");
+  ' -- "$@"
+  exit "\${STUB_CLEAN_EXIT:-0}"
+fi
+exec ${fallback} "$@"
+`;
+
+  const CLEAN_STUBS = {
+    ...STUBS,
+    'npx-vercel': STUB_NPX,
+    npx: recordClean('"$(dirname "$0")/npx-vercel"'),
+    node: recordClean(`"${process.execPath}"`),
+  };
+
+  const cleanCalls = () =>
+    lines('clean-calls').map(
+      (line) => JSON.parse(line) as { argv: string[]; env: Record<string, string> },
+    );
+
+  const deployed = () => npxCalls().some((argv) => isCall(argv, 'deploy'));
+
+  beforeEach(() => {
+    writeFileSync(join(root, 'clean-calls'), '');
+  });
+
+  /** A push to the hotfix PR: the migrate job, then the deploy job reading what migrate.yml handed it. */
+  async function push(exit = '0') {
+    const migrated = await migrate(HOTFIX, PR);
+    if (migrated.result !== 'success') throw new Error(`The migrate job failed:\n${migrated.log}`);
+    const step = cleanStep();
+    const run = await deploy(HOTFIX, PR, SECRETS, {
+      migrateOutputs: migrated.outputs,
+      also: [step.id ?? step.name ?? ''],
+      stubs: CLEAN_STUBS,
+      env: { STUB_CLEAN_CALLS: join(root, 'clean-calls'), STUB_CLEAN_EXIT: exit },
+    });
+    return { created: creations[0]?.created, run };
+  }
+
+  it("clears the copy the push made, through the copy's own address", async () => {
+    const { created, run } = await push();
+
+    // Precondition: this push made the copy.
+    expect(created).toBe(true);
+    expect(run.result, run.log).toBe('success');
+    expect(deployed()).toBe(true);
+
+    const calls = cleanCalls();
+    expect(calls).toHaveLength(1);
+    expect([BRANCH_DIRECT, BRANCH_POOLED]).toContain(calls[0]!.env.DATABASE_URL);
+    // Production's address is there only for the clean to compare the target with.
+    expect(calls[0]!.env.DATABASE_URL_PRODUCTION).toBe(PRODUCTION);
+    expect(calls[0]!.env.TEST_KEEPER_EMAIL).toBe(SECRETS.TEST_KEEPER_EMAIL);
+    expect(calls[0]!.env.TEST_KEEPER_PASSWORD).toBe(SECRETS.TEST_KEEPER_PASSWORD);
+  });
+
+  it('runs after the step that makes the copy and before the deploy', () => {
+    const steps = loadWorkflow('deploy.yml').jobs.deploy?.steps ?? [];
+    const at = (find: (step: Step) => boolean) => steps.findIndex(find);
+    const copy = at((step) => step.id === 'neon-branch');
+    cleanStep();
+    const clean = at((step) => Boolean(step.run?.includes(CLEAN)));
+    const deploying = at((step) => step.id === 'deploy');
+
+    expect(copy).toBeGreaterThanOrEqual(0);
+    expect(clean).toBeGreaterThan(copy);
+    expect(deploying).toBeGreaterThan(clean);
+  });
+
+  it('takes no address from a DATABASE_URL secret, and names production’s only for the comparison', () => {
+    const { env = {}, ...rest } = cleanStep();
+    const { DATABASE_URL_PRODUCTION: _comparison, ...others } = env as Record<string, unknown>;
+
+    // Precondition: the step hands the clean an address and production's, so the scan below reads a step that has them.
+    expect(Object.keys(env)).toEqual(
+      expect.arrayContaining(['DATABASE_URL', 'DATABASE_URL_PRODUCTION']),
+    );
+    expect(JSON.stringify({ ...rest, env: others })).not.toMatch(
+      /secrets\s*\.\s*DATABASE_URL|DATABASE_URL_PRODUCTION/,
+    );
+  });
+
+  it('puts no address or password on the command line', async () => {
+    const { run } = await push();
+
+    expect(run.result, run.log).toBe('success');
+    const [call] = cleanCalls();
+    // Precondition: the clean ran, with its address in the environment.
+    expect(call?.argv.join(' ')).toContain(CLEAN);
+    expect(call?.env.DATABASE_URL).toMatch(/^postgresql:/);
+
+    const argv = call!.argv.join(' ');
+    for (const secret of [
+      BRANCH_PASSWORD,
+      ENDPOINT,
+      'np_Main5',
+      SECRETS.TEST_KEEPER_EMAIL!,
+      SECRETS.TEST_KEEPER_PASSWORD!,
+    ]) {
+      expect(argv).not.toContain(secret);
+    }
+  });
+
+  it('does not clear a copy an earlier push made', async () => {
+    await migrate(HOTFIX, PR);
+    creations = [];
+
+    const { created, run } = await push();
+
+    // Precondition: the copy already existed, and the deploy went ahead.
+    expect(created).toBe(false);
+    expect(run.result, run.log).toBe('success');
+    expect(deployed()).toBe(true);
+    expect(cleanCalls()).toEqual([]);
+  });
+
+  it('fails the deploy, and deploys nothing, when the clean fails', async () => {
+    const { created, run } = await push('1');
+
+    // Precondition: the copy was new, so the clean ran.
+    expect(created).toBe(true);
+    expect(cleanCalls()).toHaveLength(1);
+    expect(run.result).toBe('failure');
+    expect(deployed()).toBe(false);
   });
 });
 
