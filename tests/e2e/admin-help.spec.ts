@@ -337,7 +337,8 @@ test('a keeper’s second click in a screenshot’s alt text keeps focus there',
   await page.keyboard.type(' three');
   await expect(altField).toBeFocused();
   await expect(altField).toHaveValue(`${SHOT_ALT} one two three`);
-  await expect(body.getByText(' three', { exact: false }).first()).toBeVisible();
+  await expect(body.getByText('Before.')).toHaveText('Before.');
+  await expect(body.getByText('After.')).toHaveText('After.');
 });
 
 // Why each could have reached it: the curator opens Support under the same Keepers layout, the practitioner opens

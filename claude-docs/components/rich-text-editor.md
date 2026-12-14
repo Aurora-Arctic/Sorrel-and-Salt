@@ -46,7 +46,7 @@ Plate sets its markdown paste rule in a function extension, so the editor replac
 
 ## Screenshots
 
-A help body's screenshot is markdown's image, `![alt](src "caption")`. `@platejs/media`'s image plugin reads it as a void `img` block, the alt text held as the node's `caption` and the caption text as `title`. `Screenshot` in `elements.tsx` draws it as the `.figure` frame the public page uses, the picture above an **Alt Text** field (`PlainTextField`) that sets `caption` with `setNodes`. While the field has focus, a document capture listener keeps `selectionchange` from Slate, which would otherwise treat the void as its own, select it, and pull focus back into the editor. The block takes no typed text, and a save writes the image back with its address, alt text and caption.
+A help body's screenshot is markdown's image, `![alt](src "caption")`. `@platejs/media`'s image plugin reads it as a void `img` block, the alt text held as the node's `caption` and the caption text as `title`. `Screenshot` in `elements.tsx` draws it as the `.figure` frame the public page uses, the picture above an **Alt Text** field (`PlainTextField`) that sets `caption` with `setNodes`. Slate treats a click or selection change inside a void as its own, selects the void and pulls focus back into the editor, so the figure's native listeners stop its clicks and mouse-downs before React hands them to Slate, and, while the field has focus, a document capture listener keeps `selectionchange` from it. The block takes no typed text, and a save writes the image back with its address, alt text and caption.
 
 ## Help syntax
 

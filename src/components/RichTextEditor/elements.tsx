@@ -152,15 +152,26 @@ function FootnoteEntry(
   );
 }
 
-// Slate treats any selection change inside a void as its own and, once the void is selected, puts the selection back in the
-// editor, which pulls focus out of the field; while the field has focus, the change is kept from Slate.
-function useKeepSelectionChangesFromSlate(frame: RefObject<HTMLElement | null>): void {
+// Slate treats any selection change or click inside a void as its own and, once the void is selected, puts the selection back in the
+// editor, which pulls focus out of the field; the clicks, and while the field has focus the selection changes, are kept from Slate.
+function useKeepFocusFromSlate(frame: RefObject<HTMLElement | null>): void {
   useEffect(() => {
     const stop = (event: Event) => {
       if (frame.current?.contains(document.activeElement)) event.stopImmediatePropagation();
     };
     document.addEventListener('selectionchange', stop, true);
-    return () => document.removeEventListener('selectionchange', stop, true);
+    // Slate answers a click inside a void by selecting it and, on its next render, moving focus to the editor; a native
+    // listener on the figure stops the click before React hands it to Slate's handler on the editor, and lint refuses a
+    // JSX click handler on a figure.
+    const element = frame.current;
+    const keep = (event: Event) => event.stopPropagation();
+    element?.addEventListener('click', keep);
+    element?.addEventListener('mousedown', keep);
+    return () => {
+      document.removeEventListener('selectionchange', stop, true);
+      element?.removeEventListener('click', keep);
+      element?.removeEventListener('mousedown', keep);
+    };
   }, [frame]);
 }
 
@@ -178,7 +189,7 @@ function Screenshot(
   const { url, caption, title } = props.element;
   const alt = (caption ?? []).map((part) => part.text).join('');
   const frame = useRef<HTMLElement>(null);
-  useKeepSelectionChangesFromSlate(frame);
+  useKeepFocusFromSlate(frame);
   return (
     <PlateElement {...props}>
       <figure className="figure rich-text-editor__screenshot" contentEditable={false} ref={frame}>
