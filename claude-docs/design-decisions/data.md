@@ -866,3 +866,14 @@ It reads text rather than a syntax tree. Prettier, which pre-commit and CI both 
 ### What it costs
 
 More files: about twenty-five `types.ts` in `src/` and `scripts/`, and one more import line in most code files. The exemptions are read by pattern rather than by a type checker, so an unusual declaration shape could be misread. The guard's fixture test pins the two shapes known to be awkward: a generic default of `{}` ahead of an interface body, and a union spread over lines.
+
+## Clearing the sign-in rows from a database copy
+
+**Decided:** a database copy of production (the Neon branch `preview/staging`, and a hotfix preview's branch once its making moves into `deploy.yml`) is cleared of sign-in state by `scripts/clear-sign-in-rows.ts`. The reasons are in `design-decisions/auth.md`, "The sign-in secret and the data copies in staging and hotfix previews" (option C).
+
+- **One list drives it.** `SIGN_IN_ROWS` names the tables it empties (`sessions`, `verifications`, `two_factors`, `passkeys`, `sign_in_failures`, `rate_limits`), the three `accounts` token columns it nulls, the `users.two_factor_enabled` flag it sets false, and the column it keeps with a reason (`accounts.password`, a one-way hash). The script reads the list and never names a table elsewhere.
+- **A catalogue test guards the list.** `tests/db/clear-sign-in-rows-catalogue.test.ts` reads the database's tables and columns, and fails when one whose name says it holds a session, token, secret, password, backup codes or public key is neither covered by the list nor kept with a reason. A new such table fails it until the list names it.
+- **It refuses production.** It compares Neon endpoint ids as `migrate.yml` does and refuses on a match, or when either address is unset or unreadable, before any write.
+- **It runs in one transaction**, empties and nulls and resets from the list, then adds the test Keeper: a verified `admin` with `can_create_workspace`, a `credential` account whose password is hashed with Better Auth's `hashPassword`, and an `owner` seat in the demo coven. The Keeper's email and password are GitHub secrets, `TEST_KEEPER_EMAIL` and `TEST_KEEPER_PASSWORD`, never in the repository. A second run updates the same user and account.
+- **It writes outside `withAudit`**, through the raw `postgres` driver as `scripts/migrate.ts` does, because a database copy has no session to audit with. It declares `app.privilege_route = 'manual'` (local to the transaction) so the privilege trigger accepts the Keeper's role and flag.
+- **How to run it again** is in `ci/deploy.md`, "Clearing the sign-in rows on the staging copy".

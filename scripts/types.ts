@@ -41,3 +41,29 @@ export interface SetupResult {
   to: string;
   outcome: 'copied' | 'kept';
 }
+
+/** A column the clear-sign-in-rows clean names. */
+export interface SignInColumn {
+  table: string;
+  column: string;
+}
+
+/** What the clean does to a database copy: tables emptied, columns nulled, flags reset, and columns kept with the reason. */
+export interface SignInRows {
+  emptied: readonly string[];
+  nulled: readonly SignInColumn[];
+  reset: readonly (SignInColumn & { value: boolean })[];
+  kept: readonly (SignInColumn & { reason: string })[];
+}
+
+/** The test Keeper the clean adds, from GitHub secrets. */
+export interface TestKeeper {
+  email: string;
+  password: string;
+}
+
+export interface ClearSignInRowsOptions {
+  databaseUrl: string;
+  productionUrl: string | undefined;
+  keeper: TestKeeper;
+}
