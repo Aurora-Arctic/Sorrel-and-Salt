@@ -11,9 +11,9 @@ branch: it takes no connection string and counts nothing against the project's
 branch limit. Restoring one writes its data back into a branch in a single call,
 and that branch keeps its connection string. Neon takes snapshots of root branches
 only, so `main` can be snapshotted and `staging`, a child of `main`, cannot.
-
-**What happens automatically.** `migrate.yml` does two things on a production
-deploy. Preview (`staging`, hotfix) migrations do neither; those databases are
+**What happens automatically.** `migrate.yml` takes one snapshot on a production
+**What happens automatically.** `migrate.yml` does one thing on a production
+deploy. Preview (`staging`, hotfix) migrations do not; those databases are
 already disposable
 ([`data.md`, "Neon branch strategy: persistent staging vs. ephemeral hotfix branches"](../design-decisions/data.md#neon-branch-strategy-persistent-staging-vs-ephemeral-hotfix-branches)).
 
@@ -22,13 +22,12 @@ already disposable
   migrations are about to run. The snapshot expires after 30 days. A rerun on the
   same commit finds the snapshot by name and keeps it, because it holds the
   database from before the first attempt migrated it.
-- **On every run**, it checks `main`'s backup schedule and sets it if it differs: one
-  backup a day at 03:00 UTC, each kept 14 days. A schedule already in place is left
-  alone. Neon names these backups itself.
+- **The daily schedule** is set once by the operator, not by CI: one backup a day at
+  03:00 UTC, each kept 14 days. Neon names these backups itself.
 
-Both steps are guarded on `NEON_API_KEY`/`NEON_PROJECT_ID` the same way `deploy.yml`
+The snapshot step is guarded on `NEON_API_KEY`/`NEON_PROJECT_ID` the same way `deploy.yml`
 guards on the Vercel secrets (`claude-docs/secrets.md`). While those two rows are
-unset the steps warn and skip rather than failing the job. Scheduled backups need a
+unset the step warns and skips rather than failing the job. Scheduled backups need a
 paid Neon plan; production is on Launch.
 
 `migrate.yml` used to branch `main` as `snapshot-<short sha>` instead. Nothing makes
@@ -57,11 +56,13 @@ key, never automatic and never made by CI.
    damage. List them with `GET /snapshots` or in the Neon console.
 2. Restore it into a **new branch first**, and check the data there. Leaving
    `finalize_restore` false keeps `main` untouched while you look.
-3. Restore it into `main`: call the restore endpoint with `target_branch_id` set to
+3. Snapshot `main` as it is now, for example `pre-restore-<date>`, so the restore
+   itself can be undone.
+4. Restore it into `main`: call the restore endpoint with `target_branch_id` set to
    `main`'s id and `finalize_restore` set to `true`. Neon moves `main`'s compute to
    the restored data. `main` keeps its connection string, so `DATABASE_URL` in
    Vercel does not change and nothing is redeployed.
-4. Check the app against production, then run the migrations that were rolled back
+5. Check the app against production, then run the migrations that were rolled back
    only once the cause is fixed.
 
 **The data-loss window is real and unavoidable**: every write `main` accepted

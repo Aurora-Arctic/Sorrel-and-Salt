@@ -298,43 +298,6 @@ jobs:
 
           echo "snapshot_name=${snapshot_name}" >> "$GITHUB_OUTPUT"
 
-      # Every deploy states the schedule, so it cannot drift or be lost, and
-      # sends it only when it differs: Neon documents the PUT as non-idempotent.
-      - name: Set production's daily backup schedule
-        id: backup-schedule
-        if: steps.neon-guard.outputs.enabled == 'true'
-        env:
-          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
-          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
-        run: |
-          set -eo pipefail
-          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
-          # 03:00 UTC, kept 14 days (1209600 seconds).
-          wanted='{"schedule":[{"frequency":"daily","hour":3,"retention_seconds":1209600}]}'
-
-          {
-            branches=$(curl -sS --fail-with-body "${api}/branches" \
-              -H "Authorization: Bearer ${NEON_API_KEY}")
-            main_id=$(jq -r '.branches[] | select(.name == "main") | .id' <<< "$branches")
-            if [ -z "$main_id" ]; then
-              echo "No Neon branch named 'main' found in project ${NEON_PROJECT_ID}"
-              exit 1
-            fi
-
-            current=$(curl -sS --fail-with-body "${api}/branches/${main_id}/backup_schedule" \
-              -H "Authorization: Bearer ${NEON_API_KEY}")
-            if jq -e --argjson wanted "$wanted" '.schedule == $wanted.schedule' <<< "$current" > /dev/null; then
-              echo "Main's backup schedule is already daily at 03:00 UTC, kept 14 days; leaving it."
-            else
-              echo "Setting main's backup schedule to daily at 03:00 UTC, kept 14 days..."
-              curl -sS --fail-with-body -X PUT "${api}/branches/${main_id}/backup_schedule" \
-                -H "Authorization: Bearer ${NEON_API_KEY}" \
-                -H "Content-Type: application/json" \
-                -d "$wanted"
-              echo
-            fi
-          } 2>&1 | tee backup-schedule.log
-
       - name: Write snapshot job summary
         if: always() && steps.neon-guard.outputs.enabled == 'true'
         uses: ./.github/actions/job-summary

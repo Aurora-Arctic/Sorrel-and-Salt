@@ -15,8 +15,8 @@ const SNAPSHOT = 'pre-migration-abc1234';
 
 const stepScript = (id: string) => workflowStep('migrate.yml', id);
 
-// Answers by URL, as Neon does: a GET of the branches, snapshots or schedule
-// returns its fixture; a POST or PUT returns its body, or fails with it.
+// Answers by URL, as Neon does: a GET of the branches or snapshots returns its
+// fixture; a POST returns its body, or fails with it.
 const STUB_CURL = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_CALLS"
 args=" $* "
@@ -28,8 +28,6 @@ if [[ $args == *" POST "* || $args == *" PUT "* ]]; then
   printf '%s' "$STUB_WRITE_BODY"
 elif [[ $args == *"/snapshots"* ]]; then
   printf '%s' "$STUB_SNAPSHOTS"
-elif [[ $args == *"/backup_schedule"* ]]; then
-  printf '%s' "$STUB_SCHEDULE"
 else
   printf '%s' "$STUB_BRANCHES"
 fi
@@ -71,7 +69,6 @@ function runStep(id: string, stub: NeonStub) {
       STUB_SNAPSHOTS: JSON.stringify({
         snapshots: (stub.snapshots ?? []).map((name, index) => ({ name, id: `snap-${index}` })),
       }),
-      STUB_SCHEDULE: JSON.stringify({ schedule: stub.schedule ?? [] }),
       STUB_WRITE_FAILS: stub.writeFails ? '1' : '',
       STUB_WRITE_BODY: stub.writeBody ?? '{}',
     },
@@ -83,7 +80,6 @@ function runStep(id: string, stub: NeonStub) {
     log: result.stdout + result.stderr,
     output: readFileSync(join(dir, 'output'), 'utf8'),
     posts: writing('POST'),
-    puts: writing('PUT'),
   };
 }
 
@@ -131,46 +127,6 @@ describe('the production snapshot step', () => {
     expect(run.posts).toHaveLength(1);
     expect(run.status).not.toBe(0);
     expect(run.log).toContain('snapshot limit exceeded');
-  });
-});
-
-describe('the production backup schedule step', () => {
-  const DAILY = { frequency: 'daily', hour: 3, retention_seconds: 14 * 86_400 };
-
-  it('sets one daily backup kept 14 days when main has no schedule', () => {
-    const run = runStep('backup-schedule', {});
-
-    expect(run.status).toBe(0);
-    expect(run.puts).toHaveLength(1);
-    expect(run.puts[0]).toContain('/branches/br-main/backup_schedule');
-    const body = /-d '?(\{.*\})'?\s*$/.exec(run.puts[0])?.[1];
-    expect(JSON.parse(body!)).toEqual({ schedule: [DAILY] });
-  });
-
-  it('replaces a different schedule', () => {
-    const run = runStep('backup-schedule', {
-      schedule: [{ ...DAILY, retention_seconds: 3_024_000 }],
-    });
-
-    expect(run.status).toBe(0);
-    expect(run.puts).toHaveLength(1);
-  });
-
-  it('writes nothing when main already has that schedule', () => {
-    const run = runStep('backup-schedule', { schedule: [DAILY] });
-
-    expect(run.status).toBe(0);
-    expect(run.puts).toEqual([]);
-  });
-
-  it("fails with Neon's error message in the log when Neon refuses the schedule", () => {
-    const run = runStep('backup-schedule', {
-      writeFails: true,
-      writeBody: '{"message":"requires a paid plan"}',
-    });
-
-    expect(run.status).not.toBe(0);
-    expect(run.log).toContain('requires a paid plan');
   });
 });
 

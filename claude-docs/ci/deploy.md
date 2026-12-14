@@ -289,9 +289,8 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   `NEON_PROJECT_ID` and warns rather than fails while they are unset
   (`claude-docs/secrets.md`). The Neon response body must be logged when a
   snapshot call fails.
-- **`migrate.yml` also sets `main`'s backup schedule** on every production run:
-  daily, each backup kept 14 days. It reads the schedule first and writes only when
-  it differs, so a rerun changes nothing.
+- **`main`'s daily backup schedule is not set by CI.** The operator sets it once
+  (`claude-docs/db/snapshot-and-restore.md`).
 - **`neon-snapshot-prune.yml` is the only scheduled workflow in the repo**,
   Sundays at 06:00 UTC, outside any deploy window, plus `workflow_dispatch`.
   Nothing calls it. It deletes the `snapshot-*` branches `migrate.yml` made before
