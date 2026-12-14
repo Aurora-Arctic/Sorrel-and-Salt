@@ -23,6 +23,9 @@ const HELD_PARENT = 'Fixturewort Held Guide';
 const HELD_CHILD = 'Fixturewort Held Sub Page';
 const GONE_PARENT = 'Fixturewort Gone Guide';
 const GONE_CHILD = 'Fixturewort Gone Sub Page';
+const SHOT_GUIDE = 'Fixturewort Screenshot Guide';
+const SHOT_ALT = 'The Fixturewort spell builder';
+const SHOT_NEW_ALT = 'The Fixturewort spell builder, its steps in order';
 
 const notAuthorized = (page: Page) =>
   page.getByRole('main').getByRole('heading', { level: 1, name: 'Not Authorized' });
@@ -230,6 +233,57 @@ test('a keeper deletes a sub page, then its parent, each after its confirmation'
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await expectBackAtOutline(page);
   await expectNotListed(page, GONE_PARENT);
+});
+
+// A screenshot in a body is markdown's image, as the seeded Grimoire › Build a Spell holds one.
+test('a keeper edits a screenshot’s alt text in the body, and the save stores it', async ({
+  page,
+}) => {
+  const { userId } = await signInAs(
+    page,
+    'a-keeper-screenshot@admin-help.test',
+    ['discord'],
+    'admin',
+  );
+  const shot = (alt: string) =>
+    `![${alt}](/help/screens/spell-builder.png "The builder, every section open.")`;
+  await withE2eSql((sql) =>
+    insertHelpArticle(
+      sql,
+      {
+        kind: 'guide',
+        audience: 'public',
+        title: SHOT_GUIDE,
+        slug: slugify(SHOT_GUIDE),
+        body: `Before the screenshot.\n\n${shot(SHOT_ALT)}\n\nAfter the screenshot.`,
+      },
+      userId,
+    ),
+  );
+  const storedBody = () =>
+    withE2eSql(async (sql) => {
+      const [row] = await sql<{ body: string }[]>`
+        select body from help_articles where slug = ${slugify(SHOT_GUIDE)} and deleted_at is null`;
+      return row.body;
+    });
+  // Precondition: the stored body holds the screenshot under its first alt text, and not the new one.
+  expect(await storedBody()).toContain(shot(SHOT_ALT));
+
+  await openEdit(page, SHOT_GUIDE);
+  const body = page.getByRole('main').getByRole('textbox', { name: 'Body', exact: true });
+  await expect(body.getByRole('img', { name: SHOT_ALT })).toBeVisible();
+  const altField = body.getByRole('textbox', { name: /alt text/i });
+  await expect(altField).toHaveValue(SHOT_ALT);
+
+  await altField.fill(SHOT_NEW_ALT);
+  await page.getByRole('button', { name: 'Save Guide' }).click();
+  await expectBackAtOutline(page);
+
+  const stored = await storedBody();
+  expect(stored).toContain(shot(SHOT_NEW_ALT));
+  expect(stored).not.toContain(shot(SHOT_ALT));
+  expect(stored).toContain('Before the screenshot.');
+  expect(stored).toContain('After the screenshot.');
 });
 
 // Why each could have reached it: the curator opens Support under the same Keepers layout, the practitioner opens
