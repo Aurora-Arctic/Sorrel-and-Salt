@@ -12,6 +12,8 @@ const OTHER_JOBS: Record<string, string> = {
     'pairs a press with its release to tell a drag from a click',
   'src/components/ClickFeedback/index.tsx':
     'closes on focus leaving as well, in the anchor’s own document',
+  'src/components/RichTextEditor/elements.tsx':
+    'keeps a press in a screenshot’s Alt Text field from reaching the editor, closes nothing',
 };
 
 describe('outside-press dismissal', () => {
