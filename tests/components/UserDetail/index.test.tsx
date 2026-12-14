@@ -478,3 +478,28 @@ describe('UserDetail, when the service refuses a change', () => {
     });
   }
 });
+
+// The panel draws the link it is given and decides nothing itself: whether there is one is
+// `stagingUserHref`'s (claude-docs/components/user-detail.md).
+describe('UserDetail, the link to the same user on staging', () => {
+  const STAGING_HREF = `https://staging.fixture.test/keepers/users?user=${BO.id}`;
+  const linksTo = (href: string) =>
+    screen.queryAllByRole('link').filter((link) => link.getAttribute('href') === href);
+
+  it('links once to the user on staging when given where', () => {
+    renderDetail({ stagingHref: STAGING_HREF });
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(linksTo(STAGING_HREF)).toHaveLength(1);
+  });
+
+  it('draws no link to the user anywhere when given none', () => {
+    renderDetail({ canImpersonate: true });
+
+    // The body is drawn, Impersonate included, so the missing link is not a missing panel.
+    expect(screen.getByRole('button', { name: `Impersonate ${BO.name}` })).toBeInTheDocument();
+    expect(
+      screen.queryAllByRole('link').filter((link) => link.getAttribute('href')?.includes(BO.id)),
+    ).toHaveLength(0);
+  });
+});
