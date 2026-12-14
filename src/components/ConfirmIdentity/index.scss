@@ -9,3 +9,9 @@
 .confirm-identity__providers {
   @include stack(1);
 }
+
+// At the sign-in page's button width, not the dialog's: a full-width brand button reads as the dialog's main action.
+.confirm-identity > .sign-in-panel__provider,
+.confirm-identity__providers {
+  width: min(100%, $sign-in-button-width);
+}
