@@ -102,7 +102,9 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   identically (M1.1, "Cross-task impact").
 - **`DATABASE_URL` and `BETTER_AUTH_SECRET` come from GitHub secrets, not from
   the pull**. Both are Sensitive in Vercel, so the pull writes the literal
-  `[SENSITIVE]` in their place. [`secrets.md`](../secrets.md) has why no pull
+  `[SENSITIVE]` in their place. The sign-in secret is `BETTER_AUTH_SECRET_PRODUCTION`
+  for a production build and `BETTER_AUTH_SECRET_PREVIEW` for staging and hotfix
+  builds, each written by a step that runs only for its environment. [`secrets.md`](../secrets.md) has why no pull
   can read them, the rotation rule a second copy creates, and why named secrets
   rather than GitHub Environments. A `${{ secrets.X }}` reference to a secret
   that does not exist resolves to the empty string rather than failing, so a
@@ -145,7 +147,7 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   libpq client-only parameter) rather than letting the value reach a consumer
   that cannot describe it. `deploy` requires `DATABASE_URL`,
   `BETTER_AUTH_SECRET` and `ADMIN_BOOTSTRAP_EMAIL`, the first two just written
-  into the file by the override step. `migrate` requires **nothing** and runs
+  into the file by the override steps. `migrate` requires **nothing** and runs
   report-only: its `DATABASE_URL` comes from a secret, not this file; the probe
   below validates the **resolved** URL instead. It also **reports** every key
   the pull returned, with a classification and its length, never a value, even
