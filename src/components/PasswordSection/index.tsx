@@ -15,6 +15,7 @@ import { graphqlRequest } from '../../lib/graphql-client';
 import { newPasswordRefusal, PASSWORD_CHECK_UNAVAILABLE } from '../../lib/password-refusals';
 import BusyButton from '../BusyButton';
 import Notice from '../Notice';
+import ConfirmIdentity from '../ConfirmIdentity';
 import PasswordField from '../PasswordField';
 import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
@@ -43,7 +44,11 @@ function changeRefusal(failure: AuthFailure): Refusal {
   return { alert: failure.status === 500 ? PASSWORD_CHECK_UNAVAILABLE : GENERIC_CHANGE_ERROR };
 }
 
-const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement => {
+const PasswordSection = ({
+  hasPassword,
+  fresh = true,
+  ways,
+}: PasswordSectionProps): ReactElement => {
   const { refresh } = usePendingNavigation();
   const email = useSession().data?.user.email;
   // Whether the account holds a password: the props' answer until a first one is set here.
@@ -53,6 +58,8 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
   const [changing, setChanging] = useState(false);
   const [problem, setProblem] = useState<Refusal>({});
   const [sending, setSending] = useState(false);
+  // The first password waits here, in memory only, while the check is open.
+  const [checking, setChecking] = useState(false);
   const [saved, setSaved] = useState<'changed' | 'set' | 'link'>();
 
   const setFirst = useMutation({
@@ -99,6 +106,10 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
     setProblem({});
     setSaved(undefined);
     if (!held) {
+      if (!fresh && ways) {
+        setChecking(true);
+        return;
+      }
       setFirst.mutate(chosen);
       return;
     }
@@ -212,6 +223,16 @@ const PasswordSection = ({ hasPassword }: PasswordSectionProps): ReactElement =>
           )}
         </div>
       </form>
+      {checking && ways && (
+        <ConfirmIdentity
+          ways={ways}
+          onClose={() => setChecking(false)}
+          onConfirmed={() => {
+            setChecking(false);
+            setFirst.mutate(chosen);
+          }}
+        />
+      )}
     </div>
   );
 };

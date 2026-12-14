@@ -71,7 +71,15 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
               : 'Set a password to sign in with your email address as well.'
         }
       >
-        <PasswordSection hasPassword={passwordHeld} />
+        <PasswordSection
+          hasPassword={passwordHeld}
+          fresh={fresh}
+          ways={{
+            passkeys: passkeys.length,
+            password: passwordHeld,
+            providers: linked.map((account) => account.providerId).filter(isRosterProvider),
+          }}
+        />
       </PanelSection>
       <PanelSection
         id="two-factor"

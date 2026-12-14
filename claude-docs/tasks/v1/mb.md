@@ -1084,3 +1084,26 @@ _Acceptance criteria:_
 - `claude-docs/db/snapshot-and-restore.md` describes restoring a snapshot into `main` with `finalize_restore`
 - The restore drill is run once and its result recorded: a manual snapshot of `main`, restored to a new branch that is checked and then deleted. Neon takes snapshots of root branches only, so `staging`, a branch of `main`, cannot hold the drill
 - `claude-docs/ci/deploy.md`, "Neon snapshots", is corrected
+
+**MB.310 — A Security Check Confirms It's You Before Setting a Password** · 4h
+
+_Story:_ As a member with no password whose sign-in is over a day old, I want **Set Password** to ask me to confirm it's me on the same page, so that I never have to sign out and find my way back.
+
+Found on 2026-12-14. Setting a first password needs a session younger than Better Auth's `freshAge`, a day. On an older session the Password section answers **Set Password** with a sentence telling the member to sign out and sign in again, and offers no way to do it. The owner asked for a security check in its place: a step that asks only for what a fresh sign-in needs, and does not feel like signing in again.
+
+Steps to reproduce:
+
+1. Sign in with a provider or a passkey to an account that has no password, and wait until the session is over a day old (or age its `created_at` in the database).
+2. Open the account page's **Sign-In** tab and, under **Password**, choose a password and press **Set Password**.
+3. Actual: the section shows "Adding a password needs a recent sign-in. Sign out and sign in again, then set your password." Nothing else is offered.
+4. Expected: a **Confirm It's You** dialog opens on the same page, asks for one of the account's own ways in, and once passed the password is set.
+
+_Acceptance criteria:_
+
+- A regression test fails first: on a session over a day old, **Set Password** opens the check instead of the refusal sentence
+- On a session younger than a day, **Set Password** sets the password with no check
+- The **Confirm It's You** dialog lists only the ways into this account: its passkeys, its password, and its linked providers
+- A wrong password is refused inside the dialog, and the dialog stays open
+- A provider choice returns the member to the account page's **Sign-In** tab
+- After a passed check, the password is set without a second press of **Set Password**
+- The check is one shared piece that another section can open for its own action
