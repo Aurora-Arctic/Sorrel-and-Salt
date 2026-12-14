@@ -40,6 +40,14 @@ describe(FILE, () => {
     ]);
   });
 
+  // deploy.yml's check of staging's copy starts it with a bare `gh workflow run`, handing no inputs.
+  it('asks nothing of whoever starts it', () => {
+    const on = loadWorkflow(FILE).on as { workflow_dispatch?: { inputs?: unknown } | null };
+
+    expect(on).toHaveProperty('workflow_dispatch');
+    expect(on.workflow_dispatch?.inputs ?? {}).toEqual({});
+  });
+
   it('runs the clean once, against the staging secret, with the Keeper’s address and password from secrets', () => {
     const steps = cleanSteps();
     expect(steps).toHaveLength(1);

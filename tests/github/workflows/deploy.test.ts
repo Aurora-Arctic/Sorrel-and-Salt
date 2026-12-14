@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { holds, loadWorkflow, runJob } from '../../support/github-workflow';
+import { evaluateValue, holds, loadWorkflow, needsOf, runJob } from '../../support/github-workflow';
 import { fromRoot } from '../../support/paths';
 import type { Context, Job, Step, UsesHandler } from '../../support/types';
 import { envFileText, valueIn } from './env-file';
@@ -259,4 +259,156 @@ describe('the sign-in secret each build is given', () => {
       expect(built.secret).toBe(SECRETS[PREVIEW_SECRET]);
     },
   );
+});
+
+// On each staging push a side job asks whether staging's copy holds the test Keeper, which only a whole clean adds,
+// and starts clear-sign-in-rows.yml when it does not. Nothing waits on it (claude-docs/ci/deploy.md, "Clearing the
+// sign-in rows on the staging copy").
+describe('the check of staging’s copy for the test Keeper', () => {
+  const CHECK = 'scripts/find-test-keeper.ts';
+  const TOKEN = 'testwort-github-token';
+
+  /** The one job of deploy.yml that starts the clean's workflow. */
+  function checkJob(): [string, Job] {
+    const found = Object.entries(DEPLOY.jobs).filter(([, job]) =>
+      (job.steps ?? []).some((step) => step.run?.includes('clear-sign-in-rows.yml')),
+    );
+    expect(found.map(([name]) => name)).toHaveLength(1);
+    return found[0]!;
+  }
+
+  const push = (branch: string): Context => ({
+    event_name: 'push',
+    ref: `refs/heads/${branch}`,
+    ref_name: branch,
+    head_ref: '',
+    event: {},
+  });
+
+  const RUNS: [string, Target, Context, boolean][] = [
+    ['staging’s push', STAGING, push('staging'), true],
+    ['production’s push', PRODUCTION, push('main'), false],
+    ...PREVIEW_RUNS.slice(1).map(([label, target, github]): [string, Target, Context, boolean] => [
+      label,
+      target,
+      { ...github, ref: 'refs/pull/7/merge' },
+      false,
+    ]),
+  ];
+
+  it.each(RUNS)('whether it runs for %s', (_label, target, github, runs) => {
+    const [, job] = checkJob();
+
+    expect(holds(job.if, contextFor(target, github), PASSING)).toBe(runs);
+  });
+
+  it('no job of deploy.yml waits on it', () => {
+    const [name] = checkJob();
+
+    // Precondition: the job that ships does wait on others, so `needs` is read where it is written.
+    expect(needsOf(DEPLOY.jobs.deploy!)).toContain('migrate');
+    expect(
+      Object.entries(DEPLOY.jobs)
+        .filter(([, job]) => needsOf(job).includes(name))
+        .map(([other]) => other),
+    ).toEqual([]);
+  });
+
+  it('may start a workflow and read the code, nothing more, and is the only job that may start one', () => {
+    const [name, job] = checkJob();
+    const grants = (value: Record<string, string> | undefined) => value?.actions;
+
+    expect(job.permissions).toEqual({ contents: 'read', actions: 'write' });
+    expect(grants(DEPLOY.permissions)).not.toBe('write');
+    expect(
+      Object.entries(DEPLOY.jobs)
+        .filter(([other, { permissions }]) => other !== name && grants(permissions) === 'write')
+        .map(([other]) => other),
+    ).toEqual([]);
+  });
+
+  it('takes the lock staging’s migration and the clean take, and never cancels', () => {
+    const [, job] = checkJob();
+    const migrate = DEPLOY.jobs.migrate!.concurrency;
+    const clean = loadWorkflow('clear-sign-in-rows.yml').jobs.clear!;
+
+    // Precondition: staging's migration and the hand-run clean both lock `migrate-staging`.
+    expect(evaluateValue(migrate?.group, contextFor(STAGING, push('staging')))).toBe(
+      'migrate-staging',
+    );
+    expect(clean.concurrency).toMatchObject({ group: 'migrate-staging' });
+
+    expect(job.concurrency).toEqual({ group: 'migrate-staging', 'cancel-in-progress': false });
+  });
+
+  it('checks staging’s copy, compared against production, for the Keeper’s address, with no password', () => {
+    const [, job] = checkJob();
+    const steps = (job.steps ?? []).filter((step) => step.run?.includes(CHECK));
+
+    expect(steps).toHaveLength(1);
+    expect(steps[0]!.env).toMatchObject({
+      DATABASE_URL: '${{ secrets.DATABASE_URL_STAGING }}',
+      DATABASE_URL_PRODUCTION: '${{ secrets.DATABASE_URL_PRODUCTION }}',
+      TEST_KEEPER_EMAIL: '${{ secrets.TEST_KEEPER_EMAIL }}',
+    });
+    // The addresses ride in the environment, never on the command line, where `ps` shows them.
+    expect(steps[0]!.run).not.toMatch(/DATABASE_URL|TEST_KEEPER/);
+    expect(JSON.stringify(job)).not.toContain('TEST_KEEPER_PASSWORD');
+  });
+
+  /** Runs the check job with the check's answer stubbed: its `keeper=` output, or a failed check. */
+  async function runCheck(answer: 'present' | 'missing' | 'fails') {
+    const [, job] = checkJob();
+    const calls = join(root, 'calls');
+    writeFileSync(calls, '');
+    const stubs = {
+      npm: '#!/usr/bin/env bash\nexit 0\n',
+      // The check answers; any other npx call is the toolchain's, and does nothing here.
+      npx: `#!/usr/bin/env bash
+case "$*" in
+  *${CHECK}*)
+    [ "$STUB_ANSWER" = fails ] && exit 1
+    echo "keeper=$STUB_ANSWER" >> "$GITHUB_OUTPUT" ;;
+esac
+exit 0
+`,
+      gh: `#!/usr/bin/env bash
+printf '%s|%s\\n' "$*" "$GH_TOKEN" >> "$STUB_CALLS"
+`,
+    };
+    const context: Context = {
+      ...contextFor(STAGING, { ...push('staging'), token: TOKEN }),
+      secrets: { ...SECRETS, GITHUB_TOKEN: TOKEN },
+      steps: {},
+    };
+    const run = await runJob(job, {
+      context,
+      root,
+      stubs,
+      env: { STUB_ANSWER: answer, STUB_CALLS: calls },
+      uses: () => ({ outcome: 'success' }),
+    });
+    return { run, dispatched: readFileSync(calls, 'utf8').split('\n').filter(Boolean) };
+  }
+
+  it('starts the clean on staging, under the run’s own token, when the Keeper is missing', async () => {
+    const { run, dispatched } = await runCheck('missing');
+
+    expect(run.result, run.log).toBe('success');
+    expect(dispatched).toEqual([`workflow run clear-sign-in-rows.yml --ref staging|${TOKEN}`]);
+  });
+
+  it('starts nothing when the Keeper is present', async () => {
+    const { run, dispatched } = await runCheck('present');
+
+    expect(run.result, run.log).toBe('success');
+    expect(dispatched).toEqual([]);
+  });
+
+  it('starts nothing, and fails its own job, when the check fails', async () => {
+    const { run, dispatched } = await runCheck('fails');
+
+    expect(run.result).toBe('failure');
+    expect(dispatched).toEqual([]);
+  });
 });
