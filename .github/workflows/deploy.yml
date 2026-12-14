@@ -245,7 +245,7 @@ jobs:
           project-id: ${{ secrets.NEON_PROJECT_ID }}
           pr-number: ${{ github.event.pull_request.number }}
 
-      # DATABASE_URL and BETTER_AUTH_SECRET are Sensitive in Vercel, and
+      # DATABASE_URL is Sensitive in Vercel, and
       # `vercel pull` writes the literal `[SENSITIVE]` for those. Written into
       # the file because `vercel build` reads the file, not step `env:`. The
       # selection mirrors migrate.yml's and must stay with it: choosing
@@ -261,7 +261,6 @@ jobs:
           DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
           DATABASE_URL_STAGING: ${{ secrets.DATABASE_URL_STAGING }}
           HOTFIX_DATABASE_URL: ${{ steps.neon-branch.outputs.db-url-pooled }}
-          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
         run: |
           if [ ! -f "$ENV_FILE" ]; then
             echo "::error::$ENV_FILE not found after vercel pull"
@@ -296,7 +295,52 @@ jobs:
           }
 
           override DATABASE_URL "$db_url" "$db_source"
-          override BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET" "the BETTER_AUTH_SECRET secret"
+
+      # Production and the previews sign in under different secrets, so each
+      # build is handed only its own. A step per environment, because a shared
+      # step choosing by expression would name both.
+      - name: Override the sign-in secret (production)
+        if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'production'
+        env:
+          ENV_FILE: .vercel/.env.${{ needs.resolve-target.outputs.environment }}.local
+          SIGN_IN_SECRET: ${{ secrets.BETTER_AUTH_SECRET_PRODUCTION }}
+        run: |
+          if [ -z "$SIGN_IN_SECRET" ]; then
+            echo "::error::The BETTER_AUTH_SECRET_PRODUCTION secret is empty"
+            exit 1
+          fi
+          echo "::add-mask::$SIGN_IN_SECRET"
+          grep -v "^BETTER_AUTH_SECRET=" "$ENV_FILE" > "$ENV_FILE.tmp" || true
+          mv "$ENV_FILE.tmp" "$ENV_FILE"
+          printf 'BETTER_AUTH_SECRET="%s"\n' "$SIGN_IN_SECRET" >> "$ENV_FILE"
+          echo "overrode BETTER_AUTH_SECRET from the BETTER_AUTH_SECRET_PRODUCTION secret"
+
+      - name: Override the sign-in secret (preview)
+        if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment != 'production'
+        env:
+          ENV_FILE: .vercel/.env.${{ needs.resolve-target.outputs.environment }}.local
+          SIGN_IN_SECRET: ${{ secrets.BETTER_AUTH_SECRET_PREVIEW }}
+        run: |
+          if [ -z "$SIGN_IN_SECRET" ]; then
+            echo "::error::The BETTER_AUTH_SECRET_PREVIEW secret is empty"
+            exit 1
+          fi
+          echo "::add-mask::$SIGN_IN_SECRET"
+          grep -v "^BETTER_AUTH_SECRET=" "$ENV_FILE" > "$ENV_FILE.tmp" || true
+          mv "$ENV_FILE.tmp" "$ENV_FILE"
+          printf 'BETTER_AUTH_SECRET="%s"\n' "$SIGN_IN_SECRET" >> "$ENV_FILE"
+          echo "overrode BETTER_AUTH_SECRET from the BETTER_AUTH_SECRET_PREVIEW secret"
+
+      # Sensitive in Vercel, so the pull writes `[SENSITIVE]`, and the auth
+      # config the build imports throws on an entry with no colon. The deployed
+      # runtime reads Vercel's own value, not this file.
+      - name: Drop the sign-in secret list the pull could not read
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          ENV_FILE: .vercel/.env.${{ needs.resolve-target.outputs.environment }}.local
+        run: |
+          grep -v '^BETTER_AUTH_SECRETS="\[SENSITIVE\]"$' "$ENV_FILE" > "$ENV_FILE.tmp" || true
+          mv "$ENV_FILE.tmp" "$ENV_FILE"
 
       # Vercel reads a variable only into deployments made after it is set, so
       # this runs before Deploy. The address goes in on stdin: argv is visible
