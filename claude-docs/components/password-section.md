@@ -18,6 +18,7 @@
 
 - **No current password is asked for**, since there is none; the account's session is the proof.
 - **The call** is the GraphQL `setPassword` mutation, because Better Auth's `setPassword` answers only on the server. Its failure is read by the shared `readGraphqlFailure(error, ['newPassword'], notDone('The password', 'set'))`, so a refusal of the password lands under the field and anything else in the alert region.
+- **A session over a day old** (the `fresh` prop, false) opens the Confirm It's You check on Set Password instead of calling the mutation ([`confirm-identity.md`](confirm-identity.md)). The typed password stays in the section's state only, never in storage or a URL; once the check is passed the dialog closes and the mutation runs with it, with no second press. A provider check leaves the page, so the member types the password again on return. Without `ways` the section does not ask.
 - **Success** switches the section to the change form.
 
 ### Forgotten password

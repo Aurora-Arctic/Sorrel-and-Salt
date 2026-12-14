@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PasswordSection, {
@@ -16,15 +16,24 @@ import {
 } from '../../support/msw/graphql';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
+import type { SignInWays } from '@/components/ConfirmIdentity/types';
 
 // Changing goes through Better Auth's client, mocked at its one call; tests/db/password-reset.test.ts proves what the server does with each.
 const changePassword = vi.fn();
 const requestPasswordReset = vi.fn();
+// The Confirm It's You check's calls, for a session too old to set a first password.
+const signInPasskey = vi.fn();
+const signInSocial = vi.fn();
 let sessionEmail: string | undefined = 'testwort@example.com';
 vi.mock('@/lib/auth-client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/auth-client')>()),
   changePassword: (...args: unknown[]) => changePassword(...args),
   requestPasswordReset: (...args: unknown[]) => requestPasswordReset(...args),
+  signIn: {
+    passkey: (...args: unknown[]) => signInPasskey(...args),
+    social: (...args: unknown[]) => signInSocial(...args),
+    email: vi.fn(),
+  },
   useSession: () => ({ data: sessionEmail ? { user: { email: sessionEmail } } : null }),
 }));
 
@@ -285,5 +294,126 @@ describe('PasswordSection, setting a first password', () => {
     await press(set());
 
     expect(await screen.findByRole('alert')).toHaveTextContent(PASSWORD_NOT_SET);
+  });
+});
+
+describe('PasswordSection, setting a first password on an old session', () => {
+  // An account with no password, signed in through a passkey and Google, whose session is over a day old.
+  const WAYS: SignInWays = { passkeys: 1, password: false, providers: ['google'] };
+  const set = () => screen.getByRole('button', { name: 'Set Password' });
+  const check = () => screen.queryByRole('dialog', { name: "Confirm It's You" });
+
+  let calls: SetPasswordMutationVariables[];
+  beforeEach(() => {
+    calls = [];
+    mockGraphQLMutation<SetPasswordMutation, SetPasswordMutationVariables>(
+      'SetPassword',
+      (variables) => {
+        calls.push(variables);
+        return { setPassword: true };
+      },
+    );
+    vi.stubGlobal('location', {
+      assign: vi.fn(),
+      origin: window.location.origin,
+      href: window.location.href,
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    signInPasskey.mockReset();
+    signInSocial.mockReset();
+    sessionStorage.clear();
+    localStorage.clear();
+  });
+
+  async function pressSetOnStaleSession() {
+    renderSection(<PasswordSection hasPassword={false} fresh={false} ways={WAYS} />);
+    await act(async () => typeInField('New Password', CHOSEN));
+    await press(set());
+  }
+
+  it("opens the Confirm It's You check instead of a refusal, sending nothing yet", async () => {
+    await pressSetOnStaleSession();
+
+    expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+    expect(calls).toEqual([]);
+    expect(screen.queryByRole('alert')).toBeNull();
+    // The check offers this account's ways in, passed down from the page.
+    const inCheck = within(check()!);
+    expect(inCheck.getByRole('button', { name: 'Use a Passkey' })).toBeVisible();
+    expect(inCheck.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
+    expect(inCheck.queryByLabelText(/^Password/)).toBeNull();
+  });
+
+  it('sets the password once the check is passed, with no second press of Set Password', async () => {
+    signInPasskey.mockResolvedValue({ data: { session: {} }, error: null });
+    await pressSetOnStaleSession();
+
+    await press(await screen.findByRole('button', { name: 'Use a Passkey' }));
+
+    expect(signInPasskey).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(calls).toEqual([{ newPassword: CHOSEN }]));
+    expect(await screen.findByRole('status')).toHaveFocus();
+    await vi.waitFor(() => expect(check()).toBeNull());
+    expect(field('Current Password')).toHaveValue('');
+  });
+
+  it('sets nothing when the check is closed unpassed', async () => {
+    await pressSetOnStaleSession();
+    const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    await act(async () => {
+      fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    });
+
+    await vi.waitFor(() => expect(check()).toBeNull());
+    expect(calls).toEqual([]);
+    expect(set()).toBeInTheDocument();
+  });
+
+  it('sends a provider choice back to the Sign-In tab, carrying and keeping no trace of the new password', async () => {
+    signInSocial.mockResolvedValue({ data: { url: 'https://accounts.example/', redirect: true } });
+    await pressSetOnStaleSession();
+
+    await press(await screen.findByRole('button', { name: 'Continue with Google' }));
+
+    expect(signInSocial).toHaveBeenCalledTimes(1);
+    const [request] = signInSocial.mock.calls[0] as [{ provider: string; callbackURL: string }];
+    expect(request.provider).toBe('google');
+    expect(new URL(request.callbackURL, 'http://localhost').pathname).toBe('/account/sign-in');
+    expect(JSON.stringify(signInSocial.mock.calls)).not.toContain(CHOSEN);
+    expect(JSON.stringify({ ...sessionStorage })).not.toContain(CHOSEN);
+    expect(JSON.stringify({ ...localStorage })).not.toContain(CHOSEN);
+    expect(calls).toEqual([]);
+  });
+});
+
+describe('PasswordSection, setting a first password on a recent session', () => {
+  it('sets the password at the first press, with no check', async () => {
+    const calls: SetPasswordMutationVariables[] = [];
+    mockGraphQLMutation<SetPasswordMutation, SetPasswordMutationVariables>(
+      'SetPassword',
+      (variables) => {
+        calls.push(variables);
+        return { setPassword: true };
+      },
+    );
+    renderSection(
+      <PasswordSection
+        hasPassword={false}
+        fresh
+        ways={{ passkeys: 1, password: false, providers: ['google'] }}
+      />,
+    );
+    await act(async () => typeInField('New Password', CHOSEN));
+
+    await press(screen.getByRole('button', { name: 'Set Password' }));
+
+    expect(await screen.findByRole('status')).toHaveFocus();
+    expect(calls).toEqual([{ newPassword: CHOSEN }]);
+    expect(screen.queryByRole('dialog', { name: "Confirm It's You" })).toBeNull();
+    expect(signInPasskey).not.toHaveBeenCalled();
   });
 });
