@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import postgres from 'postgres';
 import { setupServer } from 'msw/node';
 
@@ -12,6 +12,7 @@ import { A, B } from '../support/as-user';
 import { importAuth } from '../support/auth-module';
 import { useTestDatabase } from '../support/db/database';
 import { insertPasskey } from '../support/db/insert-passkey';
+import { insertWorkspace } from '../support/db/insert-workspace';
 import { PROVIDER_CREDENTIALS } from '../support/oauth';
 import { post, pwnedRange } from '../support/password';
 import type { AuthInstance } from '../support/types';
@@ -22,11 +23,17 @@ import type { AuthInstance } from '../support/types';
 vi.mock('@/lib/mail', () => import('../support/mail'));
 vi.stubEnv('MAIL_TRANSPORT', '');
 
-const KEEPER = {
-  email: 'test-keeper@clear-sign-in-rows.test',
-  password: 'Testwort keeps the staging gate',
-};
+const PASSWORD = 'Testwort keeps the staging gate';
 const ROTATED = 'Testwort guards the second gate';
+
+// The database is cloned once per file, so each test names a Keeper of its own and no earlier clean's Keeper is in
+// its counts.
+let keeperNumber = 0;
+let KEEPER = { email: '', password: PASSWORD };
+beforeEach(() => {
+  keeperNumber += 1;
+  KEEPER = { email: `test-keeper-${keeperNumber}@clear-sign-in-rows.test`, password: PASSWORD };
+});
 
 // `.invalid` never resolves: production's address is compared, never dialled.
 const ELSEWHERE =
@@ -36,6 +43,12 @@ let sql: ReturnType<typeof postgres>;
 
 useTestDatabase((client) => {
   sql = client;
+});
+
+// The template seeds no demo coven, and the clean seats its Keeper in one.
+let demoCovenId: string;
+beforeAll(async () => {
+  demoCovenId = await insertWorkspace(sql, 'Testwort Demo Coven', [], { demo: true });
 });
 
 const server = setupServer(pwnedRange([], []));
@@ -195,9 +208,10 @@ describe('refusing production', () => {
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
     expect(await keeperRows()).toEqual([]);
-    // The precondition: the same call with production elsewhere clears this database.
+    // The precondition: the same call with production elsewhere clears this database and adds this Keeper.
     await clean();
     expect(await countOf('sessions')).toBe(0);
+    expect(await keeperRows()).toHaveLength(1);
   });
 
   it.each([
@@ -213,6 +227,9 @@ describe('refusing production', () => {
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
     expect(await keeperRows()).toEqual([]);
+    // The precondition: with production's address given, the same Keeper is added.
+    await clean();
+    expect(await keeperRows()).toHaveLength(1);
   });
 
   it('refuses an empty Keeper password and changes nothing', async () => {
@@ -223,6 +240,33 @@ describe('refusing production', () => {
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
     expect(await keeperRows()).toEqual([]);
+    // The precondition: with the password given, the same Keeper is added.
+    await clean();
+    expect(await keeperRows()).toHaveLength(1);
+  });
+
+  it('refuses and changes nothing when the database has no demo coven to seat the Keeper in', async () => {
+    await seedSignInRows();
+    await sql`update workspaces set demo = false where id = ${demoCovenId}`;
+    try {
+      // The precondition: no live demo coven is left.
+      const [{ demos }] = await sql<{ demos: number }[]>`
+        select count(*)::int as demos from workspaces where demo and deleted_at is null
+      `;
+      expect(demos).toBe(0);
+      const before = await countsOf(SIGN_IN_ROWS.emptied);
+
+      await expect(clean()).rejects.toThrow(CleanRefused);
+
+      expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
+      expect(await keeperRows()).toEqual([]);
+    } finally {
+      await sql`update workspaces set demo = true where id = ${demoCovenId}`;
+    }
+    // The precondition: with the demo coven back, the same call clears and adds the Keeper.
+    await clean();
+    expect(await countOf('sessions')).toBe(0);
+    expect(await keeperRows()).toHaveLength(1);
   });
 });
 
