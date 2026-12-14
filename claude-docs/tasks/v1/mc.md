@@ -2295,6 +2295,25 @@ _Acceptance criteria:_
 - When no such run can be found or its commit is not in the clone, `seed-changed` seeds
 - `claude-docs/ci/deploy.md` and the comments in both workflows say the lock is per database and what the seed check compares against
 
+**MC.90 — Retire Production's First Sign-In Key** · 0.5h
+
+_Story:_ As the site owner, I want production's first sign-in key removed from `BETTER_AUTH_SECRETS` once nothing is encrypted under it, so that the old key opens nothing.
+
+MC.77 rotated production on 2026-12-14: the new key is version 2, and the old one stays in the list as version 1 until no row holds a `$ba$1$` value. Provider tokens in `accounts` are rewritten at each provider sign-in; a `two_factors` row is rewritten only when its owner turns two-factor off and on, so the count may never reach zero on its own. The procedure is `claude-docs/auth/config.md`, "Rotating the secret", step 4.
+
+_Owner steps:_ run the count of `$ba$1$` values in `accounts` and `two_factors` on production in the Neon SQL editor, and give the two numbers. When both are 0, remove `1:<old>` from `BETTER_AUTH_SECRETS` in Vercel's Production environment, then redeploy.
+
+_Acceptance criteria:_
+
+- The count's SQL is written in `claude-docs/auth/config.md`, "Rotating the secret", step 4, so the next rotation reuses it.
+- The owner gives both counts and the date they were read.
+- If both are 0: version 1 is removed from production's list, production deploys, and a password sign-in and a two-factor sign-in still work afterwards.
+- If two-factor rows remain: the owner chooses between leaving version 1 in the list and asking those people to turn two-factor off and on, then counting again, and the record says which.
+- The date version 1 was removed is recorded in `claude-docs/design-decisions/auth.md`, beside the rotation, as MC.77's criterion asks.
+- `npm run format:check` and `npm run lint` pass.
+
+_Starts after:_ 2027-01-14, about a month after the rotation, so provider sign-ins have had time to rewrite their tokens.
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
