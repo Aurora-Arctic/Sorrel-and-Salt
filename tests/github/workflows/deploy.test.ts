@@ -327,18 +327,35 @@ describe('the check of staging’s copy for the test Keeper', () => {
     ).toEqual([]);
   });
 
-  it('takes the lock staging’s migration and the clean take, and never cancels', () => {
+  // It only reads. In the lock it could be the waiting run that cancels a waiting clean or migration, since a
+  // concurrency group keeps one waiting run; a clean cancelled there is started again by the next push's check.
+  it('takes no lock, while the clean it starts keeps staging’s migration lock', () => {
     const [, job] = checkJob();
     const migrate = DEPLOY.jobs.migrate!.concurrency;
     const clean = loadWorkflow('clear-sign-in-rows.yml').jobs.clear!;
 
-    // Precondition: staging's migration and the hand-run clean both lock `migrate-staging`.
+    // Precondition: staging's migration and the clean both lock `migrate-staging`, so the lock is there to take.
     expect(evaluateValue(migrate?.group, contextFor(STAGING, push('staging')))).toBe(
       'migrate-staging',
     );
-    expect(clean.concurrency).toMatchObject({ group: 'migrate-staging' });
+    expect(clean.concurrency).toEqual({ group: 'migrate-staging', 'cancel-in-progress': false });
 
-    expect(job.concurrency).toEqual({ group: 'migrate-staging', 'cancel-in-progress': false });
+    expect(job).not.toHaveProperty('concurrency');
+  });
+
+  it('runs after staging’s migration, so the clean it starts meets the migrated schema', () => {
+    const [, job] = checkJob();
+
+    // Precondition: the migration is a job of deploy.yml, by the name `needs` gives it.
+    expect(DEPLOY.jobs).toHaveProperty('migrate');
+    expect(needsOf(job)).toContain('migrate');
+  });
+
+  // A failed check means the copy may still hold production's sign-in rows, so the Deploy run shows it failed.
+  it('fails the Deploy run when it fails', () => {
+    const [, job] = checkJob();
+
+    expect(job).not.toHaveProperty('continue-on-error');
   });
 
   it('checks staging’s copy, compared against production, for the Keeper’s address, with no password', () => {
