@@ -245,6 +245,30 @@ jobs:
           project-id: ${{ secrets.NEON_PROJECT_ID }}
           pr-number: ${{ github.event.pull_request.number }}
 
+      # A copy this push made holds production's sign-in rows; clear them once,
+      # before anything serves it. A reused copy was cleared by the push that
+      # made it. Production's address is passed only so the script can refuse
+      # to clear it. The addresses go in the environment, never on the command line.
+      - name: Clear the sign-in rows from the new copy
+        id: clean
+        if: steps.guard.outputs.enabled == 'true' && needs.resolve-target.outputs.environment == 'preview' && needs.resolve-target.outputs.git_branch != 'staging' && needs.migrate.outputs.copy-created == 'true'
+        env:
+          DATABASE_URL: ${{ steps.neon-branch.outputs.db-url }}
+          DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
+          TEST_KEEPER_EMAIL: ${{ secrets.TEST_KEEPER_EMAIL }}
+          TEST_KEEPER_PASSWORD: ${{ secrets.TEST_KEEPER_PASSWORD }}
+        run: npx --no tsx scripts/clear-sign-in-rows.ts
+
+      # Deleting the copy lets the next push make a fresh one and clear it;
+      # left in place, that push would reuse it and skip the clean.
+      - name: Delete a new copy whose clean failed
+        if: failure() && steps.clean.outcome == 'failure'
+        uses: ./.github/actions/delete-hotfix-neon-branch
+        with:
+          api-key: ${{ secrets.NEON_API_KEY }}
+          project-id: ${{ secrets.NEON_PROJECT_ID }}
+          pr-number: ${{ github.event.pull_request.number }}
+
       # DATABASE_URL is Sensitive in Vercel, and
       # `vercel pull` writes the literal `[SENSITIVE]` for those. Written into
       # the file because `vercel build` reads the file, not step `env:`. The
@@ -540,36 +564,11 @@ jobs:
       # expired is, counts as deleted.
       - name: Delete the preview's Neon branch
         if: steps.guard.outputs.enabled == 'true'
-        env:
-          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
-          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          if [ -z "$NEON_API_KEY" ]; then
-            echo "::error::Taking down a hotfix preview needs NEON_API_KEY to delete its Neon branch."
-            exit 1
-          fi
-          if [ -z "$NEON_PROJECT_ID" ]; then
-            echo "::error::Taking down a hotfix preview needs NEON_PROJECT_ID to delete its Neon branch."
-            exit 1
-          fi
-
-          branch_name="hotfix-pr-${PR_NUMBER}"
-          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
-          if ! branches=$(curl -sS --fail-with-body "$api/branches" -H "Authorization: Bearer ${NEON_API_KEY}"); then
-            echo "::error::Neon would not list the project's branches, so $branch_name cannot be deleted."
-            exit 1
-          fi
-          branch_id=$(jq -r --arg name "$branch_name" 'first(.branches[] | select(.name == $name) | .id) // empty' <<< "$branches")
-          if [ -z "$branch_id" ]; then
-            echo "::notice::Neon branch $branch_name already gone"
-            exit 0
-          fi
-          if ! curl -sS --fail-with-body -X DELETE "$api/branches/$branch_id" -H "Authorization: Bearer ${NEON_API_KEY}" > /dev/null; then
-            echo "::error::Neon would not delete the branch $branch_name."
-            exit 1
-          fi
-          echo "Deleted Neon branch $branch_name."
+        uses: ./.github/actions/delete-hotfix-neon-branch
+        with:
+          api-key: ${{ secrets.NEON_API_KEY }}
+          project-id: ${{ secrets.NEON_PROJECT_ID }}
+          pr-number: ${{ github.event.pull_request.number }}
 
       - name: Remove the preview's pinned DATABASE_URL
         if: steps.guard.outputs.enabled == 'true'

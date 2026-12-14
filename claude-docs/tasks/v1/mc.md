@@ -2295,6 +2295,85 @@ _Acceptance criteria:_
 - When no such run can be found or its commit is not in the clone, `seed-changed` seeds
 - `claude-docs/ci/deploy.md` and the comments in both workflows say the lock is per database and what the seed check compares against
 
+**MC.90 — Retire Production's First Sign-In Key** · 0.5h
+
+_Story:_ As the site owner, I want production's first sign-in key removed from `BETTER_AUTH_SECRETS` once nothing is encrypted under it, so that the old key opens nothing.
+
+MC.77 rotated production on 2026-12-14: the new key is version 2, and the old one stays in the list as version 1 until no row holds a `$ba$1$` value. Provider tokens in `accounts` are rewritten at each provider sign-in; a `two_factors` row is rewritten only when its owner turns two-factor off and on, so the count may never reach zero on its own. The procedure is `claude-docs/auth/config.md`, "Rotating the secret", step 4.
+
+_Owner steps:_ run the count of `$ba$1$` values in `accounts` and `two_factors` on production in the Neon SQL editor, and give the two numbers. When both are 0, remove `1:<old>` from `BETTER_AUTH_SECRETS` in Vercel's Production environment, then redeploy.
+
+_Acceptance criteria:_
+
+- The count's SQL is written in `claude-docs/auth/config.md`, "Rotating the secret", step 4, so the next rotation reuses it.
+- The owner gives both counts and the date they were read.
+- If both are 0: version 1 is removed from production's list, production deploys, and a password sign-in and a two-factor sign-in still work afterwards.
+- If two-factor rows remain: the owner chooses between leaving version 1 in the list and asking those people to turn two-factor off and on, then counting again, and the record says which.
+- The date version 1 was removed is recorded in `claude-docs/design-decisions/auth.md`, beside the rotation, as MC.77's criterion asks.
+- `npm run format:check` and `npm run lint` pass.
+
+_Starts after:_ 2027-01-14, about a month after the rotation, so provider sign-ins have had time to rewrite their tokens.
+
+**MC.91 — Give Copied Users Fake Emails and Unusable Passwords** · 2h
+
+_Story:_ As the site owner, I want every copied user on a database copy of production to have a fake email and an unusable password, so that troubleshooting on staging goes through Impersonation and the copy holds no real address or password hash.
+
+`scripts/clear-sign-in-rows.ts` clears sign-in state from each copy (staging's `preview/staging`, and each hotfix preview's copy) but keeps `users.email` and `accounts.password`. The owner chose to troubleshoot as a user on staging through Impersonation (`claude-docs/auth/impersonation.md`), done by the test Keeper, not through a shared password, because one password would open staff accounts and leave no record of who acted as whom. The user's id is the link between production and the copy, since the copy keeps ids.
+
+_Acceptance criteria:_
+
+- Every copied user except the test Keeper has the email `user-<id>@staging.invalid`, where `<id>` is the user's id. `email_verified` is left as it was.
+- `users.pending_email` and `users.former_email` are emptied. `invitations.email` and `support_requests.sender_email` become `.invalid` addresses.
+- Every `accounts.password` except the test Keeper's is replaced with a hash that no password matches, so no copied user signs in with a password.
+- `SIGN_IN_ROWS` names each rewritten column. `accounts.password` moves from kept to replaced.
+- The catalogue test fails when a column named `email` or ending `_email` is neither in the list nor kept with a reason, with its precondition asserted, and it is seen failing once.
+- The rewrite runs in the clean's one transaction and refuses production as the clean already does.
+- `claude-docs/design-decisions/data.md` ("Clearing the sign-in rows"), `claude-docs/ci/deploy.md` and `claude-docs/auth/impersonation.md` say how to troubleshoot as a user on a copy.
+
+**MC.92 — Seed the Test Keeper's Authenticator on Each Copy** · 2h
+
+_Story:_ As the site owner, I want the test Keeper to have two-factor sign-in on every new database copy, so that they can use Impersonation there without adding a second step by hand.
+
+The clean empties `two_factors` and `passkeys` and turns two-factor off. A keeper with no second step is treated as an ordinary user (`src/lib/session-builder.ts`), so Impersonation refuses them (`src/lib/auth.ts`). Staging and each hotfix preview get their own copy, so a second step added by hand is lost with each new copy. The owner chose to seed one from a GitHub secret and keep the second-step rule the same everywhere.
+
+_Owner steps:_ generate an authenticator key on a machine the owner trusts, add it to an authenticator app, and store it as the GitHub secret `TEST_KEEPER_TOTP_SECRET`. Never paste it into a chat, issue, log or file.
+
+_Acceptance criteria:_
+
+- The clean gives the test Keeper a `two_factors` row holding `TEST_KEEPER_TOTP_SECRET`, encrypted the way Better Auth encrypts it with the copy's sign-in secret, and sets their `two_factor_enabled` true.
+- The clean refuses, changing nothing, when `TEST_KEEPER_TOTP_SECRET` or the sign-in secret is missing.
+- A test proves a code from the seeded key passes Better Auth's two-factor check, and that the test Keeper's session then keeps the `admin` role.
+- `clear-sign-in-rows.yml` and the hotfix deploy's clean step pass both secrets. Neither secret is printed.
+- `.env.example`, `claude-docs/secrets.md` and `claude-docs/ci/deploy.md` name the new secret.
+- After a release: the test Keeper signs in to staging with a code from the app, and impersonates a copied user.
+
+**MC.93 — Clean Staging's Copy Automatically When It Is Remade** · 1.5h
+
+_Story:_ As the site owner, I want staging's database copy cleaned by itself whenever it is remade, so that staging never keeps serving production's sign-in rows and addresses until someone remembers to press Run.
+
+Staging's copy, the Neon branch `preview/staging`, is made by the Vercel integration, not by a workflow (`claude-docs/design-decisions/data.md`). Today `clear-sign-in-rows.yml` runs only by hand. Hotfix copies are already cleaned before they serve (`deploy.yml`). The owner asked that the staging deploy not wait for this clean.
+
+_Acceptance criteria:_
+
+- How a remade `preview/staging` is detected is decided and written in `claude-docs/design-decisions/data.md`, with what was ruled out.
+- When the copy is remade, `clear-sign-in-rows.yml` runs against it without a person pressing Run. The hand-run button stays.
+- The staging deploy neither waits for the clean nor fails because of it. A failed clean shows as a failed run of its own workflow.
+- The workflow test asserts the new trigger and that the deploy has no dependency on it.
+- `claude-docs/ci/deploy.md` says when the clean runs.
+
+**MC.94 — Link a User on Production to the Same User on Staging** · 1.5h
+
+_Story:_ As a keeper troubleshooting a user's problem, I want a link from that user on production to the same user on staging, so that I can impersonate them on staging without looking them up by hand.
+
+The copy keeps every user's id, so the same id names the same person on production and on staging. MC.91 gives copied users the email `user-<id>@staging.invalid`. Impersonation runs on staging and previews only (`src/lib/impersonation.ts`), and starting one changes data, so the link opens the user's panel on staging and stops one click short of Impersonate.
+
+_Acceptance criteria:_
+
+- On production, a keeper sees an "Open on Staging" link in a user's panel on Keepers → Users. It opens the same user's panel on staging's Keepers → Users page.
+- Staging's address comes from a new environment variable, named in `.env.example` and `claude-docs/secrets.md`. With it unset, no link shows.
+- The link does not show on staging, on a preview, or to anyone who is not a keeper. A test proves each, and proves the link shows when every condition holds.
+- `claude-docs/auth/impersonation.md` says how to troubleshoot a production user on staging.
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.

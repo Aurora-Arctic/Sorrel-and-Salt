@@ -29,6 +29,9 @@ outputs:
   branch-name:
     description: The branch's name
     value: ${{ steps.plan.outputs.branch-name }}
+  created:
+    description: "'true' when this run made the branch, 'false' when it reused one"
+    value: ${{ steps.branch.outputs.created }}
 
 runs:
   using: composite
