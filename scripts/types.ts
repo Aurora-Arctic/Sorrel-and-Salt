@@ -48,11 +48,12 @@ export interface SignInColumn {
   column: string;
 }
 
-/** What the clean does to a database copy: tables emptied, columns nulled, flags reset, and columns kept with the reason. */
+/** What the clean does to a database copy: tables emptied, columns nulled, flags reset, columns replaced, and columns kept with the reason. */
 export interface SignInRows {
   emptied: readonly string[];
   nulled: readonly SignInColumn[];
   reset: readonly (SignInColumn & { value: boolean })[];
+  replaced: readonly SignInColumn[];
   kept: readonly (SignInColumn & { reason: string })[];
 }
 

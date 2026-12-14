@@ -8,11 +8,13 @@ import { useTestDatabase } from '../support/db/database';
 // session, token or secret fails here until the list names it. The rule reads names, as the schema states no meaning:
 // - a table whose name says it holds sign-in state is emptied whole;
 // - a column whose name ends in a token, a secret, a password, backup codes or a public key is covered by its table being
-//   emptied, by being nulled, or by a kept entry that says why. A `_hash` column (a token's hash) cannot be turned back
+//   emptied, by being nulled or replaced, or by a kept entry that says why. A `_hash` column (a token's hash) cannot be turned back
 //   into the token, and a `_key` column is a counter's key, so neither matches.
 const SIGN_IN_TABLE =
   /session|verification|two_factor|passkey|sign_in|rate_limit|token|secret|credential/;
 const SIGN_IN_COLUMN = /(^|_)(token|secret|password|backup_codes|public_key)$/;
+// A column named `email` or ending `_email` holds an address, which a copy must not carry.
+const EMAIL_COLUMN = /^(email|\w+_email)$/;
 
 let sql: postgres.Sql;
 
@@ -43,7 +45,7 @@ const named = (entries: readonly { table: string; column: string }[]) =>
   entries.map(({ table, column }) => `${table}.${column}`);
 
 describe('the list the clean reads', () => {
-  it('names the six tables, the three token columns and the two-factor flag', () => {
+  it('names the six tables, the nulled columns, the two-factor flag and the replaced columns', () => {
     expect([...SIGN_IN_ROWS.emptied].sort()).toEqual([
       'passkeys',
       'rate_limits',
@@ -56,6 +58,14 @@ describe('the list the clean reads', () => {
       'accounts.access_token',
       'accounts.id_token',
       'accounts.refresh_token',
+      'users.former_email',
+      'users.pending_email',
+    ]);
+    expect(named(SIGN_IN_ROWS.replaced).sort()).toEqual([
+      'accounts.password',
+      'invitations.email',
+      'support_requests.sender_email',
+      'users.email',
     ]);
     expect(SIGN_IN_ROWS.reset).toEqual([
       { table: 'users', column: 'two_factor_enabled', value: false },
@@ -68,6 +78,7 @@ describe('the list the clean reads', () => {
       ...SIGN_IN_ROWS.emptied,
       ...named(SIGN_IN_ROWS.nulled),
       ...named(SIGN_IN_ROWS.reset),
+      ...named(SIGN_IN_ROWS.replaced),
       ...named(SIGN_IN_ROWS.kept),
     ];
 
@@ -88,7 +99,11 @@ describe('the list the clean reads', () => {
       expect.arrayContaining(['sessions.token', 'accounts.access_token', 'two_factors.secret']),
     );
 
-    const covered = new Set([...named(SIGN_IN_ROWS.nulled), ...named(SIGN_IN_ROWS.kept)]);
+    const covered = new Set([
+      ...named(SIGN_IN_ROWS.nulled),
+      ...named(SIGN_IN_ROWS.replaced),
+      ...named(SIGN_IN_ROWS.kept),
+    ]);
     const uncovered = holders.filter(
       (name) => !SIGN_IN_ROWS.emptied.includes(name.split('.')[0]) && !covered.has(name),
     );
@@ -96,8 +111,34 @@ describe('the list the clean reads', () => {
     expect(uncovered).toEqual([]);
   });
 
-  it('keeps only the password hash, and says why', () => {
-    expect(named(SIGN_IN_ROWS.kept)).toEqual(['accounts.password']);
+  it('covers every column that holds an address', async () => {
+    const holders = (await columns()).filter((name) => EMAIL_COLUMN.test(name.split('.')[1]));
+    // The precondition: the rule finds the five address columns it was written for, so an empty answer below is not an
+    // empty search.
+    expect(holders).toEqual(
+      expect.arrayContaining([
+        'users.email',
+        'users.pending_email',
+        'users.former_email',
+        'invitations.email',
+        'support_requests.sender_email',
+      ]),
+    );
+
+    const covered = new Set([
+      ...named(SIGN_IN_ROWS.nulled),
+      ...named(SIGN_IN_ROWS.replaced),
+      ...named(SIGN_IN_ROWS.kept),
+    ]);
+    const uncovered = holders.filter(
+      (name) => !SIGN_IN_ROWS.emptied.includes(name.split('.')[0]) && !covered.has(name),
+    );
+
+    expect(uncovered).toEqual([]);
+  });
+
+  it('keeps no password hash, and says why it keeps anything it does', () => {
+    expect(named(SIGN_IN_ROWS.kept)).not.toContain('accounts.password');
     for (const entry of SIGN_IN_ROWS.kept) expect(entry.reason.trim()).not.toBe('');
   });
 });
