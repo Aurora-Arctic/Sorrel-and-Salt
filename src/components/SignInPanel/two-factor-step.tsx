@@ -34,7 +34,7 @@ function refusal(failure: AuthFailure): Refusal | 'restart' {
   return { alert: GENERIC_CODE_ERROR };
 }
 
-const TwoFactorStep = ({ next, onRestart }: TwoFactorStepProps): ReactElement => {
+const TwoFactorStep = ({ next, onRestart, onVerified }: TwoFactorStepProps): ReactElement => {
   const [method, setMethod] = useState<Method>('app');
   const [code, setCode] = useState('');
   const [trustDevice, setTrustDevice] = useState(false);
@@ -63,6 +63,11 @@ const TwoFactorStep = ({ next, onRestart }: TwoFactorStepProps): ReactElement =>
       const answer = refusal(error);
       if (answer === 'restart') onRestart(CHALLENGE_EXPIRED);
       else setProblem(answer);
+      return;
+    }
+    // The check on the account page passes its own callback and stays on the page.
+    if (onVerified) {
+      onVerified();
       return;
     }
     reportLeaving();

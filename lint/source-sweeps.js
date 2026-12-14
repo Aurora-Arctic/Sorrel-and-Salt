@@ -317,6 +317,8 @@ export const rules = {
         'one short field, an address the browser fills: nothing typed is lost by leaving',
       'src/components/ResetPasswordForm/index.tsx':
         'a new password, which the browser’s password manager offers to save: nothing typed is lost by leaving',
+      'src/components/ConfirmIdentity/index.tsx':
+        'one password the member already holds, typed to confirm: nothing typed is lost by leaving',
       'src/components/PasswordSection/index.tsx':
         'passwords, which the browser’s password manager holds: nothing typed is lost by leaving',
       'src/components/HelpSearchForm/index.tsx':
