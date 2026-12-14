@@ -5,7 +5,7 @@ import { ingredientSlug } from '@/lib/slugify';
 import { SIGNED_OUT_SENDER_ID } from '@/lib/support-sender';
 import { accessibilityFindings, COLOUR_RULES, switchColourScheme } from './axe';
 import type { ScannedModal, ScannedRoute } from './axe-scans';
-import { PASSWORD, signInAgainAs, signInAs } from './session';
+import { ageSessions, PASSWORD, signInAgainAs, signInAs } from './session';
 import { gotoSettled } from './waits';
 import {
   compendiumVariant,
@@ -390,6 +390,15 @@ export const MODAL_OPENERS: Record<ScannedModal, (page: Page, world: World) => P
     return dialogNamed(page, 'Rename Passkey');
   },
   'two-factor-warning': async (page) => openTwoFactorWarning(page),
+  // The persona holds no password and a session over a day old, so Set Password asks to confirm it is them.
+  'confirm-identity': async (page, w) => {
+    await ageSessions(w.userId!);
+    await visit(page, '/account/sign-in');
+    const section = page.getByRole('region', { name: 'Password' });
+    await section.getByLabel(/^New Password/).fill(PASSWORD);
+    await section.getByRole('button', { name: 'Set Password' }).click();
+    return dialogNamed(page, "Confirm It's You");
+  },
   'my-request': async (page, w) => {
     await visit(page, `/account/support?request=${w.supportRequestId}`);
     return page.getByRole('dialog', { name: /Fixture question/ });
