@@ -54,6 +54,25 @@ describe(FILE, () => {
     expect(steps[0].step.run).not.toMatch(/DATABASE_URL|TEST_KEEPER/);
   });
 
+  it('hands the clean the Keeper’s authenticator key and staging’s sign-in secret in its environment alone', () => {
+    const [{ job, index, step }] = cleanSteps();
+
+    expect(step.env).toMatchObject({
+      TEST_KEEPER_TOTP_SECRET: '${{ secrets.TEST_KEEPER_TOTP_SECRET }}',
+      BETTER_AUTH_SECRET: '${{ secrets.BETTER_AUTH_SECRET_PREVIEW }}',
+    });
+    expect(step.run).not.toMatch(/BETTER_AUTH|TOTP/);
+    // Named nowhere else, so no other step can print either; production's sign-in secret is named nowhere.
+    const workflow = loadWorkflow(FILE);
+    expect(pathsNaming(workflow, 'secrets.TEST_KEEPER_TOTP_SECRET')).toEqual([
+      `jobs.${job}.steps[${index}].env.TEST_KEEPER_TOTP_SECRET`,
+    ]);
+    expect(pathsNaming(workflow, 'secrets.BETTER_AUTH_SECRET_PREVIEW')).toEqual([
+      `jobs.${job}.steps[${index}].env.BETTER_AUTH_SECRET`,
+    ]);
+    expect(pathsNaming(workflow, 'BETTER_AUTH_SECRET_PRODUCTION')).toEqual([]);
+  });
+
   it('names the production secret only where the clean compares against it', () => {
     const [{ job, index }] = cleanSteps();
 
