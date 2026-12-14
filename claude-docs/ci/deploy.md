@@ -323,12 +323,31 @@ production session, token, secret, password hash or real email address. Every
 person but the Keeper gets the address `user-<id>@staging.invalid` and a
 password nobody knows; invitations and signed-out senders get addresses under
 `staging.invalid`. To work as a copied person, see "Troubleshooting a
-production user on staging" in `auth/impersonation.md`. It is `workflow_dispatch` only. GitHub
-offers the Run button for such a workflow only once the file is on the default
-branch, `main`; until a release carries it there, the Run button is absent
-(GitHub's rule for manually triggered workflows).
+production user on staging" in `auth/impersonation.md`. It is
+`workflow_dispatch` only, and asks for no inputs. Two things start it: a
+person, by hand, and the check below. GitHub offers the Run button for such a
+workflow only once the file is on the default branch, `main`; until a release
+carries it there, the Run button is absent (GitHub's rule for manually
+triggered workflows).
 
-- **Run it again** from Actions, "Clear the sign-in rows on staging". Run it
+- **The check starts it.** On each staging push, the `check-staging-copy` job of
+  `deploy.yml` runs `scripts/find-test-keeper.ts`, which only reads. The script
+  looks for a live test Keeper, which only a whole clean adds and production
+  never holds, and writes `keeper=present` or `keeper=missing` to the step
+  output. On `missing`, the job runs `gh workflow run clear-sign-in-rows.yml
+--ref staging` with the run's own token (its permissions are `contents: read`
+  and `actions: write`, and no other job holds `actions: write`). The check
+  starts at the next staging push after a reset of the copy, not at the reset
+  itself. It needs `migrate`, so the clean it starts meets the migrated
+  schema, and no job needs it, so it never delays a deploy.
+- **The check takes no lock.** It only reads, and in `migrate-staging`'s
+  group it could be the waiting run that cancels a waiting migration or clean,
+  since a concurrency group keeps one waiting run. A clean cancelled that way
+  is started again by the next push's check.
+- **A failed check fails the Deploy run.** The copy may still hold
+  production's sign-in rows, so the run shows it. The check refuses production's
+  endpoint with the clean's own comparison, and prints no address or email.
+- **Run it by hand** from Actions, "Clear the sign-in rows on staging". Run it
   whenever the staging copy is re-made from production, and after a staging
   migration that adds a table holding sign-in state. It is safe to repeat: a
   second run finds the same Keeper and account and sets the password the

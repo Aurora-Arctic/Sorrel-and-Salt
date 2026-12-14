@@ -278,6 +278,7 @@ export interface Job {
   defaults?: { run?: { shell?: string; 'working-directory'?: string } };
   'continue-on-error'?: Value;
   permissions?: Record<string, string>;
+  concurrency?: { group?: string; 'cancel-in-progress'?: Value };
   steps?: Step[];
 }
 

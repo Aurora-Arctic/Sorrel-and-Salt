@@ -502,6 +502,44 @@ jobs:
           success-mode: comment
           summary: ${{ steps.alias.outputs.url || steps.deploy.outputs.url || 'deploy failed' }}
 
+  # Asks whether staging's copy holds the test Keeper, which only a whole clean adds, and starts the clean when it
+  # does not. Nothing waits on it, and it takes no lock: it only reads, and in a lock it could be the waiting run
+  # that cancels a waiting migration. claude-docs/ci/deploy.md, "Clearing the sign-in rows on the staging copy".
+  check-staging-copy:
+    needs: migrate
+    if: success() && github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Must match Docker/Dockerfile.node.
+          node-version: 26.6.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check staging's copy for the test Keeper
+        id: keeper
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_STAGING }}
+          DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
+          TEST_KEEPER_EMAIL: ${{ secrets.TEST_KEEPER_EMAIL }}
+        run: npx tsx scripts/find-test-keeper.ts
+
+      - name: Start the clean
+        if: steps.keeper.outputs.keeper == 'missing'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run clear-sign-in-rows.yml --ref staging
+
   teardown:
     # A closed hotfix PR, merged or not: take away its alias, its Neon branch,
     # its pinned DATABASE_URL and every deployment it made, one per push.

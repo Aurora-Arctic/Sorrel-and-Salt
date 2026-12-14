@@ -1,8 +1,9 @@
 name: Clear the sign-in rows on staging
 
-# A site admin clears the sign-in rows from the staging database copy, `preview/staging`, and adds the test Keeper,
-# by hand from the Actions tab only. claude-docs/ci/deploy.md, "Clearing the sign-in rows on the staging copy" is the
-# walkthrough. The script refuses when DATABASE_URL names production's endpoint.
+# Clears the sign-in rows from the staging database copy, `preview/staging`, and adds the test Keeper. A site admin
+# starts it from the Actions tab, or deploy.yml does when the copy lacks the Keeper. claude-docs/ci/deploy.md,
+# "Clearing the sign-in rows on the staging copy" is the walkthrough. The script refuses when DATABASE_URL names
+# production's endpoint.
 on:
   workflow_dispatch:
 

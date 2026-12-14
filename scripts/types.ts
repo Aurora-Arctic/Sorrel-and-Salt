@@ -72,3 +72,9 @@ export interface ClearSignInRowsOptions {
   signInSecret: string;
   keeper: TestKeeper;
 }
+
+export interface FindTestKeeperOptions {
+  databaseUrl: string;
+  productionUrl: string | undefined;
+  email: string;
+}
