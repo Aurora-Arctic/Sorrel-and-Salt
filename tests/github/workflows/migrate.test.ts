@@ -4,23 +4,30 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 
+import { fromRoot } from '../../support/paths';
 import { stepScript as workflowStep } from './step-script';
+import type { NeonStub } from './types';
 
 const SHA = 'abc1234def5678';
-const SNAPSHOT = 'snapshot-abc1234';
+const SNAPSHOT = 'pre-migration-abc1234';
 
 const stepScript = (id: string) => workflowStep('migrate.yml', id);
 
-// Like real curl, a failure prints the body only under --fail-with-body.
+// Answers by URL, as Neon does: a GET of the branches or snapshots returns its
+// fixture; a POST returns its body, or fails with it.
 const STUB_CURL = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_CALLS"
-if [[ " $* " == *" POST "* ]]; then
-  if [ -n "$STUB_POST_FAILS" ]; then
-    [[ " $* " == *" --fail-with-body "* ]] && printf '%s' "$STUB_POST_BODY"
+args=" $* "
+if [[ $args == *" POST "* || $args == *" PUT "* ]]; then
+  if [ -n "$STUB_WRITE_FAILS" ]; then
+    [[ $args == *" --fail-with-body "* ]] && printf '%s' "$STUB_WRITE_BODY"
     exit 22
   fi
-  printf '%s' "$STUB_POST_BODY"
+  printf '%s' "$STUB_WRITE_BODY"
+elif [[ $args == *"/snapshots"* ]]; then
+  printf '%s' "$STUB_SNAPSHOTS"
 else
   printf '%s' "$STUB_BRANCHES"
 fi
@@ -32,7 +39,6 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'migrate-snapshot-'));
   writeFileSync(join(dir, 'curl'), STUB_CURL);
   chmodSync(join(dir, 'curl'), 0o755);
-  writeFileSync(join(dir, 'step.sh'), stepScript('snapshot'));
   writeFileSync(join(dir, 'output'), '');
   writeFileSync(join(dir, 'calls'), '');
 });
@@ -41,7 +47,8 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-function runStep(stub: { branches: string[]; postFails?: boolean; postBody?: string }) {
+function runStep(id: string, stub: NeonStub) {
+  writeFileSync(join(dir, 'step.sh'), stepScript(id));
   const result = spawnSync('bash', ['-e', join(dir, 'step.sh')], {
     cwd: dir,
     encoding: 'utf8',
@@ -54,56 +61,120 @@ function runStep(stub: { branches: string[]; postFails?: boolean; postBody?: str
       NEON_PROJECT_ID: 'test-project',
       STUB_CALLS: join(dir, 'calls'),
       STUB_BRANCHES: JSON.stringify({
-        branches: stub.branches.map((name, index) => ({ name, id: `br-${index}` })),
+        branches: [
+          { name: 'staging', id: 'br-staging' },
+          { name: 'main', id: 'br-main' },
+        ],
       }),
-      STUB_POST_FAILS: stub.postFails ? '1' : '',
-      STUB_POST_BODY: stub.postBody ?? '{"branch":{}}',
+      STUB_SNAPSHOTS: JSON.stringify({
+        snapshots: (stub.snapshots ?? []).map((name, index) => ({ name, id: `snap-${index}` })),
+      }),
+      STUB_WRITE_FAILS: stub.writeFails ? '1' : '',
+      STUB_WRITE_BODY: stub.writeBody ?? '{}',
     },
   });
   const calls = readFileSync(join(dir, 'calls'), 'utf8').split('\n').filter(Boolean);
+  const writing = (verb: string) => calls.filter((call) => ` ${call} `.includes(` ${verb} `));
   return {
     status: result.status,
     log: result.stdout + result.stderr,
     output: readFileSync(join(dir, 'output'), 'utf8'),
-    posts: calls.filter((call) => / POST /.test(` ${call} `)),
+    posts: writing('POST'),
   };
 }
 
 describe('the production snapshot step', () => {
-  it('keeps the snapshot an earlier attempt at the same commit created, creating no branch', () => {
-    // Neon refuses a second branch of the same name, which is how a rerun used to fail.
-    const run = runStep({
-      branches: ['main', SNAPSHOT],
-      postFails: true,
-      postBody: '{"message":"branch already exists"}',
-    });
+  it('creates a Neon snapshot, never a branch', () => {
+    const script = stepScript('snapshot');
+
+    expect(script).toContain('/snapshot?');
+    expect(script).not.toMatch(/-X POST "[^"]*\/branches"/);
+    expect(script).not.toContain('parent_id');
+  });
+
+  it('snapshots main under the commit name, expiring 30 days out', () => {
+    const run = runStep('snapshot', { snapshots: ['pre-migration-0000000'] });
+
+    expect(run.status).toBe(0);
+    expect(run.posts).toHaveLength(1);
+    expect(run.posts[0]).toContain('/branches/br-main/snapshot?');
+    expect(run.posts[0]).toContain(`name=${SNAPSHOT}`);
+    const expires = /expires_at=([^&"\s]+)/.exec(run.posts[0])?.[1];
+    expect(expires).toBeDefined();
+    const days = (Date.parse(decodeURIComponent(expires!)) - Date.now()) / 86_400_000;
+    expect(days).toBeGreaterThan(29.9);
+    expect(days).toBeLessThan(30.1);
+    expect(run.output).toContain('verb=Created');
+    expect(run.output).toContain(`snapshot_name=${SNAPSHOT}`);
+  });
+
+  it('keeps the snapshot an earlier attempt at the same commit created, creating none', () => {
+    // The first attempt's snapshot holds the database before this commit migrated it.
+    const run = runStep('snapshot', { snapshots: ['pre-migration-0000000', SNAPSHOT] });
 
     expect(run.status).toBe(0);
     expect(run.posts).toEqual([]);
     expect(run.output).toContain('verb=Kept');
-    expect(run.output).toContain(`branch_name=${SNAPSHOT}`);
-  });
-
-  it('creates the snapshot from main when none exists for the commit', () => {
-    const run = runStep({ branches: ['main', 'snapshot-0000000'] });
-
-    expect(run.status).toBe(0);
-    expect(run.posts).toHaveLength(1);
-    expect(run.posts[0]).toContain(`"name": "${SNAPSHOT}"`);
-    expect(run.posts[0]).toContain('"parent_id": "br-0"');
-    expect(run.output).toContain('verb=Created');
+    expect(run.output).toContain(`snapshot_name=${SNAPSHOT}`);
   });
 
   it("fails with Neon's error message in the log when Neon refuses the snapshot", () => {
-    const run = runStep({
-      branches: ['main'],
-      postFails: true,
-      postBody: '{"message":"branches limit exceeded"}',
+    const run = runStep('snapshot', {
+      writeFails: true,
+      writeBody: '{"message":"snapshot limit exceeded"}',
     });
 
     expect(run.posts).toHaveLength(1);
     expect(run.status).not.toBe(0);
-    expect(run.log).toContain('branches limit exceeded');
+    expect(run.log).toContain('snapshot limit exceeded');
+  });
+});
+
+describe('the prune workflow', () => {
+  const workflow = parse(
+    readFileSync(fromRoot('.github/workflows/neon-snapshot-prune.yml'), 'utf8'),
+  ) as { jobs: Record<string, { steps: { id?: string; run?: string }[] }> };
+  const script = workflow.jobs.prune.steps.find((step) => step.id === 'prune')?.run ?? '';
+
+  function prune(names: string[]) {
+    writeFileSync(join(dir, 'step.sh'), script);
+    const result = spawnSync('bash', ['-e', join(dir, 'step.sh')], {
+      cwd: dir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${dir}:${process.env.PATH}`,
+        NEON_API_KEY: 'k',
+        NEON_PROJECT_ID: 'p',
+        STUB_CALLS: join(dir, 'calls'),
+        STUB_WRITE_BODY: '{}',
+        STUB_BRANCHES: JSON.stringify({
+          branches: names.map((name, index) => ({
+            name,
+            id: `br-${index}`,
+            created_at: `2026-01-0${index + 1}T00:00:00Z`,
+          })),
+        }),
+      },
+    });
+    const calls = readFileSync(join(dir, 'calls'), 'utf8').split('\n').filter(Boolean);
+    return { status: result.status, deletes: calls.filter((c) => c.includes('-X DELETE')) };
+  }
+
+  it('deletes the old snapshot-* branches and nothing else', () => {
+    const run = prune(['main', 'staging', 'snapshot-aaaaaaa', 'hotfix-pr-7', 'snapshot-bbbbbbb']);
+
+    expect(run.status).toBe(0);
+    expect(run.deletes).toHaveLength(2);
+    expect(run.deletes.join('\n')).toContain('/branches/br-2');
+    expect(run.deletes.join('\n')).toContain('/branches/br-4');
+  });
+
+  it('deletes nothing when no branch is a snapshot-* branch', () => {
+    const run = prune(['main', 'staging', 'pre-migration-abc1234']);
+
+    expect(run.status).toBe(0);
+    expect(run.deletes).toEqual([]);
   });
 });
 

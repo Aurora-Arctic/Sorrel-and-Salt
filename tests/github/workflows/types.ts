@@ -94,3 +94,10 @@ export interface Deployment {
   url: string;
   meta: Record<string, string>;
 }
+
+/** What the stubbed Neon API answers to a workflow step's calls. */
+export type NeonStub = {
+  snapshots?: string[];
+  writeFails?: boolean;
+  writeBody?: string;
+};

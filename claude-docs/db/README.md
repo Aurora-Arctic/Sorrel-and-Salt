@@ -34,7 +34,7 @@ Ingredients and grimoire have a cross-area map: `ingredients.md` and the top of 
 - `tier-seam.md`: every repository function that reads the compendium tier, and the rule for adding one.
 - `migrations-and-scripts.md`: the `db:*` scripts.
 - `expand-contract.md`: forward-only migrations and the destructive-DDL acknowledgement.
-- `snapshot-and-restore.md`: the Neon snapshot taken before a production migration, and the restore runbook.
+- `snapshot-and-restore.md`: the Neon snapshots taken before a production migration and daily, the restore runbook, and the restore drill.
 - `seed-module.md`: the seed entry point and its idempotence.
 - `standard-scenario.md`, `demo-scenario.md`: the `standard` and `demo` seed scenarios.
 - `category-seed.md`, `form-vocabulary-seed.md`: the category and form vocabulary seeds.

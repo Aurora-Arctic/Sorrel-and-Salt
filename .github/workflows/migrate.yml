@@ -250,6 +250,10 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # A Neon snapshot, not a child branch: it restores into `main` in one
+      # call and counts nothing against the branch limit. Neon's docs do not
+      # say a snapshot name is unique, so a rerun looks the name up rather
+      # than trusting a refusal.
       - name: Snapshot production before migrating
         id: snapshot
         if: steps.neon-guard.outputs.enabled == 'true'
@@ -258,39 +262,41 @@ jobs:
           NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
         run: |
           set -eo pipefail
-          branch_name="snapshot-${GITHUB_SHA:0:7}"
+          snapshot_name="pre-migration-${GITHUB_SHA:0:7}"
+          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
 
           {
             echo "Resolving 'main' branch id..."
             # --fail-with-body rather than -f, so a refused call logs Neon's error message.
-            branches=$(curl -sS --fail-with-body "https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches" \
+            branches=$(curl -sS --fail-with-body "${api}/branches" \
               -H "Authorization: Bearer ${NEON_API_KEY}")
-            parent_id=$(jq -r '.branches[] | select(.name == "main") | .id' <<< "$branches")
+            main_id=$(jq -r '.branches[] | select(.name == "main") | .id' <<< "$branches")
 
-            if [ -z "$parent_id" ]; then
+            if [ -z "$main_id" ]; then
               echo "No Neon branch named 'main' found in project ${NEON_PROJECT_ID}"
               exit 1
             fi
-            echo "main branch id: ${parent_id}"
+            echo "main branch id: ${main_id}"
 
             # A rerun of the same commit keeps the first attempt's snapshot rather than
             # recreating it: that one holds the database before this commit's migrations ran.
-            if jq -e --arg name "$branch_name" 'any(.branches[]; .name == $name)' <<< "$branches" > /dev/null; then
-              echo "Snapshot branch ${branch_name} already exists from an earlier attempt at commit ${GITHUB_SHA}; keeping it."
+            snapshots=$(curl -sS --fail-with-body "${api}/snapshots" \
+              -H "Authorization: Bearer ${NEON_API_KEY}")
+            if jq -e --arg name "$snapshot_name" 'any(.snapshots[]; .name == $name)' <<< "$snapshots" > /dev/null; then
+              echo "Snapshot ${snapshot_name} already exists from an earlier attempt at commit ${GITHUB_SHA}; keeping it."
               echo "verb=Kept" >> "$GITHUB_OUTPUT"
             else
-              echo "Creating snapshot branch ${branch_name}..."
-              curl -sS --fail-with-body -X POST "https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches" \
-                -H "Authorization: Bearer ${NEON_API_KEY}" \
-                -H "Content-Type: application/json" \
-                -d "{\"branch\": {\"name\": \"${branch_name}\", \"parent_id\": \"${parent_id}\"}}"
+              expires_at=$(date -u -d '+30 days' +%Y-%m-%dT%H:%M:%SZ)
+              echo "Creating snapshot ${snapshot_name}, expiring ${expires_at}..."
+              curl -sS --fail-with-body -X POST "${api}/branches/${main_id}/snapshot?name=${snapshot_name}&expires_at=${expires_at}" \
+                -H "Authorization: Bearer ${NEON_API_KEY}"
               echo
-              echo "Snapshot branch ${branch_name} created from main, preceding commit ${GITHUB_SHA}."
+              echo "Snapshot ${snapshot_name} created from main, preceding commit ${GITHUB_SHA}."
               echo "verb=Created" >> "$GITHUB_OUTPUT"
             fi
           } 2>&1 | tee snapshot.log
 
-          echo "branch_name=${branch_name}" >> "$GITHUB_OUTPUT"
+          echo "snapshot_name=${snapshot_name}" >> "$GITHUB_OUTPUT"
 
       - name: Write snapshot job summary
         if: always() && steps.neon-guard.outputs.enabled == 'true'
@@ -299,7 +305,7 @@ jobs:
           check-name: Neon Snapshot (Production)
           outcome: ${{ steps.snapshot.outcome }}
           log-file: snapshot.log
-          summary: ${{ steps.snapshot.outcome == 'success' && format('{0} {1}', steps.snapshot.outputs.verb, steps.snapshot.outputs.branch_name) || 'Snapshot failed' }}
+          summary: ${{ steps.snapshot.outcome == 'success' && format('{0} {1}', steps.snapshot.outputs.verb, steps.snapshot.outputs.snapshot_name) || 'Snapshot failed' }}
 
       # Three attempts, 30s then 60s apart: a statement that cannot take its
       # lock within the lock timeout fails the attempt, which rolls back whole

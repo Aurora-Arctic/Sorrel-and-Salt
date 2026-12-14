@@ -65,7 +65,7 @@ Set per Vercel **Environment** (Production, Preview), not per branch: `staging` 
 
 ## GitHub Actions repository secrets
 
-Used by `deploy.yml` and `migrate.yml` to drive the Vercel CLI and, on production only, a pre-migration Neon snapshot ([`db/snapshot-and-restore.md`](db/snapshot-and-restore.md), "Snapshot before production migrations"). Both workflows guard on every secret below being absent and skip cleanly rather than failing ([`ci/deploy.md`](ci/deploy.md)). `pr-gate.yml`'s build, test and lint jobs read none of them.
+Used by `deploy.yml` and `migrate.yml` to drive the Vercel CLI and, on production only, a pre-migration Neon snapshot ([`db/snapshot-and-restore.md`](db/snapshot-and-restore.md), "What happens automatically"). Both workflows guard on every secret below being absent and skip cleanly rather than failing ([`ci/deploy.md`](ci/deploy.md)). `pr-gate.yml`'s build, test and lint jobs read none of them.
 
 | Secret                          | Where it comes from                                               |
 | ------------------------------- | ----------------------------------------------------------------- |

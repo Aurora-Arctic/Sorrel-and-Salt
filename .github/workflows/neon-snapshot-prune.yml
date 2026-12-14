@@ -1,9 +1,11 @@
 name: Neon Snapshot Prune
 
-# Prunes migrate.yml's `snapshot-*` Neon branches: the free tier caps a
-# project at 10 branches, shared with production, staging and every hotfix
-# preview. claude-docs/ci/deploy.md, "Neon snapshots". The only scheduled workflow;
-# guarded the same warn-and-skip way as migrate.yml's Neon step.
+# Deletes the `snapshot-*` Neon branches migrate.yml made before it moved to
+# Neon snapshots. Those branches count against the project's 10-branch limit
+# and nothing makes new ones; a snapshot expires by itself, so this touches no
+# snapshot and no branch with another name. claude-docs/ci/deploy.md, "Neon
+# snapshots". The only scheduled workflow; guarded the same warn-and-skip way
+# as migrate.yml's Neon step.
 
 on:
   schedule:
@@ -13,10 +15,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  # Newest snapshots kept; comfortably under the 10-branch quota.
-  KEEP_SNAPSHOTS: 3
 
 jobs:
   prune:
@@ -35,7 +33,7 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Prune old snapshot branches
+      - name: Delete old snapshot branches
         id: prune
         if: steps.guard.outputs.enabled == 'true'
         env:
@@ -47,15 +45,13 @@ jobs:
             echo "Listing branches..."
             to_delete=$(curl -sf "https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches" \
               -H "Authorization: Bearer ${NEON_API_KEY}" \
-              | jq -r --argjson keep "${KEEP_SNAPSHOTS}" '
+              | jq -r '
                   [.branches[] | select(.name | startswith("snapshot-"))]
-                  | sort_by(.created_at) | reverse
-                  | .[$keep:]
                   | .[] | "\(.id) \(.name)"
                 ')
 
             if [ -z "$to_delete" ]; then
-              echo "Nothing to prune — ${KEEP_SNAPSHOTS} or fewer snapshot branches exist."
+              echo "Nothing to delete — no snapshot-* branch exists."
             else
               echo "$to_delete" | while read -r id name; do
                 echo "Deleting ${name} (${id})..."
