@@ -192,8 +192,10 @@ if (import.meta.main) {
   try {
     await clearFromEnvironment(process.env);
   } catch (error) {
+    // Only the error's name and code: a driver's message can quote the address.
+    const { name = 'Error', code = 'no code' } = error as { name?: string; code?: string };
     console.error(
-      `::error::${error instanceof CleanRefused ? error.message : 'The clean failed; the database was not changed.'}`,
+      `::error::${error instanceof CleanRefused ? error.message : `The clean failed (${name}, ${code}). A failure before the "after" counts printed rolled back every change.`}`,
     );
     process.exit(1);
   }

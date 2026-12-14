@@ -74,7 +74,7 @@ Used by `deploy.yml` and `migrate.yml` to drive the Vercel CLI and, on productio
 | `VERCEL_PROJECT_ID`             | same                                                                        |
 | `VERCEL_SCOPE`                  | the Vercel team/org slug                                                    |
 | `DATABASE_URL_PRODUCTION`       | Neon console → the `main` branch → Connection Details                       |
-| `DATABASE_URL_STAGING`          | Neon console → the `staging` branch → Connection Details                    |
+| `DATABASE_URL_STAGING`          | Neon console → the `preview/staging` branch → Connection Details            |
 | `BETTER_AUTH_SECRET_PRODUCTION` | the value set in Vercel's Production environment                            |
 | `BETTER_AUTH_SECRET_PREVIEW`    | the value set in Vercel's Preview environment                               |
 | `NEON_API_KEY`                  | Neon console → Account settings → API keys                                  |
