@@ -88,6 +88,13 @@ export async function signInAs(
 export const setTwoFactor = (userId: string, on: boolean) =>
   withE2eSql((sql) => sql`update users set two_factor_enabled = ${on} where id = ${userId}`);
 
+/** Ages every session of `userId` past Better Auth's day-long `freshAge`, the state that asks for the Confirm It's You check. */
+export const ageSessions = (userId: string) =>
+  withE2eSql(
+    (sql) =>
+      sql`update sessions set created_at = now() - interval '2 days' where user_id = ${userId}`,
+  );
+
 /** Signs a keeper in on a throwaway page and returns the id, so a spec can own rows as them without holding their session. */
 export async function signInKeeperOnSidePage(
   browser: Browser,

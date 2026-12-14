@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect } from './fixtures';
 import { recreateE2eDatabase, withE2eSql } from './database';
 import { wsEndpoint } from './slots';
-import { PASSWORD, field } from './session';
+import { PASSWORD, ageSessions, field } from './session';
 import { signInWithPasskey, test } from './stories/passkeys-setup';
 
 // Setting a first password on the account page: a session over a day old is asked to confirm it's the member, on the
@@ -78,6 +78,39 @@ test.describe('setting a first password', () => {
       over_a_day: false,
       under_ten_minutes: true,
     });
+  });
+
+  test('on a page loaded fresh whose session then ages past a day, Set Password opens the check, and a passkey passes it and sets the password', async ({
+    page,
+  }) => {
+    const { userId } = await signInWithPasskey(page, `aged-${randomUUID()}@confirm-identity.test`);
+    await page.getByRole('button', { name: 'Sign In with a Passkey' }).click();
+    await expect(page).toHaveURL(/\/coven$/);
+    expect(await passwordRows(userId)).toHaveLength(0);
+    expect(await sessionAges(userId)).toEqual([{ over_a_day: false, under_ten_minutes: true }]);
+
+    await page.goto('/account/sign-in');
+    const section = page.getByRole('region', { name: 'Password' });
+    await expect(section.getByRole('button', { name: 'Set Password' })).toBeVisible();
+    // Aged after the page drew, with no reload: what the page read at load is now out of date.
+    await ageSessions(userId);
+    expect(await sessionAges(userId)).toEqual([{ over_a_day: true, under_ten_minutes: false }]);
+
+    await field(section, 'New Password').fill(PASSWORD);
+    await section.getByRole('button', { name: 'Set Password' }).click();
+
+    const check = page.getByRole('dialog', { name: "Confirm It's You" });
+    await expect(check).toBeVisible();
+    await expect(section.getByRole('alert')).toHaveCount(0);
+    expect(await passwordRows(userId)).toHaveLength(0);
+
+    await check.getByRole('button', { name: 'Use a Passkey' }).click();
+
+    await expect(check).toBeHidden();
+    await expect(section.getByRole('status')).toBeVisible();
+    await expect(field(section, 'Current Password')).toBeVisible();
+    const [row] = await passwordRows(userId);
+    expect(row.password).toBeTruthy();
   });
 
   test('on a session under a day old, Set Password sets the password with no check', async ({

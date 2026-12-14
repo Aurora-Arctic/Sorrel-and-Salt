@@ -45,6 +45,11 @@
   margin-top: space(4);
 }
 
+// After a password form the panel's own gap already spaces it (the security check lists its ways in this order).
+.sign-in-panel__password + .sign-in-panel__providers {
+  margin-top: 0;
+}
+
 .sign-in-panel__provider {
   @include stack(1);
 }

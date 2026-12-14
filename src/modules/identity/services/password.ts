@@ -1,5 +1,5 @@
 import 'server-only';
-import { Forbidden } from '../../../lib/errors';
+import { SessionNotFresh } from '../../../lib/errors';
 import type { Session } from '../../../lib/session';
 import { assertEmailConfirmed } from './email-confirmed';
 import { getMe } from './profile';
@@ -15,7 +15,8 @@ const STALE_SESSION =
 /**
  * Bound to this request's cookie, so a caller can only name their own account.
  *
- * @throws {Forbidden} the address is unverified, or the session is older than Better Auth's `freshAge`; both checked before the setter is called.
+ * @throws {Forbidden} the address is unverified; checked before the setter is called.
+ * @throws {SessionNotFresh} the session is older than Better Auth's `freshAge`; checked before the setter is called.
  * @throws {ValidationError} on `newPassword`, from the setter.
  */
 export async function setPassword(
@@ -25,7 +26,7 @@ export async function setPassword(
 ): Promise<boolean> {
   const me = await getMe(session);
   assertEmailConfirmed(me);
-  if (!(await setter.sessionIsFresh())) throw new Forbidden(STALE_SESSION);
+  if (!(await setter.sessionIsFresh())) throw new SessionNotFresh(STALE_SESSION);
   await setter.set(newPassword);
   return true;
 }

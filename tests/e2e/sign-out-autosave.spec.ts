@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
-import { recreateE2eDatabase, withE2eSql } from './database';
-import { signInAgainAs, signInAs } from './session';
+import { recreateE2eDatabase } from './database';
+import { ageSessions, signInAgainAs, signInAs } from './session';
 import { seedCoven } from './stories/coven-ingredients';
 
 // An autosaving form's copy in localStorage (src/lib/autosave/mirror.ts) is unsaved text; on a shared browser it must not outlast the
@@ -59,9 +59,7 @@ test('Sign In Again removes every autosaved form copy from the browser', async (
     'discord',
     'google',
   ]);
-  await withE2eSql(async (sql) => {
-    await sql`update sessions set created_at = now() - interval '2 days' where user_id = ${userId}`;
-  });
+  await ageSessions(userId);
   await page.goto('/account/sign-in');
   await page.evaluate(
     (key) =>

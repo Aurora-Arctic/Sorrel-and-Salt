@@ -9,7 +9,7 @@ import { settled } from '../../lib/auth-call';
 import type { AuthFailure } from '../../lib/types';
 import { useResultFocus } from '../../lib/use-result-focus';
 import { TOO_MANY_ATTEMPTS, rateLimited } from '../../lib/auth-messages';
-import { notDone, readGraphqlFailure } from '../../lib/graphql-failure';
+import { notDone, readGraphqlFailure, readGraphqlFailureCode } from '../../lib/graphql-failure';
 import { isPlaceholderAddress } from '../../lib/email-address';
 import { graphqlRequest } from '../../lib/graphql-client';
 import { newPasswordRefusal, PASSWORD_CHECK_UNAVAILABLE } from '../../lib/password-refusals';
@@ -44,11 +44,7 @@ function changeRefusal(failure: AuthFailure): Refusal {
   return { alert: failure.status === 500 ? PASSWORD_CHECK_UNAVAILABLE : GENERIC_CHANGE_ERROR };
 }
 
-const PasswordSection = ({
-  hasPassword,
-  fresh = true,
-  ways,
-}: PasswordSectionProps): ReactElement => {
+const PasswordSection = ({ hasPassword, ways }: PasswordSectionProps): ReactElement => {
   const { refresh } = usePendingNavigation();
   const email = useSession().data?.user.email;
   // Whether the account holds a password: the props' answer until a first one is set here.
@@ -72,6 +68,11 @@ const PasswordSection = ({
       refresh();
     },
     onError: (failure) => {
+      // Only the server can tell the sign-in is over a day old; once the check passes, onConfirmed sends the password again.
+      if (ways && readGraphqlFailureCode(failure) === 'SESSION_NOT_FRESH') {
+        setChecking(true);
+        return;
+      }
       const { field, alert } = readGraphqlFailure(failure, ['newPassword'], PASSWORD_NOT_SET);
       setProblem({ chosen: field?.message, alert });
       settle();
@@ -106,10 +107,6 @@ const PasswordSection = ({
     setProblem({});
     setSaved(undefined);
     if (!held) {
-      if (!fresh && ways) {
-        setChecking(true);
-        return;
-      }
       setFirst.mutate(chosen);
       return;
     }

@@ -69,12 +69,15 @@ describe('the setPassword mutation', () => {
   });
 
   // Why it could have been set: the first test, the same account and setter, reaches the setter from a fresh session.
-  it('refuses a session that is not fresh, saying to sign in again, and sets nothing', async () => {
+  // A code of its own, apart from the unverified refusal's FORBIDDEN above, so the page can open the check.
+  it('refuses a session that is not fresh as SESSION_NOT_FRESH, and sets nothing', async () => {
     const { result, setter } = await run(async () => {}, false);
 
     expect(result.data).toBeNull();
-    expect(result.errors?.[0]).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
-    expect(result.errors?.[0].message).toMatch(/sign in again/i);
+    expect(result.errors?.[0]).toMatchObject({
+      path: ['setPassword'],
+      extensions: { code: 'SESSION_NOT_FRESH' },
+    });
     expect(setter).not.toHaveBeenCalled();
   });
 });

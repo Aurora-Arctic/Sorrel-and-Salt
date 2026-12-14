@@ -4,6 +4,7 @@ import { type FormEvent, type ReactElement, useState } from 'react';
 import { signIn, useSession } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
 import { TOO_MANY_ATTEMPTS, WRONG_CREDENTIALS, rateLimited } from '../../lib/auth-messages';
+import { rememberCheckedAccount } from '../../lib/checked-account';
 import { reportLeaving } from '../../lib/navigation';
 import { ACCOUNT_SIGN_IN_PATH } from '../../lib/sign-in';
 import { SOCIAL_PROVIDERS } from '../../lib/social-providers';
@@ -37,18 +38,20 @@ const PasskeyWay = ({ onConfirmed }: { onConfirmed: () => void }): ReactElement 
     },
   });
   return (
-    <div className="sign-in-panel__provider">
-      <BusyButton
-        ref={anchorRef}
-        busy={pending}
-        busyLabel="Checking"
-        className="btn sign-in-panel__button sign-in-panel__button--passkey"
-        aria-disabled={pending || undefined}
-        onClick={() => void run()}
-      >
-        {PASSKEY_NAME}
-      </BusyButton>
-      {feedback}
+    <div className="sign-in-panel__providers">
+      <div className="sign-in-panel__provider">
+        <BusyButton
+          ref={anchorRef}
+          busy={pending}
+          busyLabel="Checking"
+          className="btn sign-in-panel__button sign-in-panel__button--passkey"
+          aria-disabled={pending || undefined}
+          onClick={() => void run()}
+        >
+          {PASSKEY_NAME}
+        </BusyButton>
+        {feedback}
+      </div>
     </div>
   );
 };
@@ -98,7 +101,7 @@ const PasswordWay = ({
 
   const alert = problem.alert ?? notice;
   return (
-    <div ref={ref}>
+    <div className="sign-in-panel__password" ref={ref}>
       {alert && (
         <Notice kind="error" result>
           {alert}
@@ -142,10 +145,12 @@ const ConfirmIdentity = ({
   const [asking, setAsking] = useState(false);
   const [restarted, setRestarted] = useState<string>();
   const [signingIn, setSigningIn] = useState<ProviderId | null>(null);
+  const userId = useSession().data?.user.id;
   const linked = SOCIAL_PROVIDERS.filter((provider) => ways.providers.includes(provider.id));
 
   const viaProvider = async (providerId: ProviderId): Promise<string | undefined> => {
     setSigningIn(providerId);
+    if (userId) rememberCheckedAccount(userId);
     // A dropped connection throws rather than answering `error`; both say so.
     const { error } = await settled(
       signIn.social({ provider: providerId, callbackURL: returnTo ?? ACCOUNT_SIGN_IN_PATH }),
@@ -160,21 +165,31 @@ const ConfirmIdentity = ({
   };
 
   return (
-    <Modal title="Confirm It's You" onClose={onClose}>
-      {asking ? (
-        <TwoFactorStep
-          onVerified={onConfirmed}
-          onRestart={(reason) => {
-            setAsking(false);
-            setRestarted(reason);
-          }}
-        />
-      ) : (
-        <div className="confirm-identity">
-          <p>
+    <Modal
+      title="Confirm It's You"
+      headerAlign="center"
+      under={
+        asking ? undefined : (
+          <p className="lede">
             This is a security check. Confirm it is you with one of the ways you sign in to this
             account.
           </p>
+        )
+      }
+      onClose={onClose}
+    >
+      {asking ? (
+        <div className="sign-in-panel sign-in-panel--code">
+          <TwoFactorStep
+            onVerified={onConfirmed}
+            onRestart={(reason) => {
+              setAsking(false);
+              setRestarted(reason);
+            }}
+          />
+        </div>
+      ) : (
+        <div className="sign-in-panel">
           {ways.passkeys > 0 && <PasskeyWay onConfirmed={onConfirmed} />}
           {ways.password && (
             <PasswordWay
@@ -184,7 +199,7 @@ const ConfirmIdentity = ({
             />
           )}
           {linked.length > 0 && (
-            <div className="confirm-identity__providers">
+            <div className="sign-in-panel__providers">
               {linked.map((provider) => (
                 <ProviderButton
                   key={provider.id}

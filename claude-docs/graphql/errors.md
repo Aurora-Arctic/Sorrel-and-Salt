@@ -19,6 +19,7 @@ outside the signed-in support form. `InUse` is a `Forbidden` with its own code t
 | `AccessPaused`         | `ACCESS_PAUSED`          | `extensions.pausedUntil`, an ISO time or `null`      |
 | `InUse`                | `IN_USE`                 | `extensions.heldBy`, the compendium list's filter    |
 | `SecondFactorRequired` | `SECOND_FACTOR_REQUIRED` | —                                                    |
+| `SessionNotFresh`      | `SESSION_NOT_FRESH`      | —                                                    |
 | `Forbidden`            | `FORBIDDEN`              | —                                                    |
 | `NotFound`             | `NOT_FOUND`              | —                                                    |
 | `StaleWrite`           | `STALE_WRITE`            | `extensions.currentRevision`, the row's revision now |
