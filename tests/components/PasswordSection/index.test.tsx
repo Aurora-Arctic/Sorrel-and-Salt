@@ -9,11 +9,14 @@ import PasswordSection, {
 import { TOO_MANY_ATTEMPTS } from '@/lib/auth-messages';
 import type { SetPasswordMutation, SetPasswordMutationVariables } from '@/gql/graphql';
 import { PASSWORD_CHECK_UNAVAILABLE } from '@/lib/password-refusals';
+import { HttpResponse } from 'msw/http';
 import {
+  graphqlLink,
   mockGraphQLError,
   mockGraphQLMutation,
   mockGraphQLNoAnswer,
 } from '../../support/msw/graphql';
+import { server } from '../../support/msw/server';
 import { router } from '../../support/next-navigation';
 import { renderWithQuery } from '../../support/render-with-query';
 import type { SignInWays } from '@/components/ConfirmIdentity/types';
@@ -298,20 +301,36 @@ describe('PasswordSection, setting a first password', () => {
 });
 
 describe('PasswordSection, setting a first password on an old session', () => {
-  // An account with no password, signed in through a passkey and Google, whose session is over a day old.
+  // An account with no password, signed in through a passkey and Google, whose session the server finds over a day old.
   const WAYS: SignInWays = { passkeys: 1, password: false, providers: ['google'] };
   const set = () => screen.getByRole('button', { name: 'Set Password' });
   const check = () => screen.queryByRole('dialog', { name: "Confirm It's You" });
 
-  let calls: SetPasswordMutationVariables[];
+  // Every Set Password request in order, and whether the server refused it as an old sign-in.
+  let calls: { variables: SetPasswordMutationVariables; refused: boolean }[];
   beforeEach(() => {
     calls = [];
-    mockGraphQLMutation<SetPasswordMutation, SetPasswordMutationVariables>(
-      'SetPassword',
-      (variables) => {
-        calls.push(variables);
-        return { setPassword: true };
-      },
+    // The first request meets the old session; a passed check signs in afresh, so the next is set.
+    server.use(
+      graphqlLink.mutation<SetPasswordMutation, SetPasswordMutationVariables>(
+        'SetPassword',
+        ({ variables }) => {
+          const refused = calls.length === 0;
+          calls.push({ variables, refused });
+          return refused
+            ? HttpResponse.json({
+                data: null,
+                errors: [
+                  {
+                    message: 'An old sign-in.',
+                    path: ['setPassword'],
+                    extensions: { code: 'SESSION_NOT_FRESH' },
+                  },
+                ],
+              })
+            : HttpResponse.json({ data: { setPassword: true } });
+        },
+      ),
     );
     vi.stubGlobal('location', {
       assign: vi.fn(),
@@ -328,17 +347,20 @@ describe('PasswordSection, setting a first password on an old session', () => {
     localStorage.clear();
   });
 
+  // The section is drawn as if the session were recent: only the server's answer at the press decides.
   async function pressSetOnStaleSession() {
-    renderSection(<PasswordSection hasPassword={false} fresh={false} ways={WAYS} />);
+    renderSection(<PasswordSection hasPassword={false} ways={WAYS} />);
     await act(async () => typeInField('New Password', CHOSEN));
     await press(set());
   }
 
-  it("opens the Confirm It's You check instead of a refusal, sending nothing yet", async () => {
+  const REFUSED = { variables: { newPassword: CHOSEN }, refused: true };
+
+  it("opens the Confirm It's You check when the server refuses an old sign-in, with no alert", async () => {
     await pressSetOnStaleSession();
 
     expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
-    expect(calls).toEqual([]);
+    expect(calls).toEqual([REFUSED]);
     expect(screen.queryByRole('alert')).toBeNull();
     // The check offers this account's ways in, passed down from the page.
     const inCheck = within(check()!);
@@ -354,13 +376,15 @@ describe('PasswordSection, setting a first password on an old session', () => {
     await press(await screen.findByRole('button', { name: 'Use a Passkey' }));
 
     expect(signInPasskey).toHaveBeenCalledTimes(1);
-    await vi.waitFor(() => expect(calls).toEqual([{ newPassword: CHOSEN }]));
+    await vi.waitFor(() =>
+      expect(calls).toEqual([REFUSED, { variables: { newPassword: CHOSEN }, refused: false }]),
+    );
     expect(await screen.findByRole('status')).toHaveFocus();
     await vi.waitFor(() => expect(check()).toBeNull());
     expect(field('Current Password')).toHaveValue('');
   });
 
-  it('sets nothing when the check is closed unpassed', async () => {
+  it('sets nothing more when the check is closed unpassed', async () => {
     await pressSetOnStaleSession();
     const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
 
@@ -369,7 +393,7 @@ describe('PasswordSection, setting a first password on an old session', () => {
     });
 
     await vi.waitFor(() => expect(check()).toBeNull());
-    expect(calls).toEqual([]);
+    expect(calls).toEqual([REFUSED]);
     expect(set()).toBeInTheDocument();
   });
 
@@ -386,7 +410,7 @@ describe('PasswordSection, setting a first password on an old session', () => {
     expect(JSON.stringify(signInSocial.mock.calls)).not.toContain(CHOSEN);
     expect(JSON.stringify({ ...sessionStorage })).not.toContain(CHOSEN);
     expect(JSON.stringify({ ...localStorage })).not.toContain(CHOSEN);
-    expect(calls).toEqual([]);
+    expect(calls).toEqual([REFUSED]);
   });
 });
 
@@ -403,7 +427,6 @@ describe('PasswordSection, setting a first password on a recent session', () => 
     renderSection(
       <PasswordSection
         hasPassword={false}
-        fresh
         ways={{ passkeys: 1, password: false, providers: ['google'] }}
       />,
     );
