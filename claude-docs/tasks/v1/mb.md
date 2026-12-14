@@ -1073,13 +1073,13 @@ Steps to reproduce:
 
 1. Open `.github/workflows/migrate.yml` at the step "Snapshot production before migrating".
 2. Actual: the step calls Neon's branch-creation endpoint (`POST /branches`), and no step sets a backup schedule.
-3. Expected: the step calls the snapshot endpoint (`POST /branches/{id}/snapshot`) with an expiry, and production's `main` branch has a daily backup schedule.
+3. Expected: the step calls the snapshot endpoint (`POST /branches/{id}/snapshot`) with an expiry, and production's `main` branch has a daily backup schedule, set once by the operator.
 
 _Acceptance criteria:_
 
 - A regression test under `tests/` reads `migrate.yml` and fails while the pre-migration step creates a branch instead of a snapshot
 - `migrate.yml` creates a snapshot named `pre-migration-<short sha>` that expires after 30 days, and a rerun on the same commit keeps the existing snapshot
-- `migrate.yml` sets a daily backup schedule on production's `main` branch, with each backup kept for 14 days, and setting it again changes nothing
+- Production's `main` branch has a daily backup schedule, each backup kept for 14 days, set once by the operator; no CI workflow sets it
 - `neon-snapshot-prune.yml` deletes only the old `snapshot-*` branches
 - `claude-docs/db/snapshot-and-restore.md` describes restoring a snapshot into `main` with `finalize_restore`
 - The restore drill is run once and its result recorded: a manual snapshot of `main`, restored to a new branch that is checked and then deleted. Neon takes snapshots of root branches only, so `staging`, a branch of `main`, cannot hold the drill
