@@ -168,7 +168,6 @@ function Screenshot(
   return (
     <PlateElement {...props}>
       <figure className="figure rich-text-editor__screenshot" contentEditable={false}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- a help screenshot is a static file the public page draws too */}
         <img src={url} alt={alt} title={title} />
         <PlainTextField
           name="alt-text"
