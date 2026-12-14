@@ -24,7 +24,7 @@ import type { ConfirmIdentityProps } from './types';
 export const PASSKEY_CHECK_ERROR =
   'That passkey did not confirm it is you. Try again, or use another way.';
 export const CHECK_FAILED = 'We could not confirm it is you. Try again.';
-// With two-factor on, the passkey and providers come before the password, and a password sign-in ends the session before it asks for the code, so closing at that step signs the member out.
+// With two-factor on, a password sign-in ends the session before the code step; a passkey or a provider has no code step.
 export const CODE_STEP_WARNING =
   'Because two-factor is on, closing this check at the code step signs you out.';
 const PASSKEY_NAME = 'Use a Passkey';
