@@ -100,6 +100,7 @@ export const MODAL_SCANS = [
   { id: 'unlink-provider', source: 'src/components/ConfirmedAction/index.tsx', as: 'user' },
   { id: 'passkey', source: 'src/components/Passkeys/passkey-row.tsx', as: 'user' },
   { id: 'two-factor-warning', source: 'src/components/PasswordSection/two-factor.tsx', as: 'user' },
+  { id: 'confirm-identity', source: 'src/components/ConfirmIdentity/index.tsx', as: 'user' },
   { id: 'my-request', source: 'src/components/SupportList/index.tsx', as: 'user' },
 
   // The help pages.
