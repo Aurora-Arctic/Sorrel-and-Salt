@@ -88,7 +88,7 @@ A visitor who is already signed in never sees the panel. The page redirects on t
 - When the account has two-factor on, a right password does not sign in: the answer carries `twoFactorRedirect`, and the form clears the password and shows `two-factor-step.tsx` in its place. The step shows alone in the card, titled "Enter Your Code" by the head, and Back is hidden.
 - "Use a Backup Code" swaps the code field and its verify call (`twoFactor.verifyTotp`, `twoFactor.verifyBackupCode`). "Start Again" returns to the password.
 - A wrong code is `WRONG_CODE` under the field. The plugin's lock is `CODE_LOCKED` in the alert region. An expired challenge, or one with too many codes, returns to the password with `CHALLENGE_EXPIRED` as the alert, since only a new password step starts a new challenge. Anything else is `GENERIC_CODE_ERROR`.
-- Success leaves as a password sign-in does: `reportLeaving()`, then a full load of `/sign-in?next=…`.
+- Success leaves as a password sign-in does: `reportLeaving()`, then a full load of `/sign-in?next=…`. The step takes an optional `onVerified` that replaces that leave: the Confirm It's You check ([`confirm-identity.md`](confirm-identity.md)) passes it, to stay on the account page.
 
 **Passkey** (`passkey-button.tsx`; [`auth/plugins.md`](../auth/plugins.md), "Passkeys")
 

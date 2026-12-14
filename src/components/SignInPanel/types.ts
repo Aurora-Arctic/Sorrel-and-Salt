@@ -84,6 +84,8 @@ export interface PasskeyButtonProps {
 export interface TwoFactorStepProps {
   next?: string;
   onRestart: (reason?: string) => void;
+  /** Called once the code is right, in place of leaving for /sign-in: the Confirm It's You check on the account page. */
+  onVerified?: () => void;
 }
 
 export interface ModeSwitchProps {

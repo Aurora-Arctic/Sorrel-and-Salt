@@ -1,0 +1,14 @@
+# ConfirmIdentity
+
+`src/components/ConfirmIdentity/` is the Confirm It's You check: a dialog (on `Modal`) that asks a signed-in member to pass one of the account's own ways in again, on the page, before an action that needs a fresh session. It is a security check, not a sign-in: it never asks which account.
+
+## Contracts
+
+- **Props** (`types.ts`): `ways` (what the account holds: `passkeys` count, `password` flag, linked `providers`), `onConfirmed`, `onClose`, and `returnTo`. The owner mounts it and unmounts it in both callbacks.
+- **Only the account's own ways are offered.** "Use a Passkey" when `ways.passkeys > 0`; a Password field and Confirm when `ways.password`; "Continue with X" for each linked provider, never one the site offers but the account has not linked.
+- **A passkey or password passes in place.** The passkey calls `signIn.passkey()`; the password calls `signIn.email` with the address from `useSession`. Either makes a fresh session beside the old one and calls `onConfirmed`. A wrong password is said under the field with focus on it; a failed passkey is said under its button. The dialog stays open on any refusal.
+- **Two-factor** shows `TwoFactorStep` inside the dialog with `onVerified={onConfirmed}` ([`sign-in-panel.md`](sign-in-panel.md)).
+- **A provider leaves the page** and returns to `returnTo`, the account's Sign-In tab by default, so `onConfirmed` is not called: the action waits for the member on the fresh session.
+- **Reuse.** Any section that needs a fresh session mounts it. Set Password does ([`password-section.md`](password-section.md)).
+
+Stories: `src/components/ConfirmIdentity/index.stories.tsx`. Tests: `tests/components/ConfirmIdentity/`, `tests/e2e/confirm-identity.spec.ts`.
