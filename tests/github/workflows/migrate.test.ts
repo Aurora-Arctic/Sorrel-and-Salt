@@ -92,7 +92,7 @@ describe('the production snapshot step', () => {
     const script = stepScript('snapshot');
 
     expect(script).toContain('/snapshot?');
-    expect(script).not.toMatch(/\/branches"/);
+    expect(script).not.toMatch(/-X POST "[^"]*\/branches"/);
     expect(script).not.toContain('parent_id');
   });
 

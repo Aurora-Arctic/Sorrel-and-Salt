@@ -279,25 +279,26 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
 
 ### Neon snapshots
 
-- **`migrate.yml` snapshots production before it migrates it**, by branching
-  Neon's `main` branch as `snapshot-<short sha>` through the Neon API. That
-  branch is the known-good point
-  [`db/snapshot-and-restore.md`](../db/snapshot-and-restore.md)'s restore
-  runbook promotes back to. A rerun of the same commit keeps the existing
-  branch, which holds the database from before the first attempt migrated it.
+- **`migrate.yml` snapshots production before it migrates it**, through Neon's
+  snapshot call on the `main` branch, naming it `pre-migration-<short sha>` and
+  expiring it after 30 days. That snapshot is the known-good point
+  [`db/snapshot-and-restore.md`](../db/snapshot-and-restore.md)'s restore runbook
+  restores into `main`. A rerun of the same commit finds the snapshot by name and
+  keeps it, since it holds the database from before the first attempt migrated it.
   Preview never snapshots. The step is guarded on `NEON_API_KEY` and
   `NEON_PROJECT_ID` and warns rather than fails while they are unset
   (`claude-docs/secrets.md`). The Neon response body must be logged when a
   snapshot call fails.
-- **`neon-snapshot-prune.yml` is the only scheduled workflow in the repo** —
+- **`migrate.yml` also sets `main`'s backup schedule** on every production run:
+  daily, each backup kept 14 days. It reads the schedule first and writes only when
+  it differs, so a rerun changes nothing.
+- **`neon-snapshot-prune.yml` is the only scheduled workflow in the repo**,
   Sundays at 06:00 UTC, outside any deploy window, plus `workflow_dispatch`.
-  Nothing calls it. **Neon's free tier caps a project at 10 branches in
-  total**, and `production`, `staging`, every retained snapshot and every open
-  hotfix preview's branch draw on that quota, so the workflow keeps
-  the newest `KEEP_SNAPSHOTS` (3) `snapshot-*` branches and deletes the rest. It
-  carries the same inline warn-and-skip guard on those two secrets, not the
-  `vercel-secrets-guard` action, which checks three others
-  ([Composite actions](composite-actions.md)).
+  Nothing calls it. It deletes the `snapshot-*` branches `migrate.yml` made before
+  it moved to snapshots, because each counts against Neon's limit of 10 branches
+  for the project, and it touches no branch with another name. It carries the same
+  inline warn-and-skip guard on those two secrets, not the `vercel-secrets-guard`
+  action, which checks three others ([Composite actions](composite-actions.md)).
 
 ### Smoke checks
 

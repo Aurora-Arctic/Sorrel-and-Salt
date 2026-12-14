@@ -1,57 +1,122 @@
-## Snapshot before production migrations, and the restore runbook
+## Backups before and between production migrations, and the restore runbook
 
 Expand/contract keeps a bad _release_ recoverable by rolling the app back. It says
 nothing about a migration that runs cleanly but corrupts or loses data outright (a
 backfill with a wrong predicate, an errant `UPDATE`): an app rollback then just
-points working code at a damaged database. The snapshot exists for that failure
-mode.
+points working code at a damaged database. A backup exists for that failure
+mode, and for any other loss of data.
 
-**What happens automatically.** `migrate.yml`, immediately before it applies
-pending migrations against `main`, branches the current `main` Neon branch as
-`snapshot-<short sha>`, the seven-character short SHA of the commit whose
-migrations are about to run. Preview (`staging`, hotfix) migrations never
-snapshot; those databases are already disposable
+A Neon snapshot is a saved copy of a root branch's data at one moment. It is not a
+branch: it takes no connection string and counts nothing against the project's
+branch limit. Restoring one writes its data back into a branch in a single call,
+and that branch keeps its connection string. Neon takes snapshots of root branches
+only, so `main` can be snapshotted and `staging`, a child of `main`, cannot.
+
+**What happens automatically.** `migrate.yml` does two things on a production
+deploy. Preview (`staging`, hotfix) migrations do neither; those databases are
+already disposable
 ([`data.md`, "Neon branch strategy: persistent staging vs. ephemeral hotfix branches"](../design-decisions/data.md#neon-branch-strategy-persistent-staging-vs-ephemeral-hotfix-branches)).
-The step is guarded on `NEON_API_KEY`/`NEON_PROJECT_ID` the same way `deploy.yml`
+
+- **Before it applies pending migrations**, it snapshots `main` as
+  `pre-migration-<short sha>`, the seven-character short SHA of the commit whose
+  migrations are about to run. The snapshot expires after 30 days. A rerun on the
+  same commit finds the snapshot by name and keeps it, because it holds the
+  database from before the first attempt migrated it.
+- **On every run**, it checks `main`'s backup schedule and sets it if it differs: one
+  backup a day at 03:00 UTC, each kept 14 days. A schedule already in place is left
+  alone. Neon names these backups itself.
+
+Both steps are guarded on `NEON_API_KEY`/`NEON_PROJECT_ID` the same way `deploy.yml`
 guards on the Vercel secrets (`claude-docs/secrets.md`). While those two rows are
-unset the step warns and skips rather than failing the job.
+unset the steps warn and skip rather than failing the job. Scheduled backups need a
+paid Neon plan; production is on Launch.
 
-A weekly scheduled workflow, `neon-snapshot-prune.yml`, keeps the newest
-`KEEP_SNAPSHOTS` (3) `snapshot-*` branches and deletes the rest. Neon's free tier
-caps a project at 10 branches total, shared with `main`, `staging` and one
-ephemeral branch per open hotfix preview.
+`migrate.yml` used to branch `main` as `snapshot-<short sha>` instead. Nothing makes
+those branches now. `neon-snapshot-prune.yml` runs weekly and deletes every
+`snapshot-*` branch it finds, and no branch with another name.
 
-**Promotion (the restore procedure).** Promoting a snapshot is a production-incident
-call, made by a human operator with deploy access — never automatic, and never made
-by CI.
+**The Neon calls**, all under `https://console.neon.tech/api/v2/projects/{project_id}`:
 
-1. Identify the bad commit and its snapshot branch, `snapshot-<short sha>`.
-2. In the Neon console, create a compute endpoint on that snapshot branch (a branch
-   has no connection string until an endpoint exists on it) and copy its
-   connection string.
-3. Set that connection string as the `production`-scoped `DATABASE_URL` Vercel
-   environment variable, overwriting the current value (dashboard, or `vercel env
-rm DATABASE_URL production` then `vercel env add DATABASE_URL production`).
-4. Redeploy production (push to `main`, or `vercel deploy --prebuilt --prod`) so the
-   running app picks up the new `DATABASE_URL`.
-5. Leave the old, corrupted `main` branch in place under a renamed incident label
-   (e.g. `production-incident-<date>`) for forensics; do not delete it as part of
-   the recovery.
-6. Rename the promoted branch to `main` once the incident is confirmed resolved, so
-   the next `migrate.yml` run's "find the branch named `main`" lookup keeps working
-   and `staging`'s Neon parentage (a child of `main`) still points at the live
-   branch.
+| Purpose                 | Call                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| Make a snapshot         | `POST /branches/{branch_id}/snapshot?name=…&expires_at=…`                                    |
+| List snapshots          | `GET /snapshots`                                                                             |
+| Read or set the backups | `GET` or `PUT /branches/{branch_id}/backup_schedule`                                         |
+| Restore a snapshot      | `POST /snapshots/{snapshot_id}/restore`, body `name`, `target_branch_id`, `finalize_restore` |
+
+Neon's documentation does not say a snapshot name is unique, so the workflow looks a
+name up before it creates one and never relies on a refusal.
+
+## Restoring a snapshot into `main`
+
+A restore is a production-incident call, made by a human operator holding a Neon API
+key, never automatic and never made by CI.
+
+1. Find the snapshot. For a bad migration, it is `pre-migration-<short sha>` of the
+   commit that ran it; for anything else, the newest daily backup from before the
+   damage. List them with `GET /snapshots` or in the Neon console.
+2. Restore it into a **new branch first**, and check the data there. Leaving
+   `finalize_restore` false keeps `main` untouched while you look.
+3. Restore it into `main`: call the restore endpoint with `target_branch_id` set to
+   `main`'s id and `finalize_restore` set to `true`. Neon moves `main`'s compute to
+   the restored data. `main` keeps its connection string, so `DATABASE_URL` in
+   Vercel does not change and nothing is redeployed.
+4. Check the app against production, then run the migrations that were rolled back
+   only once the cause is fixed.
 
 **The data-loss window is real and unavoidable**: every write `main` accepted
-between the snapshot's creation (the start of that `migrate.yml` run) and the moment
-the redeployed app in step 4 starts using the promoted branch is gone. The snapshot
-is a point-in-time branch, not a replica. The window is normally seconds to a few
-minutes, not the time since the last release.
+between the snapshot's creation and the moment the restore is finalised is gone.
+For a pre-migration snapshot the window is normally seconds to a few minutes after
+the migration starts; for a daily backup it is up to a day.
 
-**Restore drill.** Rehearse this procedure once against `staging` before trusting it
-in a real `production` incident. Take a snapshot branch of `staging` (the API call
-`migrate.yml` makes, with `staging` as the parent), promote it per the steps above,
-and confirm the app comes back up reading the promoted branch. Record the result
-here: date, who ran it, what didn't match the written steps.
+## Restore drill
+
+The drill proves the runbook against real Neon before a real incident. It runs on
+`main`, because Neon snapshots root branches only and `staging` cannot hold it. It
+restores to a **new branch** and never finalises into `main`, so production is not
+touched. The operator needs the production Neon key, which is why the owner runs it
+and no agent does.
+
+Placeholders: `$NEON_API_KEY`, `$PROJECT_ID`, and `$MAIN_ID` (the `id` of the branch
+named `main`, from `GET /branches`).
+
+1. Take a manual snapshot of `main`:
+
+   ```sh
+   curl -sS --fail-with-body -X POST \
+     "https://console.neon.tech/api/v2/projects/$PROJECT_ID/branches/$MAIN_ID/snapshot?name=restore-drill&expires_at=$(date -u -d '+1 day' +%Y-%m-%dT%H:%M:%SZ)" \
+     -H "Authorization: Bearer $NEON_API_KEY"
+   ```
+
+   Note `snapshot.id` from the response as `$SNAPSHOT_ID`.
+
+2. Restore it to a new branch, with `finalize_restore` left false:
+
+   ```sh
+   curl -sS --fail-with-body -X POST \
+     "https://console.neon.tech/api/v2/projects/$PROJECT_ID/snapshots/$SNAPSHOT_ID/restore" \
+     -H "Authorization: Bearer $NEON_API_KEY" -H "Content-Type: application/json" \
+     -d '{"name": "restore-drill-check"}'
+   ```
+
+   Note `branch.id` as `$DRILL_BRANCH_ID` and the endpoint's `read_write_host`.
+
+3. Check the new branch. Connect with its host and read-only checks, such as a row
+   count of `users` and `spells` against `main`, and the latest `__drizzle_migrations`
+   row matching.
+
+4. Delete the check branch and the snapshot:
+
+   ```sh
+   curl -sS --fail-with-body -X DELETE \
+     "https://console.neon.tech/api/v2/projects/$PROJECT_ID/branches/$DRILL_BRANCH_ID" \
+     -H "Authorization: Bearer $NEON_API_KEY"
+   curl -sS --fail-with-body -X DELETE \
+     "https://console.neon.tech/api/v2/projects/$PROJECT_ID/snapshots/$SNAPSHOT_ID" \
+     -H "Authorization: Bearer $NEON_API_KEY"
+   ```
+
+5. Record the result below: date, who ran it, and anything that did not match the
+   written steps.
 
 _Not yet drilled as of this record._
