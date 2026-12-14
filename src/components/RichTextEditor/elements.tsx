@@ -196,6 +196,12 @@ function Screenshot(
   // Held here, since Slate hands the new text back a render late and React would reset the field, wiping its undo.
   const [typed, setTyped] = useState(saved);
   const alt = typed;
+  const written = useRef<string[]>([]);
+  // A caption the field did not write (an editor undo) replaces the text; once the node catches up, older writes are forgotten.
+  useEffect(() => {
+    if (saved === written.current[written.current.length - 1]) written.current = [saved];
+    else if (!written.current.includes(saved)) setTyped(saved);
+  }, [saved]);
   const frame = useRef<HTMLElement>(null);
   useKeepFocusFromSlate(frame);
   return (
@@ -207,6 +213,7 @@ function Screenshot(
           label="Alt Text"
           value={alt}
           onChange={(value) => {
+            written.current.push(value);
             setTyped(value);
             props.editor.tf.setNodes({ caption: [{ text: value }] }, { at: props.path });
           }}
