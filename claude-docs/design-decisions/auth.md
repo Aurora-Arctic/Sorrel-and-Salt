@@ -3165,7 +3165,7 @@ A passkey lookup on each session read of a staff account with two-factor off. Th
 
 ## The sign-in secret and the data copies in staging and hotfix previews
 
-**Researched 2026-12-12 (MC.44, from SEC-1 and SEC-21 in `claude-docs/audits/security.md`). Chosen: option B, then option C (section 7). Nothing here is built.** The owner read the Neon console, the Vercel project settings, and the secret on 2026-12-12. No secret value, connection string, or dashboard address appears here, only names.
+**Researched 2026-12-12 (MC.44, from SEC-1 and SEC-21 in `claude-docs/audits/security.md`). Chosen: option B, then option C (section 7). B is built (MC.77) and C is built for `preview/staging` (MC.78: `scripts/clear-sign-in-rows.ts`, `claude-docs/design-decisions/data.md`, "Clearing the sign-in rows from a database copy"); C for hotfix previews waits for N7.1 (MC.79).** The owner read the Neon console, the Vercel project settings, and the secret on 2026-12-12. No secret value, connection string, or dashboard address appears here, only names.
 
 The two findings meet at one point. One value of `BETTER_AUTH_SECRET` serves production, `staging`, and every hotfix preview (`claude-docs/secrets.md`). The Neon branch behind `staging` is a copy of production's database, and so is each hotfix preview's branch once N7.1 lands. A copy holds production's sign-in rows, which that shared secret can turn into working cookies. Changing the secret per environment breaks the encrypted rows on a copy. Each option below is a different answer to that trade.
 
