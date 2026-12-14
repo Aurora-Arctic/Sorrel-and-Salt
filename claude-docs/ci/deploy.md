@@ -299,6 +299,33 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
   `vercel-secrets-guard` action, which checks three others
   ([Composite actions](composite-actions.md)).
 
+### Clearing the sign-in rows on the staging copy
+
+`clear-sign-in-rows.yml` empties the sign-in rows of the staging database, the
+Neon branch `preview/staging`, and adds one test Keeper, so the copy holds no
+production session, token or secret. It is `workflow_dispatch` only. GitHub
+offers the Run button for such a workflow only once the file is on the default
+branch, `main`; until a release carries it there, the Run button is absent
+(GitHub's rule for manually triggered workflows).
+
+- **Run it again** from Actions, "Clear the sign-in rows on staging". Run it
+  whenever the staging copy is re-made from production, and after a staging
+  migration that adds a table holding sign-in state. It is safe to repeat: a
+  second run finds the same Keeper and account and sets the password the
+  secret holds then.
+- **It reads four secrets**, as the step's environment: `DATABASE_URL_STAGING`
+  (the target), `DATABASE_URL_PRODUCTION` (only to compare), and
+  `TEST_KEEPER_EMAIL` and `TEST_KEEPER_PASSWORD` (`claude-docs/secrets.md`).
+- **It refuses production.** The script compares Neon endpoint ids (the first
+  host label, lower-cased, without `-pooler`, as `migrate.yml` reads one) and
+  stops when they match, or when either address is unset or unreadable. It
+  runs before any write and prints no address.
+- **It prints row counts** of each cleared table, `accounts` and `users`, before
+  and after, never a value. Read `sessions` and `two_factors` in the Neon
+  console's SQL editor before and after too, and put both counts in the PR.
+- The workflow shares `migrate-staging`'s concurrency group, so it waits for a
+  staging migration and a migration waits for it.
+
 ### Smoke checks
 
 None remain. Every composite action is exercised by the checks that use it on
