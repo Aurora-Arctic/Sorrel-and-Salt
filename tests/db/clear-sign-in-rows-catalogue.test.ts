@@ -113,7 +113,7 @@ describe('the list the clean reads', () => {
 
   it('covers every column that holds an address', async () => {
     const holders = (await columns()).filter((name) => EMAIL_COLUMN.test(name.split('.')[1]));
-    // The precondition: the rule finds the four address columns it was written for, so an empty answer below is not an
+    // The precondition: the rule finds the five address columns it was written for, so an empty answer below is not an
     // empty search.
     expect(holders).toEqual(
       expect.arrayContaining([

@@ -34,6 +34,19 @@ so one mis-scoped Vercel variable is not the whole defence.
   address registered, so a keeper signs in there with a password to
   impersonate anyone.
 
+### Troubleshooting a production user on staging
+
+The staging copy and the hotfix copies carry no real address and no usable
+password (`ci/deploy.md`, "Clearing the sign-in rows on the staging copy"), so a
+keeper reaches a copied person by impersonating them:
+
+1. On production, open the person on Keepers → Users. The page address then
+   holds their user id (`/keepers/users?user=<id>`).
+2. On staging, open the same address with the domain swapped, or search the
+   users list for the id. Their staging address is `user-<id>@staging.invalid`,
+   and the search matches addresses.
+3. Sign in to staging as the test Keeper and impersonate them from there.
+
 ### Only the two impersonation endpoints are mounted
 
 Registering the plugin as shipped would also mount `set-role`, `update-user`,

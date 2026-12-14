@@ -5,7 +5,7 @@
  * never on the command line; nothing printed carries a value, only counts.
  */
 
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 
 import { hashPassword } from 'better-auth/crypto';
 import postgres from 'postgres';
@@ -26,16 +26,53 @@ export const SIGN_IN_ROWS: SignInRows = {
     { table: 'accounts', column: 'access_token' },
     { table: 'accounts', column: 'refresh_token' },
     { table: 'accounts', column: 'id_token' },
+    { table: 'users', column: 'pending_email' },
+    { table: 'users', column: 'former_email' },
   ],
   reset: [{ table: 'users', column: 'two_factor_enabled', value: false }],
-  replaced: [],
-  kept: [
-    {
-      table: 'accounts',
-      column: 'password',
-      reason: 'A password is a one-way hash, which cannot be turned back into the password.',
-    },
+  replaced: [
+    { table: 'users', column: 'email' },
+    { table: 'invitations', column: 'email' },
+    { table: 'support_requests', column: 'sender_email' },
+    { table: 'accounts', column: 'password' },
   ],
+  kept: [],
+};
+
+/** The domain no mail server serves, so a copied address can never receive mail. */
+const FAKE_DOMAIN = 'staging.invalid';
+
+/**
+ * How each replaced column is rewritten, keyed `table.column`. Every row but the test Keeper's is rewritten; a column
+ * named in `SIGN_IN_ROWS.replaced` with no case here fails the clean before it changes anything.
+ */
+const REWRITES: Record<string, (tx: postgres.Sql, keeperId: string) => Promise<void>> = {
+  'users.email': async (tx, keeperId) => {
+    await tx`
+      update users set email = 'user-' || id || ${`@${FAKE_DOMAIN}`} where id <> ${keeperId}
+    `;
+  },
+  'invitations.email': async (tx) => {
+    await tx`
+      update invitations set email = 'invitation-' || id || ${`@${FAKE_DOMAIN}`} where email is not null
+    `;
+  },
+  'support_requests.sender_email': async (tx) => {
+    await tx`
+      update support_requests set sender_email = 'request-' || id || ${`@${FAKE_DOMAIN}`}
+      where sender_email is not null
+    `;
+  },
+  // A hash of a secret nobody is told: no password matches it, so the copied person cannot sign in by password.
+  'accounts.password': async (tx, keeperId) => {
+    const rows = await tx<{ id: string }[]>`
+      select id from accounts where password is not null and user_id <> ${keeperId}
+    `;
+    for (const { id } of rows) {
+      const hash = await hashPassword(randomBytes(32).toString('hex'));
+      await tx`update accounts set password = ${hash} where id = ${id}`;
+    }
+  },
 };
 
 export class CleanRefused extends Error {
@@ -90,7 +127,7 @@ async function upsertKeeper(
   sql: postgres.Sql,
   keeper: ClearSignInRowsOptions['keeper'],
   passwordHash: string,
-): Promise<void> {
+): Promise<string> {
   const email = keeper.email.trim().toLowerCase();
   const [existing] = await sql<{ id: string }[]>`
     select id from users where email = ${email} and deleted_at is null
@@ -128,6 +165,10 @@ async function upsertKeeper(
     `;
   }
 
+  return id;
+}
+
+async function seatKeeper(sql: postgres.Sql, id: string): Promise<void> {
   const [demo] = await sql<{ id: string }[]>`
     select id from workspaces where demo and deleted_at is null
   `;
@@ -165,7 +206,16 @@ export async function clearSignInRows(options: ClearSignInRowsOptions): Promise<
       for (const { table, column, value } of SIGN_IN_ROWS.reset) {
         await tx`update ${tx(table)} set ${tx(column)} = ${value} where ${tx(column)} is distinct from ${value}`;
       }
-      await upsertKeeper(tx as unknown as postgres.Sql, keeper, passwordHash);
+      const unclear = SIGN_IN_ROWS.replaced
+        .map(({ table, column }) => `${table}.${column}`)
+        .filter((key) => !REWRITES[key]);
+      if (unclear.length > 0)
+        throw new CleanRefused(`No rewrite is written for ${unclear.join(', ')}.`);
+      const txSql = tx as unknown as postgres.Sql;
+      const keeperId = await upsertKeeper(txSql, keeper, passwordHash);
+      for (const { table, column } of SIGN_IN_ROWS.replaced)
+        await REWRITES[`${table}.${column}`](txSql, keeperId);
+      await seatKeeper(txSql, keeperId);
     });
     await printCounts(sql, 'after');
   } finally {
