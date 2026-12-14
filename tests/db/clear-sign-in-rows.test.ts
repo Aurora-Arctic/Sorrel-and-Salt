@@ -11,7 +11,7 @@ import {
 import { hashPassword, verifyPassword } from 'better-auth/crypto';
 
 import { SIGNED_OUT_SENDER_ID } from '../../src/lib/support-sender';
-import { A, B, C, D } from '../support/as-user';
+import { A, B, C, D, E, F } from '../support/as-user';
 import { importAuth } from '../support/auth-module';
 import { useTestDatabase } from '../support/db/database';
 import { insertPasskey } from '../support/db/insert-passkey';
@@ -153,6 +153,23 @@ async function seedAddressesAndPasswords(): Promise<{
   invitationId: string;
   requestId: string;
 }> {
+  // The database is cloned once per file, so an earlier clean has faked these addresses: each test starts from real ones.
+  const fixtures = [A, B, C, D, E, F];
+  await sql`
+    update users set email = 'copied-' || id || '@copied-address.test'
+    where email like ${`%${FAKE_DOMAIN}`} and id not in ${sql(fixtures.map(({ id }) => id))}
+  `;
+  for (const user of fixtures) {
+    await sql`update users set email = ${user.email} where id = ${user.id}`;
+  }
+  await sql`
+    update invitations set email = 'invitee-' || id || '@copied-address.test'
+    where email like ${`%${FAKE_DOMAIN}`}
+  `;
+  await sql`
+    update support_requests set sender_email = 'sender-' || id || '@copied-address.test'
+    where sender_email like ${`%${FAKE_DOMAIN}`}
+  `;
   for (const user of [B, D]) {
     await sql`delete from accounts where user_id = ${user.id} and provider_id = 'credential'`;
     await sql`
