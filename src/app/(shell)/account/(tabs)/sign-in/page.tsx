@@ -40,6 +40,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   const ways = {
     passkeys: passkeys.length,
     password: passwordHeld,
+    twoFactor: me.twoFactorEnabled,
     providers: linked.map((account) => account.providerId).filter(isRosterProvider),
   };
   const linkError = linkErrorMessage(params.error);

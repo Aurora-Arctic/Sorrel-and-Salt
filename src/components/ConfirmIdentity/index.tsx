@@ -24,6 +24,9 @@ import type { ConfirmIdentityProps } from './types';
 export const PASSKEY_CHECK_ERROR =
   'That passkey did not confirm it is you. Try again, or use another way.';
 export const CHECK_FAILED = 'We could not confirm it is you. Try again.';
+// With two-factor on, a password sign-in ends the session before the code step; a passkey or a provider has no code step.
+export const CODE_STEP_WARNING =
+  'Because two-factor is on, closing this check at the code step signs you out.';
 const PASSKEY_NAME = 'Use a Passkey';
 
 const PasskeyWay = ({ onConfirmed }: { onConfirmed: () => void }): ReactElement => {
@@ -58,10 +61,12 @@ const PasswordWay = ({
   onConfirmed,
   onCode,
   notice,
+  warning,
 }: {
   onConfirmed: () => void;
   onCode: () => void;
   notice?: string;
+  warning?: string;
 }): ReactElement => {
   const email = useSession().data?.user.email;
   const [password, setPassword] = useState('');
@@ -116,6 +121,7 @@ const PasswordWay = ({
             setProblem((was) => (was.field ? { ...was, field: undefined } : was));
           }}
           error={problem.field}
+          note={warning}
           required
         />
         <div className="form__actions">
@@ -162,6 +168,29 @@ const ConfirmIdentity = ({
     return undefined;
   };
 
+  const passwordWay = ways.password && (
+    <PasswordWay
+      onConfirmed={onConfirmed}
+      onCode={() => setAsking(true)}
+      notice={restarted}
+      warning={ways.twoFactor ? CODE_STEP_WARNING : undefined}
+    />
+  );
+  const providerWays = linked.length > 0 && (
+    <div className="confirm-identity__providers">
+      {linked.map((provider) => (
+        <ProviderButton
+          key={provider.id}
+          provider={provider}
+          available
+          lastUsed={false}
+          signingIn={signingIn}
+          onSignIn={viaProvider}
+        />
+      ))}
+    </div>
+  );
+
   return (
     <Modal title="Confirm It's You" onClose={onClose}>
       {asking ? (
@@ -179,26 +208,16 @@ const ConfirmIdentity = ({
             account.
           </p>
           {ways.passkeys > 0 && <PasskeyWay onConfirmed={onConfirmed} />}
-          {ways.password && (
-            <PasswordWay
-              onConfirmed={onConfirmed}
-              onCode={() => setAsking(true)}
-              notice={restarted}
-            />
-          )}
-          {linked.length > 0 && (
-            <div className="confirm-identity__providers">
-              {linked.map((provider) => (
-                <ProviderButton
-                  key={provider.id}
-                  provider={provider}
-                  available
-                  lastUsed={false}
-                  signingIn={signingIn}
-                  onSignIn={viaProvider}
-                />
-              ))}
-            </div>
+          {ways.twoFactor ? (
+            <>
+              {providerWays}
+              {passwordWay}
+            </>
+          ) : (
+            <>
+              {passwordWay}
+              {providerWays}
+            </>
           )}
         </div>
       )}

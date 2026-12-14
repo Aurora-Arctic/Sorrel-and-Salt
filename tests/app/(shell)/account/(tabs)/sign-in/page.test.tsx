@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   accountPasskeys,
@@ -27,12 +27,12 @@ const { default: SignInPage } = await import('@/app/(shell)/account/(tabs)/sign-
 
 const SESSION = { userId: '6f1c2d4e-9b8a-4c3d-8e7f-0a1b2c3d4e5f', role: 'user' } as const;
 
-async function renderPage(searchParams: Record<string, string> = {}) {
+async function renderPage(searchParams: Record<string, string> = {}, twoFactorEnabled = false) {
   requireSession.mockResolvedValue(SESSION);
   getMe.mockResolvedValue({
     name: 'Ada Fixture',
     email: 'ada@example.test',
-    twoFactorEnabled: false,
+    twoFactorEnabled,
   });
   const page = await SignInPage({ searchParams: Promise.resolve(searchParams) });
   renderWithQuery(page);
@@ -136,5 +136,19 @@ describe('the /account/sign-in page', () => {
 
     expect(within(section('Password')).queryByLabelText(/^Current Password/)).toBeNull();
     expect(within(section('Password')).getByRole('button', { name: 'Set Password' })).toBeVisible();
+  });
+
+  // The check orders its ways and warns by the account's two-factor (ConfirmIdentity's own tests); the page alone knows it.
+  it("tells the Confirm It's You check that the account has two-factor on", async () => {
+    sessionIsFresh.mockResolvedValue(false);
+
+    await renderPage({}, true);
+    await act(async () => {
+      fireEvent.click(within(section('Passkeys')).getByRole('button', { name: 'Add a Passkey' }));
+    });
+
+    const check = within(await screen.findByRole('dialog', { name: "Confirm It's You" }));
+    const password = check.getByLabelText(/^Password/, { selector: 'input' });
+    expect(password).toHaveAccessibleDescription();
   });
 });

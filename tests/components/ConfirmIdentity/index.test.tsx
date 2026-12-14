@@ -205,6 +205,64 @@ describe('ConfirmIdentity, passing by the password', () => {
   });
 });
 
+// With two-factor on, Better Auth's password sign-in ends the session before it asks for the code, so closing the
+// check at the code step signs the member out; a passkey or a provider never asks for a code.
+describe('ConfirmIdentity, on an account with two-factor on', () => {
+  const precedes = (first: Element, second: Element) =>
+    Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+  // The warning is the password field's description, so it is read with the field, and it stands before it.
+  const describers = (field: Element) =>
+    (field.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+  it('offers the passkey and the providers before the password, and warns before the password', async () => {
+    openCheck({ ...EVERY_WAY, twoFactor: true });
+    await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    const password = passwordField();
+    expect(precedes(inCheck().getByRole('button', { name: 'Use a Passkey' }), password)).toBe(true);
+    expect(
+      precedes(inCheck().getByRole('button', { name: 'Continue with Google' }), password),
+    ).toBe(true);
+    expect(password).toHaveAccessibleDescription();
+    const warning = describers(password);
+    expect(warning.length).toBeGreaterThan(0);
+    for (const element of warning) {
+      expect(check()).toContainElement(element);
+      expect(precedes(element, password)).toBe(true);
+    }
+  });
+
+  it('offers the password alone, with the warning, to an account with no passkey and no provider', async () => {
+    openCheck({ passkeys: 0, password: true, providers: [], twoFactor: true });
+    await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    const password = passwordField();
+    expect(password).toHaveAttribute('autocomplete', 'current-password');
+    expect(inCheck().queryByRole('button', { name: 'Use a Passkey' })).toBeNull();
+    expect(inCheck().queryByRole('button', { name: /^Continue with/ })).toBeNull();
+    expect(password).toHaveAccessibleDescription();
+    const warning = describers(password);
+    expect(warning.length).toBeGreaterThan(0);
+    for (const element of warning) expect(precedes(element, password)).toBe(true);
+  });
+
+  it('keeps the passkey, the password and then the providers, with no warning, when two-factor is off', async () => {
+    openCheck({ ...EVERY_WAY, twoFactor: false });
+    await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    const password = passwordField();
+    expect(precedes(inCheck().getByRole('button', { name: 'Use a Passkey' }), password)).toBe(true);
+    expect(
+      precedes(password, inCheck().getByRole('button', { name: 'Continue with Google' })),
+    ).toBe(true);
+    expect(password).not.toHaveAccessibleDescription();
+  });
+});
+
 describe('ConfirmIdentity, passing by a provider', () => {
   it("sends the member to the provider and back to the account page's Sign-In tab", async () => {
     signInSocial.mockResolvedValue({ data: { url: 'https://accounts.example/', redirect: true } });

@@ -9,6 +9,7 @@ Its users are the sign-in panel's form
 
 ## Contracts
 
+- **`note`** is a sentence drawn before the field and named in its `aria-describedby`, through `fieldDescription`. The Confirm It's You check uses it for a warning ([`confirm-identity.md`](confirm-identity.md)).
 - **`purpose` sets `autocomplete`**: `current-password` for `current`, so a
   password manager fills it, and `new-password` for `new`, so it offers to
   save one (DESIGN.md §8, "Passwords").
