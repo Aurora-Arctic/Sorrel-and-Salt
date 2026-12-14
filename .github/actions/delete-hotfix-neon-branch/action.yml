@@ -1,0 +1,54 @@
+name: Delete a hotfix preview's Neon branch
+description: >-
+  Deletes the Neon branch .github/actions/hotfix-neon-branch names for a PR,
+  through Neon's API. A branch already gone, as one that expired is, counts as
+  deleted. Run by deploy.yml's teardown job and by its deploy job when a new
+  copy's clean fails.
+
+# `secrets` is not in scope inside a composite action, so the two arrive as inputs.
+inputs:
+  api-key:
+    description: secrets.NEON_API_KEY
+    required: true
+  project-id:
+    description: secrets.NEON_PROJECT_ID
+    required: true
+  pr-number:
+    description: The hotfix PR's number, which names the branch
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Delete the branch
+      shell: bash
+      env:
+        NEON_API_KEY: ${{ inputs.api-key }}
+        NEON_PROJECT_ID: ${{ inputs.project-id }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+      run: |
+        if [ -z "$NEON_API_KEY" ]; then
+          echo "::error::Deleting a hotfix preview's Neon branch needs NEON_API_KEY."
+          exit 1
+        fi
+        if [ -z "$NEON_PROJECT_ID" ]; then
+          echo "::error::Deleting a hotfix preview's Neon branch needs NEON_PROJECT_ID."
+          exit 1
+        fi
+
+        branch_name="hotfix-pr-${PR_NUMBER}"
+        api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}"
+        if ! branches=$(curl -sS --fail-with-body "$api/branches" -H "Authorization: Bearer ${NEON_API_KEY}"); then
+          echo "::error::Neon would not list the project's branches, so $branch_name cannot be deleted."
+          exit 1
+        fi
+        branch_id=$(jq -r --arg name "$branch_name" 'first(.branches[] | select(.name == $name) | .id) // empty' <<< "$branches")
+        if [ -z "$branch_id" ]; then
+          echo "::notice::Neon branch $branch_name already gone"
+          exit 0
+        fi
+        if ! curl -sS --fail-with-body -X DELETE "$api/branches/$branch_id" -H "Authorization: Bearer ${NEON_API_KEY}" > /dev/null; then
+          echo "::error::Neon would not delete the branch $branch_name."
+          exit 1
+        fi
+        echo "Deleted Neon branch $branch_name."

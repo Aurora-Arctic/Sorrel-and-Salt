@@ -60,7 +60,11 @@ const PRODUCTION_RUN: Context = { event_name: 'push', ref_name: 'main', head_ref
 const DEPLOY = loadWorkflow('deploy.yml');
 
 /** The contexts a job and its steps see on `target`: every need succeeded and named the target, every guard enabled. */
-function contextFor(target: Target, github: Context): Context {
+function contextFor(
+  target: Target,
+  github: Context,
+  migrateOutputs: Record<string, string> = {},
+): Context {
   const outputs = {
     environment: target.environment,
     git_branch: target.branch,
@@ -68,7 +72,13 @@ function contextFor(target: Target, github: Context): Context {
     alias: '',
   };
   const needs = Object.fromEntries(
-    Object.keys(DEPLOY.jobs).map((name) => [name, { result: 'success', outputs }]),
+    Object.keys(DEPLOY.jobs).map((name) => [
+      name,
+      {
+        result: 'success',
+        outputs: name === 'migrate' ? { ...outputs, ...migrateOutputs } : outputs,
+      },
+    ]),
   );
   const steps = Object.fromEntries(
     Object.values(DEPLOY.jobs)
@@ -85,8 +95,12 @@ function contextFor(target: Target, github: Context): Context {
 const PASSING = { success: true, failure: false };
 
 /** Every step of deploy.yml that can run on `target`, with the job-level fields every step of its job reads. */
-function reachable(target: Target, github: Context): { job: string; text: string }[] {
-  const context = contextFor(target, github);
+function reachable(
+  target: Target,
+  github: Context,
+  migrateOutputs: Record<string, string> = {},
+): { job: string; text: string }[] {
+  const context = contextFor(target, github, migrateOutputs);
   return Object.entries(DEPLOY.jobs).flatMap(([name, job]) => {
     if (!holds(job.if, context, PASSING)) return [];
     const { steps = [], ...jobFields } = job;
@@ -145,6 +159,41 @@ describe('which sign-in secret each target can read', () => {
       ),
     );
     expect(reading).toEqual([]);
+  });
+});
+
+// A hotfix copy is cleared of production's sign-in rows on the deploy that made it. Staging's copy is
+// cleared by hand, through clear-sign-in-rows.yml, never on a deploy; production is never cleared.
+describe('which targets clear the sign-in rows on a deploy', () => {
+  const CLEAN = 'scripts/clear-sign-in-rows.ts';
+
+  // Every output migrate.yml hands its caller set to 'true', as if the run had just made a copy: a target
+  // that must never clear stays clear by its own condition, not because nothing said "new".
+  const SAYS_NEW = Object.fromEntries(
+    Object.keys(loadWorkflow('migrate.yml').on.workflow_call?.outputs ?? {}).map((name) => [
+      name,
+      'true',
+    ]),
+  );
+
+  const clearing = (steps: { job: string; text: string }[]) =>
+    steps.filter(({ text }) => text.includes(CLEAN));
+
+  it('a hotfix PR’s deploy can run the clean', () => {
+    const [, target, github] = PREVIEW_RUNS[1]!;
+
+    expect(clearing(reachable(target, github, SAYS_NEW))).toHaveLength(1);
+  });
+
+  it.each([
+    ['production', PRODUCTION, PRODUCTION_RUN],
+    ['staging', PREVIEW_RUNS[0]![1], PREVIEW_RUNS[0]![2]],
+  ] as const)('no step that can run for %s runs the clean', (_label, target, github) => {
+    const steps = reachable(target, github, SAYS_NEW);
+
+    // Precondition: the scan reached the steps that build the target.
+    expect(steps.some(({ text }) => text.includes('vercel pull'))).toBe(true);
+    expect(clearing(steps)).toEqual([]);
   });
 });
 

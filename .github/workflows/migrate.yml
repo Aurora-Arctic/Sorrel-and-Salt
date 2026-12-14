@@ -50,6 +50,13 @@ on:
         required: false
         default: ''
         type: string
+    outputs:
+      copy-created:
+        description: >-
+          'true' when this run made the hotfix preview's Neon branch, so
+          deploy.yml clears the sign-in rows from it once. The address cannot
+          travel this way: GitHub drops a job output that holds a secret.
+        value: ${{ jobs.migrate.outputs.copy-created }}
 
 permissions:
   contents: read
@@ -59,6 +66,8 @@ permissions:
 jobs:
   migrate:
     runs-on: ubuntu-26.04
+    outputs:
+      copy-created: ${{ steps.neon-branch.outputs.created }}
     # Bare runner: this needs the Vercel CLI.
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

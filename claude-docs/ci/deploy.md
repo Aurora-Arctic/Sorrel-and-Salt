@@ -135,6 +135,20 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   teardown can list the PR's deployments. The step that refuses a
   permanent Neon branch still runs before `migrate` connects.
 
+  A copy made on a push holds production's sign-in rows, so the `deploy` job
+  runs `scripts/clear-sign-in-rows.ts` on it, in a step named `clean`, before
+  anything serves it. `migrate.yml` reports whether its run made the copy
+  (`copy-created`, true or false, which passes between jobs because it is not a
+  secret), and the step runs only when it says true. A reused copy is not
+  cleared again. The step takes the copy's own address from the `neon-branch`
+  step, never from a `DATABASE_URL` secret, and reads `DATABASE_URL_PRODUCTION`
+  only so the script can refuse production. A hotfix PR therefore needs the
+  secrets `TEST_KEEPER_EMAIL` and `TEST_KEEPER_PASSWORD`. A failed clean fails
+  the run, so nothing deploys, and a following step deletes the copy through
+  `.github/actions/delete-hotfix-neon-branch` (the action `teardown` uses too),
+  so the next push makes a fresh copy and clears it. Staging and production
+  never reach the step.
+
   On close, `teardown` deletes the Neon branch through Neon's API (a branch
   already gone, for example an expired one, counts as deleted), removes the
   branch-scoped `DATABASE_URL`, and removes every deployment carrying that
