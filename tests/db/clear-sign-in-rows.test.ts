@@ -8,10 +8,14 @@ import {
   clearFromEnvironment,
   clearSignInRows,
 } from '../../scripts/clear-sign-in-rows';
-import { A, B } from '../support/as-user';
+import { hashPassword, verifyPassword } from 'better-auth/crypto';
+
+import { SIGNED_OUT_SENDER_ID } from '../../src/lib/support-sender';
+import { A, B, C, D } from '../support/as-user';
 import { importAuth } from '../support/auth-module';
 import { useTestDatabase } from '../support/db/database';
 import { insertPasskey } from '../support/db/insert-passkey';
+import { insertSupportRequest } from '../support/db/insert-support-request';
 import { insertWorkspace } from '../support/db/insert-workspace';
 import { PROVIDER_CREDENTIALS } from '../support/oauth';
 import { post, pwnedRange } from '../support/password';
@@ -133,8 +137,69 @@ async function keeperRows() {
   `;
 }
 
-const signIn = (password: string) =>
-  post(auth, '/sign-in/email', { email: KEEPER.email, password });
+const signIn = (password: string, email = KEEPER.email) =>
+  post(auth, '/sign-in/email', { email, password });
+
+const COPY_PASSWORD = 'Testwort opens the copied door';
+const FAKE_DOMAIN = '@staging.invalid';
+
+/**
+ * The addresses and passwords a copy of production carries: B and D sign in with a password, B has a change of address
+ * under way and a former one awaiting its notice, C is unverified, one person is soft-deleted, and a coven invitation
+ * and a signed-out sender's request each name an address.
+ */
+async function seedAddressesAndPasswords(): Promise<{
+  deletedId: string;
+  invitationId: string;
+  requestId: string;
+}> {
+  for (const user of [B, D]) {
+    await sql`delete from accounts where user_id = ${user.id} and provider_id = 'credential'`;
+    await sql`
+      insert into accounts (account_id, provider_id, user_id, password, updated_at)
+      values (${user.id}, 'credential', ${user.id}, ${await hashPassword(COPY_PASSWORD)}, now())
+    `;
+  }
+  await sql`
+    update users set pending_email = 'b-next@copied-address.test', former_email = 'b-before@copied-address.test'
+    where id = ${B.id}
+  `;
+  await sql`update users set email_verified = false where id = ${C.id}`;
+  const deletedId = crypto.randomUUID();
+  await sql`
+    insert into users (id, name, email, email_verified, deleted_at, deleted_by, created_by, updated_by)
+    values (${deletedId}, 'Testwort Departed', ${`departed-${deletedId}@copied-address.test`}, true, now(),
+            ${deletedId}, ${deletedId}, ${deletedId})
+  `;
+  const [{ id: invitationId }] = await sql<{ id: string }[]>`
+    insert into invitations (workspace_id, email, role, token_hash, created_by, updated_by)
+    values (${demoCovenId}, 'invitee@copied-address.test', 'viewer', ${`testwort-hash-${crypto.randomUUID()}`},
+            ${A.id}, ${A.id})
+    returning id
+  `;
+  const requestId = await insertSupportRequest(sql, {
+    createdBy: SIGNED_OUT_SENDER_ID,
+    senderEmail: 'sender@copied-address.test',
+  });
+  return { deletedId, invitationId, requestId };
+}
+
+/** Every address and password hash the copy holds, for comparing before and after a refused or failed run. */
+async function addressesAndPasswords() {
+  return {
+    users: await sql`select id, email, pending_email, former_email from users order by id`,
+    invitations: await sql`select id, email from invitations order by id`,
+    requests: await sql`select id, sender_email from support_requests order by id`,
+    passwords: await sql`select id, password from accounts order by id`,
+  };
+}
+
+async function credentialHashOf(userId: string): Promise<string> {
+  const [{ password }] = await sql<{ password: string }[]>`
+    select password from accounts where user_id = ${userId} and provider_id = 'credential'
+  `;
+  return password;
+}
 
 describe('clearing the sign-in rows', () => {
   it('empties every listed table, nulls the provider tokens and turns two-factor off', async () => {
@@ -177,8 +242,8 @@ describe('clearing the sign-in rows', () => {
     expect(after.users).toBe(before.users + 1);
     expect(after.accounts).toBe(before.accounts + 1);
     expect(after.workspace_members).toBe(before.workspace_members + 1);
-    const [a] = await sql`select id, email from users where id = ${A.id}`;
-    expect(a).toEqual({ id: A.id, email: A.email });
+    const [a] = await sql`select id from users where id = ${A.id}`;
+    expect(a).toEqual({ id: A.id });
     const [account] = await sql`
       select user_id, account_id, provider_id, scope from accounts where id = ${accountId}
     `;
@@ -188,11 +253,208 @@ describe('clearing the sign-in rows', () => {
       provider_id: 'google',
       scope: 'openid email',
     });
-    // A password is a one-way hash and stays; the Keeper's is the one added.
+    // Every account that held a password holds one still, and the Keeper's is the one added.
     const [passwordAfter] = await sql`
       select count(*)::int as count from accounts where password is not null
     `;
     expect(passwordAfter.count).toBe(passwordBefore.count + 1);
+  });
+});
+
+describe('the addresses and passwords a copy holds', () => {
+  it('gives every copied person but the test Keeper the address user-<id>@staging.invalid, verified or not as before', async () => {
+    // A first run adds the Keeper, so the second meets a Keeper already in the copy and must leave its address alone.
+    await clean();
+    const { deletedId } = await seedAddressesAndPasswords();
+    const before = await sql<{ id: string; email: string; email_verified: boolean }[]>`
+      select id, email, email_verified from users order by id
+    `;
+    // Preconditions: every address is a real one, the soft-deleted person is among them, and both verified states occur.
+    expect(before.filter(({ email }) => email.endsWith(FAKE_DOMAIN))).toEqual([]);
+    expect(before.find(({ id }) => id === B.id)?.email).toBe(B.email);
+    expect(before.map(({ id }) => id)).toContain(deletedId);
+    expect(new Set(before.map(({ email_verified }) => email_verified))).toEqual(
+      new Set([true, false]),
+    );
+
+    await clean();
+
+    const after = await sql<{ id: string; email: string; email_verified: boolean }[]>`
+      select id, email, email_verified from users order by id
+    `;
+    const [keeper] = await keeperRows();
+    expect(keeper).toBeDefined();
+    expect(
+      after
+        .filter(({ id }) => id !== keeper.id)
+        .filter(({ id, email }) => email !== `user-${id}${FAKE_DOMAIN}`),
+    ).toEqual([]);
+    expect(after.map(({ id, email_verified }) => ({ id, email_verified }))).toEqual(
+      before.map(({ id, email_verified }) => ({ id, email_verified })),
+    );
+    expect((await signIn(KEEPER.password)).status).toBe(200);
+  });
+
+  it('empties every pending and former address', async () => {
+    await seedAddressesAndPasswords();
+    const [{ held }] = await sql<{ held: number }[]>`
+      select count(*)::int as held from users where pending_email is not null or former_email is not null
+    `;
+    // The precondition: B has a change under way and a former address awaiting its notice.
+    expect(held).toBeGreaterThan(0);
+
+    await clean();
+
+    const [{ left }] = await sql<{ left: number }[]>`
+      select count(*)::int as left from users where pending_email is not null or former_email is not null
+    `;
+    expect(left).toBe(0);
+  });
+
+  it('gives every invitation and every signed-out sender an address under staging.invalid', async () => {
+    const { invitationId, requestId } = await seedAddressesAndPasswords();
+    const invitationsBefore = await sql<{ id: string; email: string }[]>`
+      select id, email from invitations where email is not null
+    `;
+    const requestsBefore = await sql<{ id: string; sender_email: string }[]>`
+      select id, sender_email from support_requests where sender_email is not null
+    `;
+    // Preconditions: the seeded rows are among them, and none already holds an address under `.invalid`.
+    expect(invitationsBefore.map(({ id }) => id)).toContain(invitationId);
+    expect(requestsBefore.map(({ id }) => id)).toContain(requestId);
+    expect(invitationsBefore.filter(({ email }) => email.endsWith('.invalid'))).toEqual([]);
+    expect(requestsBefore.filter(({ sender_email }) => sender_email.endsWith('.invalid'))).toEqual(
+      [],
+    );
+
+    await clean();
+
+    const invitationsAfter = await sql<{ id: string; email: string }[]>`
+      select id, email from invitations where id in ${sql(invitationsBefore.map(({ id }) => id))}
+    `;
+    const requestsAfter = await sql<{ id: string; sender_email: string }[]>`
+      select id, sender_email from support_requests where id in ${sql(requestsBefore.map(({ id }) => id))}
+    `;
+    expect(invitationsAfter).toHaveLength(invitationsBefore.length);
+    expect(requestsAfter).toHaveLength(requestsBefore.length);
+    expect(invitationsAfter.filter(({ email }) => !email?.endsWith(FAKE_DOMAIN))).toEqual([]);
+    expect(
+      requestsAfter.filter(({ sender_email }) => !sender_email?.endsWith(FAKE_DOMAIN)),
+    ).toEqual([]);
+  });
+
+  it('leaves no address the copy held anywhere but on the test Keeper', async () => {
+    await seedAddressesAndPasswords();
+    const held = async () => {
+      const rows = await sql<{ address: string }[]>`
+        select email as address from users where email <> ${KEEPER.email}
+        union select pending_email from users where pending_email is not null
+        union select former_email from users where former_email is not null
+        union select email from invitations where email is not null
+        union select sender_email from support_requests where sender_email is not null
+      `;
+      return rows.map(({ address }) => address);
+    };
+    const before = await held();
+    // The precondition: the copy holds the seeded addresses, so an empty overlap below is not an empty search.
+    expect(before).toEqual(
+      expect.arrayContaining([
+        B.email,
+        'b-next@copied-address.test',
+        'invitee@copied-address.test',
+        'sender@copied-address.test',
+      ]),
+    );
+
+    await clean();
+
+    const after = new Set(await held());
+    expect(before.filter((address) => after.has(address))).toEqual([]);
+  });
+
+  it('replaces every password but the test Keeper’s with a hash no password matches', async () => {
+    await clean();
+    await seedAddressesAndPasswords();
+    const hashesBefore = new Map(
+      (
+        await sql<{ id: string; password: string }[]>`
+          select id, password from accounts where password is not null
+        `
+      ).map(({ id, password }) => [id, password]),
+    );
+    // Preconditions: B and D's stored hashes match the password they were made from, and B signs in with it.
+    for (const user of [B, D]) {
+      expect(
+        await verifyPassword({ hash: await credentialHashOf(user.id), password: COPY_PASSWORD }),
+      ).toBe(true);
+    }
+    expect((await signIn(COPY_PASSWORD, B.email)).status).toBe(200);
+
+    await clean();
+
+    const [keeper] = await keeperRows();
+    const copied = await sql<{ id: string; password: string }[]>`
+      select id, password from accounts where password is not null and user_id <> ${keeper.id}
+    `;
+    // Every account that held a password before still holds one, B's and D's among them.
+    const [keeperAccount] = await sql<{ id: string }[]>`
+      select id from accounts where user_id = ${keeper.id} and provider_id = 'credential'
+    `;
+    expect(copied.map(({ id }) => id).sort()).toEqual(
+      [...hashesBefore.keys()].filter((id) => id !== keeperAccount.id).sort(),
+    );
+    expect(copied.length).toBeGreaterThanOrEqual(2);
+    for (const { id, password } of copied) {
+      expect(password, id).not.toBe(hashesBefore.get(id));
+      await expect(verifyPassword({ hash: password, password: COPY_PASSWORD }), id).resolves.toBe(
+        false,
+      );
+    }
+    expect((await signIn(COPY_PASSWORD, `user-${B.id}${FAKE_DOMAIN}`)).status).not.toBe(200);
+    expect((await signIn(COPY_PASSWORD, B.email)).status).not.toBe(200);
+    // The Keeper's password, the one exception, still signs in.
+    expect((await signIn(KEEPER.password)).status).toBe(200);
+  });
+
+  it('adds no password to a person who signs in only through a provider', async () => {
+    const { accountId } = await seedSignInRows();
+    const credentialsOfA = async () =>
+      await sql`select id from accounts where user_id = ${A.id} and provider_id = 'credential'`;
+    // The precondition: A has a provider account and no password account.
+    expect(await credentialsOfA()).toEqual([]);
+
+    await clean();
+
+    expect(await credentialsOfA()).toEqual([]);
+    const [provider] = await sql`select password from accounts where id = ${accountId}`;
+    expect(provider.password).toBeNull();
+  });
+
+  it('rolls every rewrite back when a step of the clean fails', async () => {
+    await seedSignInRows();
+    await seedAddressesAndPasswords();
+    const before = await addressesAndPasswords();
+    const sessionsBefore = await countOf('sessions');
+    expect(sessionsBefore).toBeGreaterThan(0);
+    // A step that fails mid-run: rewriting a sender's address raises.
+    await sql`
+      create function testwort_refuse_sender() returns trigger language plpgsql as
+      $$ begin raise exception 'testwort refuses the sender rewrite'; end $$
+    `;
+    await sql`
+      create trigger testwort_refuse_sender before update of sender_email on support_requests
+      for each row execute function testwort_refuse_sender()
+    `;
+    try {
+      await expect(clean()).rejects.toThrow();
+
+      expect(await addressesAndPasswords()).toEqual(before);
+      expect(await countOf('sessions')).toBe(sessionsBefore);
+      expect(await keeperRows()).toEqual([]);
+    } finally {
+      await sql`drop trigger testwort_refuse_sender on support_requests`;
+      await sql`drop function testwort_refuse_sender()`;
+    }
   });
 });
 
@@ -202,16 +464,21 @@ describe('refusing production', () => {
     ['its pooled spelling under other credentials', pooledSpellingOf],
   ])('refuses and changes nothing when production is %s', async (_name, production) => {
     await seedSignInRows();
+    await seedAddressesAndPasswords();
     const before = await countsOf(SIGN_IN_ROWS.emptied);
+    const held = await addressesAndPasswords();
 
     await expect(clean(KEEPER.password, production(target()))).rejects.toThrow(CleanRefused);
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
+    expect(await addressesAndPasswords()).toEqual(held);
     expect(await keeperRows()).toEqual([]);
     // The precondition: the same call with production elsewhere clears this database and adds this Keeper.
     await clean();
     expect(await countOf('sessions')).toBe(0);
     expect(await keeperRows()).toHaveLength(1);
+    const [b] = await sql`select email from users where id = ${B.id}`;
+    expect(b.email).toBe(`user-${B.id}${FAKE_DOMAIN}`);
   });
 
   it.each([
@@ -254,11 +521,14 @@ describe('refusing production', () => {
         select count(*)::int as demos from workspaces where demo and deleted_at is null
       `;
       expect(demos).toBe(0);
+      await seedAddressesAndPasswords();
       const before = await countsOf(SIGN_IN_ROWS.emptied);
+      const held = await addressesAndPasswords();
 
       await expect(clean()).rejects.toThrow(CleanRefused);
 
       expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
+      expect(await addressesAndPasswords()).toEqual(held);
       expect(await keeperRows()).toEqual([]);
     } finally {
       await sql`update workspaces set demo = true where id = ${demoCovenId}`;

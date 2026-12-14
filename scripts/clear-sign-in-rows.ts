@@ -28,6 +28,7 @@ export const SIGN_IN_ROWS: SignInRows = {
     { table: 'accounts', column: 'id_token' },
   ],
   reset: [{ table: 'users', column: 'two_factor_enabled', value: false }],
+  replaced: [],
   kept: [
     {
       table: 'accounts',
