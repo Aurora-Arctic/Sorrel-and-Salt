@@ -7,7 +7,8 @@
 
 import { randomBytes, randomUUID } from 'node:crypto';
 
-import { hashPassword } from 'better-auth/crypto';
+import { base32 } from '@better-auth/utils/base32';
+import { hashPassword, symmetricEncrypt } from 'better-auth/crypto';
 import postgres from 'postgres';
 
 import { withoutClientOnlyParams } from '../src/db/connection-url.ts';
@@ -29,6 +30,7 @@ export const SIGN_IN_ROWS: SignInRows = {
     { table: 'users', column: 'pending_email' },
     { table: 'users', column: 'former_email' },
   ],
+  // The test Keeper's authenticator is added after this reset, so theirs is the one row left.
   reset: [{ table: 'users', column: 'two_factor_enabled', value: false }],
   replaced: [
     { table: 'users', column: 'email' },
@@ -74,6 +76,20 @@ const REWRITES: Record<string, (tx: postgres.Sql, keeperId: string) => Promise<v
     }
   },
 };
+
+/**
+ * The text Better Auth stores for the key: it reads the stored string's UTF-8 bytes as the key, and an app shows those
+ * bytes as base32, so the key must decode to valid UTF-8 text.
+ */
+function keyText(totpSecret: string): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(base32.decode(totpSecret.trim()));
+  } catch {
+    throw new CleanRefused(
+      'The test Keeper’s authenticator key is not base32 text. Nothing was changed.',
+    );
+  }
+}
 
 export class CleanRefused extends Error {
   override name = 'CleanRefused';
@@ -168,6 +184,24 @@ async function upsertKeeper(
   return id;
 }
 
+async function seedAuthenticator(
+  sql: postgres.Sql,
+  userId: string,
+  keyText: string,
+  signInSecret: string,
+): Promise<void> {
+  // The envelope Better Auth reads: the current secret as version 1, as a copy that is not mid-rotation holds it.
+  const key = { keys: new Map([[1, signInSecret]]), currentVersion: 1, legacySecret: signInSecret };
+  const secret = await symmetricEncrypt({ key, data: keyText });
+  const backupCodes = await symmetricEncrypt({ key, data: '[]' });
+  await sql`delete from two_factors where user_id = ${userId}`;
+  await sql`
+    insert into two_factors (secret, backup_codes, user_id, verified)
+    values (${secret}, ${backupCodes}, ${userId}, true)
+  `;
+  await sql`update users set two_factor_enabled = true where id = ${userId}`;
+}
+
 async function seatKeeper(sql: postgres.Sql, id: string): Promise<void> {
   const [demo] = await sql<{ id: string }[]>`
     select id from workspaces where demo and deleted_at is null
@@ -182,11 +216,17 @@ async function seatKeeper(sql: postgres.Sql, id: string): Promise<void> {
 }
 
 export async function clearSignInRows(options: ClearSignInRowsOptions): Promise<void> {
-  const { databaseUrl, productionUrl, keeper } = options;
+  const { databaseUrl, productionUrl, keeper, signInSecret } = options;
   assertNotProduction(databaseUrl, productionUrl);
   if (!keeper.email.trim() || !keeper.password) {
     throw new CleanRefused('The test Keeper’s email and password are both required.');
   }
+  if (!keeper.totpSecret.trim() || !signInSecret) {
+    throw new CleanRefused(
+      'The test Keeper’s authenticator key and the copy’s sign-in secret are both required.',
+    );
+  }
+  const authenticatorKey = keyText(keeper.totpSecret);
   const passwordHash = await hashPassword(keeper.password);
 
   const sql = postgres(withoutClientOnlyParams(databaseUrl), {
@@ -215,6 +255,7 @@ export async function clearSignInRows(options: ClearSignInRowsOptions): Promise<
       const keeperId = await upsertKeeper(txSql, keeper, passwordHash);
       for (const { table, column } of SIGN_IN_ROWS.replaced)
         await REWRITES[`${table}.${column}`](txSql, keeperId);
+      await seedAuthenticator(txSql, keeperId, authenticatorKey, signInSecret);
       await seatKeeper(txSql, keeperId);
     });
     await printCounts(sql, 'after');
@@ -235,7 +276,12 @@ export async function clearFromEnvironment(
   await clearSignInRows({
     databaseUrl,
     productionUrl: env.DATABASE_URL_PRODUCTION,
-    keeper: { email: env.TEST_KEEPER_EMAIL ?? '', password: env.TEST_KEEPER_PASSWORD ?? '' },
+    signInSecret: env.BETTER_AUTH_SECRET ?? '',
+    keeper: {
+      email: env.TEST_KEEPER_EMAIL ?? '',
+      password: env.TEST_KEEPER_PASSWORD ?? '',
+      totpSecret: env.TEST_KEEPER_TOTP_SECRET ?? '',
+    },
   });
 }
 

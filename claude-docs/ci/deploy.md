@@ -143,7 +143,9 @@ githubCommitRef=<branch>`.** `--git-branch` fixes what the **build** pulls;
   cleared again. The step takes the copy's own address from the `neon-branch`
   step, never from a `DATABASE_URL` secret, and reads `DATABASE_URL_PRODUCTION`
   only so the script can refuse production. A hotfix PR therefore needs the
-  secrets `TEST_KEEPER_EMAIL` and `TEST_KEEPER_PASSWORD`. A failed clean fails
+  secrets `TEST_KEEPER_EMAIL`, `TEST_KEEPER_PASSWORD` and `TEST_KEEPER_TOTP_SECRET`. The step also takes
+  `BETTER_AUTH_SECRET` from `BETTER_AUTH_SECRET_PREVIEW`, which encrypts the Keeper's authenticator
+  key. A failed clean fails
   the run, so nothing deploys, and a following step deletes the copy through
   `.github/actions/delete-hotfix-neon-branch` (the action `teardown` uses too),
   so the next push makes a fresh copy and clears it. Staging and production
@@ -350,9 +352,12 @@ triggered workflows).
   migration that adds a table holding sign-in state. It is safe to repeat: a
   second run finds the same Keeper and account and sets the password the
   secret holds then.
-- **It reads four secrets**, as the step's environment: `DATABASE_URL_STAGING`
-  (the target), `DATABASE_URL_PRODUCTION` (only to compare), and
-  `TEST_KEEPER_EMAIL` and `TEST_KEEPER_PASSWORD` (`claude-docs/secrets.md`).
+- **It reads six secrets**, as the step's environment: `DATABASE_URL_STAGING`
+  (the target), `DATABASE_URL_PRODUCTION` (only to compare),
+  `TEST_KEEPER_EMAIL`, `TEST_KEEPER_PASSWORD` and `TEST_KEEPER_TOTP_SECRET`, and
+  `BETTER_AUTH_SECRET_PREVIEW` as `BETTER_AUTH_SECRET` (`claude-docs/secrets.md`).
+  The authenticator key is encrypted as version 1 under that sign-in secret
+  (`claude-docs/secrets.md`).
 - **It refuses production.** The script compares Neon endpoint ids (the first
   host label, lower-cased, without `-pooler`, as `migrate.yml` reads one) and
   stops when they match, or when either address is unset or unreadable. It

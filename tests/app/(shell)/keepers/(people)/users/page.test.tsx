@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { longMinuteInZone } from '@/lib/utc';
 import { printed } from '../../../../../support/printed-text';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { encodeCursor } from '@/lib/pagination';
 import type {
   KeeperOpenedUser,
@@ -426,6 +426,39 @@ describe('the /keepers/users page, impersonation', () => {
 
     expect(screen.getByRole('row', { name: /Listed Fixture 01/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Impersonate / })).not.toBeInTheDocument();
+  });
+});
+
+// The page is keeper-only by its guard; the link's own conditions are the deploy and staging's origin.
+describe('the /keepers/users page, the link to the same user on staging', () => {
+  const STAGING = 'https://staging.fixture.test';
+  const toStaging = `${STAGING}/keepers/users?user=${idOf(1)}`;
+  const linksTo = (href: string) =>
+    within(screen.getByRole('dialog', { name: VIEWING_01 }))
+      .queryAllByRole('link')
+      .filter((link) => link.getAttribute('href') === href);
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("links the opened user's modal to the same user on staging, on production with staging's origin set", async () => {
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('STAGING_ORIGIN', STAGING);
+    getKeeperUsersPage.mockResolvedValue(answer({ opened: opened() }));
+    await renderPage({ query: 'listed', user: idOf(1) });
+
+    expect(linksTo(toStaging)).toHaveLength(1);
+  });
+
+  it.each([
+    ['on staging', { VERCEL_ENV: 'preview', STAGING_ORIGIN: STAGING }],
+    ['with no origin for staging', { VERCEL_ENV: 'production', STAGING_ORIGIN: '' }],
+  ])('draws no link to staging %s', async (_where, env) => {
+    for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
+    getKeeperUsersPage.mockResolvedValue(answer({ opened: opened() }));
+    await renderPage({ user: idOf(1) });
+
+    expect(screen.getByRole('dialog', { name: VIEWING_01 })).toBeInTheDocument();
+    expect(linksTo(toStaging)).toHaveLength(0);
   });
 });
 

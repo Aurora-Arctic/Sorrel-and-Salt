@@ -39,4 +39,6 @@ jobs:
           DATABASE_URL_PRODUCTION: ${{ secrets.DATABASE_URL_PRODUCTION }}
           TEST_KEEPER_EMAIL: ${{ secrets.TEST_KEEPER_EMAIL }}
           TEST_KEEPER_PASSWORD: ${{ secrets.TEST_KEEPER_PASSWORD }}
+          TEST_KEEPER_TOTP_SECRET: ${{ secrets.TEST_KEEPER_TOTP_SECRET }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET_PREVIEW }}
         run: npx tsx scripts/clear-sign-in-rows.ts

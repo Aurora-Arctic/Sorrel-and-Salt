@@ -185,6 +185,26 @@ describe('which targets clear the sign-in rows on a deploy', () => {
     expect(clearing(reachable(target, github, SAYS_NEW))).toHaveLength(1);
   });
 
+  it('hands the clean the Keeper’s authenticator key and the preview sign-in secret in its environment alone', () => {
+    const steps = Object.values(DEPLOY.jobs)
+      .flatMap((job) => job.steps ?? [])
+      .filter((step) => step.run?.includes(CLEAN));
+    expect(steps).toHaveLength(1);
+    const [step] = steps;
+
+    expect(step.env).toMatchObject({
+      TEST_KEEPER_TOTP_SECRET: '${{ secrets.TEST_KEEPER_TOTP_SECRET }}',
+      BETTER_AUTH_SECRET: `\${{ secrets.${PREVIEW_SECRET} }}`,
+    });
+    // On the command line `ps` would show them.
+    expect(step.run).not.toMatch(/BETTER_AUTH|TOTP/);
+    // The key is named on no other step, so no other step can print it.
+    const naming = Object.values(DEPLOY.jobs)
+      .flatMap((job) => job.steps ?? [])
+      .filter((other) => JSON.stringify(other).includes('TEST_KEEPER_TOTP_SECRET'));
+    expect(naming).toEqual([step]);
+  });
+
   it.each([
     ['production', PRODUCTION, PRODUCTION_RUN],
     ['staging', PREVIEW_RUNS[0]![1], PREVIEW_RUNS[0]![2]],
