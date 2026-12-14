@@ -3,21 +3,26 @@ import type { ReactElement } from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import SignInMethods from '@/components/SignInMethods';
-import { GENERIC_LINK_ERROR, SIGN_OUT_FAILED, UNLINK_NOT_DONE } from '@/lib/sign-in';
+import { GENERIC_LINK_ERROR, UNLINK_NOT_DONE } from '@/lib/sign-in';
+import type { SignInWays } from '@/components/ConfirmIdentity/types';
 import type { LinkedAccount, ProviderId } from '@/lib/types';
 
 // Mocked wholesale, as in SignInPanel's test: a link assigns
-// `window.location.href`, which happy-dom cannot follow, and a sign-out's
-// success navigates, as in SignOutButton's.
+// `window.location.href`, which happy-dom cannot follow.
 const linkSocialMock = vi.fn();
 const unlinkAccountMock = vi.fn();
-const signOutMock = vi.fn();
+const signInPasskeyMock = vi.fn();
 vi.mock('@/lib/auth-client', () => ({
   linkSocial: (...args: unknown[]) => linkSocialMock(...args),
   unlinkAccount: (...args: unknown[]) => unlinkAccountMock(...args),
-  signOut: () => signOutMock(),
+  // The Confirm It's You check's calls, for a session too old to remove a sign-in method.
+  signIn: {
+    passkey: (...args: unknown[]) => signInPasskeyMock(...args),
+    email: vi.fn(),
+    social: vi.fn(),
+  },
+  useSession: () => ({ data: { user: { id: 'u-methods', email: 'testwort@methods.test' } } }),
 }));
-const assignMock = vi.fn();
 
 const ALL: readonly ProviderId[] = ['discord', 'google', 'facebook', 'microsoft'];
 const DISCORD: LinkedAccount = { id: 'a-discord', providerId: 'discord' };
@@ -61,8 +66,7 @@ describe('SignInMethods', () => {
   afterEach(() => {
     linkSocialMock.mockReset();
     unlinkAccountMock.mockReset();
-    signOutMock.mockReset();
-    assignMock.mockReset();
+    signInPasskeyMock.mockReset();
     vi.unstubAllGlobals();
   });
 
@@ -221,87 +225,6 @@ describe('SignInMethods', () => {
     expect(unlinkAccountMock).not.toHaveBeenCalled();
   });
 
-  // Better Auth would refuse every removal from a session older than its
-  // `freshAge`, so none is offered; the same two linked offer Remove fresh.
-  it('with a stale session and two methods linked, Remove is withheld and Sign In Again is offered', () => {
-    const { unmount } = render(
-      <SignInMethods
-        passwordHeld
-        passkeyCount={0}
-        linked={[DISCORD, MICROSOFT]}
-        configured={ALL}
-      />,
-    );
-    expect(screen.getAllByRole('button', { name: /^Remove/ })).toHaveLength(2);
-    unmount();
-
-    render(
-      <SignInMethods
-        passwordHeld
-        passkeyCount={0}
-        linked={[DISCORD, MICROSOFT]}
-        configured={ALL}
-        fresh={false}
-      />,
-    );
-
-    expect(screen.queryByRole('button', { name: /^Remove/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Sign In Again' })).toHaveAccessibleDescription(/\S/);
-    expect(within(row('Discord')).queryByRole('paragraph')).not.toBeInTheDocument();
-  });
-
-  it('Sign In Again signs out and sends the browser to sign-in with the Sign-In tab as the return path', async () => {
-    signOutMock.mockResolvedValue({ error: null });
-    vi.stubGlobal('location', { assign: assignMock });
-    render(
-      <SignInMethods
-        passwordHeld
-        passkeyCount={0}
-        linked={[DISCORD, MICROSOFT]}
-        configured={ALL}
-        fresh={false}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Sign In Again' }));
-
-    await waitFor(() => expect(assignMock).toHaveBeenCalledTimes(1));
-    expect(signOutMock).toHaveBeenCalledTimes(1);
-    const target = new URL(assignMock.mock.calls[0][0] as string, 'http://relative.invalid');
-    expect(target.pathname).toBe('/sign-in');
-    expect(target.searchParams.get('next')).toBe('/account/sign-in');
-  });
-
-  it('Sign In Again stays focused while busy and says a failed sign-out under itself', async () => {
-    let fail: (reason: unknown) => void = () => {};
-    signOutMock.mockReturnValue(new Promise((_resolve, reject) => (fail = reject)));
-    render(
-      <SignInMethods
-        passwordHeld
-        passkeyCount={0}
-        linked={[DISCORD, MICROSOFT]}
-        configured={ALL}
-        fresh={false}
-      />,
-    );
-    const again = screen.getByRole('button', { name: 'Sign In Again' });
-    again.focus();
-
-    await press(again);
-
-    expect(again).toHaveAttribute('aria-busy', 'true');
-    // `aria-disabled`, not `disabled`, which would drop the focus it holds.
-    expect(again).toHaveAttribute('aria-disabled', 'true');
-    expect(again).toHaveFocus();
-    await press(again);
-    expect(signOutMock).toHaveBeenCalledTimes(1);
-
-    await act(async () => fail(new Error('offline')));
-
-    expect(again).not.toHaveAttribute('aria-disabled');
-    await expectCalloutUnder(again, SIGN_OUT_FAILED);
-  });
-
   it('asks before removing, naming the provider, and Cancel sends nothing', async () => {
     renderOnPage(
       <SignInMethods
@@ -386,9 +309,10 @@ describe('SignInMethods', () => {
   });
 
   it('maps a refused removal to a sentence of its own and keeps the provider', async () => {
+    // Two tabs can race the last method away; the page offered Remove while two were linked.
     unlinkAccountMock.mockResolvedValue({
       data: null,
-      error: { status: 403, code: 'SESSION_NOT_FRESH' },
+      error: { status: 400, code: 'FAILED_TO_UNLINK_LAST_ACCOUNT' },
     });
     renderOnPage(
       <SignInMethods
@@ -469,5 +393,149 @@ describe('SignInMethods', () => {
       />,
     );
     expect(screen.getByRole('alert')).toHaveTextContent('That expired. Start again here.');
+  });
+});
+
+// Better Auth refuses a removal from a session older than its `freshAge`, a day; the Confirm It's You check makes a
+// fresh one on the page, and the removal carries on once it is passed.
+describe('SignInMethods, removing on a session over a day old', () => {
+  // An account holding a passkey and two linked providers, whose session is over a day old.
+  const WAYS: SignInWays = { passkeys: 1, password: false, providers: ['discord', 'microsoft'] };
+  const check = () => screen.queryByRole('dialog', { name: "Confirm It's You" });
+
+  afterEach(() => {
+    unlinkAccountMock.mockReset();
+    signInPasskeyMock.mockReset();
+  });
+
+  const renderStale = () =>
+    renderOnPage(
+      <SignInMethods
+        passwordHeld={false}
+        passkeyCount={1}
+        linked={[DISCORD, MICROSOFT]}
+        configured={ALL}
+        fresh={false}
+        ways={WAYS}
+      />,
+    );
+
+  it('offers Remove on each linked method, and no way to sign out', () => {
+    renderStale();
+
+    expect(screen.getByRole('button', { name: 'Remove Discord' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove Microsoft' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sign In Again' })).toBeNull();
+  });
+
+  it("opens the Confirm It's You check once the removal is confirmed, removing nothing yet", async () => {
+    renderStale();
+
+    await removeAndConfirm(screen.getByRole('button', { name: 'Remove Microsoft' }));
+
+    expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+    expect(within(check()!).getByRole('button', { name: 'Use a Passkey' })).toBeVisible();
+    expect(unlinkAccountMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(
+      within(row('Microsoft')).getByRole('button', { name: 'Remove Microsoft' }),
+    ).toBeVisible();
+  });
+
+  it('removes the method once the check is passed, with no second press of Remove', async () => {
+    signInPasskeyMock.mockResolvedValue({ data: { session: {} }, error: null });
+    unlinkAccountMock.mockResolvedValue({ data: { status: true }, error: null });
+    renderStale();
+    await removeAndConfirm(screen.getByRole('button', { name: 'Remove Microsoft' }));
+
+    await press(await screen.findByRole('button', { name: 'Use a Passkey' }));
+
+    expect(signInPasskeyMock).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(unlinkAccountMock).toHaveBeenCalledWith({ accountId: 'a-microsoft' }),
+    );
+    expect(unlinkAccountMock).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(within(row('Microsoft')).getByRole('button', { name: 'Add Microsoft' })).toBeVisible(),
+    );
+    expect(check()).toBeNull();
+  });
+
+  it('removes nothing when the check is closed unpassed', async () => {
+    renderStale();
+    await removeAndConfirm(screen.getByRole('button', { name: 'Remove Microsoft' }));
+    const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    await act(async () => {
+      fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    });
+
+    await waitFor(() => expect(check()).toBeNull());
+    expect(unlinkAccountMock).not.toHaveBeenCalled();
+    expect(
+      within(row('Microsoft')).getByRole('button', { name: 'Remove Microsoft' }),
+    ).toBeVisible();
+  });
+
+  it('opens the check when the server refuses the removal because the session aged while the page was open', async () => {
+    // The page was drawn on a session under a day old; by the press it is over.
+    unlinkAccountMock
+      .mockResolvedValueOnce({ data: null, error: { status: 403, code: 'SESSION_NOT_FRESH' } })
+      .mockResolvedValueOnce({ data: { status: true }, error: null });
+    signInPasskeyMock.mockResolvedValue({ data: { session: {} }, error: null });
+    renderOnPage(
+      <SignInMethods
+        passwordHeld={false}
+        passkeyCount={1}
+        linked={[DISCORD, MICROSOFT]}
+        configured={ALL}
+        fresh
+        ways={WAYS}
+      />,
+    );
+
+    await removeAndConfirm(screen.getByRole('button', { name: 'Remove Microsoft' }));
+
+    expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+    expect(unlinkAccountMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    await press(within(check()!).getByRole('button', { name: 'Use a Passkey' }));
+
+    await waitFor(() => expect(unlinkAccountMock).toHaveBeenCalledTimes(2));
+    expect(unlinkAccountMock).toHaveBeenLastCalledWith({ accountId: 'a-microsoft' });
+    await waitFor(() =>
+      expect(within(row('Microsoft')).getByRole('button', { name: 'Add Microsoft' })).toBeVisible(),
+    );
+  });
+});
+
+describe('SignInMethods, removing on a session under a day old', () => {
+  afterEach(() => {
+    unlinkAccountMock.mockReset();
+    signInPasskeyMock.mockReset();
+  });
+
+  it('removes at the confirmed question, with no check', async () => {
+    unlinkAccountMock.mockResolvedValue({ data: { status: true }, error: null });
+    renderOnPage(
+      <SignInMethods
+        passwordHeld={false}
+        passkeyCount={1}
+        linked={[DISCORD, MICROSOFT]}
+        configured={ALL}
+        fresh
+        ways={{ passkeys: 1, password: false, providers: ['discord', 'microsoft'] }}
+      />,
+    );
+
+    await removeAndConfirm(screen.getByRole('button', { name: 'Remove Microsoft' }));
+
+    expect(unlinkAccountMock).toHaveBeenCalledWith({ accountId: 'a-microsoft' });
+    await waitFor(() =>
+      expect(within(row('Microsoft')).getByRole('button', { name: 'Add Microsoft' })).toBeVisible(),
+    );
+    expect(screen.queryByRole('dialog', { name: "Confirm It's You" })).toBeNull();
+    expect(signInPasskeyMock).not.toHaveBeenCalled();
   });
 });

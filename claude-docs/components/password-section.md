@@ -18,7 +18,7 @@
 
 - **No current password is asked for**, since there is none; the account's session is the proof.
 - **The call** is the GraphQL `setPassword` mutation, because Better Auth's `setPassword` answers only on the server. Its failure is read by the shared `readGraphqlFailure(error, ['newPassword'], notDone('The password', 'set'))`, so a refusal of the password lands under the field and anything else in the alert region.
-- **A session over a day old** (the `fresh` prop, false) opens the Confirm It's You check on Set Password instead of calling the mutation ([`confirm-identity.md`](confirm-identity.md)). The typed password stays in the section's state only, never in storage or a URL; once the check is passed the dialog closes and the mutation runs with it, with no second press. A provider check leaves the page, so the member types the password again on return. Without `ways` the section does not ask.
+- **A session over a day old** (the `fresh` prop, false) opens the Confirm It's You check on Set Password instead of calling the mutation (it shares `useSecurityCheck`) ([`confirm-identity.md`](confirm-identity.md)). The typed password stays in the section's state only, never in storage or a URL; once the check is passed the dialog closes and the mutation runs with it, with no second press. A provider check leaves the page, so the member types the password again on return. Without `ways` the section does not ask.
 - **Success** switches the section to the change form.
 
 ### Forgotten password
@@ -40,7 +40,7 @@ An account with a password also gets a quiet, small Forgot Your Password? button
 - **Leaving without saving asks first.** While the codes are on screen and none of Copy, Download or Print has been pressed, the page holds a leave guard (`useLeaveGuard`). Closing the tab or reloading raises the browser's own question. An in-app navigation through the app's navigation provider (the Account tabs, links built on it) asks in a `Modal` dialog ("Leave Without Saving Your Codes?", with Leave and then Stay; Escape and Stay keep the person on the page; the guard calls `proceed` only on Leave). Back and Forward are held too, where the browser has the Navigation API ([`modal.md`](modal.md), "Unsaved changes"); other browsers do not hold them. The leave dialog shares the same markup with its own title and labels.
 - **Focus after a dismissed dialog.** The `Modal` hands the focus back to what opened it, which is the site nav link for a held navigation and the disabled-while-busy Confirm button for the Turn On dialog, and either scrolls the page away from the section. So when a dialog is dismissed without its acting answer (Stay, Go Back, Esc, Close, a click outside), `two-factor.tsx` moves the focus on and scrolls the section into view: to the section itself after Stay, to the code field after Go Back.
 - **On**, it asks for the password and offers "Turn Off Two-Factor" (`twoFactor.disable`), a destructive button.
-- **Refusals.** A wrong password and a wrong code are said under their fields; a locked password (`PASSWORD_SIGN_IN_PAUSED`) and a session too old to turn it off (`SESSION_NOT_FRESH`) in an alert.
+- **Refusals.** A wrong password and a wrong code are said under their fields; a locked password (`PASSWORD_SIGN_IN_PAUSED`) in an alert. A session over a day old (`fresh` false, with `ways`), or a `SESSION_NOT_FRESH` refusal, opens the Confirm It's You check, and Turn Off runs once it is passed ([`confirm-identity.md`](confirm-identity.md)).
 
 ## Styling
 

@@ -1,25 +1,20 @@
 'use client';
 
-import { type ReactElement, useId, useState } from 'react';
-import { clearAllMirrors } from '../../lib/autosave';
-import { linkSocial, signOut, unlinkAccount } from '../../lib/auth-client';
-import { settled } from '../../lib/auth-call';
+import { type ReactElement, useState } from 'react';
+import { linkSocial, unlinkAccount } from '../../lib/auth-client';
 import {
   ACCOUNT_PASSKEYS_PATH,
   ACCOUNT_PASSWORD_PATH,
   ACCOUNT_SIGN_IN_PATH,
   GENERIC_LINK_ERROR,
-  SIGN_OUT_FAILED,
   UNLINK_NOT_DONE,
-  signInPath,
   unlinkErrorMessage,
 } from '../../lib/sign-in';
 import { reportLeaving } from '../../lib/navigation';
 import { SOCIAL_PROVIDERS } from '../../lib/social-providers';
 import type { LinkedAccount, ProviderId } from '../../lib/types';
-import BusyButton from '../BusyButton';
-import { useClickFeedback } from '../ClickFeedback';
 import { useAnnounce } from '../ClickFeedback/status-region';
+import { useSecurityCheck } from '../ConfirmIdentity/use-security-check';
 import Notice from '../Notice';
 import { useRestoredFromCache } from '../../lib/use-restored-from-cache';
 import { ProviderRow } from './provider-row';
@@ -27,8 +22,8 @@ import { SectionRow } from './section-row';
 import type { ProviderRemoval, SignInMethodError, SignInMethodsProps } from './types';
 import { plural } from '@/lib/text';
 
-// The account page's list of the ways into this account. A session too old to remove one is offered a fresh sign-in in
-// place of every Remove. The heading and intro are the page's (claude-docs/components/sign-in-methods.md).
+// The account page's list of the ways into this account. A removal on a session too old for it opens the Confirm It's You
+// check first. The heading and intro are the page's (claude-docs/components/sign-in-methods.md).
 
 const SignInMethods = ({
   passwordHeld,
@@ -37,8 +32,8 @@ const SignInMethods = ({
   configured,
   error,
   fresh = true,
+  ways,
 }: SignInMethodsProps): ReactElement => {
-  const freshNoteId = useId();
   // Seeded from the server's list; a removal answers in place rather than
   // reloading the page.
   const [accounts, setAccounts] = useState(linked);
@@ -47,10 +42,9 @@ const SignInMethods = ({
   const [alert, setAlert] = useState<SignInMethodError | undefined>(error);
   const [pending, setPending] = useState<string>();
   const announce = useAnnounce();
-  const signInAgain = useClickFeedback({ name: 'Sign In Again' });
+  const securityCheck = useSecurityCheck({ fresh, ways });
   // The provider whose link hop is under way: the browser is leaving for it.
   const [linking, setLinking] = useState<ProviderId>();
-  const [signingOut, setSigningOut] = useState(false);
   // The page is left for the provider's own, so on success `linking` stays set
   // until the browser goes; a return from the back-forward cache (the page
   // restored as it was left) clears it, as on /sign-in.
@@ -83,11 +77,23 @@ const SignInMethods = ({
     return undefined;
   };
 
+  // After the check, the row's own callout is gone, so a failure shows as the row's error instead.
+  const removeAfterCheck = (account: LinkedAccount, label: string): void => {
+    void handleRemove(account, label, true).then((message) => {
+      if (message) setAlert({ providerId: account.providerId, message });
+    });
+  };
+
   const handleRemove = async (
     account: LinkedAccount,
     label: string,
+    checked = false,
   ): Promise<string | undefined> => {
     setAlert(undefined);
+    if (!fresh && ways && !checked) {
+      securityCheck.before(() => removeAfterCheck(account, label));
+      return undefined;
+    }
     setPending(account.id);
     // A refusal answers `error` with a code; a dropped connection throws, and takes the generic
     // sentence.
@@ -96,60 +102,24 @@ const SignInMethods = ({
     setPending(undefined);
     // The row survives a refusal, so the sentence goes under its Remove.
     if (result === undefined) return UNLINK_NOT_DONE;
-    if (result?.error) return unlinkErrorMessage(result.error.code);
+    if (result?.error) {
+      const { code } = result.error;
+      if (securityCheck.retryIfStale(code, () => removeAfterCheck(account, label)))
+        return undefined;
+      return unlinkErrorMessage(code);
+    }
     setAccounts((current) => current.filter((candidate) => candidate.id !== account.id));
     announce(`${label} was removed from your sign-in methods.`);
     return undefined;
   };
 
-  // Sign out, then sign in again landing back here, which makes the session fresh.
-  const handleSignInAgain = async (): Promise<void> => {
-    // `aria-disabled` lets a click through, so a second one is refused here.
-    if (signingOut) return;
-    setSigningOut(true);
-    setAlert(undefined);
-    signInAgain.report(undefined);
-    const { error: failure } = await settled(signOut());
-    if (failure) {
-      setSigningOut(false);
-      signInAgain.report(SIGN_OUT_FAILED);
-      return;
-    }
-    clearAllMirrors();
-    reportLeaving();
-    window.location.assign(signInPath(ACCOUNT_SIGN_IN_PATH));
-  };
-
-  const removal: ProviderRemoval = accounts.length < 2 ? 'last' : fresh ? 'offered' : 'withheld';
+  const removal: ProviderRemoval = accounts.length < 2 ? 'last' : 'offered';
   const listAlert = alert && alert.providerId === undefined ? alert.message : undefined;
 
   return (
     <div className="sign-in-methods">
+      {securityCheck.check}
       {listAlert && <Notice kind="error">{listAlert}</Notice>}
-      {/* Withheld, not only refused: Better Auth would refuse every Remove
-          from this session, so the way to a fresh one is offered instead. */}
-      {removal === 'withheld' && (
-        <div className="sign-in-methods__fresh">
-          <Notice kind="plain" id={freshNoteId}>
-            Removing a sign-in method needs a recent sign-in.
-          </Notice>
-          {/* `aria-disabled` rather than `disabled`, which would drop the
-              focus to the page, where a failure's callout could not keep it. */}
-          <BusyButton
-            ref={signInAgain.anchorRef}
-            className="btn"
-            aria-disabled={signingOut || undefined}
-            busy={signingOut}
-            busyLabel="Signing Out"
-            aria-describedby={freshNoteId}
-            onClick={() => void handleSignInAgain()}
-          >
-            Sign In Again
-          </BusyButton>
-          {/* oxlint-disable-next-line react/refs -- the callback ref and handlers come from a hook and are only handed to the DOM, never read while rendering */}
-          {signInAgain.feedback}
-        </div>
-      )}
       <ul className="sign-in-methods__list">
         {SOCIAL_PROVIDERS.map((provider) => {
           const account = accounts.find((candidate) => candidate.providerId === provider.id);

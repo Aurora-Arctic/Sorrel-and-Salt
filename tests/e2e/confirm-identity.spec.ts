@@ -5,8 +5,8 @@ import { wsEndpoint } from './slots';
 import { PASSWORD, field } from './session';
 import { signInWithPasskey, test } from './stories/passkeys-setup';
 
-// Setting a first password on the account page: a session over a day old is asked to confirm it's the member, on the
-// page, by one of the account's own ways in (MB.310). Passkeys need Chromium's virtual authenticator at the slot
+// The account page's changes that need a recent sign-in: on a session over a day old, each asks the member to confirm
+// it's them, on the page, by one of the account's own ways in. Passkeys need Chromium's virtual authenticator at the slot
 // server's localhost address (stories/passkeys-setup.ts).
 
 test.use({
@@ -19,6 +19,14 @@ test.skip(({ browserName }) => browserName !== 'chromium', 'needs CDP');
 test.beforeAll(async () => {
   await recreateE2eDatabase();
 });
+
+const passkeyCount = async (userId: string) => {
+  const [{ count }] = await withE2eSql(
+    (sql) => sql<{ count: number }[]>`
+      select count(*)::int as count from passkeys where user_id = ${userId}`,
+  );
+  return count;
+};
 
 const passwordRows = (userId: string) =>
   withE2eSql(
@@ -99,5 +107,58 @@ test.describe('setting a first password', () => {
     await expect(page.getByRole('dialog', { name: "Confirm It's You" })).toHaveCount(0);
     const [row] = await passwordRows(userId);
     expect(row.password).toBeTruthy();
+  });
+});
+
+test.describe('adding a passkey', () => {
+  // Regression: on a session over a day old, Add a Passkey failed without saying why.
+  test('on a session over a day old, Add a Passkey opens the check, and a passkey passes it and adds the new one', async ({
+    page,
+  }) => {
+    const { userId, authenticator } = await signInWithPasskey(
+      page,
+      `stale-add-${randomUUID()}@confirm-identity.test`,
+    );
+    await page.getByRole('button', { name: 'Sign In with a Passkey' }).click();
+    await expect(page).toHaveURL(/\/coven$/);
+    // A registration refuses a device already holding one of the account's keys, and the check needs that key to
+    // pass, so the device forgets it only once the add asks the server for its options.
+    await page.route('**/api/auth/passkey/generate-register-options*', async (route) => {
+      await authenticator.cdp.send('WebAuthn.clearCredentials', {
+        authenticatorId: authenticator.id,
+      });
+      await route.fallback();
+    });
+
+    // Preconditions: the account holds one passkey, and its one session is aged past Better Auth's `freshAge`.
+    expect(await passkeyCount(userId)).toBe(1);
+    await withE2eSql(
+      (sql) =>
+        sql`update sessions set created_at = created_at - interval '3 days' where user_id = ${userId}`,
+    );
+    expect(await sessionAges(userId)).toEqual([{ over_a_day: true, under_ten_minutes: false }]);
+
+    await page.goto('/account/sign-in');
+    const section = page.getByRole('region', { name: 'Passkeys' });
+    const list = section.getByRole('list', { name: 'Passkeys' });
+    await expect(list.getByRole('listitem')).toHaveCount(1);
+    await section.getByRole('button', { name: 'Add a Passkey' }).click();
+
+    const check = page.getByRole('dialog', { name: "Confirm It's You" });
+    await expect(check).toBeVisible();
+    await expect(section.getByRole('alert')).toHaveCount(0);
+    expect(await passkeyCount(userId)).toBe(1);
+
+    await check.getByRole('button', { name: 'Use a Passkey' }).click();
+
+    // No second press of Add: the passed check carries the add on.
+    await expect(check).toBeHidden();
+    await expect(list.getByRole('listitem')).toHaveCount(2);
+    await expect(section.getByRole('alert')).toHaveCount(0);
+    expect(await passkeyCount(userId)).toBe(2);
+    expect(await sessionAges(userId)).toContainEqual({
+      over_a_day: false,
+      under_ten_minutes: true,
+    });
   });
 });

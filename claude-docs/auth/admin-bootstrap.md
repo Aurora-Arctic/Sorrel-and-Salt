@@ -231,12 +231,11 @@ row's own id, and refuses another user's row (`ACCOUNT_NOT_FOUND`).
 (`FAILED_TO_UNLINK_LAST_ACCOUNT`) and a user is never left with no way in.
 The endpoint also wants a session younger than Better Auth's `freshAge`, a
 day (`SESSION_NOT_FRESH`). The page reads the session's age first
-(`sessionIsFresh()`, `src/lib/request-session.ts`) and, from a stale one,
-offers Sign In Again in place of every Remove, which signs out and returns
-through `/sign-in` to `/account` with a fresh session; a refusal that still
-happens, from a page left open past the day, says to sign in again
-([`components/sign-in-methods.md`](../components/sign-in-methods.md), "A
-stale session signs in again"). Removal
+(`sessionIsFresh()`, `src/lib/request-session.ts`) and, from a stale one, opens
+the Confirm It's You check once the removal is confirmed, then removes; a
+refusal that still happens, from a page left open past the day, opens the
+same check ([`components/sign-in-methods.md`](../components/sign-in-methods.md),
+"A stale session opens the security check"). Removal
 hard-deletes the `accounts` row, which is Better Auth's table and outside
 rule 4, and leaves `users` alone.
 

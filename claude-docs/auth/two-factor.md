@@ -42,8 +42,9 @@ the code `PASSWORD_SIGN_IN_PAUSED` rather than a wrong password's
 ([`passwords.md`](passwords.md), "Lockout"). Turning off also needs a fresh
 session, one under a day old: the plugin checks only that a session exists, so
 the hook on `/two-factor/disable` in `src/lib/auth.ts` refuses an older one
-with Better Auth's `SESSION_NOT_FRESH`, and the account page says to sign out
-and sign back in.
+with Better Auth's `SESSION_NOT_FRESH`, and the account page opens the
+Confirm It's You check, then turns it off
+([`components/confirm-identity.md`](../components/confirm-identity.md)).
 
 ### Which sign-ins are asked
 

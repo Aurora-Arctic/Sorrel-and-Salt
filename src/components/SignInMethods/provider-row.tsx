@@ -70,6 +70,8 @@ export function ProviderRow({
               if (failure) throw new Error(failure);
             }}
             onSent={() => undefined}
+            // The question closes once answered, so the check that may follow stands alone.
+            closeOnSent
             refusal={(error) => (error instanceof Error ? error.message : GENERIC_FAILURE)}
           />
         ) : removal === 'last' ? (

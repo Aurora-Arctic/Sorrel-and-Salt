@@ -14,6 +14,10 @@ export interface PasswordSectionProps {
 
 export interface TwoFactorSettingsProps {
   enabled: boolean;
+  /** Whether the session is younger than Better Auth's `freshAge`. */
+  fresh?: boolean;
+  /** The account's own ways in, which the Confirm It's You check offers. */
+  ways?: SignInWays;
 }
 
 export interface Refusal {

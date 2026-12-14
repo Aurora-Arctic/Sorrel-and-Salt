@@ -11,6 +11,7 @@ import { codeDigits } from '../../lib/formats';
 import { saveFile } from '../../lib/save-file';
 import { longDayInZone } from '../../lib/utc';
 import { SITE_NAME, SITE_TITLE_NAME } from '../../lib/site';
+import { useSecurityCheck } from '../ConfirmIdentity/use-security-check';
 import BusyButton from '../BusyButton';
 import { CodeField } from '../Field';
 import { CopyIcon, DownloadIcon, PrintIcon } from '../IconTip';
@@ -32,16 +33,11 @@ const GENERIC_TWO_FACTOR_ERROR = 'Two-factor was not changed. Try again.';
 // A lock on password sign-in holds the right password here too; the owner is told the lock is why.
 export const PASSWORD_SIGN_IN_PAUSED_MESSAGE =
   'Password sign-in is paused for this account after too many wrong passwords. Wait a few minutes, then try again.';
-// Turning off wants a session younger than Better Auth's `freshAge`, a day, as removing a sign-in
-// method does.
-export const STALE_SESSION_TURN_OFF =
-  'Turning two-factor off needs a recent sign-in. Sign out and sign back in, then turn it off.';
 
 function refusal(failure: AuthFailure): Refusal {
   if (failure.code === 'PASSWORD_SIGN_IN_PAUSED') return { alert: PASSWORD_SIGN_IN_PAUSED_MESSAGE };
   if (failure.code === 'INVALID_PASSWORD') return { password: WRONG_PASSWORD };
   if (failure.code === 'INVALID_CODE') return { code: WRONG_CODE };
-  if (failure.code === 'SESSION_NOT_FRESH') return { alert: STALE_SESSION_TURN_OFF };
   if (rateLimited(failure)) return { alert: TOO_MANY_ATTEMPTS };
   return { alert: GENERIC_TWO_FACTOR_ERROR };
 }
@@ -121,8 +117,13 @@ const CodeAction = ({
   </IconTip>
 );
 
-const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement => {
+const TwoFactorSettings = ({
+  enabled,
+  fresh = true,
+  ways,
+}: TwoFactorSettingsProps): ReactElement => {
   const email = useSession().data?.user.email;
+  const securityCheck = useSecurityCheck({ fresh, ways });
   const tipId = useId();
   const [on, setOn] = useState(enabled);
   const [enrolment, setEnrolment] = useState<Enrolment>();
@@ -172,12 +173,16 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
   // arrive here.
   const run = async <T,>(
     call: () => Promise<{ data: T | null; error: AuthFailure | null }>,
+    retryAfterCheck?: () => void,
   ): Promise<T | undefined> => {
     setPending(true);
     setProblem({});
     setSaved(undefined);
     const { data, error } = await settled(call());
     setPending(false);
+    if (error && retryAfterCheck && securityCheck.retryIfStale(error.code, retryAfterCheck)) {
+      return undefined;
+    }
     if (error || !data) {
       setProblem(refusal(error ?? {}));
       return undefined;
@@ -219,7 +224,14 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
   const turnOff = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (password === '' || pending) return;
-    const data = await run(() => twoFactor.disable({ password }));
+    securityCheck.before(() => void disable());
+  };
+
+  const disable = async (): Promise<void> => {
+    const data = await run(
+      () => twoFactor.disable({ password }),
+      () => void disable(),
+    );
     if (!data) return;
     setPassword('');
     setOn(false);
@@ -261,6 +273,7 @@ const TwoFactorSettings = ({ enabled }: TwoFactorSettingsProps): ReactElement =>
           </Modal>,
           document.body,
         )}
+      {securityCheck.check}
       {problem.alert && <Notice kind="error">{problem.alert}</Notice>}
       {saved === 'on' && (
         <Notice kind="success">

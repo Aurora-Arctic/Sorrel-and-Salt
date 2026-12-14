@@ -37,6 +37,11 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
     sessionIsFresh(),
     accountPasskeys(),
   ]);
+  const ways = {
+    passkeys: passkeys.length,
+    password: passwordHeld,
+    providers: linked.map((account) => account.providerId).filter(isRosterProvider),
+  };
   const linkError = linkErrorMessage(params.error);
   const provider = single(params.provider);
   const failedProvider =
@@ -56,9 +61,8 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           passkeyCount={passkeys.length}
           linked={linked}
           configured={providersToPass()}
-          // Better Auth refuses a removal from a session older than a day,
-          // so a stale one is offered a fresh sign-in instead of Remove.
           fresh={fresh}
+          ways={ways}
           error={linkError ? { providerId: failedProvider, message: linkError } : undefined}
         />
       </PanelSection>
@@ -73,15 +77,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
               : 'Set a password to sign in with your email address as well.'
         }
       >
-        <PasswordSection
-          hasPassword={passwordHeld}
-          fresh={fresh}
-          ways={{
-            passkeys: passkeys.length,
-            password: passwordHeld,
-            providers: linked.map((account) => account.providerId).filter(isRosterProvider),
-          }}
-        />
+        <PasswordSection hasPassword={passwordHeld} fresh={fresh} ways={ways} />
       </PanelSection>
       <PanelSection
         id="two-factor"
@@ -90,7 +86,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       >
         {/* Two-factor guards password sign-ins alone, so an account with no password has nothing to turn on. */}
         {passwordHeld ? (
-          <TwoFactorSettings enabled={me.twoFactorEnabled} />
+          <TwoFactorSettings enabled={me.twoFactorEnabled} fresh={fresh} ways={ways} />
         ) : (
           <p>
             Two-factor guards password sign-ins, and this account has no password.{' '}
@@ -108,7 +104,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           </>
         }
       >
-        <Passkeys passkeys={passkeys} />
+        <Passkeys passkeys={passkeys} fresh={fresh} ways={ways} />
       </PanelSection>
     </PageWithNav>
   );
