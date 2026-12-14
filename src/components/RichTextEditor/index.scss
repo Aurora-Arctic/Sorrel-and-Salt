@@ -81,3 +81,9 @@
   min-height: 24rem;
   padding-block: space(2);
 }
+
+// A screenshot in the body: the public page's frame, with the alt text field beneath the picture.
+.rich-text-editor__screenshot {
+  display: grid;
+  gap: space(3);
+}

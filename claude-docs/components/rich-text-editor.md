@@ -12,7 +12,7 @@
 
 The stored text is markdown, the same text `DocumentPage` renders for a site document or a help entry, so the editor and the page cannot drift apart. `markdown.ts` turns markdown into the editor's value and back (`markdownToEditorValue`, `editorValueToMarkdown`) with Plate's markdown package, `remark-gfm` for tables, strikethrough and footnotes, and fixed output styles (`-` bullets, `_` emphasis, `*` strong, `-` rules). Opening a text and saving it without a change writes back the text it read, so a seeded document or help body is written in those styles; `tests/components/RichTextEditor/markdown.test.ts` proves the round trip for each seeded document and each seeded help body. A URL is written bare, not as a `<…>` autolink, because the round trip does not keep the angle brackets.
 
-`markdown.ts` uses only Plate's base (headless) plugins, so it also runs under Vitest with no DOM. `elements.tsx` holds the React plugins that draw each node (headings `h2` to `h6`, quote, rule, marks, link, lists, tables, footnotes). A list is drawn by a `belowNodes` wrapper around each paragraph the list plugin marks as a list item, since Plate's list plugin is indent based and draws nothing itself.
+`markdown.ts` uses only Plate's base (headless) plugins, so it also runs under Vitest with no DOM. `elements.tsx` holds the React plugins that draw each node (headings `h2` to `h6`, quote, rule, marks, link, lists, tables, footnotes, screenshots). A list is drawn by a `belowNodes` wrapper around each paragraph the list plugin marks as a list item, since Plate's list plugin is indent based and draws nothing itself.
 
 ## The toolbar
 
@@ -43,6 +43,10 @@ A paste is read as markdown or as HTML, by `PasteMarkdownPlugin` in `elements.ts
 - **Any other HTML is read as HTML**, so rich text copied from a web page keeps its headings, bold and links, and its plain text is not used.
 
 Plate sets its markdown paste rule in a function extension, so the editor replaces it with one too: a plain-object `parser` is merged beneath Plate's and has no effect.
+
+## Screenshots
+
+A help body's screenshot is markdown's image, `![alt](src "caption")`. `@platejs/media`'s image plugin reads it as a void `img` block, the alt text held as the node's `caption` and the caption text as `title`. `Screenshot` in `elements.tsx` draws it as the `.figure` frame the public page uses, the picture above an **Alt Text** field (`PlainTextField`) that sets `caption` with `setNodes`. Slate treats a click or selection change inside a void as its own, selects the void and pulls focus back into the editor, so the figure's native listeners stop its clicks and mouse-downs before React hands them to Slate, and, while the field has focus, a document capture listener keeps `selectionchange` from it. The block takes no typed text, and a save writes the image back with its address, alt text and caption.
 
 ## Help syntax
 

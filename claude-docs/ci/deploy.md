@@ -317,11 +317,16 @@ db:seed:reference`, in a **single transaction**: each seed reads what the
 
 `clear-sign-in-rows.yml` empties the sign-in rows of the staging database, the
 Neon branch `preview/staging`, and adds one test Keeper, so the copy holds no
-production session, token or secret. It is `workflow_dispatch` only, and asks
-for no inputs. Two things start it: a person, by hand, and the check below.
-GitHub offers the Run button for such a workflow only once the file is on the
-default branch, `main`; until a release carries it there, the Run button is
-absent (GitHub's rule for manually triggered workflows).
+production session, token, secret, password hash or real email address. Every
+person but the Keeper gets the address `user-<id>@staging.invalid` and a
+password nobody knows; invitations and signed-out senders get addresses under
+`staging.invalid`. To work as a copied person, see "Troubleshooting a
+production user on staging" in `auth/impersonation.md`. It is
+`workflow_dispatch` only, and asks for no inputs. Two things start it: a
+person, by hand, and the check below. GitHub offers the Run button for such a
+workflow only once the file is on the default branch, `main`; until a release
+carries it there, the Run button is absent (GitHub's rule for manually
+triggered workflows).
 
 - **The check starts it.** On each staging push, the `check-staging-copy` job of
   `deploy.yml` runs `scripts/find-test-keeper.ts`, which only reads. The script

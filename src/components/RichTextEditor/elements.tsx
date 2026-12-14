@@ -25,6 +25,7 @@ import {
   TableRowPlugin,
 } from '@platejs/table/react';
 import { MarkdownPlugin } from '@platejs/markdown';
+import { ImagePlugin } from '@platejs/media/react';
 import { isUrl, KEYS } from 'platejs';
 import {
   createPlatePlugin,
@@ -36,8 +37,9 @@ import {
   type PlateLeafProps,
   useEditorSelector,
 } from 'platejs/react';
-import { Children, type ReactElement } from 'react';
+import { Children, type ReactElement, type RefObject, useEffect, useRef, useState } from 'react';
 import remarkGfm from 'remark-gfm';
+import { PlainTextField } from '../Field/plain-text-field';
 import TableFrame from '../TableFrame';
 
 // The editor's nodes drawn as the public page draws them, so the text is edited looking as it will read: the same elements
@@ -146,6 +148,78 @@ function FootnoteEntry(
       <ol className="document-page__sources" start={Number.isInteger(start) ? start : undefined}>
         <li className="document-page__source">{props.children}</li>
       </ol>
+    </PlateElement>
+  );
+}
+
+// Slate selects a void on any click or selection change inside it, then pulls focus back into the editor.
+function useKeepFocusFromSlate(frame: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const stop = (event: Event) => {
+      if (frame.current?.contains(document.activeElement)) event.stopImmediatePropagation();
+    };
+    document.addEventListener('selectionchange', stop, true);
+    // Native, not JSX: lint refuses a click handler on a figure.
+    const element = frame.current;
+    const keep = (event: Event) => event.stopPropagation();
+    element?.addEventListener('click', keep);
+    element?.addEventListener('mousedown', keep);
+    // The form's document-level undo handler would swallow the chord; the field's own undo should run.
+    const keepUndo = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && ['z', 'y'].includes(event.key.toLowerCase())) {
+        event.stopPropagation();
+      }
+    };
+    element?.addEventListener('keydown', keepUndo);
+    return () => {
+      document.removeEventListener('selectionchange', stop, true);
+      element?.removeEventListener('click', keep);
+      element?.removeEventListener('mousedown', keep);
+      element?.removeEventListener('keydown', keepUndo);
+    };
+  }, [frame]);
+}
+
+// A screenshot is a void block: the picture as the public page frames it, and the alt text in a field beneath, since Plate holds
+// markdown's alt as the node's `caption`. The field sits outside the text, so no typed text reaches the node.
+function Screenshot(
+  props: PlateElementProps<{
+    type: 'img';
+    url: string;
+    caption?: { text: string }[];
+    title?: string;
+    children: never[];
+  }>,
+): ReactElement {
+  const { url, caption, title } = props.element;
+  const saved = (caption ?? []).map((part) => part.text).join('');
+  // Held here, since Slate hands the new text back a render late and React would reset the field, wiping its undo.
+  const [typed, setTyped] = useState(saved);
+  const alt = typed;
+  const written = useRef<string[]>([]);
+  // A caption the field did not write (an editor undo) replaces the text; once the node catches up, older writes are forgotten.
+  useEffect(() => {
+    if (saved === written.current[written.current.length - 1]) written.current = [saved];
+    else if (!written.current.includes(saved)) setTyped(saved);
+  }, [saved]);
+  const frame = useRef<HTMLElement>(null);
+  useKeepFocusFromSlate(frame);
+  return (
+    <PlateElement {...props}>
+      <figure className="figure rich-text-editor__screenshot" contentEditable={false} ref={frame}>
+        <img src={url} alt={alt} title={title} />
+        <PlainTextField
+          name="alt-text"
+          label="Alt Text"
+          value={alt}
+          onChange={(value) => {
+            written.current.push(value);
+            setTyped(value);
+            props.editor.tf.setNodes({ caption: [{ text: value }] }, { at: props.path });
+          }}
+        />
+      </figure>
+      {props.children}
     </PlateElement>
   );
 }
@@ -265,6 +339,7 @@ export const editorPlugins = [
   TableRowPlugin.withComponent(Row),
   TableCellPlugin.withComponent(Cell),
   TableCellHeaderPlugin.withComponent(HeaderCell),
+  ImagePlugin.withComponent(Screenshot),
   FootnoteReferencePlugin.withComponent(FootnoteMark),
   FootnoteDefinitionPlugin.withComponent(FootnoteEntry),
   PasteMarkdownPlugin,
