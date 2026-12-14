@@ -1107,3 +1107,26 @@ _Acceptance criteria:_
 - A provider choice returns the member to the account page's **Sign-In** tab
 - After a passed check, the password is set without a second press of **Set Password**
 - The check is one shared piece that another section can open for its own action
+
+**MB.311 — Every Change That Needs a Recent Sign-In Uses the Security Check** · 2.5h
+
+_Story:_ As a member whose sign-in is over a day old, I want adding a passkey, removing a sign-in method and turning off two-factor to ask me to confirm it's me, so that none of them fails without saying why.
+
+Found on 2026-12-14. Adding a passkey needs a session younger than Better Auth's `freshAge`, a day. On an older session **Add a Passkey** answers "No passkey was added. Try again, or add one from another device.", which does not say why. **Remove** on Sign-In Methods is hidden on such a session behind a **Sign In Again** button that signs the member out, and **Turn Off Two-Factor** answers with a sentence telling the member to sign out and back in. The owner chose MB.310's security check for all of them. This task builds on MB.310's shared check.
+
+Steps to reproduce:
+
+1. Sign in, and wait until the session is over a day old (or age its `created_at` in the database).
+2. Open the account page's **Sign-In** tab and press **Add a Passkey**.
+3. Actual: "No passkey was added. Try again, or add one from another device." The reason is not given.
+4. Expected: the **Confirm It's You** check opens, and once passed the passkey prompt follows.
+
+_Acceptance criteria:_
+
+- A regression test fails first: on a session over a day old, **Add a Passkey** opens the check instead of the bare failure
+- **Add a Passkey**, **Remove** on Sign-In Methods and **Turn Off Two-Factor** each open MB.310's check on a session over a day old, then carry on with the action once it is passed
+- On a session younger than a day, none of the three opens the check
+- The "Sign out and sign back in" sentences and the **Sign In Again** button are gone
+- If the session ages past a day while the page is open, the server's refusal opens the check instead of a failure sentence
+
+Owner decision (settled here, not in MB.310): when two-factor is on, a password passed in the check makes Better Auth end the old session before the code is verified, so closing the dialog at the code step leaves the member signed out. This task settles that case.
