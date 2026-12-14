@@ -27,6 +27,8 @@ A `PasskeyRow` shows its name ("Passkey" for one never named), "Added" and the d
 
 ## Add a Passkey
 
+On a session over a day old (`fresh` false, with `ways`), or when the server refuses with `SESSION_NOT_FRESH`, Add a Passkey opens the Confirm It's You check first and carries on once it is passed ([`confirm-identity.md`](confirm-identity.md)). Closing the check unpassed adds nothing.
+
 Add a Passkey asks the browser to make a passkey, sending no name, then reads
 the list again (`listUserPasskeys`) so the new row is the server's own. The
 server names it from the request's `User-Agent` header, such as "Chrome on

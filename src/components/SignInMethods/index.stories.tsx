@@ -54,7 +54,12 @@ const defaultNode = <Page linked={[DISCORD]} configured={ALL_PROVIDERS} />;
 const twoLinkedNode = <Page linked={[DISCORD, MICROSOFT]} configured={ALL_PROVIDERS} />;
 
 const staleSessionNode = (
-  <Page linked={[DISCORD, MICROSOFT]} configured={ALL_PROVIDERS} fresh={false} />
+  <Page
+    linked={[DISCORD, MICROSOFT]}
+    configured={ALL_PROVIDERS}
+    fresh={false}
+    ways={{ passkeys: 1, password: true, providers: ['discord', 'microsoft'] }}
+  />
 );
 
 const failedNode = (

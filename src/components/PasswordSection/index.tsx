@@ -15,7 +15,7 @@ import { graphqlRequest } from '../../lib/graphql-client';
 import { newPasswordRefusal, PASSWORD_CHECK_UNAVAILABLE } from '../../lib/password-refusals';
 import BusyButton from '../BusyButton';
 import Notice from '../Notice';
-import ConfirmIdentity from '../ConfirmIdentity';
+import { useSecurityCheck } from '../ConfirmIdentity/use-security-check';
 import PasswordField from '../PasswordField';
 import { GENERIC_RESET_REQUEST_ERROR } from '../ForgotPasswordForm';
 import type { PasswordSectionProps } from './types';
@@ -58,8 +58,8 @@ const PasswordSection = ({
   const [changing, setChanging] = useState(false);
   const [problem, setProblem] = useState<Refusal>({});
   const [sending, setSending] = useState(false);
-  // The first password waits here, in memory only, while the check is open.
-  const [checking, setChecking] = useState(false);
+  // The first password waits in `chosen`, in memory only, while the check is open.
+  const securityCheck = useSecurityCheck({ fresh, ways });
   const [saved, setSaved] = useState<'changed' | 'set' | 'link'>();
 
   const setFirst = useMutation({
@@ -106,11 +106,7 @@ const PasswordSection = ({
     setProblem({});
     setSaved(undefined);
     if (!held) {
-      if (!fresh && ways) {
-        setChecking(true);
-        return;
-      }
-      setFirst.mutate(chosen);
+      securityCheck.before(() => setFirst.mutate(chosen));
       return;
     }
     setChanging(true);
@@ -223,16 +219,7 @@ const PasswordSection = ({
           )}
         </div>
       </form>
-      {checking && ways && (
-        <ConfirmIdentity
-          ways={ways}
-          onClose={() => setChecking(false)}
-          onConfirmed={() => {
-            setChecking(false);
-            setFirst.mutate(chosen);
-          }}
-        />
-      )}
+      {securityCheck.check}
     </div>
   );
 };

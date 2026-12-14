@@ -5,6 +5,7 @@ import { type ReactElement, useState } from 'react';
 import { passkey as passkeyActions } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
 import type { AccountPasskey } from '../../lib/types';
+import { useSecurityCheck } from '../ConfirmIdentity/use-security-check';
 import BusyButton from '../BusyButton';
 import { useClickFeedback } from '../ClickFeedback';
 import { useAnnounce } from '../ClickFeedback/status-region';
@@ -29,28 +30,42 @@ const listed = (rows: readonly { id: string; name?: string | null; createdAt: Da
     createdAt: new Date(createdAt).toISOString(),
   }));
 
-const Passkeys = ({ passkeys }: PasskeysProps): ReactElement => {
+const Passkeys = ({ passkeys, fresh = true, ways }: PasskeysProps): ReactElement => {
   const [rows, setRows] = useState(passkeys);
   const [adding, setAdding] = useState(false);
   const { refresh } = usePendingNavigation();
   const announce = useAnnounce();
   const add = useClickFeedback({ name: ADD });
+  const securityCheck = useSecurityCheck({ fresh, ways });
 
   const handleAdd = async (): Promise<void> => {
     if (adding) return;
     add.report(undefined);
+    securityCheck.before(() => void addPasskey());
+  };
+
+  const addPasskey = async (): Promise<void> => {
     setAdding(true);
     // A cancelled prompt answers `error`; a dropped connection throws. Both say so.
     const result = await settled(passkeyActions.addPasskey());
-    const fresh = result?.error
+    if (
+      securityCheck.retryIfStale(
+        (result?.error as { code?: string } | null | undefined)?.code,
+        () => void addPasskey(),
+      )
+    ) {
+      setAdding(false);
+      return;
+    }
+    const listing = result?.error
       ? undefined
       : await passkeyActions.listUserPasskeys().catch(() => undefined);
     setAdding(false);
-    if (!fresh?.data) {
+    if (!listing?.data) {
       add.report(result?.error ? ADD_FAILED : LIST_FAILED);
       return;
     }
-    setRows(listed(fresh.data));
+    setRows(listed(listing.data));
     refresh();
     announce('A passkey was added to your account.');
   };
@@ -74,6 +89,7 @@ const Passkeys = ({ passkeys }: PasskeysProps): ReactElement => {
 
   return (
     <div className="passkeys">
+      {securityCheck.check}
       {rows.length === 0 ? (
         <p className="meta">No passkeys yet.</p>
       ) : (

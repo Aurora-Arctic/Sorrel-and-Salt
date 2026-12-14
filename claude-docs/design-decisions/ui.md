@@ -438,7 +438,7 @@ because the other three build on its API; B, C and D then run in parallel.
 | A    | The core, a new `ClickFeedback` component: the polite status region and its `announce`, the `useClickFeedback` hook, the callout (placement, Dismiss, Escape, close on focus or press outside, focus return, one per screen), the badge and the fades |     ~10h |
 | B    | Table and row controls, and removing `ActionFailure`: the `UserList` hub (`confirmed-action.tsx`), the invitation, member and account controls, Leave and Delete Coven; `ActionFailure`'s component, story, test, doc and three pages go              |      ~5h |
 | C    | Standalone controls: `CupboardActions` (Add to Cupboard, entry Remove and Make It Ours share one callout) and `InvitationAcceptance` (`/invite/[token]` Accept)                                                                                       |      ~3h |
-| D    | Better Auth controls: Sign Out, Stop Impersonating, Sign-In Methods (Add, Remove, Sign In Again) and the sign-in provider buttons; errors the server seeds in the address stay as `Notice`                                                            |      ~3h |
+| D    | Better Auth controls: Sign Out, Stop Impersonating, Sign-In Methods (Add, Remove) and the sign-in provider buttons; errors the server seeds in the address stay as `Notice`                                                                           |      ~3h |
 
 The lanes total about 21h. With the 2h of scoping, M12.31's estimate is 23h.
 
@@ -1055,7 +1055,7 @@ So the default is kept. Setting `htmlLimitedBots: /.*/` (every visitor gets bloc
 - **The sign-in-methods rows carry no status word**, Remove is `.btn--destructive`, and each row keeps its provider mark.
 - **`Notice` has a `quiet` option** so an error or warning on the page from the start renders as an `<output>` status and is not announced over what the reader is doing. No notice markup stays hand-written.
 - **`readGraphqlIssues`** sits beside `readGraphqlFailure` in `src/lib/graphql-failure.ts` and reads every field error of a refusal at once for forms that place each under its field.
-- **The account page pre-empts a stale session.** Better Auth refuses to remove a sign-in method on a session older than its freshness window, so the page withholds Remove and offers Sign In Again.
+- **The account page pre-empts a stale session.** Better Auth refuses to remove a sign-in method on a session older than its freshness window, so Remove opens the Confirm It's You check and carries on once it is passed.
 - **Browser floor** is Baseline Widely Available (`claude-docs/styling.md`, Binding rules); the Chromium-only Playwright projects are why a Safari and Firefox look at the dev server is part of each sign-off.
 - **Copy register:** speak to the reader as "you"; one sentence for what happened and one for what to do; "sign-in" is the noun and adjective, "sign in" the verb; "email address" on first mention and "address" after; Title Case for every label, button and heading.
 

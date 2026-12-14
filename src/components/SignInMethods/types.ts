@@ -18,7 +18,7 @@ export interface SignInMethodsProps {
   /** Providers this environment has credentials for; the rest cannot be added. */
   configured: readonly ProviderId[];
   error?: SignInMethodError;
-  /** Defaults to true: Better Auth refuses a stale session's removal either way. */
+  /** Whether the session is younger than Better Auth's `freshAge`; defaults to true, and a refusal opens the check either way. */
   fresh?: boolean;
   /** The account's own ways in, which the Confirm It's You check offers. */
   ways?: SignInWays;
@@ -30,7 +30,7 @@ export interface SignInMethodsProps {
  */
 type ProviderRowState = 'linked' | 'addable' | 'unavailable';
 
-export type ProviderRemoval = 'offered' | 'last' | 'withheld';
+export type ProviderRemoval = 'offered' | 'last';
 
 export interface ProviderRowProps {
   provider: SocialProvider;
