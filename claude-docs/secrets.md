@@ -67,20 +67,23 @@ Set per Vercel **Environment** (Production, Preview), not per branch: `staging` 
 
 Used by `deploy.yml` and `migrate.yml` to drive the Vercel CLI and, on production only, a pre-migration Neon snapshot ([`db/snapshot-and-restore.md`](db/snapshot-and-restore.md), "Snapshot before production migrations"). Both workflows guard on every secret below being absent and skip cleanly rather than failing ([`ci/deploy.md`](ci/deploy.md)). `pr-gate.yml`'s build, test and lint jobs read none of them.
 
-| Secret                          | Where it comes from                                                         |
-| ------------------------------- | --------------------------------------------------------------------------- |
-| `VERCEL_DEPLOY_TOKEN`           | Vercel account settings → Tokens                                            |
-| `VERCEL_ORG_ID`                 | `vercel link` locally, or the Vercel project's Settings → General           |
-| `VERCEL_PROJECT_ID`             | same                                                                        |
-| `VERCEL_SCOPE`                  | the Vercel team/org slug                                                    |
-| `DATABASE_URL_PRODUCTION`       | Neon console → the `main` branch → Connection Details                       |
-| `DATABASE_URL_STAGING`          | Neon console → the `preview/staging` branch → Connection Details            |
-| `BETTER_AUTH_SECRET_PRODUCTION` | the value set in Vercel's Production environment                            |
-| `BETTER_AUTH_SECRET_PREVIEW`    | the value set in Vercel's Preview environment                               |
-| `NEON_API_KEY`                  | Neon console → Account settings → API keys                                  |
-| `NEON_PROJECT_ID`               | Neon console → the project's Settings → General                             |
-| `TEST_KEEPER_EMAIL`             | any address you read mail at; the test Keeper `clear-sign-in-rows.yml` adds |
-| `TEST_KEEPER_PASSWORD`          | a long random password you generate and keep in a password manager          |
+| Secret                          | Where it comes from                                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `VERCEL_DEPLOY_TOKEN`           | Vercel account settings → Tokens                                                                                                                                         |
+| `VERCEL_ORG_ID`                 | `vercel link` locally, or the Vercel project's Settings → General                                                                                                        |
+| `VERCEL_PROJECT_ID`             | same                                                                                                                                                                     |
+| `VERCEL_SCOPE`                  | the Vercel team/org slug                                                                                                                                                 |
+| `DATABASE_URL_PRODUCTION`       | Neon console → the `main` branch → Connection Details                                                                                                                    |
+| `DATABASE_URL_STAGING`          | Neon console → the `preview/staging` branch → Connection Details                                                                                                         |
+| `BETTER_AUTH_SECRET_PRODUCTION` | the value set in Vercel's Production environment                                                                                                                         |
+| `BETTER_AUTH_SECRET_PREVIEW`    | the value set in Vercel's Preview environment                                                                                                                            |
+| `NEON_API_KEY`                  | Neon console → Account settings → API keys                                                                                                                               |
+| `NEON_PROJECT_ID`               | Neon console → the project's Settings → General                                                                                                                          |
+| `TEST_KEEPER_EMAIL`             | any address you read mail at; the test Keeper `clear-sign-in-rows.yml` adds                                                                                              |
+| `TEST_KEEPER_PASSWORD`          | a long random password you generate and keep in a password manager                                                                                                       |
+| `TEST_KEEPER_TOTP_SECRET`       | the test Keeper's authenticator key: base32, no padding, as an authenticator app takes it; it must decode to plain text, so use letters and digits as the underlying key |
+
+The clean encrypts `TEST_KEEPER_TOTP_SECRET` under staging's current sign-in secret (`BETTER_AUTH_SECRET_PREVIEW`), so after a rotation of that secret the clean must run again.
 
 ## How to set each row
 
