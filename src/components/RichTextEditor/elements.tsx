@@ -37,7 +37,7 @@ import {
   type PlateLeafProps,
   useEditorSelector,
 } from 'platejs/react';
-import { Children, type ReactElement } from 'react';
+import { Children, type ReactElement, type RefObject, useEffect, useRef } from 'react';
 import remarkGfm from 'remark-gfm';
 import { PlainTextField } from '../Field/plain-text-field';
 import TableFrame from '../TableFrame';
@@ -152,6 +152,18 @@ function FootnoteEntry(
   );
 }
 
+// Slate treats any selection change inside a void as its own and, once the void is selected, puts the selection back in the
+// editor, which pulls focus out of the field; while the field has focus, the change is kept from Slate.
+function useKeepSelectionChangesFromSlate(frame: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const stop = (event: Event) => {
+      if (frame.current?.contains(document.activeElement)) event.stopImmediatePropagation();
+    };
+    document.addEventListener('selectionchange', stop, true);
+    return () => document.removeEventListener('selectionchange', stop, true);
+  }, [frame]);
+}
+
 // A screenshot is a void block: the picture as the public page frames it, and the alt text in a field beneath, since Plate holds
 // markdown's alt as the node's `caption`. The field sits outside the text, so no typed text reaches the node.
 function Screenshot(
@@ -165,9 +177,11 @@ function Screenshot(
 ): ReactElement {
   const { url, caption, title } = props.element;
   const alt = (caption ?? []).map((part) => part.text).join('');
+  const frame = useRef<HTMLElement>(null);
+  useKeepSelectionChangesFromSlate(frame);
   return (
     <PlateElement {...props}>
-      <figure className="figure rich-text-editor__screenshot" contentEditable={false}>
+      <figure className="figure rich-text-editor__screenshot" contentEditable={false} ref={frame}>
         <img src={url} alt={alt} title={title} />
         <PlainTextField
           name="alt-text"
