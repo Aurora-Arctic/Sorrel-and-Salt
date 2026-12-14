@@ -286,8 +286,7 @@ test('a keeper edits a screenshot’s alt text in the body, and the save stores 
   expect(stored).toContain('After the screenshot.');
 });
 
-// Slate selects a void on every click inside it and moves focus to the editor, so a second click or a click back into the
-// field must leave the field focused and take what is typed.
+// Slate selects a void on every click inside it, so each later click must keep focus too.
 test('a keeper’s second click in a screenshot’s alt text keeps focus there', async ({ page }) => {
   const { userId } = await signInAs(
     page,
