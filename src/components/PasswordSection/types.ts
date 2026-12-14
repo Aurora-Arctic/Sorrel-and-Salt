@@ -6,8 +6,6 @@ export interface PasswordSectionProps {
    * a provider alone, sets a first one without it.
    */
   hasPassword: boolean;
-  /** Whether the session is younger than Better Auth's `freshAge`; a stale one is asked to confirm it's the member before a first password is set. */
-  fresh?: boolean;
   /** The account's own ways in, which the check offers. */
   ways?: SignInWays;
 }

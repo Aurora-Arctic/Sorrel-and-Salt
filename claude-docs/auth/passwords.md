@@ -271,9 +271,8 @@ GraphQL mutation `setPassword(newPassword: String!)`:
 - The service `setPassword` (`src/modules/identity/services/password.ts`) refuses
   an account whose address is unverified, as every service but `me` and `setEmail`
   does. It then refuses a session older than Better Auth's `freshAge` (one day),
-  with a `Forbidden` that says to sign in again, the check Better Auth
-  makes before adding a passkey. The account page never shows it: a session over a day
-  old opens the Confirm It's You check first ([`components/confirm-identity.md`](../components/confirm-identity.md)),
+  with a `SessionNotFresh` (a `Forbidden`, code `SESSION_NOT_FRESH`), the check Better Auth
+  makes before adding a passkey. The account page never shows it: that refusal opens the Confirm It's You check first ([`components/confirm-identity.md`](../components/confirm-identity.md)),
   whose passkey, password or provider sign-in makes a fresh session, then sets the password: whoever holds a stolen or forgotten session cannot
   give the account a password that outlives it. Only then does it call the setter
   it is handed.

@@ -18,6 +18,16 @@ export class SecondFactorRequired extends Forbidden {
   }
 }
 
+/** Extends `Forbidden`, so every refusal check still catches it; the page reads its own code to open the sign-in check. */
+export class SessionNotFresh extends Forbidden {
+  constructor(
+    message = 'Adding a password needs a recent sign-in. Sign out and sign in again, then set your password.',
+  ) {
+    super(message);
+    this.name = 'SessionNotFresh';
+  }
+}
+
 /** A `Forbidden` still, so every caller that maps a refusal to a 404 keeps doing so until it reads this one; `until` null is a pause with no end. */
 export class AccessPaused extends Forbidden {
   readonly until: Date | null;

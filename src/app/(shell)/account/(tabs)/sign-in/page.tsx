@@ -75,7 +75,6 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       >
         <PasswordSection
           hasPassword={passwordHeld}
-          fresh={fresh}
           ways={{
             passkeys: passkeys.length,
             password: passwordHeld,

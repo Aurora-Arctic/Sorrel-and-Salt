@@ -81,6 +81,7 @@ export type ErrorCode =
   | 'IN_USE'
   | 'ACCESS_PAUSED'
   | 'SECOND_FACTOR_REQUIRED'
+  | 'SESSION_NOT_FRESH'
   | 'NOT_FOUND'
   | 'STALE_WRITE'
   | 'RATE_LIMITED';

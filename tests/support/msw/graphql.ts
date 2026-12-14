@@ -9,6 +9,7 @@ import { maskError } from '@/graphql/errors';
 import {
   AccessPaused,
   SecondFactorRequired,
+  SessionNotFresh,
   Forbidden,
   InUse,
   NotFound,
@@ -82,6 +83,8 @@ function thrownFor({
       return new AccessPaused(pausedUntil, message);
     case 'SECOND_FACTOR_REQUIRED':
       return new SecondFactorRequired(message);
+    case 'SESSION_NOT_FRESH':
+      return new SessionNotFresh(message);
     case 'FORBIDDEN':
       return new Forbidden(message);
     case 'IN_USE':
