@@ -20,7 +20,7 @@
 // The code step alone: with the buttons gone nothing sets the column's width, so it takes the
 // buttons' usual one, or the card's when that is narrower.
 .sign-in-panel--code.sign-in-panel {
-  grid-template-columns: min(100%, $sign-in-button-width);
+  grid-template-columns: min(100%, 22rem);
   justify-content: center;
 }
 
@@ -43,6 +43,11 @@
   justify-content: center;
   gap: space(4);
   margin-top: space(4);
+}
+
+// After a password form the panel's own gap already spaces it (the security check lists its ways in this order).
+.sign-in-panel__password + .sign-in-panel__providers {
+  margin-top: 0;
 }
 
 .sign-in-panel__provider {

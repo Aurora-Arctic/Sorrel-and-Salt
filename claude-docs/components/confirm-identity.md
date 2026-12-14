@@ -5,6 +5,7 @@
 ## Contracts
 
 - **Props** (`types.ts`): `ways` (what the account holds: `passkeys` count, `password` flag, linked `providers`), `onConfirmed`, `onClose`, and `returnTo`. The owner mounts it and unmounts it in both callbacks.
+- **Drawn as the sign-in dialog's card.** The body is `.sign-in-panel`, so `SignInDialog`'s `:has(.sign-in-panel)` rule sizes and pads the dialog; the lede is Modal's `under`, the header is centred, the passkey and provider buttons sit in `.sign-in-panel__providers`, and the password form is `.sign-in-panel__password`. The component has no stylesheet of its own.
 - **Only the account's own ways are offered.** "Use a Passkey" when `ways.passkeys > 0`; a Password field and Confirm when `ways.password`; "Continue with X" for each linked provider, never one the site offers but the account has not linked.
 - **A passkey or password passes in place.** The passkey calls `signIn.passkey()`; the password calls `signIn.email` with the address from `useSession`. Either makes a fresh session beside the old one and calls `onConfirmed`. A wrong password is said under the field with focus on it; a failed passkey is said under its button. The dialog stays open on any refusal.
 - **Two-factor** shows `TwoFactorStep` inside the dialog with `onVerified={onConfirmed}` ([`sign-in-panel.md`](sign-in-panel.md)).
