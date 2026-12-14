@@ -2,9 +2,9 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import TwoFactorSettings, {
   PASSWORD_SIGN_IN_PAUSED_MESSAGE,
-  STALE_SESSION_TURN_OFF,
   WRONG_PASSWORD,
 } from '@/components/PasswordSection/two-factor';
+import type { SignInWays } from '@/components/ConfirmIdentity/types';
 import { WRONG_CODE } from '@/lib/auth-messages';
 import { renderWithQuery } from '../../support/render-with-query';
 
@@ -13,12 +13,19 @@ import { renderWithQuery } from '../../support/render-with-query';
 const enable = vi.fn();
 const disable = vi.fn();
 const verifyTotp = vi.fn();
+// The Confirm It's You check's passkey way, for a session too old to turn two-factor off.
+const signInPasskey = vi.fn();
 vi.mock('@/lib/auth-client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/auth-client')>()),
   twoFactor: {
     enable: (...args: unknown[]) => enable(...args),
     disable: (...args: unknown[]) => disable(...args),
     verifyTotp: (...args: unknown[]) => verifyTotp(...args),
+  },
+  signIn: {
+    passkey: (...args: unknown[]) => signInPasskey(...args),
+    email: vi.fn(),
+    social: vi.fn(),
   },
   // The print sheet names the account; the session hook would otherwise fetch from a server the test has none of.
   useSession: () => ({ data: { user: { email: EMAIL } } }),
@@ -30,11 +37,14 @@ const SECRET = 'JBSWY3DPEHPK3PXP';
 const TOTP_URI = `otpauth://totp/Sorrel%20%26%20Salt:someone%40two-factor.test?secret=${SECRET}&issuer=Sorrel%20%26%20Salt&digits=6&period=30`;
 const BACKUP_CODES = ['aaaaa-11111', 'bbbbb-22222', 'ccccc-33333'];
 
-function renderSection(twoFactorEnabled: boolean) {
+function renderSection(
+  twoFactorEnabled: boolean,
+  session: { fresh?: boolean; ways?: SignInWays } = {},
+) {
   return renderWithQuery(
     <section aria-labelledby="two-factor-heading">
       <h2 id="two-factor-heading">Two-Factor Sign-In</h2>
-      <TwoFactorSettings enabled={twoFactorEnabled} />
+      <TwoFactorSettings enabled={twoFactorEnabled} {...session} />
     </section>,
   );
 }
@@ -297,14 +307,95 @@ describe('TwoFactorSettings', () => {
     expect(isOn()).toBe(true);
   });
 
-  it('says turning off needs a recent sign-in when the session is too old, and stays on', async () => {
-    disable.mockResolvedValue({ data: null, error: { status: 403, code: 'SESSION_NOT_FRESH' } });
-    renderSection(true);
+  // Better Auth refuses to turn two-factor off from a session older than its `freshAge`, a day; the Confirm It's You
+  // check makes a fresh one on the page, and turning off carries on once it is passed.
+  describe('on a session over a day old', () => {
+    // An account holding a passkey and a password, whose session is over a day old.
+    const STALE = {
+      fresh: false,
+      ways: { passkeys: 1, password: true, providers: [] } as SignInWays,
+    };
+    const check = () => screen.queryByRole('dialog', { name: "Confirm It's You" });
+
+    afterEach(() => signInPasskey.mockReset());
+
+    it("opens the Confirm It's You check at Turn Off, turning nothing off yet", async () => {
+      renderSection(true, STALE);
+
+      typeInField('Confirm Your Password', PASSWORD);
+      await press(button('Turn Off Two-Factor'));
+
+      expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+      expect(within(check()!).getByRole('button', { name: 'Use a Passkey' })).toBeVisible();
+      expect(disable).not.toHaveBeenCalled();
+      expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('turns off with the typed password once the check is passed, with no second press', async () => {
+      signInPasskey.mockResolvedValue({ data: { session: {} }, error: null });
+      disable.mockResolvedValue({ data: { status: true }, error: null });
+      renderSection(true, STALE);
+      typeInField('Confirm Your Password', PASSWORD);
+      await press(button('Turn Off Two-Factor'));
+
+      await press(await screen.findByRole('button', { name: 'Use a Passkey' }));
+
+      expect(signInPasskey).toHaveBeenCalledTimes(1);
+      expect(disable).toHaveBeenCalledTimes(1);
+      expect(disable).toHaveBeenCalledWith({ password: PASSWORD });
+      expect(check()).toBeNull();
+      expect(isOff()).toBe(true);
+    });
+
+    it('stays on when the check is closed unpassed', async () => {
+      renderSection(true, STALE);
+      typeInField('Confirm Your Password', PASSWORD);
+      await press(button('Turn Off Two-Factor'));
+      const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+      await act(async () => {
+        fireEvent(dialog, new Event('cancel', { cancelable: true }));
+      });
+
+      expect(check()).toBeNull();
+      expect(disable).not.toHaveBeenCalled();
+      expect(isOn()).toBe(true);
+    });
+  });
+
+  it('turns off on a session under a day old with no check', async () => {
+    disable.mockResolvedValue({ data: { status: true }, error: null });
+    renderSection(true, { fresh: true, ways: { passkeys: 1, password: true, providers: [] } });
 
     typeInField('Confirm Your Password', PASSWORD);
     await press(button('Turn Off Two-Factor'));
 
-    expect(within(twoFactorRegion()).getByRole('alert')).toHaveTextContent(STALE_SESSION_TURN_OFF);
-    expect(isOn()).toBe(true);
+    expect(disable).toHaveBeenCalledWith({ password: PASSWORD });
+    expect(isOff()).toBe(true);
+    expect(screen.queryByRole('dialog', { name: "Confirm It's You" })).toBeNull();
+    expect(signInPasskey).not.toHaveBeenCalled();
+  });
+
+  it('opens the check when the server refuses because the session aged while the page was open, then turns off', async () => {
+    // The page was drawn on a session under a day old; by the press it is over.
+    disable
+      .mockResolvedValueOnce({ data: null, error: { status: 403, code: 'SESSION_NOT_FRESH' } })
+      .mockResolvedValueOnce({ data: { status: true }, error: null });
+    signInPasskey.mockResolvedValue({ data: { session: {} }, error: null });
+    renderSection(true, { fresh: true, ways: { passkeys: 1, password: true, providers: [] } });
+
+    typeInField('Confirm Your Password', PASSWORD);
+    await press(button('Turn Off Two-Factor'));
+
+    const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
+    expect(dialog).toBeVisible();
+    expect(disable).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    await press(within(dialog).getByRole('button', { name: 'Use a Passkey' }));
+
+    expect(disable).toHaveBeenCalledTimes(2);
+    expect(disable).toHaveBeenLastCalledWith({ password: PASSWORD });
+    expect(isOff()).toBe(true);
   });
 });

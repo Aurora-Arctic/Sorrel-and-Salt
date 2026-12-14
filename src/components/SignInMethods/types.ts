@@ -1,4 +1,5 @@
 import type { LinkedAccount, ProviderId, SocialProvider } from '../../lib/types';
+import type { SignInWays } from '../ConfirmIdentity/types';
 
 /**
  * A failure to show in the list: a readable sentence, never a raw code, and
@@ -19,6 +20,8 @@ export interface SignInMethodsProps {
   error?: SignInMethodError;
   /** Defaults to true: Better Auth refuses a stale session's removal either way. */
   fresh?: boolean;
+  /** The account's own ways in, which the Confirm It's You check offers. */
+  ways?: SignInWays;
 }
 
 /**

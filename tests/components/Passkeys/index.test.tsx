@@ -4,13 +4,22 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StatusRegionProvider } from '@/components/ClickFeedback/status-region';
 import Passkeys, { ADD_FAILED, LIST_FAILED } from '@/components/Passkeys';
 import { LAST_WAY_IN, REMOVE_FAILED, RENAME_FAILED } from '@/components/Passkeys/refusal';
+import type { SignInWays } from '@/components/ConfirmIdentity/types';
 import type { AccountPasskey } from '@/lib/types';
 
 const addMock = vi.fn();
 const listMock = vi.fn();
 const updateMock = vi.fn();
 const deleteMock = vi.fn();
+// The Confirm It's You check's passkey way, for a session too old to add a passkey.
+const signInPasskey = vi.fn();
 vi.mock('@/lib/auth-client', () => ({
+  signIn: {
+    passkey: (...args: unknown[]) => signInPasskey(...args),
+    email: vi.fn(),
+    social: vi.fn(),
+  },
+  useSession: () => ({ data: { user: { id: 'u-passkeys', email: 'testwort@passkeys.test' } } }),
   passkey: {
     addPasskey: (...args: unknown[]) => addMock(...args),
     listUserPasskeys: (...args: unknown[]) => listMock(...args),
@@ -45,7 +54,7 @@ const listed = () =>
 
 describe('Passkeys', () => {
   afterEach(() => {
-    for (const mock of [addMock, listMock, updateMock, deleteMock]) mock.mockReset();
+    for (const mock of [addMock, listMock, updateMock, deleteMock, signInPasskey]) mock.mockReset();
   });
 
   it('lists each passkey by name, an unnamed one as Passkey, with the day it was added', () => {
@@ -189,5 +198,106 @@ describe('Passkeys', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent(REMOVE_FAILED);
     expect(listed()).toEqual(['Laptop']);
+  });
+});
+
+// Better Auth refuses to add a passkey from a session older than its `freshAge`, a day; the Confirm It's You check
+// makes a fresh one on the page, and the add carries on once it is passed.
+describe('Passkeys, adding on a session over a day old', () => {
+  // An account holding a passkey and a password, whose session is over a day old.
+  const WAYS: SignInWays = { passkeys: 1, password: true, providers: [] };
+  const NEW_PASSKEY = { id: 'pk-new', name: null, createdAt: new Date('2026-10-30T09:00:00Z') };
+  const check = () => screen.queryByRole('dialog', { name: "Confirm It's You" });
+
+  afterEach(() => {
+    for (const mock of [addMock, listMock, signInPasskey]) mock.mockReset();
+  });
+
+  it("opens the Confirm It's You check instead of the prompt, asking the server nothing yet", async () => {
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} fresh={false} ways={WAYS} />);
+
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+
+    expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+    expect(within(check()!).getByRole('button', { name: 'Use a Passkey' })).toBeVisible();
+    expect(addMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('adds the passkey once the check is passed, with no second press of Add', async () => {
+    signInPasskey.mockResolvedValue({ data: { session: {} }, error: null });
+    addMock.mockResolvedValue({ data: {} });
+    listMock.mockResolvedValue({ data: [LAPTOP, NEW_PASSKEY] });
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} fresh={false} ways={WAYS} />);
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+
+    await press(await screen.findByRole('button', { name: 'Use a Passkey' }));
+
+    expect(signInPasskey).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(listed()).toEqual(['Laptop', 'Passkey']));
+    expect(addMock).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(check()).toBeNull());
+  });
+
+  it('adds nothing when the check is closed unpassed', async () => {
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} fresh={false} ways={WAYS} />);
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+    const dialog = await screen.findByRole('dialog', { name: "Confirm It's You" });
+
+    await act(async () => {
+      fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    });
+
+    await waitFor(() => expect(check()).toBeNull());
+    expect(addMock).not.toHaveBeenCalled();
+    expect(listed()).toEqual(['Laptop']);
+    expect(screen.getByRole('button', { name: 'Add a Passkey' })).toBeInTheDocument();
+  });
+
+  it('opens the check when the server refuses the add because the session aged while the page was open', async () => {
+    // The page was drawn on a session under a day old; by the press it is over.
+    addMock
+      .mockResolvedValueOnce({
+        data: null,
+        error: { status: 403, code: 'SESSION_NOT_FRESH', message: 'Session is not fresh' },
+      })
+      .mockResolvedValueOnce({ data: {} });
+    listMock.mockResolvedValue({ data: [LAPTOP, NEW_PASSKEY] });
+    signInPasskey.mockResolvedValue({ data: { session: {} }, error: null });
+    renderOnPage(<Passkeys passkeys={[LAPTOP]} fresh ways={WAYS} />);
+
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+
+    expect(await screen.findByRole('dialog', { name: "Confirm It's You" })).toBeVisible();
+    expect(addMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    await press(within(check()!).getByRole('button', { name: 'Use a Passkey' }));
+
+    await waitFor(() => expect(listed()).toEqual(['Laptop', 'Passkey']));
+    expect(addMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Passkeys, adding on a session under a day old', () => {
+  afterEach(() => {
+    for (const mock of [addMock, listMock, signInPasskey]) mock.mockReset();
+  });
+
+  it('goes straight to the passkey prompt, with no check', async () => {
+    addMock.mockResolvedValue({ data: {} });
+    listMock.mockResolvedValue({
+      data: [LAPTOP, { id: 'pk-new', name: null, createdAt: new Date('2026-10-30T09:00:00Z') }],
+    });
+    renderOnPage(
+      <Passkeys passkeys={[LAPTOP]} fresh ways={{ passkeys: 1, password: true, providers: [] }} />,
+    );
+
+    await press(screen.getByRole('button', { name: 'Add a Passkey' }));
+
+    await waitFor(() => expect(listed()).toEqual(['Laptop', 'Passkey']));
+    expect(addMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog', { name: "Confirm It's You" })).toBeNull();
+    expect(signInPasskey).not.toHaveBeenCalled();
   });
 });
