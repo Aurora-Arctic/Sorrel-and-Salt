@@ -25,6 +25,7 @@ import {
   TableRowPlugin,
 } from '@platejs/table/react';
 import { MarkdownPlugin } from '@platejs/markdown';
+import { ImagePlugin } from '@platejs/media/react';
 import { isUrl, KEYS } from 'platejs';
 import {
   createPlatePlugin,
@@ -38,6 +39,7 @@ import {
 } from 'platejs/react';
 import { Children, type ReactElement } from 'react';
 import remarkGfm from 'remark-gfm';
+import { PlainTextField } from '../Field/plain-text-field';
 import TableFrame from '../TableFrame';
 
 // The editor's nodes drawn as the public page draws them, so the text is edited looking as it will read: the same elements
@@ -146,6 +148,38 @@ function FootnoteEntry(
       <ol className="document-page__sources" start={Number.isInteger(start) ? start : undefined}>
         <li className="document-page__source">{props.children}</li>
       </ol>
+    </PlateElement>
+  );
+}
+
+// A screenshot is a void block: the picture as the public page frames it, and the alt text in a field beneath, since Plate holds
+// markdown's alt as the node's `caption`. The field sits outside the text, so no typed text reaches the node.
+function Screenshot(
+  props: PlateElementProps<{
+    type: 'img';
+    url: string;
+    caption?: { text: string }[];
+    title?: string;
+    children: never[];
+  }>,
+): ReactElement {
+  const { url, caption, title } = props.element;
+  const alt = (caption ?? []).map((part) => part.text).join('');
+  return (
+    <PlateElement {...props}>
+      <figure className="figure rich-text-editor__screenshot" contentEditable={false}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a help screenshot is a static file the public page draws too */}
+        <img src={url} alt={alt} title={title} />
+        <PlainTextField
+          name="alt-text"
+          label="Alt Text"
+          value={alt}
+          onChange={(value) =>
+            props.editor.tf.setNodes({ caption: [{ text: value }] }, { at: props.path })
+          }
+        />
+      </figure>
+      {props.children}
     </PlateElement>
   );
 }
@@ -265,6 +299,7 @@ export const editorPlugins = [
   TableRowPlugin.withComponent(Row),
   TableCellPlugin.withComponent(Cell),
   TableCellHeaderPlugin.withComponent(HeaderCell),
+  ImagePlugin.withComponent(Screenshot),
   FootnoteReferencePlugin.withComponent(FootnoteMark),
   FootnoteDefinitionPlugin.withComponent(FootnoteEntry),
   PasteMarkdownPlugin,

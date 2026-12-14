@@ -3,6 +3,7 @@ import { BaseFootnoteDefinitionPlugin, BaseFootnoteReferencePlugin } from '@plat
 import { BaseLinkPlugin } from '@platejs/link';
 import { LINK_SCHEMES } from '../../lib/link-address';
 import { BaseListPlugin } from '@platejs/list';
+import { BaseImagePlugin } from '@platejs/media';
 import { MarkdownPlugin } from '@platejs/markdown';
 import {
   BaseTableCellHeaderPlugin,
@@ -18,6 +19,7 @@ const markdownPlugins = [
   BaseBasicMarksPlugin,
   BaseLinkPlugin.configure({ options: { allowedSchemes: LINK_SCHEMES } }),
   BaseListPlugin,
+  BaseImagePlugin,
   BaseTablePlugin,
   BaseTableRowPlugin,
   BaseTableCellPlugin,
