@@ -9,12 +9,13 @@ export type Spec = {
   tags?: string[];
 };
 
-// One CodeQL result, before it is written as SARIF.
+// One code scanning alert, before it is written as the API returns it.
 export type Alert = {
   ruleId: string;
   level?: string;
   message: string;
   file: string;
   line: number;
-  suppressed?: boolean;
+  endLine?: number;
+  state?: 'open' | 'dismissed' | 'fixed';
 };
