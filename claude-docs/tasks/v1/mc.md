@@ -2361,6 +2361,19 @@ _Acceptance criteria:_
 - The workflow test asserts the new trigger and that the deploy has no dependency on it.
 - `claude-docs/ci/deploy.md` says when the clean runs.
 
+**MC.94 — Link a User on Production to the Same User on Staging** · 1.5h
+
+_Story:_ As a keeper troubleshooting a user's problem, I want a link from that user on production to the same user on staging, so that I can impersonate them on staging without looking them up by hand.
+
+The copy keeps every user's id, so the same id names the same person on production and on staging. MC.91 gives copied users the email `user-<id>@staging.invalid`. Impersonation runs on staging and previews only (`src/lib/impersonation.ts`), and starting one changes data, so the link opens the user's panel on staging and stops one click short of Impersonate.
+
+_Acceptance criteria:_
+
+- On production, a keeper sees an "Open on Staging" link in a user's panel on Keepers → Users. It opens the same user's panel on staging's Keepers → Users page.
+- Staging's address comes from a new environment variable, named in `.env.example` and `claude-docs/secrets.md`. With it unset, no link shows.
+- The link does not show on staging, on a preview, or to anyone who is not a keeper. A test proves each, and proves the link shows when every condition holds.
+- `claude-docs/auth/impersonation.md` says how to troubleshoot a production user on staging.
+
 **M17.11 — Run a Full Lighthouse Audit of the Site** · 3h
 
 _Story:_ As a site keeper, I want Lighthouse's scores and failures for every kind of page, so that I know where the site is slow or falls short.
