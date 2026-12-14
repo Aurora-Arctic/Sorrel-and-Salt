@@ -4,6 +4,7 @@ import { type FormEvent, type ReactElement, useState } from 'react';
 import { signIn, useSession } from '../../lib/auth-client';
 import { settled } from '../../lib/auth-call';
 import { TOO_MANY_ATTEMPTS, WRONG_CREDENTIALS, rateLimited } from '../../lib/auth-messages';
+import { rememberCheckedAccount } from '../../lib/checked-account';
 import { reportLeaving } from '../../lib/navigation';
 import { ACCOUNT_SIGN_IN_PATH } from '../../lib/sign-in';
 import { SOCIAL_PROVIDERS } from '../../lib/social-providers';
@@ -142,10 +143,12 @@ const ConfirmIdentity = ({
   const [asking, setAsking] = useState(false);
   const [restarted, setRestarted] = useState<string>();
   const [signingIn, setSigningIn] = useState<ProviderId | null>(null);
+  const userId = useSession().data?.user.id;
   const linked = SOCIAL_PROVIDERS.filter((provider) => ways.providers.includes(provider.id));
 
   const viaProvider = async (providerId: ProviderId): Promise<string | undefined> => {
     setSigningIn(providerId);
+    if (userId) rememberCheckedAccount(userId);
     // A dropped connection throws rather than answering `error`; both say so.
     const { error } = await settled(
       signIn.social({ provider: providerId, callbackURL: returnTo ?? ACCOUNT_SIGN_IN_PATH }),

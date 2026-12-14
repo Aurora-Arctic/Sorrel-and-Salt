@@ -20,6 +20,7 @@ import { providersToPass } from '@/lib/configured-providers';
 import { getMe } from '@/modules/identity';
 import type { SignInPageProps } from './types';
 import PageWithNav from '@/components/PageWithNav';
+import ReturnedAccountNotice from '@/components/ConfirmIdentity/returned-account-notice';
 import PanelSection from '@/components/PanelSection';
 import { PendingLink } from '@/lib/navigation';
 
@@ -44,6 +45,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   return (
     <PageWithNav as="div" headless>
       <PageNav label="On This Page" entries={SIGN_IN_NAV} />
+      <ReturnedAccountNotice userId={session.userId} />
       <PanelSection
         id="sign-in-methods"
         title="Sign-In Methods"
