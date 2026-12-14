@@ -68,7 +68,7 @@ const PasswordSection = ({ hasPassword, ways }: PasswordSectionProps): ReactElem
       refresh();
     },
     onError: (failure) => {
-      // Only the server knows the sign-in is over a day old; the check passed, the next request is sent.
+      // Only the server can tell the sign-in is over a day old; once the check passes, onConfirmed sends the password again.
       if (ways && readGraphqlFailureCode(failure) === 'SESSION_NOT_FRESH') {
         setChecking(true);
         return;

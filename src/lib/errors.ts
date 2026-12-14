@@ -18,11 +18,9 @@ export class SecondFactorRequired extends Forbidden {
   }
 }
 
-/** Extends `Forbidden`, so every refusal check still catches it; the page reads its own code to open the sign-in check. */
+/** Extends `Forbidden` so existing refusal checks still catch it; its own code lets the page open the check. */
 export class SessionNotFresh extends Forbidden {
-  constructor(
-    message = 'Adding a password needs a recent sign-in. Sign out and sign in again, then set your password.',
-  ) {
+  constructor(message: string) {
     super(message);
     this.name = 'SessionNotFresh';
   }

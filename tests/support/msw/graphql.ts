@@ -84,7 +84,7 @@ function thrownFor({
     case 'SECOND_FACTOR_REQUIRED':
       return new SecondFactorRequired(message);
     case 'SESSION_NOT_FRESH':
-      return new SessionNotFresh(message);
+      return new SessionNotFresh(message ?? 'An old sign-in.');
     case 'FORBIDDEN':
       return new Forbidden(message);
     case 'IN_USE':
