@@ -49,6 +49,7 @@ const UserDetail = ({
   timeouts,
   pauses,
   canImpersonate = false,
+  stagingHref,
   changesPaused = false,
 }: UserDetailProps): ReactElement => (
   <div className="user-detail">
@@ -174,6 +175,13 @@ const UserDetail = ({
       <section aria-label="Site Access" className="user-detail__section">
         <AccessPausePanel userId={user.id} name={user.name} pauses={pauses} />
       </section>
+    )}
+    {stagingHref && (
+      <div className="user-detail__actions">
+        <a className="btn btn--quiet" href={stagingHref}>
+          Open on Staging
+        </a>
+      </div>
     )}
     {/* Not on an admin: the endpoint refuses one. */}
     {canImpersonate && user.role !== 'admin' && <ImpersonateAction user={user} />}

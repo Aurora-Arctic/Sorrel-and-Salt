@@ -36,6 +36,8 @@ export interface UserDialogProps {
   /** What the address opens; none when it opens nothing, or while a press's is on its way. */
   opened?: OpenedUser;
   canImpersonate: boolean;
+  /** The same user on staging, set on production only (`stagingUserHref`). */
+  stagingHref?: string;
   changesPaused: boolean;
   /** The modal place it shows in, where the page has another modal; unnamed on the Users page. */
   place?: string;

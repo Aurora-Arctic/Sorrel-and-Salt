@@ -12,6 +12,7 @@ export default function UserDialog({
   closeHref,
   opened,
   canImpersonate,
+  stagingHref,
   changesPaused,
   place,
 }: UserDialogProps): ReactElement {
@@ -31,6 +32,7 @@ export default function UserDialog({
               timeouts={opened.timeouts}
               pauses={opened.pauses}
               canImpersonate={canImpersonate}
+              stagingHref={stagingHref}
               changesPaused={changesPaused}
             />
           ),

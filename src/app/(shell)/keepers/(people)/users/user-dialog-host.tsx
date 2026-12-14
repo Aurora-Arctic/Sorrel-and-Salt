@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { impersonationEnabled } from '@/lib/impersonation';
+import { stagingUserHref } from '@/lib/staging-link';
 import { changesLocked } from '@/components/UserList/lock';
 import UserDialog from './user-dialog';
 import type { UserDialogHostProps } from './types';
@@ -18,6 +19,7 @@ export default function UserDialogHost({
       closeHref={closeHref}
       opened={opened}
       canImpersonate={impersonationEnabled()}
+      stagingHref={opened && stagingUserHref(opened.user.id)}
       changesPaused={Boolean(adminChanges && changesLocked(adminChanges))}
     />
   );
