@@ -16,6 +16,7 @@ const PasswordField = ({
   onChange,
   purpose,
   error,
+  note,
   name,
   required,
 }: PasswordFieldProps): ReactElement => {
@@ -27,6 +28,7 @@ const PasswordField = ({
   const { aria, ...field } = fieldDescription({
     id,
     error,
+    note,
     hint: purpose === 'new' ? PASSWORD_RULES : undefined,
     describedBy: metered ? meterId : undefined,
   });
@@ -36,6 +38,7 @@ const PasswordField = ({
       label={label}
       required={required}
       hint={purpose === 'new' ? PASSWORD_RULES : undefined}
+      note={note}
       {...field}
       after={metered ? <StrengthMeter password={value} id={meterId} /> : undefined}
     >

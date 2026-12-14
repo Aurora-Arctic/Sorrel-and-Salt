@@ -9,7 +9,7 @@ export interface SignInWays {
   password: boolean;
   /** The providers linked to the account, not every provider the site offers. */
   providers: readonly ProviderId[];
-  /** Whether the account has two-factor on; absent means off. */
+  /** Whether the account has two-factor on; absent means off, as the page never leaves it out. */
   twoFactor?: boolean;
 }
 
