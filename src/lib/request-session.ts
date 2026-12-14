@@ -29,7 +29,7 @@ import type { AccountPasskey, AgreedVersion, LinkedAccount } from './types';
 // Where the request becomes a service-level `Session`; a service never calls it
 // (claude-docs/auth/route-protection.md, "Route protection").
 
-/** The window is Better Auth's resolved `freshAge` (pinned in tests/lib/auth.test.ts); 0 turns the check off, as there. */
+/** The window is Better Auth's resolved `freshAge`, its one-day default as `auth.ts` sets none; 0 turns the check off. */
 async function isFresh(createdAt: Date | string): Promise<boolean> {
   return isFreshSession(createdAt, (await auth.$context).sessionConfig.freshAge);
 }
