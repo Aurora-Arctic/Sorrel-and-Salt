@@ -337,8 +337,8 @@ branch, `main`; until a release carries it there, the Run button is absent
   (the target), `DATABASE_URL_PRODUCTION` (only to compare),
   `TEST_KEEPER_EMAIL`, `TEST_KEEPER_PASSWORD` and `TEST_KEEPER_TOTP_SECRET`, and
   `BETTER_AUTH_SECRET_PREVIEW` as `BETTER_AUTH_SECRET` (`claude-docs/secrets.md`).
-  The authenticator key is encrypted under that sign-in secret, so run the clean
-  again after it is rotated.
+  The authenticator key is encrypted as version 1 under that sign-in secret
+  (`claude-docs/secrets.md`).
 - **It refuses production.** The script compares Neon endpoint ids (the first
   host label, lower-cased, without `-pooler`, as `migrate.yml` reads one) and
   stops when they match, or when either address is unset or unreadable. It

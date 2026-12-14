@@ -83,7 +83,7 @@ Used by `deploy.yml` and `migrate.yml` to drive the Vercel CLI and, on productio
 | `TEST_KEEPER_PASSWORD`          | a long random password you generate and keep in a password manager                                                                                                       |
 | `TEST_KEEPER_TOTP_SECRET`       | the test Keeper's authenticator key: base32, no padding, as an authenticator app takes it; it must decode to plain text, so use letters and digits as the underlying key |
 
-The clean encrypts `TEST_KEEPER_TOTP_SECRET` under staging's current sign-in secret (`BETTER_AUTH_SECRET_PREVIEW`), so after a rotation of that secret the clean must run again.
+The clean encrypts `TEST_KEEPER_TOTP_SECRET` as version 1 under `BETTER_AUTH_SECRET_PREVIEW`. Staging reads it while Preview's version 1 is that value, which a rotation keeps ([`auth/config.md`](auth/config.md), "Rotating the secret"). The Keeper's row is a `$ba$1$` value, so retiring Preview's version 1 makes the Keeper's authenticator unreadable, and running the clean again does not repair it.
 
 ## How to set each row
 
