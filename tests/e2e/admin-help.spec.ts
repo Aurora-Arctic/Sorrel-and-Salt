@@ -286,6 +286,60 @@ test('a keeper edits a screenshot’s alt text in the body, and the save stores 
   expect(stored).toContain('After the screenshot.');
 });
 
+// Slate selects a void on every click inside it and moves focus to the editor, so a second click or a click back into the
+// field must leave the field focused and take what is typed.
+test('a keeper’s second click in a screenshot’s alt text keeps focus there', async ({ page }) => {
+  const { userId } = await signInAs(
+    page,
+    'a-keeper-screenshot-refocus@admin-help.test',
+    ['discord'],
+    'admin',
+  );
+  const title = `${SHOT_GUIDE} Refocus`;
+  await withE2eSql((sql) =>
+    insertHelpArticle(
+      sql,
+      {
+        kind: 'guide',
+        audience: 'public',
+        title,
+        slug: slugify(title),
+        body: `Before.\n\n![${SHOT_ALT}](/help/screens/spell-builder.png "The builder.")\n\nAfter.`,
+      },
+      userId,
+    ),
+  );
+  await openEdit(page, title);
+  const body = page.getByRole('main').getByRole('textbox', { name: 'Body', exact: true });
+  const altField = body.getByRole('textbox', { name: /alt text/i });
+  await expect(altField).toHaveValue(SHOT_ALT);
+
+  await altField.click();
+  await expect(altField).toBeFocused();
+  await altField.press('End');
+  await page.keyboard.type(' one');
+  await expect(altField).toHaveValue(`${SHOT_ALT} one`);
+
+  // Second click, inside the field while it holds focus.
+  await altField.click({ position: { x: 5, y: 5 } });
+  await expect(altField).toBeFocused();
+  await altField.press('End');
+  await page.keyboard.type(' two');
+  await expect(altField).toBeFocused();
+  await expect(altField).toHaveValue(`${SHOT_ALT} one two`);
+
+  // Out to the text above and back in.
+  await body.getByText('Before.').click();
+  await expect(altField).not.toBeFocused();
+  await altField.click();
+  await expect(altField).toBeFocused();
+  await altField.press('End');
+  await page.keyboard.type(' three');
+  await expect(altField).toBeFocused();
+  await expect(altField).toHaveValue(`${SHOT_ALT} one two three`);
+  await expect(body.getByText(' three', { exact: false }).first()).toBeVisible();
+});
+
 // Why each could have reached it: the curator opens Support under the same Keepers layout, the practitioner opens
 // their own coven, the observer their account, and every one is signed in.
 test('a curator, a practitioner and an observer get the styled not-authorized page', async ({
