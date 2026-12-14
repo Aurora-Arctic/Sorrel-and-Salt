@@ -11,9 +11,9 @@ branch: it takes no connection string and counts nothing against the project's
 branch limit. Restoring one writes its data back into a branch in a single call,
 and that branch keeps its connection string. Neon takes snapshots of root branches
 only, so `main` can be snapshotted and `staging`, a child of `main`, cannot.
+
 **What happens automatically.** `migrate.yml` takes one snapshot on a production
-**What happens automatically.** `migrate.yml` does one thing on a production
-deploy. Preview (`staging`, hotfix) migrations do not; those databases are
+deploy. Preview (`staging`, hotfix) migrations take none; those databases are
 already disposable
 ([`data.md`, "Neon branch strategy: persistent staging vs. ephemeral hotfix branches"](../design-decisions/data.md#neon-branch-strategy-persistent-staging-vs-ephemeral-hotfix-branches)).
 
