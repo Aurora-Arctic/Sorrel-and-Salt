@@ -30,6 +30,12 @@ so one mis-scoped Vercel variable is not the whole defence.
   Protection, and `ENABLE_IMPERSONATION` is set on the Preview environment.
 - The variable's row, and the rule that it is never set on Production, are in
   [`secrets.md`](../secrets.md).
+- **Production never impersonates; it links to staging instead.** To see what a production user sees, a keeper
+  opens that user's panel on Keepers → Users, Support or Card Sign-Ups and presses Open on Staging. The link
+  goes to the same user's panel on staging, whose copy keeps every user's id, and a keeper impersonates from
+  there. It shows only on production with `STAGING_ORIGIN` set (`stagingUserHref()` in `src/lib/staging-link.ts`)
+  and stops one click short of Impersonate. If the panel on staging finds no user, staging's copy of production
+  is older than the user; copy production over staging again, then follow the link.
 - A hotfix preview cannot finish an OAuth sign-in, since no provider has its
   address registered, so a keeper signs in there with a password to
   impersonate anyone.

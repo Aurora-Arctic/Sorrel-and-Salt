@@ -44,6 +44,8 @@ export interface UserDetailProps {
    */
   pauses?: AccessPauseEntry[];
   canImpersonate?: boolean;
+  /** The same user on staging, drawn as a link when given; whether there is one is `stagingUserHref`'s to decide. */
+  stagingHref?: string;
   /**
    * Whether keeper changes are locked for the viewing keeper, as the list reads it: the role
    * and creation controls then say why they cannot be used.

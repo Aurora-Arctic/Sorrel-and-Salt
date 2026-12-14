@@ -159,6 +159,7 @@ Two rules shape the file:
 | `<PROVIDER>_CLIENT_ID`, `<PROVIDER>_CLIENT_SECRET` | Google, Discord, Facebook and Microsoft sign-in; both halves register one       | blank                                 |
 | `MICROSOFT_TENANT_ID`                              | The Microsoft tenant; unset means `common`                                      | blank                                 |
 | `ENABLE_IMPERSONATION`                             | `true` lets a keeper act as another user, never on production                   | blank                                 |
+| `STAGING_ORIGIN`                                   | Staging's origin; on production a user panel links to the same user there       | blank                                 |
 | `E2E_PLAIN_SESSION_COOKIE`                         | Set by the e2e servers for a plain-http session cookie                          | blank                                 |
 | `DEV_EXTRA_ORIGIN`                                 | One extra origin `next dev` answers at, for review from another device          | blank                                 |
 | `DEBUG_SQL`                                        | `1` prints every statement                                                      | blank                                 |
