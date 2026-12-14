@@ -22,7 +22,7 @@ already disposable
   migrations are about to run. The snapshot expires after 30 days. A rerun on the
   same commit finds the snapshot by name and keeps it, because it holds the
   database from before the first attempt migrated it.
-- **The daily schedule** is set once by the operator, not by CI: one backup a day at
+- **The daily schedule** is set once by the operator in the Neon console, not by CI: one backup a day at
   03:00 UTC, each kept 14 days. Neon names these backups itself.
 
 The snapshot step is guarded on `NEON_API_KEY`/`NEON_PROJECT_ID` the same way `deploy.yml`
