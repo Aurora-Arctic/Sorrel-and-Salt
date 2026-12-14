@@ -1,40 +1,70 @@
-// CodeQL's SARIF into the summary, details and outcome of the Security
-// workflow's PR comment, and the full alert list into the file the comment's
-// Output block tails. On a pull request CodeQL reports only the alerts on the
-// changed lines, so every alert here is one the PR brought in or touched.
+// Code scanning's open alerts for a pull request's merge ref, kept to the lines
+// the pull request changed, into the summary, details and outcome of the
+// Security workflow's PR comment, and the full alert list into the file the
+// comment's Output block tails. The analysis' SARIF file is not used: it holds
+// every result in the repository and cannot tell a dismissed alert, which
+// only GitHub knows.
 import fs from 'node:fs';
 import { formatFailures } from './lib/failure-list.mjs';
 import { setOutput } from './lib/github-output.mjs';
 
-const SARIF_PATH = process.env.CODEQL_SARIF || '../results/javascript.sarif';
+const ALERTS_PATH = process.env.CODEQL_ALERTS || 'codeql-api-alerts.json';
+const FILES_PATH = process.env.PR_FILES || 'pr-files.json';
 const LIST_PATH = process.env.CODEQL_LIST || 'codeql-alerts.txt';
 
-if (!fs.existsSync(SARIF_PATH)) {
-  fs.writeFileSync(LIST_PATH, `CodeQL wrote no SARIF file at ${SARIF_PATH}.\n`);
-  setOutput('summary', 'No results: CodeQL wrote no SARIF file.');
+// `gh api --paginate --slurp` writes an array of pages.
+const readPages = (path) => JSON.parse(fs.readFileSync(path, 'utf8')).flat();
+
+if (!fs.existsSync(ALERTS_PATH) || !fs.existsSync(FILES_PATH)) {
+  fs.writeFileSync(
+    LIST_PATH,
+    `No code scanning alerts were read from ${ALERTS_PATH}, or files from ${FILES_PATH}.\n`,
+  );
+  setOutput('summary', 'No results: the code scanning alerts could not be read.');
   setOutput('details', '');
   setOutput('outcome', 'failure');
   process.exit(0);
 }
 
-const sarif = JSON.parse(fs.readFileSync(SARIF_PATH, 'utf8'));
-const alerts = [];
-for (const run of sarif.runs ?? []) {
-  const ruleLevels = new Map(
-    (run.tool?.driver?.rules ?? []).map((rule) => [rule.id, rule.defaultConfiguration?.level]),
-  );
-  for (const result of run.results ?? []) {
-    // A suppressed alert was dismissed in the source and is not the PR's to fix.
-    if (result.suppressions?.length) continue;
-    const ruleId = result.ruleId ?? result.rule?.id ?? 'unknown rule';
-    const location = result.locations?.[0]?.physicalLocation;
-    const line = location?.region?.startLine;
-    alerts.push({
-      where: `${location?.artifactLocation?.uri ?? 'unknown file'}${line ? `:${line}` : ''}`,
-      rule: `${ruleId} (${result.level ?? ruleLevels.get(ruleId) ?? 'warning'})`,
-      message: (result.message?.text ?? '').split('\n')[0],
-    });
+// The new-file line numbers each file's patch adds. A file with no patch
+// (too large or binary) is `null`: GitHub gave no lines, so all count.
+const addedLines = new Map();
+for (const { filename, patch } of readPages(FILES_PATH)) {
+  if (patch === undefined) {
+    addedLines.set(filename, null);
+    continue;
   }
+  const added = new Set();
+  let line = 0;
+  for (const text of patch.split('\n')) {
+    const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(text);
+    if (hunk) line = Number(hunk[1]);
+    else if (text.startsWith('+')) added.add(line++);
+    else if (!text.startsWith('-') && !text.startsWith('\\')) line++;
+  }
+  addedLines.set(filename, added);
+}
+
+const onChangedLines = (path, start, end) => {
+  if (!addedLines.has(path)) return false;
+  const added = addedLines.get(path);
+  if (added === null) return true;
+  for (let line = start; line <= end; line++) if (added.has(line)) return true;
+  return false;
+};
+
+const alerts = [];
+for (const alert of readPages(ALERTS_PATH)) {
+  if (alert.state !== 'open') continue;
+  const location = alert.most_recent_instance?.location;
+  const start = location?.start_line;
+  if (!location?.path || !onChangedLines(location.path, start, location.end_line ?? start))
+    continue;
+  alerts.push({
+    where: `${location.path}${start ? `:${start}` : ''}`,
+    rule: `${alert.rule?.id ?? 'unknown rule'} (${alert.rule?.severity ?? 'warning'})`,
+    message: (alert.most_recent_instance?.message?.text ?? '').split('\n')[0],
+  });
 }
 
 fs.writeFileSync(

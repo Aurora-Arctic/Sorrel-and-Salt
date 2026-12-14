@@ -66,7 +66,7 @@ jobs:
   # CodeQL reads the TypeScript and JavaScript without building them and
   # uploads its findings to the repository's code scanning (Security tab). It
   # runs on a PR, on a push to a long-lived branch, and weekly. On a PR it also
-  # comments the alerts on the changed lines.
+  # comments the open alerts on the changed lines.
   codeql:
     runs-on: ubuntu-26.04
     permissions:
@@ -90,10 +90,27 @@ jobs:
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: /language:javascript-typescript
-          output: ${{ runner.temp }}/codeql-results
 
-      # A fork's token cannot write a comment, so only a PR from this
-      # repository gets one.
+      # The analysis step waits for GitHub to process the upload, so the alert
+      # list for the merge ref is current. The SARIF file is not used: it lists
+      # every result, dismissed ones included. A fork's token cannot write a
+      # comment, so only a PR from this repository gets one.
+      - name: Read the open alerts and the changed files
+        if: >-
+          !cancelled() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/code-scanning/alerts?ref=refs/pull/$PR_NUMBER/merge&state=open&per_page=100" \
+            > "$RUNNER_TEMP/codeql-api-alerts.json"
+          gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" \
+            > "$RUNNER_TEMP/pr-files.json"
+
       - name: Summarize the alerts
         id: summary
         if: >-
@@ -101,7 +118,8 @@ jobs:
           github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: true
         env:
-          CODEQL_SARIF: ${{ runner.temp }}/codeql-results/javascript.sarif
+          CODEQL_ALERTS: ${{ runner.temp }}/codeql-api-alerts.json
+          PR_FILES: ${{ runner.temp }}/pr-files.json
           CODEQL_LIST: ${{ runner.temp }}/codeql-alerts.txt
         run: node .github/scripts/summarize-codeql.mjs
 

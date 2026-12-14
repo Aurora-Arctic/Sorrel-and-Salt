@@ -35,6 +35,21 @@ describe("the CodeQL job's PR comment", () => {
     }
   });
 
+  it('reads the open alerts for the merge ref and the PR files before summarising', () => {
+    const fetch = steps.find((step) => step.run?.includes('code-scanning/alerts'));
+    const run = String(fetch?.run);
+
+    // Precondition: the fetch is its own step, before the summary.
+    expect(fetch).toBeDefined();
+    expect(steps.indexOf(fetch as Step)).toBeLessThan(steps.indexOf(summary as Step));
+    expect(run).toContain('refs/pull/');
+    expect(run).toContain('state=open');
+    expect(run).toContain('/files');
+    expect(fetch?.env?.GH_TOKEN).toBe('${{ github.token }}');
+    expect(String(fetch?.if)).toContain(SAME_REPO);
+    expect(fetch?.['continue-on-error']).toBe(true);
+  });
+
   it('has pull-requests: write on the codeql job alone', () => {
     expect(codeql.permissions?.['pull-requests']).toBe('write');
     expect(SECURITY.jobs.secrets.permissions?.['pull-requests']).toBeUndefined();
