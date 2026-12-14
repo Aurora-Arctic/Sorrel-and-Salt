@@ -37,7 +37,7 @@ import {
   type PlateLeafProps,
   useEditorSelector,
 } from 'platejs/react';
-import { Children, type ReactElement, type RefObject, useEffect, useRef } from 'react';
+import { Children, type ReactElement, type RefObject, useEffect, useRef, useState } from 'react';
 import remarkGfm from 'remark-gfm';
 import { PlainTextField } from '../Field/plain-text-field';
 import TableFrame from '../TableFrame';
@@ -164,10 +164,18 @@ function useKeepFocusFromSlate(frame: RefObject<HTMLElement | null>): void {
     const keep = (event: Event) => event.stopPropagation();
     element?.addEventListener('click', keep);
     element?.addEventListener('mousedown', keep);
+    // The form's document-level undo handler would swallow the chord; the field's own undo should run.
+    const keepUndo = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && ['z', 'y'].includes(event.key.toLowerCase())) {
+        event.stopPropagation();
+      }
+    };
+    element?.addEventListener('keydown', keepUndo);
     return () => {
       document.removeEventListener('selectionchange', stop, true);
       element?.removeEventListener('click', keep);
       element?.removeEventListener('mousedown', keep);
+      element?.removeEventListener('keydown', keepUndo);
     };
   }, [frame]);
 }
@@ -184,7 +192,10 @@ function Screenshot(
   }>,
 ): ReactElement {
   const { url, caption, title } = props.element;
-  const alt = (caption ?? []).map((part) => part.text).join('');
+  const saved = (caption ?? []).map((part) => part.text).join('');
+  // Held here, since Slate hands the new text back a render late and React would reset the field, wiping its undo.
+  const [typed, setTyped] = useState(saved);
+  const alt = typed;
   const frame = useRef<HTMLElement>(null);
   useKeepFocusFromSlate(frame);
   return (
@@ -195,9 +206,10 @@ function Screenshot(
           name="alt-text"
           label="Alt Text"
           value={alt}
-          onChange={(value) =>
-            props.editor.tf.setNodes({ caption: [{ text: value }] }, { at: props.path })
-          }
+          onChange={(value) => {
+            setTyped(value);
+            props.editor.tf.setNodes({ caption: [{ text: value }] }, { at: props.path });
+          }}
         />
       </figure>
       {props.children}
