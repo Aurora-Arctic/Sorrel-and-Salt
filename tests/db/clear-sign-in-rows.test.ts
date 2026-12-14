@@ -9,6 +9,7 @@ import {
   clearSignInRows,
 } from '../../scripts/clear-sign-in-rows';
 import { hashPassword, verifyPassword } from 'better-auth/crypto';
+import { base32 } from '@better-auth/utils/base32';
 
 import { SIGNED_OUT_SENDER_ID } from '../../src/lib/support-sender';
 import { A, B, C, D, E, F } from '../support/as-user';
@@ -17,8 +18,9 @@ import { useTestDatabase } from '../support/db/database';
 import { insertPasskey } from '../support/db/insert-passkey';
 import { insertSupportRequest } from '../support/db/insert-support-request';
 import { insertWorkspace } from '../support/db/insert-workspace';
-import { PROVIDER_CREDENTIALS } from '../support/oauth';
+import { PROVIDER_CREDENTIALS, cookieHeader } from '../support/oauth';
 import { post, pwnedRange } from '../support/password';
+import { totpCode, wrongTotpCode } from '../support/two-factor';
 import type { AuthInstance } from '../support/types';
 
 // The clean that empties a database copy's sign-in rows and adds a test Keeper (claude-docs/design-decisions/auth.md,
@@ -30,13 +32,24 @@ vi.stubEnv('MAIL_TRANSPORT', '');
 const PASSWORD = 'Testwort keeps the staging gate';
 const ROTATED = 'Testwort guards the second gate';
 
+// The copy's sign-in secret, which the auth module below runs under too, so it reads what the clean encrypts.
+const SIGN_IN_SECRET = 'testwort-copy-sign-in-secret-0123456789abcdef0123456789';
+// Authenticator keys as an app takes them: base32 without padding. ASCII underneath, so `totpCode` can read them.
+const TOTP_SECRET = base32.encode('Testwort keeper key!', { padding: false });
+const ROTATED_TOTP_SECRET = base32.encode('Testwort second key!', { padding: false });
+const authenticator = (secret: string) => `otpauth://totp/Testwort?secret=${secret}`;
+
 // The database is cloned once per file, so each test names a Keeper of its own and no earlier clean's Keeper is in
 // its counts.
 let keeperNumber = 0;
-let KEEPER = { email: '', password: PASSWORD };
+let KEEPER = { email: '', password: PASSWORD, totpSecret: TOTP_SECRET };
 beforeEach(() => {
   keeperNumber += 1;
-  KEEPER = { email: `test-keeper-${keeperNumber}@clear-sign-in-rows.test`, password: PASSWORD };
+  KEEPER = {
+    email: `test-keeper-${keeperNumber}@clear-sign-in-rows.test`,
+    password: PASSWORD,
+    totpSecret: TOTP_SECRET,
+  };
 });
 
 // `.invalid` never resolves: production's address is compared, never dialled.
@@ -61,8 +74,16 @@ afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
 let auth: AuthInstance;
+let requestSession: typeof import('@/lib/request-session');
 beforeAll(async () => {
-  auth = await importAuth(PROVIDER_CREDENTIALS);
+  // An empty list leaves the one secret as version 1, as on a copy that is not mid-rotation.
+  auth = await importAuth({
+    ...PROVIDER_CREDENTIALS,
+    BETTER_AUTH_SECRET: SIGN_IN_SECRET,
+    BETTER_AUTH_SECRETS: '',
+  });
+  // From the registry the auth import just filled, so it reads sessions through that auth.
+  requestSession = await import('@/lib/request-session');
 });
 
 /** This test database's address, which `db-runner.ts` points DATABASE_URL at. */
@@ -80,8 +101,23 @@ function pooledSpellingOf(url: string): string {
   return parsed.toString();
 }
 
-const clean = (password = KEEPER.password, productionUrl = ELSEWHERE) =>
-  clearSignInRows({ databaseUrl: target(), productionUrl, keeper: { ...KEEPER, password } });
+const clean = ({
+  password = KEEPER.password,
+  productionUrl = ELSEWHERE,
+  totpSecret = KEEPER.totpSecret,
+  signInSecret = SIGN_IN_SECRET,
+}: {
+  password?: string;
+  productionUrl?: string;
+  totpSecret?: string;
+  signInSecret?: string;
+} = {}) =>
+  clearSignInRows({
+    databaseUrl: target(),
+    productionUrl,
+    signInSecret,
+    keeper: { ...KEEPER, password, totpSecret },
+  });
 
 /** One row in every table the clean empties, a provider account carrying all three tokens, and two-factor on. */
 async function seedSignInRows(): Promise<{ accountId: string }> {
@@ -219,7 +255,7 @@ async function credentialHashOf(userId: string): Promise<string> {
 }
 
 describe('clearing the sign-in rows', () => {
-  it('empties every listed table, nulls the provider tokens and turns two-factor off', async () => {
+  it('empties every listed table, nulls the provider tokens and turns two-factor off, but for the test Keeper’s authenticator', async () => {
     const { accountId } = await seedSignInRows();
 
     // Preconditions: every listed table holds a row and A has two-factor on, so an empty table afterwards was emptied.
@@ -231,17 +267,19 @@ describe('clearing the sign-in rows', () => {
 
     await clean();
 
-    for (const [table, count] of Object.entries(await countsOf(SIGN_IN_ROWS.emptied))) {
-      expect(count, table).toBe(0);
+    const [keeper] = await keeperRows();
+    const left = await countsOf(SIGN_IN_ROWS.emptied);
+    for (const [table, count] of Object.entries(left)) {
+      if (table !== 'two_factors') expect(count, table).toBe(0);
     }
+    const factors = await sql<{ user_id: string }[]>`select user_id from two_factors`;
+    expect(factors.map(({ user_id }) => user_id)).toEqual([keeper.id]);
     const [tokens] = await sql`
       select access_token, refresh_token, id_token from accounts where id = ${accountId}
     `;
     expect(tokens).toEqual({ access_token: null, refresh_token: null, id_token: null });
-    const [{ enabled }] = await sql<{ enabled: number }[]>`
-      select count(*)::int as enabled from users where two_factor_enabled
-    `;
-    expect(enabled).toBe(0);
+    const enabled = await sql<{ id: string }[]>`select id from users where two_factor_enabled`;
+    expect(enabled.map(({ id }) => id)).toEqual([keeper.id]);
   });
 
   it('keeps the people, the covens, the seats and what an account says besides its tokens', async () => {
@@ -485,7 +523,7 @@ describe('refusing production', () => {
     const before = await countsOf(SIGN_IN_ROWS.emptied);
     const held = await addressesAndPasswords();
 
-    await expect(clean(KEEPER.password, production(target()))).rejects.toThrow(CleanRefused);
+    await expect(clean({ productionUrl: production(target()) })).rejects.toThrow(CleanRefused);
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
     expect(await addressesAndPasswords()).toEqual(held);
@@ -506,7 +544,12 @@ describe('refusing production', () => {
     const before = await countsOf(SIGN_IN_ROWS.emptied);
 
     await expect(
-      clearSignInRows({ databaseUrl: target(), productionUrl: production, keeper: KEEPER }),
+      clearSignInRows({
+        databaseUrl: target(),
+        productionUrl: production,
+        signInSecret: SIGN_IN_SECRET,
+        keeper: KEEPER,
+      }),
     ).rejects.toThrow(CleanRefused);
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
@@ -520,7 +563,7 @@ describe('refusing production', () => {
     await seedSignInRows();
     const before = await countsOf(SIGN_IN_ROWS.emptied);
 
-    await expect(clean('')).rejects.toThrow(CleanRefused);
+    await expect(clean({ password: '' })).rejects.toThrow(CleanRefused);
 
     expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
     expect(await keeperRows()).toEqual([]);
@@ -564,7 +607,33 @@ describe('the run the workflow makes', () => {
     DATABASE_URL_PRODUCTION: production,
     TEST_KEEPER_EMAIL: KEEPER.email,
     TEST_KEEPER_PASSWORD: KEEPER.password,
+    TEST_KEEPER_TOTP_SECRET: KEEPER.totpSecret,
+    BETTER_AUTH_SECRET: SIGN_IN_SECRET,
   });
+
+  it('seeds the Keeper’s authenticator from TEST_KEEPER_TOTP_SECRET under BETTER_AUTH_SECRET', async () => {
+    await clearFromEnvironment(environment(ELSEWHERE));
+
+    const { verify } = await signInWithCode(await totpCode(authenticator(TOTP_SECRET)));
+    expect(verify.status, await verify.clone().text()).toBe(200);
+  });
+
+  it.each(['TEST_KEEPER_TOTP_SECRET', 'BETTER_AUTH_SECRET'] as const)(
+    'refuses and changes nothing when %s is unset',
+    async (name) => {
+      await seedSignInRows();
+      const before = await countsOf(SIGN_IN_ROWS.emptied);
+      const { [name]: _unset, ...rest } = environment(ELSEWHERE);
+
+      await expect(clearFromEnvironment(rest)).rejects.toThrow(CleanRefused);
+
+      expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
+      expect(await keeperRows()).toEqual([]);
+      // The precondition: with the variable set, the same run adds the Keeper.
+      await clearFromEnvironment(environment(ELSEWHERE));
+      expect(await keeperRows()).toHaveLength(1);
+    },
+  );
 
   it('clears the database DATABASE_URL names when DATABASE_URL_PRODUCTION names another', async () => {
     await seedSignInRows();
@@ -613,7 +682,7 @@ describe('the test Keeper', () => {
     await clean();
     const [first] = await keeperRows();
 
-    await clean(ROTATED);
+    await clean({ password: ROTATED });
 
     const keepers = await keeperRows();
     expect(keepers).toHaveLength(1);
@@ -625,5 +694,119 @@ describe('the test Keeper', () => {
     expect(count).toBe(1);
     expect((await signIn(ROTATED)).status).toBe(200);
     expect((await signIn(KEEPER.password)).status).not.toBe(200);
+  });
+});
+
+/** The Keeper's password step, then `code` at the two-factor step. `cookie` is the session the code earns. */
+async function signInWithCode(code: string) {
+  const password = await signIn(KEEPER.password);
+  expect(password.status, await password.clone().text()).toBe(200);
+  const body = (await password.json()) as { twoFactorRedirect?: boolean };
+  const verify = await post(auth, '/two-factor/verify-totp', { code }, cookieHeader(password));
+  return { body, verify, cookie: cookieHeader(verify) };
+}
+
+async function factorsOf(userId: string): Promise<number> {
+  const [{ count }] = await sql<{ count: number }[]>`
+    select count(*)::int as count from two_factors where user_id = ${userId}
+  `;
+  return count;
+}
+
+describe('the test Keeper’s authenticator', () => {
+  it('is the copy’s one two-factor row, and a code from the key completes the Keeper’s sign-in as a keeper', async () => {
+    await seedSignInRows();
+    // Preconditions: a copied person holds a two-factor row, and the Keeper is not yet in the copy.
+    expect(await factorsOf(A.id)).toBe(1);
+    expect(await keeperRows()).toEqual([]);
+
+    await clean();
+
+    const [keeper] = await keeperRows();
+    const rows = await sql<{ user_id: string; secret: string }[]>`
+      select user_id, secret from two_factors
+    `;
+    expect(rows.map(({ user_id }) => user_id)).toEqual([keeper.id]);
+    expect(rows[0].secret).not.toContain(TOTP_SECRET);
+    const [{ two_factor_enabled }] = await sql`
+      select two_factor_enabled from users where id = ${keeper.id}
+    `;
+    expect(two_factor_enabled).toBe(true);
+
+    // A code from another key is refused, so the code below is accepted for the key it was made from.
+    const wrong = await signInWithCode(await wrongTotpCode(authenticator(TOTP_SECRET)));
+    expect(wrong.body).toMatchObject({ twoFactorRedirect: true });
+    expect(wrong.verify.status).not.toBe(200);
+
+    const { body, verify, cookie } = await signInWithCode(
+      await totpCode(authenticator(TOTP_SECRET)),
+    );
+    expect(body).toMatchObject({ twoFactorRedirect: true });
+    expect(verify.status, await verify.clone().text()).toBe(200);
+    const session = await requestSession.sessionFromHeaders(new Headers({ cookie }));
+    expect(session).toMatchObject({ userId: keeper.id, role: 'admin' });
+    expect(session?.awaitingSecondFactor).toBeUndefined();
+
+    // The precondition for `admin` meaning anything: with two-factor off, the same Keeper reads as a user.
+    await sql`update users set two_factor_enabled = false where id = ${keeper.id}`;
+    const unguarded = await signIn(KEEPER.password);
+    expect(unguarded.status).toBe(200);
+    expect(
+      await requestSession.sessionFromHeaders(new Headers({ cookie: cookieHeader(unguarded) })),
+    ).toMatchObject({ role: 'user', awaitingSecondFactor: 'admin' });
+  });
+
+  it('is not duplicated by a second run, which takes the key the secret holds now', async () => {
+    await clean();
+    const [keeper] = await keeperRows();
+    expect(await factorsOf(keeper.id)).toBe(1);
+
+    await clean({ totpSecret: ROTATED_TOTP_SECRET });
+
+    expect(await factorsOf(keeper.id)).toBe(1);
+    expect(await countOf('two_factors')).toBe(1);
+    const { verify } = await signInWithCode(await totpCode(authenticator(ROTATED_TOTP_SECRET)));
+    expect(verify.status, await verify.clone().text()).toBe(200);
+  });
+
+  it.each([
+    ['the authenticator key is empty', { totpSecret: '' }],
+    ['the sign-in secret is empty', { signInSecret: '' }],
+  ])('refuses and changes nothing when %s', async (_name, missing) => {
+    await seedSignInRows();
+    await seedAddressesAndPasswords();
+    const before = await countsOf(SIGN_IN_ROWS.emptied);
+    const held = await addressesAndPasswords();
+
+    await expect(clean(missing)).rejects.toThrow(CleanRefused);
+
+    expect(await countsOf(SIGN_IN_ROWS.emptied)).toEqual(before);
+    expect(await addressesAndPasswords()).toEqual(held);
+    expect(await keeperRows()).toEqual([]);
+    // The precondition: with both given, the same call adds the Keeper and their authenticator.
+    await clean();
+    const [keeper] = await keeperRows();
+    expect(await factorsOf(keeper.id)).toBe(1);
+  });
+
+  it('prints neither the key nor the sign-in secret', async () => {
+    const printed: string[] = [];
+    const record = (...parts: unknown[]) => {
+      printed.push(parts.map(String).join(' '));
+    };
+    const log = vi.spyOn(console, 'log').mockImplementation(record);
+    const error = vi.spyOn(console, 'error').mockImplementation(record);
+    try {
+      await clean();
+    } finally {
+      log.mockRestore();
+      error.mockRestore();
+    }
+
+    // The precondition: the clean printed its counts, the authenticator row it added among them.
+    expect(printed).toContain('after two_factors: 1');
+    expect(
+      printed.filter((line) => line.includes(TOTP_SECRET) || line.includes(SIGN_IN_SECRET)),
+    ).toEqual([]);
   });
 });

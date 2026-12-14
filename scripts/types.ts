@@ -61,10 +61,14 @@ export interface SignInRows {
 export interface TestKeeper {
   email: string;
   password: string;
+  /** The authenticator key as an app takes it: base32, no padding. */
+  totpSecret: string;
 }
 
 export interface ClearSignInRowsOptions {
   databaseUrl: string;
   productionUrl: string | undefined;
+  /** The copy's sign-in secret, which encrypts the Keeper's authenticator key as the app reads it. */
+  signInSecret: string;
   keeper: TestKeeper;
 }
