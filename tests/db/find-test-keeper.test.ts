@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import { base32 } from '@better-auth/utils/base32';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import postgres from 'postgres';
 
@@ -111,7 +112,12 @@ describe('findTestKeeper against a database', () => {
       await clearSignInRows({
         databaseUrl: process.env.DATABASE_URL as string,
         productionUrl: ELSEWHERE,
-        keeper: { email: EMAIL, password: 'Testwort keeps the staging gate' },
+        signInSecret: 'testwort-copy-sign-in-secret-0123456789abcdef0123456789',
+        keeper: {
+          email: EMAIL,
+          password: 'Testwort keeps the staging gate',
+          totpSecret: base32.encode('Testwort keeper key!', { padding: false }),
+        },
       });
 
       expect(await find()).toBe(true);
