@@ -76,12 +76,19 @@ const PERMANENT: NeonBranch[] = [
   { id: 'br-staging-1', name: 'staging', default: false, parent_id: 'br-main-0' },
 ];
 
-// Neon's API as the stub answers it: the branch list from the fake Neon's file, and a plain answer to
-// a PATCH or a DELETE. Anything else is refused, as Neon refuses an unknown path.
+// Neon's API as the stub answers it: the branch list from the fake Neon's file, a DELETE taking its
+// branch out of that file, and a plain answer to a PATCH. Anything else is refused, as Neon refuses an
+// unknown path.
 const STUB_CURL = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_CURL_CALLS"
 case " $* " in
-  *" PATCH "*|*"=PATCH "*|*" DELETE "*|*"=DELETE "*)
+  *" DELETE "*|*"=DELETE "*)
+    id=$(grep -oE '/branches/[^/[:space:]"?]+' <<< "$*" | head -n 1)
+    id=\${id#/branches/}
+    jq --arg id "$id" '.branches |= map(select(.id != $id))' "$STUB_NEON" > "$STUB_NEON.tmp"
+    mv "$STUB_NEON.tmp" "$STUB_NEON"
+    printf '{"branch":{}}' ;;
+  *" PATCH "*|*"=PATCH "*)
     printf '{"branch":{}}' ;;
   *"/projects/$STUB_PROJECT/branches"*)
     cat "$STUB_NEON" ;;
@@ -718,6 +725,20 @@ exec ${fallback} "$@"
     writeFileSync(join(root, 'clean-calls'), '');
   });
 
+  /** The deploy job's other steps that can run once the clean has failed: by `failure()`, or by reading the clean's outcome. */
+  function onFailedClean(clean: Step): string[] {
+    return (loadWorkflow('deploy.yml').jobs.deploy?.steps ?? [])
+      .filter((step) => !step.run?.includes(CLEAN))
+      .filter((step) => {
+        const condition = String(step.if ?? '');
+        return (
+          /\bfailure\s*\(/.test(condition) ||
+          (clean.id !== undefined && condition.includes(`steps.${clean.id}.`))
+        );
+      })
+      .map((step) => step.id ?? step.name ?? '');
+  }
+
   /** A push to the hotfix PR: the migrate job, then the deploy job reading what migrate.yml handed it. */
   async function push(exit = '0') {
     const migrated = await migrate(HOTFIX, PR);
@@ -725,7 +746,7 @@ exec ${fallback} "$@"
     const step = cleanStep();
     const run = await deploy(HOTFIX, PR, SECRETS, {
       migrateOutputs: migrated.outputs,
-      also: [step.id ?? step.name ?? ''],
+      also: [step.id ?? step.name ?? '', ...onFailedClean(step)],
       stubs: CLEAN_STUBS,
       env: { STUB_CLEAN_CALLS: join(root, 'clean-calls'), STUB_CLEAN_EXIT: exit },
     });
@@ -817,6 +838,27 @@ exec ${fallback} "$@"
     expect(cleanCalls()).toHaveLength(1);
     expect(run.result).toBe('failure');
     expect(deployed()).toBe(false);
+  });
+
+  it('deletes a new copy whose clean failed, so the next push makes a fresh one and clears it', async () => {
+    const first = await push('1');
+    const name = creations[0]?.inputs.branch_name;
+
+    // Precondition: the first push made the copy, the deploy job found it there, and its clean failed.
+    expect(first.created).toBe(true);
+    expect(creations[1]).toMatchObject({ inputs: { branch_name: name }, created: false });
+    expect(cleanCalls()).toHaveLength(1);
+    expect(first.run.result).toBe('failure');
+
+    expect(readNeon().filter((branch) => branch.name === name)).toEqual([]);
+
+    creations = [];
+    writeFileSync(join(root, 'clean-calls'), '');
+    const second = await push();
+
+    expect(second.created).toBe(true);
+    expect(second.run.result, second.run.log).toBe('success');
+    expect(cleanCalls()).toHaveLength(1);
   });
 });
 
