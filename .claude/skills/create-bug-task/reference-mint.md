@@ -65,7 +65,7 @@ Run these only after the user has approved the draft (and, for a feature, the mi
 
    Then add the matching summary-table row where the target file has one (`v1/mb.md` does), and run `npx prettier --write` on each file touched so the table stays aligned.
 
-6. **Verify:** `node scripts/task-board.mjs find <ID>` prints the issue with the right milestone, and `status` is `Not Started` (or `null` for a few seconds while Project 1's auto-add or Project 4's _Item added to project_ workflow runs; don't set it by hand). If the entry was edited after the issue was created, run `node scripts/task-board.mjs sync <ID>`.
+6. **Verify:** `node scripts/task-board.mjs find <ID>` prints the issue with the right milestone, and `status` is `Backlog`, which GitHub sets when the issue is created; don't set it by hand. If the entry was edited after the issue was created, run `node scripts/task-board.mjs sync <ID>`.
 7. **Report** the id, the issue link, the files edited and the estimate. Leave the doc edits uncommitted: committing and PRs are a separate, explicit request.
 
 If any step fails, stop and say which step and what already exists (an issue with no entry is the one to flag loudly), and don't retry blindly.

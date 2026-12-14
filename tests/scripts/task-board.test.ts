@@ -20,6 +20,7 @@ vi.mock('node:timers/promises', () => ({ setTimeout: () => Promise.resolve() }))
 const {
   BoardError,
   REPO,
+  STATUSES,
   findMilestone,
   issueEditArgs,
   main,
@@ -186,6 +187,14 @@ describe('planPlacement', () => {
 
 // main(), with the reads answered from these fixtures.
 
+// GitHub's issue status as REST spells it on an issue: `status` is this object, or null when none is set.
+const ISSUE_STATUSES = ['Backlog', 'Todo', 'In progress', 'In review', 'Done', 'Not planned'];
+const rawStatus = (name: string) => ({
+  id: ISSUE_STATUSES.indexOf(name) + 1,
+  name,
+  category: name === 'Backlog' ? 'backlog' : 'planned',
+});
+
 const rawIssue = (
   number: number,
   id: string,
@@ -200,6 +209,7 @@ const rawIssue = (
   html_url: `https://github.com/${REPO}/issues/${number}`,
   milestone: milestoneTitle ? { title: milestoneTitle } : null,
   labels: [{ name: 'tracked' }],
+  status: null as ReturnType<typeof rawStatus> | null,
 });
 
 const rawMilestone = (number: number, title: string, state = 'open') => ({
@@ -217,6 +227,16 @@ let rawMilestones: ReturnType<typeof rawMilestone>[];
 const isWrite = (args: string[]) =>
   args.includes('PATCH') || args.some((arg) => arg.includes('updateProjectV2ItemPosition'));
 const writes = () => calls.filter(isWrite);
+const rawOf = (number: number) => {
+  const found = rawIssues.find((raw) => raw.number === number);
+  if (!found) throw new Error(`no fixture issue #${number}`);
+  return found;
+};
+const setIssueStatus = (number: number, name: string | null) => {
+  rawOf(number).status = name === null ? null : rawStatus(name);
+};
+/** The REST write that sets an issue's status. */
+const statusWrite = (number: number, status: string) => issueEditArgs({ number }, { status });
 
 beforeEach(() => {
   calls.length = 0;
@@ -234,8 +254,15 @@ beforeEach(() => {
     rawMilestone(9, 'Retired — not done', 'closed'),
   ];
   answer = (args) => {
-    if (isWrite(args)) return {};
     const endpoint = args.find((arg) => arg.startsWith('repos/')) ?? '';
+    const single = /\/issues\/(\d+)$/.exec(endpoint);
+    if (isWrite(args)) {
+      // A REST `status` edit sets the issue's status, so a later read sees it, as GitHub's would.
+      const status = args.find((arg) => arg.startsWith('status='))?.slice('status='.length);
+      if (single && status) setIssueStatus(Number(single[1]), status);
+      return {};
+    }
+    if (single) return rawOf(Number(single[1]));
     if (endpoint.includes('/issues?')) return [rawIssues];
     if (endpoint.includes('/milestones?')) return [rawMilestones];
     if (args.some((arg) => arg.includes('projectV2(number'))) {
@@ -313,6 +340,32 @@ describe('main: move', () => {
   });
 });
 
+describe('the status list', () => {
+  it("is GitHub's issue statuses, in order, Backlog first", () => {
+    expect(STATUSES).toEqual(['Backlog', 'In progress', 'In review', 'Done']);
+  });
+});
+
+describe('main: list', () => {
+  it("prints each issue's own status, and an open issue with none as Backlog", async () => {
+    setIssueStatus(10, 'In progress');
+    setIssueStatus(14, 'In review');
+    expect(rawOf(13).status).toBeNull();
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await main(['list']);
+    const listed = JSON.parse(String(log.mock.calls[0][0])) as {
+      number: number;
+      status: unknown;
+    }[];
+    const open = listed.filter((entry) => [10, 13, 14].includes(entry.number));
+    expect(Object.fromEntries(open.map((entry) => [entry.number, entry.status]))).toEqual({
+      10: 'In progress',
+      13: 'Backlog',
+      14: 'In review',
+    });
+  });
+});
+
 const FIELDS = (project: number): Field[] => [
   {
     id: `F${project}-status`,
@@ -322,7 +375,8 @@ const FIELDS = (project: number): Field[] => [
   { id: `F${project}-estimate`, name: 'Estimate' },
   {},
 ];
-const STATUS_NAMES = ['Not Started', 'In Progress', 'In Review', 'Done'];
+// The Project's Status options, renamed to match the issue statuses that sync into them.
+const STATUS_NAMES = ['Backlog', 'In progress', 'In review', 'Done'];
 const PROJECT_IDS: Record<number, string> = { 1: 'P1', 4: 'P4', 9: 'P9' };
 
 /** A `gh api graphql` call as its operation and variables, `-F` ones typed. */
@@ -371,7 +425,7 @@ describe('the Project writes', () => {
       const project = Number(String(variables.projectId).slice(1));
       const number = Number(String(variables.contentId).replace('I_', ''));
       const id = `new${added}`;
-      board.get(number)?.push({ id, project, status: 'Not Started', estimate: null });
+      board.get(number)?.push({ id, project, status: 'Backlog', estimate: null });
       return { data: { addProjectV2ItemById: { item: { id } } } };
     }
     if (operation === 'deleteProjectV2Item') {
@@ -450,13 +504,14 @@ describe('the Project writes', () => {
   const output = () => log.mock.calls.map((call) => String(call[0]));
 
   beforeEach(() => {
-    board = new Map([[13, [{ id: 'i13', project: 1, status: 'Not Started', estimate: null }]]]);
+    board = new Map([[13, [{ id: 'i13', project: 1, status: 'Backlog', estimate: null }]]]);
     fieldsOf = FIELDS;
     editsTakeEffect = true;
     added = 0;
     log = vi.spyOn(console, 'log').mockImplementation(() => {});
     rawIssues.push({ ...rawIssue(20, 'N1.1', 'N · Wave 01'), node_id: 'I_20' } as never);
-    board.set(20, [{ id: 'i20', project: 1, status: 'In Progress', estimate: 2 }]);
+    board.set(20, [{ id: 'i20', project: 1, status: 'In progress', estimate: 2 }]);
+    setIssueStatus(20, 'In progress');
     const rest = answer;
     answer = (args) => {
       if (args[0] === 'project') return answerEdit(args);
@@ -482,73 +537,102 @@ describe('the Project writes', () => {
       expect(reads[0].query).toMatch(/fieldValueByName\(name: "Estimate"\)/);
     });
 
-    it("reports the item's Project and Status, ignoring a Project the board does not configure", async () => {
+    it("reports the item's Project, ignoring a Project the board does not configure, and the issue's own status", async () => {
       board.get(13)?.unshift({ id: 'other', project: 9, status: 'Done', estimate: 1 });
+      setIssueStatus(13, 'In review');
+      // The Project item holds another status, so the printed one can only be the issue's.
+      expect(board.get(13)?.find((item) => item.project === 1)?.status).toBe('Backlog');
       await main(['find', 'MB.78']);
       expect(JSON.parse(output()[0])).toMatchObject({
         number: 13,
         project: 1,
-        status: 'Not Started',
+        status: 'In review',
       });
+    });
+
+    it('reports an issue with no status as Backlog, whatever its Project item holds', async () => {
+      board.set(13, [{ id: 'i13', project: 1, status: 'In progress', estimate: null }]);
+      expect(rawOf(13).status).toBeNull();
+      await main(['find', 'MB.78']);
+      expect(JSON.parse(output()[0])).toMatchObject({ number: 13, status: 'Backlog' });
     });
 
     it('refuses an issue on two configured Projects, pointing at place', async () => {
       board.get(13)?.push({ id: 'i13b', project: 4, status: null, estimate: null });
-      await expect(main(['status', 'MB.78', 'In Progress'])).rejects.toThrow(
-        /Projects 1 and 4.*place/,
-      );
+      await expect(main(['estimate', 'MB.78', '3'])).rejects.toThrow(/Projects 1 and 4.*place/);
       expect(projectWrites()).toEqual([]);
     });
 
     it('refuses an issue on no Project, naming the auto-add', async () => {
       board.set(13, []);
-      await expect(main(['status', 'MB.78', 'In Progress'])).rejects.toThrow(/auto-add/);
-      await expect(main(['status', 'N1.1', 'In Progress'])).resolves.toBeUndefined();
+      await expect(main(['estimate', 'MB.78', '3'])).rejects.toThrow(/auto-add/);
+      await expect(main(['estimate', 'N1.1', '3'])).resolves.toBeUndefined();
       board.set(20, []);
-      await expect(main(['status', 'N1.1', 'In Review'])).rejects.toThrow(
-        /not on Project 4 yet.*place/,
-      );
+      await expect(main(['estimate', 'N1.1', '4'])).rejects.toThrow(/not on Project 4 yet.*place/);
     });
   });
 
   describe('status', () => {
-    it("writes the target option of the item's own Status field", async () => {
-      await main(['status', 'mb.78', 'In Progress']);
-      expect(projectWrites()).toEqual([
-        edit('i13', 'P1', 'F1-status', ['--single-select-option-id', 'O1-In Progress']),
-      ]);
-      expect(output()).toEqual(['MB.78: Not Started → In Progress']);
-    });
-
-    it('writes nothing for the status the item already has', async () => {
-      await main(['status', 'MB.78', 'Not Started']);
+    it("writes the issue's own status through REST, never the Project's Status field", async () => {
+      setIssueStatus(13, 'Backlog');
+      await main(['status', 'mb.78', 'In progress']);
+      expect(writes()).toEqual([statusWrite(13, 'In progress')]);
       expect(projectWrites()).toEqual([]);
-      expect(output()).toEqual(['MB.78: Not Started → Not Started (already there)']);
+      expect(rawOf(13).status?.name).toBe('In progress');
     });
 
-    it('refuses a step back, Done, an unknown status and a missing option, writing nothing', async () => {
-      board.set(13, [{ id: 'i13', project: 1, status: 'In Review', estimate: null }]);
-      await expect(main(['status', 'MB.78', 'In Progress'])).rejects.toThrow(/step back/);
+    it('judges the step by the issue status, not by what the Project item holds', async () => {
+      setIssueStatus(13, 'In progress');
+      board.set(13, [{ id: 'i13', project: 1, status: 'In review', estimate: null }]);
+      // By the item this is a step back; by the issue it is the next step.
+      await main(['status', 'MB.78', 'In review']);
+      expect(writes()).toEqual([statusWrite(13, 'In review')]);
+      expect(projectWrites()).toEqual([]);
+    });
+
+    it('reads an issue with no status as Backlog: Backlog writes nothing, a later status is written', async () => {
+      board.set(13, [{ id: 'i13', project: 1, status: 'In review', estimate: null }]);
+      expect(rawOf(13).status).toBeNull();
+      await main(['status', 'MB.78', 'Backlog']);
+      expect(writes()).toEqual([]);
+      await main(['status', 'MB.78', 'In progress']);
+      expect(writes()).toEqual([statusWrite(13, 'In progress')]);
+      expect(projectWrites()).toEqual([]);
+    });
+
+    it("ranks GitHub's Todo with Backlog: Backlog writes nothing, a later status is written", async () => {
+      setIssueStatus(13, 'Todo');
+      await main(['status', 'MB.78', 'Backlog']);
+      expect(writes()).toEqual([]);
+      await main(['status', 'MB.78', 'In progress']);
+      expect(writes()).toEqual([statusWrite(13, 'In progress')]);
+    });
+
+    it('writes nothing for the status the issue already has, whatever its Project item holds', async () => {
+      setIssueStatus(13, 'In progress');
+      expect(board.get(13)?.[0].status).toBe('Backlog');
+      await main(['status', 'MB.78', 'In progress']);
+      expect(writes()).toEqual([]);
+      expect(projectWrites()).toEqual([]);
+    });
+
+    it('refuses a step back, Done and an unknown status, writing nothing', async () => {
+      setIssueStatus(13, 'In review');
+      // The item still holds Backlog, from which every one of these would be a step forward.
+      expect(board.get(13)?.[0].status).toBe('Backlog');
+      await expect(main(['status', 'MB.78', 'In progress'])).rejects.toThrow(/step back/);
+      await expect(main(['status', 'MB.78', 'Backlog'])).rejects.toThrow(/step back/);
       await expect(main(['status', 'MB.78', 'Done'])).rejects.toThrow(/set by the merge/);
       await expect(main(['status', 'MB.78', 'Started'])).rejects.toThrow(/Unknown status/);
-      board.set(13, [{ id: 'i13', project: 1, status: null, estimate: null }]);
-      fieldsOf = (project) =>
-        FIELDS(project).map((field) =>
-          field.options
-            ? { ...field, options: field.options.filter((o) => o.name !== 'In Review') }
-            : field,
-        );
-      await expect(main(['status', 'MB.78', 'In Review'])).rejects.toThrow(/has no "In Review"/);
+      expect(writes()).toEqual([]);
       expect(projectWrites()).toEqual([]);
     });
 
-    it('moves an unset Status to any state but Done', async () => {
-      board.set(13, [{ id: 'i13', project: 1, status: null, estimate: null }]);
-      await main(['status', 'MB.78', 'In Review']);
-      expect(projectWrites()).toEqual([
-        edit('i13', 'P1', 'F1-status', ['--single-select-option-id', 'O1-In Review']),
-      ]);
-      expect(output()).toEqual(['MB.78: (unset) → In Review']);
+    it('refuses Not Started with a message naming Backlog, writing nothing', async () => {
+      expect(rawOf(13).status).toBeNull();
+      await expect(main(['status', 'MB.78', 'Not Started'])).rejects.toThrow(/Backlog/);
+      expect(writes()).toEqual([]);
+      expect(projectWrites()).toEqual([]);
     });
   });
 
@@ -582,17 +666,18 @@ describe('the Project writes', () => {
       expect(projectWrites()).toEqual([
         ['api', '-X', 'POST', `repos/${REPO}/issues/20/labels`, '-f', 'labels[]=v1-next'],
         { operation: 'addProjectV2ItemById', variables: { projectId: 'P4', contentId: 'I_20' } },
-        edit('new1', 'P4', 'F4-status', ['--single-select-option-id', 'O4-In Progress']),
+        edit('new1', 'P4', 'F4-status', ['--single-select-option-id', 'O4-In progress']),
         edit('new1', 'P4', 'F4-estimate', ['--number', '2']),
         { operation: 'deleteProjectV2Item', variables: { projectId: 'P1', itemId: 'i20' } },
       ]);
       expect(board.get(20)).toEqual([
-        { id: 'new1', project: 4, status: 'In Progress', estimate: 2 },
+        { id: 'new1', project: 4, status: 'In progress', estimate: 2 },
       ]);
     });
 
     it('carries Done, which status refuses to set by hand', async () => {
       board.set(20, [{ id: 'i20', project: 1, status: 'Done', estimate: null }]);
+      setIssueStatus(20, 'Done');
       await main(['place', 'N1.1', '--apply']);
       expect(projectWrites()).toContainEqual(
         edit('new1', 'P4', 'F4-status', ['--single-select-option-id', 'O4-Done']),
@@ -602,13 +687,15 @@ describe('the Project writes', () => {
 
     it('writes only what differs on an item already on the target Project', async () => {
       board.set(20, [
-        { id: 'i20', project: 1, status: 'In Review', estimate: 3 },
-        { id: 'j20', project: 4, status: 'In Progress', estimate: 3 },
+        { id: 'i20', project: 1, status: 'In review', estimate: 3 },
+        { id: 'j20', project: 4, status: 'In progress', estimate: 3 },
       ]);
+      // The issue status agrees with the furthest item, so carrying either is the same write.
+      setIssueStatus(20, 'In review');
       await main(['place', 'N1.1', '--apply']);
       expect(projectWrites()).toEqual([
         ['api', '-X', 'POST', `repos/${REPO}/issues/20/labels`, '-f', 'labels[]=v1-next'],
-        edit('j20', 'P4', 'F4-status', ['--single-select-option-id', 'O4-In Review']),
+        edit('j20', 'P4', 'F4-status', ['--single-select-option-id', 'O4-In review']),
         { operation: 'deleteProjectV2Item', variables: { projectId: 'P1', itemId: 'i20' } },
       ]);
     });
@@ -628,11 +715,11 @@ describe('the Project writes', () => {
       fieldsOf = (project) =>
         FIELDS(project).map((field) =>
           field.options && project === 4
-            ? { ...field, options: field.options.filter((o) => o.name !== 'In Progress') }
+            ? { ...field, options: field.options.filter((o) => o.name !== 'In progress') }
             : field,
         );
       await expect(main(['place', 'N1.1', '--apply'])).rejects.toThrow(
-        /Status has no "In Progress"/,
+        /Status has no "In progress"/,
       );
       expect(
         projectWrites().some(
@@ -654,6 +741,111 @@ describe('the Project writes', () => {
         50,
         rawIssues.length - 50,
       ]);
+      expect(projectWrites()).toEqual([]);
+    });
+  });
+
+  describe('backfill-status', () => {
+    // The Project items hold the old option names, or the renamed ones where the rename came first.
+    beforeEach(() => {
+      rawIssues.push(rawIssue(16, 'MB.5', 'Retired — not done', 'closed', 'not_planned'));
+      setIssueStatus(20, null);
+      setIssueStatus(14, 'In review');
+      board.set(10, [{ id: 'i10', project: 1, status: 'In Progress', estimate: null }]);
+      board.set(13, [{ id: 'i13', project: 1, status: 'Not Started', estimate: null }]);
+      board.set(14, [{ id: 'i14', project: 1, status: 'In Progress', estimate: null }]);
+      board.set(15, [{ id: 'i15', project: 1, status: 'Done', estimate: null }]);
+      board.set(16, [{ id: 'i16', project: 1, status: 'In Progress', estimate: null }]);
+      board.set(20, [{ id: 'i20', project: 1, status: 'In review', estimate: 2 }]);
+    });
+
+    const planned = [
+      statusWrite(10, 'In progress'),
+      statusWrite(13, 'Backlog'),
+      statusWrite(20, 'In review'),
+    ];
+    const sorted = (list: string[][]) => [...list].sort((a, b) => a[3].localeCompare(b[3]));
+
+    it("--apply gives each open task with no status its Project item's status, mapped to the new names", async () => {
+      expect([10, 13, 20].map((number) => rawOf(number).status)).toEqual([null, null, null]);
+      await main(['backfill-status', '--apply']);
+      expect(sorted(writes())).toEqual(sorted(planned));
+      expect(projectWrites()).toEqual([]);
+    });
+
+    it('leaves an open task whose status is set alone, even when its Project item differs', async () => {
+      expect(board.get(14)?.[0].status).toBe('In Progress');
+      await main(['backfill-status', '--apply']);
+      expect(writes().length).toBeGreaterThan(0);
+      expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/14`)).toEqual([]);
+      expect(rawOf(14).status?.name).toBe('In review');
+    });
+
+    it("raises an open task at Backlog to its Project item's status when the item is further along", async () => {
+      setIssueStatus(10, 'Backlog');
+      expect(board.get(10)?.[0].status).toBe('In Progress');
+      await main(['backfill-status', '--apply']);
+      expect(writes()).toContainEqual(statusWrite(10, 'In progress'));
+      expect(rawOf(10).status?.name).toBe('In progress');
+    });
+
+    it('never writes a closed issue, whatever its Project item holds', async () => {
+      expect([15, 16].map((number) => rawOf(number).status)).toEqual([null, null]);
+      expect([15, 16].map((number) => board.get(number)?.[0].status)).toEqual([
+        'Done',
+        'In Progress',
+      ]);
+      await main(['backfill-status', '--apply']);
+      expect(writes().length).toBeGreaterThan(0);
+      const touched = writes().map((args) => args[3]);
+      expect(touched).not.toContain(`repos/${REPO}/issues/15`);
+      expect(touched).not.toContain(`repos/${REPO}/issues/16`);
+    });
+
+    it('is a dry run without --apply: it names each task it would write, and writes nothing', async () => {
+      await main(['backfill-status']);
+      expect(writes()).toEqual([]);
+      expect(projectWrites()).toEqual([]);
+      const text = output().join('\n');
+      for (const id of ['MB.1', 'MB.78', 'N1.1']) expect(text).toContain(id);
+      for (const id of ['MB.3', 'MB.4', 'MB.5']) expect(text).not.toContain(id);
+    });
+
+    // A closed-category status closes the issue, so an open task whose item says Done is skipped, not written.
+    describe.each([['--apply'], ['(dry run)']])('a skipped task, %s', (mode) => {
+      const run = () => main(['backfill-status', ...(mode === '--apply' ? ['--apply'] : [])]);
+      const lineNaming = (id: string) =>
+        output()
+          .flatMap((text) => text.split('\n'))
+          .find((line) => line.includes(id));
+
+      it('skips an open task whose Project item is Done, naming it with the reason', async () => {
+        rawIssues.push(rawIssue(17, 'MB.60', 'Z. Bugfixes'));
+        board.set(17, [{ id: 'i17', project: 1, status: 'Done', estimate: null }]);
+        expect(rawOf(17).status).toBeNull();
+        await run();
+        expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/17`)).toEqual([]);
+        expect(lineNaming('MB.1')).toBeDefined();
+        expect(lineNaming('MB.60')).toMatch(/Done/);
+      });
+
+      it('skips an open task with no Project item, naming it with the reason', async () => {
+        rawIssues.push(rawIssue(18, 'MB.70', 'Z. Bugfixes'));
+        expect(board.has(18)).toBe(false);
+        expect(rawOf(18).status).toBeNull();
+        await run();
+        expect(writes().filter((args) => args[3] === `repos/${REPO}/issues/18`)).toEqual([]);
+        expect(lineNaming('MB.1')).toBeDefined();
+        expect(lineNaming('MB.70')).toMatch(/Project/);
+      });
+    });
+
+    it('plans zero writes on a second run, once the statuses are set', async () => {
+      await main(['backfill-status', '--apply']);
+      expect(writes()).toHaveLength(planned.length);
+      calls.length = 0;
+      await main(['backfill-status', '--apply']);
+      expect(writes()).toEqual([]);
       expect(projectWrites()).toEqual([]);
     });
   });

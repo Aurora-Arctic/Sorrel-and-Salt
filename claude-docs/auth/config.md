@@ -70,11 +70,14 @@ encrypted row unreadable, so the secret is **versioned**: `secrets` in
 
 To rotate:
 
-1. Generate the new key (`openssl rand -base64 32`).
-2. Set `BETTER_AUTH_SECRETS="2:<new>,1:<old>"` in Vercel, for both
-   environments, since they share the secret ([`secrets.md`](../secrets.md)).
-   Leave `BETTER_AUTH_SECRET` as the old value, so unversioned tokens stay
-   readable.
+1. Generate the new key (`openssl rand -base64 48`).
+2. Set `BETTER_AUTH_SECRETS="2:<new>,1:<old>"` in the Vercel environment being
+   rotated: Production and Preview hold different secrets
+   ([`secrets.md`](../secrets.md)), so each rotates on its own. Leave
+   `BETTER_AUTH_SECRET` (and its GitHub copy, `BETTER_AUTH_SECRET_PRODUCTION` or
+   `BETTER_AUTH_SECRET_PREVIEW`) as the old value, so unversioned tokens stay
+   readable. `BETTER_AUTH_SECRETS` may be Sensitive: the deploy workflow drops
+   its pulled placeholder for the build.
 3. Deploy. Cookies are now signed with the new key, so **everyone is signed
    out** and signs in again; an email-verification link mailed before the
    deploy no longer verifies, since it is checked against the current key alone.

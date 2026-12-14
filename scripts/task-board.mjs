@@ -19,7 +19,28 @@ import { ID, expandIds, findEntry, loadTasksMd } from './tasks-md.mjs';
 
 export const REPO = 'Aurora-Arctic/Sorrel-and-Salt';
 export const OWNER = 'Aurora-Arctic';
-export const STATUSES = ['Not Started', 'In Progress', 'In Review', 'Done'];
+export const STATUSES = ['Backlog', 'In progress', 'In review', 'Done'];
+
+// A Project item may still hold an option named before the rename, and GitHub's own Todo has no step of ours.
+const STATUS_ALIASES = {
+  'Not Started': 'Backlog',
+  'In Progress': 'In progress',
+  'In Review': 'In review',
+  Todo: 'Backlog',
+};
+
+/** The step a status name stands for: one of STATUSES, or null for none or a name outside them. */
+export function canonicalStatus(name) {
+  if (name === null || name === undefined) return null;
+  const canonical = STATUS_ALIASES[name] ?? name;
+  return STATUSES.includes(canonical) ? canonical : null;
+}
+
+// No status ranks before Backlog, so any step is forward from it.
+const statusRank = (name) => {
+  const canonical = canonicalStatus(name);
+  return canonical === null ? -1 : STATUSES.indexOf(canonical);
+};
 export const TRACKED_LABEL = 'tracked';
 
 export class BoardError extends Error {}
@@ -95,22 +116,24 @@ export const shapeIssue = (issue) => ({
   url: issue.html_url,
   milestone: issue.milestone?.title ?? null,
   labels: (issue.labels ?? []).map((label) => label.name),
+  // An open issue GitHub has given no status yet sits in its Backlog.
+  status: issue.status?.name ?? (issue.state === 'open' ? 'Backlog' : null),
 });
 
 /**
  * `--paginate --slurp` answers an array of pages. The issues endpoint lists
  * pull requests among issues, and a labelled one is not a task.
  */
-export const shapeTracked = (pages) =>
-  pages
-    .flat()
-    .filter((issue) => !issue.pull_request)
-    .map(shapeIssue);
+const trackedOnly = (pages) => pages.flat().filter((issue) => !issue.pull_request);
 
-export function listTracked() {
+export const shapeTracked = (pages) => trackedOnly(pages).map(shapeIssue);
+
+const readTrackedPages = () => {
   const endpoint = `repos/${REPO}/issues?labels=${TRACKED_LABEL}&state=all&per_page=100`;
-  return shapeTracked(ghJson(['api', '--paginate', '--slurp', endpoint]));
-}
+  return ghJson(['api', '--paginate', '--slurp', endpoint]);
+};
+
+export const listTracked = () => shapeTracked(readTrackedPages());
 
 /** The one tracked issue titled `<id> — …`; zero or several is a refusal, never a guess. */
 export function findIssue(id, issues = listTracked()) {
@@ -227,27 +250,31 @@ function writeEstimate(item, hours) {
 }
 
 /**
- * Moves Status forward. `Done` is the merge's, so it is refused unless `force`, the migration's flag for tasks already done on Asana. `item` is read unless given.
+ * Moves the issue's own status forward; the Projects sync their Status from it. Writing Done would close the issue, and that is the merge's.
  */
-export function setStatus(issue, target, { force = false, item } = {}) {
+export function setStatus(issue, target) {
+  if (target === 'Not Started') {
+    throw new BoardError(
+      '"Not Started" is now "Backlog", and GitHub sets it when the issue is created.',
+    );
+  }
   if (!STATUSES.includes(target)) {
     throw new BoardError(`Unknown status "${target}"; one of: ${STATUSES.join(', ')}.`);
   }
-  const current = item ?? requireItem(issue);
-  const from = current.status;
-  if (from === target) return { from, to: target, changed: false };
-  if (target === 'Done' && !force) {
+  const from = issue.status ?? null;
+  if (statusRank(from) === statusRank(target)) return { from, to: target, changed: false };
+  if (target === 'Done') {
     throw new BoardError(
-      'Done is set by the merge, never by hand: a PR body naming `Closes #N` closes the issue on merge and the Project moves it.',
+      'Done is set by the merge, never by hand: a PR body naming `Closes #N` closes the issue on merge.',
     );
   }
-  if (from !== null && STATUSES.indexOf(target) < STATUSES.indexOf(from)) {
+  if (statusRank(target) < statusRank(from)) {
     throw new BoardError(
-      `Status moves forward only: "${from}" → "${target}" is a step back. A PR closed without merging goes back to "In Progress" by hand and nothing else.`,
+      `Status moves forward only: "${from}" → "${target}" is a step back. A PR closed without merging moves its task back to "In progress" by itself.`,
     );
   }
-  writeStatus(current, target);
-  current.status = target;
+  gh(issueEditArgs(issue, { status: target }));
+  issue.status = target;
   return { from, to: target, changed: true };
 }
 
@@ -597,8 +624,6 @@ export function planPlacement({ issues, listing, id, after, last }) {
 
 // Project placement — `place` keeps each issue on the Project its milestone belongs to, and only there (claude-docs/task-tracking.md, "Several Projects").
 
-const statusRank = (status) => (status === null ? -1 : STATUSES.indexOf(status));
-
 /**
  * What puts `issue` on its milestone's Project alone, or null when it already sits there. Every write it plans is idempotent and the removal comes last,
  * so a run that stops part-way leaves the issue on both Projects and a second run finishes it: the furthest Status of the two and the source's Estimate are carried.
@@ -614,12 +639,14 @@ export function planProjectPlacement(issue, items) {
   const removeLabels = PROJECTS.filter((project) => project !== target && project.label)
     .map((project) => project.label)
     .filter((label) => labels.includes(label));
-  const status = [...others, onTarget]
-    .filter(Boolean)
-    .reduce(
-      (best, item) => (statusRank(item.status) > statusRank(best) ? item.status : best),
-      null,
-    );
+  const status = canonicalStatus(
+    [...others, onTarget]
+      .filter(Boolean)
+      .reduce(
+        (best, item) => (statusRank(item.status) > statusRank(best) ? item.status : best),
+        null,
+      ),
+  );
   const estimate =
     others.find((item) => item.estimate !== null)?.estimate ?? onTarget?.estimate ?? null;
   const settled =
@@ -705,6 +732,41 @@ export function readPlacementPlans(issues) {
     .filter(Boolean);
 }
 
+// Status backfill — brings each open task's issue status up to its Project item's (claude-docs/task-tracking.md, "Status").
+
+/**
+ * Per open issue: a write when its item's Status is further along than the issue's own status, or a skip with its reason.
+ * `issues` carry GitHub's raw status name, or null for none, which ranks before Backlog.
+ */
+export function planStatusBackfill(issues, items) {
+  const writes = [];
+  const skips = [];
+  for (const issue of issues.filter((candidate) => candidate.state === 'OPEN')) {
+    const id = idOf(issue.title) ?? `#${issue.number}`;
+    const own = items.get(issue.number) ?? [];
+    if (own.length === 0) {
+      skips.push({ id, reason: 'not on a Project, so it has no Status to copy' });
+      continue;
+    }
+    const furthest = canonicalStatus(
+      own.reduce(
+        (best, item) => (statusRank(item.status) > statusRank(best) ? item.status : best),
+        null,
+      ),
+    );
+    if (statusRank(furthest) <= statusRank(issue.status)) continue;
+    if (furthest === 'Done') {
+      skips.push({
+        id,
+        reason: 'its Project item is Done, and writing Done would close the issue',
+      });
+      continue;
+    }
+    writes.push({ id, number: issue.number, from: issue.status, to: furthest });
+  }
+  return { writes, skips };
+}
+
 const ADD_MUTATION = `
   mutation ($projectId: ID!, $contentId: ID!) {
     addProjectV2ItemById(input: { projectId: $projectId, contentId: $contentId }) { item { id } }
@@ -736,7 +798,7 @@ export const removeLabelArgs = (number, label) => [
   `repos/${REPO}/issues/${number}/labels/${encodeURIComponent(label)}`,
 ];
 
-// The target Project's "Item added to project" workflow sets Not Started a moment after an add, so the fields are written after every add has settled.
+// The target Project's "Item added to project" workflow sets Backlog a moment after an add, so the fields are written after every add has settled.
 const SETTLE_MS = 15000;
 
 /**
@@ -988,7 +1050,9 @@ export function syncIssue(issue, entry) {
 const USAGE = `usage: node scripts/task-board.mjs <command> …
 
   find <ID>                  the tracked issue titled "<ID> — …", as JSON
-  status <ID> "<Status>"     move the Project Status forward (${STATUSES.join(' → ')})
+  status <ID> "<Status>"     move the issue's status forward (${STATUSES.join(' → ')})
+  backfill-status [--apply]  give each open task the status its Project item is further along at;
+                             a dry run unless --apply
   estimate <ID> <hours>      set the Project Estimate
   comment <ID> "<text>"      comment on the issue; refused if the text looks like a value
   link-pr <ID> <PR number>   list the PR under the issue's Development section, then check it shows
@@ -1010,9 +1074,8 @@ const COMMANDS = {
   find([id]) {
     if (!id) throw new BoardError(USAGE);
     const issue = findIssue(id);
-    const item = readItem(issue);
-    const project = item?.projectNumber ?? null;
-    console.log(JSON.stringify({ ...issue, project, status: item?.status ?? null }, null, 2));
+    const project = readItem(issue)?.projectNumber ?? null;
+    console.log(JSON.stringify({ ...issue, project }, null, 2));
   },
   status([id, target]) {
     if (!id || !target) throw new BoardError(USAGE);
@@ -1169,6 +1232,26 @@ const COMMANDS = {
     for (const plan of plans) console.log(`  ${describePlacement(plan)}`);
     if (!args.includes('--apply') || plans.length === 0) return;
     await applyPlacementsReported(plans);
+  },
+  async 'backfill-status'(args) {
+    if (args.some((arg) => arg !== '--apply')) throw new BoardError(USAGE);
+    // The raw status is read here, since the shaped one already counts none as Backlog.
+    const issues = trackedOnly(readTrackedPages()).map((raw) => ({
+      ...shapeIssue(raw),
+      status: raw.status?.name ?? null,
+    }));
+    const open = issues.filter((issue) => issue.state === 'OPEN');
+    const items = readItemsOf(open.map((issue) => issue.number));
+    const { writes, skips } = planStatusBackfill(open, items);
+    console.log(`${writes.length} task(s) behind their Project item${writes.length ? ':' : '.'}`);
+    for (const write of writes)
+      console.log(`  ${write.id}: ${write.from ?? '(none)'} → ${write.to}`);
+    for (const skip of skips) console.log(`  ${skip.id}: skipped, ${skip.reason}`);
+    if (!args.includes('--apply')) return;
+    for (const write of writes) {
+      await pacedWrite(() => gh(issueEditArgs(write, { status: write.to })));
+      console.log(`  ${write.id}: wrote ${write.to}`);
+    }
   },
   retire([id, ...rest]) {
     if (!id || rest.length) throw new BoardError(USAGE);

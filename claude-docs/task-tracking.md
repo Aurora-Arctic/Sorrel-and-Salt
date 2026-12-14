@@ -18,7 +18,7 @@ comment is public too; the rule that costs is under **Comments**.
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Repo        | `Aurora-Arctic/Sorrel-and-Salt`                                                                                                                                                                                                                                                                                                                           |
 | Projects    | Two org projects, linked to the repo: **Sorrel & Salt** (number `1`, ids `M…`, `MB.…`, `MW.…`) and **Sorrel & Salt V1.Next** (number `4`, ids `N…`). `scripts/task-projects.mjs` is the one place a Project number is written (**Projects**, below); the scripts read each Project's node id and field ids at runtime, off the issue's own Project item.  |
-| `Status`    | Single-select field: `Not Started` · `In Progress` · `In Review` · `Done`.                                                                                                                                                                                                                                                                                |
+| `Status`    | Single-select field: `Backlog` · `In progress` · `In review` · `Done`, synced on both Projects from the issue's own status (**Status**).                                                                                                                                                                                                                  |
 | `Estimate`  | Number field, in hours — the `· Nh` on the task's heading in `tasks/<milestone>.md`.                                                                                                                                                                                                                                                                      |
 | Milestones  | One per wave (`Wave 07 — GraphQL`, `N · Wave 01 — Privacy`) and per pre-wave grouping, plus a closed `Retired — not done`, so every issue has one. A wave's description is its id list on the first line, then a link to its [`waves/<slug>/wave-NN.md`](waves/) on `staging`, the one home of its reasoning; `reorder` reads the first line (**Order**). |
 | Issue types | `Bug` for a task that fixes a bug, a failure that reached `staging` or production (one found in an open PR is not a bug); `Task` for everything else, whatever its id. The org has to have both types enabled; `gh issue create --type` fails otherwise.                                                                                                  |
@@ -42,7 +42,7 @@ The rules for naming, labelling and keeping each object are in `.claude/rules/ta
 | `label`           | The label its issues carry, so another Project's auto-add filter can exclude them.                                                                |
 | `autoAdd`         | Whether the Project's own auto-add workflow places an issue; when false, `place` adds it.                                                         |
 
-A command finds its Project from the issue: `find`, `status`, `estimate`, `comment` and `sync` read the issue's own Project item; `move`, `milestone` and `place` take the Project of the issue's milestone; `reorder` runs once per Project, each over its own wave rows (a row `**N · 01 — …**` is Project 4's) and its own item order, or over one with `--project N`. An issue on two Projects is refused until `place <ID> --apply` leaves it on its milestone's alone.
+A command finds its Project from the issue: `find`, `estimate`, `comment` and `sync` read the issue's own Project item, and `status` writes the issue alone; `move`, `milestone` and `place` take the Project of the issue's milestone; `reorder` runs once per Project, each over its own wave rows (a row `**N · 01 — …**` is Project 4's) and its own item order, or over one with `--project N`. An issue on two Projects is refused until `place <ID> --apply` leaves it on its milestone's alone.
 
 **Adding a Project.** Create it in the org and link it to the repo; add an entry with a new `number`, `slug`, `prefix` letter, `milestonePrefix`, `bugfixes` and `label`; create the label and the bug milestone; add the new label to Project 1's auto-add filter, now `is:issue label:tracked -label:v1-next`, as one more `-label:<label>` term; and create `claude-docs/tasks/<slug>/` and `claude-docs/waves/<slug>/`. Its wave rows go in their own table in `TASKS.md`, labelled `**<prefix> · NN — <name>**`.
 
@@ -68,25 +68,45 @@ When each status is set is
 [`.claude/rules/task-tracking.md`](../.claude/rules/task-tracking.md)'s
 "Status"; this section is the machinery that sets it.
 
-`node scripts/task-board.mjs status <ID> "<Status>"` moves the field forward;
-it refuses a backward step and refuses `Done` outright. `Done` is set through
-the issue closing: a PR body opens with `Closes #N`, and on merge the issue is
-closed, at which point the Project's built-in workflow moves the item to `Done`.
+`node scripts/task-board.mjs status <ID> "<Status>"` moves the issue's own
+status forward, through GitHub's REST issue update (`PATCH
+repos/{owner}/{repo}/issues/N` with a `status` name). It refuses a backward
+step, refuses `Done` outright, and refuses the old name `Not Started` with a
+message naming `Backlog`. GitHub's issue statuses are `Backlog`, `Todo`,
+`In progress` and `In review` while an issue is open, and `Done`,
+`Not planned` and `Duplicate` once it is closed; the board uses four of them,
+and `Todo` ranks with `Backlog`. An open issue GitHub has given no status
+counts as `Backlog`, which is what `find` and `list` print for it. `Done` is
+set through the issue closing: a PR body opens with `Closes #N`, and on merge
+the issue is closed.
 
-**The Project's workflows own the ends and the script owns the middle.** Eight
-built-in workflows are on. _Auto-add to project_ (on Project 1, filtered
-`is:issue label:tracked -label:v1-next`) and _Auto-add sub-issues to project_ place every task, so the script
-never adds an item: `status` and `estimate` on an issue the auto-add has not
-placed yet refuse and say to retry, and an item the script added would be one
-the triage filter never saw. _Item added to project_ sets `Not Started`.
-_Item closed_ sets `Done`, and _Auto-close issue_ closes an issue whose Status
-is set to `Done` by hand — the one direction the script refuses anyway.
-_Item reopened_ acts on a closed issue that is reopened, which no skill does.
-_Pull request linked to issue_ and _Pull request merged_ are on but cannot act
-on a task: GitHub links a `Closes #N` only on a pull request into the default
-branch, so the keyword on a feature PR into `staging` links nothing, and pull
-requests are not on the Project. `link-pr` makes that link instead.
-`In Progress` and `In Review` are therefore the script's, and stay so (MB.102).
+**Both Projects sync their `Status` field from the issue status**, so a
+status change is one write to the issue and never a write to a Project item.
+GitHub sets `Backlog` when an issue is created. It sets `In review` when a
+ready pull request that closes the issue opens, and moves the task back to
+`In progress` by itself when that pull request is closed without merging.
+`In progress` is the script's, and so is `In review` for a pull request
+GitHub does not link: GitHub links `Closes #N` only on a pull request into
+the default branch, so a feature PR into `staging` is linked by `link-pr`,
+and `/create-pr` still runs `status <ID> "In review"` as the fallback.
+_Auto-add to project_ (on Project 1, filtered
+`is:issue label:tracked -label:v1-next`) and _Auto-add sub-issues to project_
+place every task, so the script never adds an item there: `estimate` on an
+issue the auto-add has not placed yet refuses and says to retry, and an item
+the script added would be one the triage filter never saw. `place` still
+writes a Project's `Status` when it moves an item between Projects, carrying
+the furthest of the two and naming it by the renamed option.
+
+**`backfill-status` brings each open task's issue status up to its Project
+item's.** Tasks that moved on the board before the issue had a status of its
+own, or before the sync was on, hold a status behind their item, such as an
+issue at `Backlog` whose item is `In Progress`. For each open tracked task,
+the command writes the item's `Status`, under its renamed option, where it
+is further along than the issue's own status; no status ranks before
+`Backlog`. It never steps back and never writes a closed issue. It skips, and
+names with the reason, an open task whose item is `Done`, since writing
+`Done` would close the issue, and an open task on no Project. It is a dry run
+unless `--apply`.
 
 The closing is what
 [`.github/workflows/close-task-on-merge.yml`](../.github/workflows/close-task-on-merge.yml)
@@ -103,7 +123,7 @@ can write.
 **A stack.** When one task is opened as a stack of layered PRs, the top layer's
 body opens with `Closes #N` and every layer below it opens with `Refs #N`, so
 the task closes when the last layer merges and a lower layer merged alone leaves
-it open. `link-pr` runs for the top layer only, and `In Review` is set once, with
+it open. `link-pr` runs for the top layer only, and `In review` is set once, with
 one comment listing every layer
 ([`reference-stack.md`](../.claude/skills/create-pr/reference-stack.md)). The
 workflow's base filter is `staging`; the `base.ref` that an upper layer's closed
@@ -193,21 +213,22 @@ Node built-ins only, every call an `execFileSync('gh', [...])` with an
 argument list — a title or a comment is text a shell string would interpret.
 A `gh` failure prints gh's own stderr on one line, never a stack.
 
-| Command                                        | Does                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `find <ID>`                                    | The one tracked issue titled `<ID> — …`, as JSON: number, title, state, state reason, URL, milestone, labels, and the Project `Status` when the item is on it.                                                                                                                                                    |
-| `status <ID> "<Status>"`                       | Moves `Status` forward; a no-op when already there, a refusal for a step back, for `Done`, or for an issue the auto-add has not placed on the Project yet.                                                                                                                                                        |
-| `estimate <ID> <hours>`                        | Sets `Estimate`; the same refusal for an issue not yet on the Project.                                                                                                                                                                                                                                            |
-| `comment <ID> "<text>"`                        | Posts the comment, after the secret scan.                                                                                                                                                                                                                                                                         |
-| `link-pr <ID> <PR number>`                     | Lists the PR under the issue's Development section (`addCloseIssueReferences`, as the sidebar does; a closing reference, so only for a task the PR finishes), then reads the issue's `closedByPullRequestsReferences` and fails if the PR is missing. It closes nothing: closing on merge is the Action's.        |
-| `sync <ID> [<ID> …]`                           | Brings each issue's title, body and `Estimate` to its entry (**Sync**), editing only what differs; refused for an entry that looks like it carries a value.                                                                                                                                                       |
-| `list`                                         | Every tracked issue, open and closed, as a JSON array.                                                                                                                                                                                                                                                            |
-| `reorder [--project N] [--apply] [--limit N]`  | The moves that put each Project's open waves in execution order, as a dry run, one Project after another; `--project` picks one; `--apply` makes them and prints the recomputed plan; `--limit` caps a run (**Order**).                                                                                           |
-| `move <ID> --after <ID>` or `move <ID> --last` | Places the task directly after the named task, which must share its milestone, or with `--last` places it after the last item, open or closed, on its own milestone. One move, a no-op when it already sits there (**Order**).                                                                                    |
-| `milestone <ID> "<title>"`                     | Moves the issue to the open milestone titled exactly so, such as `Z. Bugfixes`; a refusal when no open milestone, or several, carry the title. When the new milestone is on another Project, it then moves the issue there as `place` does.                                                                       |
-| `retire <ID>`                                  | Closes the issue as not planned on the closed `Retired — not done` milestone, in one edit; a refusal for an issue closed as completed. The `[RETIRED]` heading stays a hand edit, synced to the issue with `sync` before `retire` closes it, since `sync` never runs on a closed id.                              |
-| `place <ID> [<ID> …]` or `place --all`         | Lists each issue that is not on its milestone's Project alone, with the Status and Estimate it would carry; `--apply` labels it, adds it to that Project, sets the same Status and Estimate, reads them back, and only then removes it from the other. A run that stops part-way is finished by running it again. |
-| `renumber <OLD> <NEW> [<OLD> <NEW> …]`         | Retitles each open issue from its old id to the new one, whose entry must already be headed by it, then syncs it; refused for a closed issue, which keeps its id.                                                                                                                                                 |
+| Command                                        | Does                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `find <ID>`                                    | The one tracked issue titled `<ID> — …`, as JSON: number, title, state, state reason, URL, milestone, labels, the issue's status (`Backlog` for an open issue GitHub has given none), and the number of the Project its item is on.                                                                                                          |
+| `status <ID> "<Status>"`                       | Moves the issue's status forward; a no-op when already there, a refusal for a step back, for `Done`, and for `Not Started`, whose message names `Backlog`.                                                                                                                                                                                   |
+| `estimate <ID> <hours>`                        | Sets `Estimate`; the same refusal for an issue not yet on the Project.                                                                                                                                                                                                                                                                       |
+| `comment <ID> "<text>"`                        | Posts the comment, after the secret scan.                                                                                                                                                                                                                                                                                                    |
+| `link-pr <ID> <PR number>`                     | Lists the PR under the issue's Development section (`addCloseIssueReferences`, as the sidebar does; a closing reference, so only for a task the PR finishes), then reads the issue's `closedByPullRequestsReferences` and fails if the PR is missing. It closes nothing: closing on merge is the Action's.                                   |
+| `sync <ID> [<ID> …]`                           | Brings each issue's title, body and `Estimate` to its entry (**Sync**), editing only what differs; refused for an entry that looks like it carries a value.                                                                                                                                                                                  |
+| `list`                                         | Every tracked issue, open and closed, as a JSON array, each with its status as `find` prints it.                                                                                                                                                                                                                                             |
+| `reorder [--project N] [--apply] [--limit N]`  | The moves that put each Project's open waves in execution order, as a dry run, one Project after another; `--project` picks one; `--apply` makes them and prints the recomputed plan; `--limit` caps a run (**Order**).                                                                                                                      |
+| `move <ID> --after <ID>` or `move <ID> --last` | Places the task directly after the named task, which must share its milestone, or with `--last` places it after the last item, open or closed, on its own milestone. One move, a no-op when it already sits there (**Order**).                                                                                                               |
+| `milestone <ID> "<title>"`                     | Moves the issue to the open milestone titled exactly so, such as `Z. Bugfixes`; a refusal when no open milestone, or several, carry the title. When the new milestone is on another Project, it then moves the issue there as `place` does.                                                                                                  |
+| `retire <ID>`                                  | Closes the issue as not planned on the closed `Retired — not done` milestone, in one edit; a refusal for an issue closed as completed. The `[RETIRED]` heading stays a hand edit, synced to the issue with `sync` before `retire` closes it, since `sync` never runs on a closed id.                                                         |
+| `place <ID> [<ID> …]` or `place --all`         | Lists each issue that is not on its milestone's Project alone, with the Status and Estimate it would carry; `--apply` labels it, adds it to that Project, sets the same Status, under its renamed option, and Estimate, reads them back, and only then removes it from the other. A run that stops part-way is finished by running it again. |
+| `backfill-status [--apply]`                    | Lists each open task whose Project item's `Status` is further along than the issue's own status, and each task it skips with the reason (**Status**); `--apply` writes those statuses to the issues.                                                                                                                                         |
+| `renumber <OLD> <NEW> [<OLD> <NEW> …]`         | Retitles each open issue from its old id to the new one, whose entry must already be headed by it, then syncs it; refused for a closed issue, which keeps its id.                                                                                                                                                                            |
 
 The Project's node id, its field ids and its option ids are read on each run
 rather than hardcoded — an option recreated in the Project's settings gets a
@@ -222,8 +243,8 @@ and its wave table and the one place its files are named in reading order.
 `gh api --paginate --slurp`, one request per hundred issues against the core
 budget, pull requests filtered out since the endpoint lists them among issues
 — and the Project read costs one GraphQL point. `find` and `comment` make
-one small query at most; `status` and `estimate` make that query and one
-mutation; `reorder` makes the three reads under **Order** and one mutation
+one small query at most; `estimate` makes that query and one mutation;
+`status` makes the issue list and one REST edit; `reorder` makes the three reads under **Order** and one mutation
 per move; `move` makes the issue list, the item listing and one mutation;
 `milestone` and `retire` make the issue list, one milestones page and one
 REST edit of the issue. The previous shape — `gh issue list`, a GraphQL query carrying every
