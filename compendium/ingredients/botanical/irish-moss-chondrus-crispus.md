@@ -11,11 +11,17 @@ folkNames:
   - Pearl Moss
   - Carrageen Moss
   - Carraigin
+  - Carrageenan
+  - Irish Sea Moss
 categories:
   - Prosperity
   - Protection
   - Wealth
   - Luck
+  - Business
+  - Gambling
+  - Meditation
+  - Inspiration
 references:
   - source: cunningham-herbs
     locator: under "Irish Moss"
@@ -35,6 +41,19 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Irish Moss"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 136
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Whole
     description: Cunningham carries the moss, or places it beneath rugs, and uses it to stuff luck or money poppets. Wikipedia says it is used fresh as a thickener in carrageen pudding.

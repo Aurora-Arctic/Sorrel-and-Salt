@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Venus
   - Saturn
+  - Earth
 zodiacSigns:
   - Virgo
 folkNames:
@@ -25,6 +26,10 @@ deities:
   - Osiris
   - Persephone
   - Centeotl
+  - Bertha
+  - Cerridwen
+  - Geb
+  - Odin
 categories:
   - Love
   - Healing
@@ -90,6 +95,15 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Grain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Seed
     references:

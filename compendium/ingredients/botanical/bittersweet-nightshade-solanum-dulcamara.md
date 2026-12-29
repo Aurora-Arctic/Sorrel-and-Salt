@@ -10,6 +10,7 @@ celestialBodies:
   - Mercury
   - Pluto
   - Saturn
+  - Uranus
 zodiacSigns:
   - Aquarius
 folkNames:
@@ -89,6 +90,30 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Bittersweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Bittersweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+  - source: beyerl-compendium
+    locator: under "Nightshade (Woody)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Stem
     references:

@@ -9,6 +9,7 @@ celestialBodies:
   - Sun
   - Mercury
   - Uranus
+  - Jupiter
 zodiacSigns:
   - Aries
   - Virgo
@@ -33,6 +34,7 @@ categories:
   - Challenges
   - Secrets
   - Invisibility
+  - Healing
 references:
   - source: cunningham-herbs
     locator: under "Chicory"
@@ -67,6 +69,19 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: beyerl-compendium
+    locator: under "Chicory"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Chicory"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Root
     description: Kynes sells the dried ground root, which she sprinkles on the altar before meditation or burns with incense. Cunningham carries chicory to remove obstacles.

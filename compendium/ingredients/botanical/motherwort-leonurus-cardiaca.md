@@ -22,6 +22,12 @@ categories:
   - Peace
   - Protection
   - Joy
+  - Family
+  - Blessing
+  - Trust
+  - Confidence
+  - Success
+  - Strength
 references:
   - source: kynes-plants
     locator: under "Motherwort"
@@ -50,6 +56,26 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Motherwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Motherwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Motherwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     description: Kynes sells the cut, dried leaves and uses them in spells against negative magic. The AHPA handbook lists the herb as the part it covers.

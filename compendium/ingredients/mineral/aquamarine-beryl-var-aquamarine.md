@@ -6,6 +6,7 @@ elements:
   - water
 celestialBodies:
   - Moon
+  - Neptune
 colours:
   - blue
   - green
@@ -21,9 +22,33 @@ categories:
   - Communication
   - Intuition
   - Meditation
+  - Banishing
+  - Compassion
+  - Creativity
+  - Energy
+  - Healing
+  - Inspiration
+  - Knowledge
+  - Love
+  - Power
+  - Prophecy
+  - Renewal
+  - Relationships
+  - Strength
+  - Safe Travel
+  - Wisdom
+  - Youth
 substitutes:
   - identity: beryl
   - identity: beryl var. emerald
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Gemini
+  - Libra
+  - Pisces
+  - Scorpio
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 74–75; p. 190
@@ -61,6 +86,27 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Aquamarine"
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Aquamarine"
+    nameBasis: resolved
+    headedAs: Aquamarine
+    resolvedBy: wikipedia-aquamarine-gem
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

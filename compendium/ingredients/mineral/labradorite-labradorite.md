@@ -24,6 +24,28 @@ categories:
   - Memory
   - Strength
   - Transformation
+  - Awareness
+  - Clarity
+  - Confidence
+  - Courage
+  - Dream Work
+  - Energy
+  - Growth
+  - Inspiration
+  - Love
+  - Spirit Work
+  - Success
+  - Prophecy
+elements:
+  - water
+celestialBodies:
+  - Neptune
+  - Pluto
+  - Uranus
+zodiacSigns:
+  - Leo
+  - Sagittarius
+  - Scorpio
 references:
   - source: hall-crystal-bible
     locator: under "Labradorite"
@@ -40,6 +62,25 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Labradorite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Labradorite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Labradorite in pieces of any size, usually polished, dark until light catches it and then flashing blue or gold; Hall notes that the yellow kind is clear and usually sold small and tumbled. She wears it over the higher heart chakra, or holds or places it where it is needed.

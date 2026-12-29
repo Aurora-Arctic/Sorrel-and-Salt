@@ -19,6 +19,10 @@ folkNames:
   - Ufuta
   - Ziele
   - Logowe
+  - Gingelly
+  - Ellu
+  - Tili
+  - Tila
 deities:
   - Ganesha
   - Artemis
@@ -26,6 +30,7 @@ deities:
   - Hecate
   - Persephone
   - Yama
+  - Vishnu
 categories:
   - Lust
   - Banishing
@@ -43,6 +48,7 @@ categories:
   - Transformation
   - Secrets
   - Spirit Work
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Sesame"; p. 266
@@ -90,6 +96,14 @@ references:
     resolvedBy: wikipedia-sesame
     supports:
       - canonicalName
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Gingelly"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Seed

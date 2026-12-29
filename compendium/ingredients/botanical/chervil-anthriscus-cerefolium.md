@@ -12,6 +12,10 @@ folkNames:
   - French Parsley
   - True Chervil
   - Garden Chervil
+  - Anise Chervil
+  - British Myrrh
+  - Sweet Cicely
+  - Sweet Fern
 deities:
   - Ceres
 categories:
@@ -20,6 +24,8 @@ categories:
   - Spirit Work
   - Joy
   - Renewal
+  - Funeral Rites
+  - Protection
 references:
   - source: kynes-plants
     locator: under "Chervil"
@@ -45,6 +51,21 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Chervil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Chervil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells cut dried leaves, which she sprinkles on a grave or buries to mark a loss.

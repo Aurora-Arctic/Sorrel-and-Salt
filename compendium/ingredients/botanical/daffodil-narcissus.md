@@ -9,6 +9,9 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Mars
+  - Saturn
+  - Neptune
 zodiacSigns:
   - Leo
   - Sagittarius
@@ -32,6 +35,8 @@ deities:
   - Hades
   - Persephone
   - Moirai
+  - Isis
+  - Pluto
 categories:
   - Love
   - Fertility
@@ -50,6 +55,14 @@ categories:
   - Family
   - Home Blessing
   - Spirit Work
+  - Beauty
+  - Friendship
+  - Lust
+  - Purification
+  - Banishing
+  - Warding
+  - Inspiration
+  - Creativity
 references:
   - source: cunningham-herbs
     locator: under "Daffodil"
@@ -90,6 +103,32 @@ references:
       - deities
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Daffodil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 150
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Daffodil"; under "Narcissus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham places the flower on the altar or carries it in love spells. Kynes dips a daffodil in a bowl of water and sprinkles it around the outside of a home to clear negative energy, and sets it on the Ostara altar for renewal.

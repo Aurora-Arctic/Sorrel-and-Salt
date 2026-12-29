@@ -8,6 +8,7 @@ elements:
   - earth
 celestialBodies:
   - Saturn
+  - Jupiter
 colours:
   - silver
   - grey
@@ -15,6 +16,17 @@ categories:
   - Protection
   - Divination
   - Fertility
+  - Binding
+  - Energy
+  - Hex-Breaking
+  - Lust
+  - Negativity
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+  - Sagittarius
+deities:
+  - Dôn
 references:
   - source: cunningham-crystals
     locator: p. 161, which prints Lead
@@ -35,6 +47,23 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Lead"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103; bk. 3, ch. 1, p. 132; bk. 3, ch. 2, p. 137
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Metal
     description: Cunningham melts a small piece of lead on a metal plate over a fire with herbs, pours it into a basin of water at midnight, and reads the cooled nodule, or sleeps on it to dream an answer. Lead is also worn or used in protective spells.

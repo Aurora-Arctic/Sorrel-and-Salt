@@ -10,6 +10,13 @@ colours:
 folkNames:
   - Black Myrobalan
   - Chebulic Myrobalan
+  - Ink-Nut
+  - Balhar
+  - Harad
+  - Kadukkaai
+  - Abhaya
+deities:
+  - Shiva
 references:
   - source: wikipedia-terminalia-chebula
     locator: lead; Description; Cultivation and uses
@@ -19,6 +26,13 @@ references:
       - description
       - folkNames
       - colours
+  - source: krishna-sacred-plants
+    locator: under "Ink-Nut/Chebulic Myrobalan"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Fruit
     references:

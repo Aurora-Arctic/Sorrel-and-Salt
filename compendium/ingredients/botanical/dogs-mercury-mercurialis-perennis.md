@@ -6,10 +6,14 @@ toxic: true
 safetyNotes: Grieve says the plant is extremely acrid, poisonous to animals fresh, fatal to sheep, and that boiled and eaten in error for Good King Henry it produced sickness, drowsiness, and twitching. Wikipedia says all parts are highly poisonous.
 celestialBodies:
   - Venus
+  - Saturn
 folkNames:
   - Dog's Cole
   - Boggard Posy
   - Mercury's Grass
+deities:
+  - Hermes
+  - Mercury
 references:
   - source: grieve-mercury-dogs
     nameBasis: stated
@@ -34,6 +38,13 @@ references:
     resolvedBy: wikipedia-mercurialis-perennis
     supports:
       - celestialBodies
+  - source: beyerl-compendium
+    locator: under "Mercury (Dog’s)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
 variants:
   - form: Whole
     description: The whole plant, fresh. Grieve calls it poisonous to animals in the fresh state and says it was abandoned as a dangerous remedy for internal use. Wikipedia says all parts are highly poisonous.

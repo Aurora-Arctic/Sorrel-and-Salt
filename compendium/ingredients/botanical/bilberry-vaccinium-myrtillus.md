@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Venus
   - Jupiter
+  - Pluto
 zodiacSigns:
   - Pisces
   - Sagittarius
@@ -100,6 +101,19 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Huckleberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Bilberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - folkNames
 variants:
   - form: Berry
     safetyNotes: 'The fruit may reduce blood clotting: an extract taken before surgery reduced bleeding.'

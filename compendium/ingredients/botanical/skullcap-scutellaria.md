@@ -18,6 +18,7 @@ folkNames:
   - Hoodwort
   - Madweed
   - Quaker Bonnet
+  - Scullcap
 categories:
   - Love
   - Fidelity
@@ -30,6 +31,8 @@ categories:
   - Family
   - Home Blessing
   - Emotions
+  - Wealth
+  - Consecration
 references:
   - source: cunningham-herbs
     locator: under "Scullcap"; p. 266
@@ -69,6 +72,30 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Skullcap"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Skullcap"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Scullcap"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Herb

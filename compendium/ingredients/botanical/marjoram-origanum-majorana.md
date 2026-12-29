@@ -40,6 +40,11 @@ categories:
   - Hex-Breaking
   - Family
   - Home Blessing
+  - Attraction
+  - Memory
+  - Relationships
+  - Sleep
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Marjoram"; p. 266
@@ -86,6 +91,31 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Marjoram"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Marjoram, sweet marjoram"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: The aromatic leaves are the part grown and used, fresh or dried; the tops are cut as the plants start to flower and dried slowly in shade.

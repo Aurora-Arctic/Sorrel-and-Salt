@@ -15,6 +15,7 @@ folkNames:
   - Jalap Root
   - High John Root
   - John the Conqueror
+  - Jalapa
 categories:
   - Love
   - Success
@@ -30,6 +31,23 @@ categories:
   - Sexuality
   - Leadership
   - Spirit Work
+  - Attraction
+  - Binding
+  - Blessing
+  - Business
+  - Challenges
+  - Consecration
+  - Courage
+  - Divination
+  - Hex-Breaking
+  - Lust
+  - Negativity
+  - Peace
+  - Power
+  - Psychic Work
+  - Skill
+  - Relationships
+  - Gambling
 references:
   - source: cunningham-herbs
     locator: under "High John the Conqueror"
@@ -72,6 +90,21 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "High John"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "High John the Conqueror Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham soaks three cut roots in oil for several weeks to make an all-purpose anointing oil, and carries a root anointed with mint oil in a green sachet to attract money. Kynes carries the root in the pocket, rubs it with oils to keep it potent, and uses it in mojo bags.

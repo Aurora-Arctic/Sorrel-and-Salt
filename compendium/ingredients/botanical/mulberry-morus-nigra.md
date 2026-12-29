@@ -41,6 +41,7 @@ categories:
   - Blessing
   - Challenges
   - Secrets
+  - Clarity
 references:
   - source: cunningham-herbs
     locator: under "Mulberry"; p. 266
@@ -71,6 +72,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Mulberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Fruit
     description: Kynes sells the fresh or dried fruit and the juice, and prepares a protection candle with the juice. Wikipedia describes the ripe fruit as dark purple, almost black.

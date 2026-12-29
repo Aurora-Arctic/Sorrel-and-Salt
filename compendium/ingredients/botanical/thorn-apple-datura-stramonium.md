@@ -29,12 +29,15 @@ folkNames:
 deities:
   - Hades
   - Hecate
+  - Eshu
 categories:
   - Banishing
   - Divination
   - Dream Work
   - Protection
   - Hex-Breaking
+  - Prophecy
+  - Sleep
 references:
   - source: kynes-plants
     locator: under "Thorn Apple, Jimson Weed, Datura"
@@ -69,6 +72,21 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Thornapple"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Chamico"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: Kynes sells the seeds. Grieve lists leaves and seeds as the parts used and says the seeds are the most active part.

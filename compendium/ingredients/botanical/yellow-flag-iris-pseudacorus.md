@@ -23,6 +23,10 @@ folkNames:
   - Water Flag
   - Flag
   - Sword Lily
+  - Flag Lily
+  - Yellow Water Flag
+  - Daggers
+  - Jacob's Sword
 categories:
   - Communication
   - Healing
@@ -40,6 +44,14 @@ categories:
   - Family
   - Home Blessing
   - Adaptability
+  - Awareness
+  - Clarity
+  - Creativity
+  - Energy
+  - Patience
+  - Power
+  - Psychic Work
+  - Wealth
 references:
   - source: kynes-plants
     locator: under "Iris"
@@ -64,6 +76,25 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Iris"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Iris (Yellow)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Kynes sells dried cut root and orrisroot under the iris heading. Wikipedia says the roots are toxic.

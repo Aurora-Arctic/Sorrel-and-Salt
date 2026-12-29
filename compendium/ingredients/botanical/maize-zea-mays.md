@@ -8,6 +8,8 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Earth
+  - Pluto
 zodiacSigns:
   - Virgo
 folkNames:
@@ -27,6 +29,23 @@ deities:
   - Osiris
   - Persephone
   - Centeotl
+  - Bertha
+  - Cerridwen
+  - Quetzalcoatl
+  - Surya
+  - Epona
+  - Xochiquetzal
+  - Fides
+  - Hades
+  - Mithra
+  - Saturn
+  - Tammuz
+  - Veles
+  - Ogun
+  - Oshun
+  - Yemaya
+  - Obatala
+  - Chango
 categories:
   - Protection
   - Divination
@@ -45,6 +64,8 @@ categories:
   - Trust
   - Renewal
   - Hex-Breaking
+  - Cleansing
+  - Purification
 references:
   - source: cunningham-herbs
     locator: under "Corn"; p. 266
@@ -83,6 +104,32 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Grain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Corn"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Maiz"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Seed
     description: 'The kernels, botanically fruits fused to the seed coat, sit in 8 to 32 rows around the cob, up to about 1,200 on a large one. Cunningham divines age with them: draw any ear from a bin and count its grains, twelve to a year. Kynes scatters a handful of grain on the altar as an offering to a chosen deity.'

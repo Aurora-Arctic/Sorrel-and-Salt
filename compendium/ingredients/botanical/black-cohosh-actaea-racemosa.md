@@ -21,6 +21,7 @@ folkNames:
   - Rattle Root
   - Rattle Top
   - Rheumatism Weed
+  - Squawroot
 categories:
   - Love
   - Courage
@@ -31,6 +32,11 @@ categories:
   - Hex-Breaking
   - Challenges
   - Sex
+  - Energy
+  - Longevity
+  - Lust
+  - Wealth
+  - Sexuality
 references:
   - source: cunningham-herbs
     locator: under "Cohosh, Black"; p. 266
@@ -76,6 +82,15 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Black Cohosh"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Root

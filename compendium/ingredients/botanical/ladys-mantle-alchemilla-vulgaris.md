@@ -6,6 +6,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Mars
 folkNames:
   - Bear's Foot
   - Leontopodium
@@ -39,6 +40,10 @@ categories:
   - Relationships
   - Challenges
   - Transformation
+  - Sleep
+  - Manifestation
+zodiacSigns:
+  - Scorpio
 references:
   - source: cunningham-herbs
     locator: under "Lady's Mantle"; p. 266
@@ -66,6 +71,25 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Lady's Mantle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Lady’s Mantle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Herb

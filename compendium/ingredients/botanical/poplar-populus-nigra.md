@@ -10,6 +10,7 @@ folkNames:
   - Italian Poplar
   - Lombardy Poplar
   - Devil's Fingers
+  - Black Poplar
 deities:
   - Apollo
   - Asherah
@@ -34,6 +35,9 @@ categories:
   - Funeral Rites
   - Past-Life Work
   - Grief Work
+  - Courage
+  - Strength
+  - Protection
 references:
   - source: kynes-plants
     locator: under "Poplar"
@@ -53,6 +57,16 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Poplar"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Bark
     description: Kynes sells dried, cut bark.

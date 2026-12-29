@@ -30,6 +30,7 @@ folkNames:
   - Arruda
   - Chou Cao
   - Herb of Repentance
+  - Countryman's Treacle
 deities:
   - Aradia
   - Circe
@@ -56,6 +57,14 @@ categories:
   - Faerie Sight
   - Spirit Work
   - Nightmare Protection
+  - Harmony
+  - Memory
+  - Power
+  - Reversal
+  - Cleansing
+  - Warding
+  - Home Blessing
+  - Safe Travel
 references:
   - source: cunningham-herbs
     locator: under "Rue"; p. 266
@@ -107,6 +116,39 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Rue"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Rue"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Rue"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Rue"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: The whole herb, fresh or dried, is the part used; the tips of young shoots, gathered before flowering, were thought the strongest. Grieve gives warm infusions of it, and the dried herb powdered; Kynes lists it for sale as cut, dried stems and leaves.

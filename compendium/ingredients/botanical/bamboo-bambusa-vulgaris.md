@@ -8,6 +8,10 @@ elements:
   - air
 celestialBodies:
   - Sun
+  - Moon
+  - Mercury
+  - Mars
+  - Saturn
 folkNames:
   - Common Bamboo
   - Golden Hawaiian Bamboo
@@ -34,6 +38,13 @@ categories:
   - Manifestation
   - Negativity
   - Adaptability
+  - Business
+  - Energy
+  - Longevity
+  - Nightmare Protection
+  - Fertility
+zodiacSigns:
+  - Gemini
 references:
   - source: cunningham-herbs
     locator: under "Bamboo" (Bambusa vulgaris); p. 266
@@ -62,6 +73,29 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Bamboo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Bamboo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Caña Brava"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Wood
     references:

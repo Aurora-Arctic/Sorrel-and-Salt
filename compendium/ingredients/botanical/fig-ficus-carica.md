@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Jupiter
   - Venus
+  - Mars
 folkNames:
   - Common Fig
   - Fico
@@ -37,6 +38,7 @@ deities:
   - Saturn
   - Thoth
   - Ishtar
+  - Mithra
 categories:
   - Divination
   - Fertility
@@ -51,6 +53,11 @@ categories:
   - Psychic Work
   - Wealth
   - Funeral Rites
+  - Healing
+  - Luck
+  - Friendship
+  - Wisdom
+  - Courage
 references:
   - source: cunningham-herbs
     locator: under "Fig"; p. 266
@@ -95,6 +102,20 @@ references:
       - deities
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Fig"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Fig"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Fruit
     description: Figs are eaten fresh or dried, and are mostly sold dried or processed because the ripe fruit does not travel or keep well. Cunningham and Kynes both eat a fig to help a fertility working, and Kynes sets one on the altar at Samhain to feed the ancestors.

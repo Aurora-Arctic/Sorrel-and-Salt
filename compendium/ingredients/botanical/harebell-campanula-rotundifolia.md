@@ -35,6 +35,10 @@ categories:
   - Challenges
   - Faerie Sight
   - Spirit Work
+  - Friendship
+  - Manifestation
+  - Prosperity
+  - Sleep
 references:
   - source: cunningham-herbs
     locator: under "Bluebell"
@@ -63,6 +67,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Bluebell"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Flower
     description: Kynes finds the flowers, worn by faithful lovers, especially fitting for handfastings and personal pledges. Cunningham picks one with a rhyme asking for luck before the next night and slips it into the shoe to seal the spell; whoever wears one, he says, must tell the truth in all things.

@@ -12,6 +12,7 @@ colours:
   - green
   - yellow
   - colourless
+  - violet
 categories:
   - Peace
   - Grounding
@@ -19,6 +20,25 @@ categories:
   - Creativity
   - Love
   - Protection
+  - Beauty
+  - Communication
+  - Compassion
+  - Growth
+  - Harmony
+  - Healing
+  - Reconciliation
+  - Relationships
+  - Emotions
+  - Negativity
+  - Challenges
+  - Spirituality
+zodiacSigns:
+  - Leo
+  - Libra
+  - Scorpio
+  - Taurus
+folkNames:
+  - Pink Spodumene
 references:
   - source: cunningham-crystals
     locator: under "Kunzite"; pp. 106–107
@@ -47,6 +67,28 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Kunzite"
+    nameBasis: resolved
+    headedAs: Kunzite
+    resolvedBy: wikipedia-spodumene
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Kunzite"
+    nameBasis: resolved
+    headedAs: Kunzite
+    resolvedBy: wikipedia-spodumene
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Wikipedia describes kunzite as a purple-coloured gemstone, a variety of spodumene, and Hall and Wikipedia both say sunlight can fade its colour.

@@ -28,6 +28,8 @@ categories:
   - Determination
   - Renewal
   - Challenges
+  - Lust
+  - Security
 references:
   - source: cunningham-herbs
     locator: under "Pepper" (Piper nigrum); p. 266
@@ -67,6 +69,22 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Pepper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Black Pepper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Fruit
     colours:

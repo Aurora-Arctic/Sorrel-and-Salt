@@ -17,6 +17,7 @@ folkNames:
 deities:
   - Venus
   - Aphrodite
+  - Oshun
 categories:
   - Love
   - Abundance
@@ -32,6 +33,9 @@ categories:
   - Security
   - Hex-Breaking
   - Beauty
+  - Attraction
+zodiacSigns:
+  - Virgo
 references:
   - source: cunningham-herbs
     locator: under "Maidenhair" (Adiantum); p. 266
@@ -68,6 +72,27 @@ references:
     supports:
       - canonicalName
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Fern (Maidenhair)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Fern (Maidenhair)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Culantrillo de Pozo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Herb
     references:

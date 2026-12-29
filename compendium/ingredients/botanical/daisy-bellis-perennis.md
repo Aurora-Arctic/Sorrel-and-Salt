@@ -52,6 +52,7 @@ categories:
   - Family
   - Home Blessing
   - Skill
+  - Spirit Work
 references:
   - source: cunningham-herbs
     locator: under "Daisy"
@@ -87,6 +88,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Daisies"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Flower
     description: Worn, the daisy draws love, Cunningham says. Kynes tucks a few flowers under the pillow to strengthen dreams and help in reading their messages, and hangs a small daisy chain over a child's bed to ask the fairies' blessing.

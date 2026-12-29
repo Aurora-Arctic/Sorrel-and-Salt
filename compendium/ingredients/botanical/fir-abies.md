@@ -28,6 +28,9 @@ deities:
   - Pan
   - Persephone
   - Rhea
+  - Adonis
+  - Attis
+  - Idunn
 categories:
   - Communication
   - Creativity
@@ -45,6 +48,16 @@ categories:
   - Renewal
   - Hex-Breaking
   - Spirit Work
+  - Energy
+  - Growth
+  - Harmony
+  - Memory
+  - Wealth
+  - Prosperity
+  - Reconciliation
+  - Relationships
+  - Nightmare Protection
+  - Warding
 references:
   - source: kynes-plants
     locator: under "Fir"
@@ -69,6 +82,23 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Fir"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Fir"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: 'The needles are the part Kynes works with: held in a cluster during meditation they encourage creative expression, and a few burned purify the ritual space and help to ground energy afterwards.'

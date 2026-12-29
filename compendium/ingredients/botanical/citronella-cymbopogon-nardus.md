@@ -4,12 +4,21 @@ nomenclature: botanical
 canonicalName: Cymbopogon nardus
 folkNames:
   - Citronella Grass
+categories:
+  - Cleansing
 references:
   - source: wikipedia-cymbopogon-nardus
     nameBasis: stated
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Citronella Grass"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
       - folkNames
 variants:
   - form: Oil

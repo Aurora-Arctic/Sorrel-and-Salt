@@ -15,6 +15,16 @@ categories:
   - Release
   - Memory
   - Healing
+  - Meditation
+  - Transformation
+  - Psychic Work
+  - Divination
+  - Purification
+  - Consecration
+  - Blessing
+elements:
+  - air
+  - fire
 references:
   - source: hall-crystal-bible
     locator: under "Moldavite"
@@ -32,6 +42,14 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-crystals
+    locator: under "Moldavite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - colours
+      - categories
 variants:
   - form: Stone
     references:

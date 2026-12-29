@@ -7,6 +7,7 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Saturn
 zodiacSigns:
   - Aries
   - Leo
@@ -18,6 +19,8 @@ folkNames:
   - Wild Celery
   - European Angelica
   - Root of the Holy Ghost
+  - Common Angelica
+  - Angelic Herb
 deities:
   - Venus
 categories:
@@ -42,6 +45,22 @@ categories:
   - Hex-Breaking
   - Growth
   - Prophecy
+  - Attraction
+  - Beauty
+  - Dream Work
+  - Energy
+  - Friendship
+  - Longevity
+  - Power
+  - Purification
+  - Security
+  - Relationships
+  - Warding
+  - Family
+  - Joy
+  - Meditation
+  - Intuition
+  - Psychic Work
 substitutes:
   - name: American Angelica
 references:
@@ -97,6 +116,38 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Angelica"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Angelica"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Angelica"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Angelica"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     references:

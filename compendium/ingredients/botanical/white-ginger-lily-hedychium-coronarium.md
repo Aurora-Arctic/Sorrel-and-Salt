@@ -21,6 +21,11 @@ references:
       - description
       - folkNames
       - colours
+  - source: cabrera-el-monte
+    locator: under "Mariposa"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Flower
     references:

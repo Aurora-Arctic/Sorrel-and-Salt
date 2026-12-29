@@ -6,9 +6,14 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Mercury
 colours:
   - yellow
   - green
+  - brown
+  - orange
+  - grey
+  - white
 categories:
   - Wealth
   - Gambling
@@ -19,8 +24,27 @@ categories:
   - Confidence
   - Love
   - Beauty
+  - Creativity
+  - Joy
+  - Luck
+  - Renewal
+  - Familiar Work
+  - Awareness
+  - Knowledge
+  - Growth
+  - Transformation
 substitutes:
   - identity: quartz var. tiger's eye
+zodiacSigns:
+  - Capricorn
+  - Gemini
+  - Pisces
+folkNames:
+  - Cymophane
+  - Oriental Cat's-eye
+  - True Cat's-eye
+deities:
+  - Bast
 references:
   - source: cunningham-crystals
     locator: p. 81; p. 190
@@ -49,6 +73,30 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Cat's Eye"
+    nameBasis: resolved
+    headedAs: Cat's Eye
+    resolvedBy: wikipedia-chrysoberyl
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Cat's-Eye"
+    nameBasis: resolved
+    headedAs: Cat's-Eye
+    resolvedBy: wikipedia-chrysoberyl
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

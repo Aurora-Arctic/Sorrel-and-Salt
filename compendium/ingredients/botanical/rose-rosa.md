@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Moon
 zodiacSigns:
   - Cancer
   - Libra
@@ -31,6 +32,10 @@ deities:
   - Venus
   - Aurora
   - Harpocrates
+  - Holle
+  - Angus
+  - Bacchus
+  - Dionysus
 categories:
   - Love
   - Psychic Work
@@ -51,6 +56,35 @@ categories:
   - Emotions
   - Secrets
   - Spirit Work
+  - Attraction
+  - Compassion
+  - Confidence
+  - Courage
+  - Creativity
+  - Energy
+  - Family
+  - Fertility
+  - Fidelity
+  - Joy
+  - Harmony
+  - Hex-Breaking
+  - Inspiration
+  - Patience
+  - Peace
+  - Power
+  - Release
+  - Reversal
+  - Sleep
+  - Spirituality
+  - Strength
+  - Wisdom
+  - Beauty
+  - Friendship
+  - Relationships
+  - Manifestation
+  - Binding
+  - Clarity
+  - Purification
 references:
   - source: cunningham-herbs
     locator: under "Rose"; p. 266
@@ -96,6 +130,37 @@ references:
     resolvedBy: wikipedia-rose
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Rose"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Rose"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 178
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Rose"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Flower
     description: In most species the flower has five petals, usually white or pink and in a few species yellow or red. Cunningham calls a chaplet of roses, thorns removed, worn during love spells, or a single rose in a vase on the altar, strong aids to love magic, and says roses carried act as personal protection.

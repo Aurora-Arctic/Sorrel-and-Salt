@@ -19,6 +19,34 @@ categories:
   - Cleansing
   - Courage
   - Beauty
+  - Garden Magic
+  - Communication
+  - Determination
+  - Energy
+  - Family
+  - Longevity
+  - Nightmare Protection
+  - Peace
+  - Sex
+  - Sexuality
+  - Relationships
+  - Truth
+  - Prophecy
+  - Wisdom
+  - Negativity
+  - Secrets
+elements:
+  - earth
+celestialBodies:
+  - Mercury
+  - Venus
+zodiacSigns:
+  - Leo
+  - Libra
+  - Pisces
+deities:
+  - Isis
+  - Athena
 references:
   - source: cunningham-crystals
     locator: pp. 103–105
@@ -46,6 +74,28 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Jasper"
+    nameBasis: resolved
+    headedAs: Jasper
+    resolvedBy: wikipedia-jasper
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Jasper"
+    nameBasis: resolved
+    headedAs: Jasper
+    resolvedBy: wikipedia-jasper
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

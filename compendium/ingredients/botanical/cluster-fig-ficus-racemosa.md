@@ -8,12 +8,24 @@ folkNames:
   - Udumbara
   - Audumbara
   - Gular
+  - country fig
+  - Ambar
+  - Doomar
+  - Atthi
+  - Hemadugdhaka
+  - Jantuphala
+  - Sadaphalah
+  - Yajnanga
 deities:
   - Dattatreya
+  - Brahma
+  - Vishnu
+  - Shiva
 categories:
   - Prosperity
   - Warding
   - Luck
+  - Funeral Rites
 references:
   - source: wikipedia-ficus-racemosa
     locator: lead; description; religion; uses
@@ -30,6 +42,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Cluster Fig"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

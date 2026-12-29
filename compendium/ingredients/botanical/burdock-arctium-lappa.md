@@ -24,6 +24,7 @@ folkNames:
   - Greater Burdock
   - Lappa
   - Thorny Burr
+  - Bur
 categories:
   - Protection
   - Healing
@@ -35,6 +36,9 @@ categories:
   - Purification
   - Release
   - Negativity
+  - Energy
+  - Cleansing
+  - Uncrossing
 references:
   - source: cunningham-herbs
     locator: under "Burdock"
@@ -74,6 +78,22 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Burdock"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Burdock"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham has roots gathered in the waning Moon, dried, cut small, and strung on red thread to wear for protection. Kynes sells cut, dried root and root powder.

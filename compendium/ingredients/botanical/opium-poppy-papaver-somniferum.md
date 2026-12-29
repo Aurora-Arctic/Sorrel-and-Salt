@@ -8,6 +8,7 @@ elements:
   - water
 celestialBodies:
   - Moon
+  - Saturn
 zodiacSigns:
   - Cancer
   - Capricorn
@@ -38,6 +39,12 @@ categories:
   - Renewal
   - Relationships
   - Challenges
+  - Lust
+  - Sleep
+  - Prophecy
+  - Psychic Work
+folkNames:
+  - White Poppy
 references:
   - source: kynes-plants
     locator: under "Poppy"
@@ -56,6 +63,24 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Poppy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Poppy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Seed
     description: Poppy seeds are one of the two things Wikipedia says the plant yields. Kynes sells them whole or ground, and says only processed seeds are edible.

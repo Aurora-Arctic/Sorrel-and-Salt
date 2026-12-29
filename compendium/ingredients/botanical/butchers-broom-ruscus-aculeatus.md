@@ -6,6 +6,7 @@ toxic: true
 safetyNotes: AHPA records that contact allergy to butcher's broom and its extracts has been reported and confirmed by patch testing. Wikipedia reports that a poison control centre handled 107 cases of poisoning from the plant between 1995 and 2007, most of them children who had eaten the berries.
 celestialBodies:
   - Mars
+  - Jupiter
 folkNames:
   - Kneeholy
   - Knee Holly
@@ -42,6 +43,13 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: beyerl-compendium
+    locator: under "Broom (Butcher’s)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - folkNames
 variants:
   - form: Root
     description: Grieve names the root or rhizome, collected in autumn, as the part used medicinally. AHPA gives the root and rhizome as the part.

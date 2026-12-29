@@ -4,6 +4,8 @@ nomenclature: none
 categories:
   - Ancestor Work
   - Protection
+  - Gambling
+  - Love
 references:
   - source: wikipedia-hoodoo-spirituality
     supports:
@@ -13,6 +15,10 @@ references:
   - source: wikipedia-goofer-dust
     supports:
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Graveyard Dirt"
+    supports:
+      - categories
 variants:
   - form: Earth
     references:

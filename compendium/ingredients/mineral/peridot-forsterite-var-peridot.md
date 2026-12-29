@@ -4,8 +4,11 @@ nomenclature: mineral
 canonicalName: Forsterite var. peridot
 elements:
   - earth
+  - fire
 celestialBodies:
   - Venus
+  - Mercury
+  - Sun
 colours:
   - green
   - red
@@ -15,6 +18,7 @@ folkNames:
   - Chrysolite
   - Peridote
   - Peridoto
+  - Olivine
 categories:
   - Protection
   - Wealth
@@ -28,9 +32,40 @@ categories:
   - Clarity
   - Truth
   - Banishing
+  - Abundance
+  - Emotions
+  - Energy
+  - Grounding
+  - Growth
+  - Joy
+  - Inspiration
+  - Negativity
+  - Nightmare Protection
+  - Peace
+  - Power
+  - Prophecy
+  - Prosperity
+  - Renewal
+  - Relationships
+  - Strength
+  - Success
+  - Safe Travel
+  - Wisdom
+  - Psychic Work
+  - Warding
+  - Patience
 substitutes:
   - name: Green Tourmaline
   - name: Olivine
+zodiacSigns:
+  - Leo
+  - Sagittarius
+  - Scorpio
+  - Virgo
+deities:
+  - Banba
+  - Brigid
+  - Pele
 references:
   - source: wikipedia-peridot
     nameBasis: stated
@@ -61,6 +96,31 @@ references:
       - folkNames
       - categories
       - substitutes
+  - source: kynes-correspondences
+    locator: under "Peridot"
+    nameBasis: resolved
+    headedAs: Peridot
+    resolvedBy: wikipedia-peridot
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Peridot"
+    nameBasis: resolved
+    headedAs: Peridot
+    resolvedBy: wikipedia-peridot
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

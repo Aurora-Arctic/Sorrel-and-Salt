@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Venus
   - Moon
+  - Saturn
 zodiacSigns:
   - Cancer
   - Libra
@@ -32,6 +33,7 @@ categories:
   - Peace
   - Joy
   - Healing
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Figwort" (Scrophularia nodosa); p. 266
@@ -74,6 +76,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Figwort (Knotted)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

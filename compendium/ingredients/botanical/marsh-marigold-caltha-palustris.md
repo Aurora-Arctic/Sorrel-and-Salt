@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Sun
   - Uranus
+  - Venus
 folkNames:
   - Kingcup
   - Broad Buttercup
@@ -44,6 +45,8 @@ folkNames:
   - Cow Lily
   - Marybuds
   - Publicans-and-Sinners
+  - American Cowslip
+  - Cowslip
 categories:
   - Clarity
   - Healing
@@ -58,6 +61,15 @@ categories:
   - Secrets
   - Growth
   - Spirit Work
+  - Beauty
+  - Trust
+  - Youth
+  - Consecration
+zodiacSigns:
+  - Aries
+deities:
+  - Bertha
+  - Freya
 references:
   - source: kynes-plants
     locator: under "Marsh Marigold"
@@ -81,6 +93,25 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Cowslip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Marsh Marigold"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: "The flowers carry the plant's lore: gathered at Beltane against faeries, witches, and lightning, and laid on the altar in work with spirit guides."

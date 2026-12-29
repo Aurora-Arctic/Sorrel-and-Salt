@@ -11,11 +11,24 @@ folkNames:
   - Nimtree
   - Indian Lilac
   - Nim
+  - Nimb
+  - Nimgachh
+  - Vembu
+  - Veppam
+  - Nimba
+  - Nimbika
+  - Neta
+  - Arishtha
 categories:
   - Protection
   - Purification
   - Luck
   - Warding
+  - Banishing
+deities:
+  - Kali
+  - Durga
+  - Ganesha
 references:
   - source: wikipedia-azadirachta-indica
     locator: lead; Uses; Safety; taxobox
@@ -44,6 +57,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Neem"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     references:

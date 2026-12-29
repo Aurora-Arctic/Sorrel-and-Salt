@@ -11,12 +11,22 @@ folkNames:
   - Garikehullu
   - Karuka
   - Devil Grass
+  - Dhub
+  - Doob
+  - Harialil
+  - Arugam pullu
+  - Durva
 deities:
   - Ganesha
+  - Shiva
+  - Vishnu
+  - Brahma
 categories:
   - Prosperity
   - Warding
   - Banishing
+  - Binding
+  - Protection
 references:
   - source: wikipedia-cynodon-dactylon
     locator: lead; religion; toxicity
@@ -36,6 +46,19 @@ references:
     locator: Discussion, Cynodon dactylon paragraph (Hajong of Assam, after Sharma et al. 2012)
     nameBasis: stated
     supports:
+      - categories
+  - source: krishna-sacred-plants
+    locator: under "Bermuda Grass"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Grama"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - categories
 variants:
   - form: Herb

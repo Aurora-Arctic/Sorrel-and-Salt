@@ -19,6 +19,8 @@ folkNames:
   - Cedar of Lebanon
   - Lebanon Cedar
   - Lebanese Cedar
+  - Arbor Vitae
+  - Tree of Life
 deities:
   - Arianrhod
   - Artemis
@@ -29,6 +31,7 @@ deities:
   - Osiris
   - Persephone
   - Ra
+  - Aegir
 categories:
   - Healing
   - Purification
@@ -47,6 +50,29 @@ categories:
   - Spirituality
   - Hex-Breaking
   - Spirit Work
+  - Clarity
+  - Communication
+  - Focus
+  - Confidence
+  - Consecration
+  - Blessing
+  - Courage
+  - Determination
+  - Divination
+  - Fertility
+  - Friendship
+  - Growth
+  - Longevity
+  - Luck
+  - Negativity
+  - Nightmare Protection
+  - Peace
+  - Renewal
+  - Release
+  - Reversal
+  - Skill
+  - Strength
+  - Success
 substitutes:
   - name: Eastern Red Cedar
 references:
@@ -78,6 +104,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Cedar"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Wood

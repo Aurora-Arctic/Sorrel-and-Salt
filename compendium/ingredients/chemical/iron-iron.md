@@ -6,16 +6,32 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Saturn
 colours:
   - grey
 deities:
   - Selene
+  - Agni
+  - Jupiter
+  - Thor
+  - Vulcan
+  - Morrigan
+  - Ogun
 categories:
   - Protection
   - Strength
   - Healing
   - Grounding
   - Warding
+  - Manifestation
+  - Negativity
+  - Psychic Work
+  - Reversal
+  - Security
+zodiacSigns:
+  - Aries
+  - Leo
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: pp. 158–160, which prints IRON
@@ -33,6 +49,29 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Iron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 14
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Metal
     references:

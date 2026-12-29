@@ -39,6 +39,9 @@ categories:
   - Negativity
   - Family
   - Emotions
+  - Harmony
+  - Peace
+  - Healing
 references:
   - source: cunningham-herbs
     locator: under "Chickweed"; p. 266
@@ -76,6 +79,19 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Chickweed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Chickweed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Cunningham carries it or uses it in spells to attract love or keep a relationship. Kynes sells the cut dried leaves as chickweed tea, burns a few to dispel negative energy, and holds a sprig in each hand for esbat rituals.

@@ -19,6 +19,11 @@ categories:
   - Meditation
   - Spirituality
   - Clarity
+  - Knowledge
+  - Power
+  - Relationships
+zodiacSigns:
+  - Sagittarius
 references:
   - source: cunningham-crystals
     locator: under "Sphene"; pp. 135-136
@@ -41,6 +46,27 @@ references:
       - colours
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Sphene"
+    nameBasis: resolved
+    headedAs: Sphene
+    resolvedBy: wikipedia-titanite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Sphene"
+    nameBasis: resolved
+    headedAs: Sphene
+    resolvedBy: wikipedia-titanite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Sphene as a greenish yellow crystal, rarely transparent. Cunningham says it is worn to improve the mind and for spiritual enlightenment during meditation.

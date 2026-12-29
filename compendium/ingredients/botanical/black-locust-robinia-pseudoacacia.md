@@ -17,6 +17,7 @@ deities:
   - Cerridwen
   - Hecate
   - Morrigan
+  - Sekhmet
 categories:
   - Harmony
   - Binding
@@ -28,6 +29,8 @@ categories:
   - Negativity
   - Challenges
   - Secrets
+  - Friendship
+  - Power
 references:
   - source: kynes-plants
     locator: under "Locust" (Robinia pseudoacacia)
@@ -57,6 +60,16 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Locust"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Wood
     toxic: true

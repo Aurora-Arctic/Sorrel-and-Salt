@@ -17,6 +17,7 @@ deities:
   - Cerridwen
   - Hecate
   - Morrigan
+  - Sekhmet
 categories:
   - Love
   - Protection
@@ -28,6 +29,8 @@ categories:
   - Binding
   - Fidelity
   - Strength
+  - Friendship
+  - Power
 references:
   - source: kynes-plants
     locator: under "Locust"
@@ -46,6 +49,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Locust"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Thorn
     description: Kynes places three thorns on a windowsill pointing at a threat, or under the front door mat, to keep negative energy out.

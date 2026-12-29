@@ -5,17 +5,49 @@ canonicalName: Microcline var. amazonite
 safetyNotes: Wikipedia reports a 2021 test by the Institut für Edelsteinprüfung in which an 11 g sample of amazonite leaked lead ions into an acidic liquid standing in for saliva, at about five times the level recommended by an EU toy-safety standard. The test modelled a child swallowing the stone, and Wikipedia says it could also apply to putting the mineral in drinking water.
 elements:
   - earth
+  - water
 celestialBodies:
   - Uranus
 colours:
   - blue
   - green
+  - colourless
+  - white
+  - yellow
 folkNames:
   - Amazon Stone
   - Amazonstone
+  - Green Feldspar
 categories:
   - Gambling
   - Success
+  - Challenges
+  - Clarity
+  - Communication
+  - Focus
+  - Courage
+  - Energy
+  - Fertility
+  - Grounding
+  - Growth
+  - Hope
+  - Inspiration
+  - Intuition
+  - Leadership
+  - Love
+  - Luck
+  - Memory
+  - Wealth
+  - Negativity
+  - Relationships
+  - Strength
+  - Trust
+  - Truth
+  - Emotions
+  - Manifestation
+  - Harmony
+zodiacSigns:
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: under "Amazonite"; pp. 68–69
@@ -45,6 +77,29 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Amazonite"
+    nameBasis: resolved
+    headedAs: Amazonite
+    resolvedBy: wikipedia-amazonite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Amazonite"
+    nameBasis: resolved
+    headedAs: Amazonite
+    resolvedBy: wikipedia-amazonite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     references:

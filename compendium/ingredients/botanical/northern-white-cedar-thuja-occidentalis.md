@@ -11,10 +11,22 @@ folkNames:
   - Swamp Cedar
   - American Arborvitae
   - Nookomis Giizhik
+  - Cedar
 categories:
   - Protection
   - Banishing
   - Purification
+  - Consecration
+  - Blessing
+  - Wealth
+  - Prophecy
+celestialBodies:
+  - Mercury
+  - Uranus
+zodiacSigns:
+  - Virgo
+deities:
+  - Odin
 references:
   - source: wikipedia-thuja-occidentalis
     nameBasis: stated
@@ -35,6 +47,16 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: beyerl-compendium
+    locator: under "Cedar"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Wood
     description: The preferred wood for the ribs and planking of birchbark canoes. Also used for rustic fencing, posts, shingles, and log cabins.

@@ -15,6 +15,8 @@ folkNames:
   - Green Endive
   - Acrid Lettuce
   - Laitue Vireuse
+celestialBodies:
+  - Moon
 references:
   - source: grieve-lettuce-wild
     nameBasis: stated
@@ -40,6 +42,12 @@ references:
     supports:
       - safetyNotes
       - toxic
+  - source: beyerl-compendium
+    locator: under "Lettuce (Wild)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Sap
     description: Grieve gives the dried milk-juice, lactucarium, as a part used. She says the drug resembles a feeble opium without its tendency to upset the digestive system, is used to a small extent as a sedative and narcotic, and that dissolved in wine it is said to be a good anodyne. She gives a dose of 5 to 20 grains.

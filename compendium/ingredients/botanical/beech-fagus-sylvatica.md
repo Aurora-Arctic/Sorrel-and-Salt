@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Saturn
   - Jupiter
+  - Mars
 zodiacSigns:
   - Gemini
   - Sagittarius
@@ -40,6 +41,8 @@ deities:
   - Odin
   - Thor
   - Zeus
+  - Hel
+  - Holle
 categories:
   - Abundance
   - Ancestor Work
@@ -57,6 +60,9 @@ categories:
   - Wealth
   - Luck
   - Renewal
+  - Friendship
+  - Skill
+  - Inspiration
 references:
   - source: cunningham-herbs
     locator: under "Beech" (Fagus sylvatica)
@@ -93,6 +99,26 @@ references:
       - folkNames
       - description
       - toxic
+  - source: kynes-correspondences
+    locator: under "Beech"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Beech"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Wood
     description: Beech wood is fine and short in the grain and easy to work, finish, and glue, and goes into furniture, parquet flooring, mallets, bowls, and turned goods; it also ranks among the best firewoods. Cunningham says a stick carved with a wish is buried and left in the ground. A twig placed where it is plainly seen at home is said to promote stability. The wood is carried to strengthen creativity.

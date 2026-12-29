@@ -78,6 +78,12 @@ references:
     supports:
       - canonicalName
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Althaea"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: The thick, tapering root is whitish yellow outside and white within, and holds much of the plant’s mucilage. It was once boiled into a soothing posset, and the French pâtes de guimauve were made from it. Peeled, boiled, and sweetened it makes a sweet, and boiled and then fried with onions and butter it is said to make a good dish.

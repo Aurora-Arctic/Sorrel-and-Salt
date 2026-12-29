@@ -8,6 +8,30 @@ celestialBodies:
   - Moon
 folkNames:
   - White Lily
+elements:
+  - water
+zodiacSigns:
+  - Gemini
+  - Pisces
+  - Scorpio
+  - Virgo
+deities:
+  - Asherah
+  - Astarte
+  - Diana
+  - Hera
+  - Juno
+  - Kuan Yin
+  - Ostara
+  - Venus
+categories:
+  - Beauty
+  - Communication
+  - Creativity
+  - Joy
+  - Negativity
+  - Protection
+  - Relationships
 references:
   - source: grieve-lily-madonna
     nameBasis: stated
@@ -29,6 +53,16 @@ references:
     resolvedBy: grieve-lily-madonna
     supports:
       - celestialBodies
+  - source: kynes-correspondences
+    locator: under "Lily"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Bulb
     description: Grieve says only the bulb is now used medicinally, for its highly demulcent and somewhat astringent properties, chiefly boiled in milk or water as an emollient poultice for tumours, ulcers, and external inflammation. She says the acrid principle is lost by drying, roasting, or boiling.

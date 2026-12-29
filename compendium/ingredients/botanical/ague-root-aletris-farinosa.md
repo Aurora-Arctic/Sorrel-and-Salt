@@ -8,6 +8,7 @@ elements:
   - earth
 celestialBodies:
   - Saturn
+  - Uranus
 folkNames:
   - Unicorn Root
   - True Unicorn Root
@@ -34,6 +35,9 @@ categories:
   - Negativity
   - Family
   - Home Blessing
+  - Love
+  - Sex
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Ague Root" (Aletris farinosa); p. 266
@@ -75,6 +79,20 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Unicorn Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Unicorn Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Root

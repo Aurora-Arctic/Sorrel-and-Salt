@@ -38,6 +38,7 @@ folkNames:
   - Greater Mullein
 deities:
   - Jupiter
+  - Circe
 categories:
   - Banishing
   - Courage
@@ -56,6 +57,8 @@ categories:
   - Leadership
   - Spirit Work
   - Nightmare Protection
+  - Purification
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Mullein"; p. 266
@@ -99,6 +102,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Mullein"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Kynes sells the cut, dried flowers and sprinkles them on the altar to improve contact with spirits. Wikipedia describes the flowers as small and yellow. The AHPA handbook lists flower and leaf as the parts it covers.

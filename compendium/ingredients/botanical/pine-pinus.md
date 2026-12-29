@@ -10,10 +10,14 @@ celestialBodies:
   - Mars
   - Jupiter
   - Saturn
+  - Sun
 zodiacSigns:
   - Aquarius
   - Cancer
   - Capricorn
+  - Aries
+  - Pisces
+  - Scorpio
 deities:
   - Cybele
   - Pan
@@ -37,6 +41,7 @@ deities:
   - Poseidon
   - Rhea
   - Vulcan
+  - Chango
 categories:
   - Healing
   - Fertility
@@ -55,6 +60,38 @@ categories:
   - Joy
   - Negativity
   - Hex-Breaking
+  - Binding
+  - Blessing
+  - Confidence
+  - Courage
+  - Creativity
+  - Emotions
+  - Energy
+  - Friendship
+  - Grounding
+  - Growth
+  - Harmony
+  - Hope
+  - Intuition
+  - Longevity
+  - Memory
+  - Peace
+  - Renewal
+  - Reconciliation
+  - Release
+  - Reversal
+  - Spirituality
+  - Strength
+  - Relationships
+  - Transformation
+  - Trust
+  - Truth
+  - Wisdom
+  - Cleansing
+  - Warding
+  - Funeral Rites
+  - Sex
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Pine"
@@ -83,6 +120,37 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Pine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Pine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Pine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Pino"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Cunningham burns pine needles in winter to purify the house, scatters them to drive evil away and to reverse spells, and uses them in cleansing baths. Kynes lists the needles with the pine essential oil she sells.

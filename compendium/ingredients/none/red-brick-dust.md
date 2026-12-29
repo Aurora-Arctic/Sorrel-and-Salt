@@ -16,6 +16,10 @@ references:
     supports:
       - description
       - colours
+  - source: yronwode-hoodoo-herbs
+    locator: under "Red Brick Dust"
+    supports:
+      - categories
 variants:
   - form: Powder
     references:

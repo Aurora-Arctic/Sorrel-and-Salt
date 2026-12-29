@@ -28,6 +28,7 @@ categories:
   - Secrets
   - Banishing
   - Prosperity
+  - Protection
 references:
   - source: cunningham-herbs
     locator: under "Snakeroot"; p. 266
@@ -60,6 +61,12 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Virginia Snake Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham has the root carried as a talisman and to break hexes and curses. Wikipedia says the Cherokee chewed the root for snake bites and that it has been used in bitters.

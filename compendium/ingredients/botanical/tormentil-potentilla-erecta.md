@@ -16,9 +16,46 @@ folkNames:
   - Shepherd's Knapperty
   - Shepherd's Knot
   - English Sarsaparilla
+  - Bloodroot
+  - Five-Fingers
+  - Five-Leaf Grass
 categories:
   - Protection
   - Love
+  - Communication
+  - Consecration
+  - Blessing
+  - Divination
+  - Dream Work
+  - Emotions
+  - Energy
+  - Healing
+  - Hex-Breaking
+  - Influence
+  - Inspiration
+  - Justice
+  - Luck
+  - Wealth
+  - Nightmare Protection
+  - Peace
+  - Power
+  - Prosperity
+  - Security
+  - Sleep
+  - Strength
+  - Success
+  - Safe Travel
+  - Prophecy
+  - Wisdom
+  - Manifestation
+elements:
+  - earth
+  - fire
+celestialBodies:
+  - Jupiter
+  - Mercury
+zodiacSigns:
+  - Taurus
 references:
   - source: ahpa-safety
     locator: pp. 698-699
@@ -49,6 +86,16 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: kynes-correspondences
+    locator: under "Cinquefoil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the thick root is bitter, gives the liqueur Blutwurz its flavour, and is used as an astringent. Grieve lists the root and herb as the parts used.

@@ -23,6 +23,9 @@ folkNames:
   - Common Lime
   - European Lime Tree
   - Tilia
+  - Basswood
+  - Bee Tree
+  - White Wood
 deities:
   - Venus
   - Lada
@@ -49,6 +52,10 @@ categories:
   - Longevity
   - Negativity
   - Transformation
+  - Attraction
+  - Divination
+  - Relationships
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Linden" (Tilia europaea); p. 266
@@ -86,6 +93,17 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Linden"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: The flowers, with the leaves, are the parts AHPA lists. They brew a mildly relaxing tea, and Cunningham and Kynes both use them in love spells. Cunningham mixes linden half and half with lavender in pillows for the sleepless.

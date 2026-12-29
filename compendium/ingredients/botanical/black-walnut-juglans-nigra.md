@@ -15,6 +15,38 @@ categories:
   - Sexuality
   - Transformation
   - Spirit Work
+  - Blessing
+  - Clarity
+  - Consecration
+  - Fertility
+  - Healing
+  - Inspiration
+  - Power
+  - Prophecy
+  - Protection
+  - Purification
+elements:
+  - air
+  - fire
+celestialBodies:
+  - Jupiter
+  - Sun
+zodiacSigns:
+  - Gemini
+  - Leo
+  - Virgo
+deities:
+  - Apollo
+  - Dionysus
+  - Jupiter
+  - Thor
+  - Vishnu
+  - Zeus
+  - Aphrodite
+  - Artemis
+  - Astarte
+  - Diana
+  - Rhea
 references:
   - source: kynes-plants
     locator: under "Walnut" (Juglans nigra)
@@ -38,6 +70,24 @@ references:
       - folkNames
       - description
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Walnut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Walnuts"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
 variants:
   - form: Nut
     description: 'The kernels are rich in fat and protein and go into ice cream, cakes, biscuits, fudge, and pies, especially around the autumn holidays. Getting them out is hard work: the husk is often stripped by rolling the nuts underfoot on a driveway, and the thick, ridged shell is too tough for an ordinary nutcracker. The shells are used as an abrasive.'

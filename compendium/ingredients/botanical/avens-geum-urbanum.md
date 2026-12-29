@@ -30,6 +30,7 @@ folkNames:
   - Pesleporis
   - Minarta
   - Yellow Avens
+  - Clovewort
 categories:
   - Purification
   - Love
@@ -37,6 +38,8 @@ categories:
   - Protection
   - Banishing
   - Hex-Breaking
+  - Blessing
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Avens" (Geum urbanum); p. 266
@@ -82,6 +85,22 @@ references:
       - canonicalName
       - description
       - celestialBodies
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Avens"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Herb bennet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Root

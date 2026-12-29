@@ -37,6 +37,18 @@ categories:
   - Protection
   - Psychic Work
   - Purification
+  - Confidence
+  - Energy
+  - Growth
+  - Joy
+  - Wealth
+  - Negativity
+  - Power
+  - Skill
+  - Sleep
+  - Strength
+  - Funeral Rites
+  - Ancestor Work
 references:
   - source: grieve-thyme-wild
     nameBasis: stated
@@ -63,6 +75,28 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Thyme (Wild)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Kynes lists dried leaves for sale under her Thyme heading.

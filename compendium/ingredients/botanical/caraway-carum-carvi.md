@@ -37,6 +37,8 @@ categories:
   - Sexuality
   - Secrets
   - Clarity
+  - Consecration
+  - Longevity
 references:
   - source: cunningham-herbs
     locator: under "Caraway"
@@ -74,6 +76,26 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Caraway"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Caraway"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Caraway"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Seed
     description: Cunningham has the seeds carried for protection, placed in objects against theft, and put in sachets and talismans to attract a mate. Kynes sells the seeds and has them baked into seed cake to renew a relationship.

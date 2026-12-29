@@ -4,6 +4,7 @@ nomenclature: mineral
 canonicalName: Celestine
 elements:
   - water
+  - air
 celestialBodies:
   - Venus
   - Neptune
@@ -17,6 +18,7 @@ colours:
   - brown
   - black
   - grey
+  - colourless
 categories:
   - Healing
   - Peace
@@ -25,6 +27,19 @@ categories:
   - Communication
   - Clarity
   - Compassion
+  - Awareness
+  - Emotions
+  - Energy
+  - Growth
+  - Harmony
+  - Inspiration
+  - Leadership
+  - Skill
+  - Spirituality
+  - Wisdom
+  - Family
+deities:
+  - Athena
 references:
   - source: cunningham-crystals
     locator: under "Celestite"; pp. 81–82
@@ -52,6 +67,25 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Celestite"
+    nameBasis: resolved
+    headedAs: Celestite
+    resolvedBy: wikipedia-celestine-mineral
+    supports:
+      - elements
+      - celestialBodies
+      - categories
+  - source: kynes-crystals
+    locator: under "Celestine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

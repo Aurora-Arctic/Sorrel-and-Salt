@@ -19,6 +19,11 @@ folkNames:
   - Wine-Bearing Grape
   - Grape Vine
   - Common Grape Vine
+  - Dakh
+  - Drakh
+  - Drakshai
+  - Draksha
+  - Mrudvika
 deities:
   - Dionysus
   - Bacchus
@@ -56,6 +61,9 @@ categories:
   - Sex
   - Sexuality
   - Growth
+  - Power
+  - Transformation
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Grape"; p. 266
@@ -95,6 +103,36 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Grape"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Grapevine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Grape"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Grapes"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Fruit
     references:

@@ -21,6 +21,8 @@ folkNames:
 categories:
   - Protection
   - Banishing
+  - Cleansing
+  - Purification
 references:
   - source: cunningham-herbs
     locator: under "Boneset"; p. 266
@@ -43,6 +45,12 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Boneset"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     description: Cunningham has an infusion of the plant sprinkled about the house to drive away evil.

@@ -17,6 +17,9 @@ zodiacSigns:
   - Libra
   - Taurus
   - Virgo
+  - Aquarius
+  - Pisces
+  - Scorpio
 folkNames:
   - Nion
   - Asktroed
@@ -43,6 +46,9 @@ deities:
   - Uranus
   - Macha
   - Nemesis
+  - Hel
+  - Holle
+  - Ostara
 categories:
   - Protection
   - Prosperity
@@ -66,6 +72,13 @@ categories:
   - Hex-Breaking
   - Transformation
   - Faerie Sight
+  - Knowledge
+  - Peace
+  - Power
+  - Purification
+  - Renewal
+  - Safe Travel
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Ash" (Fraxinus excelsior)
@@ -103,6 +116,38 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Ash"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Ash Tree"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Ash"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Ash"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Bark
     description: Cunningham records a garter of green ash bark once worn against the power of sorcerers and conjurers. Grieve describes the bark, taken from the trunk and preferably the root, as bitter and astringent; it was used to tan nets and given in decoction for intermittent fevers.

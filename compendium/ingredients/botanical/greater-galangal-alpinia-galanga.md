@@ -45,6 +45,12 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     references:

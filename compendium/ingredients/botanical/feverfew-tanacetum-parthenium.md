@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Jupiter
 zodiacSigns:
   - Sagittarius
 folkNames:
@@ -17,6 +18,8 @@ folkNames:
   - Midsummer Daisy
   - Wild Chamomile
   - False Chamomile
+  - Bachelor's Button
+  - Featherfoil
 deities:
   - Hecate
 categories:
@@ -26,6 +29,7 @@ categories:
   - Purification
   - Strength
   - Emotions
+  - Communication
 references:
   - source: cunningham-herbs
     locator: under "Feverfew"; p. 266
@@ -86,6 +90,29 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

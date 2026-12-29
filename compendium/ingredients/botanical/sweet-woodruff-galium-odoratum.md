@@ -39,6 +39,8 @@ categories:
   - Transformation
   - Skill
   - Adaptability
+  - Warding
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Woodruff"; p. 266
@@ -80,6 +82,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Woodruff"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Kynes sells the cut dried leaves and has them made into tea or a sachet for dream work and burnt for success. The American Herbal Products Association names the herb as the part it covers.

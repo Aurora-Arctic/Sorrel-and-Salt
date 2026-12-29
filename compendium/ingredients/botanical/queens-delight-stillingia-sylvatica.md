@@ -10,6 +10,9 @@ folkNames:
   - Yaw Root
 categories:
   - Psychic Work
+  - Harmony
+  - Peace
+  - Fertility
 references:
   - source: cunningham-herbs
     locator: under "Stillengia"
@@ -36,6 +39,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Queen's Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has the root burned to develop psychic powers and to find lost things by the smoke. The American Herbal Products Association lists the root as its part and records an overdose hazard.

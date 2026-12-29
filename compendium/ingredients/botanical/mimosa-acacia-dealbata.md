@@ -37,6 +37,7 @@ categories:
   - Determination
   - Renewal
   - Prophetic Dreams
+  - Spirit Work
 references:
   - source: cunningham-herbs
     locator: under "Mimosa" (Acacia dealbata); p. 266
@@ -65,6 +66,12 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Acacia"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Flower
     description: The yellow flower heads and tip shoots are cut for the florist trade under the name mimosa, and an essence of the flowers, called mimosa or, in older texts, cassie, is used in perfumery. Dried flowers are also sold.

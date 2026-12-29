@@ -44,6 +44,26 @@ categories:
   - Sex
   - Sexuality
   - Emotions
+  - Attraction
+  - Awareness
+  - Beauty
+  - Binding
+  - Courage
+  - Divination
+  - Energy
+  - Friendship
+  - Harmony
+  - Inspiration
+  - Longevity
+  - Memory
+  - Power
+  - Psychic Work
+  - Release
+  - Success
+  - Truth
+  - Prophecy
+  - Warding
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Clove"
@@ -81,6 +101,34 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Clove"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cloves"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 132; p. 153
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Cloves"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Bud
     description: Cunningham burns cloves as incense and wears or carries them. Kynes sells whole or ground cloves and uses them to purify sacred space.

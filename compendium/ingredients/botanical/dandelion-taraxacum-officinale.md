@@ -13,6 +13,7 @@ zodiacSigns:
   - Aries
   - Libra
   - Taurus
+  - Sagittarius
 folkNames:
   - Blowball
   - Cankerwort
@@ -38,6 +39,7 @@ folkNames:
   - Pee-a-Bed
   - Wet-a-Bed
   - Heart-Fever-Grass
+  - Tell-Time
 deities:
   - Hecate
   - Brigid
@@ -57,6 +59,14 @@ categories:
   - Negativity
   - Skill
   - Leadership
+  - Dream Work
+  - Emotions
+  - Wealth
+  - Power
+  - Purification
+  - Sleep
+  - Spirituality
+  - Safe Travel
 references:
   - source: cunningham-herbs
     locator: under "Dandelion" (Taraxacum officinale)
@@ -115,6 +125,26 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Dandelion"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Dandelion"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Root
     description: Cunningham dries, roasts, and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.

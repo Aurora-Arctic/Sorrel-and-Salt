@@ -12,6 +12,9 @@ categories:
   - Protection
   - Luck
   - Rain Magic
+  - Purification
+deities:
+  - Obatala
 references:
   - source: cunningham-herbs
     locator: under "Cotton" (Gossypium barbadense)
@@ -30,6 +33,13 @@ references:
       - nomenclature
       - description
       - toxic
+  - source: cabrera-el-monte
+    locator: under "Algodon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Seed
     description: For a fishing charm, Cunningham has twenty cotton seeds laid at the edge of the water on a windy day, to be sure of at least one bite.

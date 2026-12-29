@@ -23,6 +23,8 @@ folkNames:
   - David's Harp
   - Ladder-to-Heaven
   - Eurasian Solomon's Seal
+  - Drop Berry
+  - Seal Root
 categories:
   - Protection
   - Banishing
@@ -72,6 +74,15 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Solomon's Seal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Root

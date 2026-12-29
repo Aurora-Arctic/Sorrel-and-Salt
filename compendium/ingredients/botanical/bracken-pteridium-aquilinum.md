@@ -40,6 +40,8 @@ categories:
   - Hex-Breaking
   - Prophetic Dreams
   - Rain Magic
+  - Invisibility
+  - Faerie Sight
 references:
   - source: cunningham-herbs
     locator: under "Bracken"; p. 266
@@ -74,6 +76,13 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Fern, bracken"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells dried fronds, and has a small piece burned to clear negative energy. Cunningham has bracken burned outdoors to bring rain.

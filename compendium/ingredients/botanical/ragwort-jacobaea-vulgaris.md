@@ -91,6 +91,12 @@ references:
     resolvedBy: wikipedia-jacobaea-vulgaris
     supports:
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Ragwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     references:

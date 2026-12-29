@@ -16,6 +16,7 @@ deities:
   - Apollo
 categories:
   - Wealth
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Fenugreek"; p. 266
@@ -52,6 +53,25 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Fenugreek"; under "Beans and Peas"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Fenugreek"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
 variants:
   - form: Seed
     references:

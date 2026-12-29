@@ -13,6 +13,7 @@ categories:
   - Healing
   - Luck
   - Manifestation
+  - Gambling
 references:
   - source: cunningham-herbs
     locator: under "Job’s Tears"
@@ -38,6 +39,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Job's Tears"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Seed
     description: The AHPA handbook names the seed as the part it covers. Cunningham strings the seeds into a necklace for teething and sore throats, and throws seven into running water for a wish.

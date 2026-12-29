@@ -11,6 +11,7 @@ folkNames:
   - Lapis Crucifer
   - Lapis Cruciatur
   - Fairy Crosses
+  - Luck Stone
 categories:
   - Protection
   - Harmony
@@ -45,6 +46,13 @@ references:
       - description
       - folkNames
       - categories
+  - source: kynes-crystals
+    locator: under "Andalusite", Chiastolite
+    nameBasis: resolved
+    headedAs: Chiastolite
+    resolvedBy: wikipedia-chiastolite
+    supports:
+      - folkNames
 variants:
   - form: Crystal
     description: Hall describes chiastolite as small pieces, often tumbled, each showing a distinct cross at its centre. Wikipedia explains the cross as graphite inclusions in andalusite.

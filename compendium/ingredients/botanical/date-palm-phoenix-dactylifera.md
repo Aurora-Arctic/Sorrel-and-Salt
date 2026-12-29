@@ -33,6 +33,10 @@ deities:
   - Mercury
   - Leto
   - Nike
+  - Hanuman
+  - Ishtar
+  - Sarasvati
+  - Vishnu
 categories:
   - Fertility
   - Abundance
@@ -50,6 +54,12 @@ categories:
   - Sex
   - Sexuality
   - Challenges
+  - Peace
+  - Power
+  - Strength
+  - Joy
+  - Hope
+  - Longevity
 references:
   - source: cunningham-herbs
     locator: under "Palm, Date" (Phoenix dactylifera); p. 266
@@ -81,6 +91,16 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Palm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Fruit
     references:

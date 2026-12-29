@@ -8,6 +8,7 @@ elements:
   - water
 celestialBodies:
   - Jupiter
+  - Venus
 zodiacSigns:
   - Pisces
 folkNames:
@@ -49,6 +50,7 @@ categories:
   - Relationships
   - Family
   - Home Blessing
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Meadowsweet" (Filipendula ulmaria); p. 266
@@ -85,6 +87,22 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Meadowsweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Meadowsweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     references:

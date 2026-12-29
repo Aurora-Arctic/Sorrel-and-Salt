@@ -4,6 +4,7 @@ nomenclature: mineral
 canonicalName: Magnetite
 elements:
   - water
+  - earth
 celestialBodies:
   - Venus
 colours:
@@ -32,6 +33,36 @@ categories:
   - Luck
   - Sex
   - Strength
+  - Binding
+  - Blessing
+  - Challenges
+  - Communication
+  - Focus
+  - Confidence
+  - Consecration
+  - Dream Work
+  - Energy
+  - Forgiveness
+  - Influence
+  - Negativity
+  - Power
+  - Prosperity
+  - Purification
+  - Reconciliation
+  - Relationships
+  - Release
+  - Reversal
+  - Security
+  - Skill
+  - Sleep
+  - Spirituality
+  - Success
+  - Safe Travel
+zodiacSigns:
+  - Gemini
+  - Virgo
+deities:
+  - Juno
 references:
   - source: cunningham-crystals
     locator: under "Lodestone"; pp. 161–166
@@ -59,6 +90,41 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Lodestone"
+    nameBasis: resolved
+    headedAs: Lodestone
+    resolvedBy: wikipedia-magnetite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Lodestone"
+    nameBasis: resolved
+    headedAs: Lodestone
+    resolvedBy: wikipedia-magnetite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lodestone"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 14; p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Stone
     description: Hall describes magnetite as dark and grainy, magnetic, an iron ore.

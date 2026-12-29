@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Mars
   - Sun
+  - Mercury
 colours:
   - yellow
 folkNames:
@@ -49,6 +50,10 @@ categories:
   - Renewal
   - Negativity
   - Hex-Breaking
+  - Energy
+  - Fertility
+zodiacSigns:
+  - Aries
 references:
   - source: cunningham-herbs
     locator: under "Gorse"
@@ -85,6 +90,26 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Gorse"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Gorse (Golden)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     references:

@@ -4,6 +4,7 @@ nomenclature: botanical
 canonicalName: Tillandsia usneoides
 categories:
   - Protection
+  - Wealth
 references:
   - source: cunningham-herbs
     locator: under "Spanish Moss"
@@ -21,6 +22,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Spanish Moss"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Whole
     description: Cunningham has the plant grown on or in the home for protection, stuffed into protection poppets, and added to protective sachets.

@@ -6,6 +6,11 @@ safetyNotes: Every part of Brugmansia is potentially poisonous, the seeds and le
 toxic: true
 categories:
   - Divination
+  - Cleansing
+  - Purification
+  - Banishing
+deities:
+  - Obatala
 references:
   - source: wikipedia-brugmansia
     locator: Historical uses
@@ -16,6 +21,13 @@ references:
       - description
       - safetyNotes
       - toxic
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Campana"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
       - categories
 variants:
   - form: Leaf

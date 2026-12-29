@@ -8,6 +8,8 @@ elements:
   - earth
 celestialBodies:
   - Moon
+  - Saturn
+  - Pluto
 folkNames:
   - Blue Eyes
   - Flukes
@@ -43,6 +45,12 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Potato"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Whole
     description: The tuber, which Wikipedia describes as an underground stem. Cunningham has it made into poppets and carried in the pocket against toothache, rheumatism, warts, gout, and colds. Wikipedia says tubers that turn green in the light can become toxic.

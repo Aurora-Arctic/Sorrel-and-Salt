@@ -26,6 +26,33 @@ categories:
   - Intuition
   - Sleep
   - Strength
+  - Abundance
+  - Garden Magic
+  - Communication
+  - Divination
+  - Dream Work
+  - Growth
+  - Hope
+  - Luck
+  - Wealth
+  - Negativity
+  - Power
+  - Prosperity
+  - Psychic Work
+  - Purification
+  - Release
+  - Security
+  - Skill
+  - Spirituality
+  - Safe Travel
+zodiacSigns:
+  - Capricorn
+  - Libra
+  - Scorpio
+  - Taurus
+deities:
+  - Njord
+  - Mercury
 references:
   - source: cunningham-crystals
     locator: under "Malachite"; p. 112
@@ -53,6 +80,38 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Malachite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Malachite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+  - source: bird-sticks-stones
+    locator: p. 205
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Stone
     description: Hall describes malachite as showing concentric light and dark bands and rosettes, often tumbled or polished, and advises using it only polished.

@@ -12,6 +12,8 @@ folkNames:
   - Stone Apple
   - Wood Apple
   - Bilva
+  - Vilvam
+  - Shri Vriksha
 deities:
   - Lakshmi
   - Shiva
@@ -21,6 +23,8 @@ categories:
   - Blessing
   - Purification
   - Warding
+  - Success
+  - Fertility
 references:
   - source: wikipedia-aegle-marmelos
     locator: lead; Religious significance and aegeline paragraphs
@@ -46,6 +50,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Bengal Quince"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

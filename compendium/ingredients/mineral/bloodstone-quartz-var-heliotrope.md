@@ -6,6 +6,7 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Earth
 colours:
   - green
   - red
@@ -17,6 +18,7 @@ folkNames:
   - Ematille
   - Indian Bloodstone
   - Stone of Babylon
+  - Blood Jasper
 categories:
   - Healing
   - Courage
@@ -40,6 +42,32 @@ categories:
   - Success
   - Invisibility
   - Garden Magic
+  - Abundance
+  - Adaptability
+  - Focus
+  - Confidence
+  - Consecration
+  - Blessing
+  - Emotions
+  - Energy
+  - Justice
+  - Love
+  - Luck
+  - Power
+  - Prosperity
+  - Renewal
+  - Relationships
+  - Skill
+  - Spirituality
+zodiacSigns:
+  - Aries
+  - Capricorn
+  - Libra
+  - Pisces
+  - Scorpio
+deities:
+  - Badb
+  - Morrigan
 references:
   - source: cunningham-crystals
     locator: pp. 78–79
@@ -72,6 +100,38 @@ references:
       - folkNames
       - categories
       - description
+  - source: kynes-correspondences
+    locator: under "Bloodstone"
+    nameBasis: resolved
+    headedAs: Bloodstone
+    resolvedBy: wikipedia-heliotrope-bloodstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Bloodstone"
+    nameBasis: resolved
+    headedAs: Bloodstone
+    resolvedBy: wikipedia-heliotrope-bloodstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: resolved
+    headedAs: BLOODSTONE
+    resolvedBy: wikipedia-heliotrope-bloodstone
+    supports:
+      - celestialBodies
 variants:
   - form: Crystal
     references:

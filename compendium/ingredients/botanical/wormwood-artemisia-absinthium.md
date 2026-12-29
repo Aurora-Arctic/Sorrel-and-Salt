@@ -6,6 +6,7 @@ toxic: true
 safetyNotes: Cunningham marks wormwood Poison, which in his key means never to be used internally or on the skin, and calls absinthe highly addictive and dangerous. Kynes says all parts are toxic if ingested and fatal in large amounts. The American Herbal Products Association says not to use it in pregnancy or lactation, not to use it long term, and not to exceed 1.5 g of dried herb in tea two or three times daily. It says thujone may cause convulsions, that overdose of the essential oil has caused seizures, muscle breakdown, vomiting, cramps, urine retention, and, in severe cases, confusion and kidney lesions, and that thujone may be hazardous to anyone with a defect in liver heme synthesis.
 elements:
   - fire
+  - air
 celestialBodies:
   - Mars
   - Pluto
@@ -22,6 +23,7 @@ folkNames:
   - Sagewort
   - Wormit
   - Common Wormwood
+  - Green Ginger
 deities:
   - Artemis
   - Diana
@@ -43,6 +45,18 @@ categories:
   - Sexuality
   - Challenges
   - Spirit Work
+  - Courage
+  - Dream Work
+  - Forgiveness
+  - Healing
+  - Peace
+  - Power
+  - Release
+  - Skill
+  - Transformation
+  - Prophecy
+  - Safe Travel
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Wormwood"; p. 266
@@ -86,6 +100,39 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Cunningham has the herb burned in incense, worn, and mixed with sandalwood to summon spirits. Kynes sells cut, dried leaves and stems, and the American Herbal Products Association names the herb as the part it covers.

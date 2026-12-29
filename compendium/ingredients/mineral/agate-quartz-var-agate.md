@@ -5,6 +5,7 @@ canonicalName: Quartz var. agate
 safetyNotes: Wikipedia notes that sawing, grinding, and tumbling agate throws off a great deal of silica dust, and that researchers in India and China have looked at silicosis and tuberculosis among people working in the agate trade.
 celestialBodies:
   - Mercury
+  - Moon
 colours:
   - colourless
   - blue
@@ -33,6 +34,24 @@ categories:
   - Memory
   - Cleansing
   - Garden Magic
+  - Communication
+  - Creativity
+  - Friendship
+  - Luck
+  - Prosperity
+  - Release
+  - Reversal
+  - Wealth
+  - Growth
+elements:
+  - earth
+zodiacSigns:
+  - Cancer
+  - Capricorn
+  - Libra
+  - Virgo
+deities:
+  - Asclepius
 references:
   - source: cunningham-crystals
     locator: under "Agate"; pp. 66–67
@@ -60,6 +79,28 @@ references:
       - colours
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Agate"
+    nameBasis: resolved
+    headedAs: Agate
+    resolvedBy: wikipedia-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Agate"
+    nameBasis: resolved
+    headedAs: Agate
+    resolvedBy: wikipedia-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes agate as a waxy, generally banded stone, at times see-through with tiny crystals in it, found in many sizes. She notes that the dyed slices common in shops add nothing to its healing virtues.

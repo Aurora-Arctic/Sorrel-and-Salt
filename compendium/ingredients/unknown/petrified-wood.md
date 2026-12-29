@@ -6,6 +6,12 @@ categories:
   - Healing
   - Protection
   - Past-Life Work
+  - Energy
+  - Grounding
+  - Harmony
+  - Renewal
+elements:
+  - earth
 references:
   - source: cunningham-crystals
     locator: p. 125
@@ -15,6 +21,11 @@ references:
   - source: wikipedia-petrified-wood
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Petrified Wood"
+    supports:
+      - elements
+      - categories
 variants:
   - form: Stone
     references:

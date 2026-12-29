@@ -17,6 +17,7 @@ folkNames:
   - Queen of Spices
   - True Cardamom
   - Green Cardamom
+  - Cardamom Seeds
 deities:
   - Erzulie
   - Aphrodite
@@ -41,6 +42,8 @@ categories:
   - Relationships
   - Sex
   - Sexuality
+  - Sleep
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Cardamon"
@@ -66,6 +69,23 @@ references:
       - categories
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Cardamom"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cardamom"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Seed
     description: Cunningham has the ground seeds added to warmed wine, baked into apple pies, and put in love sachets and incenses. Kynes burns a few seeds before love spells and sells whole and ground seeds.

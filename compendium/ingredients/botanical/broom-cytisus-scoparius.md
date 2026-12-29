@@ -46,6 +46,12 @@ categories:
   - Determination
   - Negativity
   - Challenges
+  - Harmony
+  - Memory
+  - Prosperity
+  - Wisdom
+  - Consecration
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Broom"
@@ -82,6 +88,29 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Broom"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Broom"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Broom"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Stem
     description: Cunningham has broom hung in the home, and used to sweep the ground before outdoor workings. Kynes has branches used like a broom to sweep away anything unwanted.

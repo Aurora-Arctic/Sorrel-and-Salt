@@ -50,6 +50,8 @@ categories:
   - Release
   - Negativity
   - Hex-Breaking
+  - Funeral Rites
+  - Consecration
 references:
   - source: cunningham-herbs
     locator: under "Hemlock"
@@ -101,6 +103,14 @@ references:
       - deities
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Hemlock"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     toxic: true

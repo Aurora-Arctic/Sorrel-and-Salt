@@ -21,6 +21,8 @@ folkNames:
   - Yellow Puccoon
   - Yellow Root
   - Indian Turmeric
+  - Eyeroot
+  - Yellowroot
 categories:
   - Healing
   - Prosperity
@@ -29,8 +31,14 @@ categories:
   - Consecration
   - Blessing
   - Negativity
+  - Beauty
+  - Business
+  - Strength
+  - Protection
 substitutes:
   - identity: zingiber officinale
+zodiacSigns:
+  - Leo
 references:
   - source: cunningham-herbs
     locator: under "Golden Seal"; p. 266
@@ -80,6 +88,29 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Goldenseal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Goldenseal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 248
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: The knotted rhizome and its roots are the part harvested, bright yellow inside and darkening to yellowish brown with age. The yellow colour comes from berberine, and the juice once dyed cloth and skin. It is sold cut and dried, or powdered.

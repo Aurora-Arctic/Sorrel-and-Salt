@@ -18,6 +18,7 @@ colours:
   - yellow
   - white
   - orange
+  - purple
 folkNames:
   - Balas Ruby
   - Spinel Ruby
@@ -26,6 +27,12 @@ categories:
   - Wealth
   - Success
   - Energy
+  - Challenges
+  - Protection
+  - Relationships
+zodiacSigns:
+  - Aries
+  - Sagittarius
 references:
   - source: cunningham-crystals
     locator: p. 136, which prints SPINEL
@@ -53,6 +60,25 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Spinel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Spinel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes spinel as small crystals with terminations, or as tumbled pebbles, and says it is easy to find; she lays it on the chakras or wears it. Cunningham, by contrast, calls it fairly rare, and has it worn to give the body energy. Wikipedia notes its common crystal shape is the octahedron, usually twinned.

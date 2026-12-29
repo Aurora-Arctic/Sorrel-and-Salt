@@ -9,6 +9,16 @@ categories:
   - Protection
   - Nightmare Protection
   - Healing
+  - Dream Work
+  - Energy
+  - Negativity
+  - Strength
+  - Relationships
+zodiacSigns:
+  - Aries
+  - Scorpio
+deities:
+  - Morrigan
 references:
   - source: cunningham-crystals
     locator: p. 171
@@ -20,6 +30,14 @@ references:
   - source: wikipedia-steel
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Steel"
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     references:

@@ -2,6 +2,12 @@
 status: approved
 nomenclature: botanical
 canonicalName: Coffea arabica
+categories:
+  - Divination
+  - Uncrossing
+celestialBodies:
+  - Mercury
+  - Uranus
 references:
   - source: wikipedia-coffea-arabica
     nameBasis: stated
@@ -17,6 +23,23 @@ references:
     resolvedBy: wikipedia-coffea-arabica
     supports:
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Coffee"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Coffee"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: cabrera-el-monte
+    locator: under "Cafe"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Seed
     references:

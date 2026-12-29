@@ -36,6 +36,10 @@ categories:
   - Family
   - Home Blessing
   - Emotions
+  - Beauty
+  - Protection
+zodiacSigns:
+  - Libra
 references:
   - source: cunningham-herbs
     locator: under "Columbine" (Aquilegia)
@@ -67,6 +71,23 @@ references:
       - deities
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Columbine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Columbine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Herb
     description: The plant is carried, or rubbed between the hands, to bring courage and daring.

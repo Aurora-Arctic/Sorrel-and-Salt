@@ -6,6 +6,7 @@ elements:
 celestialBodies:
   - Moon
   - Neptune
+  - Venus
 colours:
   - white
   - black
@@ -16,6 +17,18 @@ folkNames:
 categories:
   - Protection
   - Wealth
+  - Divination
+  - Energy
+  - Intuition
+  - Knowledge
+  - Love
+  - Power
+  - Prophecy
+  - Prosperity
+  - Relationships
+zodiacSigns:
+  - Cancer
+  - Pisces
 references:
   - source: cunningham-crystals
     locator: p. 116
@@ -31,6 +44,13 @@ references:
       - description
       - colours
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Mother-of-Pearl"
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Shell
     references:

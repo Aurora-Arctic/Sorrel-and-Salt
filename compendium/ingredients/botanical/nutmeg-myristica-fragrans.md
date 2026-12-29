@@ -6,9 +6,11 @@ toxic: true
 safetyNotes: Kynes says excessive use of nutmeg or mace can be toxic and even deadly. The AHPA handbook (Safety Class 2b, 2d) says it is not for use in pregnancy except under the supervision of a qualified healthcare practitioner, and that the recommended dose is not to be exceeded. It says five grams or more of unroasted nutmeg has been associated with nutmeg poisoning, with flushing of the face, fast heartbeat, high blood pressure, dry mouth, blurred vision, nausea, and vomiting. The handbook's editors say this concern relates to higher therapeutic doses, not to use as a spice. Cunningham marks nutmeg as not to be taken internally in high doses and as not recommended for internal use.
 elements:
   - fire
+  - air
 celestialBodies:
   - Jupiter
   - Moon
+  - Venus
 zodiacSigns:
   - Leo
   - Pisces
@@ -18,6 +20,7 @@ folkNames:
   - Sadhika
   - Wohpala
   - Bicuiba Acu
+  - Mace
 categories:
   - Divination
   - Fertility
@@ -33,6 +36,19 @@ categories:
   - Awareness
   - Hex-Breaking
   - Transformation
+  - Beauty
+  - Creativity
+  - Dream Work
+  - Energy
+  - Memory
+  - Power
+  - Psychic Work
+  - Release
+  - Sleep
+  - Strength
+  - Prophecy
+  - Gambling
+  - Attraction
 references:
   - source: cunningham-herbs
     locator: under "Nutmeg"; p. 266
@@ -71,6 +87,35 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Nutmeg"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mace"; under "Nutmeg"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131; p. 153
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 3, ch. 1, p. 134; bk. 4, ch. 8, p. 265
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Seed
     description: Nutmeg itself is the dried seed, ground or whole. The AHPA handbook lists the seed as the part it covers.

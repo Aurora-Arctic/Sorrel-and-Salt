@@ -27,6 +27,8 @@ categories:
   - Knowledge
   - Protection
   - Psychic Work
+  - Safe Travel
+  - Compassion
 references:
   - source: grieve-watercress
     nameBasis: stated
@@ -63,6 +65,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Watercress"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Grieve names the leaves among the parts used and says that eaten as a salad they are antiscorbutic.

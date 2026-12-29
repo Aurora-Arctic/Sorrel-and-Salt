@@ -14,6 +14,8 @@ folkNames:
   - Aploppas
 categories:
   - Warding
+deities:
+  - Chango
 references:
   - source: wikipedia-bixa-orellana
     locator: Traditional uses
@@ -25,6 +27,12 @@ references:
       - folkNames
       - safetyNotes
       - categories
+  - source: cabrera-el-monte
+    locator: under "Bija"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: The seeds are covered in a thin waxy red aril, which holds the annatto pigment. Cooks heat the seeds in oil or lard to draw out colour and flavour, or grind them, often with other seeds or spices, into a paste or powder.

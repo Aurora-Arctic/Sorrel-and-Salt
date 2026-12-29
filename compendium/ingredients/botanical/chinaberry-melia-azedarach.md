@@ -23,6 +23,11 @@ categories:
   - Transformation
   - Healing
   - Luck
+  - Protection
+  - Cleansing
+  - Negativity
+deities:
+  - Chango
 references:
   - source: cunningham-herbs
     locator: under "China Berry"
@@ -66,6 +71,13 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Paraiso"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Seed
     description: Cunningham uses the seeds as good-luck charms and carries them to bring a change. Kynes sells seeds and beads made from them.

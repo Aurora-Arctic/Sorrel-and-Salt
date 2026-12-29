@@ -17,6 +17,8 @@ folkNames:
 categories:
   - Protection
   - Healing
+  - Psychic Work
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Pimpernel"
@@ -36,6 +38,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Anise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     description: Cunningham has the herb carried for protection and to keep people from deceiving the carrier, and placed in the home to ward off illnesses and prevent accidents.

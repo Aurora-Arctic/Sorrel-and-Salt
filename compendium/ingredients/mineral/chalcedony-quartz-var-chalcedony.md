@@ -27,6 +27,14 @@ categories:
   - Cleansing
   - Healing
   - Luck
+  - Emotions
+  - Communication
+  - Psychic Work
+  - Dream Work
+  - Past-Life Work
+zodiacSigns:
+  - Cancer
+  - Capricorn
 references:
   - source: cunningham-crystals
     locator: p. 82
@@ -55,6 +63,17 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-crystals
+    locator: under "Chalcedony"
+    nameBasis: resolved
+    headedAs: Chalcedony
+    resolvedBy: wikipedia-chalcedony
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

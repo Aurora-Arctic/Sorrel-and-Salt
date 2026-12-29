@@ -10,6 +10,8 @@ colours:
   - yellow
   - grey
   - black
+  - brown
+  - colourless
 folkNames:
   - Disthene
   - Cyanite
@@ -20,6 +22,19 @@ categories:
   - Communication
   - Truth
   - Grounding
+  - Clarity
+  - Focus
+  - Creativity
+  - Dream Work
+  - Energy
+  - Renewal
+  - Skill
+  - Negativity
+  - Spirituality
+elements:
+  - water
+zodiacSigns:
+  - Libra
 references:
   - source: hall-crystal-bible
     locator: under "Kyanite"
@@ -38,6 +53,24 @@ references:
       - description
       - colours
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Kyanite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Kyanite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes kyanite as a striated, bladed crystal with a pearlised look.

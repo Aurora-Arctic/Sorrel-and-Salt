@@ -33,6 +33,12 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Costmary"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Leaf
     description: Grieve names the leaves as the part used. Fresh, they went into salads and pottage; dried, they keep their aroma in pot-pourri. Bundles tied with lavender were laid on beds and presses for scent.

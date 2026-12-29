@@ -16,6 +16,11 @@ folkNames:
 categories:
   - Prosperity
   - Wealth
+  - Luck
+  - Business
+  - Success
+  - Gambling
+  - Security
 references:
   - source: cunningham-herbs
     locator: under "Alfalfa"; p. 266
@@ -49,6 +54,19 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: yronwode-hoodoo-herbs
+    locator: under "Alfalfa"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     references:

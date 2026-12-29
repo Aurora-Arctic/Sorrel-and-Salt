@@ -10,6 +10,7 @@ folkNames:
   - Spreading Dogbane
   - Common Dogbane
   - Fly-trap Dogbane
+  - Bitter Root
 categories:
   - Love
 references:
@@ -39,6 +40,12 @@ references:
       - folkNames
       - description
       - toxic
+  - source: yronwode-hoodoo-herbs
+    locator: under "Dogbane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
 variants:
   - form: Flower
     description: The flowers are added to love mixtures.

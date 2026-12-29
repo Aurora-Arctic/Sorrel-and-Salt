@@ -12,8 +12,18 @@ folkNames:
   - Kathal
   - Phanas
   - Nangka
+  - Katahara
+  - Panasa
+  - Pala
+  - Verpala
+  - Phalavrikshaka
+  - Atibrihatphala
 categories:
   - Fertility
+  - Luck
+deities:
+  - Ganesha
+  - Shiva
 references:
   - source: wikipedia-jackfruit
     locator: lead; Description; Etymology; Uses
@@ -30,6 +40,14 @@ references:
     resolvedBy: wikipedia-jackfruit
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Jackfruit"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

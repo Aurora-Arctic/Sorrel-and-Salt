@@ -9,6 +9,10 @@ folkNames:
   - Common Burnet
   - Great Wild Burnet
   - Di Yu
+categories:
+  - Consecration
+  - Protection
+  - Banishing
 references:
   - source: grieve-burnet-great
     nameBasis: stated
@@ -30,6 +34,13 @@ references:
     resolvedBy: grieve-burnet-great
     supports:
       - celestialBodies
+  - source: beyerl-compendium
+    locator: under "Burnet (Great)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Grieve says the herb is gathered in July and administered, astringent and tonic, in diarrhoea, dysentery, and leucorrhoea, and used in herb beer. A decoction of the whole herb has been found useful in haemorrhage.

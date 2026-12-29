@@ -5,6 +5,7 @@ elements:
   - water
 celestialBodies:
   - Moon
+  - Venus
 colours:
   - white
   - pink
@@ -30,6 +31,9 @@ deities:
   - Diana
   - Neptune
   - Poseidon
+  - Hecate
+  - Kuan Yin
+  - Sarasvati
 categories:
   - Love
   - Protection
@@ -38,9 +42,29 @@ categories:
   - Strength
   - Wealth
   - Luck
+  - Blessing
+  - Clarity
+  - Focus
+  - Consecration
+  - Emotions
+  - Energy
+  - Growth
+  - Longevity
+  - Lust
+  - Negativity
+  - Peace
+  - Prosperity
+  - Purification
+  - Wisdom
 substitutes:
   - identity: feldspar var. moonstone
   - identity: mother-of-pearl
+zodiacSigns:
+  - Aquarius
+  - Cancer
+  - Gemini
+  - Pisces
+  - Scorpio
 references:
   - source: wikipedia-pearl
     nameBasis: stated
@@ -61,6 +85,19 @@ references:
       - deities
       - categories
       - substitutes
+  - source: kynes-correspondences
+    locator: under "Pearl"
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 3, ch. 1, p. 134; bk. 3, ch. 1, p. 135; bk. 3, ch. 2, p. 138
+    supports:
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Pearl
     references:

@@ -5,11 +5,15 @@ canonicalName: Mentha × piperita
 safetyNotes: Wikipedia says skin rashes, irritation, or allergic reactions may result from applying peppermint oil to the skin, and that its use on the face or chest of young children may cause side effects if the menthol is inhaled. It says a common side effect of taking peppermint oil or capsules by mouth is heartburn, and that some peppermint products may be contaminated.
 elements:
   - fire
+  - air
 celestialBodies:
   - Mercury
   - Venus
 zodiacSigns:
   - Gemini
+  - Aquarius
+  - Aries
+  - Virgo
 folkNames:
   - Balm Mint
   - Brandy Mint
@@ -36,6 +40,20 @@ categories:
   - Luck
   - Focus
   - Trust
+  - Awareness
+  - Challenges
+  - Clarity
+  - Creativity
+  - Divination
+  - Dream Work
+  - Energy
+  - Lust
+  - Negativity
+  - Power
+  - Release
+  - Skill
+  - Prophecy
+  - Prophetic Dreams
 references:
   - source: cunningham-herbs
     locator: under "Peppermint"
@@ -69,6 +87,31 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Peppermint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Peppermint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Cunningham has fresh leaves rubbed on the head, kept on the altar, put under the pillow, rubbed on walls and floors, and kept in the wallet for money. Kynes sells fresh and cut, dried leaves.

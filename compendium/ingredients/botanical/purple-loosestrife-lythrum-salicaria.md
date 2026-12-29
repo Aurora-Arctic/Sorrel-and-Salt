@@ -55,6 +55,13 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Loosestrife (Purple)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Cunningham has the herb strewn about the home or given to a friend after an argument. Kynes sells cut, dried leaves and stems, and uses them in a wish spell.

@@ -38,6 +38,15 @@ categories:
   - Truth
   - Sex
   - Sexuality
+  - Attraction
+  - Growth
+  - Harmony
+  - Peace
+  - Psychic Work
+  - Relationships
+  - Prophecy
+  - Wisdom
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Magnolia" (M. virginiana); p. 266
@@ -73,6 +82,24 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Magnolia"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Magnolia"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Bark
     description: The bark is smooth and grey, and its inner layer has a mild scent like bay laurel. It is the part the AHPA handbook covers; American medical texts of the nineteenth and early twentieth centuries list it without cautions.

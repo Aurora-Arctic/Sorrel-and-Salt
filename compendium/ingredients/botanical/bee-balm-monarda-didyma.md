@@ -25,6 +25,7 @@ folkNames:
   - Scarlet Monarda
   - Crimson Beebalm
   - Eau-de-Cologne Plant
+  - Beebalm
 categories:
   - Clarity
   - Peace
@@ -33,6 +34,20 @@ categories:
   - Success
   - Wealth
   - Focus
+  - Awareness
+  - Confidence
+  - Courage
+  - Dream Work
+  - Emotions
+  - Energy
+  - Joy
+  - Harmony
+  - Hex-Breaking
+  - Love
+  - Power
+  - Sleep
+  - Relationships
+  - Youth
 references:
   - source: kynes-plants
     locator: under "Bee Balm"
@@ -64,6 +79,16 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Bergamot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

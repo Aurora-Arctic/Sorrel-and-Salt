@@ -8,9 +8,11 @@ elements:
 celestialBodies:
   - Moon
   - Venus
+  - Mercury
 zodiacSigns:
   - Sagittarius
   - Taurus
+  - Virgo
 folkNames:
   - Roman Myrtle
   - Sweet Myrtle
@@ -28,6 +30,7 @@ deities:
   - Ishtar
   - Mars
   - Venus
+  - Bona Dea
 categories:
   - Love
   - Fertility
@@ -48,6 +51,11 @@ categories:
   - Home Blessing
   - Emotions
   - Leadership
+  - Creativity
+  - Release
+  - Beauty
+  - Relationships
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Myrtle"; p. 266
@@ -79,6 +87,32 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Myrtle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 152; p. 178
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Myrtle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells the dried leaves. Wikipedia says the leaves hold a fragrant essential oil.

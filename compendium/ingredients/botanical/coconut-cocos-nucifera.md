@@ -21,12 +21,31 @@ folkNames:
   - Cocoanut
   - Indian Nut
   - Tree of Life
+  - Coconut Palm
+  - Nariyal
+  - Thennai
+  - Narikela
+  - Shriphala
 deities:
   - Hina
   - Kali
   - Shiva
   - Vishnu
   - Lakshmi
+  - Apollo
+  - Hanuman
+  - Hermes
+  - Mercury
+  - Aphrodite
+  - Artemis
+  - Asherah
+  - Astarte
+  - Hecate
+  - Ishtar
+  - Isis
+  - Sarasvati
+  - Ganesha
+  - Varuna
 categories:
   - Purification
   - Protection
@@ -43,6 +62,14 @@ categories:
   - Sexuality
   - Family
   - Home Blessing
+  - Fertility
+  - Peace
+  - Power
+  - Strength
+  - Courage
+  - Luck
+  - Warding
+  - Funeral Rites
 references:
   - source: cunningham-herbs
     locator: under "Coconut"
@@ -79,6 +106,32 @@ references:
       - folkNames
       - deities
       - description
+  - source: kynes-correspondences
+    locator: under "Palm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Coconut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Coconut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Fruit
     references:

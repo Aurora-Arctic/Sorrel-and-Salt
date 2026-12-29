@@ -62,6 +62,20 @@ categories:
   - Grief Work
   - Renewal
   - Growth
+  - Banishing
+  - Binding
+  - Confidence
+  - Grounding
+  - Joy
+  - Harmony
+  - Influence
+  - Inspiration
+  - Memory
+  - Power
+  - Release
+  - Security
+  - Truth
+  - Wisdom
 references:
   - source: cunningham-herbs
     locator: under "Cypress" (Cupressus sempervirens); p. 266
@@ -97,6 +111,24 @@ references:
       - folkNames
       - deities
       - description
+  - source: kynes-correspondences
+    locator: under "Cypress"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Cypress"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Wood
     description: Cunningham carries the wood for long life, cuts a branch slowly over three months to make a healing wand, and tells of a cypress mallet once used to find thieves. Kynes burns a small piece to ground surplus energy after ritual. It is the traditional wood of Italian harpsichords.

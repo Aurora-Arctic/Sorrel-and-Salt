@@ -6,6 +6,7 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Pluto
 zodiacSigns:
   - Virgo
 deities:
@@ -64,6 +65,12 @@ references:
     supports:
       - canonicalName
       - description
+  - source: beyerl-compendium
+    locator: under "Rye"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Seed
     references:

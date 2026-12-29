@@ -11,12 +11,18 @@ folkNames:
   - Sarai
   - Sal Dammar
   - Indian Dammar
+  - Sekuva
+  - Kungiliyam
+  - Sala
+  - Ashvakarna
+  - Dirghaphala
 deities:
   - Vishnu
   - Buddha
 categories:
   - Rain Magic
   - Spirit Work
+  - Luck
 references:
   - source: wikipedia-shorea-robusta
     locator: lead; Description; Uses; Culture; taxobox
@@ -32,6 +38,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Sal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Resin
     references:

@@ -9,11 +9,14 @@ elements:
 celestialBodies:
   - Jupiter
   - Mercury
+  - Venus
+  - Saturn
 zodiacSigns:
   - Aquarius
   - Pisces
   - Sagittarius
   - Taurus
+  - Leo
 folkNames:
   - Garden Sage
   - Red Sage
@@ -28,9 +31,11 @@ folkNames:
   - Golden Sage
   - Culinary Sage
   - Broadleaf Sage
+  - Meadow Sage
 deities:
   - Jupiter
   - Zeus
+  - Obatala
 categories:
   - Longevity
   - Wisdom
@@ -48,6 +53,27 @@ categories:
   - Grief Work
   - Secrets
   - Spirit Work
+  - Business
+  - Energy
+  - Fertility
+  - Grounding
+  - Harmony
+  - Knowledge
+  - Love
+  - Memory
+  - Wealth
+  - Negativity
+  - Peace
+  - Power
+  - Prophecy
+  - Prosperity
+  - Release
+  - Reversal
+  - Spirituality
+  - Strength
+  - Banishing
+  - Clarity
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Sage" (Salvia officinalis); p. 266
@@ -100,6 +126,45 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Sage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Sage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Sage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Sage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Salvia de Castilla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Leaf
     description: 'The leaves are the part sold and used, cut and dried or powdered. Grieve gives them as a strong infusion for a gargle or mouthwash and rubbed fresh on the teeth to clean them and firm the gums. Cunningham has a wish written on a sage leaf and slept on for three nights: dream of the wish and it will come true, and if not, bury the leaf.'

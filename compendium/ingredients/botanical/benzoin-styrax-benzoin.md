@@ -43,6 +43,11 @@ categories:
   - Hex-Breaking
   - Transformation
   - Spirit Work
+  - Luck
+  - Peace
+  - Astral Projection
+  - Success
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Benzoin"
@@ -88,6 +93,21 @@ references:
     nameBasis: stated
     supports:
       - canonicalName
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Benzoin"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Benzoin"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Resin

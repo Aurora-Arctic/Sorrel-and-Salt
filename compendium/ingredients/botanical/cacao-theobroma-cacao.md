@@ -5,9 +5,15 @@ canonicalName: Theobroma cacao
 folkNames:
   - Cacao Tree
   - Cocoa Tree
+  - Cocoa
 deities:
   - Ek Chuah
   - Quetzalcoatl
+categories:
+  - Joy
+  - Focus
+celestialBodies:
+  - Uranus
 references:
   - source: wikipedia-theobroma-cacao
     nameBasis: stated
@@ -17,6 +23,19 @@ references:
       - description
       - folkNames
       - deities
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cocoa"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Cacao"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Seed
     description: Cocoa beans are the dried and fermented seeds. They are made into chocolate liquor, cocoa powder, cocoa butter, and chocolate, and appear in ancient ceremonial and medicinal mixtures.

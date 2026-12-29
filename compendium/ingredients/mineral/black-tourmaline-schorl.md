@@ -4,8 +4,10 @@ nomenclature: mineral
 canonicalName: Schorl
 elements:
   - earth
+  - water
 celestialBodies:
   - Saturn
+  - Sun
 colours:
   - black
 folkNames:
@@ -21,6 +23,17 @@ categories:
   - Energy
   - Astral Projection
   - Friendship
+  - Growth
+  - Joy
+  - Luck
+  - Negativity
+  - Purification
+  - Relationships
+zodiacSigns:
+  - Capricorn
+  - Libra
+  - Pisces
+  - Sagittarius
 references:
   - source: cunningham-crystals
     locator: p. 142, which prints Black Tourmaline (Schorl)
@@ -49,6 +62,26 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Tourmaline", Black Tourmaline
+    nameBasis: resolved
+    headedAs: Black Tourmaline
+    resolvedBy: wikipedia-tourmaline
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Tourmaline", Schorl
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Cunningham finds the crystals mostly too brittle to set in jewellery. Hall suggests wearing one at the neck or setting it between yourself and a source of electromagnetic fields, and for healing work lays the crystals with their points turned away from the body to draw negative energy off.

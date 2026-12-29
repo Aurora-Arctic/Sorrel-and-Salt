@@ -6,8 +6,10 @@ toxic: true
 safetyNotes: 'Poisonous. Cunningham labels it poison, and AHPA puts it in safety class 3 and says it is to be used only under the supervision of an expert qualified in its use. Reported poisonings have caused vomiting, diarrhoea, vertigo, headache, tremors, cold sweats, difficulty breathing, cyanosis, convulsions, stupor, and mental disturbance, sometimes with disturbed vision or blindness that was permanent in several cases, and deaths have been reported. Taking it with castor oil, as was once done, is considered dangerous, since the oil is believed to raise the absorption of its toxins. AHPA advises against its use in pregnancy and while nursing.'
 elements:
   - air
+  - earth
 celestialBodies:
   - Mercury
+  - Pluto
 folkNames:
   - Paproc
   - Basket Fern
@@ -15,9 +17,23 @@ folkNames:
   - Marginal Shield Fern
   - Male Shield Fern
   - Marginal Fern
+  - Bear's-Paw
 categories:
   - Love
   - Luck
+  - Banishing
+  - Focus
+  - Confidence
+  - Protection
+  - Hex-Breaking
+  - Longevity
+  - Wealth
+  - Power
+  - Prosperity
+  - Purification
+  - Release
+  - Security
+  - Youth
 references:
   - source: cunningham-herbs
     locator: under "Male Fern"
@@ -43,6 +59,15 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Fern"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: The part in use is the rhizome, the underground stem from which the fronds rise. It was the raw material for the Finnish tapeworm medicines Filisin and Filicon, and was still being gathered around Nurmijärvi in the 1960s.

@@ -10,8 +10,25 @@ colours:
 folkNames:
   - Water Sapphire
   - Dichroite
+  - Blue Cordierite
 categories:
   - Intuition
+  - Communication
+  - Growth
+  - Knowledge
+  - Manifestation
+  - Psychic Work
+  - Release
+  - Spirituality
+  - Strength
+  - Prophecy
+  - Emotions
+elements:
+  - water
+zodiacSigns:
+  - Libra
+  - Sagittarius
+  - Taurus
 references:
   - source: hall-crystal-bible
     locator: under "Iolite"
@@ -31,6 +48,25 @@ references:
       - description
       - colours
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Iolite"
+    nameBasis: resolved
+    headedAs: Iolite
+    resolvedBy: wikipedia-cordierite
+    supports:
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Iolite"
+    nameBasis: resolved
+    headedAs: Iolite
+    resolvedBy: wikipedia-cordierite
+    supports:
+      - elements
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Hall describes iolite as small and translucent, with a colour that changes depending on the angle it is viewed from.

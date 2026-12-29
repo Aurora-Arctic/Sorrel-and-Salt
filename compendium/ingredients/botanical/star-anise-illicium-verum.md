@@ -9,6 +9,8 @@ elements:
 celestialBodies:
   - Jupiter
   - Mercury
+  - Moon
+  - Uranus
 zodiacSigns:
   - Aquarius
   - Pisces
@@ -36,6 +38,10 @@ categories:
   - Joy
   - Awareness
   - Skill
+  - Dream Work
+  - Warding
+  - Funeral Rites
+  - Banishing
 references:
   - source: cunningham-herbs
     locator: under "Star Anise"
@@ -78,6 +84,22 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Star Anise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Anise (Star)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Cunningham has the seeds burned as incense, worn as beads, set on the altar, carried as a luck-bringer, and made into pendulums.

@@ -25,6 +25,7 @@ categories:
   - Fidelity
   - Peace
   - Release
+  - Healing
 references:
   - source: cunningham-herbs
     locator: under "Tulip"
@@ -54,6 +55,13 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Tulip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Flower
     description: Cunningham has the flower worn against poverty and bad luck, worn in the turban for protection, and placed on the altar during love spells. Kynes sells a flower essence and dried petals.

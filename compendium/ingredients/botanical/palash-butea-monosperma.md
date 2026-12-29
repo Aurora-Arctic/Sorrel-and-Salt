@@ -16,14 +16,26 @@ folkNames:
   - Plasu
   - Chamata
   - Vishalnarayan
+  - Palas
+  - Purasu
+  - Palasha
+  - Kimsuka
 deities:
   - Soma
   - Yama
   - Agni
   - Shiva
+  - Brahma
+  - Kali
+  - Krishna
 categories:
   - Protection
   - Fertility
+  - Funeral Rites
+  - Blessing
+  - Love
+celestialBodies:
+  - Moon
 references:
   - source: wikipedia-butea-monosperma
     locator: lead; Description; Uses; Toxicity; Culture
@@ -57,6 +69,15 @@ references:
     resolvedBy: wikipedia-butea-monosperma
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Flame of the Forest"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     toxic: true

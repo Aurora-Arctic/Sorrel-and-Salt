@@ -8,10 +8,21 @@ colours:
   - red
   - pink
   - brown
+  - white
 categories:
   - Purification
   - Knowledge
   - Healing
+  - Energy
+  - Growth
+  - Safe Travel
+  - Prophecy
+  - Spirit Work
+  - Psychic Work
+  - Dream Work
+  - Protection
+  - Intuition
+  - Cleansing
 references:
   - source: wikipedia-phenakite
     nameBasis: stated
@@ -28,6 +39,21 @@ references:
     resolvedBy: wikipedia-phenakite
     supports:
       - description
+      - colours
+      - categories
+  - source: kynes-correspondences
+    locator: under "Phenacite"
+    nameBasis: resolved
+    headedAs: Phenacite
+    resolvedBy: wikipedia-phenakite
+    supports:
+      - categories
+  - source: kynes-crystals
+    locator: under "Phenacite"
+    nameBasis: resolved
+    headedAs: Phenacite
+    resolvedBy: wikipedia-phenakite
+    supports:
       - colours
       - categories
 variants:

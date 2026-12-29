@@ -28,6 +28,8 @@ categories:
   - Wealth
   - Luck
   - Joy
+  - Business
+  - Gambling
 substitutes:
   - name: Henna
 references:
@@ -72,6 +74,19 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Alkanet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Alkanet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     colours:

@@ -17,6 +17,13 @@ categories:
   - Grounding
   - Meditation
   - Healing
+  - Security
+  - Sex
+  - Sexuality
+celestialBodies:
+  - Mercury
+zodiacSigns:
+  - Aries
 references:
   - source: hall-crystal-bible
     locator: 'under "Agate: Fire Agate"'
@@ -41,6 +48,26 @@ references:
     nameBasis: stated
     supports:
       - colours
+  - source: kynes-correspondences
+    locator: under "Agate", Fire Agate
+    nameBasis: resolved
+    headedAs: Fire Agate
+    resolvedBy: wikipedia-fire-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Agate", Fire Agate
+    nameBasis: resolved
+    headedAs: Fire Agate
+    resolvedBy: wikipedia-fire-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Crystal
     references:

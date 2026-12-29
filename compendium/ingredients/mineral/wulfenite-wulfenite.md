@@ -15,6 +15,12 @@ categories:
   - Communication
   - Intuition
   - Knowledge
+  - Emotions
+  - Energy
+  - Grounding
+  - Release
+  - Sex
+  - Sexuality
 references:
   - source: hall-crystal-bible
     locator: under "Wulfenite"
@@ -30,6 +36,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Wulfenite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Crystal
     description: Hall describes wulfenite as small crystals or blades on a matrix, or large transparent squarish crystals. Wikipedia says it often forms stubby pyramidal or tabular crystals.

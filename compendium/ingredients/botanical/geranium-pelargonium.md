@@ -12,11 +12,14 @@ celestialBodies:
 zodiacSigns:
   - Aries
   - Cancer
+  - Libra
 folkNames:
   - Storkbill
   - Storksbill
 deities:
   - Minerva
+  - Chango
+  - Oya
 categories:
   - Fertility
   - Love
@@ -36,6 +39,18 @@ categories:
   - Emotions
   - Growth
   - Healing
+  - Beauty
+  - Energy
+  - Forgiveness
+  - Friendship
+  - Joy
+  - Hex-Breaking
+  - Spirituality
+  - Strength
+  - Success
+  - Wisdom
+  - Cleansing
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Geranium" (Pelargonium); p. 266
@@ -65,6 +80,30 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Geranium"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: beyerl-compendium
+    locator: under "Rose Geranium"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Geranio"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Flower
     description: Kynes sets a couple of red geraniums on a windowsill facing the direction a threat seems to come from.

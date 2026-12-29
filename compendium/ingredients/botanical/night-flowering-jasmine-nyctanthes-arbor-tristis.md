@@ -14,6 +14,13 @@ folkNames:
   - Shiuli
   - Parijata
   - Sephalika
+  - Night Jasmine
+  - Har
+  - Harsingar
+  - Parisadam
+  - Pavalamalligai
+  - Harashingarpushpaka
+  - shefali
 deities:
   - Durga
   - Krishna
@@ -36,6 +43,13 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Night Jasmine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Flower
     references:

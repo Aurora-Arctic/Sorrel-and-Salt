@@ -7,6 +7,8 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Jupiter
+  - Mercury
 colours:
   - green
 deities:
@@ -14,6 +16,7 @@ deities:
   - Venus
   - Ceres
   - Vishnu
+  - Mercury
 categories:
   - Love
   - Psychic Work
@@ -31,11 +34,32 @@ categories:
   - Truth
   - Wealth
   - Banishing
+  - Creativity
+  - Emotions
+  - Energy
+  - Hex-Breaking
+  - Luck
+  - Manifestation
+  - Power
+  - Prophecy
+  - Security
+  - Sex
+  - Sexuality
+  - Spirit Work
+  - Prosperity
 substitutes:
   - identity: beryl var. aquamarine
   - identity: beryl
   - name: Green Tourmaline
   - name: Peridot
+zodiacSigns:
+  - Aries
+  - Cancer
+  - Gemini
+  - Libra
+  - Sagittarius
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 93–94; p. 190
@@ -66,6 +90,38 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Emerald"
+    nameBasis: resolved
+    headedAs: Emerald
+    resolvedBy: wikipedia-emerald
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Emerald"
+    nameBasis: resolved
+    headedAs: Emerald
+    resolvedBy: wikipedia-emerald
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104; bk. 3, ch. 1, p. 132; bk. 3, ch. 2, p. 137; bk. 4, ch. 8, p. 263
+    nameBasis: resolved
+    headedAs: Emerald
+    resolvedBy: wikipedia-emerald
+    supports:
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Crystal
     description: Hall notes that gem-quality emerald is costly while unpolished stone is easy to find, and Cunningham says cheap, low-grade stones serve well enough for magic. Wikipedia adds that almost every cut emerald is oiled, often with cedar oil, to fill cracks that reach the surface.

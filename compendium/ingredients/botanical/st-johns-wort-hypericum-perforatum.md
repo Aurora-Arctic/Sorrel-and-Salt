@@ -24,6 +24,7 @@ folkNames:
   - Rosin Rose
   - Perforate St John's Wort
   - Common St John's Wort
+  - Saint Joan's Wort
 deities:
   - Baldur
 categories:
@@ -47,6 +48,15 @@ categories:
   - Negativity
   - Faerie Sight
   - Spirit Work
+  - Banishing
+  - Courage
+  - Energy
+  - Justice
+  - Luck
+  - Wealth
+  - Peace
+  - Power
+  - Prosperity
 references:
   - source: cunningham-herbs
     locator: under "St. John’s Wort"; p. 266
@@ -91,6 +101,34 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "St. John's Wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Saint John’s Wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "St John's wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham has the flowers and leaves dried over Midsummer fires. Kynes infuses the flowers in oil for love and fertility charms. The American Herbal Products Association covers the flowering top.

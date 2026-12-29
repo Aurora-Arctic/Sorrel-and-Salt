@@ -14,6 +14,25 @@ categories:
   - Wisdom
   - Peace
   - Meditation
+  - Awareness
+  - Clarity
+  - Communication
+  - Courage
+  - Longevity
+  - Love
+  - Patience
+  - Psychic Work
+  - Spirituality
+  - Relationships
+  - Truth
+  - Growth
+elements:
+  - air
+celestialBodies:
+  - Uranus
+zodiacSigns:
+  - Leo
+  - Aquarius
 references:
   - source: hall-crystal-bible
     locator: under "Danburite"
@@ -29,6 +48,23 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Danburite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Danburite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes danburite as clear, with striations. Wikipedia says it is orthorhombic and usually colourless.

@@ -51,6 +51,7 @@ categories:
   - Sex
   - Sexuality
   - Challenges
+  - Peace
 references:
   - source: cunningham-herbs
     locator: under "Southernwood"; p. 266
@@ -109,6 +110,21 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Southernwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Southernwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Herb

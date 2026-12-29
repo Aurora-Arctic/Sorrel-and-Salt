@@ -9,10 +9,13 @@ celestialBodies:
   - Jupiter
   - Mars
   - Mercury
+  - Moon
 zodiacSigns:
   - Gemini
   - Leo
   - Pisces
+  - Aquarius
+  - Sagittarius
 folkNames:
   - Aniseed
   - Sweet Cumin
@@ -25,6 +28,7 @@ deities:
   - Hecate
   - Hermes
   - Mercury
+  - Oshun
 categories:
   - Protection
   - Purification
@@ -45,6 +49,18 @@ categories:
   - Emotions
   - Spirit Work
   - Nightmare Protection
+  - Energy
+  - Fertility
+  - Growth
+  - Harmony
+  - Luck
+  - Wealth
+  - Skill
+  - Sleep
+  - Warding
+  - Joy
+  - Meditation
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Anise"; p. 266
@@ -99,6 +115,45 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Anise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Anise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Anise Seed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Aniseed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Anis"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     substitutes:

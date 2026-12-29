@@ -21,6 +21,7 @@ folkNames:
   - Wolf Root
   - Wolfsbane
   - Venus' Chariot
+  - Wolf's Bane
 deities:
   - Hecate
   - Shiva
@@ -38,6 +39,9 @@ categories:
   - Negativity
   - Skill
   - Invisibility
+  - Banishing
+zodiacSigns:
+  - Capricorn
 references:
   - source: cunningham-herbs
     locator: under "Wolf's Bane"; Part II, "How to Read the Entries"
@@ -83,6 +87,26 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Monkshood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Aconite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Seed

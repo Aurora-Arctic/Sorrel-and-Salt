@@ -6,6 +6,7 @@ elements:
   - earth
 celestialBodies:
   - Mars
+  - Saturn
 folkNames:
   - American Boxwood
   - Box Tree
@@ -35,6 +36,7 @@ categories:
   - Funeral Rites
   - Joy
   - Renewal
+  - Warding
 references:
   - source: kynes-plants
     locator: under "Boxwood"
@@ -55,6 +57,20 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Box"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Box"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Seed
     description: Kynes sells the seeds.

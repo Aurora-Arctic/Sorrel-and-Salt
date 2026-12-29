@@ -39,6 +39,7 @@ categories:
   - Home Blessing
   - Emotions
   - Secrets
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Vetivert"
@@ -79,6 +80,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: bird-sticks-stones
+    locator: p. 45
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham has the root burned to overcome evil spells, used in love powders, sachets, and incenses, added to the bath in a sachet, and placed in the cash register to increase business. The American Herbal Products Association lists the root as the part it covers.

@@ -11,10 +11,12 @@ celestialBodies:
   - Mercury
 zodiacSigns:
   - Leo
+  - Scorpio
 folkNames:
   - Mum
   - Florist's Chrysanthemum
   - Common Chrysanthemum
+  - Mums
 deities:
   - Amaterasu
   - Apollo
@@ -34,6 +36,7 @@ categories:
   - Blessing
   - Joy
   - Family
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Chrysanthemum"
@@ -71,6 +74,16 @@ references:
       - nomenclature
       - folkNames
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Chrysanthemum"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham wears the flowers for protection and grows them in the garden. Kynes sells dried flowers and a flower essence, and sets a white flower on the altar for truth.

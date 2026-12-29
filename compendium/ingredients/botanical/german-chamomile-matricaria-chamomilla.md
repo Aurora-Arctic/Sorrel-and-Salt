@@ -47,6 +47,8 @@ categories:
   - Negativity
   - Hex-Breaking
   - Emotions
+  - Luck
+  - Gambling
 substitutes:
   - name: Roman Chamomile
 references:
@@ -92,6 +94,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Chamomile"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Flower
     references:

@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Jupiter
   - Neptune
+  - Pluto
 colours:
   - purple
   - violet
@@ -15,6 +16,7 @@ deities:
   - Bacchus
   - Dionysus
   - Diana
+  - Venus
 categories:
   - Protection
   - Healing
@@ -36,6 +38,34 @@ categories:
   - Dream Work
   - Psychic Work
   - Joy
+  - Awareness
+  - Communication
+  - Focus
+  - Creativity
+  - Grounding
+  - Growth
+  - Harmony
+  - Inspiration
+  - Justice
+  - Manifestation
+  - Negativity
+  - Prophecy
+  - Purification
+  - Renewal
+  - Sex
+  - Sexuality
+  - Skill
+  - Spirit Work
+  - Spirituality
+  - Strength
+  - Transformation
+  - Safe Travel
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+  - Pisces
+  - Sagittarius
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 71–73
@@ -67,6 +97,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Amethyst"
+    nameBasis: resolved
+    headedAs: Amethyst
+    resolvedBy: wikipedia-amethyst
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Amethyst"
+    nameBasis: resolved
+    headedAs: Amethyst
+    resolvedBy: wikipedia-amethyst
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Amethyst is found as single pointed crystals, as clusters, and as geodes lined with crystals. Hall suggests setting clusters and geodes about a room and using single points in healing, pointing the tip towards yourself to draw energy in and away to draw it off.

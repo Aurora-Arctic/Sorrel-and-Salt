@@ -14,6 +14,9 @@ deities:
   - Selene
   - Lucina
   - Luna
+  - Dionysus
+  - Artemis
+  - Rhiannon
 categories:
   - Love
   - Peace
@@ -24,6 +27,28 @@ categories:
   - Attraction
   - Wealth
   - Dream Work
+  - Awareness
+  - Communication
+  - Creativity
+  - Divination
+  - Emotions
+  - Energy
+  - Hex-Breaking
+  - Influence
+  - Intuition
+  - Luck
+  - Lust
+  - Negativity
+  - Power
+  - Prosperity
+  - Purification
+  - Security
+  - Fertility
+zodiacSigns:
+  - Aquarius
+  - Cancer
+  - Capricorn
+  - Pisces
 references:
   - source: cunningham-crystals
     locator: pp. 169–171, which prints SILVER
@@ -41,6 +66,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Silver"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 13; p. 121
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104; bk. 3, ch. 1, p. 135
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Metal
     references:

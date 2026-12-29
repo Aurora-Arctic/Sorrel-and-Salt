@@ -21,6 +21,22 @@ categories:
   - Creativity
   - Knowledge
   - Truth
+  - Abundance
+  - Focus
+  - Harmony
+  - Healing
+  - Inspiration
+  - Love
+  - Negativity
+  - Renewal
+  - Spirituality
+  - Relationships
+elements:
+  - earth
+  - air
+  - fire
+zodiacSigns:
+  - Virgo
 references:
   - source: hall-crystal-bible
     locator: under "Apatite"
@@ -36,6 +52,22 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Apatite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Apatite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

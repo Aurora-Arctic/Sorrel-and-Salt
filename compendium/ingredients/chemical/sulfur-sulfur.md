@@ -8,6 +8,7 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Mars
 colours:
   - yellow
 folkNames:
@@ -18,6 +19,7 @@ categories:
   - Psychic Work
   - Creativity
   - Grounding
+  - Banishing
 references:
   - source: cunningham-crystals
     locator: under "Sulfur"; pp. 138–139
@@ -48,6 +50,18 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: strickmann-chinese-magical-medicine
+    locator: p. 246
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Crystal
     description: Hall describes the crystalline form as small translucent crystals on a matrix and calls it the better form for placing or holding on the body. She prefers it for making an elixir, by the indirect method and for external use only.

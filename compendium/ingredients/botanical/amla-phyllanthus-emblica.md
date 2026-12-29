@@ -7,6 +7,10 @@ folkNames:
   - Indian Gooseberry
   - Amalaki
   - Amloki
+  - Amlika
+  - Nelli
+  - Amalaka
+  - Dhatri
 deities:
   - Brahma
   - Vishnu
@@ -15,6 +19,8 @@ deities:
   - Parvati
 categories:
   - Warding
+  - Wealth
+  - Fertility
 references:
   - source: wikipedia-phyllanthus-emblica
     locator: lead; Hinduism section
@@ -29,6 +35,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Indian Gooseberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

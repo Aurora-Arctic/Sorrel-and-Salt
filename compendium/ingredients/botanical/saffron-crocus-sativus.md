@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Sun
   - Venus
+  - Moon
 zodiacSigns:
   - Leo
   - Scorpio
@@ -24,6 +25,7 @@ folkNames:
   - True Crocus
   - True Saffron
   - Zaffer
+  - Crocus
 deities:
   - Eros
   - Astarte
@@ -31,6 +33,7 @@ deities:
   - Thoth
   - Zeus
   - Eos
+  - Ishtar
 categories:
   - Love
   - Healing
@@ -52,6 +55,10 @@ categories:
   - Home Blessing
   - Emotions
   - Nightmare Protection
+  - Wealth
+  - Power
+  - Prosperity
+  - Skill
 references:
   - source: cunningham-herbs
     locator: under "Saffron"; p. 266
@@ -105,6 +112,32 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Saffron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Saffron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Crocus flowers (saffron)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Flower
     description: 'The spice is the stigmas and part of the style plucked from each flower: Grieve describes them picked out in September, dried on a kiln between sheets of paper and pressed into cakes, with a bitter taste and a penetrating, aromatic smell. Each flower gives only three stigmas, and Wikipedia advises harvesting in mid-morning, when the flowers are fully open.'

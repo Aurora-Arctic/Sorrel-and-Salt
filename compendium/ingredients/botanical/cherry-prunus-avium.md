@@ -48,6 +48,9 @@ categories:
   - Awareness
   - Renewal
   - Challenges
+  - Attraction
+  - Beauty
+  - Compassion
 references:
   - source: cunningham-herbs
     locator: under "Cherry"; p. 266
@@ -85,6 +88,17 @@ references:
       - folkNames
       - toxic
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Cherry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     description: Kynes sells fresh or dried cherries and cherry juice. Cunningham notes that cherry juice stands in for blood in old recipes.

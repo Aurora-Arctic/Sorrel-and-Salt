@@ -26,6 +26,9 @@ categories:
   - Purification
   - Luck
   - Joy
+  - Warding
+  - Divination
+  - Banishing
 references:
   - source: cunningham-herbs
     locator: under "Purslane"
@@ -67,6 +70,19 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Purslane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Purslane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: The above-ground parts, which the American Herbal Products Association lists as its part. Cunningham has it laid on the bed against nightmares and sprinkled around the home. Kynes sells dried, cut stems and leaves.

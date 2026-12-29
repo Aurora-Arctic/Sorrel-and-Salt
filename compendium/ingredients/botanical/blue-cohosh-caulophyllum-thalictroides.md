@@ -4,6 +4,12 @@ nomenclature: botanical
 canonicalName: Caulophyllum thalictroides
 safetyNotes: In high doses, as when used as an abortifacient, it can cause symptoms like nicotine poisoning, including nausea, vomiting, headache, dizziness, muscle fasciculations, a fast heartbeat, hypertension, seizure, and respiratory failure.
 toxic: true
+categories:
+  - Protection
+  - Love
+  - Courage
+folkNames:
+  - Papoose Root
 references:
   - source: wikipedia-caulophyllum-thalictroides
     nameBasis: stated
@@ -18,6 +24,19 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Blue Cohosh"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 248
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     description: Used by American Indians as a medicinal herb, and later by European herbalists and midwives, together with other herbs and fluids for abortive and contraceptive purposes.

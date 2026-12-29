@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Venus
   - Mercury
+  - Mars
 zodiacSigns:
   - Cancer
   - Libra
@@ -23,6 +24,8 @@ folkNames:
   - Nip
   - Cat's Fancy
   - Catwort
+  - Cat Mint
+  - Cat's Play
 deities:
   - Bastet
   - Sekhmet
@@ -45,6 +48,12 @@ categories:
   - Awareness
   - Family
   - Beauty
+  - Energy
+  - Friendship
+  - Harmony
+  - Nightmare Protection
+  - Attraction
+  - Familiar Work
 references:
   - source: cunningham-herbs
     locator: under "Catnip"
@@ -83,6 +92,40 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Catnip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Catnip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Catnip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Catnip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Cunningham uses it in love sachets with rose petals and holds it in the hand until warm to make a friend. Kynes sells the cut dried leaves.

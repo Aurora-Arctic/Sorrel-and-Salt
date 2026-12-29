@@ -22,6 +22,7 @@ folkNames:
   - Stinger
   - Burn-Weed
   - Burn-Hazel
+  - Nettle
 deities:
   - Thor
   - Woden
@@ -46,6 +47,10 @@ categories:
   - Hex-Breaking
   - Sex
   - Sexuality
+  - Communication
+  - Emotions
+  - Energy
+  - Consecration
 references:
   - source: cunningham-herbs
     locator: under "Nettle"
@@ -81,6 +86,31 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Nettle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Nettle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Nettles"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Cunningham marks the leaf G. Kynes sells cut, dried leaves and nettle leaf tea, and has the dried leaves sprinkled round the property.

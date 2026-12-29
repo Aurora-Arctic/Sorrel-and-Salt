@@ -11,6 +11,15 @@ folkNames:
   - Kovidara
   - Koiralo
   - Kanchan
+  - Barial
+  - Sigappu Mandarai
+  - Raktakanchana
+  - Raktapushpa
+  - Gandari
+  - Yugapatraka
+  - Kantar
+deities:
+  - Shiva
 references:
   - source: wikipedia-bauhinia-variegata
     locator: lead; Description; Uses
@@ -20,6 +29,13 @@ references:
       - description
       - folkNames
       - colours
+  - source: krishna-sacred-plants
+    locator: under "Mountain Ebony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Flower
     references:

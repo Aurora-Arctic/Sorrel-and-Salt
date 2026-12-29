@@ -5,6 +5,14 @@ canonicalName: Carthamus tinctorius
 folkNames:
   - False Saffron
   - Bastard Saffron
+  - Dyer's Saffron
+categories:
+  - Attraction
+celestialBodies:
+  - Sun
+  - Saturn
+deities:
+  - Obatala
 references:
   - source: wikipedia-safflower
     nameBasis: stated
@@ -12,6 +20,25 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Safflower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Safflower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: cabrera-el-monte
+    locator: under "Azafran"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Flower
     references:

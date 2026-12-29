@@ -29,6 +29,7 @@ deities:
   - Dionysus
   - Gwydion
   - Odin
+  - Chalchiuhtlicue
 categories:
   - Fertility
   - Banishing
@@ -45,6 +46,8 @@ categories:
   - Renewal
   - Secrets
   - Spirit Work
+  - Joy
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Agaric" (Amanita muscaria)
@@ -87,6 +90,13 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Mushroom/Toadstool"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Mushroom
     description: 'Cunningham sets the mushroom on the altar or in the bedroom to increase fertility, while warning that its poison makes this unwise. Kynes, for the same reason, works with it only through pictures and figurines: toadstool ornaments painted in its colours draw faeries and pixies to the garden, and a picture of it written with a few keywords and burned helps to be rid of something unwanted.'

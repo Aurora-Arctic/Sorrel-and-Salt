@@ -50,6 +50,7 @@ categories:
   - Sexuality
   - Growth
   - Skill
+  - Love
 references:
   - source: cunningham-herbs
     locator: under "Patchouly"
@@ -81,6 +82,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Patchouli"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells the cut, dried leaves, and Cunningham sprinkles the leaf on money and adds it to purses and love sachets.

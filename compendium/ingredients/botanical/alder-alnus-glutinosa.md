@@ -10,6 +10,7 @@ celestialBodies:
   - Mars
   - Moon
   - Venus
+  - Saturn
 zodiacSigns:
   - Aries
   - Cancer
@@ -45,6 +46,12 @@ categories:
   - Negativity
   - Faerie Sight
   - Spirit Work
+  - Power
+  - Truth
+  - Fertility
+  - Love
+  - Hex-Breaking
+  - Blessing
 references:
   - source: kynes-plants
     locator: under "Alder" (Alnus glutinosa)
@@ -79,6 +86,39 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Alder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Alder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Alder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Alder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Bark
     description: The bark is the part herbalists and craftspeople used most. A decoction of it bathed swellings and sore, inflamed throats, and was once credited with curing ague. Rich in tannin, it served tanners and dyers, giving black with iron salts and reddish, yellow, or brown shades otherwise. Kynes records an Austrian belief that a love potion could be undone by drinking wine boiled with a piece of the bark.

@@ -5,6 +5,8 @@ canonicalName: Ulmus rubra
 safetyNotes: The American Herbal Products Association says it is taken with at least 250 ml (8 oz) of liquid. It says other medicines are taken an hour before it or several hours after, since its mucilage may slow their absorption. Bladder stones have followed the insertion of the bark into the vagina in attempted abortions, which would not happen in normal use by mouth. Its safety in pregnancy and while nursing has not been established.
 elements:
   - air
+  - earth
+  - water
 celestialBodies:
   - Saturn
 folkNames:
@@ -13,8 +15,31 @@ folkNames:
   - Red Elm
   - Gray Elm
   - Soft Elm
+  - Sweet Elm
 categories:
   - Protection
+  - Attraction
+  - Compassion
+  - Grounding
+  - Healing
+  - Intuition
+  - Love
+  - Renewal
+  - Sleep
+  - Wisdom
+  - Fidelity
+zodiacSigns:
+  - Capricorn
+  - Sagittarius
+deities:
+  - Dionysus
+  - Loki
+  - Odin
+  - Cerridwen
+  - Danu
+  - Gaia
+  - Hel
+  - Ran
 references:
   - source: cunningham-herbs
     locator: under "Slippery Elm"; p. 266
@@ -45,6 +70,17 @@ references:
     resolvedBy: wikipedia-ulmus-rubra
     supports:
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Elm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Bark

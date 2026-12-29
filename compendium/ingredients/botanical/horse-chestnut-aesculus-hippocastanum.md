@@ -45,6 +45,7 @@ categories:
   - Home Blessing
   - Justice
   - Legal Matters
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Horse Chestnut"
@@ -86,6 +87,29 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Horse Chestnut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Buckeye"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Seed
     description: The AHPA handbook names the seed as the part it covers. Wikipedia calls the seeds conkers. Kynes holds a horse chestnut in the pocket as a good luck charm and places one on the altar for divination.

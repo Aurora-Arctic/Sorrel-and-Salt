@@ -10,6 +10,7 @@ celestialBodies:
   - Moon
   - Mercury
   - Venus
+  - Jupiter
 zodiacSigns:
   - Aquarius
   - Cancer
@@ -26,6 +27,11 @@ folkNames:
   - Indian Sandalwood
   - East Indian Sandalwood
   - True Sandalwood
+  - Sanders-Wood
+  - Chandral
+  - Safed Chandan
+  - Sandanam
+  - Chandana
 deities:
   - Venus
   - Vishnu
@@ -49,6 +55,29 @@ categories:
   - Sex
   - Sexuality
   - Spirit Work
+  - Focus
+  - Creativity
+  - Divination
+  - Dream Work
+  - Emotions
+  - Grounding
+  - Growth
+  - Inspiration
+  - Love
+  - Luck
+  - Negativity
+  - Power
+  - Psychic Work
+  - Renewal
+  - Relationships
+  - Release
+  - Success
+  - Prophecy
+  - Warding
+  - Funeral Rites
+  - Wealth
+  - Grief Work
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Sandalwood, White" (Santalum album)
@@ -86,6 +115,44 @@ references:
       - canonicalName
       - safetyNotes
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Sandalwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Sandalwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Sandalwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 131; p. 242
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Sandalwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Wood
     description: Chips of the wood are the form most often handled in spellwork. A wish is written on a chip, which is then burned in a censer or cauldron while the wish is held in mind. A small bowl of chips set on the altar is said to help in contacting spirit guides.

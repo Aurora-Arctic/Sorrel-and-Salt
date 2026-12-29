@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Jupiter
   - Sun
+  - Earth
 zodiacSigns:
   - Cancer
   - Gemini
@@ -38,6 +39,28 @@ deities:
   - Zeus
   - Baldur
   - Don
+  - Aegir
+  - Apollo
+  - Brahma
+  - Green Man
+  - Hades
+  - Helios
+  - Mars
+  - Pluto
+  - Artemis
+  - Asherah
+  - Ceres
+  - Cerridwen
+  - Demeter
+  - Diana
+  - Fortuna
+  - Hera
+  - Morrigan
+  - Athena
+  - Hercules
+  - Hermes
+  - Perkunas
+  - Blodeuwedd
 categories:
   - Protection
   - Healing
@@ -65,6 +88,15 @@ categories:
   - Sexuality
   - Leadership
   - Spirit Work
+  - Beauty
+  - Energy
+  - Longevity
+  - Power
+  - Prophecy
+  - Renewal
+  - Security
+  - Youth
+  - Creativity
 references:
   - source: cunningham-herbs
     locator: under "Oak" (Quercus alba); p. 266
@@ -98,6 +130,33 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Oak"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: beyerl-compendium
+    locator: under "Oak"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Oak"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Bark
     description: Kynes sells oak bark pieces. The AHPA handbook lists bark as the part it covers.

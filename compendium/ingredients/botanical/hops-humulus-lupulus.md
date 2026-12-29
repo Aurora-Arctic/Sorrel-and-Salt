@@ -33,6 +33,7 @@ categories:
   - Sexuality
   - Growth
   - Skill
+  - Nightmare Protection
 references:
   - source: cunningham-herbs
     locator: under "Hops"
@@ -70,6 +71,20 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Hops"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Hops"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Flower
     description: Kynes sells hops as whole, cut, or powdered flowers, and puts a circle of them on the altar for esbat rituals. Cunningham stuffs a pillow with the dried flowers for sleep.

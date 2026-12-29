@@ -33,6 +33,9 @@ deities:
   - Banba
   - Cailleach
   - Don
+  - Hel
+  - Holle
+  - Mercury
 categories:
   - Ancestor Work
   - Communication
@@ -52,6 +55,12 @@ categories:
   - Skill
   - Spirit Work
   - Nightmare Protection
+  - Adaptability
+  - Longevity
+  - Renewal
+  - Sleep
+  - Strength
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Yew" (Taxus baccata)
@@ -85,6 +94,31 @@ references:
       - safetyNotes
       - toxic
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+  - source: harrington-treadwells-plant-magic
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Wood
     description: The wood was long favoured for longbows, by the English and Welsh especially, and for lutes; Kynes notes boxes and other objects made of it, and Germanic amulets of yew wood worn against bewitchment.

@@ -39,6 +39,12 @@ deities:
   - Rhea
   - Saturn
   - Holda
+  - Attis
+  - Faunus
+  - Freyr
+  - Mabon
+  - Hel
+  - Cybele
 categories:
   - Divination
   - Love
@@ -51,6 +57,15 @@ categories:
   - Negativity
   - Secrets
   - Growth
+  - Attraction
+  - Fertility
+  - Fidelity
+  - Friendship
+  - Influence
+  - Knowledge
+  - Transformation
+  - Consecration
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Ivy"
@@ -84,6 +99,25 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Ivy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Ivy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells dried ivy leaves and places sprigs on the altar. Wikipedia says leaf extracts are part of current cough medicines.

@@ -26,6 +26,9 @@ categories:
   - Sex
   - Sexuality
   - Challenges
+deities:
+  - Ogun
+  - Osain
 references:
   - source: kynes-plants
     locator: under "Chili Pepper"
@@ -51,6 +54,12 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: cabrera-el-monte
+    locator: under "Aji Chile"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Fruit
     description: Kynes sells fresh or dried whole peppers and hangs a strand as a talisman.

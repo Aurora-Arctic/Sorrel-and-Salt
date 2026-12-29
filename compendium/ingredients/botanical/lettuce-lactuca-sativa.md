@@ -12,6 +12,8 @@ folkNames:
   - Sleep Wort
 deities:
   - Min
+  - Oshun
+  - Yemaya
 categories:
   - Protection
   - Divination
@@ -35,6 +37,12 @@ references:
     supports:
       - canonicalName
       - description
+      - deities
+  - source: cabrera-el-monte
+    locator: under "Lechuga"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - deities
 variants:
   - form: Leaf

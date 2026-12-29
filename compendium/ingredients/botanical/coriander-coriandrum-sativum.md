@@ -9,6 +9,7 @@ celestialBodies:
   - Mars
   - Saturn
   - Venus
+  - Moon
 zodiacSigns:
   - Aries
   - Leo
@@ -20,6 +21,7 @@ folkNames:
   - Uan-Suy
   - Stinkdillsamen
   - Hu-Sui
+  - Cilantro Seeds
 categories:
   - Love
   - Healing
@@ -37,6 +39,11 @@ categories:
   - Transformation
   - Emotions
   - Secrets
+  - Fidelity
+  - Joy
+  - Influence
+  - Longevity
+  - Sleep
 references:
   - source: cunningham-herbs
     locator: under "Coriander"; p. 266
@@ -79,6 +86,29 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Coriander"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Coriander"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Coriander"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Seed
     references:

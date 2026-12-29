@@ -34,6 +34,10 @@ categories:
   - Hex-Breaking
   - Challenges
   - Spirit Work
+  - Consecration
+  - Invisibility
+  - Blessing
+  - Familiar Work
 references:
   - source: cunningham-herbs
     locator: under "Hellebore, Black" (Helleborus niger)
@@ -84,6 +88,14 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: beyerl-compendium
+    locator: under "Hellebore (Black)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     safetyNotes: Grieve warns that the fresh root, put on the skin, is a violent irritant.

@@ -11,11 +11,20 @@ colours:
   - green
   - red
   - pink
+  - grey
 categories:
   - Creativity
   - Fertility
   - Healing
   - Transformation
+  - Confidence
+  - Emotions
+  - Growth
+  - Love
+  - Psychic Work
+  - Renewal
+  - Relationships
+  - Release
 references:
   - source: hall-crystal-bible
     locator: under "Zoisite"
@@ -31,6 +40,19 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Zoisite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: kynes-crystals
+    locator: under "Zoisite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes zoisite as a solid mass, pleochroic (showing different colours from different angles), found in all sizes. Wikipedia says it occurs as prismatic crystals or in massive form.

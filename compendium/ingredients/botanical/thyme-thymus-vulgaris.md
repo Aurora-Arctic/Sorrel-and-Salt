@@ -37,6 +37,18 @@ categories:
   - Adaptability
   - Leadership
   - Nightmare Protection
+  - Confidence
+  - Energy
+  - Growth
+  - Joy
+  - Wealth
+  - Negativity
+  - Power
+  - Skill
+  - Strength
+  - Warding
+deities:
+  - Venus
 references:
   - source: cunningham-herbs
     locator: under "Thyme"
@@ -76,6 +88,30 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: kynes-correspondences
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Herb
     description: Cunningham has it burned for health, worn for healing and psychic powers, and placed under the pillow for sleep. The American Herbal Products Association lists the herb as the part it covers.

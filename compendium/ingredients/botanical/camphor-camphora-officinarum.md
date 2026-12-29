@@ -39,6 +39,8 @@ categories:
   - Focus
   - Past-Life Work
   - Negativity
+  - Cleansing
+  - Psychic Work
 references:
   - source: cunningham-herbs
     locator: under "Camphor"; p. 266
@@ -92,6 +94,12 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: yronwode-hoodoo-herbs
+    locator: under "Camphor"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Resin
     colours:

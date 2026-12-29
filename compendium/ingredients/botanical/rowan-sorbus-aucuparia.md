@@ -74,6 +74,17 @@ categories:
   - Skill
   - Leadership
   - Spirit Work
+  - Binding
+  - Challenges
+  - Family
+  - Forgiveness
+  - Grounding
+  - Harmony
+  - Knowledge
+  - Power
+  - Prophecy
+  - Security
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Rowan"; p. 266
@@ -115,6 +126,23 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Rowan"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Rowan"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Berry
     description: The berries ripen from August to October, orange to scarlet, each crowned with a small black star where the sepals were. Cunningham adds them to divination and psychic incenses and to healing, success, and luck sachets; Kynes lays a cluster on the altar for defence and to help break a hex, and dried berries in a workspace for creativity or on the altar for healing rituals.

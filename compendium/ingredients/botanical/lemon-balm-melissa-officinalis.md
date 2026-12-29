@@ -9,6 +9,8 @@ elements:
 celestialBodies:
   - Moon
   - Jupiter
+  - Venus
+  - Sun
 zodiacSigns:
   - Cancer
 folkNames:
@@ -25,6 +27,10 @@ folkNames:
   - Balm
   - Melissa Balm
   - Honey Balm
+  - Balm Melissa
+  - Heart's delight
+  - Elixir of life
+  - Apiastrum
 deities:
   - Artemis
   - Cybele
@@ -44,6 +50,17 @@ categories:
   - Relationships
   - Emotions
   - Spirit Work
+  - Business
+  - Longevity
+  - Memory
+  - Wealth
+  - Sex
+  - Sexuality
+  - Cleansing
+  - Attraction
+  - Energy
+  - Joy
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Balm, Lemon" (Melissa officinalis); p. 266
@@ -96,6 +113,45 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Lemon Balm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lemon Balm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Balm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Balm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Toronjil"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Leaf
     description: Sold cut and dried. Kynes scatters a handful on the altar before past-life work and holds a leaf in each hand to focus the mind; in the tale Northcote retells, three leaves in small beer cured a consumptive man.

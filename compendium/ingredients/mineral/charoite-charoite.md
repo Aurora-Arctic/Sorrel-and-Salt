@@ -6,9 +6,28 @@ colours:
   - purple
   - violet
   - brown
+  - black
+  - white
 categories:
   - Transformation
   - Sleep
+  - Energy
+  - Growth
+  - Inspiration
+  - Negativity
+  - Power
+  - Purification
+  - Strength
+  - Trust
+  - Wisdom
+  - Spirituality
+  - Skill
+  - Psychic Work
+  - Divination
+  - Protection
+  - Warding
+elements:
+  - water
 references:
   - source: hall-crystal-bible
     locator: under "Charoite"
@@ -24,6 +43,21 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Charoite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - categories
+  - source: kynes-crystals
+    locator: under "Charoite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

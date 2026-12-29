@@ -16,11 +16,13 @@ folkNames:
   - Salep
   - Saloop
   - Satyrion
+  - Satyrion Root
 deities:
   - Bacchus
   - Dionysus
   - Pan
   - Saturn
+  - Cronus
 categories:
   - Love
   - Fertility
@@ -28,6 +30,7 @@ categories:
   - Psychic Work
   - Success
   - Luck
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Orchid"
@@ -54,6 +57,15 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Orchid"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham carries the root in a sachet. Kynes sells whole or powdered roots. Wikipedia names the root tubers.

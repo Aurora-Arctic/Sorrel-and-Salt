@@ -41,6 +41,8 @@ categories:
   - Determination
   - Family
   - Adaptability
+  - Attraction
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Orris"
@@ -81,6 +83,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Queen Elizabeth Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Orris root is the part used. Cunningham carries the whole root, and Kynes sells dried cut root.

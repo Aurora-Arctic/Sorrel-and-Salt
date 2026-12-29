@@ -6,6 +6,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Neptune
 zodiacSigns:
   - Libra
 folkNames:
@@ -24,6 +25,7 @@ categories:
   - Spirituality
   - Relationships
   - Emotions
+  - Transformation
 references:
   - source: cunningham-herbs
     locator: under "Passion Flower"
@@ -51,6 +53,13 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Passion Flower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Flower
     description: Cunningham places the flower in the house for peace, carries it for friends, and puts it under the pillow for sleep. Kynes sells whole and cut dried flowers and a flower essence.

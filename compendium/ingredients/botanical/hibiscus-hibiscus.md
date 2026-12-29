@@ -4,6 +4,7 @@ nomenclature: botanical
 canonicalName: Hibiscus
 elements:
   - water
+  - fire
 celestialBodies:
   - Venus
 folkNames:
@@ -13,12 +14,14 @@ folkNames:
   - Shoeflower
   - Tulipan
   - Rose Mallow
+  - China Rose
 deities:
   - Aphrodite
   - Diana
   - Kali
   - Minerva
   - Ganesha
+  - Obatala
 categories:
   - Lust
   - Love
@@ -29,6 +32,15 @@ categories:
   - Joy
   - Sex
   - Sexuality
+  - Consecration
+  - Blessing
+  - Determination
+  - Energy
+  - Harmony
+  - Peace
+  - Power
+zodiacSigns:
+  - Taurus
 references:
   - source: cunningham-herbs
     locator: under "Hibiscus"
@@ -57,6 +69,35 @@ references:
       - folkNames
       - deities
       - description
+  - source: kynes-correspondences
+    locator: under "Hibiscus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Shoe-Flower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+  - source: yronwode-hoodoo-herbs
+    locator: under "Hibiscus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Altea"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Flower
     description: Kynes sets a white hibiscus flower on the esbat altar as an offering to moon goddesses, carries a red one as a charm to boost romance, and brings the flowers into divination to keep the mind and its energy focused.

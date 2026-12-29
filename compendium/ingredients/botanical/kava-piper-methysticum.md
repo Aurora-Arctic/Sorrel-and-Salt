@@ -9,6 +9,8 @@ elements:
 celestialBodies:
   - Neptune
   - Saturn
+  - Venus
+  - Pluto
 zodiacSigns:
   - Capricorn
 folkNames:
@@ -34,6 +36,7 @@ categories:
   - Spirit Work
   - Ancestor Work
   - Prophecy
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Kava-Kava"
@@ -81,6 +84,14 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: beyerl-compendium
+    locator: under "Kava Kava"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham infuses the root and drinks the tea, and Kynes sells the cut, dried root and powdered root, which she places on the altar at Samhain. Wikipedia says traditional kava is made by grinding fresh or dried root and mixing it with water.

@@ -66,6 +66,18 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Plantain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Plantain (Common)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Leaf
     description: Cunningham has the leaf bound to the head with red wool for headaches, placed under the feet against weariness, and hung in the car. Kynes sells cut, dried leaves and puts a leaf in each cardinal direction on the altar for success.

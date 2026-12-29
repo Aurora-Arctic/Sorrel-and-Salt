@@ -19,6 +19,7 @@ colours:
   - purple
   - white
   - orange
+  - violet
 categories:
   - Protection
   - Love
@@ -26,8 +27,24 @@ categories:
   - Healing
   - Sex
   - Beauty
+  - Abundance
+  - Growth
+  - Harmony
+  - Inspiration
+  - Prosperity
+  - Purification
+  - Sleep
+  - Success
+  - Family
 substitutes:
   - identity: diamond
+zodiacSigns:
+  - Leo
+  - Scorpio
+  - Taurus
+deities:
+  - Dagda
+  - Danu
 references:
   - source: cunningham-crystals
     locator: pp. 144–145, which prints ZIRCON; p. 190
@@ -46,6 +63,27 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Zircon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Zircon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

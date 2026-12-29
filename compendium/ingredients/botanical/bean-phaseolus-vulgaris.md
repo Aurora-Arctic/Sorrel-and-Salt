@@ -22,6 +22,7 @@ folkNames:
   - Navy Bean
   - White Kidney Bean
   - Poor Man's Meat
+  - Red Bean
 deities:
   - Demeter
   - Cardea
@@ -96,6 +97,18 @@ references:
       - folkNames
       - description
       - safetyNotes
+  - source: yronwode-hoodoo-herbs
+    locator: under "Beans and Peas"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Frijoles Negros"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Seed
     references:

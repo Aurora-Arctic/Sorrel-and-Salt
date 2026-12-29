@@ -17,6 +17,7 @@ folkNames:
   - Tall Buttercup
   - Common Buttercup
   - Giant Buttercup
+  - Crowfoot
 categories:
   - Abundance
   - Divination
@@ -56,6 +57,14 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Crowfoot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Kynes sells dried, pressed flowers and a flower essence, and has a bowl of the flowers placed on the altar while meditating. She says the toxins evaporate as the plant dries.

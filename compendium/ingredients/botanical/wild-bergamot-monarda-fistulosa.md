@@ -9,8 +9,35 @@ folkNames:
   - Horsemint
   - Bee Balm
   - Monarda
+  - Beebalm
 categories:
   - Clarity
+  - Awareness
+  - Focus
+  - Confidence
+  - Courage
+  - Dream Work
+  - Emotions
+  - Energy
+  - Joy
+  - Harmony
+  - Hex-Breaking
+  - Love
+  - Wealth
+  - Peace
+  - Power
+  - Prosperity
+  - Sleep
+  - Success
+  - Relationships
+  - Youth
+celestialBodies:
+  - Mercury
+  - Moon
+  - Venus
+zodiacSigns:
+  - Gemini
+  - Virgo
 references:
   - source: cunningham-herbs
     locator: under "Bergamot, Wild"; p. 266
@@ -30,6 +57,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Bergamot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Wikipedia describes showy, summer-blooming pink to lavender flowers in compact clusters, and says the plant is often used as a honey plant.

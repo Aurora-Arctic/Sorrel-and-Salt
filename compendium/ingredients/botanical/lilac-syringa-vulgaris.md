@@ -35,6 +35,20 @@ categories:
   - Hex-Breaking
   - Spirit Work
   - Banishing
+  - Adaptability
+  - Attraction
+  - Beauty
+  - Business
+  - Emotions
+  - Friendship
+  - Harmony
+  - Longevity
+  - Memory
+  - Purification
+  - Renewal
+  - Release
+  - Security
+  - Youth
 references:
   - source: cunningham-herbs
     locator: under "Lilac" (Syringa vulgaris); p. 266
@@ -63,6 +77,22 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Lilac"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Lilac"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Flower
     description: The flowers come in white, lilac, and shades of purple. Cunningham says fresh ones are set in a haunted house to help clear it. White lilacs laid on the altar at an esbat amplify the Moon's energy. In the kitchen the flowers flavour honey, sugar, and sweets.

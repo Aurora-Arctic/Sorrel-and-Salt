@@ -11,11 +11,13 @@ colours:
   - brown
   - yellow
   - red
+  - black
 folkNames:
   - Fairy Cross
   - Fairy Tears
   - Staurotide
   - Cross Stone
+  - Fairy Stone
 categories:
   - Protection
   - Wealth
@@ -23,6 +25,20 @@ categories:
   - Communication
   - Grounding
   - Healing
+  - Awareness
+  - Confidence
+  - Courage
+  - Energy
+  - Leadership
+  - Luck
+  - Manifestation
+  - Power
+  - Security
+  - Spirituality
+  - Transformation
+  - Safe Travel
+zodiacSigns:
+  - Pisces
 references:
   - source: cunningham-crystals
     locator: under "Staurolite"; pp. 137-138
@@ -48,6 +64,25 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Staurolite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Staurolite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Staurolite as twinned crystals that cross at right angles, which Cunningham says are the favoured ones for magic. He says to wear or carry one, or place one in the car; Hall says to hold it or place it as appropriate.

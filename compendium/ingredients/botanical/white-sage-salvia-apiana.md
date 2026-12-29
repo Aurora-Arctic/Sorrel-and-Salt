@@ -10,6 +10,9 @@ folkNames:
   - Sacred Sage
 categories:
   - Purification
+  - Cleansing
+  - Clarity
+  - Spirituality
 references:
   - source: wikipedia-salvia-apiana
     nameBasis: stated
@@ -20,6 +23,12 @@ references:
       - folkNames
       - categories
       - colours
+  - source: bird-sticks-stones
+    locator: p. 249
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Used in ritual purification by several Native American cultures, and eaten as a traditional food by the Chumash.

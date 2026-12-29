@@ -14,6 +14,12 @@ folkNames:
   - Lacuna Bean
   - Lyon Bean
   - Benguk
+  - Cowhage
+  - Ojo de Venado
+categories:
+  - Luck
+  - Gambling
+  - Protection
 references:
   - source: wikipedia-mucuna-pruriens
     locator: lead; Description; Constituents; Uses
@@ -24,6 +30,18 @@ references:
       - folkNames
       - colours
       - safetyNotes
+  - source: yronwode-hoodoo-herbs
+    locator: under "Beans and Peas"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Pica Pica"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Seed
     references:

@@ -6,6 +6,7 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Mercury
 colours:
   - colourless
   - white
@@ -22,6 +23,9 @@ folkNames:
   - Lover of Gold
 deities:
   - Ra
+  - Jupiter
+  - Lugh
+  - Yemaya
 categories:
   - Protection
   - Healing
@@ -39,9 +43,32 @@ categories:
   - Safe Travel
   - Warding
   - Longevity
+  - Adaptability
+  - Beauty
+  - Courage
+  - Divination
+  - Energy
+  - Fidelity
+  - Luck
+  - Power
+  - Prosperity
+  - Renewal
+  - Sex
+  - Sexuality
+  - Transformation
+  - Prophecy
+  - Blessing
+  - Clarity
+  - Inspiration
 substitutes:
   - identity: quartz var. citrine
   - name: Yellow Tourmaline
+zodiacSigns:
+  - Gemini
+  - Leo
+  - Sagittarius
+  - Scorpio
+  - Taurus
 references:
   - source: cunningham-crystals
     locator: p. 141, which prints TOPAZ; p. 190
@@ -71,6 +98,34 @@ references:
       - colours
       - categories
       - description
+  - source: kynes-correspondences
+    locator: under "Topaz"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Topaz"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 121; p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes topaz as clear, pointed crystals, mostly small cut stones but sometimes big pieces, and repeats the belief that a crystal's facets and tips hold positive and negative charges through which a wish can be focused and brought about. Wikipedia warns that, hard as it is, it splits easily along one plane if knocked, and that ultrasonic cleaners or steam can crack it; warm soapy water is the safe way to wash it.

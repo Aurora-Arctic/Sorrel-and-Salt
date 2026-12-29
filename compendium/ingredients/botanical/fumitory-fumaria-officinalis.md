@@ -54,6 +54,7 @@ categories:
   - Hex-Breaking
   - Family
   - Home Blessing
+  - Focus
 references:
   - source: cunningham-herbs
     locator: under "Fumitory" (Fumaria officinalis)
@@ -98,6 +99,20 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Earth Smoke"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Fumitory"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

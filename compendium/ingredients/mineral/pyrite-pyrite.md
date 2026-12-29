@@ -14,6 +14,7 @@ folkNames:
   - Fool's Gold
   - Pyrites
   - Iron Pyrite
+  - Monkey Gold
 categories:
   - Divination
   - Wealth
@@ -24,6 +25,25 @@ categories:
   - Creativity
   - Healing
   - Luck
+  - Focus
+  - Emotions
+  - Energy
+  - Prosperity
+  - Psychic Work
+  - Relationships
+  - Skill
+  - Spirituality
+  - Strength
+  - Success
+  - Grounding
+  - Manifestation
+  - Truth
+  - Business
+  - Gambling
+  - Attraction
+  - Love
+zodiacSigns:
+  - Taurus
 references:
   - source: wikipedia-pyrite
     nameBasis: stated
@@ -51,6 +71,41 @@ references:
       - celestialBodies
       - folkNames
       - categories
+  - source: kynes-correspondences
+    locator: under "Pyrite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Pyrite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Pyrite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 14; p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Crystal
     references:

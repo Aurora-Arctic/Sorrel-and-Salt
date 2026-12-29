@@ -7,6 +7,9 @@ folkNames:
   - Tulsi
   - Tulasi
   - Sacred Basil
+  - Vrinda
+  - Vishnupirya
+  - Manjari
 categories:
   - Wealth
   - Luck
@@ -16,6 +19,16 @@ categories:
   - Trust
   - Negativity
   - Hex-Breaking
+  - Longevity
+  - Protection
+  - Purification
+deities:
+  - Lakshmi
+  - Vishnu
+  - Krishna
+  - Hanuman
+  - Brahma
+  - Shiva
 references:
   - source: kynes-plants
     locator: under "Basil"
@@ -40,6 +53,14 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: krishna-sacred-plants
+    locator: under "Sacred Basil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: The AHPA handbook names the leaf as the part it covers. Kynes says a sprig of the herb is placed on the chest of a dying person in Hindu tradition.

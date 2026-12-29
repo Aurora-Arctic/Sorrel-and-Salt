@@ -18,6 +18,9 @@ folkNames:
   - Common Ginger
   - Ginger Root
   - True Ginger
+  - Jamaica Ginger
+  - Jake Root
+  - White Ginger
 categories:
   - Love
   - Success
@@ -37,6 +40,15 @@ categories:
   - Sexuality
   - Emotions
   - Secrets
+  - Beauty
+  - Courage
+  - Energy
+  - Inspiration
+  - Luck
+  - Lust
+  - Power
+  - Release
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Ginger"; p. 266
@@ -79,6 +91,29 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     description: The rhizome, sold fresh, dried, grated, or ground. Cunningham plants whole roots and grows them to attract money; Kynes lays a piece among the magical tools to consecrate and cleanse them.

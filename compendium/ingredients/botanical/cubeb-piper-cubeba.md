@@ -10,8 +10,11 @@ celestialBodies:
 folkNames:
   - Tailed Pepper
   - Java Pepper
+  - Love Berries
 categories:
   - Love
+  - Lust
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Cubeb"; p. 266
@@ -41,6 +44,20 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cubebs"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Cubeb"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Berry
     references:

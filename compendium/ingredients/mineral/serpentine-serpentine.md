@@ -25,6 +25,15 @@ categories:
   - Cleansing
   - Longevity
   - Healing
+  - Blessing
+  - Consecration
+  - Creativity
+  - Energy
+  - Inspiration
+  - Spirituality
+  - Sexuality
+zodiacSigns:
+  - Gemini
 references:
   - source: cunningham-crystals
     locator: under "Serpentine"; pp. 134-135
@@ -50,6 +59,25 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Serpentine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Serpentine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Stone
     description: Serpentine as mottled, water-worn or polished pieces. Cunningham says to carry or wear it; Hall says to hold it or place it on the appropriate spot.

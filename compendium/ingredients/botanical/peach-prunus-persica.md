@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Neptune
 deities:
   - Aphrodite
   - Asherah
@@ -32,6 +33,7 @@ categories:
   - Renewal
   - Negativity
   - Hex-Breaking
+  - Protection
 references:
   - source: cunningham-herbs
     locator: under "Peach"; p. 266
@@ -62,6 +64,13 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Peaches"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Fruit
     description: Cunningham has the fruit eaten to induce love and gain wisdom. Kynes sells fresh or dried fruit and peach juice, and has a peach eaten with a lover to foster fidelity.

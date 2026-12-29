@@ -7,6 +7,7 @@ elements:
   - fire
 celestialBodies:
   - Saturn
+  - Pluto
 colours:
   - black
   - green
@@ -17,6 +18,7 @@ colours:
   - blue
   - silver
   - gold
+  - grey
 folkNames:
   - Lapis obsidianus
 categories:
@@ -29,6 +31,29 @@ categories:
   - Strength
   - Clarity
   - Shadow Work
+  - Binding
+  - Consecration
+  - Blessing
+  - Creativity
+  - Emotions
+  - Energy
+  - Growth
+  - Luck
+  - Manifestation
+  - Power
+  - Spirituality
+  - Relationships
+  - Transformation
+  - Skill
+zodiacSigns:
+  - Capricorn
+  - Sagittarius
+  - Scorpio
+deities:
+  - Lugh
+  - Morrigan
+  - Pele
+  - Athena
 references:
   - source: cunningham-crystals
     locator: under "Obsidian"; pp. 116–117
@@ -54,6 +79,27 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Obsidian"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Obsidian"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Stone
     references:

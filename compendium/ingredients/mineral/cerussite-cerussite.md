@@ -11,6 +11,7 @@ colours:
   - colourless
   - blue
   - green
+  - black
 folkNames:
   - Lead Carbonate
   - White Lead Ore
@@ -18,6 +19,12 @@ categories:
   - Grounding
   - Communication
   - Creativity
+  - Clarity
+  - Prophecy
+  - Awareness
+  - Transformation
+elements:
+  - earth
 references:
   - source: hall-crystal-bible
     locator: under "Cerussite"
@@ -36,6 +43,21 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Cerussite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - categories
+  - source: kynes-crystals
+    locator: under "Cerussite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:
