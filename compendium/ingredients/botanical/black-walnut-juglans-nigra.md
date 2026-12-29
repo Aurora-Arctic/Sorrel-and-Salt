@@ -7,7 +7,6 @@ folkNames:
   - Eastern Black Walnut
   - American Black Walnut
   - Eastern American Black Walnut
-  - English Walnut
 categories:
   - Wealth
   - Luck
