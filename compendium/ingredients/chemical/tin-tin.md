@@ -12,6 +12,14 @@ categories:
   - Divination
   - Wealth
   - Luck
+  - Energy
+  - Hope
+  - Lust
+  - Prosperity
+  - Secrets
+zodiacSigns:
+  - Pisces
+  - Sagittarius
 references:
   - source: cunningham-crystals
     locator: pp. 171–172, which prints TIN
@@ -28,6 +36,15 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Tin"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Metal
     references:

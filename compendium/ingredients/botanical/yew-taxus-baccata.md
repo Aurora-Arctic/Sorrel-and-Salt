@@ -33,6 +33,8 @@ deities:
   - Banba
   - Cailleach
   - Don
+  - Hel
+  - Holle
 categories:
   - Ancestor Work
   - Communication
@@ -52,6 +54,12 @@ categories:
   - Skill
   - Spirit Work
   - Nightmare Protection
+  - Adaptability
+  - Longevity
+  - Renewal
+  - Sleep
+  - Strength
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Yew" (Taxus baccata)
@@ -84,6 +92,17 @@ references:
       - description
       - safetyNotes
       - toxic
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Wood

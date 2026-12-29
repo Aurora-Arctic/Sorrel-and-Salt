@@ -60,6 +60,7 @@ categories:
   - Relationships
   - Challenges
   - Emotions
+  - Energy
 references:
   - source: cunningham-herbs
     locator: under "Foxglove" (Digitalis purpurea)
@@ -112,6 +113,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Foxglove"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     references:

@@ -26,6 +26,7 @@ folkNames:
   - Sea Parsley
   - Common Lovage
   - Garden Lovage
+  - Love Herb
 categories:
   - Love
   - Fertility
@@ -35,6 +36,11 @@ categories:
   - Negativity
   - Sex
   - Sexuality
+  - Attraction
+  - Dream Work
+  - Energy
+  - Justice
+  - Renewal
 references:
   - source: cunningham-herbs
     locator: under "Lovage"; p. 266
@@ -68,6 +74,16 @@ references:
       - canonicalName
       - description
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Lovage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: The root is eaten as a vegetable or grated into salads, and, holding a heavy volatile oil, is used as a mild aquaretic. Kynes sells it cut and dried, and has a piece of it held briefly to steady and ground oneself.

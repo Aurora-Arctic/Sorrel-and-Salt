@@ -17,6 +17,8 @@ folkNames:
   - Midsummer Daisy
   - Wild Chamomile
   - False Chamomile
+  - Bachelor's Button
+  - Featherfoil
 deities:
   - Hecate
 categories:
@@ -86,6 +88,16 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

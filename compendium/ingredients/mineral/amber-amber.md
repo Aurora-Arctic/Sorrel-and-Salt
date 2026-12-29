@@ -5,8 +5,10 @@ canonicalName: Amber
 safetyNotes: Wikipedia reports that the American Academy of Pediatrics and the US Food and Drug Administration warn strongly against amber teething necklaces for babies, which pose a choking and a strangulation hazard, and that burning amber gives off irritating fumes.
 elements:
   - fire
+  - earth
 celestialBodies:
   - Sun
+  - Mercury
 colours:
   - yellow
   - orange
@@ -37,6 +39,34 @@ categories:
   - Wisdom
   - Luck
   - Beauty
+  - Clarity
+  - Courage
+  - Energy
+  - Fidelity
+  - Growth
+  - Joy
+  - Harmony
+  - Knowledge
+  - Manifestation
+  - Patience
+  - Power
+  - Purification
+  - Relationships
+  - Sleep
+  - Spirituality
+  - Transformation
+  - Ancestor Work
+zodiacSigns:
+  - Aquarius
+  - Cancer
+  - Leo
+  - Sagittarius
+deities:
+  - Apollo
+  - Njord
+  - Danu
+  - Freya
+  - Helios
 references:
   - source: cunningham-crystals
     locator: under "Amber"; pp. 69–71
@@ -63,6 +93,27 @@ references:
       - safetyNotes
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Amber"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Amber"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Resin
     references:

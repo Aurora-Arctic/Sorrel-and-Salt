@@ -42,8 +42,10 @@ folkNames:
   - Palsywort
   - St. Peter's Herb
   - Petrella
+  - European Cowslip
 deities:
   - Freya
+  - Bertha
 categories:
   - Healing
   - Divination
@@ -57,6 +59,7 @@ categories:
   - Secrets
   - Spirit Work
   - Youth
+  - Beauty
 references:
   - source: cunningham-herbs
     locator: under "Cowslip" (Primula veris); p. 266
@@ -97,6 +100,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Cowslip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     safetyNotes: The flower may cause skin reactions in people sensitive to Primula species.

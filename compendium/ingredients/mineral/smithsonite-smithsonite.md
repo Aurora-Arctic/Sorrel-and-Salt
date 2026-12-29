@@ -13,11 +13,28 @@ colours:
   - grey
 folkNames:
   - Zinc Spar
+  - Bonamite
 categories:
   - Harmony
   - Psychic Work
   - Healing
   - Release
+  - Dream Work
+  - Emotions
+  - Friendship
+  - Growth
+  - Relationships
+  - Intuition
+  - Negativity
+  - Compassion
+  - Spirit Work
+elements:
+  - water
+celestialBodies:
+  - Neptune
+zodiacSigns:
+  - Virgo
+  - Pisces
 references:
   - source: hall-crystal-bible
     locator: under "Smithsonite"
@@ -36,6 +53,23 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Smithsonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: kynes-crystals
+    locator: under "Smithsonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Smithsonite in pieces of any size, pearly and lustrous. Hall says to carry it always, place it at the crown, or grid it around the bed.

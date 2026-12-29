@@ -26,6 +26,13 @@ categories:
   - Spirituality
   - Emotions
   - Spirit Work
+  - Compassion
+  - Friendship
+  - Joy
+  - Hex-Breaking
+  - Wealth
+  - Power
+  - Relationships
 references:
   - source: cunningham-herbs
     locator: under "Gardenia" (Gardenia jasminoides); p. 266
@@ -57,6 +64,15 @@ references:
       - canonicalName
       - nomenclature
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Gardenia"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Flower
     colours:

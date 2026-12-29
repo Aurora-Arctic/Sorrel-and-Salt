@@ -27,6 +27,14 @@ categories:
   - Emotions
   - Growth
   - Adaptability
+  - Clarity
+  - Grounding
+  - Harmony
+  - Memory
+  - Reconciliation
+zodiacSigns:
+  - Cancer
+  - Capricorn
 references:
   - source: kynes-plants
     locator: under "Spruce", Black Spruce (Picea mariana), Norway Spruce (P. abies), and White Spruce (P. glauca)
@@ -42,6 +50,15 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Spruce"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Oil
     description: Kynes sells the essential oil, which she says is made from the needles and twigs of black spruce.

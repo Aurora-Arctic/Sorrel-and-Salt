@@ -79,6 +79,20 @@ categories:
   - Sexuality
   - Faerie Sight
   - Spirit Work
+  - Challenges
+  - Creativity
+  - Fertility
+  - Fidelity
+  - Grounding
+  - Harmony
+  - Justice
+  - Longevity
+  - Manifestation
+  - Nightmare Protection
+  - Power
+  - Release
+  - Success
+  - Relationships
 references:
   - source: cunningham-herbs
     locator: under "Vervain"
@@ -118,6 +132,17 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Vervain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Herb
     description: Cunningham has any part of the plant carried as an amulet, a crown of it worn while invoking spirits, and the infusion sprinkled around the premises. Kynes sells cut leaves and stems. The American Herbal Products Association lists the herb as the part it covers, and Wikipedia says the herb is taken as a tea.

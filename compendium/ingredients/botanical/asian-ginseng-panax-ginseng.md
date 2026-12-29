@@ -20,6 +20,17 @@ categories:
   - Manifestation
   - Sex
   - Sexuality
+  - Attraction
+  - Beauty
+  - Creativity
+  - Divination
+  - Energy
+  - Hex-Breaking
+  - Longevity
+  - Lust
+  - Memory
+  - Negativity
+  - Power
 references:
   - source: kynes-plants
     locator: under "Ginseng" (P. ginseng)
@@ -46,6 +57,15 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Ginseng"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     references:

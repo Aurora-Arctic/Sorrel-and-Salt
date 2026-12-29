@@ -14,6 +14,7 @@ zodiacSigns:
 folkNames:
   - Paeony
   - Piney
+  - Common Peony
 deities:
   - Pan
 categories:
@@ -32,6 +33,8 @@ categories:
   - Grief Work
   - Negativity
   - Hex-Breaking
+  - Business
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Peony"
@@ -70,6 +73,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Peony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has the root worn, kept in the home, and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.

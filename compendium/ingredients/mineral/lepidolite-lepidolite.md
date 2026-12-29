@@ -10,6 +10,9 @@ celestialBodies:
 colours:
   - purple
   - pink
+  - colourless
+  - white
+  - grey
 folkNames:
   - The Peace Stone
   - Stone of Peace
@@ -24,6 +27,16 @@ categories:
   - Luck
   - Spirituality
   - Nightmare Protection
+  - Focus
+  - Emotions
+  - Harmony
+  - Manifestation
+  - Negativity
+  - Warding
+  - Patience
+  - Purification
+zodiacSigns:
+  - Libra
 references:
   - source: cunningham-crystals
     locator: under "Lepidolite"; pp. 110–112
@@ -49,6 +62,26 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Lepidolite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Lepidolite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes lepidolite as plate-like layers, slightly shiny, or a grainy mass. Cunningham calls it fragile.

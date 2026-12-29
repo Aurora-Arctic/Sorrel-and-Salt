@@ -37,6 +37,14 @@ categories:
   - Sexuality
   - Emotions
   - Secrets
+  - Beauty
+  - Courage
+  - Energy
+  - Inspiration
+  - Luck
+  - Lust
+  - Power
+  - Release
 references:
   - source: cunningham-herbs
     locator: under "Ginger"; p. 266
@@ -79,6 +87,15 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Root
     description: The rhizome, sold fresh, dried, grated, or ground. Cunningham plants whole roots and grows them to attract money; Kynes lays a piece among the magical tools to consecrate and cleanse them.

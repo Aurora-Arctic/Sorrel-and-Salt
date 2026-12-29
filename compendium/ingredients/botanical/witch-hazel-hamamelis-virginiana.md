@@ -87,6 +87,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Witch Hazel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Bark
     description: Grieve and the American Herbal Products Association both list the bark as a part used. Cunningham has the bark and twigs protect against evil, and Kynes sells dried bark.

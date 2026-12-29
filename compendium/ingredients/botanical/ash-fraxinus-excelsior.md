@@ -17,6 +17,9 @@ zodiacSigns:
   - Libra
   - Taurus
   - Virgo
+  - Aquarius
+  - Pisces
+  - Scorpio
 folkNames:
   - Nion
   - Asktroed
@@ -43,6 +46,9 @@ deities:
   - Uranus
   - Macha
   - Nemesis
+  - Hel
+  - Holle
+  - Ostara
 categories:
   - Protection
   - Prosperity
@@ -66,6 +72,11 @@ categories:
   - Hex-Breaking
   - Transformation
   - Faerie Sight
+  - Knowledge
+  - Peace
+  - Power
+  - Purification
+  - Renewal
 references:
   - source: cunningham-herbs
     locator: under "Ash" (Fraxinus excelsior)
@@ -102,6 +113,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Ash"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Bark

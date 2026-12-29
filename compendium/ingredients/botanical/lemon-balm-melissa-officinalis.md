@@ -44,6 +44,12 @@ categories:
   - Relationships
   - Emotions
   - Spirit Work
+  - Business
+  - Longevity
+  - Memory
+  - Wealth
+  - Sex
+  - Sexuality
 references:
   - source: cunningham-herbs
     locator: under "Balm, Lemon" (Melissa officinalis); p. 266
@@ -95,6 +101,16 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Lemon Balm"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
       - folkNames
 variants:
   - form: Leaf

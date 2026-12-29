@@ -45,6 +45,12 @@ categories:
   - Home Blessing
   - Secrets
   - Spirit Work
+  - Communication
+  - Creativity
+  - Joy
+  - Harmony
+  - Longevity
+  - Reconciliation
 references:
   - source: cunningham-herbs
     locator: under "Valerian"
@@ -82,6 +88,17 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Valerian"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has the powdered root put in protective sachets and pillows. Kynes sells cut and ground root. The American Herbal Products Association lists the rhizome and root as the parts it covers, and Wikipedia says the dried root is the basis of valerian extracts.

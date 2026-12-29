@@ -18,6 +18,33 @@ categories:
   - Protection
   - Psychic Work
   - Strength
+  - Compassion
+  - Confidence
+  - Emotions
+  - Energy
+  - Friendship
+  - Joy
+  - Justice
+  - Negativity
+  - Power
+  - Reconciliation
+  - Relationships
+  - Success
+  - Sex
+  - Release
+  - Wisdom
+elements:
+  - water
+celestialBodies:
+  - Venus
+zodiacSigns:
+  - Cancer
+  - Capricorn
+  - Libra
+  - Taurus
+deities:
+  - Angus
+  - Venus
 references:
   - source: cunningham-crystals
     locator: p. 91
@@ -43,6 +70,28 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Rose Quartz"
+    nameBasis: resolved
+    headedAs: Rose Quartz
+    resolvedBy: wikipedia-rose-quartz
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Rose Quartz"
+    nameBasis: resolved
+    headedAs: Rose Quartz
+    resolvedBy: wikipedia-rose-quartz
+    supports:
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

@@ -21,6 +21,7 @@ folkNames:
   - Lisan Selvi
   - Lesan-El-Tour
   - Bee Bread
+  - Starflower
 categories:
   - Courage
   - Psychic Work
@@ -35,6 +36,12 @@ categories:
   - Awareness
   - Grief Work
   - Emotions
+  - Beauty
+  - Business
+  - Wealth
+  - Power
+  - Purification
+  - Skill
 references:
   - source: cunningham-herbs
     locator: under "Borage"; p. 266
@@ -74,6 +81,16 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Borage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham has the fresh blossoms carried for courage, or one worn in the buttonhole. Kynes sells a flower essence and has flowers floated in water to help start a change.

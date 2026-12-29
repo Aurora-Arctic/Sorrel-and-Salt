@@ -13,6 +13,8 @@ zodiacSigns:
   - Gemini
   - Leo
   - Pisces
+  - Aquarius
+  - Sagittarius
 folkNames:
   - Aniseed
   - Sweet Cumin
@@ -45,6 +47,14 @@ categories:
   - Emotions
   - Spirit Work
   - Nightmare Protection
+  - Energy
+  - Fertility
+  - Growth
+  - Harmony
+  - Luck
+  - Wealth
+  - Skill
+  - Sleep
 references:
   - source: cunningham-herbs
     locator: under "Anise"; p. 266
@@ -99,6 +109,17 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Anise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Seed
     substitutes:

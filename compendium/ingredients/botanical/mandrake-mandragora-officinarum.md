@@ -41,6 +41,7 @@ folkNames:
   - Sorcerer's Root
   - Mediterranean Mandrake
   - European Mandrake
+  - Mayapple
 deities:
   - Hecate
   - Hathor
@@ -71,6 +72,9 @@ categories:
   - Leadership
   - Spirit Work
   - Nightmare Protection
+  - Energy
+  - Power
+  - Sleep
 substitutes:
   - name: Ash
   - name: Apple
@@ -112,6 +116,17 @@ references:
       - canonicalName
       - description
       - safetyNotes
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Mandrake"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Root

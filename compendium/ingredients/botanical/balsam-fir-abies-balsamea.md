@@ -19,6 +19,40 @@ categories:
   - Renewal
   - Spirit Work
   - Spirituality
+  - Energy
+  - Growth
+  - Harmony
+  - Memory
+  - Wealth
+  - Prosperity
+  - Reconciliation
+  - Relationships
+folkNames:
+  - Balm of Gilead Fir
+elements:
+  - air
+celestialBodies:
+  - Jupiter
+  - Mars
+  - Saturn
+zodiacSigns:
+  - Aries
+deities:
+  - Adonis
+  - Attis
+  - Bacchus
+  - Dionysus
+  - Osiris
+  - Pan
+  - Artemis
+  - Athena
+  - Cybele
+  - Diana
+  - Frigg
+  - Idunn
+  - Inanna
+  - Isis
+  - Persephone
 references:
   - source: wikipedia-abies-balsamea
     nameBasis: stated
@@ -31,6 +65,17 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: kynes-correspondences
+    locator: under "Fir"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Resin
     description: The resin is made into Canada balsam. It was traditionally a cold remedy and a glue for lenses and microscope mounts.

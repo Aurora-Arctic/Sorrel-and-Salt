@@ -47,6 +47,9 @@ deities:
   - Ra
   - Vesta
   - Daphne
+  - Balder
+  - Buddha
+  - Fides
 categories:
   - Protection
   - Psychic Work
@@ -73,6 +76,18 @@ categories:
   - Manifestation
   - Negativity
   - Hex-Breaking
+  - Awareness
+  - Blessing
+  - Clarity
+  - Courage
+  - Determination
+  - Influence
+  - Inspiration
+  - Longevity
+  - Power
+  - Sleep
+  - Spirituality
+  - Truth
 references:
   - source: cunningham-herbs
     locator: under "Bay" (Laurus nobilis); p. 266
@@ -138,6 +153,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Laurel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Leaf

@@ -8,6 +8,11 @@ elements:
 colours:
   - colourless
   - white
+  - brown
+  - grey
+  - pink
+  - purple
+  - red
 folkNames:
   - Common salt
   - Table salt
@@ -22,6 +27,23 @@ categories:
   - Cleansing
   - Warding
   - Wealth
+  - Abundance
+  - Banishing
+  - Binding
+  - Consecration
+  - Blessing
+  - Energy
+  - Healing
+  - Hex-Breaking
+  - Knowledge
+  - Longevity
+  - Prosperity
+  - Negativity
+  - Psychic Work
+  - Home Blessing
+  - Fertility
+  - Wisdom
+  - Transformation
 references:
   - source: cunningham-crystals
     locator: pp. 129–131
@@ -49,6 +71,24 @@ references:
       - description
       - colours
       - safetyNotes
+      - categories
+  - source: kynes-correspondences
+    locator: under "Salt"
+    nameBasis: resolved
+    headedAs: Salt
+    resolvedBy: wikipedia-sodium-chloride
+    supports:
+      - elements
+      - categories
+  - source: kynes-crystals
+    locator: under "Salt"
+    nameBasis: resolved
+    headedAs: Salt
+    resolvedBy: wikipedia-sodium-chloride
+    supports:
+      - elements
+      - colours
+      - folkNames
       - categories
 variants:
   - form: Salt

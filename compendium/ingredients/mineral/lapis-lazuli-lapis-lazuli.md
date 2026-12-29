@@ -6,6 +6,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Neptune
 colours:
   - blue
   - gold
@@ -13,6 +14,7 @@ deities:
   - Isis
   - Venus
   - Nuit
+  - Hathor
 categories:
   - Healing
   - Love
@@ -27,6 +29,34 @@ categories:
   - Dream Work
   - Truth
   - Joy
+  - Awareness
+  - Communication
+  - Divination
+  - Emotions
+  - Energy
+  - Family
+  - Growth
+  - Intuition
+  - Justice
+  - Knowledge
+  - Manifestation
+  - Peace
+  - Power
+  - Prophecy
+  - Purification
+  - Relationships
+  - Release
+  - Spirituality
+  - Strength
+  - Wisdom
+  - Safe Travel
+zodiacSigns:
+  - Aries
+  - Capricorn
+  - Libra
+  - Sagittarius
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: under "Lapis Lazuli"; pp. 107–109
@@ -53,6 +83,27 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Lapis Lazuli"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Lapis Lazuli"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Stone
     description: Hall describes lapis lazuli as dense and veined, looking like the night sky. Cunningham describes a royal blue stone with flecks of golden pyrite.

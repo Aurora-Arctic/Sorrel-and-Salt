@@ -5,8 +5,11 @@ canonicalName: Crocus
 safetyNotes: Cunningham marks crocus as not recommended for internal use. Kynes warns that it must not be confused with autumn crocus (Colchicum autumnale), which is highly toxic.
 elements:
   - water
+  - fire
 celestialBodies:
   - Venus
+  - Moon
+  - Sun
 deities:
   - Astarte
   - Hera
@@ -33,6 +36,17 @@ categories:
   - Home Blessing
   - Emotions
   - Prophecy
+  - Lust
+  - Wealth
+  - Power
+  - Prosperity
+  - Skill
+  - Strength
+folkNames:
+  - Karcom
+zodiacSigns:
+  - Leo
+  - Scorpio
 references:
   - source: cunningham-herbs
     locator: under "Crocus"; p. 266
@@ -63,6 +77,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Saffron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     references:

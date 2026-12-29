@@ -4,6 +4,7 @@ nomenclature: mineral
 canonicalName: Sugilite
 elements:
   - water
+  - earth
 celestialBodies:
   - Jupiter
 colours:
@@ -26,8 +27,22 @@ categories:
   - Protection
   - Truth
   - Spirituality
+  - Energy
+  - Growth
+  - Manifestation
+  - Memory
+  - Negativity
+  - Peace
+  - Release
+  - Spirit Work
+  - Transformation
+  - Emotions
 substitutes:
   - identity: lapis lazuli
+zodiacSigns:
+  - Pisces
+  - Sagittarius
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: under "Sugilite"; p. 138; p. 190
@@ -56,6 +71,26 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Sugilite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Sugilite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Sugilite as opaque, lightly banded pieces, often tumbled, in any size. Cunningham says to wear or carry it; Hall says to place it over the heart and lymph glands, or hold it to the forehead.

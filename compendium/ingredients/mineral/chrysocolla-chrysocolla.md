@@ -4,6 +4,7 @@ nomenclature: mineral
 canonicalName: Chrysocolla
 elements:
   - water
+  - earth
 celestialBodies:
   - Venus
 colours:
@@ -20,8 +21,23 @@ categories:
   - Communication
   - Creativity
   - Truth
+  - Confidence
+  - Dream Work
+  - Emotions
+  - Grounding
+  - Harmony
+  - Inspiration
+  - Power
+  - Relationships
+  - Strength
+  - Transformation
+  - Awareness
 substitutes:
   - identity: turquoise
+zodiacSigns:
+  - Gemini
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: under "Chrysocolla"; pp. 82–83; p. 190
@@ -46,6 +62,25 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Chrysocolla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Chrysocolla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Stone
     description: Hall describes chrysocolla as opaque, often banded or flecked, and commonly sold tumbled or polished.

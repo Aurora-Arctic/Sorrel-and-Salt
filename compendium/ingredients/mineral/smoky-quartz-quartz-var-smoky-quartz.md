@@ -19,6 +19,27 @@ categories:
   - Healing
   - Psychic Work
   - Strength
+  - Abundance
+  - Creativity
+  - Dream Work
+  - Emotions
+  - Energy
+  - Luck
+  - Negativity
+  - Purification
+  - Sex
+  - Sexuality
+  - Transformation
+  - Truth
+  - Wisdom
+  - Awareness
+  - Challenges
+elements:
+  - earth
+  - fire
+zodiacSigns:
+  - Capricorn
+  - Libra
 references:
   - source: cunningham-crystals
     locator: p. 92
@@ -45,6 +66,25 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Smoky Quartz"
+    nameBasis: resolved
+    headedAs: Smoky Quartz
+    resolvedBy: wikipedia-smoky-quartz
+    supports:
+      - elements
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Smoky Quartz"
+    nameBasis: resolved
+    headedAs: Smoky Quartz
+    resolvedBy: wikipedia-smoky-quartz
+    supports:
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

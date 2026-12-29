@@ -40,6 +40,10 @@ categories:
   - Hex-Breaking
   - Family
   - Home Blessing
+  - Attraction
+  - Memory
+  - Relationships
+  - Sleep
 references:
   - source: cunningham-herbs
     locator: under "Marjoram"; p. 266
@@ -86,6 +90,17 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Marjoram"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: The aromatic leaves are the part grown and used, fresh or dried; the tops are cut as the plants start to flower and dried slowly in shade.

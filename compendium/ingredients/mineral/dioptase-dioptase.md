@@ -8,6 +8,22 @@ colours:
   - green
 categories:
   - Healing
+  - Abundance
+  - Forgiveness
+  - Love
+  - Prosperity
+  - Strength
+  - Truth
+  - Wisdom
+  - Emotions
+  - Meditation
+  - Banishing
+elements:
+  - water
+celestialBodies:
+  - Venus
+  - Moon
+  - Jupiter
 references:
   - source: hall-crystal-bible
     locator: under "Dioptase"
@@ -25,6 +41,23 @@ references:
       - colours
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Dioptase"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+  - source: kynes-crystals
+    locator: under "Dioptase"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes dioptase as brilliant small crystals on a matrix.

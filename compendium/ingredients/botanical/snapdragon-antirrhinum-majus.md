@@ -32,6 +32,9 @@ categories:
   - Negativity
   - Hex-Breaking
   - Nightmare Protection
+  - Emotions
+  - Wealth
+  - Prosperity
 references:
   - source: cunningham-herbs
     locator: under "Snapdragon" (Antirrhinum majus); p. 266
@@ -69,6 +72,15 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Snapdragon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Flower
     description: The flowers are the part most used in magic. Kynes sells them dried and sets them before a mirror in a protection spell to return a jinx to its sender. Cunningham has one held, or the plant trodden on, until a sense of nearby evil passes, and a vase of fresh snapdragons kept on the altar during protective rites.

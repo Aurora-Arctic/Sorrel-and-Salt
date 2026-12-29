@@ -46,6 +46,9 @@ categories:
   - Hex-Breaking
   - Sex
   - Sexuality
+  - Communication
+  - Emotions
+  - Energy
 references:
   - source: cunningham-herbs
     locator: under "Nettle"
@@ -81,6 +84,17 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Nettle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham marks the leaf G. Kynes sells cut, dried leaves and nettle leaf tea, and has the dried leaves sprinkled round the property.

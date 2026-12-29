@@ -30,6 +30,8 @@ deities:
   - Banba
   - Macha
   - Ran
+  - Bertha
+  - Holle
 categories:
   - Protection
   - Banishing
@@ -42,6 +44,7 @@ categories:
   - Hex-Breaking
   - Challenges
   - Leadership
+  - Influence
 references:
   - source: cunningham-herbs
     locator: under "Sloe"; p. 266
@@ -92,6 +95,17 @@ references:
       - folkNames
       - description
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Blackthorn"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     description: The sloe is a small, single-stoned fruit, black under a purple-blue bloom, too sour and astringent to eat until the first autumn frosts soften it. It flavours sloe gin, Basque patxaran, and other liqueurs and makes jams and wines. A sloe was found beside Ötzi, the 5,300-year-old Alpine mummy. Culpeper gave a decoction of the berries for fluxes, and Kynes adds a couple of sloes to strengthen a spell.

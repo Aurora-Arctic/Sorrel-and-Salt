@@ -17,6 +17,15 @@ folkNames:
 categories:
   - Gambling
   - Protection
+  - Communication
+  - Energy
+  - Luck
+  - Lust
+  - Power
+  - Transformation
+zodiacSigns:
+  - Gemini
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 166–167, which prints MERCURY
@@ -39,6 +48,15 @@ references:
       - toxic
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Mercury"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Metal
     references:

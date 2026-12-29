@@ -20,6 +20,29 @@ categories:
   - Transformation
   - Cleansing
   - Release
+  - Awareness
+  - Focus
+  - Growth
+  - Inspiration
+  - Intuition
+  - Negativity
+  - Purification
+  - Harmony
+  - Spirituality
+  - Strength
+  - Emotions
+  - Renewal
+  - Spirit Work
+elements:
+  - air
+  - fire
+  - water
+celestialBodies:
+  - Earth
+  - Jupiter
+  - Sun
+zodiacSigns:
+  - Libra
 references:
   - source: hall-crystal-bible
     locator: under "Ametrine"
@@ -38,6 +61,27 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Ametrine"
+    nameBasis: resolved
+    headedAs: Ametrine
+    resolvedBy: wikipedia-ametrine
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Ametrine"
+    nameBasis: resolved
+    headedAs: Ametrine
+    resolvedBy: wikipedia-ametrine
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

@@ -15,6 +15,10 @@ categories:
   - Love
   - Lust
   - Fertility
+  - Relationships
+  - Communication
+  - Sex
+  - Creativity
 references:
   - source: hall-crystal-bible
     locator: under "Thulite"
@@ -35,6 +39,15 @@ references:
       - folkNames
       - colours
       - description
+  - source: kynes-crystals
+    locator: under "Zoisite", Thulite
+    nameBasis: resolved
+    headedAs: Thulite
+    resolvedBy: wikipedia-thulite
+    supports:
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Hall describes thulite as a granulated mass, often large, obtained from specialist stores. Wikipedia says it is crystalline or massive and is used as a gemstone and carving material.

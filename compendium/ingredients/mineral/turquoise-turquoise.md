@@ -4,13 +4,19 @@ nomenclature: mineral
 canonicalName: Turquoise
 elements:
   - earth
+  - water
 celestialBodies:
   - Venus
   - Neptune
+  - Jupiter
+  - Moon
 colours:
   - turquoise
   - green
   - blue
+  - grey
+  - brown
+  - black
 folkNames:
   - Fayruz
   - Turkey Stone
@@ -18,9 +24,14 @@ folkNames:
   - Thyites
   - Venus Stone
   - Horseman's Talisman
+  - Kallaite
 deities:
   - Hathor
   - Buddha
+  - Ogma
+  - Chalchiuhtlicue
+  - Kuan Yin
+  - Maat
 categories:
   - Protection
   - Courage
@@ -34,8 +45,41 @@ categories:
   - Creativity
   - Wealth
   - Luck
+  - Attraction
+  - Awareness
+  - Beauty
+  - Clarity
+  - Compassion
+  - Dream Work
+  - Emotions
+  - Energy
+  - Grounding
+  - Joy
+  - Inspiration
+  - Manifestation
+  - Negativity
+  - Peace
+  - Prosperity
+  - Renewal
+  - Skill
+  - Spirituality
+  - Strength
+  - Success
+  - Relationships
+  - Safe Travel
+  - Wisdom
+  - Truth
+  - Fertility
+  - Warding
 substitutes:
   - identity: chrysocolla
+zodiacSigns:
+  - Aquarius
+  - Pisces
+  - Sagittarius
+  - Scorpio
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: under "Turquoise"; pp. 143–144; p. 191
@@ -62,6 +106,28 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Turquoise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Turquoise"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes turquoise as opaque, often veined, found in all sizes and often polished. Wikipedia says it almost never forms single crystals and is usually cryptocrystalline (too fine-grained to show separate crystals) and massive.

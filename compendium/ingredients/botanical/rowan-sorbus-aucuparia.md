@@ -74,6 +74,16 @@ categories:
   - Skill
   - Leadership
   - Spirit Work
+  - Binding
+  - Challenges
+  - Family
+  - Forgiveness
+  - Grounding
+  - Harmony
+  - Knowledge
+  - Power
+  - Prophecy
+  - Security
 references:
   - source: cunningham-herbs
     locator: under "Rowan"; p. 266
@@ -114,6 +124,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Rowan"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Berry

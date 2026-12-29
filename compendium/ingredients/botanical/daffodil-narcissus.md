@@ -50,6 +50,8 @@ categories:
   - Family
   - Home Blessing
   - Spirit Work
+  - Beauty
+  - Friendship
 references:
   - source: cunningham-herbs
     locator: under "Daffodil"
@@ -90,6 +92,17 @@ references:
       - deities
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Daffodil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham places the flower on the altar or carries it in love spells. Kynes dips a daffodil in a bowl of water and sprinkles it around the outside of a home to clear negative energy, and sets it on the Ostara altar for renewal.

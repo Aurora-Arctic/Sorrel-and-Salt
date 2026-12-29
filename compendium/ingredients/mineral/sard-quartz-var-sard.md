@@ -17,8 +17,18 @@ categories:
   - Confidence
   - Hex-Breaking
   - Healing
+  - Binding
+  - Friendship
+  - Manifestation
+  - Determination
+  - Challenges
+  - Intuition
 substitutes:
   - identity: quartz var. carnelian
+zodiacSigns:
+  - Aries
+folkNames:
+  - Sard Stone
 references:
   - source: cunningham-crystals
     locator: p. 133; p. 190
@@ -40,6 +50,28 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Sard"
+    nameBasis: resolved
+    headedAs: Sard
+    resolvedBy: wikipedia-carnelian
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Sard"
+    nameBasis: resolved
+    headedAs: Sard
+    resolvedBy: wikipedia-carnelian
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     references:

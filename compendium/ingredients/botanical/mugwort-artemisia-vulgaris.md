@@ -33,6 +33,7 @@ folkNames:
   - Muggert
   - Silver Leaf
   - Wild Wormwood
+  - Common Mugwort
 deities:
   - Artemis
   - Diana
@@ -65,6 +66,13 @@ categories:
   - Spirit Work
   - Prophetic Dreams
   - Astral Projection
+  - Energy
+  - Power
+  - Reversal
+  - Skill
+  - Sleep
+  - Safe Travel
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Mugwort" (Artemisia vulgaris); p. 266
@@ -105,6 +113,17 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Mugwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

@@ -5,6 +5,7 @@ canonicalName: Mentha spicata
 safetyNotes: The American Herbal Products Association records contact allergy to spearmint essential oil, and sensitivity reactions in some individuals and especially in children. It also notes that some changes in reproductive hormones have been seen in studies.
 elements:
   - water
+  - air
 celestialBodies:
   - Venus
 folkNames:
@@ -24,6 +25,18 @@ categories:
   - Love
   - Protection
   - Clarity
+  - Focus
+  - Luck
+  - Wealth
+  - Power
+  - Purification
+  - Security
+  - Sleep
+  - Strength
+  - Relationships
+  - Trust
+zodiacSigns:
+  - Libra
 references:
   - source: cunningham-herbs
     locator: under "Spearmint"
@@ -51,6 +64,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Spearmint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: The American Herbal Products Association names the leaf as the part of spearmint it covers.

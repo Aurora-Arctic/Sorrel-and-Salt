@@ -17,6 +17,8 @@ zodiacSigns:
 folkNames:
   - European Chestnut
   - Spanish Chestnut
+  - Candle Tree
+  - Sweet Chestnut
 deities:
   - Artemis
   - Boann
@@ -73,6 +75,17 @@ references:
     supports:
       - canonicalName
       - nomenclature
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Chestnut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Nut

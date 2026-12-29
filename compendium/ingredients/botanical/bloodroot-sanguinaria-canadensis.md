@@ -16,6 +16,8 @@ folkNames:
   - Tetterwort
   - Bloodwort
   - Red Puccoon
+  - Indian Paint
+  - Redroot
 categories:
   - Love
   - Protection
@@ -69,6 +71,15 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Bloodroot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has the root carried or worn for love and protection, and Kynes has dried root pieces in a sachet to attract love. Kynes sells cut, dried root and powdered root. The American Herbal Products Association lists the rhizome and root as the parts it covers.

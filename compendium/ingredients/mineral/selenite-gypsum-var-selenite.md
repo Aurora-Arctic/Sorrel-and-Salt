@@ -13,8 +13,11 @@ colours:
   - blue
   - brown
   - green
+  - pink
 deities:
   - Selene
+  - Luna
+  - Hecate
 categories:
   - Reconciliation
   - Clarity
@@ -23,6 +26,22 @@ categories:
   - Protection
   - Healing
   - Energy
+  - Adaptability
+  - Communication
+  - Emotions
+  - Harmony
+  - Inspiration
+  - Negativity
+  - Power
+  - Renewal
+  - Prophecy
+  - Love
+  - Warding
+  - Justice
+  - Dream Work
+zodiacSigns:
+  - Cancer
+  - Taurus
 references:
   - source: cunningham-crystals
     locator: under "Selenite"; p. 134
@@ -52,6 +71,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Selenite"
+    nameBasis: resolved
+    headedAs: Selenite
+    resolvedBy: wikipedia-selenite-gypsum
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Selenite"
+    nameBasis: resolved
+    headedAs: Selenite
+    resolvedBy: wikipedia-selenite-gypsum
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Selenite as clear, layered pieces. Cunningham says it looks a little like calcite; Hall describes it as translucent and ribbed, in all sizes, and says to hold it or place it in or around the house.

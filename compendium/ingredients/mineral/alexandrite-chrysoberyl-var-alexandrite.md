@@ -7,6 +7,7 @@ colours:
   - red
   - yellow
   - pink
+  - purple
 categories:
   - Love
   - Intuition
@@ -15,6 +16,28 @@ categories:
   - Manifestation
   - Healing
   - Luck
+  - Beauty
+  - Dream Work
+  - Emotions
+  - Growth
+  - Renewal
+  - Spirituality
+  - Success
+  - Transformation
+  - Wealth
+  - Power
+  - Adaptability
+  - Psychic Work
+  - Prosperity
+elements:
+  - earth
+  - water
+celestialBodies:
+  - Venus
+zodiacSigns:
+  - Gemini
+  - Pisces
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: p. 68
@@ -41,6 +64,27 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Alexandrite"
+    nameBasis: resolved
+    headedAs: Alexandrite
+    resolvedBy: wikipedia-chrysoberyl
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Alexandrite"
+    nameBasis: resolved
+    headedAs: Alexandrite
+    resolvedBy: wikipedia-chrysoberyl
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

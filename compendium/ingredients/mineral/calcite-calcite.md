@@ -13,6 +13,7 @@ colours:
   - grey
   - red
   - white
+  - black
 categories:
   - Peace
   - Love
@@ -25,6 +26,21 @@ categories:
   - Energy
   - Spirituality
   - Grounding
+  - Awareness
+  - Knowledge
+  - Reconciliation
+  - Relationships
+  - Divination
+  - Creativity
+elements:
+  - water
+celestialBodies:
+  - Venus
+zodiacSigns:
+  - Cancer
+folkNames:
+  - Calcspar
+  - Lime Spar
 references:
   - source: cunningham-crystals
     locator: under "Calcite"; pp. 79–80
@@ -46,6 +62,26 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Calcite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Calcite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     references:

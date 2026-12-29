@@ -38,6 +38,8 @@ categories:
   - Strength
   - Manifestation
   - Hex-Breaking
+  - Energy
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Horehound"
@@ -78,6 +80,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Horehound"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Kynes sells horehound as cut, dried leaves, burns a few to strengthen a banishing spell, and steeps them for a healing rinse.

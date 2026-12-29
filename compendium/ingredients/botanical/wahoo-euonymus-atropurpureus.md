@@ -16,6 +16,18 @@ categories:
   - Hex-Breaking
   - Courage
   - Success
+  - Divination
+  - Inspiration
+  - Purification
+  - Skill
+elements:
+  - water
+deities:
+  - Athena
+  - Freya
+  - Frigg
+  - Holle
+  - Minerva
 references:
   - source: cunningham-herbs
     locator: under "Wahoo"; p. 266
@@ -46,6 +58,15 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Spindletree"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Bark
     description: Cunningham has an infusion of the bark rubbed on the forehead of a hexed person, and the bark carried for success and courage. The American Herbal Products Association lists the root bark as the part it covers. Wikipedia says the powdered bark was used as a purgative.

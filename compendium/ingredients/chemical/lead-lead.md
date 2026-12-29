@@ -15,6 +15,16 @@ categories:
   - Protection
   - Divination
   - Fertility
+  - Binding
+  - Energy
+  - Hex-Breaking
+  - Lust
+  - Negativity
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+deities:
+  - Dôn
 references:
   - source: cunningham-crystals
     locator: p. 161, which prints Lead
@@ -35,6 +45,16 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Lead"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     description: Cunningham melts a small piece of lead on a metal plate over a fire with herbs, pours it into a basin of water at midnight, and reads the cooled nodule, or sleeps on it to dream an answer. Lead is also worn or used in protective spells.

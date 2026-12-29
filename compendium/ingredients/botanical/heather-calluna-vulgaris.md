@@ -39,6 +39,13 @@ categories:
   - Adaptability
   - Spirit Work
   - Rain Magic
+  - Growth
+  - Knowledge
+  - Longevity
+  - Purification
+  - Sleep
+  - Spirituality
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Heather"
@@ -72,6 +79,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Heather"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: White heather is the kind Cunningham prefers for luck and protection, and in Scotland sprigs of it are sold as charms and worked into bridal bouquets. Kynes puts white flowers in a sachet as a good-luck charm and sets a sprig of purple flowers on the altar to deepen contact with a spirit guide.

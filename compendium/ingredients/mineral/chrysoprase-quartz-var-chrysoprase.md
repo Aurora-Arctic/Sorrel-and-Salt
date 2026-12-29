@@ -6,6 +6,7 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Earth
 colours:
   - green
   - turquoise
@@ -33,6 +34,22 @@ categories:
   - Wealth
   - Luck
   - Joy
+  - Abundance
+  - Adaptability
+  - Communication
+  - Compassion
+  - Courage
+  - Emotions
+  - Energy
+  - Growth
+  - Patience
+  - Strength
+  - Trust
+  - Wisdom
+  - Warding
+zodiacSigns:
+  - Libra
+  - Taurus
 references:
   - source: cunningham-crystals
     locator: p. 83
@@ -63,6 +80,30 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Chrysoprase"
+    nameBasis: resolved
+    headedAs: Chrysoprase
+    resolvedBy: wikipedia-chrysoprase
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Chrysoprase"
+    nameBasis: resolved
+    headedAs: Chrysoprase
+    resolvedBy: wikipedia-chrysoprase
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Chrysoprase as a small stone, often tumbled. Cunningham advises carrying a small piece at all times to draw money.

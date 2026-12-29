@@ -10,12 +10,26 @@ colours:
   - grey
 deities:
   - Selene
+  - Agni
+  - Jupiter
+  - Thor
+  - Vulcan
+  - Morrigan
 categories:
   - Protection
   - Strength
   - Healing
   - Grounding
   - Warding
+  - Manifestation
+  - Negativity
+  - Psychic Work
+  - Reversal
+  - Security
+zodiacSigns:
+  - Aries
+  - Leo
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: pp. 158–160, which prints IRON
@@ -33,6 +47,16 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Iron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     references:

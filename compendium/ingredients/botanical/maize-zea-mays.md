@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Earth
 zodiacSigns:
   - Virgo
 folkNames:
@@ -27,6 +28,12 @@ deities:
   - Osiris
   - Persephone
   - Centeotl
+  - Bertha
+  - Cerridwen
+  - Quetzalcoatl
+  - Surya
+  - Epona
+  - Xochiquetzal
 categories:
   - Protection
   - Divination
@@ -82,6 +89,16 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Grain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Seed

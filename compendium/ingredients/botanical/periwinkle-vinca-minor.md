@@ -38,6 +38,10 @@ categories:
   - Security
   - Awareness
   - Hex-Breaking
+  - Friendship
+  - Memory
+  - Nightmare Protection
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Periwinkle"; p. 266
@@ -75,6 +79,16 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Periwinkle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Whole
     description: Cunningham has the plant gathered by strict rules and carried or placed over the door, sprinkled under the bed for passion, and looked on to restore lost memories. He marks the plant Poison.

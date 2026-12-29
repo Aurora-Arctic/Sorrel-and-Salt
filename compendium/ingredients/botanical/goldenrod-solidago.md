@@ -28,6 +28,7 @@ categories:
   - Luck
   - Grief Work
   - Challenges
+  - Beauty
 references:
   - source: cunningham-herbs
     locator: under "Goldenrod"; p. 266
@@ -71,6 +72,14 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: kynes-correspondences
+    locator: under "Goldenrod"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: The dried, cut flowering stems are sold as goldenrod herb or tea. For a prosperity spell, Kynes burns a pinch or two of the dried herb. Grieve gives the leaves as the part used in medicine.

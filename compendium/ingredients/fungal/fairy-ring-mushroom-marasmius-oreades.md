@@ -28,6 +28,12 @@ categories:
   - Sexuality
   - Secrets
   - Spirit Work
+  - Power
+  - Prophecy
+deities:
+  - Gwydion
+  - Odin
+  - Chalchiuhtlicue
 references:
   - source: kynes-plants
     locator: under "Mushroom" (Marasmius oreades)
@@ -49,6 +55,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Mushroom/Toadstool"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Mushroom
     description: 'The caps are the part kept: threaded on strings and dried, they store well. Kynes sets a circle of dried mushroom caps on the altar or table during divination to strengthen psychic awareness.'

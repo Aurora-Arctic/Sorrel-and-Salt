@@ -21,6 +21,7 @@ folkNames:
   - Wolf Root
   - Wolfsbane
   - Venus' Chariot
+  - Wolf's Bane
 deities:
   - Hecate
   - Shiva
@@ -83,6 +84,16 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Monkshood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Seed

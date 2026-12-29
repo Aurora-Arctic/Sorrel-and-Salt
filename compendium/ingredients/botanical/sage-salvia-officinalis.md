@@ -28,6 +28,7 @@ folkNames:
   - Golden Sage
   - Culinary Sage
   - Broadleaf Sage
+  - Meadow Sage
 deities:
   - Jupiter
   - Zeus
@@ -48,6 +49,24 @@ categories:
   - Grief Work
   - Secrets
   - Spirit Work
+  - Business
+  - Energy
+  - Fertility
+  - Grounding
+  - Harmony
+  - Knowledge
+  - Love
+  - Memory
+  - Wealth
+  - Negativity
+  - Peace
+  - Power
+  - Prophecy
+  - Prosperity
+  - Release
+  - Reversal
+  - Spirituality
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Sage" (Salvia officinalis); p. 266
@@ -99,6 +118,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Sage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Leaf

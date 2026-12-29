@@ -52,6 +52,8 @@ folkNames:
   - Dog Daisy
   - Thousand Leaf
   - Woundwort
+  - Arrowroot
+  - Thousand-Leaf
 deities:
   - Cernunnos
   - Achilles
@@ -76,6 +78,24 @@ categories:
   - Hex-Breaking
   - Faerie Sight
   - Spirit Work
+  - Attraction
+  - Beauty
+  - Challenges
+  - Confidence
+  - Emotions
+  - Energy
+  - Fertility
+  - Friendship
+  - Growth
+  - Joy
+  - Longevity
+  - Luck
+  - Power
+  - Release
+  - Skill
+  - Spirituality
+  - Strength
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Yarrow"; p. 266
@@ -117,6 +137,17 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Yarrow"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

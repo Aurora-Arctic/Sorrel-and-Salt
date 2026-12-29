@@ -5,8 +5,11 @@ canonicalName: Hematite
 safetyNotes: Hall advises against using hematite where inflammation is present, or for long periods.
 elements:
   - fire
+  - earth
 celestialBodies:
   - Saturn
+  - Mars
+  - Mercury
 colours:
   - silver
   - red
@@ -24,6 +27,29 @@ categories:
   - Legal Matters
   - Confidence
   - Memory
+  - Adaptability
+  - Attraction
+  - Awareness
+  - Clarity
+  - Focus
+  - Courage
+  - Dream Work
+  - Energy
+  - Growth
+  - Joy
+  - Intuition
+  - Knowledge
+  - Manifestation
+  - Negativity
+  - Power
+  - Purification
+  - Strength
+  - Relationships
+  - Funeral Rites
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Capricorn
 references:
   - source: cunningham-crystals
     locator: pp. 100–101, which prints HEMATITE
@@ -53,6 +79,25 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Hematite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Hematite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Stone
     description: Unpolished hematite is a heavy, red or grey mass, often rounded and brain-like; polished, it turns shiny and metallic. Cunningham suggests holding a stone while visualising and then laying it on the skin over an ailing part, wearing a necklace of small stones for healing, and holding a large piece to catch a candle flame for scrying.

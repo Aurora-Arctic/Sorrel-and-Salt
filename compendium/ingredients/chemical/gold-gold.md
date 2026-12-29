@@ -18,6 +18,32 @@ categories:
   - Wealth
   - Sex
   - Strength
+  - Divination
+  - Energy
+  - Hope
+  - Longevity
+  - Love
+  - Power
+  - Prosperity
+  - Purification
+zodiacSigns:
+  - Aries
+  - Leo
+deities:
+  - Aegir
+  - Agni
+  - Asclepius
+  - Belenus
+  - Helios
+  - Horus
+  - Lugh
+  - Mithras
+  - Ogma
+  - Ra
+  - Surya
+  - Vishnu
+  - Amaterasu
+  - Ran
 references:
   - source: cunningham-crystals
     locator: pp. 156–158, which prints GOLD
@@ -34,6 +60,16 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Gold"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     description: Cunningham works with gold as jewellery, chains, rings, and plated tools, and notes that the smallest fragment of gold leaf is enough for a money ritual. Wikipedia describes the native metal as nuggets and grains, and notes that jewellery gold is usually alloyed to harden it.

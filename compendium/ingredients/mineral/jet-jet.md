@@ -4,8 +4,10 @@ nomenclature: mineral
 canonicalName: Jet
 elements:
   - earth
+  - water
 celestialBodies:
   - Saturn
+  - Pluto
 colours:
   - black
   - brown
@@ -14,6 +16,9 @@ folkNames:
   - Black Amber
 deities:
   - Cybele
+  - Njord
+  - Pan
+  - Dôn
 categories:
   - Protection
   - Nightmare Protection
@@ -25,8 +30,21 @@ categories:
   - Cleansing
   - Business
   - Luck
+  - Binding
+  - Emotions
+  - Energy
+  - Grounding
+  - Hex-Breaking
+  - Justice
+  - Negativity
+  - Sleep
+  - Spirituality
+  - Transformation
+  - Legal Matters
 substitutes:
   - identity: obsidian
+zodiacSigns:
+  - Capricorn
 references:
   - source: cunningham-crystals
     locator: under "Jet"; pp. 105–106; p. 190
@@ -53,6 +71,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Jet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Jet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Stone
     references:

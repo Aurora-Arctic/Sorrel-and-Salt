@@ -4,6 +4,7 @@ nomenclature: mineral
 canonicalName: Quartz var. blue lace agate
 elements:
   - water
+  - air
 colours:
   - blue
   - white
@@ -12,6 +13,30 @@ categories:
   - Healing
   - Truth
   - Garden Magic
+  - Clarity
+  - Communication
+  - Confidence
+  - Emotions
+  - Energy
+  - Friendship
+  - Grounding
+  - Joy
+  - Hope
+  - Inspiration
+  - Manifestation
+  - Patience
+  - Relationships
+  - Spirituality
+  - Transformation
+  - Trust
+  - Wisdom
+  - Harmony
+  - Meditation
+  - Challenges
+celestialBodies:
+  - Mercury
+zodiacSigns:
+  - Pisces
 references:
   - source: cunningham-crystals
     locator: p. 67
@@ -38,6 +63,27 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Blue Lace Agate"
+    nameBasis: resolved
+    headedAs: Blue Lace Agate
+    resolvedBy: wikipedia-blue-lace-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Blue Lace Agate"
+    nameBasis: resolved
+    headedAs: Blue Lace Agate
+    resolvedBy: wikipedia-blue-lace-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall notes that blue lace agate is usually met as small, banded tumbled stones, and suggests laying it where it is needed, above all at the throat.

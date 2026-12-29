@@ -14,6 +14,7 @@ colours:
   - green
   - purple
   - colourless
+  - grey
 deities:
   - Cupid
 categories:
@@ -28,6 +29,32 @@ categories:
   - Strength
   - Beauty
   - Astral Projection
+  - Adaptability
+  - Confidence
+  - Energy
+  - Hope
+  - Inspiration
+  - Peace
+  - Power
+  - Prosperity
+  - Renewal
+  - Sleep
+  - Wisdom
+  - Emotions
+elements:
+  - air
+  - water
+celestialBodies:
+  - Mercury
+  - Moon
+zodiacSigns:
+  - Aquarius
+  - Cancer
+  - Libra
+  - Sagittarius
+  - Scorpio
+  - Taurus
+  - Virgo
 references:
   - source: wikipedia-opal
     nameBasis: stated
@@ -49,6 +76,27 @@ references:
     nameBasis: stated
     supports:
       - description
+      - deities
+      - categories
+  - source: kynes-correspondences
+    locator: under "Opal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Opal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
       - deities
       - categories
 variants:

@@ -11,6 +11,41 @@ folkNames:
   - Cempasúchil
   - African Marigold
   - Flor de Muertos
+  - Tagetes
+elements:
+  - air
+  - fire
+celestialBodies:
+  - Sun
+zodiacSigns:
+  - Cancer
+  - Leo
+deities:
+  - Xochiquetzal
+categories:
+  - Awareness
+  - Business
+  - Communication
+  - Consecration
+  - Blessing
+  - Divination
+  - Dream Work
+  - Energy
+  - Fidelity
+  - Joy
+  - Healing
+  - Justice
+  - Longevity
+  - Love
+  - Peace
+  - Prophecy
+  - Protection
+  - Psychic Work
+  - Relationships
+  - Skill
+  - Success
+  - Transformation
+  - Wealth
 references:
   - source: wikipedia-tagetes-erecta
     nameBasis: stated
@@ -20,6 +55,17 @@ references:
       - description
       - folkNames
       - colours
+  - source: kynes-correspondences
+    locator: under "Marigold"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: The flower heads are orange, with the deepest tones tied to more carotenoids. They are used at Día de Muertos, and in Honduras an infusion of the essential oil is used to wash corpses.

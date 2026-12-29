@@ -47,6 +47,15 @@ categories:
   - Negativity
   - Faerie Sight
   - Spirit Work
+  - Banishing
+  - Courage
+  - Energy
+  - Justice
+  - Luck
+  - Wealth
+  - Peace
+  - Power
+  - Prosperity
 references:
   - source: cunningham-herbs
     locator: under "St. John’s Wort"; p. 266
@@ -91,6 +100,17 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "St. John's Wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham has the flowers and leaves dried over Midsummer fires. Kynes infuses the flowers in oil for love and fertility charms. The American Herbal Products Association covers the flowering top.

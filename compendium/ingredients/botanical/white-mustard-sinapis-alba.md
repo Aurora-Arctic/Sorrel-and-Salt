@@ -5,6 +5,26 @@ canonicalName: Sinapis alba
 safetyNotes: AHPA says mustards may irritate the gastrointestinal tract and should be used with caution in peptic ulcer or gastric haemorrhage, that plasters left on the skin for more than 15 to 30 minutes can cause blistering with ulceration and necrosis, and that allergic reactions, including anaphylactic shock, have been reported. Grieve says large quantities of the seeds are not very safe and have caused inflammation of the stomach and intestinal canal.
 folkNames:
   - Yellow Mustard
+elements:
+  - fire
+celestialBodies:
+  - Mars
+zodiacSigns:
+  - Aries
+categories:
+  - Fertility
+  - Healing
+  - Justice
+  - Love
+  - Lust
+  - Wealth
+  - Power
+  - Protection
+  - Purification
+  - Security
+  - Strength
+  - Success
+  - Safe Travel
 references:
   - source: grieve-mustards
     locator: under "MUSTARD, WHITE"
@@ -26,6 +46,16 @@ references:
       - canonicalName
       - folkNames
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Mustard"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Grieve gives the dried ripe seeds as the part used, and says the ground seeds form a pungent powder much weaker than that of black mustard, with rubefacient properties used in poultices. She records old use as a laxative and in digestive disorders, and an infusion for bronchitis, rheumatism, and as a gargle.

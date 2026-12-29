@@ -18,6 +18,17 @@ categories:
   - Creativity
   - Love
   - Healing
+  - Confidence
+  - Harmony
+  - Negativity
+  - Relationships
+  - Release
+  - Adaptability
+elements:
+  - water
+zodiacSigns:
+  - Leo
+  - Scorpio
 references:
   - source: hall-crystal-bible
     locator: under "Larimar"
@@ -37,6 +48,27 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Larimar"
+    nameBasis: resolved
+    headedAs: Larimar
+    resolvedBy: wikipedia-larimar
+    supports:
+      - elements
+      - zodiacSigns
+      - folkNames
+      - categories
+  - source: kynes-crystals
+    locator: under "Larimar"
+    nameBasis: resolved
+    headedAs: Larimar
+    resolvedBy: wikipedia-larimar
+    supports:
+      - elements
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Stone
     description: Hall describes larimar as translucent and smooth, with whorls of colour or white veins, often small to medium and tumbled.

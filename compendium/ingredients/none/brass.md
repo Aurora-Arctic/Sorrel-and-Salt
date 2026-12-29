@@ -13,8 +13,25 @@ categories:
   - Protection
   - Prosperity
   - Wealth
+  - Energy
+  - Negativity
+  - Reversal
+  - Security
 substitutes:
   - identity: gold
+zodiacSigns:
+  - Taurus
+deities:
+  - Agni
+  - Belenus
+  - Helios
+  - Horus
+  - Lugh
+  - Mithras
+  - Ra
+  - Surya
+  - Vishnu
+  - Amaterasu
 references:
   - source: cunningham-crystals
     locator: pp. 153–154
@@ -29,6 +46,14 @@ references:
     supports:
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Brass"
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     references:

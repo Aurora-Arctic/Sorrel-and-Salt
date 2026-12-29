@@ -23,6 +23,8 @@ folkNames:
   - Nip
   - Cat's Fancy
   - Catwort
+  - Cat Mint
+  - Cat's Play
 deities:
   - Bastet
   - Sekhmet
@@ -45,6 +47,10 @@ categories:
   - Awareness
   - Family
   - Beauty
+  - Energy
+  - Friendship
+  - Harmony
+  - Nightmare Protection
 references:
   - source: cunningham-herbs
     locator: under "Catnip"
@@ -82,6 +88,17 @@ references:
     supports:
       - canonicalName
       - nomenclature
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Catnip"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Herb

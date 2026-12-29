@@ -6,11 +6,21 @@ safetyNotes: Wikipedia warns that cutting, grinding, drilling, or polishing quar
 elements:
   - fire
   - water
+  - air
 celestialBodies:
   - Sun
   - Moon
+  - Uranus
 colours:
   - colourless
+  - white
+  - brown
+  - blue
+  - green
+  - pink
+  - purple
+  - violet
+  - yellow
 folkNames:
   - Rock Crystal
   - Crystal
@@ -29,8 +39,48 @@ categories:
   - Cleansing
   - Memory
   - Strength
+  - Abundance
+  - Clarity
+  - Energy
+  - Transformation
+  - Wisdom
+  - Awareness
+  - Blessing
+  - Challenges
+  - Communication
+  - Focus
+  - Consecration
+  - Dream Work
+  - Friendship
+  - Harmony
+  - Hex-Breaking
+  - Inspiration
+  - Knowledge
+  - Love
+  - Negativity
+  - Power
+  - Purification
+  - Renewal
+  - Sex
+  - Sexuality
+  - Skill
+  - Spirituality
+  - Prophecy
+  - Grounding
+  - Banishing
+  - Release
+  - Family
+  - Ancestor Work
 substitutes:
   - identity: diamond
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Cancer
+  - Capricorn
+  - Gemini
+deities:
+  - Hecate
 references:
   - source: cunningham-crystals
     locator: pp. 87–91, which prints Quartz; p. 190
@@ -60,6 +110,29 @@ references:
       - safetyNotes
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Quartz"; under "Quartz", Clear Quartz
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Quartz"; under "Quartz", Clear Quartz
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

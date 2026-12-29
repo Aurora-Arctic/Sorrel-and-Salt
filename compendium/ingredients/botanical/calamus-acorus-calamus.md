@@ -7,11 +7,17 @@ safetyNotes: Cunningham says several plants are sold under the name calamus and 
 elements:
   - water
   - earth
+  - air
 celestialBodies:
   - Moon
   - Sun
+  - Mars
+  - Pluto
 zodiacSigns:
   - Virgo
+  - Pisces
+  - Sagittarius
+  - Scorpio
 folkNames:
   - Gladdon
   - Myrtle Flag
@@ -27,6 +33,7 @@ folkNames:
   - Calamus Root
   - Flagroot
   - Gladden
+  - Sedge
 categories:
   - Prosperity
   - Protection
@@ -36,6 +43,23 @@ categories:
   - Binding
   - Wealth
   - Luck
+  - Awareness
+  - Focus
+  - Confidence
+  - Growth
+  - Harmony
+  - Inspiration
+  - Prophecy
+  - Spirituality
+deities:
+  - Geb
+  - Pan
+  - Poseidon
+  - Chalchiuhtlicue
+  - Coventina
+  - Inanna
+  - Morrigan
+  - Rhiannon
 references:
   - source: cunningham-herbs
     locator: under "Calamus"
@@ -76,6 +100,17 @@ references:
       - nomenclature
       - toxic
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Reed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has root pieces kept in kitchen corners and powdered root in healing incenses. Kynes sells cut, dried, and powdered root.

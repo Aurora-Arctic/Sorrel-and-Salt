@@ -30,6 +30,10 @@ categories:
   - Sex
   - Sexuality
   - Clarity
+  - Attraction
+  - Energy
+  - Power
+  - Strength
 references:
   - source: cunningham-herbs
     locator: under "Vanilla"
@@ -62,6 +66,15 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Vanilla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Pod
     description: Cunningham lists the fruit. Kynes sells whole and powdered beans.

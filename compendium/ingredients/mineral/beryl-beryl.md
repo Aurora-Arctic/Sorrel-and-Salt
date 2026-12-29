@@ -7,6 +7,8 @@ elements:
   - water
 celestialBodies:
   - Moon
+  - Mars
+  - Neptune
 colours:
   - pink
   - gold
@@ -30,9 +32,28 @@ categories:
   - Friendship
   - Courage
   - Energy
+  - Awareness
+  - Banishing
+  - Challenges
+  - Communication
+  - Focus
+  - Growth
+  - Joy
+  - Longevity
+  - Memory
+  - Relationships
+  - Safe Travel
+  - Prophecy
+  - Wisdom
+  - Spirituality
 substitutes:
   - identity: beryl var. aquamarine
   - identity: beryl var. emerald
+zodiacSigns:
+  - Cancer
+  - Capricorn
+  - Libra
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: pp. 76–78, which prints BERYL; p. 190
@@ -61,6 +82,27 @@ references:
       - colours
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Beryl"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Beryl"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

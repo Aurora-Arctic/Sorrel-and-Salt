@@ -26,6 +26,7 @@ folkNames:
   - Buzzalchippet
   - European Dill
   - Dillseed
+  - Dillweed
 deities:
   - Adonis
   - Bacchus
@@ -45,6 +46,17 @@ categories:
   - Sex
   - Sexuality
   - Transformation
+  - Energy
+  - Justice
+  - Knowledge
+  - Luck
+  - Nightmare Protection
+  - Prophecy
+  - Security
+  - Sleep
+  - Strength
+  - Relationships
+  - Wisdom
 references:
   - source: wikipedia-dill
     nameBasis: stated
@@ -100,6 +112,16 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Dill"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

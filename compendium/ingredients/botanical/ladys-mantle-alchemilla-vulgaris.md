@@ -39,6 +39,9 @@ categories:
   - Relationships
   - Challenges
   - Transformation
+  - Sleep
+zodiacSigns:
+  - Scorpio
 references:
   - source: cunningham-herbs
     locator: under "Lady's Mantle"; p. 266
@@ -66,6 +69,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Lady's Mantle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Herb

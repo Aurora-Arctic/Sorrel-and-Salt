@@ -48,6 +48,8 @@ categories:
   - Home Blessing
   - Emotions
   - Leadership
+  - Creativity
+  - Release
 references:
   - source: cunningham-herbs
     locator: under "Myrtle"; p. 266
@@ -79,6 +81,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Myrtle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Kynes sells the dried leaves. Wikipedia says the leaves hold a fragrant essential oil.

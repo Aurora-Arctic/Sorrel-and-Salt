@@ -38,6 +38,11 @@ categories:
   - Renewal
   - Relationships
   - Challenges
+  - Lust
+  - Sleep
+  - Prophecy
+folkNames:
+  - White Poppy
 references:
   - source: kynes-plants
     locator: under "Poppy"
@@ -56,6 +61,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Poppy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Poppy seeds are one of the two things Wikipedia says the plant yields. Kynes sells them whole or ground, and says only processed seeds are edible.

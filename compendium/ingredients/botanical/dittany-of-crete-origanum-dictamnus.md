@@ -30,6 +30,8 @@ categories:
   - Manifestation
   - Astral Projection
   - Spirit Work
+  - Beauty
+  - Prophecy
 references:
   - source: wikipedia-origanum-dictamnus
     nameBasis: stated
@@ -59,6 +61,15 @@ references:
       - folkNames
       - categories
       - description
+  - source: kynes-correspondences
+    locator: under "Dittany"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells the leaves cut and dried, and burns a pinch of them as incense when working with spirits.

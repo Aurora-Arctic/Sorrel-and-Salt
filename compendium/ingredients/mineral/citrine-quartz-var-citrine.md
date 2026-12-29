@@ -6,6 +6,9 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Earth
+  - Mars
+  - Mercury
 colours:
   - yellow
   - brown
@@ -34,8 +37,29 @@ categories:
   - Release
   - Healing
   - Meditation
+  - Awareness
+  - Clarity
+  - Dream Work
+  - Energy
+  - Growth
+  - Harmony
+  - Influence
+  - Longevity
+  - Luck
+  - Negativity
+  - Power
+  - Renewal
+  - Relationships
+  - Prophecy
+  - Spirituality
 substitutes:
   - identity: topaz
+zodiacSigns:
+  - Aries
+  - Gemini
+  - Leo
+  - Libra
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: p. 44; pp. 83–84; p. 190
@@ -66,6 +90,27 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Citrine"
+    nameBasis: resolved
+    headedAs: Citrine
+    resolvedBy: wikipedia-citrine
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Citrine"
+    nameBasis: resolved
+    headedAs: Citrine
+    resolvedBy: wikipedia-citrine
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

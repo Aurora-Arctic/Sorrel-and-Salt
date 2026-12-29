@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Saturn
 colours:
   - blue
 folkNames:
@@ -23,6 +24,27 @@ categories:
   - Communication
   - Memory
   - Dream Work
+  - Awareness
+  - Challenges
+  - Emotions
+  - Energy
+  - Growth
+  - Negativity
+  - Patience
+  - Purification
+  - Spirituality
+  - Strength
+  - Transformation
+  - Prophecy
+  - Wisdom
+  - Spirit Work
+zodiacSigns:
+  - Capricorn
+  - Sagittarius
+deities:
+  - Ogma
+  - Brigid
+  - Epona
 references:
   - source: cunningham-crystals
     locator: under "Azurite"; p. 76
@@ -49,6 +71,28 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Azurite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - folkNames
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Azurite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

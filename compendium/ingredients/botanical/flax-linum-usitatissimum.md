@@ -21,6 +21,8 @@ deities:
   - Minerva
   - Moirai
   - Norns
+  - Bertha
+  - Holle
 categories:
   - Protection
   - Psychic Work
@@ -41,6 +43,7 @@ categories:
   - Home Blessing
   - Secrets
   - Skill
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Flax"
@@ -89,6 +92,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Flax"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Cunningham carries a few seeds in a pocket, wallet, or purse to draw money, or keeps a jar of seeds and coins on the altar and adds to it each day. He says that, mixed with mustard seed beside the bed, with a pan of cold water on the other side, flax seed guards the sleeper. He says that, boxed with red pepper, it keeps evil out of the house. He says that, sprinkled on the altar or added to mixtures, it serves healing rituals.

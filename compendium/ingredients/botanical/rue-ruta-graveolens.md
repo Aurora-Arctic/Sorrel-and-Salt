@@ -30,6 +30,7 @@ folkNames:
   - Arruda
   - Chou Cao
   - Herb of Repentance
+  - Countryman's Treacle
 deities:
   - Aradia
   - Circe
@@ -56,6 +57,10 @@ categories:
   - Faerie Sight
   - Spirit Work
   - Nightmare Protection
+  - Harmony
+  - Memory
+  - Power
+  - Reversal
 references:
   - source: cunningham-herbs
     locator: under "Rue"; p. 266
@@ -106,6 +111,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Rue"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Herb

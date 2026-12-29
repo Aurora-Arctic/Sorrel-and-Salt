@@ -62,6 +62,15 @@ categories:
   - Renewal
   - Sex
   - Sexuality
+  - Blessing
+  - Clarity
+  - Consecration
+  - Creativity
+  - Family
+  - Grounding
+  - Longevity
+  - Love
+  - Security
 references:
   - source: cunningham-herbs
     locator: under "Pomegranate"; p. 266
@@ -102,6 +111,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Pomegranate"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     description: Cunningham has the fruit eaten after a wish is made, and its juice used as a blood substitute or magical ink. Kynes sells the fruit and its juice, and has a whole fruit held in meditation through difficult transitions or placed on the altar to honour the dead. The American Herbal Products Association records allergic reactions to it.

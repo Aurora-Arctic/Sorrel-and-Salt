@@ -9,6 +9,12 @@ categories:
   - Psychic Work
   - Grounding
   - Healing
+  - Negativity
+  - Peace
+  - Power
+  - Transformation
+elements:
+  - earth
 references:
   - source: hall-crystal-bible
     locator: under "Unakite"
@@ -24,6 +30,13 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Unakite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - categories
 variants:
   - form: Stone
     description: Hall describes unakite as a mottled, often small tumbled stone. She suggests keeping tumbled pieces in a bag as a casting set, or placing several in a bowl in a room.

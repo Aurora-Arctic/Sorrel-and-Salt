@@ -4,13 +4,18 @@ nomenclature: botanical
 canonicalName: Mentha
 elements:
   - air
+  - fire
+  - water
 celestialBodies:
   - Mercury
+  - Venus
 folkNames:
   - Garden Mint
+  - Brandy Mint
 deities:
   - Hecate
   - Pluto
+  - Zeus
 categories:
   - Healing
   - Lust
@@ -18,6 +23,34 @@ categories:
   - Wealth
   - Safe Travel
   - Banishing
+  - Awareness
+  - Challenges
+  - Clarity
+  - Focus
+  - Creativity
+  - Divination
+  - Dream Work
+  - Energy
+  - Love
+  - Luck
+  - Negativity
+  - Power
+  - Psychic Work
+  - Purification
+  - Release
+  - Skill
+  - Sleep
+  - Strength
+  - Trust
+  - Prophecy
+  - Security
+  - Relationships
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Gemini
+  - Virgo
+  - Libra
 references:
   - source: cunningham-herbs
     locator: under "Mint"
@@ -35,6 +68,17 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Peppermint"; under "Spearmint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham says the fresh leaves rubbed against the head are said to relieve headaches, that leaves are placed in a wallet or purse for money, and that fresh sprigs are used to sprinkle salt water to rid a place of evil. Wikipedia describes the leaves as opposite, oblong to lanceolate, often downy, with a serrated margin.

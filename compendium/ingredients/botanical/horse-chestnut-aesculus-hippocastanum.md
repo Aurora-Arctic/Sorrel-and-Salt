@@ -86,6 +86,17 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Horse Chestnut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: The AHPA handbook names the seed as the part it covers. Wikipedia calls the seeds conkers. Kynes holds a horse chestnut in the pocket as a good luck charm and places one on the altar for divination.

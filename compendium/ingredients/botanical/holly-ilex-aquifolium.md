@@ -43,6 +43,8 @@ deities:
   - Thor
   - Holda
   - Cailleach
+  - Faunus
+  - Hel
 categories:
   - Protection
   - Banishing
@@ -61,6 +63,14 @@ categories:
   - Family
   - Home Blessing
   - Spirit Work
+  - Beauty
+  - Energy
+  - Healing
+  - Power
+  - Security
+  - Sleep
+  - Strength
+  - Relationships
 references:
   - source: cunningham-herbs
     locator: under "Holly"
@@ -93,6 +103,17 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Holly"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham gathers nine holly leaves, preferably from a smooth-leaved plant, for a dream charm under the pillow. Kynes tucks a leaf into a purse or wallet for luck, and puts three leaves under the front door mat to raise defence around the home.

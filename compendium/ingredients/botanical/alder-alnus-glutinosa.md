@@ -45,6 +45,8 @@ categories:
   - Negativity
   - Faerie Sight
   - Spirit Work
+  - Power
+  - Truth
 references:
   - source: kynes-plants
     locator: under "Alder" (Alnus glutinosa)
@@ -78,6 +80,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Alder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Bark

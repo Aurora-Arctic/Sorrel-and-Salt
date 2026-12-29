@@ -11,9 +11,22 @@ colours:
   - brown
   - pink
   - violet
+  - grey
 categories:
   - Truth
   - Grounding
+  - Clarity
+  - Joy
+  - Intuition
+  - Knowledge
+  - Purification
+  - Spirituality
+  - Trust
+  - Wisdom
+elements:
+  - earth
+zodiacSigns:
+  - Taurus
 references:
   - source: hall-crystal-bible
     locator: under "Apophyllite"
@@ -29,6 +42,22 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Apophyllite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - categories
+  - source: kynes-crystals
+    locator: under "Apophyllite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

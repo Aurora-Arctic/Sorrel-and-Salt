@@ -36,6 +36,16 @@ categories:
   - Emotions
   - Growth
   - Healing
+  - Beauty
+  - Energy
+  - Forgiveness
+  - Friendship
+  - Joy
+  - Hex-Breaking
+  - Spirituality
+  - Strength
+  - Success
+  - Wisdom
 references:
   - source: cunningham-herbs
     locator: under "Geranium" (Pelargonium); p. 266
@@ -65,6 +75,15 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Geranium"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Flower
     description: Kynes sets a couple of red geraniums on a windowsill facing the direction a threat seems to come from.

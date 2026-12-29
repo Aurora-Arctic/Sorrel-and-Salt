@@ -89,6 +89,17 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Bittersweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Stem
     references:

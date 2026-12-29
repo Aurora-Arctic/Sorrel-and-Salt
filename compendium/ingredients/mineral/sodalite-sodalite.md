@@ -4,11 +4,15 @@ nomenclature: mineral
 canonicalName: Sodalite
 elements:
   - water
+  - air
 celestialBodies:
   - Venus
+  - Mercury
 colours:
   - blue
   - white
+  - colourless
+  - pink
 categories:
   - Healing
   - Peace
@@ -18,8 +22,24 @@ categories:
   - Truth
   - Harmony
   - Release
+  - Adaptability
+  - Attraction
+  - Awareness
+  - Challenges
+  - Communication
+  - Dream Work
+  - Emotions
+  - Energy
+  - Knowledge
+  - Relationships
+  - Success
+  - Transformation
+  - Joy
+  - Determination
 substitutes:
   - identity: lapis lazuli
+zodiacSigns:
+  - Sagittarius
 references:
   - source: cunningham-crystals
     locator: under "Sodalite"; p. 135; p. 190
@@ -47,6 +67,25 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Sodalite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Sodalite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Sodalite as mottled blue and white pieces, often tumbled, in any size. Hall says to place it or wear it for long periods; Cunningham says to wear or rub it over the body, or hold it.

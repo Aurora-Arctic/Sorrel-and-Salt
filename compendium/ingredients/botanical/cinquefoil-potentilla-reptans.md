@@ -18,6 +18,8 @@ folkNames:
   - European Cinquefoil
   - Pentaphyllon
   - Synkefoyle
+  - Bloodroot
+  - Five-Fingers
 categories:
   - Prosperity
   - Protection
@@ -33,6 +35,24 @@ categories:
   - Relationships
   - Negativity
   - Leadership
+  - Consecration
+  - Blessing
+  - Emotions
+  - Energy
+  - Healing
+  - Influence
+  - Justice
+  - Love
+  - Nightmare Protection
+  - Peace
+  - Power
+  - Security
+  - Strength
+  - Success
+  - Safe Travel
+  - Prophecy
+  - Wisdom
+  - Manifestation
 references:
   - source: cunningham-herbs
     locator: under "Cinquefoil"
@@ -64,6 +84,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Cinquefoil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham hangs the leaves at the door, lays them on the bed or carries them, and bathes in an infusion of them. Kynes sells dried leaves marketed as cinquefoil herb and pours an infusion outdoors to break a hex.

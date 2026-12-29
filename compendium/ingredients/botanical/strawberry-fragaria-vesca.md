@@ -17,9 +17,21 @@ folkNames:
   - European Strawberry
 deities:
   - Freya
+  - Frigg
+  - Venus
 categories:
   - Love
   - Luck
+  - Adaptability
+  - Attraction
+  - Beauty
+  - Divination
+  - Friendship
+  - Harmony
+  - Relationships
+  - Prophecy
+zodiacSigns:
+  - Libra
 references:
   - source: cunningham-herbs
     locator: under "Strawberry"
@@ -40,6 +52,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Strawberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham marks the leaf G, has it carried for luck, and has a packet of leaves carried by pregnant women for pain.

@@ -22,6 +22,8 @@ folkNames:
   - Barbados Aloe
   - Curaçao Aloe
   - Chinese Aloe
+  - Common Aloe Vera
+  - Aloes
 categories:
   - Protection
   - Harmony
@@ -40,6 +42,9 @@ categories:
   - Sexuality
   - Family
   - Home Blessing
+  - Beauty
+  - Friendship
+  - Longevity
 references:
   - source: cunningham-herbs
     locator: under "Aloe" (Aloe vera); p. 266
@@ -83,6 +88,16 @@ references:
       - folkNames
       - description
       - safetyNotes
+  - source: kynes-correspondences
+    locator: under "Aloe"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: The fresh leaf holds the clear gel used on burns, wounds, and dry skin. Dried and powdered, the leaves are sprinkled round the base of a white candle at an esbat to help draw down the wisdom of the Moon.

@@ -6,6 +6,7 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Pluto
 colours:
   - red
   - pink
@@ -29,9 +30,40 @@ categories:
   - Success
   - Business
   - Confidence
+  - Adaptability
+  - Attraction
+  - Compassion
+  - Determination
+  - Dream Work
+  - Emotions
+  - Energy
+  - Fertility
+  - Fidelity
+  - Harmony
+  - Luck
+  - Lust
+  - Manifestation
+  - Negativity
+  - Nightmare Protection
+  - Patience
+  - Peace
+  - Power
+  - Sex
+  - Sexuality
+  - Truth
+  - Wisdom
+  - Safe Travel
 substitutes:
   - identity: corundum var. ruby
   - name: Red Tourmaline
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Capricorn
+  - Leo
+  - Virgo
+deities:
+  - Badb
 references:
   - source: cunningham-crystals
     locator: pp. 98–99, which prints GARNET; p. 190
@@ -63,6 +95,25 @@ references:
     nameBasis: stated
     supports:
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Garnet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Garnet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Crystal
     description: Hall describes garnet as see-through or semi-clear crystals, usually small cut stones, or as bigger opaque lumps. She advises wearing it touching the skin, at the earlobe, on a finger, or over the heart, and passes on the claim that square-cut garnets bring success in business.

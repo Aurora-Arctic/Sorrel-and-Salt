@@ -35,6 +35,9 @@ categories:
   - Transformation
   - Wealth
   - Grief Work
+  - Creativity
+  - Relationships
+  - Wisdom
 references:
   - source: cunningham-herbs
     locator: under "Maple"; p. 266
@@ -65,6 +68,16 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Maple"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: 'The leaves are the part both books put to use: they go into love spells and money rituals, red autumn leaves are pressed and scattered across the altar to draw or rekindle love, and a couple of leaves are burned to lift the burden of a loss.'

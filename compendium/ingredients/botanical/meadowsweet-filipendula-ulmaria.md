@@ -49,6 +49,7 @@ categories:
   - Relationships
   - Family
   - Home Blessing
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Meadowsweet" (Filipendula ulmaria); p. 266
@@ -84,6 +85,16 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Meadowsweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Herb

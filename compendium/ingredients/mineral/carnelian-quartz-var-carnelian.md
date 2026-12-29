@@ -6,6 +6,10 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Earth
+  - Mercury
+  - Saturn
+  - Venus
 colours:
   - red
   - orange
@@ -33,10 +37,38 @@ categories:
   - Fertility
   - Communication
   - Sex
+  - Focus
+  - Energy
+  - Inspiration
+  - Longevity
+  - Lust
+  - Manifestation
+  - Memory
+  - Negativity
+  - Power
+  - Renewal
+  - Release
+  - Reversal
+  - Sexuality
+  - Safe Travel
+  - Prophecy
+  - Wisdom
+  - Challenges
 substitutes:
   - name: Coral
   - name: Red Jasper
   - identity: quartz var. sard
+zodiacSigns:
+  - Aries
+  - Cancer
+  - Capricorn
+  - Leo
+  - Scorpio
+  - Taurus
+  - Virgo
+deities:
+  - Isis
+  - Odin
 references:
   - source: cunningham-crystals
     locator: p. 80; p. 190
@@ -67,6 +99,30 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Carnelian"
+    nameBasis: resolved
+    headedAs: Carnelian
+    resolvedBy: wikipedia-carnelian
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Carnelian"
+    nameBasis: resolved
+    headedAs: Carnelian
+    resolvedBy: wikipedia-carnelian
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: 'Hall describes carnelian as she usually meets it: a small, see-through pebble, often smoothed by water or tumbled.'

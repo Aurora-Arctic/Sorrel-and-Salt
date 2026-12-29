@@ -17,6 +17,7 @@ colours:
   - blue
 folkNames:
   - Aventurine-Feldspar
+  - Oligoclase Sunstone
 categories:
   - Protection
   - Healing
@@ -26,8 +27,20 @@ categories:
   - Meditation
   - Energy
   - Sex
+  - Determination
+  - Growth
+  - Luck
+  - Sexuality
+  - Strength
+  - Success
 substitutes:
   - identity: quartz var. carnelian
+zodiacSigns:
+  - Leo
+  - Libra
+deities:
+  - Lugh
+  - Ra
 references:
   - source: cunningham-crystals
     locator: under "Sunstone"; pp. 139–140; p. 190
@@ -58,6 +71,29 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Sunstone"
+    nameBasis: resolved
+    headedAs: Sunstone
+    resolvedBy: wikipedia-sunstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Sunstone"
+    nameBasis: resolved
+    headedAs: Sunstone
+    resolvedBy: wikipedia-sunstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Sunstone as a rough or tumbled stone, clear or opaque with iridescent glints; Hall notes it is often sold small and tumbled. Cunningham sets one in front of a white candle so its protection reaches the whole house, and adds one to a bag of healing herbs to strengthen them.

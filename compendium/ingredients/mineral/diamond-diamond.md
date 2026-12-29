@@ -6,6 +6,8 @@ elements:
   - fire
 celestialBodies:
   - Sun
+  - Mars
+  - Venus
 colours:
   - colourless
   - white
@@ -43,10 +45,33 @@ categories:
   - Creativity
   - Spirituality
   - Sex
+  - Beauty
+  - Challenges
+  - Energy
+  - Family
+  - Justice
+  - Luck
+  - Relationships
+  - Trust
+  - Truth
+  - Prophecy
+  - Emotions
+  - Prosperity
+  - Psychic Work
 substitutes:
   - name: Herkimer Diamond
   - identity: quartz
   - identity: zircon
+zodiacSigns:
+  - Aries
+  - Leo
+  - Libra
+  - Pisces
+  - Taurus
+  - Virgo
+deities:
+  - Dagda
+  - Danu
 references:
   - source: cunningham-crystals
     locator: pp. 91–93, which prints Diamond; p. 190
@@ -74,6 +99,27 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Diamond"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Diamond"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Rough diamonds most often grow as octahedra, plain or twinned, and some come coated in an opaque, gum-like skin. Cunningham says diamonds were long worn simply polished, before faceting brought out their fire; he recommends a six-sided cut for protection and luck, and scrying by candlelight into a faceted stone. Hall describes the cut gem as small, clear, and transparent, and costly.

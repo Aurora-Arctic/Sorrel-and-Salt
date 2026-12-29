@@ -17,6 +17,21 @@ categories:
   - Creativity
   - Release
   - Healing
+  - Abundance
+  - Clarity
+  - Compassion
+  - Renewal
+  - Emotions
+  - Peace
+elements:
+  - air
+celestialBodies:
+  - Sun
+  - Venus
+zodiacSigns:
+  - Leo
+folkNames:
+  - Chrysolite
 references:
   - source: hall-crystal-bible
     locator: 'under "Beryl: Chrysoberyl" (CHRYSOBERYL)'
@@ -32,6 +47,26 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Chrysoberyl"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Chrysoberyl"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     references:

@@ -36,6 +36,7 @@ categories:
   - Family
   - Home Blessing
   - Emotions
+  - Beauty
 references:
   - source: cunningham-herbs
     locator: under "Columbine" (Aquilegia)
@@ -67,6 +68,15 @@ references:
       - deities
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Columbine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Herb
     description: The plant is carried, or rubbed between the hands, to bring courage and daring.

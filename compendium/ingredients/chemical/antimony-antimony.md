@@ -13,6 +13,10 @@ colours:
   - grey
 categories:
   - Protection
+  - Energy
+  - Negativity
+  - Power
+  - Strength
 references:
   - source: cunningham-crystals
     locator: p. 152, which prints ANTIMONY
@@ -32,6 +36,14 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: kynes-correspondences
+    locator: under "Antimony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
 variants:
   - form: Metal
     references:

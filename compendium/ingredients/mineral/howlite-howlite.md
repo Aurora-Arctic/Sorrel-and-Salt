@@ -7,6 +7,8 @@ colours:
   - colourless
   - green
   - blue
+  - grey
+  - black
 categories:
   - Meditation
   - Sleep
@@ -14,6 +16,18 @@ categories:
   - Memory
   - Communication
   - Wisdom
+  - Creativity
+  - Dream Work
+  - Emotions
+  - Patience
+  - Compassion
+  - Past-Life Work
+  - Spirit Work
+elements:
+  - air
+zodiacSigns:
+  - Gemini
+  - Virgo
 references:
   - source: hall-crystal-bible
     locator: under "Howlite"
@@ -29,6 +43,22 @@ references:
       - nomenclature
       - description
       - colours
+  - source: kynes-correspondences
+    locator: under "Howlite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Howlite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Stone
     description: Hall describes howlite as a marbled stone, often tumbled. Wikipedia says it forms white nodules with grey or black veins.

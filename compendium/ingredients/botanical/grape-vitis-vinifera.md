@@ -56,6 +56,8 @@ categories:
   - Sex
   - Sexuality
   - Growth
+  - Power
+  - Transformation
 references:
   - source: cunningham-herbs
     locator: under "Grape"; p. 266
@@ -95,6 +97,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Grape"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

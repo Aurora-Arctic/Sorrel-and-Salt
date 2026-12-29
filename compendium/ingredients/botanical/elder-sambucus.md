@@ -26,6 +26,8 @@ folkNames:
   - Rob Elder
   - Sweet Elder
   - Tree of Doom
+  - Fairy Tree
+  - Lady Elder
 deities:
   - Holda
   - Venus
@@ -38,6 +40,8 @@ deities:
   - Rhea
   - Vulcan
   - Cailleach
+  - Bertha
+  - Hel
 categories:
   - Protection
   - Healing
@@ -59,6 +63,20 @@ categories:
   - Hex-Breaking
   - Faerie Sight
   - Spirit Work
+  - Beauty
+  - Challenges
+  - Compassion
+  - Energy
+  - Grounding
+  - Knowledge
+  - Power
+  - Renewal
+  - Release
+  - Security
+  - Success
+zodiacSigns:
+  - Capricorn
+  - Sagittarius
 references:
   - source: cunningham-herbs
     locator: under "Elder, American" (Sambucus); p. 266
@@ -93,6 +111,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Elder"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Berry
     description: Cunningham says that, carried, the berries guard against evil and negativity, and that a few beneath the pillow bring peaceful sleep. Kynes adds dried berries to a pillow sachet for sleep and dream work and puts them in love charms.

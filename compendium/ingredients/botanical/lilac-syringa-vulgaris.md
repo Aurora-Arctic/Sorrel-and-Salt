@@ -35,6 +35,20 @@ categories:
   - Hex-Breaking
   - Spirit Work
   - Banishing
+  - Adaptability
+  - Attraction
+  - Beauty
+  - Business
+  - Emotions
+  - Friendship
+  - Harmony
+  - Longevity
+  - Memory
+  - Purification
+  - Renewal
+  - Release
+  - Security
+  - Youth
 references:
   - source: cunningham-herbs
     locator: under "Lilac" (Syringa vulgaris); p. 266
@@ -62,6 +76,16 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Lilac"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
       - folkNames
 variants:
   - form: Flower

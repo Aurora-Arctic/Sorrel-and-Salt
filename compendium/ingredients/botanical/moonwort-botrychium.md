@@ -43,6 +43,7 @@ categories:
   - Hex-Breaking
   - Secrets
   - Spirit Work
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Moonwort"
@@ -79,6 +80,16 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Moonwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Whole
     references:

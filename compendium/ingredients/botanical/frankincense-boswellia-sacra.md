@@ -56,6 +56,21 @@ categories:
   - Negativity
   - Growth
   - Spirit Work
+  - Attraction
+  - Business
+  - Divination
+  - Energy
+  - Harmony
+  - Influence
+  - Inspiration
+  - Knowledge
+  - Longevity
+  - Power
+  - Renewal
+  - Release
+  - Skill
+  - Strength
+  - Prophecy
 substitutes:
   - name: Rosemary
 references:
@@ -102,6 +117,17 @@ references:
     nameBasis: stated
     supports:
       - canonicalName
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Frankincense"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Resin

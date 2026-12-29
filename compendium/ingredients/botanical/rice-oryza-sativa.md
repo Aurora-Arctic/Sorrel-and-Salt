@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Sun
   - Venus
+  - Earth
 zodiacSigns:
   - Virgo
 folkNames:
@@ -31,6 +32,8 @@ deities:
   - Lugh
   - Osiris
   - Persephone
+  - Bertha
+  - Cerridwen
 categories:
   - Protection
   - Fertility
@@ -50,6 +53,7 @@ categories:
   - Trust
   - Renewal
   - Hex-Breaking
+  - Spirituality
 references:
   - source: cunningham-herbs
     locator: under "Rice"; p. 266
@@ -88,6 +92,15 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Grain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Seed
     description: The grain is the seed. Wikipedia notes grains that are white, brown, black, or red. Husked, it is what the Malays call bras; still in its husk, paddy. Kynes suggests a handful of grain sprinkled on the altar as an offering to a chosen deity.

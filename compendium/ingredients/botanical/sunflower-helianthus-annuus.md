@@ -13,11 +13,13 @@ folkNames:
   - Corona Solis
   - Marigold of Peru
   - Solo Indianus
+  - Common Sunflower
 deities:
   - Apollo
   - Demeter
   - Helios
   - Inti
+  - Modron
 categories:
   - Fertility
   - Wisdom
@@ -33,6 +35,10 @@ categories:
   - Negativity
   - Challenges
   - Healing
+  - Dream Work
+  - Energy
+  - Harmony
+  - Release
 references:
   - source: cunningham-herbs
     locator: under "Sunflower"
@@ -70,6 +76,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Sunflower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Cunningham has the seeds eaten by women wishing to conceive and worn against smallpox. Kynes sells the seeds, and the American Herbal Products Association names the seed as the part it covers.

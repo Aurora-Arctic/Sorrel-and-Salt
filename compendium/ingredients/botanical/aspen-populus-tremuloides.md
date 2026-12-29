@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Mercury
   - Saturn
+  - Venus
 folkNames:
   - Quaking Aspen
   - Trembling Aspen
@@ -21,6 +22,31 @@ categories:
   - Wealth
   - Prosperity
   - Protection
+  - Courage
+  - Determination
+  - Divination
+  - Harmony
+  - Healing
+  - Hex-Breaking
+  - Knowledge
+  - Peace
+  - Renewal
+  - Skill
+  - Success
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+  - Libra
+deities:
+  - Apollo
+  - Odin
+  - Zeus
+  - Danu
+  - Frigg
+  - Gaia
+  - Hecate
+  - Morrigan
+  - Persephone
 references:
   - source: cunningham-herbs
     locator: under "Aspen"; under "Poplar"; p. 266
@@ -43,6 +69,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Aspen"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Leaf

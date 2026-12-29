@@ -8,6 +8,19 @@ folkNames:
   - Northern Quahog
   - Chowder Clam
   - Poquahock
+  - Hard Shell Clam
+  - Quahog Clam
+categories:
+  - Abundance
+  - Communication
+  - Compassion
+  - Emotions
+  - Healing
+  - Love
+  - Purification
+  - Secrets
+  - Sex
+  - Sexuality
 references:
   - source: wikipedia-hard-clam
     nameBasis: stated
@@ -21,6 +34,13 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Clam"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Shell
     description: Beads made from it are the dark wampum, called sewant or saki, drilled, strung, and woven on deer hide, sinew, or plant fibre.

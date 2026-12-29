@@ -28,6 +28,8 @@ folkNames:
   - Savin
   - Common Juniper
   - Hapusha
+  - Hackmatack
+  - Horse Savin
 deities:
   - Diana
   - Hecate
@@ -36,6 +38,7 @@ deities:
   - Baldur
   - Holda
   - Ran
+  - Hel
 categories:
   - Protection
   - Love
@@ -56,6 +59,18 @@ categories:
   - Secrets
   - Spirit Work
   - Banishing
+  - Energy
+  - Fertility
+  - Grounding
+  - Harmony
+  - Influence
+  - Psychic Work
+  - Release
+  - Security
+  - Sleep
+  - Spirituality
+  - Strength
+  - Transformation
 references:
   - source: cunningham-herbs
     locator: under "Juniper"
@@ -98,6 +113,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Juniper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Berry
     description: Cunningham carries the berries to increase male potency, and Kynes sells dried berries and strings them into a circle to attract a lover. Wikipedia says the berry-like cones flavour gin and certain beers. The AHPA handbook covers the fruit (fleshy cone).

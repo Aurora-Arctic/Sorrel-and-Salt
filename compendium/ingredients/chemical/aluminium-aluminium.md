@@ -15,6 +15,11 @@ substitutes:
 categories:
   - Safe Travel
   - Clarity
+  - Energy
+  - Power
+  - Skill
+zodiacSigns:
+  - Aquarius
 references:
   - source: cunningham-crystals
     locator: pp. 151–152
@@ -36,6 +41,16 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Aluminum"
+    nameBasis: resolved
+    headedAs: Aluminum
+    resolvedBy: wikipedia-aluminium
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Metal
     description: Cunningham carries small pieces of aluminium for mental ability, and uses a sheet of foil, shaped and reshaped on the altar, as a tool of image magic.

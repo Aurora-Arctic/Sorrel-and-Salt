@@ -15,13 +15,19 @@ colours:
   - grey
   - brown
   - colourless
+  - orange
 folkNames:
   - Hecatolite
   - Mukdahan
+  - Adularia Moonstone
 deities:
   - Diana
   - Selene
   - Isis
+  - Arianrhod
+  - Hecate
+  - Luna
+  - Rhiannon
 categories:
   - Love
   - Divination
@@ -35,9 +41,33 @@ categories:
   - Healing
   - Youth
   - Garden Magic
+  - Awareness
+  - Communication
+  - Compassion
+  - Creativity
+  - Dream Work
+  - Emotions
+  - Friendship
+  - Joy
+  - Harmony
+  - Hope
+  - Knowledge
+  - Luck
+  - Power
+  - Reconciliation
+  - Release
+  - Spirit Work
+  - Relationships
+  - Wisdom
 substitutes:
   - identity: mother-of-pearl
   - identity: pearl
+zodiacSigns:
+  - Cancer
+  - Gemini
+  - Libra
+  - Pisces
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: under "Moonstone"; pp. 113–115; p. 190
@@ -69,6 +99,30 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Moonstone"
+    nameBasis: resolved
+    headedAs: Moonstone
+    resolvedBy: wikipedia-moonstone-gemstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Moonstone"
+    nameBasis: resolved
+    headedAs: Moonstone
+    resolvedBy: wikipedia-moonstone-gemstone
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Rough or polished moonstone, often cut as a rounded cabochon to show its sheen. Cunningham sets moonstone cabochons in a ring around a pink candle for a love spell and holds a stone under the tongue in a rite for weighing a future choice; Hall places it on the forehead for spiritual work or on the solar plexus or heart for the emotions.

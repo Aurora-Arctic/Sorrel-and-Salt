@@ -26,6 +26,26 @@ categories:
   - Intuition
   - Release
   - Garden Magic
+  - Confidence
+  - Creativity
+  - Energy
+  - Growth
+  - Joy
+  - Harmony
+  - Hope
+  - Longevity
+  - Power
+  - Spirituality
+  - Truth
+  - Emotions
+celestialBodies:
+  - Earth
+  - Mercury
+zodiacSigns:
+  - Aquarius
+  - Gemini
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 66, 68
@@ -59,6 +79,27 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: kynes-correspondences
+    locator: under "Moss Agate"
+    nameBasis: resolved
+    headedAs: Moss Agate
+    resolvedBy: wikipedia-agate
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Agate", Moss Agate
+    nameBasis: resolved
+    headedAs: Moss Agate
+    resolvedBy: wikipedia-agate
+    supports:
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     description: Hall describes moss agate as clear or semi-clear, with branching marks like leaves or moss, usually sold small and tumbled, and advises holding or placing it on the skin where it is needed.

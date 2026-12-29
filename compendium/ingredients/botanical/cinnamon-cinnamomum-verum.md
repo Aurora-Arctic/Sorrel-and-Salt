@@ -28,6 +28,7 @@ deities:
   - Jupiter
   - Mercury
   - Ra
+  - Angus
 categories:
   - Success
   - Healing
@@ -48,6 +49,25 @@ categories:
   - Sex
   - Sexuality
   - Transformation
+  - Attraction
+  - Business
+  - Focus
+  - Creativity
+  - Divination
+  - Dream Work
+  - Energy
+  - Harmony
+  - Influence
+  - Inspiration
+  - Justice
+  - Knowledge
+  - Longevity
+  - Negativity
+  - Peace
+  - Power
+  - Security
+  - Skill
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Cinnamon" (C. verum); p. 266
@@ -86,6 +106,17 @@ references:
     supports:
       - canonicalName
       - description
+  - source: kynes-correspondences
+    locator: under "Cinnamon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Bark
     references:

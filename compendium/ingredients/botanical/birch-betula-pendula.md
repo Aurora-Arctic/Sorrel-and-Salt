@@ -25,6 +25,7 @@ folkNames:
   - Common Birch
   - Weeping Birch
   - Warty Birch
+  - European Weeping Birch
 deities:
   - Thor
   - Cerridwen
@@ -32,6 +33,7 @@ deities:
   - Freya
   - Frigg
   - Lugh
+  - Angus
 categories:
   - Protection
   - Purification
@@ -53,6 +55,16 @@ categories:
   - Negativity
   - Transformation
   - Growth
+  - Awareness
+  - Blessing
+  - Challenges
+  - Creativity
+  - Determination
+  - Release
+  - Security
+  - Sleep
+  - Relationships
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Birch" (Betula pendula); p. 266
@@ -89,6 +101,17 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Birch"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Bark

@@ -46,6 +46,9 @@ categories:
   - Renewal
   - Relationships
   - Challenges
+  - Lust
+  - Sleep
+  - Prophecy
 references:
   - source: kynes-plants
     locator: under "Poppy" (Papaver rhoeas)
@@ -67,6 +70,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Poppy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Petal
     description: The petals hold a red dye that colours some medicines and wines, and dried petals are sometimes added to potpourri for their colour. In folk medicine they were made into a syrup given to children to help them sleep.

@@ -43,6 +43,9 @@ categories:
   - Sexuality
   - Challenges
   - Family
+  - Energy
+  - Influence
+  - Love
 references:
   - source: cunningham-herbs
     locator: under "Pennyroyal"
@@ -78,6 +81,17 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: kynes-correspondences
+    locator: under "Pennyroyal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham puts the herb in the shoe against weariness, and Kynes sells the cut, dried leaves, sprinkled around a house for protection.

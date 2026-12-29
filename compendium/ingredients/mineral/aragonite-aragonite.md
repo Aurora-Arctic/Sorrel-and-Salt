@@ -10,10 +10,22 @@ colours:
   - blue
   - brown
   - red
+  - colourless
+  - grey
+  - pink
 categories:
   - Grounding
   - Strength
   - Healing
+  - Confidence
+  - Purification
+  - Relationships
+  - Truth
+  - Cleansing
+  - Divination
+elements:
+  - air
+  - water
 references:
   - source: hall-crystal-bible
     locator: under "Aragonite"
@@ -29,6 +41,21 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Aragonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - categories
+  - source: kynes-crystals
+    locator: under "Aragonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

@@ -43,6 +43,7 @@ categories:
   - Family
   - Home Blessing
   - Prophecy
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Coltsfoot" (Tussilago farfara); p. 266
@@ -84,6 +85,17 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Coltsfoot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: The cut, dried leaves are the form most often sold. To honour Epona, four leaves are pressed flat in a book and laid on the altar to stand for hoofprints.

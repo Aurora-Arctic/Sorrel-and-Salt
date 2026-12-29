@@ -12,6 +12,8 @@ deities:
   - Aphrodite
   - Astarte
   - Ishtar
+  - Angus
+  - Venus
 categories:
   - Healing
   - Love
@@ -19,6 +21,19 @@ categories:
   - Attraction
   - Wealth
   - Luck
+  - Focus
+  - Energy
+  - Fertility
+  - Lust
+  - Negativity
+  - Prosperity
+  - Release
+  - Spirituality
+  - Strength
+zodiacSigns:
+  - Libra
+  - Scorpio
+  - Taurus
 references:
   - source: cunningham-crystals
     locator: pp. 154–155, which prints COPPER
@@ -37,6 +52,16 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Copper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Metal
     references:

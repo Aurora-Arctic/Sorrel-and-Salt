@@ -35,6 +35,9 @@ folkNames:
   - Ass Ear
   - Common Comfrey
   - True Comfrey
+  - Ass-Ear
+  - Blackwort
+  - Knitbone
 categories:
   - Safe Travel
   - Protection
@@ -52,6 +55,9 @@ categories:
   - Security
   - Family
   - Home Blessing
+  - Dream Work
+  - Memory
+  - Prosperity
 references:
   - source: cunningham-herbs
     locator: under "Comfrey" (Symphytum officinale); p. 266
@@ -93,6 +99,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Comfrey"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: The root is used in money spells, and small pieces of dried root are burned to give extra force to spells that banish or bind. It is sold in pieces or powdered.

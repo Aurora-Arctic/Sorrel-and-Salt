@@ -6,6 +6,7 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Mercury
 colours:
   - red
   - brown
@@ -14,6 +15,7 @@ colours:
   - colourless
 folkNames:
   - Red onyx
+  - Sard Stone
 deities:
   - Mars
 categories:
@@ -28,6 +30,18 @@ categories:
   - Luck
   - Love
   - Harmony
+  - Blessing
+  - Focus
+  - Consecration
+  - Relationships
+  - Wisdom
+  - Skill
+  - Challenges
+  - Fertility
+zodiacSigns:
+  - Aries
+  - Leo
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 133–134
@@ -59,6 +73,30 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Sardonyx"
+    nameBasis: resolved
+    headedAs: Sardonyx
+    resolvedBy: wikipedia-onyx
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Sardonyx"
+    nameBasis: resolved
+    headedAs: Sardonyx
+    resolvedBy: wikipedia-onyx
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes sardonyx as banded and opaque, in pieces large or small, and often tumbled.

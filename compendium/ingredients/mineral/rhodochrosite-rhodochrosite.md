@@ -6,6 +6,8 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Mercury
+  - Venus
 colours:
   - pink
   - orange
@@ -22,6 +24,22 @@ categories:
   - Release
   - Healing
   - Energy
+  - Abundance
+  - Beauty
+  - Compassion
+  - Fidelity
+  - Forgiveness
+  - Friendship
+  - Relationships
+  - Strength
+  - Wisdom
+  - Emotions
+zodiacSigns:
+  - Leo
+  - Scorpio
+folkNames:
+  - Inca Rose
+  - Raspberry Spar
 references:
   - source: wikipedia-rhodochrosite
     nameBasis: stated
@@ -47,6 +65,26 @@ references:
       - description
       - elements
       - celestialBodies
+      - categories
+  - source: kynes-correspondences
+    locator: under "Rhodochrosite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Rhodochrosite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
       - categories
 variants:
   - form: Crystal

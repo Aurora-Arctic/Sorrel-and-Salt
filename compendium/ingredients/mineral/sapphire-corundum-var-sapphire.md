@@ -6,6 +6,9 @@ elements:
   - water
 celestialBodies:
   - Moon
+  - Neptune
+  - Saturn
+  - Venus
 colours:
   - blue
   - yellow
@@ -20,6 +23,9 @@ folkNames:
   - Holy Stone
 deities:
   - Apollo
+  - Angus
+  - Lugh
+  - Hecate
 categories:
   - Psychic Work
   - Love
@@ -36,10 +42,42 @@ categories:
   - Prosperity
   - Release
   - Strength
+  - Communication
+  - Courage
+  - Dream Work
+  - Emotions
+  - Energy
+  - Friendship
+  - Growth
+  - Intuition
+  - Luck
+  - Manifestation
+  - Nightmare Protection
+  - Power
+  - Prophecy
+  - Purification
+  - Sex
+  - Sexuality
+  - Sleep
+  - Spirituality
+  - Safe Travel
+  - Truth
+  - Relationships
+  - Spirit Work
+  - Justice
 substitutes:
   - identity: quartz var. amethyst
   - name: Blue Tourmaline
   - name: Blue Zircon
+zodiacSigns:
+  - Aquarius
+  - Cancer
+  - Gemini
+  - Leo
+  - Libra
+  - Pisces
+  - Taurus
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: pp. 132–133; p. 190
@@ -71,6 +109,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Sapphire"
+    nameBasis: resolved
+    headedAs: Sapphire
+    resolvedBy: wikipedia-sapphire
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Sapphire"
+    nameBasis: resolved
+    headedAs: Sapphire
+    resolvedBy: wikipedia-sapphire
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes sapphire as bright and see-through once polished, usually small, or else a bigger cloudy piece. A few colours are scarce, but most are easy to buy as rough stones. She advises wearing it on a finger or otherwise against the skin.

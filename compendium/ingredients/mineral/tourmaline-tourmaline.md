@@ -32,6 +32,20 @@ categories:
   - Wealth
   - Energy
   - Astral Projection
+  - Attraction
+  - Awareness
+  - Compassion
+  - Psychic Work
+  - Skill
+  - Transformation
+  - Prophecy
+  - Strength
+  - Creativity
+  - Spirit Work
+celestialBodies:
+  - Pluto
+zodiacSigns:
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: pp. 141–142, which prints TOURMALINE
@@ -55,6 +69,23 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Tourmaline"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Tourmaline"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes tourmaline as glossy and either opaque or see-through, growing in long grooved crystals of every size. She credits the grooves running down its sides with speeding the flow of energy, which is why she rates it so highly for healing work.

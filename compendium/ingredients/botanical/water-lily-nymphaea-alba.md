@@ -9,6 +9,7 @@ celestialBodies:
   - Sun
 zodiacSigns:
   - Cancer
+  - Pisces
 deities:
   - Hathor
   - Horus
@@ -16,6 +17,8 @@ deities:
   - Osiris
   - Ra
   - Shiva
+  - Surya
+  - Coventina
 folkNames:
   - White Water Lily
   - European White Water Lily
@@ -35,6 +38,7 @@ categories:
   - Protection
   - Psychic Work
   - Purification
+  - Grounding
 references:
   - source: kynes-plants
     locator: under "Water Lily"
@@ -56,6 +60,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Water Lily"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: The flowers are white, cup-shaped at first and widening as they open, and float on the water in summer.

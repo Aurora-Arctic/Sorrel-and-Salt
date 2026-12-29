@@ -23,6 +23,17 @@ categories:
   - Fertility
   - Healing
   - Clarity
+  - Banishing
+  - Challenges
+  - Energy
+  - Fidelity
+  - Joy
+  - Intuition
+  - Patience
+  - Relationships
+  - Wisdom
+zodiacSigns:
+  - Taurus
 references:
   - source: wikipedia-rhodonite
     nameBasis: stated
@@ -46,6 +57,25 @@ references:
       - description
       - elements
       - celestialBodies
+      - colours
+      - categories
+  - source: kynes-correspondences
+    locator: under "Rhodonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Rhodonite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
       - colours
       - categories
 variants:

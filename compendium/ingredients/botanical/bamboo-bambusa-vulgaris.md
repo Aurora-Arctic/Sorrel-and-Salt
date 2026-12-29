@@ -34,6 +34,10 @@ categories:
   - Manifestation
   - Negativity
   - Adaptability
+  - Business
+  - Energy
+  - Longevity
+  - Nightmare Protection
 references:
   - source: cunningham-herbs
     locator: under "Bamboo" (Bambusa vulgaris); p. 266
@@ -62,6 +66,16 @@ references:
       - description
       - safetyNotes
       - toxic
+  - source: kynes-correspondences
+    locator: under "Bamboo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Wood
     references:

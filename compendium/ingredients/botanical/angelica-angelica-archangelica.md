@@ -18,6 +18,8 @@ folkNames:
   - Wild Celery
   - European Angelica
   - Root of the Holy Ghost
+  - Common Angelica
+  - Angelic Herb
 deities:
   - Venus
 categories:
@@ -42,6 +44,16 @@ categories:
   - Hex-Breaking
   - Growth
   - Prophecy
+  - Attraction
+  - Beauty
+  - Dream Work
+  - Energy
+  - Friendship
+  - Longevity
+  - Power
+  - Purification
+  - Security
+  - Relationships
 substitutes:
   - name: American Angelica
 references:
@@ -97,6 +109,17 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Angelica"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Root
     references:

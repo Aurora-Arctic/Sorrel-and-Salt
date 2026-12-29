@@ -18,6 +18,8 @@ folkNames:
   - Peepal Tree
   - Pipala Tree
   - Ashvattha Tree
+  - Bo Tree
+  - Banyan Fig
 deities:
   - Vishnu
   - Buddha
@@ -67,6 +69,16 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Bodhi"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Cunningham has the heart-shaped leaves used in meditation incenses and in mixtures made to give wisdom.

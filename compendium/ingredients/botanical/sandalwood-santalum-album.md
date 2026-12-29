@@ -26,6 +26,7 @@ folkNames:
   - Indian Sandalwood
   - East Indian Sandalwood
   - True Sandalwood
+  - Sanders-Wood
 deities:
   - Venus
   - Vishnu
@@ -49,6 +50,24 @@ categories:
   - Sex
   - Sexuality
   - Spirit Work
+  - Focus
+  - Creativity
+  - Divination
+  - Dream Work
+  - Emotions
+  - Grounding
+  - Growth
+  - Inspiration
+  - Love
+  - Luck
+  - Negativity
+  - Power
+  - Psychic Work
+  - Renewal
+  - Relationships
+  - Release
+  - Success
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Sandalwood, White" (Santalum album)
@@ -85,6 +104,17 @@ references:
     supports:
       - canonicalName
       - safetyNotes
+      - folkNames
+  - source: kynes-correspondences
+    locator: under "Sandalwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
       - folkNames
 variants:
   - form: Wood

@@ -51,6 +51,19 @@ categories:
   - Transformation
   - Secrets
   - Faerie Sight
+  - Beauty
+  - Communication
+  - Longevity
+  - Power
+  - Reconciliation
+  - Security
+  - Strength
+  - Relationships
+zodiacSigns:
+  - Gemini
+  - Leo
+  - Libra
+  - Virgo
 references:
   - source: cunningham-herbs
     locator: under "Hazel"; p. 266
@@ -89,6 +102,16 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: kynes-correspondences
+    locator: under "Hazel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Nut
     description: Hazelnuts are among the forms Kynes lists as available to buy, and Cunningham carries one to increase fertility.

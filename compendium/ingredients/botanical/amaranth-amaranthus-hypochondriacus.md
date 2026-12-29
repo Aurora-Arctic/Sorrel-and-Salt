@@ -18,9 +18,11 @@ folkNames:
   - Quelite
   - Bledo
   - Quintonil
+  - Unwithering
 deities:
   - Artemis
   - Xiuhtecuhtli
+  - Chalchiuhtlicue
 categories:
   - Healing
   - Protection
@@ -29,6 +31,9 @@ categories:
   - Grief Work
   - Spirit Work
   - Invisibility
+  - Emotions
+  - Harmony
+  - Longevity
 references:
   - source: cunningham-herbs
     locator: under "Amaranth" (Amaranthus hypochondriacus)
@@ -55,6 +60,16 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Amaranth"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     references:

@@ -4,8 +4,11 @@ nomenclature: mineral
 canonicalName: Aventurine
 elements:
   - air
+  - earth
 celestialBodies:
   - Mercury
+  - Uranus
+  - Venus
 colours:
   - green
   - blue
@@ -25,8 +28,28 @@ categories:
   - Wealth
   - Luck
   - Clarity
+  - Abundance
+  - Banishing
+  - Compassion
+  - Confidence
+  - Courage
+  - Emotions
+  - Energy
+  - Friendship
+  - Joy
+  - Influence
+  - Justice
+  - Love
+  - Negativity
+  - Power
+  - Sex
+  - Sexuality
 substitutes:
   - name: Amazonite
+zodiacSigns:
+  - Aquarius
+  - Aries
+  - Virgo
 references:
   - source: cunningham-crystals
     locator: p. 76, which prints AVENTURINE; p. 190
@@ -53,6 +76,25 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Aventurine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Aventurine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

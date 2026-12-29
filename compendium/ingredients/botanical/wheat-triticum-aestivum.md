@@ -6,6 +6,7 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Earth
 zodiacSigns:
   - Virgo
 folkNames:
@@ -21,6 +22,10 @@ deities:
   - Lugh
   - Osiris
   - Persephone
+  - Bertha
+  - Cerridwen
+  - Dionysus
+  - Arianrhod
 categories:
   - Abundance
   - Blessing
@@ -60,6 +65,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Grain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Seed
     description: Kynes lists dried grains for sale under her Grain heading, and has a handful of grain sprinkled on the altar as an offering to a chosen deity.

@@ -9,6 +9,7 @@ colours:
   - black
   - gold
   - silver
+  - white
 folkNames:
   - Angel Hair
   - Venus' Hair Stone
@@ -20,6 +21,14 @@ categories:
   - Release
   - Psychic Work
   - Strength
+  - Creativity
+  - Energy
+  - Power
+  - Inspiration
+elements:
+  - earth
+zodiacSigns:
+  - Scorpio
 references:
   - source: cunningham-crystals
     locator: p. 25; pp. 91–92
@@ -47,6 +56,25 @@ references:
       - colours
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Quartz", Rutilated Quartz
+    nameBasis: resolved
+    headedAs: Rutilated Quartz
+    resolvedBy: wikipedia-rutilated-quartz
+    supports:
+      - elements
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Quartz", Rutilated Quartz
+    nameBasis: resolved
+    headedAs: Rutilated Quartz
+    resolvedBy: wikipedia-rutilated-quartz
+    supports:
+      - elements
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     references:

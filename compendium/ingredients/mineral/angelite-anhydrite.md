@@ -6,11 +6,30 @@ colours:
   - blue
   - white
   - grey
+  - violet
 categories:
   - Peace
   - Communication
   - Protection
   - Truth
+  - Awareness
+  - Compassion
+  - Creativity
+  - Forgiveness
+  - Psychic Work
+  - Strength
+  - Transformation
+  - Dream Work
+elements:
+  - air
+  - water
+celestialBodies:
+  - Moon
+  - Neptune
+zodiacSigns:
+  - Aquarius
+folkNames:
+  - Blue Anhydrite
 references:
   - source: hall-crystal-bible
     locator: under "Angelite"
@@ -28,6 +47,28 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Angelite"
+    nameBasis: resolved
+    headedAs: Angelite
+    resolvedBy: wikipedia-anhydrite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Angelite"
+    nameBasis: resolved
+    headedAs: Angelite
+    resolvedBy: wikipedia-anhydrite
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - folkNames
+      - categories
 variants:
   - form: Crystal
     references:

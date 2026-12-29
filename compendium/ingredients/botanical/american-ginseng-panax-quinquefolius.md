@@ -27,6 +27,15 @@ categories:
   - Sex
   - Sexuality
   - Beauty
+  - Attraction
+  - Creativity
+  - Divination
+  - Energy
+  - Hex-Breaking
+  - Longevity
+  - Memory
+  - Negativity
+  - Power
 references:
   - source: cunningham-herbs
     locator: under "Ginseng, American" (Panax quinquefolius)
@@ -68,6 +77,14 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Ginseng"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     references:

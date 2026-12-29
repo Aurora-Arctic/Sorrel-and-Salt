@@ -30,8 +30,35 @@ categories:
   - Creativity
   - Luck
   - Energy
+  - Abundance
+  - Beauty
+  - Communication
+  - Harmony
+  - Inspiration
+  - Prophecy
+  - Prosperity
+  - Purification
+  - Renewal
+  - Security
+  - Skill
+  - Strength
+  - Success
+  - Safe Travel
+  - Truth
+  - Wisdom
+  - Youth
+  - Business
+  - Sexuality
 substitutes:
   - identity: chrysoberyl var. cymophane
+zodiacSigns:
+  - Capricorn
+  - Gemini
+  - Leo
+deities:
+  - Ra
+  - Bast
+  - Sekhmet
 references:
   - source: cunningham-crystals
     locator: p. 75; pp. 140–141; p. 190
@@ -63,6 +90,28 @@ references:
       - safetyNotes
       - folkNames
       - description
+  - source: kynes-correspondences
+    locator: under "Tiger's Eye"
+    nameBasis: resolved
+    headedAs: Tiger's Eye
+    resolvedBy: wikipedia-tigers-eye
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Tiger's-Eye"
+    nameBasis: resolved
+    headedAs: Tiger's-Eye
+    resolvedBy: wikipedia-tigers-eye
+    supports:
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     references:

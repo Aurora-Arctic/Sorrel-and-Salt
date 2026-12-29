@@ -23,6 +23,31 @@ categories:
   - Truth
   - Healing
   - Clarity
+  - Communication
+  - Focus
+  - Creativity
+  - Divination
+  - Dream Work
+  - Emotions
+  - Energy
+  - Luck
+  - Power
+  - Strength
+  - Success
+  - Trust
+  - Spirituality
+  - Release
+elements:
+  - earth
+  - water
+celestialBodies:
+  - Mercury
+  - Neptune
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+  - Gemini
+  - Pisces
 references:
   - source: cunningham-crystals
     locator: under "Fluorite"; pp. 95–96
@@ -45,6 +70,25 @@ references:
       - description
       - colours
       - folkNames
+  - source: kynes-correspondences
+    locator: under "Fluorite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: kynes-crystals
+    locator: under "Fluorite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - categories
 variants:
   - form: Crystal
     description: Hall describes fluorite as transparent cubic or octahedral crystals.

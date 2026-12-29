@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Mars
   - Saturn
+  - Mercury
 colours:
   - black
   - white
@@ -18,6 +19,9 @@ colours:
   - red
 deities:
   - Mars
+  - Dôn
+  - Morrigan
+  - Venus
 categories:
   - Protection
   - Courage
@@ -28,6 +32,31 @@ categories:
   - Grief Work
   - Wisdom
   - Chastity
+  - Binding
+  - Consecration
+  - Blessing
+  - Dream Work
+  - Energy
+  - Fertility
+  - Grounding
+  - Growth
+  - Joy
+  - Hex-Breaking
+  - Inspiration
+  - Negativity
+  - Nightmare Protection
+  - Patience
+  - Relationships
+  - Sex
+  - Sexuality
+  - Transformation
+  - Prophecy
+  - Warding
+  - Manifestation
+zodiacSigns:
+  - Aquarius
+  - Capricorn
+  - Leo
 references:
   - source: cunningham-crystals
     locator: pp. 118–120
@@ -57,6 +86,29 @@ references:
       - nomenclature
       - colours
       - description
+  - source: kynes-correspondences
+    locator: under "Onyx"
+    nameBasis: resolved
+    headedAs: Onyx
+    resolvedBy: wikipedia-onyx
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: kynes-crystals
+    locator: under "Onyx"
+    nameBasis: resolved
+    headedAs: Onyx
+    resolvedBy: wikipedia-onyx
+    supports:
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - colours
+      - deities
+      - categories
 variants:
   - form: Crystal
     description: Hall describes onyx as banded and marble-like, found in every size and often polished.

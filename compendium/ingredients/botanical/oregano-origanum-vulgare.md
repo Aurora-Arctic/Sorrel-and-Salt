@@ -34,6 +34,14 @@ categories:
   - Security
   - Hex-Breaking
   - Family
+  - Attraction
+  - Memory
+  - Relationships
+  - Sleep
+folkNames:
+  - Wild Marjoram
+  - Mountain Mint
+  - Joy of the Mountain
 references:
   - source: kynes-plants
     locator: under "Oregano and Marjoram"
@@ -56,6 +64,17 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: kynes-correspondences
+    locator: under "Marjoram"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     description: Kynes sells fresh leaves and stems and cut dried leaves. The AHPA handbook lists leaf as the part it covers.

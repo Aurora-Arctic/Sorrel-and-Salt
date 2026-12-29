@@ -41,6 +41,16 @@ export const WORKS = {
     place: 'Woodbury, MN',
     publisher: 'Llewellyn Publications',
     published: '2013',
+    note: 'PDF',
+  },
+  'kynes-crystals': {
+    kind: 'book',
+    authors: 'Kynes, Sandra',
+    title: 'Crystal Magic: Mineral Wisdom for Pagans & Wiccans',
+    place: 'Woodbury, MN',
+    publisher: 'Llewellyn Publications',
+    published: '2017',
+    note: 'PDF',
   },
   'hall-crystal-bible': {
     kind: 'book',
