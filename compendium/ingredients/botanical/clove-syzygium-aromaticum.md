@@ -62,6 +62,8 @@ categories:
   - Success
   - Truth
   - Prophecy
+  - Warding
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Clove"
@@ -107,6 +109,25 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cloves"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 132; p. 153
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Cloves"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Bud

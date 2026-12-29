@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Moon
 folkNames:
   - Eryngo
   - Yerba del Sapo
@@ -18,6 +19,12 @@ categories:
   - Peace
   - Safe Travel
   - Luck
+  - Protection
+  - Snake Repelling
+  - Sex
+  - Strength
+deities:
+  - Yemaya
 references:
   - source: cunningham-herbs
     locator: under "Eryngo"; p. 266
@@ -51,6 +58,25 @@ references:
     supports:
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Rattlesnake Master"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Holly (Sea)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Culantro"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Root
     description: The root is the part used, and is sold as eryngo root from both sea holly and field eryngo. Grieve has it dug in autumn from plants at least two years old; dried, it comes in wrinkled pieces a few inches long with a small yellow centre, sweetish and mucilaginous but without smell. Candied, it was long sold as a sweetmeat and restorative, and was credited with aphrodisiac powers.

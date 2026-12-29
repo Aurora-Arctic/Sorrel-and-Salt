@@ -11,6 +11,12 @@ folkNames:
   - Mount Atlas Daisy
   - Bertram
   - Akarkara
+celestialBodies:
+  - Mercury
+  - Uranus
+categories:
+  - Purification
+  - Cleansing
 references:
   - source: grieve-pellitory
     nameBasis: stated
@@ -25,6 +31,13 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Pellitory"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     description: Grieve gives the root as the part used, pungent and almost cylindrical, brown and wrinkled outside. She says it relieves toothache and promotes a flow of saliva, is chewed or made into a tincture or gargle, and that the powdered root makes a snuff for chronic catarrh.

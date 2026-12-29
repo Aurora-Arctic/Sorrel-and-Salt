@@ -40,6 +40,9 @@ categories:
   - Family
   - Home Blessing
   - Spirit Work
+  - Business
+  - Emotions
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Agrimony" (Agrimonia eupatoria); p. 266
@@ -82,6 +85,21 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Agrimony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Agrimony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Herb
     references:

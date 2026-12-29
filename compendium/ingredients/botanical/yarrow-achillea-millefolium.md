@@ -54,9 +54,12 @@ folkNames:
   - Woundwort
   - Arrowroot
   - Thousand-Leaf
+  - Mother-die
 deities:
   - Cernunnos
   - Achilles
+  - Horned God
+  - Venus
 categories:
   - Courage
   - Love
@@ -96,6 +99,9 @@ categories:
   - Spirituality
   - Strength
   - Success
+  - Manifestation
+  - Cleansing
+  - Prophetic Dreams
 references:
   - source: cunningham-herbs
     locator: under "Yarrow"; p. 266
@@ -145,6 +151,31 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Yarrow"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Yarrow"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Yarrow"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
       - folkNames

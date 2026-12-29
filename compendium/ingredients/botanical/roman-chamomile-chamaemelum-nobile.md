@@ -56,6 +56,7 @@ categories:
   - Negativity
   - Hex-Breaking
   - Emotions
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Chamomile, Roman"; p. 266
@@ -101,6 +102,12 @@ references:
     supports:
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Chamomile"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Flower
     description: The flower heads are the part used in medicine, single or double, and dried they make chamomile tea. The rays are white round a yellow centre. Kynes suggests a cup of the tea before bed to help dream work, and before divination to sharpen intuition.

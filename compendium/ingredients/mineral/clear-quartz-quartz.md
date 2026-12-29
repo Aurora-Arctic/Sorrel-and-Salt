@@ -81,6 +81,7 @@ zodiacSigns:
   - Gemini
 deities:
   - Hecate
+  - Isis
 references:
   - source: cunningham-crystals
     locator: pp. 87–91, which prints Quartz; p. 190
@@ -133,6 +134,13 @@ references:
       - folkNames
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 223
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
 variants:
   - form: Crystal
     references:

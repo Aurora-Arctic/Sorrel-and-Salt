@@ -10,11 +10,21 @@ folkNames:
   - Marmalade Orange
   - Bigarade
   - Bigaradier
+  - Orange
 categories:
   - Wealth
   - Focus
   - Joy
   - Spirit Work
+  - Fertility
+  - Love
+  - Strength
+celestialBodies:
+  - Neptune
+deities:
+  - Apollo
+  - Gaia
+  - Hera
 references:
   - source: kynes-plants
     locator: under "Orange" (Citrus aurantium)
@@ -51,6 +61,15 @@ references:
       - description
       - folkNames
       - safetyNotes
+  - source: beyerl-compendium
+    locator: under "Orange"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     colours:

@@ -15,8 +15,14 @@ folkNames:
   - Indian Banyan
   - Audrey Fig
   - Nuga
+  - Vata
+  - Aal
+  - Nyagrodha
 deities:
   - Maui
+  - Vishnu
+  - Shiva
+  - Krishna
 categories:
   - Luck
 references:
@@ -37,6 +43,13 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: krishna-sacred-plants
+    locator: under "Banyan"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Whole
     references:

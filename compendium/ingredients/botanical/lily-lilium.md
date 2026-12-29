@@ -91,6 +91,12 @@ references:
       - zodiacSigns
       - deities
       - categories
+  - source: beyerl-compendium
+    locator: under "Lily"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Bulb
     description: The scaly bulb is the part taken in Chinese medicine, where the bulbs of Brown's lily, the tiger lily, and the coral lily all go by the name bai he. Lily bulbs are starchy and are cooked as a root vegetable in Chinese cooking, although some species have bulbs too bitter to eat.

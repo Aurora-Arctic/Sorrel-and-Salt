@@ -84,6 +84,21 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Peony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Peony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Root
     description: Cunningham has the root worn, kept in the home, and hung around a child's neck, gathered only at night. Kynes has a polished piece of root carried as a good-luck charm and warns that the root is toxic if ingested.

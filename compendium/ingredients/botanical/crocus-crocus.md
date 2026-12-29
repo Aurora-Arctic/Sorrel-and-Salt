@@ -16,6 +16,7 @@ deities:
   - Thoth
   - Zeus
   - Eos
+  - Ishtar
 categories:
   - Love
   - Banishing
@@ -42,6 +43,7 @@ categories:
   - Prosperity
   - Skill
   - Strength
+  - Blessing
 folkNames:
   - Karcom
 zodiacSigns:
@@ -88,6 +90,22 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Saffron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Crocus flowers (saffron)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Flower
     references:

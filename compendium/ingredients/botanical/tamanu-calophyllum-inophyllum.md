@@ -22,6 +22,21 @@ folkNames:
   - Bitaog
   - Kamani
   - Mtondoo
+  - Alexandrian laurel
+  - Sultan champa
+  - Surpan
+  - Surpunka
+  - Undi
+  - Punnai
+  - Punnagam
+  - Pinnay
+  - Nagachampa
+  - Punnaga
+deities:
+  - Vishnu
+  - Shiva
+categories:
+  - Luck
 references:
   - source: wikipedia-calophyllum-inophyllum
     nameBasis: stated
@@ -32,6 +47,14 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: krishna-sacred-plants
+    locator: under "Alexandrian Laurel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Oil
     description: Pressed from the dried kernels of the nut, important in Polynesian culture and used in traditional medicine.

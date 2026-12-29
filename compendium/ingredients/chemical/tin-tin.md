@@ -45,6 +45,12 @@ references:
       - celestialBodies
       - zodiacSigns
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104; bk. 3, ch. 1, p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Metal
     references:

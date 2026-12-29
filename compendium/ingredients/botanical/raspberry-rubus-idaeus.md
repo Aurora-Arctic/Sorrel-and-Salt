@@ -72,6 +72,12 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Raspberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Raspberry leaf tea, an infusion of the dried leaves, served Grieve as a gargle for sore mouths and throats, a wash for wounds and ulcers, a cold remedy for loose bowels, and a warm drink during labour. Cunningham records pregnant women carrying the leaves to ease the pains of pregnancy and birth, and Kynes suggests sending a pressed leaf in a letter to a lover while the two are apart.

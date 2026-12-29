@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Mars
 zodiacSigns:
   - Leo
   - Libra
@@ -69,6 +70,21 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Cyclamen (Ivy-Leafed)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Cyclamen"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     description: The part sold as the root is botanically a tuber, a round storage organ from which the leaves, flowers, and true roots all grow. Kynes names it the most poisonous part of the plant, and it is what pigs were given to eat, hence the name sowbread.

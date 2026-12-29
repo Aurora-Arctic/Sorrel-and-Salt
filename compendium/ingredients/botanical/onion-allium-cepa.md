@@ -11,6 +11,7 @@ folkNames:
   - Onyoun
   - Unyoun
   - Yn-leac
+  - Red Onion
 deities:
   - Isis
 categories:
@@ -33,6 +34,10 @@ categories:
   - Sex
   - Sexuality
   - Secrets
+  - Luck
+  - Business
+  - Love
+  - Peace
 references:
   - source: cunningham-herbs
     locator: under "Onion"
@@ -61,6 +66,18 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Red Onion"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Cebolla"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Bulb
     description: The bulb is the onion itself. Kynes sells it fresh, dried, flaked, and powdered, and braided into strings.

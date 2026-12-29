@@ -134,6 +134,29 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Hawthorn"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Hawthorn"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Hawthorn"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Berry
     description: The haws are edible and widely eaten as food, fresh or as syrups and jams; in Britain they make jelly and home-made wine. Kynes sprinkles a pinch of powdered haws to bless a ritual space, and sets a line of haws along a kitchen windowsill to draw peace and prosperity to the home.

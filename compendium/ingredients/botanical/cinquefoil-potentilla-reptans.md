@@ -10,6 +10,7 @@ celestialBodies:
   - Mercury
 zodiacSigns:
   - Taurus
+  - Virgo
 folkNames:
   - Five Fingers
   - Five Finger Grass
@@ -53,6 +54,7 @@ categories:
   - Prophecy
   - Wisdom
   - Manifestation
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Cinquefoil"
@@ -90,6 +92,27 @@ references:
     supports:
       - canonicalName
       - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Five-Finger Grass"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Cinquefoil"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - celestialBodies
       - zodiacSigns
       - categories

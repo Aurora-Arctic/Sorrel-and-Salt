@@ -47,6 +47,8 @@ categories:
   - Skill
   - Sleep
   - Strength
+  - Funeral Rites
+  - Ancestor Work
 references:
   - source: grieve-thyme-wild
     nameBasis: stated
@@ -81,6 +83,19 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Thyme"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Thyme (Wild)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Leaf

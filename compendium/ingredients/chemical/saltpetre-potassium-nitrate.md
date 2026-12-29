@@ -14,6 +14,9 @@ folkNames:
   - Niter
   - Chinese Snow
   - Chinese Salt
+categories:
+  - Purification
+  - Protection
 references:
   - source: wikipedia-potassium-nitrate
     locator: prints Potassium nitrate
@@ -36,6 +39,13 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Saltpeter"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Powder
     references:

@@ -14,6 +14,8 @@ deities:
   - Ishtar
   - Angus
   - Venus
+  - Inanna
+  - Isis
 categories:
   - Healing
   - Love
@@ -60,6 +62,13 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 13
+    nameBasis: stated
+    supports:
+      - canonicalName
       - deities
       - categories
 variants:

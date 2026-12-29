@@ -63,6 +63,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Strawberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Leaf
     description: Cunningham marks the leaf G, has it carried for luck, and has a packet of leaves carried by pregnant women for pain.

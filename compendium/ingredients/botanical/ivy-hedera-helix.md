@@ -44,6 +44,7 @@ deities:
   - Freyr
   - Mabon
   - Hel
+  - Cybele
 categories:
   - Divination
   - Love
@@ -63,6 +64,8 @@ categories:
   - Influence
   - Knowledge
   - Transformation
+  - Consecration
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Ivy"
@@ -107,6 +110,14 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Ivy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells dried ivy leaves and places sprigs on the altar. Wikipedia says leaf extracts are part of current cough medicines.

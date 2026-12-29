@@ -14,10 +14,16 @@ folkNames:
   - Iluppai
   - Mee
   - Ippa-chettu
+  - Indian Butter Tree
+  - Mahuva
+  - Madhu-dugha
 deities:
   - Kali
+  - Shiva
 categories:
   - Funeral Rites
+  - Warding
+  - Love
 references:
   - source: wikipedia-madhuca-longifolia
     locator: lead; Uses; Cultural significance
@@ -35,6 +41,14 @@ references:
     resolvedBy: powo-bassia-latifolia
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Indian Butter Tree"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Flower
     references:

@@ -20,6 +20,9 @@ categories:
   - Protection
   - Healing
   - Hex-Breaking
+  - Wealth
+  - Luck
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Wintergreen"
@@ -53,6 +56,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Wintergreen"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Grieve names the leaves as the part used and says they are made into a tea substitute. Wikipedia says the leaves make a herbal tea, and the American Herbal Products Association lists the leaf as the part it covers. Cunningham has the leaves used in healing spells.

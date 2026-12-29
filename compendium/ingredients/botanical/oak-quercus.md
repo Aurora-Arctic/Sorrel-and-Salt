@@ -56,6 +56,11 @@ deities:
   - Fortuna
   - Hera
   - Morrigan
+  - Athena
+  - Hercules
+  - Hermes
+  - Perkunas
+  - Blodeuwedd
 categories:
   - Protection
   - Healing
@@ -91,6 +96,7 @@ categories:
   - Renewal
   - Security
   - Youth
+  - Creativity
 references:
   - source: cunningham-herbs
     locator: under "Oak" (Quercus alba); p. 266
@@ -132,6 +138,23 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+  - source: beyerl-compendium
+    locator: under "Oak"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Oak"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
 variants:

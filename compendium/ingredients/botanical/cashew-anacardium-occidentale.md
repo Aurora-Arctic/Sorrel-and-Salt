@@ -15,6 +15,9 @@ folkNames:
 categories:
   - Prosperity
   - Wealth
+deities:
+  - Oshun
+  - Chango
 references:
   - source: cunningham-herbs
     locator: under "Cashew"
@@ -35,6 +38,12 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: cabrera-el-monte
+    locator: under "Marañon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Nut
     description: Cunningham uses cashews in prosperity and money spells.

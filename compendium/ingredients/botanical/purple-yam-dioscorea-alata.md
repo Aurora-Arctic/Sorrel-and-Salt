@@ -16,6 +16,8 @@ folkNames:
   - White Yam
   - Violet Yam
   - Ten-months Yam
+deities:
+  - Obatala
 references:
   - source: wikipedia-dioscorea-alata
     nameBasis: stated
@@ -26,6 +28,12 @@ references:
       - folkNames
       - colours
       - safetyNotes
+  - source: cabrera-el-monte
+    locator: under "Ñame"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Whole
     description: The edible tuber, usually vivid violet-purple to bright lavender, eaten boiled, baked, or as the sweetened dessert ube halayá.

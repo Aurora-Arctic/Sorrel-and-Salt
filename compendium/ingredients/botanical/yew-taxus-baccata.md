@@ -35,6 +35,7 @@ deities:
   - Don
   - Hel
   - Holle
+  - Mercury
 categories:
   - Ancestor Work
   - Communication
@@ -104,6 +105,20 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+  - source: harrington-treadwells-plant-magic
+    locator: under "Yew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Wood
     description: The wood was long favoured for longbows, by the English and Welsh especially, and for lutes; Kynes notes boxes and other objects made of it, and Germanic amulets of yew wood worn against bewitchment.

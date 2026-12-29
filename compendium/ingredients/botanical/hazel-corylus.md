@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Sun
   - Mercury
+  - Jupiter
 folkNames:
   - Coll
 deities:
@@ -59,6 +60,9 @@ categories:
   - Security
   - Strength
   - Relationships
+  - Love
+  - Warding
+  - Invisibility
 zodiacSigns:
   - Gemini
   - Leo
@@ -110,6 +114,21 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+  - source: beyerl-compendium
+    locator: under "Hazel Nut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Hazel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
 variants:

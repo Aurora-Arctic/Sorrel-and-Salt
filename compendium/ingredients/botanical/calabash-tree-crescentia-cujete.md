@@ -13,6 +13,11 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Güira"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Fruit
     references:

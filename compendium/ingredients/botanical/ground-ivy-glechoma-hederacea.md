@@ -16,6 +16,8 @@ folkNames:
   - Gill-Go-By-The-Hedge
 categories:
   - Divination
+celestialBodies:
+  - Venus
 references:
   - source: cunningham-herbs
     locator: under "Ground Ivy"
@@ -42,6 +44,12 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: harrington-treadwells-plant-magic
+    locator: under "Ground ivy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     description: Cunningham arranges the herb around the base of a yellow candle and burns it on a Tuesday to learn who is working negative magic against you. Grieve gives the whole herb as the part used, gathered early in May while most of its flowers are still fresh.

@@ -8,9 +8,11 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Pluto
 zodiacSigns:
   - Aquarius
   - Libra
+  - Scorpio
 folkNames:
   - Cow-Flop
   - Deadmen's Bells
@@ -61,6 +63,7 @@ categories:
   - Challenges
   - Emotions
   - Energy
+  - Faerie Sight
 references:
   - source: cunningham-herbs
     locator: under "Foxglove" (Digitalis purpurea)
@@ -119,6 +122,15 @@ references:
     supports:
       - canonicalName
       - elements
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Foxglove"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - celestialBodies
       - zodiacSigns
       - categories

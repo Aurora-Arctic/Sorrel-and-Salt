@@ -17,6 +17,7 @@ folkNames:
   - Elma
   - Smallage
   - Marsh Parsley
+  - Wild Celery
 deities:
   - Hades
   - Hera
@@ -39,6 +40,7 @@ categories:
   - Sex
   - Sexuality
   - Clarity
+  - Prophetic Dreams
 references:
   - source: cunningham-herbs
     locator: under "Celery"
@@ -70,6 +72,28 @@ references:
     supports:
       - canonicalName
       - safetyNotes
+  - source: yronwode-hoodoo-herbs
+    locator: under "Celery"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Celery"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Parsley (wild celery)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Seed
     description: Cunningham has the seeds chewed for concentration, put in spell pillows to bring sleep, and burned with orris root for psychic powers. Kynes sells them whole and crushed.

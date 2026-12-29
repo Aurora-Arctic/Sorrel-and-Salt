@@ -112,6 +112,12 @@ references:
       - colours
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Stone
     description: Hall describes jade as translucent in its jadeite form and creamy in its nephrite form, with a somewhat soapy feel.

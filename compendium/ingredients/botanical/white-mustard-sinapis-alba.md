@@ -25,6 +25,8 @@ categories:
   - Strength
   - Success
   - Safe Travel
+  - Warding
+  - Luck
 references:
   - source: grieve-mustards
     locator: under "MUSTARD, WHITE"
@@ -54,6 +56,13 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mustard Seed, White"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - categories
       - folkNames
 variants:

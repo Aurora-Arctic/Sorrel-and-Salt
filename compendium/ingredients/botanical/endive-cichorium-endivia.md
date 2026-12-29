@@ -9,6 +9,7 @@ celestialBodies:
 categories:
   - Lust
   - Love
+  - Confidence
 references:
   - source: cunningham-herbs
     locator: under "Endive" (Cichorium endivia)
@@ -36,6 +37,13 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: beyerl-compendium
+    locator: under "Endive"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: 'The leaves are the vegetable: eaten raw in salads or cooked like other greens. Cunningham wears fresh endive as a love talisman, replacing it every three days, and serves it in salads to stir lust.'

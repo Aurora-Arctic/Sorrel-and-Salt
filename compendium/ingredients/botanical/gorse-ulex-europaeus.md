@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Mars
   - Sun
+  - Mercury
 colours:
   - yellow
 folkNames:
@@ -97,6 +98,15 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Gorse (Golden)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
       - folkNames

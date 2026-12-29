@@ -57,6 +57,19 @@ references:
       - celestialBodies
       - zodiacSigns
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mercury"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 14
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Metal
     references:

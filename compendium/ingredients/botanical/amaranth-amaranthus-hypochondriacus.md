@@ -70,6 +70,21 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Amaranth"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Amaranth"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Flower
     references:

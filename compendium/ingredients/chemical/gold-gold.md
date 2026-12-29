@@ -70,6 +70,13 @@ references:
       - zodiacSigns
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103; bk. 3, ch. 1, p. 133; bk. 3, ch. 2, p. 137
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Metal
     description: Cunningham works with gold as jewellery, chains, rings, and plated tools, and notes that the smallest fragment of gold leaf is enough for a money ritual. Wikipedia describes the native metal as nuggets and grains, and notes that jewellery gold is usually alloyed to harden it.

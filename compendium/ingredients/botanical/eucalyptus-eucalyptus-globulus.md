@@ -12,6 +12,7 @@ celestialBodies:
   - Mercury
   - Saturn
   - Sun
+  - Pluto
 zodiacSigns:
   - Cancer
   - Pisces
@@ -47,6 +48,7 @@ categories:
   - Negativity
   - Emotions
   - Spirit Work
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Eucalyptus" (Eucalyptus spp. globulus); p. 266
@@ -86,6 +88,13 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Eucalyptus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: The leaf is the working part. Cunningham stuffs healing poppets with the leaves and carries them for good health and for protection. Kynes lays a handful of dried leaves on the altar to help in reaching spirits.

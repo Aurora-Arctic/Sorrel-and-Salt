@@ -27,6 +27,8 @@ folkNames:
   - Monkey Flower
   - Wild Snapdragon
   - Yellow Toadflax
+  - Eggs and Bacon
+  - Larkspur Lion's Mouth
 categories:
   - Protection
   - Hex-Breaking
@@ -74,6 +76,13 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Toadflax"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - folkNames
 variants:
   - form: Seed
     description: Kynes sells the seeds and has three tied in white linen with black thread as an amulet.

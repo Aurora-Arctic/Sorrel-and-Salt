@@ -64,6 +64,19 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Self Heal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Self-heal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     description: The whole herb, gathered in midsummer when at its best, is the part Grieve names, and Kynes lists the cut, dried leaves and stems for sale. Grieve steeps an ounce in a pint of boiling water, taken a wineglass at a time as a strengthener, or sweetened with honey as a gargle for the throat and mouth. Kynes crumbles a handful of the dried leaves into the cauldron during a ritual of letting go of whatever holds one back.

@@ -27,6 +27,9 @@ folkNames:
   - Common Lovage
   - Garden Lovage
   - Love Herb
+  - Bo' Hog Root
+  - Smellage
+  - Gout Weed
 categories:
   - Love
   - Fertility
@@ -41,6 +44,8 @@ categories:
   - Energy
   - Justice
   - Renewal
+  - Luck
+  - Beauty
 references:
   - source: cunningham-herbs
     locator: under "Lovage"; p. 266
@@ -84,6 +89,21 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lovage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Lovage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Root
     description: The root is eaten as a vegetable or grated into salads, and, holding a heavy volatile oil, is used as a mild aquaretic. Kynes sells it cut and dried, and has a piece of it held briefly to steady and ground oneself.

@@ -6,6 +6,7 @@ elements:
   - air
 celestialBodies:
   - Sun
+  - Mars
 folkNames:
   - Gum Mastic
   - Masticke
@@ -27,6 +28,9 @@ categories:
   - Lust
   - Clarity
   - Purification
+  - Consecration
+  - Protection
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Mastic" (Pistacia lentiscus)
@@ -68,6 +72,14 @@ references:
     nameBasis: stated
     supports:
       - description
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Gum Mastic"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Resin

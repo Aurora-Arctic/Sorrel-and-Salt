@@ -33,6 +33,7 @@ deities:
   - Thoth
   - Zeus
   - Eos
+  - Ishtar
 categories:
   - Love
   - Healing
@@ -122,6 +123,21 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Saffron"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Crocus flowers (saffron)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Flower
     description: 'The spice is the stigmas and part of the style plucked from each flower: Grieve describes them picked out in September, dried on a kiln between sheets of paper and pressed into cakes, with a bitter taste and a penetrating, aromatic smell. Each flower gives only three stigmas, and Wikipedia advises harvesting in mid-morning, when the flowers are fully open.'

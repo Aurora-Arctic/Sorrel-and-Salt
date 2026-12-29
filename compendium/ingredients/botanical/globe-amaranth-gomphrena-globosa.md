@@ -16,6 +16,11 @@ references:
       - categories
       - description
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "San Diego"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Flower
     description: Wikipedia says the flower heads keep their shape and colour after drying, so they are used in long-lasting leis in Hawaii and in the garland a sister puts round her brother's neck on Bhai Tika in Nepal. The flowers are rich in betacyanins.

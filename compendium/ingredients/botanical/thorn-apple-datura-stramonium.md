@@ -29,6 +29,7 @@ folkNames:
 deities:
   - Hades
   - Hecate
+  - Eshu
 categories:
   - Banishing
   - Divination
@@ -80,6 +81,12 @@ references:
       - celestialBodies
       - categories
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Chamico"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: Kynes sells the seeds. Grieve lists leaves and seeds as the parts used and says the seeds are the most active part.

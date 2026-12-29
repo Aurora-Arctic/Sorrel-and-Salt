@@ -13,6 +13,7 @@ celestialBodies:
   - Mercury
   - Moon
   - Sun
+  - Saturn
 zodiacSigns:
   - Aries
   - Leo
@@ -71,6 +72,10 @@ categories:
   - Spirituality
   - Strength
   - Transformation
+  - Luck
+  - Sex
+  - Cleansing
+  - Attraction
 references:
   - source: cunningham-herbs
     locator: under "Juniper"
@@ -124,6 +129,20 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Juniper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Juniper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Berry
     description: Cunningham carries the berries to increase male potency, and Kynes sells dried berries and strings them into a circle to attract a lover. Wikipedia says the berry-like cones flavour gin and certain beers. The AHPA handbook covers the fruit (fleshy cone).

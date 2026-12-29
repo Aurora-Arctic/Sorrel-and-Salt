@@ -15,6 +15,9 @@ categories:
   - Love
   - Hex-Breaking
   - Strength
+  - Luck
+  - Warding
+  - Snake Repelling
 references:
   - source: cunningham-herbs
     locator: under "Gentian" (Gentiana lutea); p. 266
@@ -44,6 +47,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Gentian"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     references:

@@ -49,6 +49,7 @@ deities:
   - Cailleach Bheur
   - Flora
   - Nemesis
+  - Pomona
 categories:
   - Love
   - Healing
@@ -87,6 +88,7 @@ categories:
   - Power
   - Sleep
   - Youth
+  - Home Blessing
 references:
   - source: cunningham-herbs
     locator: under "Apple"
@@ -141,6 +143,14 @@ references:
       - deities
       - categories
       - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Apple Tree"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Fruit
     description: "Kynes reads the fruit's colour into a spell: red fruit for love, passion, and desire, yellow or gold for success, and green for abundance and prosperity."

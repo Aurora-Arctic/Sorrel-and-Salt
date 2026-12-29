@@ -27,6 +27,7 @@ folkNames:
   - True Laurel
   - True Bay
   - Bay
+  - Grecian Bay
 deities:
   - Apollo
   - Ceres
@@ -88,6 +89,12 @@ categories:
   - Sleep
   - Spirituality
   - Truth
+  - Warding
+  - Communication
+  - Prophetic Dreams
+  - Consecration
+  - Attraction
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Bay" (Laurus nobilis); p. 266
@@ -160,6 +167,38 @@ references:
     supports:
       - canonicalName
       - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Bay"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131; p. 217
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Bay Laurel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Bay"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - celestialBodies
       - zodiacSigns
       - deities

@@ -12,8 +12,17 @@ folkNames:
   - Mbono
   - Mdogo
   - Racznick
+  - Erand
+  - Arandi
+  - Amanakku
+  - Erandah
 categories:
   - Protection
+  - Funeral Rites
+celestialBodies:
+  - Mars
+deities:
+  - Obatala
 references:
   - source: cunningham-herbs
     locator: under "Castor"
@@ -42,6 +51,25 @@ references:
       - nomenclature
       - toxic
       - safetyNotes
+  - source: krishna-sacred-plants
+    locator: under "Castor Oil Plant"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Castor"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Higuereta"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: Cunningham carries castor beans as protection against the evil eye and negativity.

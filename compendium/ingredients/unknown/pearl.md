@@ -93,6 +93,11 @@ references:
       - zodiacSigns
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 3, ch. 1, p. 134; bk. 3, ch. 1, p. 135; bk. 3, ch. 2, p. 138
+    supports:
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Pearl
     references:

@@ -27,6 +27,12 @@ folkNames:
   - Pensee
   - Stepmother
   - Tittle-My-Fancy
+  - Call Me to You
+  - Wild Pansy
+  - Cuddle-me
+  - Kiss-me-quick
+  - Call-me-to-you
+  - Johnny-jump-up-and-kiss-me
 categories:
   - Love
   - Divination
@@ -40,6 +46,7 @@ categories:
   - Renewal
   - Negativity
   - Rain Magic
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Pansy"
@@ -66,6 +73,28 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Johnny Jump-Up"; under "Violet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Heartsease"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Pansy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Cunningham has the flowers worn or carried to draw love, and picked with the dew on them to bring rain. Kynes sells dried flowers and a flower essence.

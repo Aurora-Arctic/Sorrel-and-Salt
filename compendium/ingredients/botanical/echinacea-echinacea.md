@@ -7,6 +7,11 @@ folkNames:
   - Black Sampson
   - Coneflower
   - Rudbeckia
+categories:
+  - Strength
+  - Sex
+  - Power
+  - Love
 references:
   - source: cunningham-herbs
     locator: under "Echinacea"; p. 266
@@ -37,6 +42,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Sampson Snake Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     references:

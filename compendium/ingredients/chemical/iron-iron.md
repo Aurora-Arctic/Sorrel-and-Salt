@@ -6,6 +6,7 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Saturn
 colours:
   - grey
 deities:
@@ -15,6 +16,7 @@ deities:
   - Thor
   - Vulcan
   - Morrigan
+  - Ogun
 categories:
   - Protection
   - Strength
@@ -57,6 +59,19 @@ references:
       - zodiacSigns
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 14
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Metal
     references:

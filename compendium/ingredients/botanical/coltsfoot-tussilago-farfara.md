@@ -96,6 +96,18 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Coltsfoot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Coltsfoot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Leaf
     description: The cut, dried leaves are the form most often sold. To honour Epona, four leaves are pressed flat in a book and laid on the altar to stand for hoofprints.

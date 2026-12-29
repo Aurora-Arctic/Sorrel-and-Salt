@@ -20,9 +20,17 @@ folkNames:
   - Ashvattha Tree
   - Bo Tree
   - Banyan Fig
+  - Arasu
+  - Ashvattha
 deities:
   - Vishnu
   - Buddha
+  - Lakshmi
+  - Brahma
+  - Shiva
+  - Krishna
+  - Mithra
+  - Chango
 categories:
   - Fertility
   - Protection
@@ -37,6 +45,12 @@ categories:
   - Truth
   - Spirituality
   - Awareness
+  - Blessing
+  - Longevity
+  - Purification
+  - Cleansing
+  - Banishing
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Bodhi"
@@ -79,6 +93,28 @@ references:
       - deities
       - categories
       - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Pipal"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Fig (Bo)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+  - source: cabrera-el-monte
+    locator: under "Alamo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Cunningham has the heart-shaped leaves used in meditation incenses and in mixtures made to give wisdom.

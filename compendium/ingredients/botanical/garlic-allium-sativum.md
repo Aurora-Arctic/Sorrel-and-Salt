@@ -105,6 +105,19 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Garlic"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+  - source: cabrera-el-monte
+    locator: under "Ajo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Bulb
     description: Fresh peeled cloves are rubbed on an ailing part of the body and then thrown into running water, and a braid of bulbs hung where an unwanted spirit is felt encourages it to move on.

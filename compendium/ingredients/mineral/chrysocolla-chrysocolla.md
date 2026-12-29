@@ -38,6 +38,8 @@ zodiacSigns:
   - Gemini
   - Taurus
   - Virgo
+folkNames:
+  - Amphidames
 references:
   - source: cunningham-crystals
     locator: under "Chrysocolla"; pp. 82–83; p. 190
@@ -81,6 +83,18 @@ references:
       - zodiacSigns
       - colours
       - categories
+  - source: bird-sticks-stones
+    locator: p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: lecouteux-lapidary
+    locator: under "Chrysocolla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
 variants:
   - form: Stone
     description: Hall describes chrysocolla as opaque, often banded or flecked, and commonly sold tumbled or polished.

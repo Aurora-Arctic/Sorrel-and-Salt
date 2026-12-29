@@ -86,6 +86,12 @@ references:
       - zodiacSigns
       - colours
       - categories
+  - source: bird-sticks-stones
+    locator: p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Crystal
     description: Hall describes tourmaline as glossy and either opaque or see-through, growing in long grooved crystals of every size. She credits the grooves running down its sides with speeding the flow of energy, which is why she rates it so highly for healing work.

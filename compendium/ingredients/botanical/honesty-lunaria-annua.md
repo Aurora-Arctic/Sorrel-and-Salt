@@ -19,6 +19,7 @@ folkNames:
   - Shillings
   - Silver Dollars
   - Annual Honesty
+  - Lunarie
 categories:
   - Clarity
   - Prosperity
@@ -27,6 +28,7 @@ categories:
   - Wealth
   - Luck
   - Joy
+  - Banishing
 references:
   - source: kynes-plants
     locator: under "Honesty"
@@ -47,6 +49,14 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Honesty (lunary)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Pod
     description: Kynes sells honesty as dried stalks with seed pods, and uses a seed disc over each eye before psychic work and in a wallet.

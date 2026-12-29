@@ -37,6 +37,13 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Thistle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Flower
     description: Cunningham has a thistle blossom carried in the pocket to guard the bearer.

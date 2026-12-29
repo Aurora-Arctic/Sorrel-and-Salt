@@ -75,6 +75,12 @@ references:
       - celestialBodies
       - zodiacSigns
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Vanilla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Pod
     description: Cunningham lists the fruit. Kynes sells whole and powdered beans.

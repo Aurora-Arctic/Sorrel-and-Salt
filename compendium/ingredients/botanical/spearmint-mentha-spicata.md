@@ -74,6 +74,12 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: The American Herbal Products Association names the leaf as the part of spearmint it covers.

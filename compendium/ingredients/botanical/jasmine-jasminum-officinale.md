@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Mercury
   - Moon
+  - Jupiter
 zodiacSigns:
   - Cancer
   - Capricorn
@@ -43,6 +44,7 @@ categories:
   - Binding
   - Communication
   - Psychic Work
+  - Creativity
 references:
   - source: cunningham-herbs
     locator: under "Jasmine"
@@ -78,6 +80,21 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: bird-sticks-stones
+    locator: p. 178; p. 217
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Jasmine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Flower
     description: The AHPA handbook covers the flower. Cunningham burns dried flowers in the bedroom for prophetic dreams and adds them to love sachets, and Kynes burns them in spells for luck and prosperity.

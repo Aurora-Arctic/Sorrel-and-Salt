@@ -20,6 +20,7 @@ deities:
   - Helios
   - Inti
   - Modron
+  - Oshun
 categories:
   - Fertility
   - Wisdom
@@ -87,6 +88,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Girasol"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: Cunningham has the seeds eaten by women wishing to conceive and worn against smallpox. Kynes sells the seeds, and the American Herbal Products Association names the seed as the part it covers.

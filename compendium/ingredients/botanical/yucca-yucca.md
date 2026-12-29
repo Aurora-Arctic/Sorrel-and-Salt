@@ -18,6 +18,7 @@ folkNames:
 deities:
   - Gaia
   - Pachamama
+  - Obatala
 categories:
   - Protection
   - Purification
@@ -62,6 +63,18 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Yucca"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: cabrera-el-monte
+    locator: under "Bayoneta or Peregun"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Root
     description: The Navajo made a soap from the root for ceremonial purification, and Kynes suggests the root in spells against jinxes or to purify ritual space.

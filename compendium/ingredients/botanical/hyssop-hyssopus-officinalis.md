@@ -33,6 +33,8 @@ categories:
   - Sexuality
   - Transformation
   - Spirit Work
+  - Cleansing
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Hyssop"
@@ -72,6 +74,27 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Hyssop"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Hyssop"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Hyssop"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: The AHPA handbook covers the herb. Cunningham uses it in bath sachets, infusions, and hung bundles, and Kynes infuses sprigs in oil.

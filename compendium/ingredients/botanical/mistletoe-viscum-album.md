@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Sun
   - Mercury
+  - Jupiter
 zodiacSigns:
   - Leo
 folkNames:
@@ -78,6 +79,7 @@ categories:
   - Sleep
   - Strength
   - Success
+  - Home Blessing
 references:
   - source: cunningham-herbs
     locator: under "Mistletoe" (Viscum album); p. 266
@@ -133,6 +135,27 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mistletoe"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Mistletoe"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Mistletoe"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

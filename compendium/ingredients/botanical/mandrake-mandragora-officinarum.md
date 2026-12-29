@@ -75,6 +75,7 @@ categories:
   - Energy
   - Power
   - Sleep
+  - Attraction
 substitutes:
   - name: Ash
   - name: Apple
@@ -128,6 +129,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: bird-sticks-stones
+    locator: p. 152
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: The thick, often forked root, whose human-like shape gave the plant its fame. Cunningham hangs it on the bedhead for protection in sleep, uses it as a poppet, and sets silver coins beside it to double them. Cunningham wakes a dried root by leaving it undisturbed for three days and then soaking it overnight in warm water, which can then be sprinkled about the house to protect it. Kynes puts a root under the bed as a fertility charm.

@@ -47,6 +47,7 @@ categories:
   - Hope
   - Joy
   - Negativity
+  - Family
 references:
   - source: cunningham-herbs
     locator: under "Bachelor's Buttons"; p. 266
@@ -89,6 +90,20 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Corn Flower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Cornflower"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - folkNames
 variants:
   - form: Flower
     colours:

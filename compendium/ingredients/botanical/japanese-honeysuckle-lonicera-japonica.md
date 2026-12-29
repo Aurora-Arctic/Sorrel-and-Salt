@@ -14,6 +14,7 @@ categories:
   - Wealth
   - Psychic Work
   - Protection
+  - Cleansing
 references:
   - source: wikipedia-lonicera-japonica
     nameBasis: stated
@@ -27,6 +28,12 @@ references:
     locator: under "Honeysuckle"
     nameBasis: stated
     supports:
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Madreselva"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - categories
 variants:
   - form: Whole

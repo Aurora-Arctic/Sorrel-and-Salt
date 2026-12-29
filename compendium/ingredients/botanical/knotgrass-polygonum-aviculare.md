@@ -63,6 +63,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Knot Weed"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     description: Cunningham holds the herb in the hand to bind woes and carries it to protect the eyes. Kynes sells cut, dried plant material and lays the stems as a sigil in a banishing spell.

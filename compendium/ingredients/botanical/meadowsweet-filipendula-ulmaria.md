@@ -8,6 +8,7 @@ elements:
   - water
 celestialBodies:
   - Jupiter
+  - Venus
 zodiacSigns:
   - Pisces
 folkNames:
@@ -96,6 +97,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Meadowsweet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Herb
     references:

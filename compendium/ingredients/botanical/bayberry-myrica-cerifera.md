@@ -17,6 +17,7 @@ folkNames:
 categories:
   - Love
   - Relationships
+  - Wealth
 references:
   - source: grieve-bayberry
     nameBasis: stated
@@ -48,6 +49,12 @@ references:
     supports:
       - categories
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Bayberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Bark
     description: Grieve gives the dried bark of the root, separated from the fresh root by pounding in late autumn, as the official part. It is red-brown under a thin mottled cork, aromatic, and astringent, bitter and very acrid to the taste.

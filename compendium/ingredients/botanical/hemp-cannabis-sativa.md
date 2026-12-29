@@ -42,6 +42,8 @@ categories:
   - Sex
   - Sexuality
   - Prophecy
+zodiacSigns:
+  - Pisces
 references:
   - source: cunningham-herbs
     locator: under "Hemp"; p. 266
@@ -85,6 +87,14 @@ references:
     nameBasis: stated
     supports:
       - description
+  - source: beyerl-compendium
+    locator: under "Hemp"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Leaf
     references:

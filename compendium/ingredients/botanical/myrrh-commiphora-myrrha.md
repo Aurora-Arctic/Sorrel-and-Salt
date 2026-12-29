@@ -69,6 +69,8 @@ categories:
   - Strength
   - Success
   - Wealth
+  - Wisdom
+  - Grief Work
 references:
   - source: cunningham-herbs
     locator: under "Myrrh" (Commiphora myrrha)
@@ -130,6 +132,20 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Myrrh"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Myrrh"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
 variants:

@@ -39,6 +39,9 @@ categories:
   - Negativity
   - Skill
   - Invisibility
+  - Banishing
+zodiacSigns:
+  - Capricorn
 references:
   - source: cunningham-herbs
     locator: under "Wolf's Bane"; Part II, "How to Read the Entries"
@@ -92,6 +95,16 @@ references:
       - canonicalName
       - elements
       - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Aconite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
       - deities
       - categories
       - folkNames

@@ -114,6 +114,12 @@ references:
       - colours
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Resin
     references:

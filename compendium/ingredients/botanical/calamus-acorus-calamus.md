@@ -13,6 +13,7 @@ celestialBodies:
   - Sun
   - Mars
   - Pluto
+  - Mercury
 zodiacSigns:
   - Virgo
   - Pisces
@@ -51,6 +52,8 @@ categories:
   - Inspiration
   - Prophecy
   - Spirituality
+  - Consecration
+  - Blessing
 deities:
   - Geb
   - Pan
@@ -111,6 +114,20 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Calamus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Sedge (Sweet)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     description: Cunningham has root pieces kept in kitchen corners and powdered root in healing incenses. Kynes sells cut, dried, and powdered root.

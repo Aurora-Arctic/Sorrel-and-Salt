@@ -73,6 +73,19 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: bird-sticks-stones
+    locator: p. 178
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Honeysuckle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Flower
     description: Cunningham rings green candles with the flowers, or rubs the crushed fresh flowers on the forehead. Kynes puts a handful on the altar, or fresh flowers by the bed to aid dream work.

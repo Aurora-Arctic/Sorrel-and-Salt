@@ -10,6 +10,9 @@ celestialBodies:
   - Mercury
   - Saturn
   - Venus
+  - Uranus
+  - Sun
+  - Jupiter
 zodiacSigns:
   - Gemini
   - Scorpio
@@ -20,6 +23,10 @@ folkNames:
   - Malicorio
   - Malum Punicum
   - Pound Garnet
+  - Anar
+  - Madulai
+  - Dalima
+  - Dadima
 deities:
   - Persephone
   - Ceres
@@ -43,6 +50,9 @@ deities:
   - Pluto
   - Sekhmet
   - Mithra
+  - Saturn
+  - Oya
+  - Chango
 categories:
   - Divination
   - Fertility
@@ -71,6 +81,7 @@ categories:
   - Longevity
   - Love
   - Security
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Pomegranate"; p. 266
@@ -122,6 +133,35 @@ references:
       - deities
       - categories
       - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Pomegranate"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Pomegranate"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Pomegranate"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Granada"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Fruit
     description: Cunningham has the fruit eaten after a wish is made, and its juice used as a blood substitute or magical ink. Kynes sells the fruit and its juice, and has a whole fruit held in meditation through difficult transitions or placed on the altar to honour the dead. The American Herbal Products Association records allergic reactions to it.

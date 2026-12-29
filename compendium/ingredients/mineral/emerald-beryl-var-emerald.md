@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Venus
   - Jupiter
+  - Mercury
 colours:
   - green
 deities:
@@ -111,6 +112,15 @@ references:
       - zodiacSigns
       - colours
       - deities
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104; bk. 3, ch. 1, p. 132; bk. 3, ch. 2, p. 137; bk. 4, ch. 8, p. 263
+    nameBasis: resolved
+    headedAs: Emerald
+    resolvedBy: wikipedia-emerald
+    supports:
+      - celestialBodies
+      - zodiacSigns
       - categories
 variants:
   - form: Crystal

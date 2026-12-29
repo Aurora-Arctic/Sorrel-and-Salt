@@ -87,6 +87,12 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Lilac"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Flower
     description: The flowers come in white, lilac, and shades of purple. Cunningham says fresh ones are set in a haunted house to help clear it. White lilacs laid on the altar at an esbat amplify the Moon's energy. In the kitchen the flowers flavour honey, sugar, and sweets.

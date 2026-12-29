@@ -17,11 +17,15 @@ folkNames:
   - Indian Saffron
   - Indian Yellow Root
   - Yellow Ginger
+  - Manjal
+  - Haridra
 deities:
   - Durga
   - Kali
   - Krishna
   - Ganish
+  - Surya
+  - Parvati
 categories:
   - Purification
   - Banishing
@@ -37,6 +41,8 @@ categories:
   - Blessing
   - Hex-Breaking
   - Secrets
+  - Safe Travel
+  - Success
 references:
   - source: cunningham-herbs
     locator: under "Turmeric"
@@ -74,6 +80,21 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: krishna-sacred-plants
+    locator: under "Turmeric"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Turmeric"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     description: Kynes sells whole and powdered root. The American Herbal Products Association lists the rhizome as the part it covers. Wikipedia says the rhizomes are used fresh, or boiled, dried, and ground into the spice.

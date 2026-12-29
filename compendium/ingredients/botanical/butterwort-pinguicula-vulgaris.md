@@ -26,6 +26,7 @@ categories:
   - Challenges
   - Family
   - Adaptability
+  - Blessing
 references:
   - source: kynes-plants
     locator: under "Butterwort"
@@ -43,6 +44,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Butterwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Seed
     description: Kynes sells the seeds.

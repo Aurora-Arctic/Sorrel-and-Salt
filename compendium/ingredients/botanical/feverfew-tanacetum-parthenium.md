@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Jupiter
 zodiacSigns:
   - Sagittarius
 folkNames:
@@ -28,6 +29,7 @@ categories:
   - Purification
   - Strength
   - Emotions
+  - Communication
 references:
   - source: cunningham-herbs
     locator: under "Feverfew"; p. 266
@@ -98,6 +100,19 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Feverfew"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

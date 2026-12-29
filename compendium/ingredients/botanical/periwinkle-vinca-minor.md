@@ -42,6 +42,8 @@ categories:
   - Memory
   - Nightmare Protection
   - Power
+  - Fidelity
+  - Harmony
 references:
   - source: cunningham-herbs
     locator: under "Periwinkle"; p. 266
@@ -89,6 +91,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Periwinkle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Whole
     description: Cunningham has the plant gathered by strict rules and carried or placed over the door, sprinkled under the bed for passion, and looked on to restore lost memories. He marks the plant Poison.

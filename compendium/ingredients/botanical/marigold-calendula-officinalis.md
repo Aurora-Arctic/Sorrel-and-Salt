@@ -39,6 +39,7 @@ deities:
   - Apollo
   - Artemis
   - Diana
+  - Oshun
 categories:
   - Protection
   - Legal Matters
@@ -57,6 +58,13 @@ categories:
   - Negativity
   - Faerie Sight
   - Nightmare Protection
+  - Luck
+  - Wealth
+  - Gambling
+  - Funeral Rites
+  - Love
+  - Cleansing
+  - Purification
 references:
   - source: cunningham-herbs
     locator: under "Marigold" (Calendula officinalis); p. 266
@@ -99,6 +107,29 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Calendula"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Marigold"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Copetuda"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Flower
     description: The flowers are the part used. Picked at noon, when the sun is strongest, they are said to strengthen and comfort the heart, and added to a bath they win the respect of everyone met. The florets are edible.

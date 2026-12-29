@@ -7,6 +7,7 @@ colours:
   - yellow
 categories:
   - Luck
+  - Wealth
 folkNames:
   - Golden Shower
   - Purging Cassia
@@ -17,6 +18,12 @@ folkNames:
   - Ratchaphruek
   - Dok Khun
   - Ehela
+  - Kirala
+  - Amaltas
+  - Konrai
+  - Konnai
+deities:
+  - Shiva
 references:
   - source: wikipedia-cassia-fistula
     locator: lead; Medical; Culture
@@ -28,6 +35,19 @@ references:
       - colours
       - safetyNotes
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Indian Laburnum"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Caña Fistula"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Flower
     references:

@@ -79,6 +79,12 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Black Pepper"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Fruit
     colours:

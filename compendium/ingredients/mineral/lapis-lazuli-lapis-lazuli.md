@@ -104,6 +104,18 @@ references:
       - colours
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 3, ch. 1, p. 134
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Stone
     description: Hall describes lapis lazuli as dense and veined, looking like the night sky. Cunningham describes a royal blue stone with flecks of golden pyrite.

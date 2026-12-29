@@ -44,6 +44,7 @@ categories:
   - Secrets
   - Spirit Work
   - Power
+  - Snake Repelling
 references:
   - source: cunningham-herbs
     locator: under "Moonwort"
@@ -89,6 +90,19 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Fern (Rattlesnake)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Fern (Moonwort)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Whole

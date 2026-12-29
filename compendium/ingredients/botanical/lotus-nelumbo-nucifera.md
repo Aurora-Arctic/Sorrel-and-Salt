@@ -24,6 +24,11 @@ folkNames:
   - East Indian Lotus
   - Hindu Lotus
   - Oriental Lotus
+  - Kumuda
+  - Tamarai
+  - Abja
+  - Saroja
+  - Pundarika
 deities:
   - Aphrodite
   - Apollo
@@ -45,6 +50,13 @@ deities:
   - Nefertem
   - Juno
   - Sarasvati
+  - Shiva
+  - Parvati
+  - Durga
+  - Agni
+  - Ganesha
+  - Rama
+  - Surya
 categories:
   - Protection
   - Harmony
@@ -119,6 +131,19 @@ references:
       - deities
       - categories
       - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Indian Lotus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 151
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Seed
     description: The seed is the part the AHPA handbook covers, as traditional Chinese medicine uses it, with the green embryo taken out. Husked and peeled, the seeds are eaten fresh or dried for keeping; lotus seed tea is drunk in Korea, and a tea of the embryo in China and Vietnam. Cunningham uses the seeds, with the pods, to counter love spells.

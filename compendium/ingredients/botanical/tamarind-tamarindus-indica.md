@@ -13,8 +13,16 @@ folkNames:
   - Sampalok
   - Tchwa
   - Mkwayu
+  - Amli
+  - Imli
+  - Puli
+  - Tintrani
+  - Tintrini
 categories:
   - Love
+  - Sleep
+deities:
+  - Krishna
 references:
   - source: cunningham-herbs
     locator: under "Tamarind"
@@ -35,6 +43,19 @@ references:
       - safetyNotes
       - toxic
       - description
+  - source: krishna-sacred-plants
+    locator: under "Tamarind"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Tamarindo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Fruit
     description: Wikipedia describes the fruit as a pod with sour pulp that sweetens as it matures, harvested by pulling the pod from its stalk.

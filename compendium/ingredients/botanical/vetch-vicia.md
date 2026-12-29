@@ -15,6 +15,8 @@ categories:
   - Negativity
   - Binding
   - Love
+  - Manifestation
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Vetch, Giant", headed "Vicia spp."; p. 266
@@ -42,6 +44,12 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mojo Bean"; under "Beans and Peas"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham has the root rubbed on the body and placed under the pillow when a loved one has strayed.

@@ -8,6 +8,7 @@ celestialBodies:
   - Sun
   - Mars
   - Venus
+  - Saturn
 colours:
   - colourless
   - white
@@ -120,6 +121,13 @@ references:
       - colours
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103; bk. 3, ch. 2, p. 137
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
 variants:
   - form: Crystal
     description: Rough diamonds most often grow as octahedra, plain or twinned, and some come coated in an opaque, gum-like skin. Cunningham says diamonds were long worn simply polished, before faceting brought out their fire; he recommends a six-sided cut for protection and luck, and scrying by candlelight into a faceted stone. Hall describes the cut gem as small, clear, and transparent, and costly.

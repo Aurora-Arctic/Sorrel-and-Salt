@@ -20,6 +20,12 @@ folkNames:
   - Nivara
   - Asian Rice
   - Asian Cultivated Rice
+  - Chaaval
+  - Arisi
+  - Nellu
+  - Vrihi
+  - Dhanya
+  - Annam
 deities:
   - Amaterasu
   - Brigid
@@ -34,6 +40,7 @@ deities:
   - Persephone
   - Bertha
   - Cerridwen
+  - Lakshmi
 categories:
   - Protection
   - Fertility
@@ -54,6 +61,7 @@ categories:
   - Renewal
   - Hex-Breaking
   - Spirituality
+  - Banishing
 references:
   - source: cunningham-herbs
     locator: under "Rice"; p. 266
@@ -100,6 +108,20 @@ references:
       - elements
       - celestialBodies
       - deities
+      - categories
+  - source: krishna-sacred-plants
+    locator: under "Rice"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Rice"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - categories
 variants:
   - form: Seed

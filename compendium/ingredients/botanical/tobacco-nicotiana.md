@@ -18,6 +18,8 @@ folkNames:
   - Taaba
 deities:
   - Yacatecuhtli
+  - Osain
+  - Ogun
 categories:
   - Healing
   - Purification
@@ -57,6 +59,18 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Tobacco"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: cabrera-el-monte
+    locator: under "Tabaco"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Leaf
     description: Cunningham has it burned as incense to purify and smoked to converse with spirits. Kynes sells cut or whole dried leaves, put in a sachet with healing herbs charged at the full moon, or a pinch left on the altar as an offering.

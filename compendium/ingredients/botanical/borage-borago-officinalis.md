@@ -42,6 +42,7 @@ categories:
   - Power
   - Purification
   - Skill
+  - Healing
 references:
   - source: cunningham-herbs
     locator: under "Borage"; p. 266
@@ -89,6 +90,28 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Borage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Borage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Borage"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
       - folkNames
 variants:

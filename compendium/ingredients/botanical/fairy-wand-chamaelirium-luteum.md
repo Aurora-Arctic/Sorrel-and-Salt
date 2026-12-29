@@ -7,6 +7,7 @@ elements:
   - earth
 celestialBodies:
   - Venus
+  - Pluto
 folkNames:
   - False Unicorn Root
   - Blazing Star
@@ -58,6 +59,19 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Unicorn Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Unicorn Root (False)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Root
     references:

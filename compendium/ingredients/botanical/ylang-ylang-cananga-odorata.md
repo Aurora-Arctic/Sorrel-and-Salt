@@ -19,6 +19,8 @@ folkNames:
   - Mokasoi
   - Mokohoi
   - Sampangi
+categories:
+  - Funeral Rites
 references:
   - source: wikipedia-cananga-odorata
     nameBasis: stated
@@ -28,6 +30,13 @@ references:
       - description
       - folkNames
       - colours
+  - source: yronwode-hoodoo-herbs
+    locator: under "Kananga"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Strung into necklaces in the Philippines to adorn religious images, and spread on newlyweds' beds in Indonesia.

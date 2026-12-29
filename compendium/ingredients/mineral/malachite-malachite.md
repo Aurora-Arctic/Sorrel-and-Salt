@@ -100,6 +100,18 @@ references:
       - zodiacSigns
       - colours
       - deities
+  - source: bird-sticks-stones
+    locator: p. 205
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Stone
     description: Hall describes malachite as showing concentric light and dark bands and rosettes, often tumbled or polished, and advises using it only polished.

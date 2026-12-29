@@ -32,6 +32,7 @@ categories:
   - Truth
   - Joy
   - Skill
+  - Memory
 references:
   - source: cunningham-herbs
     locator: under "Eyebright"; p. 266
@@ -76,6 +77,14 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Eyebright"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Herb
     description: The whole herb, gathered in flower and cut just above the root, is the part used. Cunningham brews it into a tea for a clear mind and good memory, lays the infusion on the eyelids with cotton pads, patiently, to bring on clairvoyance, and carries the herb to strengthen psychic powers or to find the truth of a matter. In Austrian folk medicine it was taken as a tea or laid on as a compress for the eyes and the gut.

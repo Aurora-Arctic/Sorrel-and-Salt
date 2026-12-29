@@ -9,6 +9,9 @@ categories:
   - Protection
   - Luck
   - Love
+deities:
+  - Oshun
+  - Obatala
 references:
   - source: wikipedia-black-eyed-pea
     nameBasis: stated
@@ -39,6 +42,12 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: cabrera-el-monte
+    locator: under "Frijol de Carita"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     references:

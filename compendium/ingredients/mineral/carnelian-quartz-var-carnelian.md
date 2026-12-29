@@ -10,6 +10,7 @@ celestialBodies:
   - Mercury
   - Saturn
   - Venus
+  - Mars
 colours:
   - red
   - orange
@@ -123,6 +124,13 @@ references:
       - folkNames
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103; bk. 3, ch. 1, p. 133
+    nameBasis: resolved
+    headedAs: Carnelian
+    resolvedBy: wikipedia-carnelian
+    supports:
+      - celestialBodies
 variants:
   - form: Crystal
     description: 'Hall describes carnelian as she usually meets it: a small, see-through pebble, often smoothed by water or tumbled.'

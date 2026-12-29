@@ -13,6 +13,8 @@ categories:
   - Cleansing
   - Protection
   - Banishing
+deities:
+  - Yemaya
 references:
   - source: wikipedia-cyperus-rotundus
     locator: lead; Description; Uses; taxobox
@@ -26,6 +28,12 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: cabrera-el-monte
+    locator: under "Cebolleta"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Root
     references:

@@ -6,11 +6,23 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Jupiter
 folkNames:
   - Ko
+  - Pundia
+  - Paunda
+  - Gannah
+  - Karumbu
+  - Ikshu
+  - Dhanya Sarkara
+  - Kanda
 categories:
   - Love
   - Lust
+deities:
+  - Ganesha
+  - Krishna
+  - Chango
 references:
   - source: cunningham-herbs
     locator: under "Sugar Cane"
@@ -29,6 +41,25 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: krishna-sacred-plants
+    locator: under "Sugarcane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Sugar Cane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: cabrera-el-monte
+    locator: under "Caña de Azucar"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Stem
     description: Wikipedia describes the stalks as jointed, up to about five metres tall, with sugary sap in a fibrous pith. Cunningham has a piece chewed while thinking of a loved one.

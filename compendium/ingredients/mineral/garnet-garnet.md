@@ -7,6 +7,7 @@ elements:
 celestialBodies:
   - Mars
   - Pluto
+  - Sun
 colours:
   - red
   - pink
@@ -114,6 +115,12 @@ references:
       - celestialBodies
       - zodiacSigns
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Crystal
     description: Hall describes garnet as see-through or semi-clear crystals, usually small cut stones, or as bigger opaque lumps. She advises wearing it touching the skin, at the earlobe, on a finger, or over the heart, and passes on the claim that square-cut garnets bring success in business.

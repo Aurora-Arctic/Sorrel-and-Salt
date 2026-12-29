@@ -7,6 +7,7 @@ elements:
 celestialBodies:
   - Jupiter
   - Mercury
+  - Venus
 zodiacSigns:
   - Aries
   - Cancer
@@ -68,6 +69,20 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Wood Betony"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Betony (Wood)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Herb
     description: Cunningham has the herb burned, grown near the home, and scattered by doors, and Kynes sells cut dried leaves and stems. Wikipedia says the Welsh Myddfai prescription hangs the leaves around the neck.

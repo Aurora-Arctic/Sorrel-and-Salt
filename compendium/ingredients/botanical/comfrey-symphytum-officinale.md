@@ -109,6 +109,20 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Comfrey"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Comfrey"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Root
     description: The root is used in money spells, and small pieces of dried root are burned to give extra force to spells that banish or bind. It is sold in pieces or powdered.

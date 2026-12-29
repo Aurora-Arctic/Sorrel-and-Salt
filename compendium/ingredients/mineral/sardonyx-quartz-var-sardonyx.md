@@ -38,6 +38,9 @@ categories:
   - Skill
   - Challenges
   - Fertility
+  - Chastity
+  - Success
+  - Beauty
 zodiacSigns:
   - Aries
   - Leo
@@ -96,6 +99,13 @@ references:
       - colours
       - folkNames
       - deities
+      - categories
+  - source: lecouteux-lapidary
+    locator: under "Sardonyx"
+    nameBasis: resolved
+    headedAs: Sardonyx
+    resolvedBy: wikipedia-onyx
+    supports:
       - categories
 variants:
   - form: Crystal

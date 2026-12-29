@@ -42,6 +42,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Cunningham has the leaves burned for future riches and made into talismans for courage and strength. The American Herbal Products Association covers the fully fermented leaf and stem as black tea, and the unfermented leaf and stem as green tea.

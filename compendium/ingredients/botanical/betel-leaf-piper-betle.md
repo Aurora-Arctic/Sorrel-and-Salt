@@ -8,10 +8,19 @@ folkNames:
   - Betel Vine
   - Paan
   - Vettila
+  - Vetrialai
+  - Tambuli
+  - Tambulavali
+  - Nagini
+  - Nagavalli
 categories:
   - Prosperity
   - Banishing
   - Warding
+  - Wealth
+deities:
+  - Lakshmi
+  - Hanuman
 references:
   - source: wikipedia-betel
     locator: lead; the paragraph on health effects; the paragraph on offerings
@@ -33,6 +42,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Betel Vine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     safetyNotes: Betel quid, in which the leaf wraps areca nut, is carcinogenic.

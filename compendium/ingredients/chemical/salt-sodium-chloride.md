@@ -18,6 +18,8 @@ folkNames:
   - Table salt
   - Rock salt
   - Halite
+  - Sea Salt
+  - Kosher Salt
 deities:
   - Aphrodite
 categories:
@@ -90,6 +92,13 @@ references:
       - colours
       - folkNames
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Salt"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Salt
     references:

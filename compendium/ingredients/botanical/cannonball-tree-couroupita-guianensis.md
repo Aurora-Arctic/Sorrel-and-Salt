@@ -4,8 +4,18 @@ nomenclature: botanical
 canonicalName: Couroupita guianensis
 folkNames:
   - Cannonball
+  - Shiv ling
+  - Shiv kamal
+  - Kailaspati
+  - Nag ling
+  - Nagalingam
+  - Naga pushpam
 deities:
   - Shiva
+categories:
+  - Prosperity
+  - Joy
+  - Blessing
 references:
   - source: wikipedia-couroupita-guianensis
     locator: lead; religious significance paragraph
@@ -15,6 +25,14 @@ references:
       - description
       - folkNames
       - deities
+  - source: krishna-sacred-plants
+    locator: under "Cannonball"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Fruit
     references:

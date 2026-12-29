@@ -8,12 +8,15 @@ elements:
   - earth
 celestialBodies:
   - Mercury
+  - Venus
 zodiacSigns:
   - Sagittarius
+  - Taurus
 folkNames:
   - Shamrock
   - Broad Clover
   - Purple Trefoil
+  - Trefoil
 deities:
   - Gwydion
 categories:
@@ -27,6 +30,8 @@ categories:
   - Banishing
   - Luck
   - Hex-Breaking
+  - Healing
+  - Consecration
 references:
   - source: cunningham-herbs
     locator: under "Clover", sub-heading "RED CLOVER"; p. 266
@@ -56,6 +61,22 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Clover, Four-Leafed"; under "Clover, Red"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Clover"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Flower
     description: Kynes sells cut dried red clover flowers and a flower essence, and makes a crown of flowers to wear to attract love.

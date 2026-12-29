@@ -24,6 +24,8 @@ folkNames:
   - Thunder Plant
   - Common Houseleek
   - Hen and Chicks
+  - Ayegreen
+  - Donnersbart
 deities:
   - Jupiter
   - Thor
@@ -34,6 +36,7 @@ categories:
   - Luck
   - Family
   - Home Blessing
+  - Prosperity
 references:
   - source: cunningham-herbs
     locator: under "Houseleek"
@@ -65,6 +68,16 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Houseleek"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
 variants:
   - form: Whole
     description: Cunningham grows the whole plant on the roof for good luck and protection from lightning, and wears it fresh as a love herb. Kynes keeps it as a houseplant by the front door.

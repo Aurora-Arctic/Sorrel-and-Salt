@@ -26,6 +26,12 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Ginger (Wild)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: The long rhizomes were used as a seasoning and as a medicinal herb, and also as a charm.

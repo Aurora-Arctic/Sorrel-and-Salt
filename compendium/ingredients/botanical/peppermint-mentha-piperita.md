@@ -53,6 +53,7 @@ categories:
   - Release
   - Skill
   - Prophecy
+  - Prophetic Dreams
 references:
   - source: cunningham-herbs
     locator: under "Peppermint"
@@ -97,6 +98,20 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Peppermint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Cunningham has fresh leaves rubbed on the head, kept on the altar, put under the pillow, rubbed on walls and floors, and kept in the wallet for money. Kynes sells fresh and cut, dried leaves.

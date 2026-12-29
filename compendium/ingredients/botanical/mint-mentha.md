@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Mercury
   - Venus
+  - Jupiter
 folkNames:
   - Garden Mint
   - Brandy Mint
@@ -16,6 +17,8 @@ deities:
   - Hecate
   - Pluto
   - Zeus
+  - Hades
+  - Yemaya
 categories:
   - Healing
   - Lust
@@ -45,6 +48,10 @@ categories:
   - Prophecy
   - Security
   - Relationships
+  - Success
+  - Home Blessing
+  - Memory
+  - Peace
 zodiacSigns:
   - Aquarius
   - Aries
@@ -79,6 +86,33 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Mints"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Mint"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Yerba Buena"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Leaf
     description: Cunningham says the fresh leaves rubbed against the head are said to relieve headaches, that leaves are placed in a wallet or purse for money, and that fresh sprigs are used to sprinkle salt water to rid a place of evil. Wikipedia describes the leaves as opposite, oblong to lanceolate, often downy, with a serrated margin.

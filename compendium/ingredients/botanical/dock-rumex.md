@@ -17,6 +17,7 @@ categories:
   - Protection
   - Wealth
   - Hex-Breaking
+  - Business
 references:
   - source: wikipedia-rumex
     nameBasis: stated
@@ -58,6 +59,12 @@ references:
       - nomenclature
       - celestialBodies
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Yellow Dock"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     safetyNotes: The root of yellow dock and broad-leaf dock is 12 to 20% tannin and holds small amounts of anthraquinone glycosides, but its laxative effect is mild at most.

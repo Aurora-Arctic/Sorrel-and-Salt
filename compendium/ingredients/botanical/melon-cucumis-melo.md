@@ -7,6 +7,8 @@ folkNames:
   - Musk Melon
   - True Melon
   - Muskmelon
+deities:
+  - Oshun
 references:
   - source: grieve-melons
     locator: under "MELON, COMMON"
@@ -22,6 +24,12 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Melon de Castilla"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Fruit
     description: Wikipedia says the fruit is a pepo, with sweet or bland flesh and a smooth, ribbed, wrinkled, or netted rind, and that the species has been developed into many cultivated varieties. Grieve says the fruit varies in size from that of an olive to that of a gourd.

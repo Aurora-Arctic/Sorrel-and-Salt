@@ -15,6 +15,10 @@ folkNames:
   - Common Melilot
 categories:
   - Protection
+  - Strength
+  - Emotions
+celestialBodies:
+  - Mercury
 references:
   - source: grieve-melilot
     nameBasis: stated
@@ -33,6 +37,14 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: beyerl-compendium
+    locator: under "Melilot"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
 variants:
   - form: Herb
     description: Grieve says the whole herb is used dried, the flowering shoots gathered in May, with coumarin as its only important constituent. She calls it aromatic, emollient, and carminative, an old country plaster or fomentation for abdominal and rheumatic pains, also laid among linen and with furs to deter moths.

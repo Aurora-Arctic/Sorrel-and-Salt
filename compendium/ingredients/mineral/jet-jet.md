@@ -94,6 +94,12 @@ references:
       - folkNames
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 103
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Stone
     references:

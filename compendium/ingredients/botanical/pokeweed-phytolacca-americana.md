@@ -29,6 +29,7 @@ categories:
   - Hex-Breaking
   - Spirit Work
   - Negativity
+  - Banishing
 references:
   - source: cunningham-herbs
     locator: under "Poke"
@@ -74,6 +75,12 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Poke"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Kynes sells cut, dried root and has a small pouch of it carried to bolster courage. Cunningham has it used at the new Moon to break hexes. The American Herbal Products Association lists the root as its part and records poisonings from it.

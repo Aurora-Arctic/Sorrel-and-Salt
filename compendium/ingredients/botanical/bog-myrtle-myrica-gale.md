@@ -29,6 +29,7 @@ categories:
   - Determination
   - Relationships
   - Adaptability
+  - Hex-Breaking
 references:
   - source: kynes-plants
     locator: under "Bog Myrtle"
@@ -49,6 +50,18 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Bayberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Bog myrtle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells cut, dried leaves, and has a pinch burned in protection spells.

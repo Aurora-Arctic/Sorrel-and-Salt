@@ -5,6 +5,8 @@ canonicalName: Garcinia mangostana
 folkNames:
   - Mangostan
   - Purple Mangosteen
+celestialBodies:
+  - Jupiter
 references:
   - source: wikipedia-mangosteen
     nameBasis: stated
@@ -13,6 +15,12 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Mangosteen"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Fruit
     description: The edible flesh is sweet and tangy. Dried fruits are shipped to Singapore to be processed for medical uses, including dysentery and skin disorders, though there is no reliable evidence that they work.

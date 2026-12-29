@@ -47,6 +47,13 @@ references:
       - folkNames
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Oxalis"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells cut, dried leaves, has a leaf carried for luck and a leaf in the shoe to see faeries, and has leaflets laid on the altar for the triple goddesses.

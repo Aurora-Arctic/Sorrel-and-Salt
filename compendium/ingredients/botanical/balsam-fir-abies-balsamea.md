@@ -27,6 +27,8 @@ categories:
   - Prosperity
   - Reconciliation
   - Relationships
+  - Warding
+  - Friendship
 folkNames:
   - Balm of Gilead Fir
 elements:
@@ -76,6 +78,12 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Balm of Gilead Buds"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Resin
     description: The resin is made into Canada balsam. It was traditionally a cold remedy and a glue for lenses and microscope mounts.

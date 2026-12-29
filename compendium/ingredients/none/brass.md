@@ -17,6 +17,7 @@ categories:
   - Negativity
   - Reversal
   - Security
+  - Love
 substitutes:
   - identity: gold
 zodiacSigns:
@@ -53,6 +54,10 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 13
+    supports:
       - categories
 variants:
   - form: Metal

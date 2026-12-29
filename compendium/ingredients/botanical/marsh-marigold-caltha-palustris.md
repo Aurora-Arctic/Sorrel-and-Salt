@@ -46,6 +46,7 @@ folkNames:
   - Marybuds
   - Publicans-and-Sinners
   - American Cowslip
+  - Cowslip
 categories:
   - Clarity
   - Healing
@@ -63,6 +64,7 @@ categories:
   - Beauty
   - Trust
   - Youth
+  - Consecration
 zodiacSigns:
   - Aries
 deities:
@@ -100,6 +102,14 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Marsh Marigold"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
       - folkNames
 variants:

@@ -6,6 +6,10 @@ folkNames:
   - 'Green Amaranth'
   - 'Ewe Tete'
   - 'Tanduliya'
+deities:
+  - Obatala
+categories:
+  - Cleansing
 references:
   - source: wikipedia-amaranthus-viridis
     nameBasis: stated
@@ -14,6 +18,13 @@ references:
       - nomenclature
       - description
       - folkNames
+  - source: cabrera-el-monte
+    locator: under "Bledo"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Leaf
     references:

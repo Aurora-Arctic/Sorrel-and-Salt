@@ -9,6 +9,7 @@ celestialBodies:
   - Mars
   - Pluto
   - Venus
+  - Jupiter
 zodiacSigns:
   - Aries
   - Leo
@@ -27,12 +28,17 @@ folkNames:
   - French Basil
   - Great Basil
   - Bacia-Nicola
+  - Little-love
+  - Kiss-me-Nicholas
 deities:
   - Vishnu
   - Erzulie
   - Krishna
   - Lakshmi
   - Venus
+  - Obatala
+  - Ogun
+  - Yemaya
 categories:
   - Love
   - Wealth
@@ -52,6 +58,11 @@ categories:
   - Negativity
   - Hex-Breaking
   - Banishing
+  - Family
+  - Friendship
+  - Cleansing
+  - Warding
+  - Purification
 references:
   - source: cunningham-herbs
     locator: under "Basil"; p. 266
@@ -126,6 +137,35 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Basil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Basil"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Albahaca"; under "Albahaca Anisada"; under "Albahaca Morada"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Leaf
     references:

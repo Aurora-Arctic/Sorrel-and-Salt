@@ -4,6 +4,11 @@ nomenclature: unknown
 categories:
   - Protection
   - Luck
+  - Banishing
+  - Rain Magic
+  - Courage
+zodiacSigns:
+  - Gemini
 references:
   - source: wikipedia-bezoar
     supports:
@@ -13,6 +18,15 @@ references:
   - source: kunz-1915-magic-of-jewels-and-charms
     locator: pp. 208, 212, 214
     supports:
+      - categories
+  - source: strickmann-chinese-magical-medicine
+    locator: p. 185; p. 186
+    supports:
+      - categories
+  - source: lecouteux-lapidary
+    locator: under "Bezoar"
+    supports:
+      - zodiacSigns
       - categories
 variants:
   - form: Curio

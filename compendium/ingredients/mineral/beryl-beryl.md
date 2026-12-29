@@ -22,6 +22,7 @@ deities:
   - Poseidon
   - Neptune
   - Tiamat
+  - Isis
 categories:
   - Psychic Work
   - Healing
@@ -101,6 +102,14 @@ references:
       - celestialBodies
       - zodiacSigns
       - colours
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 223; p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
 variants:

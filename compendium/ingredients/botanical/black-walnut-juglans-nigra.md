@@ -81,6 +81,13 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Walnuts"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
 variants:
   - form: Nut
     description: 'The kernels are rich in fat and protein and go into ice cream, cakes, biscuits, fudge, and pies, especially around the autumn holidays. Getting them out is hard work: the husk is often stripped by rolling the nuts underfoot on a driveway, and the thick, ridged shell is too tough for an ordinary nutcracker. The shells are used as an abrasive.'

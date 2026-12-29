@@ -37,6 +37,8 @@ categories:
   - Release
   - Negativity
   - Energy
+  - Cleansing
+  - Uncrossing
 references:
   - source: cunningham-herbs
     locator: under "Burdock"
@@ -86,6 +88,12 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Burdock"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     description: Cunningham has roots gathered in the waning Moon, dried, cut small, and strung on red thread to wear for protection. Kynes sells cut, dried root and root powder.

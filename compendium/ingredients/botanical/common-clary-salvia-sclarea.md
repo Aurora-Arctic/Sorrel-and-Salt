@@ -15,6 +15,11 @@ folkNames:
   - Eyebright
   - Muscatel Sage
   - Muskateller Salbei
+  - Clary
+categories:
+  - Protection
+  - Meditation
+  - Healing
 references:
   - source: grieve-clary-common
     nameBasis: stated
@@ -41,6 +46,14 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Clary"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Herb

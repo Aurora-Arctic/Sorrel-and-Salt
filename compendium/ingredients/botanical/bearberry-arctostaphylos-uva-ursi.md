@@ -38,6 +38,10 @@ categories:
   - Spirituality
   - Awareness
   - Spirit Work
+  - Healing
+  - Ancestor Work
+  - Divination
+  - Prophecy
 references:
   - source: cunningham-herbs
     locator: under "Uva Ursa" (Arctostaphylos uva-ursi); p. 266
@@ -84,6 +88,27 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Bearberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 247
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Uva Ursi"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Leaf
     references:

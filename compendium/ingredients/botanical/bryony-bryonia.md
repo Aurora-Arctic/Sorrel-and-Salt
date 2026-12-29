@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Mars
   - Mercury
+  - Saturn
 zodiacSigns:
   - Capricorn
   - Leo
@@ -51,6 +52,18 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Bryony (White)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+  - source: harrington-treadwells-plant-magic
+    locator: under "Bryony, white"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Root
     description: Kynes sells cut, dried root, and has it kept with financial papers, worn polished as a talisman, or buried under the front steps.

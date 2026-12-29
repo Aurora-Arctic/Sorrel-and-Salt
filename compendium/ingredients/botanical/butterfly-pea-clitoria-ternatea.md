@@ -12,9 +12,14 @@ folkNames:
   - Cordofan Pea
   - Darwin Pea
   - Aparajita
+  - Aparajit
+  - Sangu pushpam
 categories:
   - Protection
   - Luck
+deities:
+  - Vishnu
+  - Durga
 references:
   - source: wikipedia-clitoria-ternatea
     locator: lead; description and chemistry paragraphs
@@ -29,6 +34,13 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Butterfly Pea"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Flower
     references:

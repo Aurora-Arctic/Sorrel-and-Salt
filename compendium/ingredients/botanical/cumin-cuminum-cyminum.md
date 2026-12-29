@@ -20,6 +20,7 @@ folkNames:
   - Green Cumin
   - Roman Caraway
   - White Cumin
+  - Comino
 categories:
   - Protection
   - Fidelity
@@ -36,6 +37,9 @@ categories:
   - Home Blessing
   - Transformation
   - Emotions
+  - Luck
+  - Prosperity
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Cumin"; p. 266
@@ -81,6 +85,21 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cumin"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Cumin"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Seed
     references:

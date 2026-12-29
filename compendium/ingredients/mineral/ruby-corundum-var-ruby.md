@@ -116,6 +116,15 @@ references:
       - colours
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 5, p. 88; bk. 3, ch. 1, p. 133; bk. 3, ch. 2, p. 137
+    nameBasis: resolved
+    headedAs: Ruby
+    resolvedBy: wikipedia-ruby
+    supports:
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Crystal
     description: Hall describes ruby as bright and see-through once polished but opaque in the rough, found as small faceted crystals or as bigger cloudy lumps; rough stones are easy to come by, while polished gems cost a great deal. Cunningham likewise says that cheap, low-grade rubies that are not of gem quality serve perfectly well in magic.

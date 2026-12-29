@@ -25,6 +25,8 @@ folkNames:
   - Sword Lily
   - Flag Lily
   - Yellow Water Flag
+  - Daggers
+  - Jacob's Sword
 categories:
   - Communication
   - Healing
@@ -83,6 +85,14 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Iris (Yellow)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
       - folkNames
 variants:

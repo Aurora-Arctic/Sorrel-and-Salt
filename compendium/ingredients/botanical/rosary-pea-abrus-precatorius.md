@@ -25,6 +25,7 @@ folkNames:
   - Gulaganji
   - Kundumani
   - Weather Plant
+  - Jequirity Bean
 deities:
   - Vishnu
   - Krishna
@@ -43,6 +44,17 @@ references:
       - safetyNotes
       - toxic
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Beans and Peas"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Peonia"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Seed
     safetyNotes: One well-chewed seed can be fatal. The seeds contain abrin.

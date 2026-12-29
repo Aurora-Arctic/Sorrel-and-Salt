@@ -10,6 +10,7 @@ celestialBodies:
   - Mars
   - Jupiter
   - Saturn
+  - Sun
 zodiacSigns:
   - Aquarius
   - Cancer
@@ -40,6 +41,7 @@ deities:
   - Poseidon
   - Rhea
   - Vulcan
+  - Chango
 categories:
   - Healing
   - Fertility
@@ -85,6 +87,11 @@ categories:
   - Trust
   - Truth
   - Wisdom
+  - Cleansing
+  - Warding
+  - Funeral Rites
+  - Sex
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Pine"
@@ -121,6 +128,27 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Pine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Pine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Pino"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - deities
       - categories
 variants:

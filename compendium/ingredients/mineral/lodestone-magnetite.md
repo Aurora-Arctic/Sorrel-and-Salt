@@ -113,6 +113,18 @@ references:
       - colours
       - deities
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lodestone"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 14; p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Stone
     description: Hall describes magnetite as dark and grainy, magnetic, an iron ore.

@@ -128,6 +128,12 @@ references:
       - folkNames
       - deities
       - categories
+  - source: bird-sticks-stones
+    locator: p. 121; p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Crystal
     description: Hall describes turquoise as opaque, often veined, found in all sizes and often polished. Wikipedia says it almost never forms single crystals and is usually cryptocrystalline (too fine-grained to show separate crystals) and massive.

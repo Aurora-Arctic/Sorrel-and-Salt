@@ -6,6 +6,8 @@ elements:
   - fire
 celestialBodies:
   - Mercury
+  - Saturn
+  - Uranus
 folkNames:
   - Linseed
   - Linaza
@@ -44,6 +46,11 @@ categories:
   - Secrets
   - Skill
   - Power
+  - Warding
+  - Consecration
+  - Grounding
+  - Banishing
+  - Blessing
 references:
   - source: cunningham-herbs
     locator: under "Flax"
@@ -98,6 +105,21 @@ references:
     supports:
       - canonicalName
       - elements
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Flax"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Flax"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - celestialBodies
       - deities
       - categories

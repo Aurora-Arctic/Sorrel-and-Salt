@@ -22,6 +22,10 @@ folkNames:
   - Indian Nut
   - Tree of Life
   - Coconut Palm
+  - Nariyal
+  - Thennai
+  - Narikela
+  - Shriphala
 deities:
   - Hina
   - Kali
@@ -40,6 +44,8 @@ deities:
   - Ishtar
   - Isis
   - Sarasvati
+  - Ganesha
+  - Varuna
 categories:
   - Purification
   - Protection
@@ -62,6 +68,8 @@ categories:
   - Strength
   - Courage
   - Luck
+  - Warding
+  - Funeral Rites
 references:
   - source: cunningham-herbs
     locator: under "Coconut"
@@ -109,6 +117,21 @@ references:
       - deities
       - categories
       - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Coconut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Coconut"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Fruit
     references:

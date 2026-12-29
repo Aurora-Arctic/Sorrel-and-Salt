@@ -44,6 +44,7 @@ categories:
   - Relationships
   - Secrets
   - Spirit Work
+  - Cleansing
 references:
   - source: cunningham-herbs
     locator: under "Lemon"; p. 266
@@ -80,6 +81,12 @@ references:
     supports:
       - canonicalName
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lemon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Fruit
     description: The yellow fruit, used above all for its sour juice. Cunningham mixes the juice with water to cleanse second-hand magical objects, and adds it to a full-moon bath. Cunningham hangs an unripe lemon stuck with coloured pins in the home for blessings, and lets a lemon serve as a poppet. Kynes sets three wheels of sliced lemon on the altar as the full, waxing, and waning moon for esbat rites.

@@ -48,6 +48,12 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Adam and Eve Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Root
     references:

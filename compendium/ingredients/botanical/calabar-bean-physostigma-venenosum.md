@@ -7,6 +7,8 @@ toxic: true
 folkNames:
   - 'Ordeal Bean'
   - 'E-ser-e'
+celestialBodies:
+  - Saturn
 references:
   - source: wikipedia-physostigma-venenosum
     nameBasis: stated
@@ -17,6 +19,12 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: beyerl-compendium
+    locator: under "Calabar Bean"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Seed
     references:

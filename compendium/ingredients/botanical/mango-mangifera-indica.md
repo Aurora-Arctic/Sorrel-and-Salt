@@ -6,6 +6,23 @@ safetyNotes: 'The article says urushiols in the fruit peel can trigger contact d
 categories:
   - Protection
   - Love
+  - Prosperity
+  - Wealth
+  - Luck
+  - Funeral Rites
+celestialBodies:
+  - Moon
+deities:
+  - Parvati
+  - Lakshmi
+  - Shiva
+  - Buddha
+  - Oshun
+folkNames:
+  - Aam
+  - Maa
+  - Maangaay
+  - Amra
 references:
   - source: wikipedia-mangifera-indica
     nameBasis: stated
@@ -33,6 +50,21 @@ references:
     resolvedBy: wikipedia-mango
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Mango"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Mango"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Whole
     references:

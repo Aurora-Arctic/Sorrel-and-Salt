@@ -7,6 +7,7 @@ elements:
   - water
 celestialBodies:
   - Venus
+  - Moon
 zodiacSigns:
   - Cancer
   - Libra
@@ -33,6 +34,8 @@ deities:
   - Harpocrates
   - Holle
   - Angus
+  - Bacchus
+  - Dionysus
 categories:
   - Love
   - Psychic Work
@@ -133,6 +136,27 @@ references:
     supports:
       - canonicalName
       - elements
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Rose"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 178
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Rose"
+    nameBasis: stated
+    supports:
+      - canonicalName
       - celestialBodies
       - zodiacSigns
       - deities

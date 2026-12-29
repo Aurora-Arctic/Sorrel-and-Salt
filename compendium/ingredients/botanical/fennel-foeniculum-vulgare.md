@@ -49,6 +49,7 @@ categories:
   - Longevity
   - Wealth
   - Prophecy
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Fennel"; p. 266
@@ -116,6 +117,31 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Fennel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Fennel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Fennel"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Hinojo"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Seed
     description: What is sold as fennel seed is the dry, grooved fruit, four to ten millimetres long. Cunningham carries the seeds to ward off evil spirits. Kynes lays them in a circle on the altar to strengthen divination, and keeps a pinch in a small pouch in times of change for courage and a sense of security. In India the seeds are chewed after meals to sweeten the breath.

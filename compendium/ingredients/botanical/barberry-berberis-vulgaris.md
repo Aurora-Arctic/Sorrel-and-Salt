@@ -64,6 +64,12 @@ references:
       - canonicalName
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Barberry"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
 variants:
   - form: Root
     references:

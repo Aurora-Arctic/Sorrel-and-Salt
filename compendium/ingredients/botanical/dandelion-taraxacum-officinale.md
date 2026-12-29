@@ -13,6 +13,7 @@ zodiacSigns:
   - Aries
   - Libra
   - Taurus
+  - Sagittarius
 folkNames:
   - Blowball
   - Cankerwort
@@ -135,6 +136,15 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Dandelion"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Root
     description: Cunningham dries, roasts, and grinds the root like coffee for a tea that promotes psychic powers, and sets the steaming cup beside the bed to call spirits. Kynes dries the root of a small plant and burns it in honour of Hecate, or carries it as an amulet. Roasted and ground, it has long served as a coffee substitute.

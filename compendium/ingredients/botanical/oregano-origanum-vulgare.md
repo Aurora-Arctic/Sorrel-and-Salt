@@ -17,6 +17,8 @@ zodiacSigns:
 deities:
   - Aphrodite
   - Venus
+  - Jupiter
+  - Thor
 categories:
   - Healing
   - Love
@@ -38,6 +40,7 @@ categories:
   - Memory
   - Relationships
   - Sleep
+  - Warding
 folkNames:
   - Wild Marjoram
   - Mountain Mint
@@ -75,6 +78,21 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Oregano"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Marjoram (Wild)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells fresh leaves and stems and cut dried leaves. The AHPA handbook lists leaf as the part it covers.

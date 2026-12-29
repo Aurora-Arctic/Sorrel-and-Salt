@@ -4,6 +4,7 @@ nomenclature: botanical
 canonicalName: Lysimachia nummularia
 celestialBodies:
   - Venus
+  - Jupiter
 folkNames:
   - Creeping Jenny
   - Creeping Joan
@@ -15,6 +16,8 @@ folkNames:
   - Meadow Runagates
   - Strings of Sovereigns
   - Serpentaria
+categories:
+  - Focus
 references:
   - source: grieve-moneywort
     nameBasis: stated
@@ -35,6 +38,13 @@ references:
     resolvedBy: grieve-moneywort
     supports:
       - celestialBodies
+  - source: beyerl-compendium
+    locator: under "Moneywort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Grieve says the whole herb is used, dried or fresh, collected in June. She says the bruised fresh leaves were in popular use on wounds and old sores, and a decoction of the fresh herb was drunk in wine or water and used as a wash, with an ointment also made for wounds.

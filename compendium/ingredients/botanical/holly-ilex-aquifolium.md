@@ -71,6 +71,7 @@ categories:
   - Sleep
   - Strength
   - Relationships
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Holly"
@@ -114,6 +115,25 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Holly"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 205
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Holly"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Cunningham gathers nine holly leaves, preferably from a smooth-leaved plant, for a dream charm under the pillow. Kynes tucks a leaf into a purse or wallet for luck, and puts three leaves under the front door mat to raise defence around the home.

@@ -16,6 +16,7 @@ folkNames:
   - Garden Violet
 deities:
   - Venus
+  - Zeus
 categories:
   - Protection
   - Love
@@ -24,6 +25,10 @@ categories:
   - Healing
   - Luck
   - Manifestation
+  - Funeral Rites
+  - Grief Work
+  - Inspiration
+  - Beauty
 references:
   - source: cunningham-herbs
     locator: under "Violet"
@@ -44,6 +49,20 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Violet"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Violets"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Flower
     description: Cunningham has the flowers carried for protection and a change of luck, and mixed with lavender as a love stimulant. Wikipedia says the flowers are edible and used in fragrances and in a French syrup.

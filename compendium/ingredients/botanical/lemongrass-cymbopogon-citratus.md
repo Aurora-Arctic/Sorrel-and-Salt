@@ -42,6 +42,8 @@ categories:
   - Sexuality
   - Spirit Work
   - Snake Repelling
+  - Warding
+  - Love
 references:
   - source: cunningham-herbs
     locator: under "Lemongrass" (Cymbopogon citratus); p. 266
@@ -85,6 +87,12 @@ references:
       - canonicalName
       - description
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Lemon Grass"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Herb
     references:

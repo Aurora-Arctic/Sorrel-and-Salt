@@ -114,6 +114,13 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Blue Flag"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Root
     description: Cunningham has the root carried for financial gain and placed in cash registers. Kynes sells cut, dried root under the iris heading. The American Herbal Products Association lists the rhizome and root as the parts it covers.

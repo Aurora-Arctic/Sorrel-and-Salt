@@ -18,6 +18,9 @@ folkNames:
   - Common Ginger
   - Ginger Root
   - True Ginger
+  - Jamaica Ginger
+  - Jake Root
+  - White Ginger
 categories:
   - Love
   - Success
@@ -45,6 +48,7 @@ categories:
   - Lust
   - Power
   - Release
+  - Meditation
 references:
   - source: cunningham-herbs
     locator: under "Ginger"; p. 266
@@ -95,6 +99,20 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Ginger"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Root

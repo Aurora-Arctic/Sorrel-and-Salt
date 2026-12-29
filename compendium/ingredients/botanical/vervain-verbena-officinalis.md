@@ -14,6 +14,8 @@ zodiacSigns:
   - Capricorn
   - Gemini
   - Sagittarius
+  - Virgo
+  - Libra
 folkNames:
   - Brittanica
   - Enchanter's Plant
@@ -35,6 +37,7 @@ folkNames:
   - Wizard's Herb
   - Common Vervain
   - Common Verbena
+  - Herba Veneris
 deities:
   - Mars
   - Venus
@@ -53,6 +56,8 @@ deities:
   - Mercury
   - Persephone
   - Zeus
+  - Medea
+  - Yemaya
 categories:
   - Love
   - Protection
@@ -93,6 +98,10 @@ categories:
   - Release
   - Success
   - Relationships
+  - Reversal
+  - Home Blessing
+  - Attraction
+  - Skill
 references:
   - source: cunningham-herbs
     locator: under "Vervain"
@@ -143,6 +152,35 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Verbena"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Vervain"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: cabrera-el-monte
+    locator: under "Verbena"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Herb
     description: Cunningham has any part of the plant carried as an amulet, a crown of it worn while invoking spirits, and the infusion sprinkled around the premises. Kynes sells cut leaves and stems. The American Herbal Products Association lists the herb as the part it covers, and Wikipedia says the herb is taken as a tea.

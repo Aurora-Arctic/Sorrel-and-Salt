@@ -56,6 +56,8 @@ categories:
   - Prosperity
   - Reconciliation
   - Relationships
+  - Nightmare Protection
+  - Warding
 references:
   - source: kynes-plants
     locator: under "Fir"
@@ -89,6 +91,13 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Fir"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Leaf

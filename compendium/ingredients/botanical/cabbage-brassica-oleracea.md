@@ -14,6 +14,8 @@ folkNames:
   - Colewort
   - Purple Cabbage
   - Dutch Cabbage
+  - Collards
+  - Collard Greens
 categories:
   - Fertility
   - Luck
@@ -45,6 +47,13 @@ references:
     supports:
       - canonicalName
       - nomenclature
+  - source: yronwode-hoodoo-herbs
+    locator: under "Collards"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Whole
     description: Kynes uses fresh heads, with leaves wrapped around a paper in a fertility spell. Cunningham has a cabbage planted in the garden after a marriage.

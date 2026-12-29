@@ -57,6 +57,9 @@ categories:
   - Strength
   - Relationships
   - Wisdom
+  - Uncrossing
+  - Legal Matters
+  - Warding
 references:
   - source: wikipedia-dill
     nameBasis: stated
@@ -122,6 +125,19 @@ references:
       - zodiacSigns
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Dill"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Dill"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     references:

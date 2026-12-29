@@ -38,6 +38,10 @@ categories:
   - Grounding
   - Manifestation
   - Truth
+  - Business
+  - Gambling
+  - Attraction
+  - Love
 zodiacSigns:
   - Taurus
 references:
@@ -88,6 +92,20 @@ references:
       - colours
       - folkNames
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Pyrite"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 14; p. 132
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
 variants:
   - form: Crystal
     references:

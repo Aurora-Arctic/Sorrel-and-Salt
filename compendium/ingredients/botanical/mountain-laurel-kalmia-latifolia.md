@@ -9,6 +9,11 @@ folkNames:
   - Calico Bush
   - Spoon Wood
   - Ivybush
+celestialBodies:
+  - Mars
+  - Saturn
+categories:
+  - Funeral Rites
 references:
   - source: grieve-laurel-mountain
     nameBasis: stated
@@ -31,6 +36,13 @@ references:
     supports:
       - description
       - toxic
+  - source: beyerl-compendium
+    locator: under "Laurel (Mountain)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Grieve gives the leaves as the part used and the official part. She says the powdered leaves were used as a local remedy for some skin diseases, and that great care should be exercised in their use. Her page is headed "POISON!".

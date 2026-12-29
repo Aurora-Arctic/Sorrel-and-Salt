@@ -18,6 +18,7 @@ folkNames:
   - Red Puccoon
   - Indian Paint
   - Redroot
+  - He Root
 categories:
   - Love
   - Protection
@@ -30,6 +31,7 @@ categories:
   - Strength
   - Negativity
   - Family
+  - Sex
 references:
   - source: cunningham-herbs
     locator: under "Bloodroot"
@@ -78,6 +80,19 @@ references:
       - canonicalName
       - elements
       - celestialBodies
+      - categories
+      - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Blood Root"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 248
+    nameBasis: stated
+    supports:
+      - canonicalName
       - categories
       - folkNames
 variants:

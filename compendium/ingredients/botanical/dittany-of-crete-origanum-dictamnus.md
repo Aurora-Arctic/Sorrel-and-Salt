@@ -70,6 +70,12 @@ references:
       - celestialBodies
       - deities
       - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Dittany of Crete"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Kynes sells the leaves cut and dried, and burns a pinch of them as incense when working with spirits.

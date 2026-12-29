@@ -7,6 +7,8 @@ elements:
   - fire
 celestialBodies:
   - Mars
+  - Moon
+  - Jupiter
 folkNames:
   - Marian Thistle
   - Lady Thistle
@@ -17,6 +19,8 @@ folkNames:
   - Mediterranean Milk Thistle
   - Variegated Thistle
   - Scotch Thistle
+  - Our Lady's Thistle
+  - St Mary's thistle
 categories:
   - Protection
   - Manifestation
@@ -27,6 +31,7 @@ categories:
   - Challenges
   - Spirit Work
   - Nightmare Protection
+  - Healing
 references:
   - source: cunningham-herbs
     locator: under "Thistle, Milk" (Silybum marianum); p. 266
@@ -64,6 +69,21 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Thistle (Milk)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Milk thistle"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
       - folkNames
 variants:
   - form: Seed

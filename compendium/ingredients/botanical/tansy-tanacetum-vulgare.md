@@ -65,6 +65,13 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: beyerl-compendium
+    locator: under "Tansy"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Kynes sells the cut dried leaves, and the American Herbal Products Association names the herb as the part it covers.

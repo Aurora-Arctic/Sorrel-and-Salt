@@ -109,6 +109,13 @@ references:
       - colours
       - deities
       - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 2, ch. 10, p. 104; bk. 3, ch. 1, p. 132
+    nameBasis: resolved
+    headedAs: Onyx
+    resolvedBy: wikipedia-onyx
+    supports:
+      - celestialBodies
 variants:
   - form: Crystal
     description: Hall describes onyx as banded and marble-like, found in every size and often polished.

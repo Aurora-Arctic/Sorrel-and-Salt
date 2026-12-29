@@ -62,6 +62,9 @@ categories:
   - Sex
   - Sexuality
   - Family
+  - Harmony
+  - Joy
+  - Warding
 references:
   - source: cunningham-herbs
     locator: under "Olive"
@@ -91,6 +94,22 @@ references:
       - canonicalName
       - nomenclature
       - description
+  - source: beyerl-compendium
+    locator: under "Olive"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Olive tree"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
 variants:
   - form: Fruit
     description: Cunningham lists the fruit, and Kynes sells olives and has you eat three before contacting spirits.

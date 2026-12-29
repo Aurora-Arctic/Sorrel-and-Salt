@@ -18,6 +18,7 @@ categories:
   - Purification
   - Healing
   - Fertility
+  - Warding
 references:
   - source: hall-crystal-bible
     locator: under "Cinnabar"
@@ -37,6 +38,12 @@ references:
       - folkNames
       - safetyNotes
       - toxic
+  - source: strickmann-chinese-magical-medicine
+    locator: pp. 188–189
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Crystal
     description: Hall describes cinnabar as a small crystalline or granular lump sitting on a matrix.

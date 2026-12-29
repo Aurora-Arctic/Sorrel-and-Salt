@@ -24,6 +24,7 @@ folkNames:
   - Rosin Rose
   - Perforate St John's Wort
   - Common St John's Wort
+  - Saint Joan's Wort
 deities:
   - Baldur
 categories:
@@ -109,6 +110,23 @@ references:
       - celestialBodies
       - zodiacSigns
       - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Saint John’s Wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "St John's wort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
       - folkNames
 variants:

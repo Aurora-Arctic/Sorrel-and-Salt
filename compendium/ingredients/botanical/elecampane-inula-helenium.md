@@ -8,6 +8,7 @@ elements:
 celestialBodies:
   - Mercury
   - Jupiter
+  - Uranus
 folkNames:
   - Alycompaine
   - Elf Dock
@@ -18,6 +19,7 @@ folkNames:
   - Velvet Dock
   - Wild Sunflower
   - Sun Flower
+  - Elecampagne
 categories:
   - Love
   - Protection
@@ -36,6 +38,11 @@ categories:
   - Sexuality
   - Secrets
   - Spirit Work
+  - Consecration
+  - Cleansing
+  - Blessing
+zodiacSigns:
+  - Gemini
 references:
   - source: cunningham-herbs
     locator: under "Elecampane"; p. 266
@@ -83,6 +90,15 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: beyerl-compendium
+    locator: under "Elfwort"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
+      - folkNames
 variants:
   - form: Root
     safetyNotes: Large doses may cause vomiting, diarrhoea, cramping, and symptoms of paralysis.

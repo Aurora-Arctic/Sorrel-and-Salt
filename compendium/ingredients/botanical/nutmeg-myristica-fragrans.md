@@ -10,6 +10,7 @@ elements:
 celestialBodies:
   - Jupiter
   - Moon
+  - Venus
 zodiacSigns:
   - Leo
   - Pisces
@@ -19,6 +20,7 @@ folkNames:
   - Sadhika
   - Wohpala
   - Bicuiba Acu
+  - Mace
 categories:
   - Divination
   - Fertility
@@ -45,6 +47,8 @@ categories:
   - Sleep
   - Strength
   - Prophecy
+  - Gambling
+  - Attraction
 references:
   - source: cunningham-herbs
     locator: under "Nutmeg"; p. 266
@@ -91,6 +95,26 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - categories
+  - source: yronwode-hoodoo-herbs
+    locator: under "Mace"; under "Nutmeg"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 131; p. 153
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: picatrix-attrell-porreca
+    locator: bk. 3, ch. 1, p. 134; bk. 4, ch. 8, p. 265
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - categories
 variants:
   - form: Seed

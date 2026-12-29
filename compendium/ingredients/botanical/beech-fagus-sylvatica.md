@@ -9,6 +9,7 @@ elements:
 celestialBodies:
   - Saturn
   - Jupiter
+  - Mars
 zodiacSigns:
   - Gemini
   - Sagittarius
@@ -60,6 +61,8 @@ categories:
   - Luck
   - Renewal
   - Friendship
+  - Skill
+  - Inspiration
 references:
   - source: cunningham-herbs
     locator: under "Beech" (Fagus sylvatica)
@@ -104,6 +107,15 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Beech"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
       - folkNames

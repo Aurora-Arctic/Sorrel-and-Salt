@@ -47,6 +47,12 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Buchu"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
 variants:
   - form: Leaf
     description: Cunningham has an infusion drunk to foretell the future, and a small amount burned with frankincense in the bedroom before sleep. The American Herbal Products Association lists the leaf as the part it covers.

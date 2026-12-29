@@ -6,6 +6,7 @@ elements:
   - air
 celestialBodies:
   - Venus
+  - Moon
 colours:
   - blue
 folkNames:
@@ -31,6 +32,9 @@ categories:
   - Relationships
   - Secrets
   - Adaptability
+  - Friendship
+  - Reconciliation
+  - Wealth
 references:
   - source: kynes-plants
     locator: under "Forget-Me-Not" (Myosotis)
@@ -56,6 +60,19 @@ references:
       - colours
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Forget-Me-Not"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: harrington-treadwells-plant-magic
+    locator: under "Forget-me-not"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Flower
     references:

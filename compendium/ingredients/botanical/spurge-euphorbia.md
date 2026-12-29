@@ -30,6 +30,10 @@ categories:
   - Protection
   - Hex-Breaking
   - Purification
+  - Warding
+deities:
+  - Ogun
+  - Obatala
 references:
   - source: cunningham-herbs
     locator: under "Euphorbia", Euphorbia spp., E. pilulifera and E. hirta
@@ -62,6 +66,19 @@ references:
       - toxic
       - safetyNotes
       - description
+  - source: harrington-treadwells-plant-magic
+    locator: under "Caper spurge"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: cabrera-el-monte
+    locator: under "Cardon"; under "Tuna"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - categories
 variants:
   - form: Whole
     description: Kynes says spurge has been used throughout the centuries in Europe to ward off demons and cure bewitchment. Cunningham says a branch is brought into a house to cleanse it after childbirth, and that it is an extremely protective plant, grown indoors or out.

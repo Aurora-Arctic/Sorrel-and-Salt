@@ -103,6 +103,13 @@ references:
       - deities
       - categories
       - folkNames
+  - source: beyerl-compendium
+    locator: under "Henbane"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Leaf
     description: Wikipedia says the leaves and herbage, without the roots, are chopped and dried for medicine and for incense and smoking blends. Kynes dries a stalk of leaves and flowers for the altar at Samhain.

@@ -9,6 +9,9 @@ elements:
 celestialBodies:
   - Venus
   - Sun
+  - Mars
+  - Saturn
+  - Neptune
 zodiacSigns:
   - Leo
   - Sagittarius
@@ -32,6 +35,8 @@ deities:
   - Hades
   - Persephone
   - Moirai
+  - Isis
+  - Pluto
 categories:
   - Love
   - Fertility
@@ -52,6 +57,12 @@ categories:
   - Spirit Work
   - Beauty
   - Friendship
+  - Lust
+  - Purification
+  - Banishing
+  - Warding
+  - Inspiration
+  - Creativity
 references:
   - source: cunningham-herbs
     locator: under "Daffodil"
@@ -100,6 +111,21 @@ references:
       - elements
       - celestialBodies
       - zodiacSigns
+      - deities
+      - categories
+      - folkNames
+  - source: bird-sticks-stones
+    locator: p. 150
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Daffodil"; under "Narcissus"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
       - deities
       - categories
       - folkNames

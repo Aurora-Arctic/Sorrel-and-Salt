@@ -12,6 +12,10 @@ folkNames:
   - Guruchi
   - Amrita
   - Heart-Leaved Moonseed
+  - Bile Killer
+  - Giloy
+  - Vanji
+  - Seendhil kodi
 categories:
   - Healing
 references:
@@ -30,6 +34,12 @@ references:
     nameBasis: stated
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Bile Killer"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - folkNames
 variants:
   - form: Stem
     safetyNotes: Use can lead to potentially fatal herb-induced liver injury.

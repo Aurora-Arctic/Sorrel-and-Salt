@@ -25,6 +25,7 @@ deities:
   - Ra
   - Jupiter
   - Lugh
+  - Yemaya
 categories:
   - Protection
   - Healing
@@ -116,6 +117,13 @@ references:
       - celestialBodies
       - zodiacSigns
       - colours
+      - deities
+      - categories
+  - source: bird-sticks-stones
+    locator: p. 121; p. 161
+    nameBasis: stated
+    supports:
+      - canonicalName
       - deities
       - categories
 variants:

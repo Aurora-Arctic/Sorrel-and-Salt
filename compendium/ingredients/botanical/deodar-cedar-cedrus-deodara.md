@@ -6,6 +6,12 @@ folkNames:
   - Himalayan Cedar
   - Deodar
   - Devadaru
+  - Debdar
+  - Deyodar
+  - Tevataram
+  - Deva-daaru
+deities:
+  - Shiva
 references:
   - source: wikipedia-cedrus-deodara
     locator: lead; etymology; uses; Herbal Ayurveda
@@ -13,6 +19,13 @@ references:
     supports:
       - canonicalName
       - description
+      - folkNames
+  - source: krishna-sacred-plants
+    locator: under "Deodar"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
       - folkNames
 variants:
   - form: Wood

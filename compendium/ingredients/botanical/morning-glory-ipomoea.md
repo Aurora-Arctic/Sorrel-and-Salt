@@ -29,6 +29,8 @@ categories:
   - Home Blessing
   - Transformation
   - Safe Travel
+deities:
+  - Ogun
 references:
   - source: cunningham-herbs
     locator: under "Morning Glory" (Ipomoea); Part II, "How to Read the Entries"
@@ -67,6 +69,12 @@ references:
       - elements
       - celestialBodies
       - categories
+  - source: cabrera-el-monte
+    locator: under "Aguinaldo Morado"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
 variants:
   - form: Seed
     description: Kynes lists the seeds among the forms sold, and Cunningham lays them beneath the pillow to stop nightmares. Aztec and Zapotec priests used the seeds of Mexican morning glory in divination.

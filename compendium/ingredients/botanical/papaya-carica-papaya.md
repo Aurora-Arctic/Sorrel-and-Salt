@@ -35,6 +35,11 @@ references:
       - nomenclature
       - safetyNotes
       - description
+  - source: cabrera-el-monte
+    locator: under "Fruta Bomba"
+    nameBasis: stated
+    supports:
+      - canonicalName
 variants:
   - form: Fruit
     description: Cunningham has the ripe fruit eaten and served to a loved one to intensify love. Wikipedia says the unripe green fruit is usually cooked because of its latex.

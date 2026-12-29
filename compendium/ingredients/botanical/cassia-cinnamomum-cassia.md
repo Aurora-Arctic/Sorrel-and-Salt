@@ -49,6 +49,10 @@ categories:
   - Awareness
   - Sex
   - Sexuality
+  - Business
+  - Gambling
+  - Fertility
+  - Wisdom
 references:
   - source: kynes-plants
     locator: under "Cinnamon"
@@ -77,6 +81,19 @@ references:
       - canonicalName
       - nomenclature
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Cinnamon"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Cassia"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Bark
     description: Kynes sells the bark in pieces and powdered. She has powdered cinnamon blown away outdoors while making a wish.

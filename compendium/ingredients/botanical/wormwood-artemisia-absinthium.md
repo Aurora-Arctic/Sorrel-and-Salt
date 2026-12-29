@@ -23,6 +23,7 @@ folkNames:
   - Sagewort
   - Wormit
   - Common Wormwood
+  - Green Ginger
 deities:
   - Artemis
   - Diana
@@ -54,6 +55,8 @@ categories:
   - Skill
   - Transformation
   - Prophecy
+  - Safe Travel
+  - Luck
 references:
   - source: cunningham-herbs
     locator: under "Wormwood"; p. 266
@@ -108,6 +111,28 @@ references:
       - deities
       - categories
       - folkNames
+  - source: yronwode-hoodoo-herbs
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+  - source: beyerl-compendium
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - deities
+      - categories
+      - folkNames
+  - source: harrington-treadwells-plant-magic
+    locator: under "Wormwood"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - categories
 variants:
   - form: Herb
     description: Cunningham has the herb burned in incense, worn, and mixed with sandalwood to summon spirits. Kynes sells cut, dried leaves and stems, and the American Herbal Products Association names the herb as the part it covers.

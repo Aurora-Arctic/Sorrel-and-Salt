@@ -24,6 +24,7 @@ folkNames:
   - Tetterwort
   - True Celandine
   - Wartwort
+  - Celandine
 categories:
   - Protection
   - Legal Matters
@@ -36,6 +37,8 @@ categories:
   - Hope
   - Joy
   - Challenges
+  - Warding
+  - Confidence
 references:
   - source: cunningham-herbs
     locator: under "Celandine"
@@ -86,6 +89,21 @@ references:
       - nomenclature
       - folkNames
       - description
+  - source: yronwode-hoodoo-herbs
+    locator: under "Celandine"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - categories
+      - folkNames
+  - source: beyerl-compendium
+    locator: under "Celandine (Greater)"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - celestialBodies
+      - zodiacSigns
+      - categories
 variants:
   - form: Herb
     references:

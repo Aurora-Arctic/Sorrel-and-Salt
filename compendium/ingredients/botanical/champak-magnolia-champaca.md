@@ -11,8 +11,16 @@ folkNames:
   - Yellow Jade Orchid Tree
   - Fragrant Himalayan Champaca
   - Michelia champaca
+  - Champaka
+  - Champa
+  - Shenbagam
+  - Champakah
 categories:
   - Love
+deities:
+  - Krishna
+  - Shiva
+  - Lakshmi
 references:
   - source: wikipedia-magnolia-champaca
     locator: lead; flowers; uses; religion paragraphs
@@ -29,6 +37,13 @@ references:
     resolvedBy: wikipedia-magnolia-champaca
     supports:
       - categories
+  - source: krishna-sacred-plants
+    locator: under "Champaka"
+    nameBasis: stated
+    supports:
+      - canonicalName
+      - deities
+      - folkNames
 variants:
   - form: Flower
     references:
